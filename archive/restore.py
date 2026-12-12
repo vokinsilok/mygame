@@ -59,8 +59,8 @@ def main():
     parser.add_argument("--verify-only", action="store_true", help="Check the restored files; do not download/write")
     parser.add_argument("--verify-git", action="store_true", help="Check only source files stored directly in Git")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "archive/files.json").read_text())
-    release = json.loads((ROOT / "archive/packs.json").read_text())
+    manifest = json.loads((ROOT / "archive/files.json").read_text(encoding="utf-8"))
+    release = json.loads((ROOT / "archive/packs.json").read_text(encoding="utf-8"))
     selected = [x for x in manifest["files"] if (args.with_runtime or not x["runtime"]) and (not args.verify_git or x["storage"] == "git")]
     pending = []
     for row in selected:
