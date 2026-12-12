@@ -41,9 +41,17 @@ def download(pack, destination):
         raise ValueError("Unexpected download URL")
     for attempt in range(3):
         try:
-            request = urllib.request.Request(pack["url"], headers={"User-Agent": "DevGameArchive/1"})
-            with urllib.request.urlopen(request, timeout=120) as response, destination.open("wb") as out:
-                shutil.copyfileobj(response, out, 4 * 1024 * 1024)
+            # Native curl uses the operating system's certificate store on macOS/Windows.
+            # Keep TLS verification enabled; Python's own trust store is the fallback.
+            curl = "/usr/bin/curl" if Path("/usr/bin/curl").is_file() else shutil.which("curl")
+            if curl:
+                subprocess.run([curl, "--fail", "--location", "--silent", "--show-error",
+                                "--connect-timeout", "30", "--max-time", "3600",
+                                "--output", str(destination), pack["url"]], check=True)
+            else:
+                request = urllib.request.Request(pack["url"], headers={"User-Agent": "DevGameArchive/1"})
+                with urllib.request.urlopen(request, timeout=120) as response, destination.open("wb") as out:
+                    shutil.copyfileobj(response, out, 4 * 1024 * 1024)
             if destination.stat().st_size != pack["size"] or digest(destination) != pack["sha256"]:
                 raise ValueError("Release pack checksum mismatch: " + pack["name"])
             return

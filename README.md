@@ -6,7 +6,7 @@
 
 ## Восстановление
 
-Небольшие текстовые файлы находятся в Git. Крупные сцены, модели, текстуры, прочие ресурсы и тестовые сборки сохранены в [Release archive-2026-12-12](https://github.com/vokinsilok/mygame/releases/tag/archive-2026-12-12), в частях менее 2 ГиБ. Необходимы Git, Python 3.10+ и `zstd` в PATH.
+Небольшие текстовые файлы находятся в Git. Крупные сцены, модели, текстуры, прочие ресурсы и тестовые сборки сохранены в [Release archive-2026-12-12](https://github.com/vokinsilok/mygame/releases/tag/archive-2026-12-12), в частях менее 2 ГиБ. Необходимы Git, Python 3.10+ и `zstd` в PATH. Для HTTPS скрипт предпочитает системный `curl`; если его нет, используется Python с настроенным хранилищем корневых сертификатов. Проверка TLS всегда включена.
 
 ```sh
 git clone https://github.com/vokinsilok/mygame.git
