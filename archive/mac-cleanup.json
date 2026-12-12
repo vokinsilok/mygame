@@ -1,0 +1,95 @@
+{
+  "status": "COMPLETE_GAME_REMOVED_FROM_MAC_UNITY_PRESERVED",
+  "date": "2026-12-12",
+  "repository": "https://github.com/vokinsilok/mygame",
+  "release": "https://github.com/vokinsilok/mygame/releases/tag/archive-2026-12-12",
+  "archivedSourceCommit": "6997363e4f871507e0d9ad28af45431b53d5e4b5",
+  "restorationHelperCommit": "727e5cf23e418ea651ac81183a48c06a41b37d14",
+  "remoteVerificationCommit": "70524abb7a2c5394a271892fede82b668061795f",
+  "archivedFiles": 120978,
+  "releaseAssetsFullyDownloadedAndSha256Verified": 24,
+  "gamePathsRemoved": [
+    "DevGame",
+    "DevGame-local-s1",
+    "DevGame-local-s2",
+    "DevGame-local-s3-qa",
+    "DevGame-local-s4",
+    "Library/Application Support/DevGame",
+    "Library/Logs/DevGame",
+    ".local/share/devgame-test-secrets",
+    ".codex/visualizations/2026/10/28/01a18219-81d4-7853-8d65-04de1361ca85",
+    "Library/Preferences/com.devgame.s3.meshypreview.plist",
+    "Library/Preferences/unity.DevGame.DevGameS2.plist",
+    "Library/Preferences/com.DevGame.Realism-Yard.plist",
+    "Library/Preferences/unity.DevGame.DevGameS4.plist",
+    "Library/Preferences/unity.DefaultCompany.DevGameBootstrap.plist",
+    "Library/Preferences/unity.DevGame.DevGameS1.plist",
+    "Library/Preferences/unity.DevGame.DevGameS3.plist",
+    "Library/Preferences/unity.DevGame.Realism Yard.plist",
+    "Library/Preferences/unity.DevGame.DevGame Blockout.plist",
+    "Library/Preferences/com.devgame.hudtechnical.headless.authorsmoke.plist",
+    "Library/Preferences/com.devgame.prototype.qa.headless.plist",
+    "Library/Preferences/com.devgame.s4.plist",
+    "Library/Preferences/com.devgame.s2.plist",
+    "Library/Preferences/com.devgame.prototype.plist",
+    "Library/Preferences/com.devgame.s3.plist",
+    "Library/Preferences/com.devgame.s1.plist",
+    "Library/Logs/DiagnosticReports/DevGame.Launcher-2026-12-11-042135.ips",
+    "Library/Application Support/CrashReporter/DevGame.Launcher_F48AF45F-6512-514C-859B-E94110967833.plist",
+    "Library/Application Support/CrashReporter/DevGame Blockout_F48AF45F-6512-514C-859B-E94110967833.plist",
+    "Library/Application Support/DefaultCompany/DevGameBootstrap"
+  ],
+  "privateDataHandling": "Private databases, saves, keys and credentials were deliberately excluded from the public archive and deleted locally.",
+  "unityPreserved": true,
+  "unrelatedProjectsAndSharedToolsPreserved": true,
+  "operations": [
+    {
+      "operation": "stop_game_postgres",
+      "status": "PASS"
+    },
+    {
+      "operation": "delete_game_launcher_keychain",
+      "status": "ALREADY_ABSENT"
+    },
+    {
+      "operation": "remove_game_hub_recent_projects",
+      "count": 2
+    },
+    {
+      "operation": "remove_game_editor_path_reference",
+      "key": "LastUsedProjectPath"
+    },
+    {
+      "operation": "remove_game_editor_path_reference",
+      "key": "kWorkspacePath"
+    },
+    {
+      "operation": "remove_game_editor_path_reference",
+      "key": "kProjectBasePath"
+    },
+    {
+      "operation": "remove_only_game_project_trust_and_unpin_Unity_MCP",
+      "projectTrustEntryRemoved": true,
+      "unityMcpKeptAndProjectPinRemoved": true
+    },
+    {
+      "operation": "remove_game_docker_image",
+      "image": "devgame-s1-linux-runtime:ubuntu24-arm64-v1",
+      "status": "PASS_EXPLICIT_REMOVAL_CONFIRMED"
+    },
+    {
+      "operation": "remove_game_docker_image",
+      "image": "devgame-s1-linux-runtime:ubuntu24-v1",
+      "status": "PASS_EXPLICIT_REMOVAL_CONFIRMED"
+    },
+    {
+      "operation": "restore_docker_desktop_initial_stopped_state",
+      "status": "PASS"
+    }
+  ],
+  "temporaryTransferCopiesRemoved": true,
+  "freeDiskBytesAfterCleanup": 365619462144,
+  "freeDiskGiBAfterCleanup": 340.51,
+  "temporaryTransferDeletionObservedFreedBytes": 50313330688,
+  "projectDeletionObservedFreedBytes": 179119067136
+}
