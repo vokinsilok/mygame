@@ -1,0 +1,25 @@
+{
+  "mode": "staged only, active product not changed",
+  "files": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs": {
+      "before": "6072a2d04dc0c2004e017bcc8049106669fb396512ea2ff01b84b35db64d73e1",
+      "after": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs": {
+      "before": "573436d3d538b6c6b9d1b3de861bcadeeac351a7cbe66ed668a58a7ea95086ac",
+      "after": "c1f2c308fb8fc2958a471a18190c40b172e3fa412a0c3f4354b7b101e40036ef"
+    }
+  },
+  "patch_sha256": "707f085996aaf06a6fa00ed858687030b081e29e5743c747a00ca077255b1beb",
+  "checks": "source ordering / two-file diff / preimage SHA only; no behavioral PASS",
+  "native_scenarios_required": [
+    "first Gather/Craft terminal ACK",
+    "C1 completed replay after NPC sale, HandsFood and outside workbench",
+    "C2 pending then own disconnect/reconnect same publicID: reservation-only reject, materials preserved, C2* absent",
+    "matching live C retry stays pending; payload/owner mismatch reject; no new timer/XP/item"
+  ],
+  "unity_server_compiled": false,
+  "runtime_executed": false,
+  "database_accessed": false,
+  "t3_go": false
+}

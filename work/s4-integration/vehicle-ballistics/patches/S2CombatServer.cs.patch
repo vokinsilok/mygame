@@ -1,0 +1,52 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs
+@@ -45,14 +45,15 @@
+         {return victim.State!=null&&victim.Player!=null&&(!victim.Closing||victim.Detached&&Time.realtimeSinceStartupAsDouble<victim.VulnerableUntil);}
+         bool HandlePlayerImpact(Round round,RaycastHit hit,Vector3 direction,float energy)
+         {
++            if(HandleS4VehicleRiderImpact(round,hit,direction,energy))return true;
+             var player=hit.collider==null?null:hit.collider.GetComponentInParent<S1Player>();if(player==null)return false;
+             var victim=sessions.Values.FirstOrDefault(s=>s.Player==player);
+-            if(victim==null||S4WorldEnabled&&round.Space!=S4CharacterSpace(victim.Character)||!Vulnerable(victim)||victim.State.Vitals.Life==S2LifeState.Dead||round.ShooterProtectedAtAttack||S4PlayerProtected(victim.Player.transform.position,S4CharacterSpace(victim.Character)))return true;
++            if(victim==null||S4WorldEnabled&&round.Space!=S4CharacterSpace(victim.Character)||!Vulnerable(victim)||victim.State.Vitals.Life==S2LifeState.Dead||round.Shooter!=victim.Character&&(round.ShooterProtectedAtAttack||S4PlayerProtected(victim.Player.transform.position,S4CharacterSpace(victim.Character))))return true;
+             if(round.Operation==Guid.Empty||round.Shooter==Guid.Empty||!float.IsFinite(energy)||energy<=0||energy>4||!float.IsFinite(direction.sqrMagnitude))throw new InvalidOperationException("S2_COMBAT_ROUND_INVARIANT");
+             var body=hit.collider.GetComponentInParent<CharacterController>()??player.GetComponent<CharacterController>();float height=body!=null?body.height:1.8f;
+             var part=HitPart(player,hit.point,height);
+             var shooter=sessions.Values.FirstOrDefault(s=>s.Character==round.Shooter);
+-            EnqueueCombat(new CombatHit{Operation=S1InventoryCatalog.DeterministicId(round.Operation,"damage:"+victim.State.BodyId.ToString("D")),SourceOperation=round.Operation,Shooter=round.Shooter,Actor=shooter,ActorBody=shooter?.State.BodyId??Guid.Empty,Victim=victim,VictimBody=victim.State.BodyId,Part=part,Damage=Mathf.Min(500,round.Profile.Damage*energy),Penetration=round.Profile.Penetration*energy,Cos=Mathf.Clamp01(Mathf.Abs(Vector3.Dot(-direction.normalized,hit.normal)))});return true;
++            EnqueueCombat(new CombatHit{Operation=S1InventoryCatalog.DeterministicId(round.Operation,"damage:"+victim.State.BodyId.ToString("D")),SourceOperation=round.Operation,Shooter=round.Shooter,Actor=shooter,ActorBody=round.ShooterBody,Victim=victim,VictimBody=victim.State.BodyId,Part=part,Damage=Mathf.Min(500,round.Profile.Damage*energy),Penetration=round.Profile.Penetration*energy,Cos=Mathf.Clamp01(Mathf.Abs(Vector3.Dot(-direction.normalized,hit.normal)))});return true;
+         }
+         static S2BodyPart HitPart(S1Player player,Vector3 point,float height)
+         {
+@@ -114,8 +115,9 @@
+                 }
+                 if(hit.Actor!=null)
+                 {
+-                    if(hit.Actor.State.BodyId!=hit.ActorBody){completed=true;return;}
+-                    actorNext=hit.Actor==hit.Victim?victimNext:hit.Knife==Guid.Empty?hit.Actor.State.Copy():S2Rules.ProposeWeaponWear(hit.Actor.State,hit.Knife);Capture(hit.Actor,actorNext);
++                    if(hit.Actor.State.BodyId!=hit.ActorBody||hit.Actor.State.Vitals.Life==S2LifeState.Dead)
++                    {if(hit.Knife!=Guid.Empty){completed=true;return;}} // Принятая пуля не исчезает после смерти/смены тела стрелка.
++                    else{actorNext=hit.Actor==hit.Victim?victimNext:hit.Knife==Guid.Empty?hit.Actor.State.Copy():S2Rules.ProposeWeaponWear(hit.Actor.State,hit.Knife);Capture(hit.Actor,actorNext);}
+                 }
+                 float mutantAfter=mutantHealth;
+                 if(hit.Mutant){var record=await store.ReadEntityAsync(worldId,CombatMutantId,lifetime.Token);float hp=record==null?mutantHealth:ReadMutantHealth(record.Payload);mutantAfter=Mathf.Max(0,hp-hit.Damage);actualDamage=hp-mutantAfter;killed=hp>0&&mutantAfter==0;entities.Add(new EntityWrite(CombatMutantId,"combat-mutant",record?.Version??0,1,BitConverter.GetBytes(mutantAfter)));}
+@@ -165,11 +167,18 @@
+         }
+         bool HandleWorldImpact(Round round,RaycastHit hit,Vector3 direction,float energy)
+         {
++            var captured=CaptureS4BallisticImpact(round,hit,direction,energy,false);
++            bool continues=HandleWorldMaterialImpact(round,hit,direction,energy);
++            RecordS4BallisticImpact(round,captured,continues?S4BulletJoules(round):0);
++            return continues;
++        }
++        bool HandleWorldMaterialImpact(Round round,RaycastHit hit,Vector3 direction,float energy)
++        {
+             var surface=hit.collider==null?null:hit.collider.GetComponentInParent<S2BallisticSurface>();if(surface==null||!Enum.IsDefined(typeof(S2SurfaceKind),surface.Kind)||!float.IsFinite(surface.ThicknessMetres)||surface.ThicknessMetres<=0||surface.ThicknessMetres>2||!float.IsFinite(energy)||energy<=0||energy>4||!float.IsFinite(direction.sqrMagnitude)||direction.sqrMagnitude<.9f||direction.sqrMagnitude>1.1f)return false;
+             float cos=Mathf.Clamp01(Mathf.Abs(Vector3.Dot(-direction.normalized,hit.normal)));if(cos<surface.RicochetCosine){round.Position=hit.point+hit.normal*.03f;round.Velocity=Vector3.Reflect(round.Velocity,hit.normal)*.65f;return round.Velocity.sqrMagnitude>100;}
+             if(!hit.collider.Raycast(new Ray(hit.point+direction*2,-direction),out var exit,2.02f))return false;
+             float actual=Vector3.Dot(exit.point-hit.point,direction);if(actual<=.001f||actual>2)return false;
+-            foreach(var obstacle in S4PhysicsQuery.RaycastAll(S4PhysicsScene(round.Space),hit.point+direction*.005f,direction,actual-.005f,Physics.DefaultRaycastLayers))if(obstacle.collider!=hit.collider)return false;
++            if(S4ProjectileObstacle(round,hit.point+direction*.005f,direction,actual-.005f,hit.collider))return false;
+             float thickness=Mathf.Max(actual,Mathf.Clamp(surface.ThicknessMetres,.001f,2)/Mathf.Max(cos,.25f));float resistance=surface.ResistancePerMetre*thickness;float penetration=round.Profile.Penetration*energy;if(penetration<=resistance)return false;
+             float remaining=Mathf.Clamp01(1-resistance/penetration);round.Velocity*=Mathf.Sqrt(remaining);round.Position=exit.point+direction*.02f;return true;
+         }

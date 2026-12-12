@@ -1,0 +1,30 @@
+{
+  "deltas": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "before": "4fc9f932a88425b0e7568fae868c8e7386e6e578cf0bc15980df5ff46fd70918",
+      "after": "bdeee5b3c4deadb91054445d7a67ed76f0842abe95bcf7f777e805fa91aef68d",
+      "intermediateAfter": "d3cf0aa215f0ce3f90af0da7cd067631f299380006ae6cef26533fbb052dae57"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs",
+      "before": "7bb309045a8ae103d5d83733d48073bdd78b9166ecf3da57580a668725d29305",
+      "after": "7028261f7e8729afc0b38e3780303162a553f5076d7dfd2e1ace84e5b9f640dc"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before": "f76a904c945caff4e28e4c0400a0920d4e22a3cf3ca957c9b4f4ab4ce3f06f0c",
+      "after": "f48761a2df60b32515ebf5e188e91531143ff707ef0208afa59fa2a717bcbbfb"
+    },
+    {
+      "path": "tools/s4/gameplay-probe.py",
+      "before": "35a91dcaa7031d895ba62975e509b3783b2de0d4e543be6835e0c4ee866656ce",
+      "after": "b24695f105fac6b483d969b05b0dee6b81600f697f67f3485d90340d2fae10a9"
+    }
+  ],
+  "earlyCatalogueReason": "RestoreS3World->RestoreS4Vehicles may Pin/Wait collision before navigation when persistedvehiclesexist; catalogue must be prepared immediately after InitializeS4WorldLifecycle, before firstawait/store/load",
+  "guardsWeakened": false,
+  "ownerGameDataWrites": false,
+  "testStatus": "NOT_YET_COMPILED_OR_EXECUTED",
+  "sceneSHA256": "0cc571b75250d6521c80c53744671168ea56c185638dc462e1d03832e1e7fd0e"
+}

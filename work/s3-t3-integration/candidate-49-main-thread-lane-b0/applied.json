@@ -1,0 +1,83 @@
+{
+  "status": "WORKING_SET_MAIN_THREAD_LANE_B0_REVIEWED_APPLIED",
+  "source_files": 587,
+  "promotion_sha256": "9206d5a1409fa412f5115b4e324d8c6a64f568636b5916afd7424081f8192713",
+  "promotion_manifest": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/manifest-v2.json",
+  "independent_source_review_accepted": true,
+  "reviewer": "/root/s3_t3_review_resume",
+  "review_basis": "Explicit final9206 SOURCE-READY message; known nested-publication P2 closed for audited current8 paths; MD record being written by reviewer",
+  "review_document": "docs/slices/S3/T3-REVIEW.md",
+  "changes": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "before_sha256": "7cce22a24a3a37abcbfa4f1d4e5943662a34771173d3ca3e71b9a56d98cfb6ee",
+      "after_sha256": "4f09fefa0e5fe7ef40cd8a97a4e805e9d22221b19529f08423d44f7625bcba14",
+      "meta_sha256": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af",
+      "full_inverse_exact": true,
+      "replacements": [
+        [
+          "        readonly SemaphoreSlim s3Lane=new SemaphoreSlim(1,1);",
+          "        readonly S3MainThreadLane s3Lane=new S3MainThreadLane(()=>Time.frameCount,System.Diagnostics.Stopwatch.GetTimestamp,System.Diagnostics.Stopwatch.Frequency);\n        // Только main thread меняет очередь/владение. Отмена ticket потокобезопасно завершает лишь его Task.\n        sealed class S3MainThreadLane\n        {\n            sealed class Ticket\n            {\n                public readonly TaskCompletionSource<bool> Completion=new TaskCompletionSource<bool>();\n                public CancellationTokenRegistration Cancellation;\n            }\n            readonly Queue<Ticket> pending=new Queue<Ticket>();\n            readonly Func<int> frame;\n            readonly Func<long> clock;\n            readonly long frameBudgetTicks;\n            int mainThread,budgetFrame,yieldFrame;\n            long spentTicks;\n            bool held,pumping,reserved,yieldRequested,closed;\n\n            public S3MainThreadLane(Func<int> frame,Func<long> clock,long frequency)\n            {\n                this.frame=frame??throw new ArgumentNullException(nameof(frame));\n                this.clock=clock??throw new ArgumentNullException(nameof(clock));\n                if(frequency<=0)throw new ArgumentOutOfRangeException(nameof(frequency));\n                frameBudgetTicks=Math.Max(1,frequency/125); // 8 ms на добавленную передачу queued owners за кадр.\n            }\n            void Main()\n            {\n                int current=Thread.CurrentThread.ManagedThreadId;\n                if(mainThread==0)mainThread=current;\n                else if(mainThread!=current)throw new InvalidOperationException(\"S3_LANE_MAIN_THREAD_REQUIRED\");\n            }\n            int RefreshBudget()\n            {\n                int current=frame();\n                if(current!=budgetFrame){budgetFrame=current;spentTicks=0;}\n                return current;\n            }\n            public Task WaitAsync(CancellationToken token)\n            {\n                if(SynchronizationContext.Current==null)throw new InvalidOperationException(\"S3_LANE_MAIN_CONTEXT_REQUIRED\");\n                Main();\n                if(closed)return Task.FromCanceled(new CancellationToken(true));\n                if(token.IsCancellationRequested)return Task.FromCanceled(token);\n                if(!held&&!pumping&&!reserved&&pending.Count==0){held=true;return Task.CompletedTask;}\n                var ticket=new Ticket();pending.Enqueue(ticket);\n                if(token.CanBeCanceled)ticket.Cancellation=token.Register(()=>ticket.Completion.TrySetCanceled(token));\n                return ticket.Completion.Task;\n            }\n            // Events публикуют Session в вызывающем await-коде. Их обычный Release всегда оставляет fence.\n            public void Release()=>ReleaseCore(false);\n            // Только Request/Calendar: подтверждённые Session/Realm и cleanup уже опубликованы до вызова.\n            public void ReleaseInline()=>ReleaseCore(true);\n            void ReleaseCore(bool inline)\n            {\n                Main();\n                if(!held)throw new InvalidOperationException(\"S3_LANE_RELEASE_WITHOUT_OWNER\");\n                held=false;reserved=true;\n                if(closed){reserved=false;return;}\n                if(!inline){yieldRequested=true;yieldFrame=frame();}\n                if(pumping||!inline)return;\n                Drain();\n            }\n            // LateUpdate идёт после Unity delayed tasks; same-frame calls не снимают publication/budget fence.\n            public void Tick()\n            {\n                if(closed)return;\n                Main();RefreshBudget();\n                if(held||pumping||!reserved&&pending.Count==0)return;\n                Drain();\n            }\n            void Drain()\n            {\n                if(pumping)return;\n                pumping=true;reserved=true;\n                try\n                {\n                    while(true)\n                    {\n                        int current=RefreshBudget();\n                        if(closed){reserved=false;return;}\n                        if(held){reserved=false;return;}\n                        if(yieldRequested)\n                        {\n                            if(current==yieldFrame)return;\n                            yieldRequested=false;\n                        }\n                        if(spentTicks>=frameBudgetTicks){yieldRequested=true;yieldFrame=current;return;}\n                        while(pending.Count>0&&pending.Peek().Completion.Task.IsCanceled)\n                        {var canceled=pending.Dequeue();canceled.Cancellation.Dispose();}\n                        if(pending.Count==0){reserved=false;return;}\n                        var ticket=pending.Dequeue();held=true;reserved=false;\n                        long began=clock();\n                        try\n                        {\n                            // Cancel до этой линейризации побеждает grant; cancel после неё не отзывает owner.\n                            if(!ticket.Completion.TrySetResult(true)){held=false;reserved=true;}\n                        }\n                        finally\n                        {\n                            long elapsed=clock()-began;\n                            if(elapsed>0)spentTicks=elapsed>=frameBudgetTicks-spentTicks?frameBudgetTicks:spentTicks+elapsed;\n                            ticket.Cancellation.Dispose();\n                        }\n                        // Синхронный следующий owner вызывает Release внутри TrySetResult. Trampoline не растит stack.\n                    }\n                }\n                finally{pumping=false;}\n            }\n            public void Close()\n            {\n                Main();\n                if(closed)return;\n                closed=true;reserved=false;yieldRequested=false;\n                while(pending.Count>0)\n                {var ticket=pending.Dequeue();ticket.Completion.TrySetCanceled(new CancellationToken(true));ticket.Cancellation.Dispose();}\n                // Уже выданный owner освобождает свой permit в обычном finally.\n            }\n        }\n"
+        ],
+        [
+          "UnlockS3Work(work);S3TimingRelease(S3TimingPart.RequestHold,timingHold);s3Lane.Release();s3Queued--;",
+          "UnlockS3Work(work);S3TimingRelease(S3TimingPart.RequestHold,timingHold);s3Queued--;s3Lane.ReleaseInline();"
+        ]
+      ]
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "before_sha256": "3a3cef2309b39ce8b82abbb62be0ef46b3abcbb78729779dd6ccae70c2c06eb6",
+      "after_sha256": "605d484ce5313f10662713ef9ffe87444fb60ca68417e72bdefc95695e7aed5d",
+      "meta_sha256": "a4e1eee3e7090601d3e007d4f7ee891b19bd8dbddfeebf144bc6647a062cdde7",
+      "full_inverse_exact": true,
+      "replacements": [
+        [
+          "s3MaintenanceRunning=false;S3TimingRelease(S3TimingPart.CalendarHold,timingHold);s3Lane.Release();",
+          "s3MaintenanceRunning=false;S3TimingRelease(S3TimingPart.CalendarHold,timingHold);s3Lane.ReleaseInline();"
+        ]
+      ]
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "before_sha256": "c104496124766374e9801aa6bdf2dffd02382bf72eb27d3aa24a6ccb1af05396",
+      "after_sha256": "41e4699cd7727cf7808dadcd344b4eb2a8fbe28e39df1a4c776452bca38f0fe0",
+      "meta_sha256": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae",
+      "full_inverse_exact": true,
+      "replacements": [
+        [
+          "        void OnDestroy()\n",
+          "        void LateUpdate(){s3Lane.Tick();}\n\n        void OnDestroy()\n"
+        ],
+        [
+          "lifetime.Cancel(); http.Dispose(); lifetime.Dispose();",
+          "lifetime.Cancel(); s3Lane.Close(); http.Dispose(); lifetime.Dispose();"
+        ]
+      ]
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "before_sha256": "bbdaf58bf30cf2f7336c2630e65f1c4b38a810bd0d08301055c677a51237b7bd",
+      "after_sha256": "9a7a34f1e74cd566927683c9906a9824f7674a7a6f6d688f0f6cde28ce860d56",
+      "meta_sha256": "a837134ece4ccfa3f8f2be5388c3f0100cf0dd880bd758d1712b348c11535838",
+      "full_inverse_exact": true,
+      "replacements": [
+        [
+          "        async Task<S3EventCommitResult> CommitSurvivalResult(",
+          "        Task<S3EventCommitResult> CommitSurvivalResult("
+        ],
+        [
+          "            if(e!=null||reserve)return await CommitS3EventsAsync(",
+          "            // Передаём тот же Task: Accept вызывающего должен попасть до следующего LateUpdate drain.\n            if(e!=null||reserve)return CommitS3EventsAsync("
+        ],
+        [
+          "            var result=await CommitWorldDurableAsync(raw,lifetime.Token);\n            if(result.Replayed){var saved=await store.LoadAsync(worldId,s.Character,lifetime.Token);return new S3EventCommitResult{Replayed=true,Characters=new Dictionary<Guid,ExpeditionState>{{s.Character,ExpeditionState.Decode(saved.State)}},Versions=new Dictionary<Guid,long>{{s.Character,saved.Version}}};}\n            return new S3EventCommitResult{Characters=chars,Versions=result.Characters.ToDictionary(x=>x.Id,x=>x.Version)};",
+          "            return CommitDirect();\n            async Task<S3EventCommitResult> CommitDirect()\n            {\n                var result=await CommitWorldDurableAsync(raw,lifetime.Token);\n                if(result.Replayed){var saved=await store.LoadAsync(worldId,s.Character,lifetime.Token);return new S3EventCommitResult{Replayed=true,Characters=new Dictionary<Guid,ExpeditionState>{{s.Character,ExpeditionState.Decode(saved.State)}},Versions=new Dictionary<Guid,long>{{s.Character,saved.Version}}};}\n                return new S3EventCommitResult{Characters=chars,Versions=result.Characters.ToDictionary(x=>x.Id,x=>x.Version)};\n            }"
+        ]
+      ]
+    }
+  ],
+  "other583_sources_exact": true,
+  "all_meta_and_scenes_unchanged": true,
+  "no_runtime_or_capacity_pass": true
+}

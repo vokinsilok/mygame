@@ -1,0 +1,97 @@
+{
+  "purpose": "SOURCE_ONLY_ATOMIC_AWAKE_RESOURCES_V2_DIRECT_PYTHON_IMAGE",
+  "state": "SOURCE_REVIEW_PENDING",
+  "source_review_accepted": false,
+  "execution_ready": false,
+  "actual_execution": false,
+  "write_scope": "/Users/vokinsilok/DevGame/work/s3-t3-load/atomic-awake-resource-phase-staged",
+  "runner": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/atomic-awake-resource-phase-staged/run_atomic_awake_phase_v2.py",
+    "sha256": "fd7e014705310884317e89bdccfe2a4ca308c2454a575d4c49c98efd2cfe75bb"
+  },
+  "predecessor": {
+    "runner": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/atomic-awake-resource-phase-staged/run_atomic_awake_phase.py",
+      "sha256": "ef26f516320933b95b5f4e96a0746938445f1f38690710265b2886947a699246"
+    },
+    "manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/atomic-awake-resource-phase-staged/manifest.json",
+      "sha256": "200d3a75ac9d023f2747f465d6f3705d494fe77656f90d296094413ba7205e66"
+    },
+    "historical_actual_negative_result": "FAIL_OWN_PROCESS_EXECUTABLE_RETAINED_ROOT_OWNED"
+  },
+  "literal_delta": [
+    {
+      "old": "pins();return launch(kind,[sys.executable,source['path'],*args],source,True,stdout)",
+      "new": "pins();return launch(kind,[PYTHON_IMAGE['path'],source['path'],*args],source,True,stdout)",
+      "count": 1
+    },
+    {
+      "old": "'run_atomic_awake_phase.py'",
+      "new": "'run_atomic_awake_phase_v2.py'",
+      "count": 3
+    }
+  ],
+  "all_other_source_bytes_unchanged": true,
+  "files_sha256": {
+    "run_atomic_awake_phase_v2.py": "fd7e014705310884317e89bdccfe2a4ca308c2454a575d4c49c98efd2cfe75bb",
+    "source-v2.patch": "bbfe46fd51b57b7c03840933afc820e2be6e1c3a6894e13d19183ae6e64ec4a2",
+    "inverse-v2.patch": "5aacfef9ef9ea3223f8386a37cd615fe9c52439d3d0d90a0b849d4e751aaba05",
+    "inverse-v2.json": "c54d07562981bca3f45472dc8f6bb7053f5e9a7e0b93048d81b686eb0f495df1",
+    "README-v2.md": "02ccb2f55240760ff6c1c57d6f9d11bbd9e1732e69d49d9f4979def977aa923e"
+  },
+  "immutable_source_and_executable_inputs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-retake-staged/load-material-r4-v10-clock-common-rate2-candidate40.py",
+      "sha256": "478f658b2ac7b3206b0ead11b3a30903136c9fd67b1a6d2efab13fd5cbf7f14f"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/dockerstats-observer-candidate40.py",
+      "sha256": "70b4e6d36876391ded2e832174605bd05939665587866fa1f47b55552d9933ae"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-bound-host-resource-candidate40-v2-interrupt.py",
+      "sha256": "462d409ddb045cecea55a4067fdf2c580d5ebcd5e83712ff526eb0614a8bd06b"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/observe-thread-cpu-candidate40.py",
+      "sha256": "cd2debb15f0d707047dc10509ace027ab7d2b311e2f9c17f98a71d95ae87198a"
+    },
+    {
+      "path": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "sha256": "50298e5fa54e018a9950794d4625a82ba7f2b04a6ef272dc4d26f89a2176072b"
+    },
+    {
+      "path": "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "sha256": "7e88b9ef7a5a85fb92d48752d6bcc6d6dba725dd046be8103ecf32010904f583"
+    }
+  ],
+  "main_seconds": 1380,
+  "cleanup_max_seconds": 180,
+  "resource_seconds": 1320,
+  "cumulative_clock_jump_threshold_seconds": 5,
+  "both_wall_monotonic_deadlines": true,
+  "parent_launcher_check_retained": true,
+  "ownership_source_PID_UID_lstart_exact_argv_image_guards_retained": true,
+  "identity_retries_or_guard_relaxation": false,
+  "approved_outer_and_profile_unchanged": true,
+  "old_once_or_private_binding_modified": false,
+  "source_only_verification": {
+    "preimage_and_manifest_exact": true,
+    "six_external_pins_exact": true,
+    "forward_patch_byte_exact": true,
+    "inverse_patch_byte_exact": true,
+    "python_imported": false,
+    "python_compiled": false,
+    "python_executed": false,
+    "helpers_runtime_services_tests_SQL_executed": false
+  },
+  "root_pending": [
+    "source review",
+    "direct-image natural child diagnostic if desired",
+    "NEW private config filename/phase_source v2 pin and NEW per-config once marker",
+    "actual v2 negative gate check",
+    "physical readiness and actual bindings before load"
+  ],
+  "actual50_or_T3_PASS": false
+}

@@ -1,0 +1,11 @@
+--- before/tests/s3/ScenarioFixture/Program.cs
++++ after/tests/s3/ScenarioFixture/Program.cs
+@@ -256,7 +256,7 @@
+         byte[] sitesBytes = await File.ReadAllBytesAsync(sitesPath);
+         Require(Hash(sitesBytes) == Env("DEVGAME_S3_QA_LOAD_SITES_SHA256") && Hash(sitesBytes) == (string)population["load_sites_sha256"], "SUPPLIES_LOAD_SITES_SHA");
+         var sites = JObject.Parse(Encoding.UTF8.GetString(sitesBytes));
+-        const string loadScene = "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity";
++        const string loadScene = "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity";
+         Require((string)sites["purpose"] == Purpose && (string)sites["kind"] == "editor-load-sites-v1" && (string)sites["scene"] == loadScene
+             && (string)sites["status"] == "supported50" && (bool?)sites["editor_physics_checked"] == true && (bool?)sites["corridor_checked_bidirectional"] == true && (bool?)sites["runtime_verified"] == false
+             && JToken.DeepEquals(sites["author_sha_before"], sites["author_sha_after"])

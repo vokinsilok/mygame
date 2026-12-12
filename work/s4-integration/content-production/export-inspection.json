@@ -1,0 +1,3370 @@
+{
+  "method": "Blender source reopen and FBX roundtrip inspection; no Unity/game claim",
+  "assets": [
+    {
+      "key": "blind-dog",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "DogSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/blind-dog/../../materials/pbr/DogSkin_BaseColor.png",
+            "Roughness": "actors/blind-dog/../../materials/pbr/DogSkin_Roughness.png",
+            "Metallic": "actors/blind-dog/../../materials/pbr/DogSkin_Metallic.png",
+            "NormalGL": "actors/blind-dog/../../materials/pbr/DogSkin_NormalGL.png"
+          }
+        },
+        "DogFur_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/blind-dog/../../materials/pbr/DogFur_BaseColor.png",
+            "Roughness": "actors/blind-dog/../../materials/pbr/DogFur_Roughness.png",
+            "Metallic": "actors/blind-dog/../../materials/pbr/DogFur_Metallic.png",
+            "NormalGL": "actors/blind-dog/../../materials/pbr/DogFur_NormalGL.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/blind-dog/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        }
+      },
+      "source_bones": 19,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        7.771561172376096e-16,
+        0.7200000286102295,
+        0.36250001192092896
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 7,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.5395263731479645,
+        0.8701487071812153,
+        2.1216787099838257
+      ],
+      "roundtrip_dimension_delta_m": [
+        3.6268520354765243e-06,
+        1.2928187846927841e-06,
+        1.2900161743267802e-06
+      ],
+      "fbx_death_world_up_dot": 0.05077463760972023,
+      "fbx_death_vertical_displacement_m": 0.43199993669986725,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "flesh",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Tissue_Marrow": {
+          "base_colour_rgba": [
+            0.25999999046325684,
+            0.06499999761581421,
+            0.054999999701976776,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Tissue_Marrow_BaseColor": "actors/flesh/../../materials/Tissue_Marrow_BaseColor.png"
+          }
+        },
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/flesh/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        },
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/flesh/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/flesh/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/flesh/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/flesh/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        },
+        "PallidSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/flesh/../../materials/pbr/MutantPallid_BaseColor.png",
+            "Roughness": "actors/flesh/../../materials/pbr/MutantPallid_Roughness.png",
+            "Metallic": "actors/flesh/../../materials/pbr/MutantPallid_Metallic.png",
+            "NormalGL": "actors/flesh/../../materials/pbr/MutantPallid_NormalGL.png"
+          }
+        }
+      },
+      "source_bones": 19,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        -9.992007221626409e-16,
+        0.8799999952316284,
+        0.4125000238418579
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 8,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        1.0664942264556885,
+        1.1776809489820153,
+        2.237595319747925
+      ],
+      "roundtrip_dimension_delta_m": [
+        4.226455688538522e-06,
+        9.489820151920014e-07,
+        4.680252075228708e-06
+      ],
+      "fbx_death_world_up_dot": 0.050774626433849335,
+      "fbx_death_vertical_displacement_m": 0.4620000720024109,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "boar",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/boar/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        },
+        "UmberCoat_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/boar/../../materials/pbr/FeralUmber_BaseColor.png",
+            "Roughness": "actors/boar/../../materials/pbr/FeralUmber_Roughness.png",
+            "Metallic": "actors/boar/../../materials/pbr/FeralUmber_Metallic.png",
+            "NormalGL": "actors/boar/../../materials/pbr/FeralUmber_NormalGL.png"
+          }
+        },
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/boar/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/boar/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/boar/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/boar/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        }
+      },
+      "source_bones": 19,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        2.7755575615628914e-15,
+        0.9599999189376831,
+        0.47499990463256836
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 9,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.9282463490962982,
+        1.2679858356714249,
+        2.766526699066162
+      ],
+      "roundtrip_dimension_delta_m": [
+        3.6509037018017665e-06,
+        4.1643285750847525e-06,
+        6.699066162241252e-06
+      ],
+      "fbx_death_world_up_dot": 0.050774626433849335,
+      "fbx_death_vertical_displacement_m": 0.5039999336004257,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "tushkano",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/tushkano/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        },
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/tushkano/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/tushkano/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/tushkano/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/tushkano/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        }
+      },
+      "source_bones": 19,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        2.3592239273284576e-15,
+        0.24000000953674316,
+        0.10750000178813934
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 9,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.22739198803901672,
+        0.36913966163410805,
+        0.6512129902839661
+      ],
+      "roundtrip_dimension_delta_m": [
+        8.011960983267397e-06,
+        3.383658919720034e-07,
+        2.9902839661088976e-06
+      ],
+      "fbx_death_world_up_dot": 0.050774626433849335,
+      "fbx_death_vertical_displacement_m": 0.10799998790025711,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "rat",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/rat/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/rat/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/rat/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/rat/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/rat/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        },
+        "Hide_Charcoal": {
+          "base_colour_rgba": [
+            0.0949999988079071,
+            0.10999999940395355,
+            0.10999999940395355,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Hide_Charcoal_BaseColor": "actors/rat/../../materials/Hide_Charcoal_BaseColor.png"
+          }
+        }
+      },
+      "source_bones": 19,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        5.273559366969494e-16,
+        0.1599999964237213,
+        0.10750000178813934
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 9,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.172455795109272,
+        0.20035047829151154,
+        0.6855530738830566
+      ],
+      "roundtrip_dimension_delta_m": [
+        4.204890727999011e-06,
+        4.782915115353337e-07,
+        3.073883056647908e-06
+      ],
+      "fbx_death_world_up_dot": 0.050774626433849335,
+      "fbx_death_vertical_displacement_m": 0.07199998199939728,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "snork",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/snork/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "actors/snork/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "actors/snork/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "actors/snork/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "actors/snork/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "Cloth_Olive": {
+          "base_colour_rgba": [
+            0.1599999964237213,
+            0.18000000715255737,
+            0.11500000208616257,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_Olive_BaseColor": "actors/snork/../../materials/Cloth_Olive_BaseColor.png"
+          }
+        },
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/snork/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/snork/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/snork/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/snork/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Tissue_Marrow": {
+          "base_colour_rgba": [
+            0.25999999046325684,
+            0.06499999761581421,
+            0.054999999701976776,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Tissue_Marrow_BaseColor": "actors/snork/../../materials/Tissue_Marrow_BaseColor.png"
+          }
+        }
+      },
+      "source_bones": 18,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        0.0,
+        0.8799999952316284,
+        0.10999997705221176
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 9,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.9414400458335876,
+        1.111415110528469,
+        0.9132767915725708
+      ],
+      "roundtrip_dimension_delta_m": [
+        4.583358759191469e-08,
+        4.8894715309888426e-06,
+        3.2084274291799275e-06
+      ],
+      "fbx_death_world_up_dot": 0.0507744662463665,
+      "fbx_death_vertical_displacement_m": 0.30799999833106995,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "bloodsucker",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "PallidSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/bloodsucker/../../materials/pbr/MutantPallid_BaseColor.png",
+            "Roughness": "actors/bloodsucker/../../materials/pbr/MutantPallid_Roughness.png",
+            "Metallic": "actors/bloodsucker/../../materials/pbr/MutantPallid_Metallic.png",
+            "NormalGL": "actors/bloodsucker/../../materials/pbr/MutantPallid_NormalGL.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/bloodsucker/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        },
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "actors/bloodsucker/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "Tissue_Marrow": {
+          "base_colour_rgba": [
+            0.25999999046325684,
+            0.06499999761581421,
+            0.054999999701976776,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Tissue_Marrow_BaseColor": "actors/bloodsucker/../../materials/Tissue_Marrow_BaseColor.png"
+          }
+        }
+      },
+      "source_bones": 18,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        0.0,
+        1.5199999809265137,
+        0.18999998271465302
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 8,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.9414400458335876,
+        1.7893976643681526,
+        0.7891316562891006
+      ],
+      "roundtrip_dimension_delta_m": [
+        4.583358759191469e-08,
+        2.3356318474831994e-06,
+        1.6562891006488556e-06
+      ],
+      "fbx_death_world_up_dot": 0.0507744662463665,
+      "fbx_death_vertical_displacement_m": 0.5889999866485596,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "psy-dog",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Mineral_Psi": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.33000001311302185,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.2800000011920929,
+          "metallic": 0.30000001192092896,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Hide_Charcoal": {
+          "base_colour_rgba": [
+            0.0949999988079071,
+            0.10999999940395355,
+            0.10999999940395355,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Hide_Charcoal_BaseColor": "actors/psy-dog/../../materials/Hide_Charcoal_BaseColor.png"
+          }
+        },
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/psy-dog/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/psy-dog/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/psy-dog/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/psy-dog/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        },
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/psy-dog/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        }
+      },
+      "source_bones": 19,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        1.8096635301390052e-14,
+        0.8799999356269836,
+        0.4125000834465027
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 7,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.6699706315994263,
+        1.1390886418521404,
+        2.3828126192092896
+      ],
+      "roundtrip_dimension_delta_m": [
+        6.31599426315077e-07,
+        1.3581478595092733e-06,
+        7.380790710609375e-06
+      ],
+      "fbx_death_world_up_dot": 0.05077463760972023,
+      "fbx_death_vertical_displacement_m": 0.5279999673366547,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "bayun",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/bayun/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/bayun/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/bayun/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/bayun/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        },
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Hide_Charcoal": {
+          "base_colour_rgba": [
+            0.0949999988079071,
+            0.10999999940395355,
+            0.10999999940395355,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Hide_Charcoal_BaseColor": "actors/bayun/../../materials/Hide_Charcoal_BaseColor.png"
+          }
+        },
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/bayun/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        }
+      },
+      "source_bones": 19,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        -7.771561172376096e-16,
+        0.6399999856948853,
+        0.3125
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 9,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.45297493040561676,
+        0.9168918784707785,
+        1.9340075254440308
+      ],
+      "roundtrip_dimension_delta_m": [
+        5.069594383233511e-06,
+        1.8784707784824661e-06,
+        2.4745559692451735e-06
+      ],
+      "fbx_death_world_up_dot": 0.05077463760972023,
+      "fbx_death_vertical_displacement_m": 0.3839999735355377,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "horned-elk",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "UmberCoat_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/horned-elk/../../materials/pbr/FeralUmber_BaseColor.png",
+            "Roughness": "actors/horned-elk/../../materials/pbr/FeralUmber_Roughness.png",
+            "Metallic": "actors/horned-elk/../../materials/pbr/FeralUmber_Metallic.png",
+            "NormalGL": "actors/horned-elk/../../materials/pbr/FeralUmber_NormalGL.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/horned-elk/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        },
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/horned-elk/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/horned-elk/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/horned-elk/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/horned-elk/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        }
+      },
+      "source_bones": 19,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        1.3322676295501878e-14,
+        2.0,
+        0.6750001907348633
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 9,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        2.2538444995880127,
+        3.4599686563014984,
+        3.8912479877471924
+      ],
+      "roundtrip_dimension_delta_m": [
+        4.499588012851774e-06,
+        1.34369850179894e-06,
+        2.0122528074928425e-06
+      ],
+      "fbx_death_world_up_dot": 0.050774626433849335,
+      "fbx_death_vertical_displacement_m": 1.1999999582767487,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "zombified-stalker",
+      "kind": "actor",
+      "source_meshes": 6,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Paint_ServiceOlive": {
+          "base_colour_rgba": [
+            0.20000000298023224,
+            0.23999999463558197,
+            0.1599999964237213,
+            1.0
+          ],
+          "roughness": 0.6200000047683716,
+          "metallic": 0.20000000298023224,
+          "alpha": 1.0,
+          "textures": {
+            "Paint_ServiceOlive_BaseColor": "actors/zombified-stalker/../../materials/Paint_ServiceOlive_BaseColor.png"
+          }
+        },
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "PallidSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/zombified-stalker/../../materials/pbr/MutantPallid_BaseColor.png",
+            "Roughness": "actors/zombified-stalker/../../materials/pbr/MutantPallid_Roughness.png",
+            "Metallic": "actors/zombified-stalker/../../materials/pbr/MutantPallid_Metallic.png",
+            "NormalGL": "actors/zombified-stalker/../../materials/pbr/MutantPallid_NormalGL.png"
+          }
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "actors/zombified-stalker/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "Tissue_Marrow": {
+          "base_colour_rgba": [
+            0.25999999046325684,
+            0.06499999761581421,
+            0.054999999701976776,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Tissue_Marrow_BaseColor": "actors/zombified-stalker/../../materials/Tissue_Marrow_BaseColor.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Cloth_Olive": {
+          "base_colour_rgba": [
+            0.1599999964237213,
+            0.18000000715255737,
+            0.11500000208616257,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_Olive_BaseColor": "actors/zombified-stalker/../../materials/Cloth_Olive_BaseColor.png"
+          }
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/zombified-stalker/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "actors/zombified-stalker/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "actors/zombified-stalker/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "actors/zombified-stalker/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        }
+      },
+      "source_bones": 18,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Spine",
+      "aim_pivot_rest_world_unity_m": [
+        0.20999999344348907,
+        1.0099999904632568,
+        0.2800000309944153
+      ],
+      "weapon_pivot_death_displacement_m": 0.589099254713666,
+      "fbx_meshes": 6,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 8,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.8531799912452698,
+        1.7469236832112074,
+        1.0704276263713837
+      ],
+      "roundtrip_dimension_delta_m": [
+        8.75473027406315e-09,
+        3.683211207361481e-06,
+        2.373628616325618e-06
+      ],
+      "fbx_death_world_up_dot": 0.0507744662463665,
+      "fbx_death_vertical_displacement_m": 0.5580000281333923,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "burer",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Mineral_Psi": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.33000001311302185,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.2800000011920929,
+          "metallic": 0.30000001192092896,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/burer/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "actors/burer/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "actors/burer/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "actors/burer/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        },
+        "Tissue_Marrow": {
+          "base_colour_rgba": [
+            0.25999999046325684,
+            0.06499999761581421,
+            0.054999999701976776,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Tissue_Marrow_BaseColor": "actors/burer/../../materials/Tissue_Marrow_BaseColor.png"
+          }
+        },
+        "PallidSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/burer/../../materials/pbr/MutantPallid_BaseColor.png",
+            "Roughness": "actors/burer/../../materials/pbr/MutantPallid_Roughness.png",
+            "Metallic": "actors/burer/../../materials/pbr/MutantPallid_Metallic.png",
+            "NormalGL": "actors/burer/../../materials/pbr/MutantPallid_NormalGL.png"
+          }
+        },
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "actors/burer/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        }
+      },
+      "source_bones": 18,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        0.0,
+        1.0399999618530273,
+        0.12999999523162842
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 6,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        1.176800012588501,
+        1.3252018969506025,
+        0.5875676274299622
+      ],
+      "roundtrip_dimension_delta_m": [
+        1.2588500908350397e-08,
+        1.8969506025978689e-06,
+        2.3725700378784964e-06
+      ],
+      "fbx_death_world_up_dot": 0.0507744662463665,
+      "fbx_death_vertical_displacement_m": 0.40299999713897705,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "controller",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "PallidSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/controller/../../materials/pbr/MutantPallid_BaseColor.png",
+            "Roughness": "actors/controller/../../materials/pbr/MutantPallid_Roughness.png",
+            "Metallic": "actors/controller/../../materials/pbr/MutantPallid_Metallic.png",
+            "NormalGL": "actors/controller/../../materials/pbr/MutantPallid_NormalGL.png"
+          }
+        },
+        "Tissue_Marrow": {
+          "base_colour_rgba": [
+            0.25999999046325684,
+            0.06499999761581421,
+            0.054999999701976776,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Tissue_Marrow_BaseColor": "actors/controller/../../materials/Tissue_Marrow_BaseColor.png"
+          }
+        },
+        "Mineral_Psi": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.33000001311302185,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.2800000011920929,
+          "metallic": 0.30000001192092896,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "actors/controller/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/controller/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "actors/controller/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "actors/controller/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "actors/controller/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        }
+      },
+      "source_bones": 18,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        0.0,
+        1.7100000381469727,
+        0.21359997987747192
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 8,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        0.9414400458335876,
+        1.9102680394425988,
+        0.7028164565563202
+      ],
+      "roundtrip_dimension_delta_m": [
+        4.583358759191469e-08,
+        1.9605574010927995e-06,
+        3.5434436798098545e-06
+      ],
+      "fbx_death_world_up_dot": 0.0507744662463665,
+      "fbx_death_vertical_displacement_m": 0.5889999866485596,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "poltergeist",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/poltergeist/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        },
+        "Tissue_Marrow": {
+          "base_colour_rgba": [
+            0.25999999046325684,
+            0.06499999761581421,
+            0.054999999701976776,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Tissue_Marrow_BaseColor": "actors/poltergeist/../../materials/Tissue_Marrow_BaseColor.png"
+          }
+        },
+        "Mineral_Psi": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.33000001311302185,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.2800000011920929,
+          "metallic": 0.30000001192092896,
+          "alpha": 1.0,
+          "textures": {}
+        }
+      },
+      "source_bones": 12,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        0.0,
+        0.9599999785423279,
+        0.11999999731779099
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 1,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        1.085768461227417,
+        0.9963368326425552,
+        1.1094775199890137
+      ],
+      "roundtrip_dimension_delta_m": [
+        1.5387725829096865e-06,
+        6.8326425551878955e-06,
+        2.4800109863498676e-06
+      ],
+      "fbx_death_world_up_dot": 0.0507744662463665,
+      "fbx_death_vertical_displacement_m": 0.30799999833106995,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "chimera",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/chimera/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        },
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/chimera/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/chimera/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/chimera/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/chimera/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        }
+      },
+      "source_bones": 20,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        -1.5987211554602254e-14,
+        1.3600000143051147,
+        0.6625000238418579
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 8,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        1.1466597318649292,
+        1.8013412319123745,
+        3.822494387626648
+      ],
+      "roundtrip_dimension_delta_m": [
+        2.6813507081335786e-07,
+        1.2319123745552218e-06,
+        5.6123733518376184e-06
+      ],
+      "fbx_death_world_up_dot": 0.05077463760972023,
+      "fbx_death_vertical_displacement_m": 0.8159999549388885,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "pseudogiant",
+      "kind": "actor",
+      "source_meshes": 3,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "actors/pseudogiant/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "Keratin_Dark": {
+          "base_colour_rgba": [
+            0.08500000089406967,
+            0.06499999761581421,
+            0.04500000178813934,
+            1.0
+          ],
+          "roughness": 0.4000000059604645,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Keratin_Bone": {
+          "base_colour_rgba": [
+            0.5699999928474426,
+            0.49000000953674316,
+            0.3199999928474426,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Keratin_Bone_BaseColor": "actors/pseudogiant/../../materials/Keratin_Bone_BaseColor.png"
+          }
+        },
+        "AshenSkin_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "actors/pseudogiant/../../materials/pbr/MutantAsh_BaseColor.png",
+            "Roughness": "actors/pseudogiant/../../materials/pbr/MutantAsh_Roughness.png",
+            "Metallic": "actors/pseudogiant/../../materials/pbr/MutantAsh_Metallic.png",
+            "NormalGL": "actors/pseudogiant/../../materials/pbr/MutantAsh_NormalGL.png"
+          }
+        },
+        "Eye_Amber": {
+          "base_colour_rgba": [
+            0.6200000047683716,
+            0.2800000011920929,
+            0.03500000014901161,
+            1.0
+          ],
+          "roughness": 0.18000000715255737,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Tissue_Marrow": {
+          "base_colour_rgba": [
+            0.25999999046325684,
+            0.06499999761581421,
+            0.054999999701976776,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Tissue_Marrow_BaseColor": "actors/pseudogiant/../../materials/Tissue_Marrow_BaseColor.png"
+          }
+        }
+      },
+      "source_bones": 18,
+      "source_actions": [
+        "Attack",
+        "Death",
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "unweighted_vertices": 0,
+      "weight_sum_range": [
+        0.9999999552965164,
+        1.0000000447034836
+      ],
+      "max_influences_lod0": 3,
+      "aim_pivot": true,
+      "aim_pivot_parent_type": "BONE",
+      "aim_pivot_parent_bone": "Head",
+      "aim_pivot_rest_world_unity_m": [
+        0.0,
+        2.4000000953674316,
+        0.30000004172325134
+      ],
+      "fbx_meshes": 3,
+      "fbx_armatures": 1,
+      "fbx_actions": [
+        "Armature|Armature|Attack",
+        "Armature|Armature|Death",
+        "Armature|Armature|Idle",
+        "Armature|Armature|Run",
+        "Armature|Armature|Walk"
+      ],
+      "fbx_all_uv": true,
+      "importer_connected_bones_before": 7,
+      "roundtrip_display_connections_disabled": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_lod0_dimensions_m": [
+        3.2318999767303467,
+        2.819403402507305,
+        1.4721317291259766
+      ],
+      "roundtrip_dimension_delta_m": [
+        2.32696533153387e-08,
+        6.597492694826457e-06,
+        1.7291259766238909e-06
+      ],
+      "fbx_death_world_up_dot": 0.0507744662463665,
+      "fbx_death_vertical_displacement_m": 0.6000000536441803,
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "car",
+      "kind": "vehicle",
+      "source_meshes": 312,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Steel_Edge": {
+          "base_colour_rgba": [
+            0.3499999940395355,
+            0.3799999952316284,
+            0.3700000047683716,
+            1.0
+          ],
+          "roughness": 0.30000001192092896,
+          "metallic": 0.75,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Lamp_Warm": {
+          "base_colour_rgba": [
+            0.7699999809265137,
+            0.6299999952316284,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.15000000596046448,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/car/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "vehicles/car/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "vehicles/car/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "vehicles/car/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        },
+        "BodyPaint_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.4300000071525574,
+          "metallic": 0.18000000715255737,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/car/../../materials/pbr/CarPaint_BaseColor.png",
+            "Roughness": "vehicles/car/../../materials/pbr/CarPaint_Roughness.png",
+            "Metallic": "vehicles/car/../../materials/pbr/CarPaint_Metallic.png",
+            "NormalGL": "vehicles/car/../../materials/pbr/CarPaint_NormalGL.png"
+          }
+        },
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "vehicles/car/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "Lamp_Red": {
+          "base_colour_rgba": [
+            0.44999998807907104,
+            0.04500000178813934,
+            0.02500000037252903,
+            1.0
+          ],
+          "roughness": 0.25,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "vehicles/car/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "Glass_Smoke": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.23999999463558197,
+            0.25,
+            0.23999999463558197
+          ],
+          "roughness": 0.12999999523162842,
+          "metallic": 0.10000000149011612,
+          "alpha": 0.23999999463558197,
+          "textures": {}
+        }
+      },
+      "seat_anchors": 4,
+      "eyes_nested": true,
+      "fbx_meshes": 312,
+      "fbx_armatures": 0,
+      "fbx_actions": [],
+      "fbx_all_uv": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_seat_anchors": 4,
+      "fbx_eyes_nested": true,
+      "fbx_lod0_dimensions_m": [
+        2.3815999031066895,
+        1.5589502779766917,
+        4.76800012588501
+      ],
+      "roundtrip_dimension_delta_m": [
+        9.68933107081682e-08,
+        2.7797669166496064e-07,
+        1.258850099716824e-07
+      ],
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "offroad",
+      "kind": "vehicle",
+      "source_meshes": 279,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Steel_Edge": {
+          "base_colour_rgba": [
+            0.3499999940395355,
+            0.3799999952316284,
+            0.3700000047683716,
+            1.0
+          ],
+          "roughness": 0.30000001192092896,
+          "metallic": 0.75,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Lamp_Red": {
+          "base_colour_rgba": [
+            0.44999998807907104,
+            0.04500000178813934,
+            0.02500000037252903,
+            1.0
+          ],
+          "roughness": 0.25,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Paint_ServiceOlive": {
+          "base_colour_rgba": [
+            0.20000000298023224,
+            0.23999999463558197,
+            0.1599999964237213,
+            1.0
+          ],
+          "roughness": 0.6200000047683716,
+          "metallic": 0.20000000298023224,
+          "alpha": 1.0,
+          "textures": {
+            "Paint_ServiceOlive_BaseColor": "vehicles/offroad/../../materials/Paint_ServiceOlive_BaseColor.png"
+          }
+        },
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "vehicles/offroad/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "BodyPaint_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.4300000071525574,
+          "metallic": 0.18000000715255737,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/offroad/../../materials/pbr/CarPaint_BaseColor.png",
+            "Roughness": "vehicles/offroad/../../materials/pbr/CarPaint_Roughness.png",
+            "Metallic": "vehicles/offroad/../../materials/pbr/CarPaint_Metallic.png",
+            "NormalGL": "vehicles/offroad/../../materials/pbr/CarPaint_NormalGL.png"
+          }
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "vehicles/offroad/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/offroad/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "vehicles/offroad/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "vehicles/offroad/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "vehicles/offroad/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        },
+        "Lamp_Warm": {
+          "base_colour_rgba": [
+            0.7699999809265137,
+            0.6299999952316284,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.15000000596046448,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Glass_Smoke": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.23999999463558197,
+            0.25,
+            0.23999999463558197
+          ],
+          "roughness": 0.12999999523162842,
+          "metallic": 0.10000000149011612,
+          "alpha": 0.23999999463558197,
+          "textures": {}
+        }
+      },
+      "seat_anchors": 5,
+      "eyes_nested": true,
+      "fbx_meshes": 279,
+      "fbx_armatures": 0,
+      "fbx_actions": [],
+      "fbx_all_uv": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_seat_anchors": 5,
+      "fbx_eyes_nested": true,
+      "fbx_lod0_dimensions_m": [
+        2.586400032043457,
+        2.088000152260065,
+        4.941999912261963
+      ],
+      "roundtrip_dimension_delta_m": [
+        3.204345722096491e-08,
+        1.5226006500057565e-07,
+        8.773803727990526e-08
+      ],
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "truck",
+      "kind": "vehicle",
+      "source_meshes": 294,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "vehicles/truck/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/truck/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "vehicles/truck/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "vehicles/truck/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "vehicles/truck/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        },
+        "Paint_RiverBlue": {
+          "base_colour_rgba": [
+            0.10000000149011612,
+            0.27000001072883606,
+            0.28999999165534973,
+            1.0
+          ],
+          "roughness": 0.6000000238418579,
+          "metallic": 0.20000000298023224,
+          "alpha": 1.0,
+          "textures": {
+            "Paint_RiverBlue_BaseColor": "vehicles/truck/../../materials/Paint_RiverBlue_BaseColor.png"
+          }
+        },
+        "Glass_Smoke": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.23999999463558197,
+            0.25,
+            0.23999999463558197
+          ],
+          "roughness": 0.12999999523162842,
+          "metallic": 0.10000000149011612,
+          "alpha": 0.23999999463558197,
+          "textures": {}
+        },
+        "Lamp_Red": {
+          "base_colour_rgba": [
+            0.44999998807907104,
+            0.04500000178813934,
+            0.02500000037252903,
+            1.0
+          ],
+          "roughness": 0.25,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "vehicles/truck/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "Steel_Edge": {
+          "base_colour_rgba": [
+            0.3499999940395355,
+            0.3799999952316284,
+            0.3700000047683716,
+            1.0
+          ],
+          "roughness": 0.30000001192092896,
+          "metallic": 0.75,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Lamp_Warm": {
+          "base_colour_rgba": [
+            0.7699999809265137,
+            0.6299999952316284,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.15000000596046448,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "BodyPaint_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.4300000071525574,
+          "metallic": 0.18000000715255737,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/truck/../../materials/pbr/CarPaint_BaseColor.png",
+            "Roughness": "vehicles/truck/../../materials/pbr/CarPaint_Roughness.png",
+            "Metallic": "vehicles/truck/../../materials/pbr/CarPaint_Metallic.png",
+            "NormalGL": "vehicles/truck/../../materials/pbr/CarPaint_NormalGL.png"
+          }
+        }
+      },
+      "seat_anchors": 3,
+      "eyes_nested": true,
+      "fbx_meshes": 294,
+      "fbx_armatures": 0,
+      "fbx_actions": [],
+      "fbx_all_uv": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_seat_anchors": 3,
+      "fbx_eyes_nested": true,
+      "fbx_lod0_dimensions_m": [
+        2.996000051498413,
+        2.4966007824987173,
+        7.900000095367432
+      ],
+      "roundtrip_dimension_delta_m": [
+        5.1498413089490214e-08,
+        7.824987173776776e-07,
+        9.536743128535363e-08
+      ],
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "bus",
+      "kind": "vehicle",
+      "source_meshes": 516,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "BodyPaint_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.4300000071525574,
+          "metallic": 0.18000000715255737,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/bus/../../materials/pbr/CarPaint_BaseColor.png",
+            "Roughness": "vehicles/bus/../../materials/pbr/CarPaint_Roughness.png",
+            "Metallic": "vehicles/bus/../../materials/pbr/CarPaint_Metallic.png",
+            "NormalGL": "vehicles/bus/../../materials/pbr/CarPaint_NormalGL.png"
+          }
+        },
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "vehicles/bus/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "Lamp_Red": {
+          "base_colour_rgba": [
+            0.44999998807907104,
+            0.04500000178813934,
+            0.02500000037252903,
+            1.0
+          ],
+          "roughness": 0.25,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/bus/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "vehicles/bus/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "vehicles/bus/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "vehicles/bus/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "vehicles/bus/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "Glass_Smoke": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.23999999463558197,
+            0.25,
+            0.23999999463558197
+          ],
+          "roughness": 0.12999999523162842,
+          "metallic": 0.10000000149011612,
+          "alpha": 0.23999999463558197,
+          "textures": {}
+        },
+        "Steel_Edge": {
+          "base_colour_rgba": [
+            0.3499999940395355,
+            0.3799999952316284,
+            0.3700000047683716,
+            1.0
+          ],
+          "roughness": 0.30000001192092896,
+          "metallic": 0.75,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Lamp_Warm": {
+          "base_colour_rgba": [
+            0.7699999809265137,
+            0.6299999952316284,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.15000000596046448,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Paint_RiverBlue": {
+          "base_colour_rgba": [
+            0.10000000149011612,
+            0.27000001072883606,
+            0.28999999165534973,
+            1.0
+          ],
+          "roughness": 0.6000000238418579,
+          "metallic": 0.20000000298023224,
+          "alpha": 1.0,
+          "textures": {
+            "Paint_RiverBlue_BaseColor": "vehicles/bus/../../materials/Paint_RiverBlue_BaseColor.png"
+          }
+        }
+      },
+      "seat_anchors": 24,
+      "eyes_nested": true,
+      "fbx_meshes": 516,
+      "fbx_armatures": 0,
+      "fbx_actions": [],
+      "fbx_all_uv": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_seat_anchors": 24,
+      "fbx_eyes_nested": true,
+      "fbx_lod0_dimensions_m": [
+        3.315999984741211,
+        3.1470510717481375,
+        10.857999801635742
+      ],
+      "roundtrip_dimension_delta_m": [
+        1.525878889907517e-08,
+        1.0717481373490045e-06,
+        1.9836425835251248e-07
+      ],
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "motorcycle",
+      "kind": "vehicle",
+      "source_meshes": 138,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Paint_ServiceOlive": {
+          "base_colour_rgba": [
+            0.20000000298023224,
+            0.23999999463558197,
+            0.1599999964237213,
+            1.0
+          ],
+          "roughness": 0.6200000047683716,
+          "metallic": 0.20000000298023224,
+          "alpha": 1.0,
+          "textures": {
+            "Paint_ServiceOlive_BaseColor": "vehicles/motorcycle/../../materials/Paint_ServiceOlive_BaseColor.png"
+          }
+        },
+        "Lamp_Warm": {
+          "base_colour_rgba": [
+            0.7699999809265137,
+            0.6299999952316284,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.15000000596046448,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/motorcycle/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "vehicles/motorcycle/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "vehicles/motorcycle/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "vehicles/motorcycle/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "vehicles/motorcycle/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "Steel_Edge": {
+          "base_colour_rgba": [
+            0.3499999940395355,
+            0.3799999952316284,
+            0.3700000047683716,
+            1.0
+          ],
+          "roughness": 0.30000001192092896,
+          "metallic": 0.75,
+          "alpha": 1.0,
+          "textures": {}
+        }
+      },
+      "seat_anchors": 2,
+      "eyes_nested": true,
+      "fbx_meshes": 138,
+      "fbx_armatures": 0,
+      "fbx_actions": [],
+      "fbx_all_uv": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_seat_anchors": 2,
+      "fbx_eyes_nested": true,
+      "fbx_lod0_dimensions_m": [
+        0.8600000143051147,
+        1.4253002144396305,
+        2.0306001901626587
+      ],
+      "roundtrip_dimension_delta_m": [
+        1.4305114759416426e-08,
+        2.1443963049705417e-07,
+        1.9016265850879677e-07
+      ],
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "quad",
+      "kind": "vehicle",
+      "source_meshes": 162,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Steel_Edge": {
+          "base_colour_rgba": [
+            0.3499999940395355,
+            0.3799999952316284,
+            0.3700000047683716,
+            1.0
+          ],
+          "roughness": 0.30000001192092896,
+          "metallic": 0.75,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Paint_ServiceOlive": {
+          "base_colour_rgba": [
+            0.20000000298023224,
+            0.23999999463558197,
+            0.1599999964237213,
+            1.0
+          ],
+          "roughness": 0.6200000047683716,
+          "metallic": 0.20000000298023224,
+          "alpha": 1.0,
+          "textures": {
+            "Paint_ServiceOlive_BaseColor": "vehicles/quad/../../materials/Paint_ServiceOlive_BaseColor.png"
+          }
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "vehicles/quad/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/quad/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "vehicles/quad/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "vehicles/quad/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "vehicles/quad/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        },
+        "Lamp_Warm": {
+          "base_colour_rgba": [
+            0.7699999809265137,
+            0.6299999952316284,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.15000000596046448,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        }
+      },
+      "seat_anchors": 2,
+      "eyes_nested": true,
+      "fbx_meshes": 162,
+      "fbx_armatures": 0,
+      "fbx_actions": [],
+      "fbx_all_uv": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_seat_anchors": 2,
+      "fbx_eyes_nested": true,
+      "fbx_lod0_dimensions_m": [
+        1.409999966621399,
+        1.423500212840736,
+        1.9700000286102295
+      ],
+      "roundtrip_dimension_delta_m": [
+        3.337860099428269e-08,
+        2.128407359247575e-07,
+        2.8610229518832853e-08
+      ],
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "bicycle",
+      "kind": "vehicle",
+      "source_meshes": 66,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "vehicles/bicycle/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "Steel_Edge": {
+          "base_colour_rgba": [
+            0.3499999940395355,
+            0.3799999952316284,
+            0.3700000047683716,
+            1.0
+          ],
+          "roughness": 0.30000001192092896,
+          "metallic": 0.75,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Paint_ServiceOlive": {
+          "base_colour_rgba": [
+            0.20000000298023224,
+            0.23999999463558197,
+            0.1599999964237213,
+            1.0
+          ],
+          "roughness": 0.6200000047683716,
+          "metallic": 0.20000000298023224,
+          "alpha": 1.0,
+          "textures": {
+            "Paint_ServiceOlive_BaseColor": "vehicles/bicycle/../../materials/Paint_ServiceOlive_BaseColor.png"
+          }
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/bicycle/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "vehicles/bicycle/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "vehicles/bicycle/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "vehicles/bicycle/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        }
+      },
+      "seat_anchors": 1,
+      "eyes_nested": true,
+      "fbx_meshes": 66,
+      "fbx_armatures": 0,
+      "fbx_actions": [],
+      "fbx_all_uv": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_seat_anchors": 1,
+      "fbx_eyes_nested": true,
+      "fbx_lod0_dimensions_m": [
+        0.7423999905586243,
+        1.13142866268754,
+        2.0515002012252808
+      ],
+      "roundtrip_dimension_delta_m": [
+        9.441375681262798e-09,
+        1.3373124598814456e-06,
+        2.0122528088251102e-07
+      ],
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "boat",
+      "kind": "vehicle",
+      "source_meshes": 153,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "vehicles/boat/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "Steel_Edge": {
+          "base_colour_rgba": [
+            0.3499999940395355,
+            0.3799999952316284,
+            0.3700000047683716,
+            1.0
+          ],
+          "roughness": 0.30000001192092896,
+          "metallic": 0.75,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Lamp_Warm": {
+          "base_colour_rgba": [
+            0.7699999809265137,
+            0.6299999952316284,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.15000000596046448,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Paint_RiverBlue": {
+          "base_colour_rgba": [
+            0.10000000149011612,
+            0.27000001072883606,
+            0.28999999165534973,
+            1.0
+          ],
+          "roughness": 0.6000000238418579,
+          "metallic": 0.20000000298023224,
+          "alpha": 1.0,
+          "textures": {
+            "Paint_RiverBlue_BaseColor": "vehicles/boat/../../materials/Paint_RiverBlue_BaseColor.png"
+          }
+        },
+        "Glass_Smoke": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.23999999463558197,
+            0.25,
+            0.23999999463558197
+          ],
+          "roughness": 0.12999999523162842,
+          "metallic": 0.10000000149011612,
+          "alpha": 0.23999999463558197,
+          "textures": {}
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "vehicles/boat/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/boat/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "vehicles/boat/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "vehicles/boat/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "vehicles/boat/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        }
+      },
+      "seat_anchors": 4,
+      "eyes_nested": true,
+      "fbx_meshes": 153,
+      "fbx_armatures": 0,
+      "fbx_actions": [],
+      "fbx_all_uv": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_seat_anchors": 4,
+      "fbx_eyes_nested": true,
+      "fbx_lod0_dimensions_m": [
+        1.9999459981918335,
+        1.6488355100154877,
+        5.0824596881866455
+      ],
+      "roundtrip_dimension_delta_m": [
+        5.998191833445077e-06,
+        5.510015487653064e-06,
+        3.118133546919921e-07
+      ],
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    },
+    {
+      "key": "helicopter",
+      "kind": "vehicle",
+      "source_meshes": 237,
+      "source_meshes_without_parent": [],
+      "root_identity": true,
+      "foreign_asset_roots": [],
+      "all_meshes_uv": true,
+      "missing_textures": [],
+      "material_bindings": {
+        "Lamp_Warm": {
+          "base_colour_rgba": [
+            0.7699999809265137,
+            0.6299999952316284,
+            0.33000001311302185,
+            1.0
+          ],
+          "roughness": 0.15000000596046448,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Steel_Dark": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.1599999964237213,
+            0.17000000178813934,
+            1.0
+          ],
+          "roughness": 0.3700000047683716,
+          "metallic": 0.6499999761581421,
+          "alpha": 1.0,
+          "textures": {
+            "Steel_Dark_BaseColor": "vehicles/helicopter/../../materials/Steel_Dark_BaseColor.png"
+          }
+        },
+        "Glass_Smoke": {
+          "base_colour_rgba": [
+            0.12999999523162842,
+            0.23999999463558197,
+            0.25,
+            0.23999999463558197
+          ],
+          "roughness": 0.12999999523162842,
+          "metallic": 0.10000000149011612,
+          "alpha": 0.23999999463558197,
+          "textures": {}
+        },
+        "Steel_Edge": {
+          "base_colour_rgba": [
+            0.3499999940395355,
+            0.3799999952316284,
+            0.3700000047683716,
+            1.0
+          ],
+          "roughness": 0.30000001192092896,
+          "metallic": 0.75,
+          "alpha": 1.0,
+          "textures": {}
+        },
+        "Paint_ServiceOlive": {
+          "base_colour_rgba": [
+            0.20000000298023224,
+            0.23999999463558197,
+            0.1599999964237213,
+            1.0
+          ],
+          "roughness": 0.6200000047683716,
+          "metallic": 0.20000000298023224,
+          "alpha": 1.0,
+          "textures": {
+            "Paint_ServiceOlive_BaseColor": "vehicles/helicopter/../../materials/Paint_ServiceOlive_BaseColor.png"
+          }
+        },
+        "Cloth_WornGrey": {
+          "base_colour_rgba": [
+            0.15000000596046448,
+            0.1599999964237213,
+            0.15000000596046448,
+            1.0
+          ],
+          "roughness": 0.699999988079071,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "Cloth_WornGrey_BaseColor": "vehicles/helicopter/../../materials/Cloth_WornGrey_BaseColor.png"
+          }
+        },
+        "TyreRubber_PBR": {
+          "base_colour_rgba": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "roughness": 0.8799999952316284,
+          "metallic": 0.0,
+          "alpha": 1.0,
+          "textures": {
+            "BaseColor": "vehicles/helicopter/../../materials/pbr/RubberTyre_BaseColor.png",
+            "Roughness": "vehicles/helicopter/../../materials/pbr/RubberTyre_Roughness.png",
+            "Metallic": "vehicles/helicopter/../../materials/pbr/RubberTyre_Metallic.png",
+            "NormalGL": "vehicles/helicopter/../../materials/pbr/RubberTyre_NormalGL.png"
+          }
+        }
+      },
+      "seat_anchors": 6,
+      "eyes_nested": true,
+      "fbx_meshes": 237,
+      "fbx_armatures": 0,
+      "fbx_actions": [],
+      "fbx_all_uv": true,
+      "fbx_root_present": true,
+      "fbx_root_identity": true,
+      "fbx_seat_anchors": 6,
+      "fbx_eyes_nested": true,
+      "fbx_lod0_dimensions_m": [
+        9.600000381469727,
+        3.2749994099140167,
+        10.46999979019165
+      ],
+      "roundtrip_dimension_delta_m": [
+        3.8146972691777137e-07,
+        5.900859831875493e-07,
+        2.0980835024886346e-07
+      ],
+      "source_sha_matches": true,
+      "fbx_sha_matches": true
+    }
+  ]
+}

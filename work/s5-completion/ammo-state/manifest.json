@@ -1,0 +1,52 @@
+{
+  "scope": "WG-01: сохранение H/M/Origin при LoadSpareOneRound K1",
+  "date": "2026-12-09",
+  "status": "prepared-not-integrated",
+  "source": {
+    "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+    "method": "LoadSpareOneRound",
+    "input_sha256": "69fe499f2d7759c26e9977272c846864aa118fc8055ee2160a412d8ae7a2603f",
+    "proposed_sha256": "ff2a09caad068616aaf6df866157bcf69b17f9529d3a62cba957bb07c447ec1f"
+  },
+  "artifacts": [
+    {
+      "path": "before/S1Inventory.cs",
+      "sha256": "69fe499f2d7759c26e9977272c846864aa118fc8055ee2160a412d8ae7a2603f"
+    },
+    {
+      "path": "proposed/S1Inventory.cs",
+      "sha256": "ff2a09caad068616aaf6df866157bcf69b17f9529d3a62cba957bb07c447ec1f"
+    },
+    {
+      "path": "ammo-state.patch",
+      "sha256": "bfe91c502f7f583c992cc88ac3366cc462de99a3df956a913e623461b415f5af"
+    }
+  ],
+  "reason": "Исходный выбор source сравнивает только Origin и допускает объединение патронов разного H/M. Пустая стопка дополнительно сохраняет Origin прежнего placeholder вместо состояния первого добавленного патрона.",
+  "changes": [
+    "Для непустого target выбирать Ammo только с совпадающими Origin/H/M.",
+    "Для пустого target принимать совместимый Ammo независимо от metadata пустого placeholder и копировать Origin/H/M первого патрона перед увеличением Quantity."
+  ],
+  "source_confirmation_only": [
+    "При target.Quantity>0 фильтр требует полного совпадения Origin/H/M; metadata target не меняется.",
+    "При target.Quantity==0 metadata target получает Origin/H/M выбранного source.",
+    "Если source не найден, исключение возникает до изменения metadata/Quantity.",
+    "Существующие source.Quantity--, target.Quantity++ и удаление исчерпанного source остаются прежними; новый UID не создаётся."
+  ],
+  "unchanged": [
+    "Enum values",
+    "Save format/readers/writers",
+    "RPC/receipt signatures and layouts",
+    "UID/ParentId",
+    "Ballistics"
+  ],
+  "migration_required": false,
+  "integration": {
+    "prerequisite": "В отдельном окне интеграции сравнить SHA активного source с input_sha256; при расхождении адресно перенести единственный diff, сохраняя актуальные изменения Root.",
+    "patch": "ammo-state.patch",
+    "apply_from": "/Users/vokinsilok/DevGame",
+    "command": "git apply work/s5-completion/ammo-state/ammo-state.patch",
+    "applied_now": false
+  },
+  "verification": "Только чтение исходника, создание изолированных before/proposed/patch и проверка целостности артефактов. Код игры, тесты, Unity, загрузки и сервисы не выполнялись."
+}

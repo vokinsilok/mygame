@@ -1,0 +1,53 @@
+{
+  "outer_donor": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/common-rate2-retake-staged/load-material-r4-v9-common-rate2-candidate40.py",
+    "sha256": "3d09396aea5bf9153026eb74a8452f2b715c90ad90d67707cf2ea7f145f662ef"
+  },
+  "guard_donor": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/common-rate2-retake-staged/guard-preliminary-v9-common-rate2-candidate40.py",
+    "sha256": "0273b69c68c028e2f440f7393fa8eac0fc5a5374e6f33e9349312385f41d03f4"
+  },
+  "outer_literal_changes": [
+    {
+      "before": "External V9 candidate40 JobQueue workers experiment",
+      "after": "External V10 candidate40 host-receipt clock experiment",
+      "count": 1
+    },
+    {
+      "before": "work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py",
+      "after": "work/s3-t3-load/capture-clock-v10-staged/load-clients-capture-clock-v10.py",
+      "count": 1
+    },
+    {
+      "before": "d481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73",
+      "after": "017c524be71d50f038144868e1480bb0e5f2557cf7986dc0514ab7f70a8880db",
+      "count": 1
+    },
+    {
+      "before": "material_worker_bounded_v9_candidate40",
+      "after": "material_capture_clock_v10_candidate40",
+      "count": 1
+    },
+    {
+      "before": "load-material-r4-v9-common-rate2-candidate40-started.once.json",
+      "after": "load-material-r4-v10-clock-common-rate2-candidate40-started.once.json",
+      "count": 1
+    },
+    {
+      "before": "perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment",
+      "after": "perimeter14-fifo-storage-v10-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock",
+      "count": 1
+    }
+  ],
+  "guard_old_line_sha256": "54063b42fc1b145cc5f717e98f84e9e8f36f51af19febf22992bab0a0f11d52c",
+  "guard_new_line_sha256": "cf69b5edd1e3316de5594f0d78d007d0cbc9dcc7c521a103c79275ba2d9d3c93",
+  "guard_added_pins": {
+    "work/s3-t3-load/capture-clock-v10-staged/load-clients-capture-clock-v10.py": "017c524be71d50f038144868e1480bb0e5f2557cf7986dc0514ab7f70a8880db",
+    "work/s3-t3-load/capture-clock-v10-staged/manifest.json": "4ffc63b29131c0dae256e615a0bd289a56f6bdcf0adbb96af04cb266adfee5aa",
+    "work/s3-t3-load/capture-clock-v10-staged/offline-result-r1.json": "891e95773af60dd40d1e7d5eff29af5e454d587cec59597764c6eaa81371169b",
+    "work/s3-t3-load/capture-clock-v10-staged/offline-capture-clock-regression.py": "bc6aa13c09a0282aeaea68b73dd750e83714f9ef587462fd76f6e8cb08934104",
+    "work/s3-t3-load/capture-clock-v10-retake-staged/load-material-r4-v10-clock-common-rate2-candidate40.py": "478f658b2ac7b3206b0ead11b3a30903136c9fd67b1a6d2efab13fd5cbf7f14f"
+  },
+  "outer_inverse_byte_exact": true,
+  "guard_inverse_byte_exact": true
+}

@@ -1,0 +1,67 @@
+--- a/warm8.py
++++ b/warm8.py
+@@ -71,11 +71,25 @@
+     return type(value) in (int, float) and math.isfinite(value)
+ 
+ 
+-def context(view, owner):
+-    require(view.get('self', {}).get('publicId') == owner, 'FRESH_VIEW_OWNER')
+-    nonce = view.get('self', {}).get('profile', {}).get('clientContext')
++def context(sample, actor):
++    require(sample.get('purpose') == PURPOSE and sample.get('run_id') == actor.route.values['run_id']
++            and sample.get('server_id') == actor.route.values['server'] and sample.get('protocol') == 204
++            and sample.get('owner_public_id') == actor.owner and sample.get('metrics_only') is False,
++            'FRESH_FULL_OWNER_SNAPSHOT')
++    wrapper = sample.get('owner_profile')
++    require(isinstance(wrapper, dict) and wrapper.get('loaded') is True
++            and wrapper.get('publicId') == actor.owner and isinstance(wrapper.get('data'), dict),
++            'VALIDATED_OWNER_PROFILE_NOT_READY')
++    profile = wrapper['data']
++    require(set(profile) == {'clientContext', 'callsign', 'biography', 'appearance', 'skin', 'hair'},
++            'VALIDATED_OWNER_PROFILE_SCHEMA')
++    nonce = profile.get('clientContext')
+     require(isinstance(nonce, str) and re.fullmatch(r'[0-9a-f]{32}', nonce)
+-            and uuid.UUID(hex=nonce).int != 0, 'OWNER_PROJECTION_CONTEXT')
++            and uuid.UUID(hex=nonce).int != 0
++            and wrapper.get('scope') == actor.route.values['server'] + ':' + nonce + ':' + actor.owner
++            and sample.get('owner_view', {}).get('navigation', {}).get('clientContext') == nonce
++            and actor.view.get('self', {}).get('publicId') == actor.owner
++            and profile.get('callsign') == actor.view['self'].get('callsign'), 'OWNER_PROJECTION_CONTEXT')
+     return nonce
+ 
+ 
+@@ -312,12 +326,13 @@
+                 self.check(provenance.core(a.view) == baseline and a.owner == linked['owner_public_id']
+                            and economy.money(a.view) == 10401, 'CURRENT_CORE_EQUALS_THIN8_FINAL_NO_REPAIR')
+                 self.check(provenance.quantity(a.view, linked['C2']['cloth_uid']) == 2, 'EXISTING_G5_CLOTH2_UID_ONLY')
+-                before_context = context(a.view, a.owner)
++                context_sample = await a.command({'kind': 'snapshot'}, 'C3-linked-thin-owner-context')
++                before_context = context(context_sample, a)
+                 await a.walk(economy.SURFACE_TRADER_BENCH, 'C3-existing-north-bench')
+                 await a.refresh('C3-before-reservation')
+-                self.check(provenance.core(a.view) == baseline and context(a.view, a.owner) == before_context,
++                before = await a.command({'kind': 'snapshot'}, 'C3-before-owner-NV')
++                self.check(provenance.core(a.view) == baseline and context(before, a) == before_context,
+                            'ORDINARY_MOVEMENT_CORE_PRESERVED')
+-                before = await a.command({'kind': 'snapshot'}, 'C3-before-owner-NV')
+                 before_ids = observed_ids(before)
+                 self.check(before.get('action_ends') == 0 and before.get('weapon_action') == -1, 'C3_PRE_TIMER_ZERO')
+                 c3 = self.operation(8, 'C3-interrupted-bandage')
+@@ -358,7 +373,7 @@
+                            and a.owner == linked['owner_public_id']
+                            and provenance.core(a.view) == baseline and provenance.quantity(a.view, linked['C2']['cloth_uid']) == 2,
+                            'WARM_SAME_OWNER_CORE_CLOTH_TIMER_ZERO')
+-                after_context = context(a.view, a.owner)
++                after_context = context(warm, a)
+                 self.check(after_context != before_context, 'FRESH_OWNER_PROJECTION_CLIENT_CONTEXT')
+                 same_world(world, world_identity(args, runtime, log))
+                 self.live()
+@@ -383,7 +398,7 @@
+                 final = await a.command({'kind': 'snapshot'}, 'C3-final-NV')
+                 self.check(provenance.core(a.view) == baseline and provenance.quantity(a.view, linked['C2']['cloth_uid']) == 2
+                            and final.get('action_ends') == 0 and final.get('last_action_operation') == c3
+-                           and final.get('last_action_result') == 2 and context(a.view, a.owner) == after_context,
++                           and final.get('last_action_result') == 2 and context(final, a) == after_context,
+                            'C3_EXACT_CORE_MONEY_MATERIAL_PRESERVED_AFTER_FRESH_REJECT')
+                 same_world(world, world_identity(args, runtime, log))
+                 native.write_private(evidence / 'native-final.json', {'core': provenance.core(a.view), 'owner_snapshot': final})

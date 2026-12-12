@@ -1,0 +1,20 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -610,7 +610,7 @@
+                 float length = delta.magnitude;
+                 if (length <= .00001f || round.Age > 2) { RemoveRoundAt(i); continue; }
+                 Vector3 direction = delta / length;
+-                bool wall = S4PhysicsScene(round.Space).Raycast(round.Position,direction,out RaycastHit hit,length,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
++                bool wall = RaycastS4Projectile(round,direction,length,out RaycastHit hit);
+                 Vector3 offset = round.Position - (mutantPosition + Vector3.up * .65f);
+                 float b = Vector3.Dot(offset, direction), c = offset.sqrMagnitude - .65f * .65f;
+                 float disc = b * b - c;
+@@ -623,7 +623,7 @@
+                 if (wall) { float energy=round.Velocity.sqrMagnitude/(round.Profile.AmmunitionProfile.ReferenceSpeed*round.Profile.AmmunitionProfile.ReferenceSpeed); if(HandleS4PopulationImpact(round,hit,energy)||HandlePlayerImpact(round,hit,direction,energy)){RemoveRoundAt(i);continue;} if(HandleWorldImpact(round,hit,direction,energy))continue; RemoveRoundAt(i); continue; }
+                 round.Position += delta;
+                 round.Velocity = round.Velocity * Mathf.Exp(-round.Profile.DragPerMetre * length) + Physics.gravity * dt;
+-                } catch(InvalidOperationException e) when(e.Message=="S2_COMBAT_QUEUE_FULL") { if(round.BlockedAt==0)round.BlockedAt=Time.realtimeSinceStartupAsDouble; if(Time.realtimeSinceStartupAsDouble-round.BlockedAt>5){CombatPersistenceFailed=true;return;} }
++                } catch(InvalidOperationException e) when(e.Message=="S2_COMBAT_QUEUE_FULL"||e.Message=="S4_BALLISTIC_QUERY_BUDGET"||e.Message=="S4_PHYSICS_RAY_RESULT_BUDGET") { if(round.BlockedAt==0)round.BlockedAt=Time.realtimeSinceStartupAsDouble; if(Time.realtimeSinceStartupAsDouble-round.BlockedAt>5){CombatPersistenceFailed=true;return;} }
+             }
+         }
+         bool AttackLineClear(PrototypeAvatar target)

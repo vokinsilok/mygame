@@ -1,0 +1,59 @@
+{
+  "status": "SOURCE_READY_FOR_INDEPENDENT_REVIEW",
+  "runtime_verified": false,
+  "active_changed": false,
+  "target": "tools/s3/load-clients.py",
+  "before_sha256": "0f864c17447c48a123c2272baa7971ea0aa70c6380ca41816950bc70bbfdc076",
+  "after_sha256": "b2925ea1360f2268fec5d7f742b36643b210c4dc8883cdf7602bef4e37392759",
+  "traffic_profile": "perimeter14-fifo-storage-v1",
+  "storage_ordinals": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    21,
+    32,
+    42
+  ],
+  "planned_coverage": {
+    "requested50_storage_roles": 14,
+    "smoke5_storage_roles": 5,
+    "all50_storage_claimed": false
+  },
+  "deadline_gate": "every_applicable_storage_role_completed_deposit_withdraw_return_before_measured_end; no_extension",
+  "validation": {
+    "AST_and_pure_control_flow_checks": 60,
+    "help_exit": 0,
+    "static_expanded_AABB_overlaps": 0,
+    "dynamic_transit_or_ground_native_verified": false
+  },
+  "not_verified": [
+    "actual5smoke",
+    "actual50active/30designated≥600sec",
+    "actual14role transactions in same600sec",
+    "new transit ground and dynamic bodies",
+    "strict auto-shop route",
+    "Windows",
+    "8h soak",
+    "durability/recovery"
+  ],
+  "files": {
+    "README.md": "3b2d5f972246ef98c064d818756bfd6c0e11233977310ae7563f96676dd21983",
+    "after/tools/s3/load-clients.py": "b2925ea1360f2268fec5d7f742b36643b210c4dc8883cdf7602bef4e37392759",
+    "before/tools/s3/load-clients.py": "0f864c17447c48a123c2272baa7971ea0aa70c6380ca41816950bc70bbfdc076",
+    "changes.patch": "2a33824aa4070ef6436e10f62c7352955c27906080c148aa286ae9b1e196acc9",
+    "check-geometry.py": "69c7f2931faf455b6286bb2110489e898525bf95295be222d4ece7c469ddd0d5",
+    "check.py": "4e74b1d0af32362beda664fd924d9caddcc2f160a7e0748b7d7e30fc9b3ba28b",
+    "help.txt": "90f518c39046cbe2cb9e6842a1763a428ff66079cfa3cff03190bd7af79d18ec",
+    "prepare.py": "60109d4e230f6ae890e8b3903d003bc2dba96fe8049471269e7df5ccdd98cf33",
+    "source-checks.json": "8ae7914a2dac2a4a2d60d3dbc4eaa973d1509cd50d89be4cecb24e88ff7095a8",
+    "traffic-policy.json": "45cb6519f432369b1ca708893956de2fa2c09344998da67906f5d82bde4e5395"
+  }
+}

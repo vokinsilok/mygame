@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var p=UnityEngine.Object.FindFirstObjectByType<DevGame.VisualSlice.RunPreview.RunSamplePreview>();p.RestoreBindPose();var reference=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(DevGame.VisualSlice.EditorTools.OwnerKolyaRunSample.Model).GetComponentsInChildren<UnityEngine.Transform>().ToDictionary(t=>t.name,t=>t);var actual=p.Actor.GetComponentsInChildren<UnityEngine.Transform>().Skip(1).ToArray();var maxPosition=actual.Max(t=>UnityEngine.Vector3.Distance(t.localPosition,reference[t.name].localPosition));var maxAngle=actual.Max(t=>UnityEngine.Quaternion.Angle(t.localRotation,reference[t.name].localRotation));System.IO.File.WriteAllText(DevGame.VisualSlice.EditorTools.OwnerKolyaRunSample.Output+\"/restore.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{maxPosition,maxAngle,animatorDisabled=!p.Actor.enabled},Newtonsoft.Json.Formatting.Indented));UnityEditor.EditorApplication.isPlaying=false;return new{maxPosition,maxAngle};\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "maxPosition": 0,
+        "maxAngle": 0
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

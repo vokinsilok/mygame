@@ -1,0 +1,54 @@
+{
+  "status": "ENGINEERING_DECISION_STAGED_ONLY_NO_ACTIVE_CODE_OR_DATA_CHANGE",
+  "scope": "WPN005 K1 canonical chamber and safe full legacy inventory migration; not all WPN001/004/005 content",
+  "decision": {
+    "characterFormat": 7,
+    "legacyCharacterFormatsRead": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "corpseFormat": 5,
+    "legacyCorpseFormatsRead": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "maximumInventoryGraphNodes": 128,
+    "why128": "A valid legacy graph has at most64nodes and at most64Rifles. Adding exactly one chamber node per legacy Rifle requires at most128nodes. No hidden node beyond validator cap; physical carry limits remain separate.",
+    "characterPayloadMaxBytesProposed": 65536,
+    "payloadBoundReviewRequired": true,
+    "newProtocolRequired": 206,
+    "oldDecoderRollbackForbidden": true
+  },
+  "invariants": [
+    "Decode/Validate read without migration side effects.",
+    "Explicit pure proposal copies state; keeps every old UID, all money/body/identity/progress and per-stack H/M/Origin; creates only deterministic chamber UID after collision checks.",
+    "Sum of round quantities and item mass unchanged; attached loaded magazine transfers exactly one round to the chamber; empty/absent magazine creates an empty chamber.",
+    "Canonical replay is unchanged; partial/mixed malformed states rejected.",
+    "Every writer and reader including corpse, storage, generic tree, merchant creation, tools, launcher profiles and client projection must support the new semantics before writes.",
+    "ReceiveTree normalises the incoming copy atomically; failure preserves source and receiver.",
+    "New character-format writes require canonical weapon trees; legacy loose/corpse trees remain readable until explicit transfer.",
+    "K1 reload/swap preserves live chamber and its H/M/Origin; fire consumes chamber then feeds at most one round from current magazine. No attached magazine is required to fire an already chambered round.",
+    "All manual actions select HeldFirearm UID, not first Rifle in inventory.",
+    "Starter/new vendor trees use the same canonical factory. Full canonical graph rejects additions atomically; no item deletion or delayed migration UI for a formerly valid full64 graph."
+  ],
+  "notYetImplemented": [
+    "Codec versions/limits and downstream readers",
+    "Canonical migration and all tree paths",
+    "K1 chamber fire/reload/manual actions and UI",
+    "Protocol206/coherent rollout",
+    "Old snapshot64/both legacy formats/receive/replay/UID+mass proofs"
+  ],
+  "sourcePins": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs": "4a46cac3c4e889cdd30f94f619a9172f782eb22c775a1fa92d629831fa86146c",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs": "579f3c7e7152ae5f7fbdab0e0458b5958d930ba210bc97725e03a819f2bfdf98",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs": "285ad13961615be2237af9b750122b4a3fa437c4c418a6832024d6dba0b808ad",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs": "685519b6a3fbffe13e2a5755dc25fae6497c41a6c23b2bd974fcb446d20ae89f"
+  }
+}

@@ -1,0 +1,110 @@
+--- before/load-clients-storage-wait-refresh-v4.py
++++ load-clients-storage-cleanup-parking-v5.py
+@@ -31,7 +31,7 @@
+ native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v4-head-wake-wait-refresh'
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v5-head-wake-wait-refresh-cleanup-parking'
+ TRAFFIC_LAYOUT_SHA256 = '44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64'
+ TRAFFIC_BOUNDS_SHA256 = 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9'
+ STORAGE_PERIMETER_POSES = {**{i: (-7.5 + i * 1.5, -3.0) for i in range(11)},
+@@ -151,6 +151,9 @@
+         self.initial_material = None
+         self.initial_material_quantity = None
+         self.final_snapshot = None
++        self.cleanup_started = self.cleanup_complete = False
++        self.cleanup_started_at = self.cleanup_completed_at = None
++        self.cleanup_snapshots = []
+         self.completed_commands = self.movement_metres = 0
+         self.started = False
+         self.rest_queue = rest_queue
+@@ -479,6 +482,8 @@
+             fee = number(quote.get('Fee'))
+             await self.request('bank-transfer', recipient=recipient, amount=1, token=quote['Token'])
+             self.fees += fee
++        if stop.is_set():
++            return
+         if (measured and self.storage_role
+                 and (self.storage_first_completed_at is None or turn % 16 == self.ordinal % 16)
+                 and self.initial_material and not self.storage_pending):
+@@ -560,6 +565,40 @@
+                 self.storage_cycles += 1
+                 self.storage_pending = False
+ 
++    async def park_after_cutoff(self):
++        self.cleanup_started, self.cleanup_started_at = True, time.monotonic()
++        await self.command('move', x=self.row['x'], z=self.row['z'], tolerance=.05, sprint=False, stance=2)
++        await self.command('wait', seconds=1)
++        prone = await self.command('snapshot')
++        prone_stance = prone.get('owner_aim_projection', {}).get('stance')
++        if type(prone_stance) is not int or prone_stance != 2:
++            raise ValueError('CLEANUP_PRONE_NOT_OBSERVED')
++        position = prone.get('current_position', {})
++        px, pz = number(position.get('x')), number(position.get('z'))
++        number(position.get('y'))
++        # Нулевая XZ-дельта по свежему snapshot, обычный stance0; скорость/физика прежние.
++        await self.command('move', x=px, z=pz, tolerance=.05, sprint=False, stance=0)
++        await self.command('wait', seconds=1)
++        for index in range(2):
++            if index:
++                await self.command('wait', seconds=1)
++            full = await self.command('snapshot')
++            stance = full.get('owner_aim_projection', {}).get('stance')
++            position = full.get('current_position', {})
++            if (type(stance) is not int or stance != 0
++                    or full.get('life') != 0 or full.get('sleeping') is not False
++                    or any(abs(number(position.get(axis)) - number(self.row.get(axis))) > .08
++                           for axis in ('x', 'y', 'z'))):
++                raise ValueError('CLEANUP_STANDING_CENTER_NOT_OBSERVED')
++            step = self.directory / f'step-{self.sequence:04}.json'
++            self.cleanup_snapshots.append({'path': str(step), 'sha256': hashlib.sha256(step.read_bytes()).hexdigest(),
++                'sequence': full['sequence'], 'unix_seconds': full['unix_seconds'],
++                'actual_position': dict(position), 'stance': stance})
++            # Только эти 2 проверенных proof сохраняются; обычная deque8 и aggregate caps прежние.
++            self.steps.remove(step)
++        self.final_snapshot = full
++        self.cleanup_complete, self.cleanup_completed_at = True, time.monotonic()
++
+     def summary(self, coverage_deadline=None):
+         return {'ordinal': self.ordinal, 'owner_public_id': self.owner, 'native_directory': str(self.directory),
+                 'commands': self.completed_commands, 'movement_metres': round(self.movement_metres, 3),
+@@ -579,6 +618,9 @@
+                     time.monotonic() - self.storage_wait_started if self.storage_wait_started is not None else 0), 3),
+                 'rest_phase': self.rest_phase, 'sleep_cycles': self.sleep_cycles,
+                 'sleep_seconds': round(self.sleep_seconds, 3), 'sleep_events': list(self.sleep_events),
++                'cleanup_started': self.cleanup_started, 'cleanup_complete': self.cleanup_complete,
++                'cleanup_started_monotonic': self.cleanup_started_at,
++                'cleanup_completed_monotonic': self.cleanup_completed_at, 'cleanup_snapshots': self.cleanup_snapshots,
+                 'failure': self.failure, 'cleanup': self.client.metrics}
+ 
+ 
+@@ -691,7 +733,7 @@
+     stages = []
+     stale_since = None
+     next_summary = started
+-    measured = False
++    measured = normal_cutoff = False
+     last_world = {}
+     activity_failure_attempted = activity_failure_written = False
+     activity_failure_error = None
+@@ -806,7 +848,10 @@
+                             waiter.cancel()
+                         await asyncio.gather(*waiters, return_exceptions=True)
+             await asyncio.sleep(.3)
+-            actor.final_snapshot = await actor.command('snapshot')
++            if normal_cutoff and failure is None:
++                await actor.park_after_cutoff()
++            else:
++                actor.final_snapshot = await actor.command('snapshot')
+             # Пока другие actor заканчивают атомарную команду, не просрочить immutable control.
+             while True:
+                 await actor.command('wait', seconds=15, timeout=20)
+@@ -1004,6 +1049,7 @@
+                    for actor in actors if actor.storage_role):
+             raise ValueError('STORAGE_ROLE_CYCLE_NOT_OBSERVED')
+         measured_end = time.monotonic()
++        normal_cutoff = True
+         stop.set()
+         drain_deadline = time.monotonic() + 120
+         while not all(actor.final_snapshot for actor in actors):

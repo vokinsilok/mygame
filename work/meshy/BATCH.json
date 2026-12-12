@@ -1,0 +1,607 @@
+{
+  "id": "TEST-INPUTS-v1",
+  "state": "authorized_initial_delivery",
+  "authorization": {
+    "dateMoscow": "2026-11-01",
+    "total": "После расхода 1000 заново запрашивать",
+    "perItem": "До 40 кредитов на предмет, включая текстуру",
+    "freeRetry": "Только UI-подтверждённый бесплатный повтор"
+  },
+  "batchCapCredits": 1000,
+  "assetCapsCredits": {
+    "crate": 40,
+    "backpack": 40
+  },
+  "maxGeometryVariantsPerAsset": 1,
+  "maxConcurrentOperations": 4,
+  "textureReserveCredits": 0,
+  "spentCredits": 700,
+  "reservedCredits": 70,
+  "operations": [
+    {
+      "operationId": "web-crate-v1-geometry-01",
+      "assetId": "crate",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "geometryQuotedCredits": 25,
+      "textureReserveCredits": 15,
+      "parameters": {
+        "model": "Meshy 7.1",
+        "mode": "high-detail",
+        "geometry": "Ultra 2K",
+        "texture": false,
+        "split": false,
+        "imageEnhancement": false,
+        "license": "Private"
+      },
+      "taskId": "01a19708-bb85-702e-9414-386ced7701b0",
+      "paidCreateAttempts": 1,
+      "spentCredits": 35,
+      "balanceBefore": 3100,
+      "balanceAfter": 3065,
+      "textureQuotedCredits": 10,
+      "textureParameters": {
+        "model": "Meshy 7",
+        "reference": "исходный PNG",
+        "pbr": true,
+        "resolution": "4K"
+      },
+      "textureTaskId": "01a19713-5afc-71f0-9265-85609bb9d243",
+      "ready": "assets-source/meshy/crate/v1/READY.json"
+    },
+    {
+      "operationId": "web-backpack-v1-geometry-01",
+      "assetId": "backpack",
+      "state": "texture_billed_export_pending",
+      "reservedCredits": 0,
+      "geometryQuotedCredits": 25,
+      "textureReserveCredits": 15,
+      "taskId": null,
+      "paidCreateAttempts": 1,
+      "spentCredits": 35,
+      "parameters": {
+        "model": "Meshy7.1",
+        "geometry": "Ultra2K",
+        "texture": false,
+        "imageEnhancement": false,
+        "split": false,
+        "license": "Private"
+      },
+      "balanceBefore": 3065,
+      "balanceAfter": 3030,
+      "textureQuotedCredits": 10,
+      "textureSubmissionEvidence": "После nativeAXclick CLIbalance3030: дополнительное списание10; taskID ещё не сверён. Не повторять texture."
+    },
+    {
+      "assetId": "medical_pouch",
+      "operationId": "api-medical_pouch-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19762-b737-759e-b2ff-fdd9ecd0ce05",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/medical_pouch/v1/READY.json"
+    },
+    {
+      "assetId": "combat_boots",
+      "operationId": "api-combat_boots-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19769-2b92-7281-9d89-3a38acaf9b84",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/combat_boots/v1/READY.json"
+    },
+    {
+      "assetId": "ratnik_trousers",
+      "operationId": "api-ratnik_trousers-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19774-0194-7625-82f2-4572b33bb3f6",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/ratnik_trousers/v1/READY.json"
+    },
+    {
+      "assetId": "ratnik_jacket",
+      "operationId": "api-ratnik_jacket-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19775-6eb7-7431-b8e6-8c8d081a85ba",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/ratnik_jacket/v1/READY.json"
+    },
+    {
+      "assetId": "ratnik_6b45",
+      "operationId": "api-ratnik_6b45-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19775-8776-71bf-a933-0ff4dd9f0ab0",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/ratnik_6b45/v1/READY.json"
+    },
+    {
+      "assetId": "ratnik_6b47",
+      "operationId": "api-ratnik_6b47-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19775-92ab-76ba-9c88-99f1d7e6e9da",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/ratnik_6b47/v1/READY.json"
+    },
+    {
+      "assetId": "pmk4",
+      "operationId": "api-pmk4-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a197f5-242d-727e-b1e5-8ac083aaf4b8",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/pmk4/v1/READY.json"
+    },
+    {
+      "assetId": "canister",
+      "operationId": "api-canister-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a197f5-53f7-75a8-9f34-c4d7e9946680",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/canister/v1/READY.json"
+    },
+    {
+      "assetId": "full_gloves",
+      "operationId": "api-full_gloves-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a197f5-7d9a-70eb-af23-89988c7ea35f",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/full_gloves/v1/READY.json"
+    },
+    {
+      "assetId": "wool_hat",
+      "operationId": "api-wool_hat-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a197f5-bf9b-7396-b393-5776f7af306d",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/wool_hat/v1/READY.json"
+    },
+    {
+      "assetId": "field_trousers",
+      "operationId": "api-field_trousers-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19830-21c6-74f6-b4ea-2efa7d2b6fae",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ]
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/field_trousers/v1/READY.json"
+    },
+    {
+      "assetId": "base_male",
+      "operationId": "api-base_male-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19841-39ee-7790-99f1-80dc6f93fb24",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ],
+        "pose_mode": "a-pose"
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/base_male/v1/READY.json"
+    },
+    {
+      "assetId": "base_female",
+      "operationId": "api-base_female-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19841-cbd1-7209-b274-c0556b4c99da",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ],
+        "pose_mode": "a-pose"
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/base_female/v1/READY.json"
+    },
+    {
+      "assetId": "fp_bare_arms",
+      "operationId": "api-fp_bare_arms-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19842-73d2-7770-bab7-bd7876adaf50",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ],
+        "pose_mode": "auto"
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/fp_bare_arms/v1/READY.json"
+    },
+    {
+      "assetId": "fp_arms",
+      "operationId": "api-fp_arms-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19842-983b-7599-bed8-4d75390d3411",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ],
+        "pose_mode": "auto"
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/fp_arms/v1/READY.json"
+    },
+    {
+      "assetId": "fp_female_bare_arms",
+      "operationId": "api-fp_female_bare_arms-v1-initial-01",
+      "state": "delivered",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a19842-c71a-756f-aa36-da6f03be5389",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ],
+        "pose_mode": "auto"
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "ready": "assets-source/meshy/fp_female_bare_arms/v1/READY.json"
+    },
+    {
+      "assetId": "pm",
+      "operationId": "api-pm-v1-initial-01",
+      "dateMoscow": "2026-11-03",
+      "state": "cloud_succeeded_pending_download",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a1a0cb-d5fb-7218-8b60-17dd2389bf20",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ],
+        "pose_mode": "auto"
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "cloudStatus": "SUCCEEDED",
+      "cloudProgress": 100
+    },
+    {
+      "assetId": "load_vest",
+      "operationId": "api-load_vest-v1-initial-01",
+      "dateMoscow": "2026-11-03",
+      "state": "accepted",
+      "reservedCredits": 35,
+      "spentCredits": 0,
+      "taskId": "01a1a0cb-ee4f-742f-aed8-1e117aa64c68",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ],
+        "pose_mode": "auto"
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "cloudStatus": "IN_PROGRESS",
+      "cloudProgress": 99
+    },
+    {
+      "assetId": "field_jacket",
+      "operationId": "api-field_jacket-v1-initial-01",
+      "dateMoscow": "2026-11-03",
+      "state": "accepted",
+      "reservedCredits": 35,
+      "spentCredits": 0,
+      "taskId": "01a1a0cc-03c5-70fa-b150-ecbb7144ddfa",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ],
+        "pose_mode": "auto"
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "cloudStatus": "IN_PROGRESS",
+      "cloudProgress": 99
+    },
+    {
+      "assetId": "pm_holster",
+      "operationId": "api-pm_holster-v1-initial-01",
+      "dateMoscow": "2026-11-03",
+      "state": "cloud_succeeded_pending_download",
+      "reservedCredits": 0,
+      "spentCredits": 35,
+      "taskId": "01a1a0cc-1048-7038-8aa6-d872e2ed033a",
+      "route": "official-cli-api",
+      "priceSource": "https://docs.meshy.ai/en/api/pricing",
+      "parameters": {
+        "ai_model": "meshy-7.1",
+        "geometry_resolution": "2k",
+        "should_texture": true,
+        "enable_pbr": true,
+        "texture_resolution": "4k",
+        "image_enhancement": false,
+        "target_formats": [
+          "glb",
+          "fbx"
+        ],
+        "pose_mode": "auto"
+      },
+      "freeRetryAvailableViaAPI": false,
+      "cliExit": 0,
+      "errorCode": null,
+      "cloudStatus": "SUCCEEDED",
+      "cloudProgress": 100
+    }
+  ],
+  "autoTopup": false,
+  "note": "Начать с существующего АК-74М и поставки 1–2 моделей, затем продолжить согласованную очередь. Assembled не генерировать.",
+  "perAssetCapCredits": 40,
+  "concurrencyNote": "Разрешённая main независимая очередь первоначальных задач; локальные записи/скачивания последовательно, резервы до каждого create."
+}

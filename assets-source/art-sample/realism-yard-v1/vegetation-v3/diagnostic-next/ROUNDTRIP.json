@@ -1,0 +1,57 @@
+{
+  "source": {
+    "vertices": 33690,
+    "polygons": 13956,
+    "triangles": 27732,
+    "materials": {
+      "TreeV3_Bark": 10300,
+      "TreeV3_Foliage": 17432
+    },
+    "uv0": "UVMap",
+    "bounds": [
+      [
+        -2.5981125831604004,
+        2.464416027069092
+      ],
+      [
+        -2.7437736988067627,
+        2.5781989097595215
+      ],
+      [
+        0.0,
+        8.861017227172852
+      ]
+    ],
+    "canonicalTrianglesSha256": "efc51af43db7d02cfdcee03d2111c82efa49a57bac432746aea77e6048c28ef2"
+  },
+  "packageFbx": {
+    "vertices": 33690,
+    "polygons": 13956,
+    "triangles": 27732,
+    "materials": {
+      "TreeV3_Bark": 10300,
+      "TreeV3_Foliage": 17432
+    },
+    "uv0": "UVMap",
+    "bounds": [
+      [
+        -2.5981125831604004,
+        2.464416027069092
+      ],
+      [
+        -2.7437732219696045,
+        2.578199625015259
+      ],
+      [
+        -2.5943947434825532e-08,
+        8.861017227172852
+      ]
+    ],
+    "canonicalTrianglesSha256": "0312235c5bbb32b0103d826c215274294e660aa27bede905759ac5e1a0cb5da7"
+  },
+  "canonicalTrianglesEqual": false,
+  "render": "roundtrip-production.png",
+  "note": "Из package FBX восстановлены source-материалы по точному имени. Это проверяет geometry/UV/submesh, не Unity shader.",
+  "numericComparison": "NUMERIC.json",
+  "canonicalHashNote": "Хеш округлённых world-позиций различается из-за FBX float roundoff на границе округления. Прямое сравнение индексов/UV/нормалей в NUMERIC.json доказывает сохранность; максимум по координатам 1,45 микрометра."
+}

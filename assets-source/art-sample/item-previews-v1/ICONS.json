@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "packId": "item-previews-v1",
+  "pathBase": "this-directory",
+  "templateEnum": "DevGame.S1.S1ItemTemplate",
+  "templateSource": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+  "imageFormat": {
+    "format": "PNG",
+    "width": 512,
+    "height": 512,
+    "channels": "RGBA",
+    "alpha": "straight",
+    "colorSpace": "sRGB"
+  },
+  "render": {
+    "application": "Blender 4.5.15 LTS",
+    "engine": "Cycles CPU",
+    "threads": 2,
+    "samples": 32,
+    "camera": "orthographic",
+    "background": "transparent",
+    "denoising": true
+  },
+  "entries": [
+    {
+      "itemType": "Food",
+      "templateId": 9,
+      "status": "ready_source_preview",
+      "png": "icons/Food.png",
+      "sha256": "7f28b0d6f4ec9255ee48b024c2fb7e9ba686b748c4d0456607eacd44bbe43446",
+      "quality": "existing_s2_low_detail_untextured",
+      "source": "apps/unity/DevGame/Assets/DevGame/S2/Content/Models/Food_LOD0.obj",
+      "runtimeImported": false,
+      "inGameVerified": false
+    },
+    {
+      "itemType": "Water",
+      "templateId": 10,
+      "status": "ready_source_preview",
+      "png": "icons/Water.png",
+      "sha256": "f7cd8c4754d1de4c893954920fffe95e5abdb805761c59154ea40c5a7597726c",
+      "quality": "existing_s2_low_detail_untextured",
+      "source": "apps/unity/DevGame/Assets/DevGame/S2/Content/Models/Water_LOD0.obj",
+      "runtimeImported": false,
+      "inGameVerified": false
+    },
+    {
+      "itemType": "Bandage",
+      "templateId": 11,
+      "status": "ready_source_preview",
+      "png": "icons/Bandage.png",
+      "sha256": "d9294eb9744f5d1a647da8c10c2787f93af10a85582ab41631f7588d9b0b5bc8",
+      "quality": "existing_s2_low_detail_untextured",
+      "source": "apps/unity/DevGame/Assets/DevGame/S2/Content/Models/Bandage_LOD0.obj",
+      "runtimeImported": false,
+      "inGameVerified": false
+    },
+    {
+      "itemType": "Medkit",
+      "templateId": 12,
+      "status": "ready_source_preview",
+      "png": "icons/Medkit.png",
+      "sha256": "eaf241b526e7dda2590bf05d660cbfb1762c7debda909d3a91b085c97bfa4727",
+      "quality": "existing_s2_low_detail_untextured",
+      "source": "apps/unity/DevGame/Assets/DevGame/S2/Content/Models/Medkit_LOD0.obj",
+      "runtimeImported": false,
+      "inGameVerified": false
+    },
+    {
+      "itemType": "RepairKit",
+      "templateId": 18,
+      "status": "ready_source_preview",
+      "png": "icons/RepairKit.png",
+      "sha256": "6316b20fbd6ebb29a412d7c88df7bf5c22e173f0efa2ecbe5198d0a0392b2408",
+      "quality": "existing_s2_low_detail_untextured",
+      "source": "apps/unity/DevGame/Assets/DevGame/S2/Content/Models/RepairKit_LOD0.obj",
+      "runtimeImported": false,
+      "inGameVerified": false
+    },
+    {
+      "itemType": "ArmorVest",
+      "templateId": 28,
+      "status": "ready_source_preview",
+      "png": "icons/ArmorVest.png",
+      "sha256": "347e8540e10f1222075a8596b3300d6df6f3f671a462a01047aa6aa9e16f88eb",
+      "quality": "existing_s2_low_detail_untextured",
+      "source": "apps/unity/DevGame/Assets/DevGame/S2/Content/Models/ArmorVest_LOD0.obj",
+      "runtimeImported": false,
+      "inGameVerified": false
+    },
+    {
+      "itemType": "Helmet",
+      "templateId": 29,
+      "status": "ready_source_preview",
+      "png": "icons/Helmet.png",
+      "sha256": "d12d2e48bb2223eea0990d1f074b22d7deded0266964c959be0362970b0c01db",
+      "quality": "existing_s2_low_detail_untextured",
+      "source": "apps/unity/DevGame/Assets/DevGame/S2/Content/Models/Helmet_LOD0.obj",
+      "runtimeImported": false,
+      "inGameVerified": false
+    },
+    {
+      "itemType": "M700",
+      "templateId": 30,
+      "status": "ready_source_preview",
+      "png": "icons/M700.png",
+      "sha256": "1d08e5b732849ebce6eedb0148eec712d437c5030fca7b37aa9d5ece598ced47",
+      "quality": "existing_v4_textured_weapon",
+      "source": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/realism-fp-v4.blend",
+      "runtimeImported": false,
+      "inGameVerified": false
+    },
+    {
+      "itemType": "Ammo308",
+      "templateId": 32,
+      "status": "missing_source",
+      "png": null,
+      "quality": "no_model_found_in_assigned_sources",
+      "reason": "Отдельной модели .308 нет в S2 Models/Generated и source v4 M700; рендер не подменён AI или новой геометрической заглушкой.",
+      "runtimeImported": false,
+      "inGameVerified": false
+    }
+  ],
+  "unlistedTemplates": "No fallback mapping: preserve explicit missing-preview state for every unlisted template."
+}

@@ -1,0 +1,176 @@
+{
+  "status": "PASS_STATIC_INSPECTION",
+  "files": {
+    "tools/s3/economic-route.py": {
+      "ast_parse": "PASS",
+      "before_sha256": "e299d11b7acc8bafdec5b5745dc07d363e7ba5a6a136d5ccd5d17b1064b48963",
+      "after_sha256": "6aabbb08673ef93f762d6ee7d3841890132d85ded7eb94f96ea96ce1a50c1d4f",
+      "assertions": {
+        "ordered_ast_equal": true,
+        "count": 115,
+        "ast_sha256": "5f1dde74d12d0ecefe50bdc6d93b8c7d77f2d389b7d03c2bf40d59096edd290f"
+      },
+      "business_calls": {
+        "ordered_ast_equal": true,
+        "count": 72,
+        "ast_sha256": "d1773252c234156bfe0782ae4849a6436d4dac8287544e434776cf91f78903b5"
+      },
+      "python_asserts_equal": true,
+      "non_navigation_network_commands": {
+        "ast_equal": true,
+        "count": 12,
+        "ast_sha256": "c879cf05fdd036170d73069167154baa5566ad28be5c9fafe577c618b1b67b91"
+      },
+      "cli_budgets_and_operation_namespace_equal": true
+    },
+    "tools/s3/provenance-route.py": {
+      "ast_parse": "PASS",
+      "before_sha256": "057f686008cacaae65a53ea3c91e0945ef15006bd330f123b2cf1f7fddee5fd4",
+      "after_sha256": "d6851f737e4f713c50f459ed62f1d3cbd209bc225368853c00ed0709d1758d77",
+      "assertions": {
+        "ordered_ast_equal": true,
+        "count": 38,
+        "ast_sha256": "e8c86842f09e28678a9513e70cdb10782d6f95639c4ce7892d8122b75ce537c5"
+      },
+      "business_calls": {
+        "ordered_ast_equal": true,
+        "count": 29,
+        "ast_sha256": "8f820089adc57514464f1f8fbe7a4b9b7f2bd747a294a0819e6e05133a1e5497"
+      },
+      "python_asserts_equal": true,
+      "non_navigation_network_commands": {
+        "ast_equal": true,
+        "count": 2,
+        "ast_sha256": "085cf5598b7974d0a0059da8b402580d141c077f110cde283ddeb7a1c3bd0362"
+      },
+      "cli_budgets_and_operation_namespace_equal": true
+    }
+  },
+  "route_endpoints": {
+    "SURFACE_FRONT_TRADER": {
+      "points": 7,
+      "start": [
+        0.5,
+        3.25
+      ],
+      "end": [
+        -1.5,
+        6
+      ]
+    },
+    "SURFACE_FRONT_REGISTRAR": {
+      "points": 10,
+      "start": [
+        0.5,
+        3.25
+      ],
+      "end": [
+        7.5,
+        9
+      ]
+    },
+    "SURFACE_REGISTRAR_STORAGE": {
+      "points": 9,
+      "start": [
+        7.5,
+        9
+      ],
+      "end": [
+        6,
+        6
+      ]
+    },
+    "SURFACE_STORAGE_FRONT": {
+      "points": 5,
+      "start": [
+        6,
+        6
+      ],
+      "end": [
+        0.5,
+        3.25
+      ]
+    },
+    "SURFACE_BENCH_FRONT": {
+      "points": 3,
+      "start": [
+        -2.5,
+        6.5
+      ],
+      "end": [
+        0.5,
+        3.25
+      ]
+    },
+    "SURFACE_TRADER_BENCH": {
+      "points": 4,
+      "start": [
+        -1.5,
+        6
+      ],
+      "end": [
+        -2.5,
+        6.5
+      ]
+    },
+    "SURFACE_SHARED_BENCH": {
+      "points": 9,
+      "start": [
+        -5.5,
+        5.5
+      ],
+      "end": [
+        -2.5,
+        6.5
+      ]
+    },
+    "SURFACE_FRONT_AUCTION": {
+      "points": 7,
+      "start": [
+        0.5,
+        3.25
+      ],
+      "end": [
+        8.5,
+        9
+      ]
+    },
+    "SURFACE_AUCTION_GUIDE": {
+      "points": 5,
+      "start": [
+        11.5,
+        9
+      ],
+      "end": [
+        8,
+        4
+      ]
+    }
+  },
+  "surface_tolerance": 0.15,
+  "virtual_room_tolerance": 0.45,
+  "readback_pins": [
+    {
+      "manifest": "work/s3-t3-economy/provenance-readback/build-manifest.json",
+      "sha256": "92693d1bd649f1fb4281c83e00f6d5e94a8aa91c388071a745f7116fbec0f600",
+      "source_count": 49,
+      "changed_qa_source_overlap": []
+    },
+    {
+      "manifest": "work/s3-t3-economy/provenance-readback/before-t3-r1-ord8-f1cb2df2c45e4a0db92d3e2bf484ae16/source-build-manifest.json",
+      "sha256": "92693d1bd649f1fb4281c83e00f6d5e94a8aa91c388071a745f7116fbec0f600",
+      "source_count": 49,
+      "changed_qa_source_overlap": []
+    }
+  ],
+  "scene_sha256_unchanged": {
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52"
+  },
+  "runner_imported": false,
+  "runtime_runs": 0,
+  "db_connections": 0,
+  "test_suites": 0,
+  "t3_go": false
+}

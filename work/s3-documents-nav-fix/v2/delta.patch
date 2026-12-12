@@ -1,0 +1,80 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+@@ -218,7 +218,7 @@
+                 string error=S(incoming,"error");if(error.Length>0){ClearServiceQuote();ClearDataEditConfirmation();LastMessage=HumanError(error);if(completed!=null&&(completed.Action=="bank-transfer"||completed.Action=="shop-buy"||completed.Action=="shop-sell")){transferQuote=null;tradeQuote=null;}}
+                 else
+                 {
+-                    string message=S(incoming,"message");if(message.Length>0)LastMessage=HumanError(message);
++                    string message=S(incoming,"message");if(message.Length>0)LastMessage=B(V(V(incoming,"detail"),"documents"),"receivedByClient")?"Документы переданы":HumanError(message);
+                     var detail=V(incoming,"detail") as JObject;
+                     if(completed?.Action=="admin-reveal")anonymousAuthor=detail?["anonymous_author"] as JObject;
+                     if(completed?.Action=="service-quote")ReceiveServiceQuote(detail?["service"] as JObject);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -73,6 +73,52 @@
+             s3Ready=true;
+             await RecoverS3EventReservations();
+         }
++#if DEVELOPMENT_BUILD || UNITY_EDITOR
++        const string S3WrongWorldPurpose="devgame-s3-qa-v1",S3WrongWorldMarker="s3-wrong-world-view-v1",S3WrongWorldDefaultServer="75e6925e-44e7-4786-9a25-6cb21ff6f904";
++        static readonly object s3WrongWorldTraceGate=new object();
++        static readonly Dictionary<string,double> s3WrongWorldTraceLast=new Dictionary<string,double>(StringComparer.Ordinal);
++        static int s3WrongWorldTraceSequence;
++        static string S3WrongWorldEnv(string key)=>Environment.GetEnvironmentVariable(key)??"";
++        // Readonly QA-наблюдение только уже отвергнутого namespace; не меняет response/authority.
++        void ObserveS3WrongWorldProbe(Session session,JObject request)
++        {
++            try
++            {
++                if(!Debug.isDebugBuild||S3WrongWorldEnv("DEVGAME_SYNTHETIC_TEST")!="1"||S3WrongWorldEnv("DEVGAME_S3_QA_WRONG_WORLD_TRACE")!="1"||
++                    S3WrongWorldEnv("DEVGAME_S3_QA_PURPOSE")!=S3WrongWorldPurpose||S3WrongWorldEnv("DEVGAME_S3_QA_RUN_NAME")!="t3-r1"||
++                    S3WrongWorldEnv("DOTNET_ENVIRONMENT")!="Development"||Array.IndexOf(Environment.GetCommandLineArgs(),"--s1-server")<0||
++                    !CurrentS3Admission(session)||game.Network.NetworkConfig.ProtocolVersion!=204)return;
++                string common=S3WrongWorldEnv("DEVGAME_COMMON_URL");
++                if(common!="http://host.docker.internal:5280"&&common!="http://127.0.0.1:5280")return;
++                string run=S3WrongWorldEnv("DEVGAME_S3_QA_RUN_ID"),expected=worldId.ToString("D"),supplied=(string)request["server"];
++                if(!System.Text.RegularExpressions.Regex.IsMatch(run,"^[0-9a-f]{32}$")||run==new string('0',32)||
++                    worldId==Guid.Empty||expected==S3WrongWorldDefaultServer||serverId!=expected||S3WrongWorldEnv("DEVGAME_S3_QA_SERVER_ID")!=expected||
++                    S3WrongWorldEnv("DEVGAME_WORLD_ID")!=expected||S3WrongWorldEnv("DEVGAME_SERVER_ID")!=expected)return;
++                string foreign=S3WrongWorldEnv("DEVGAME_S3_QA_FOREIGN_SERVER_ID");
++                if(!Guid.TryParseExact(foreign,"D",out var foreignId)||foreignId==Guid.Empty||foreignId==worldId||
++                    foreignId.ToString("D")!=foreign||foreign==S3WrongWorldDefaultServer||supplied!=foreign)return;
++                var args=request["args"] as JObject;
++                if(request.Count!=4||(string)request["action"]!="view"||args==null||args.Count!=2||
++                    args["qaNamespaceProbe"]?.Type!=JTokenType.String||(string)args["qaNamespaceProbe"]!=S3WrongWorldMarker||
++                    args["qaRunId"]?.Type!=JTokenType.String||(string)args["qaRunId"]!=run||
++                    !Guid.TryParseExact((string)request["operation"],"D",out var operation)||operation==Guid.Empty||
++                    operation.ToString("D")!=(string)request["operation"])return;
++                string actorHash=S3Hash("s3-qa-wrong-world-actor-v1:"+run+":"+expected+":"+session.Character.ToString("D"));
++                double real=Time.realtimeSinceStartupAsDouble;
++                lock(s3WrongWorldTraceGate)
++                {
++                    if(s3WrongWorldTraceSequence>=32||s3WrongWorldTraceLast.TryGetValue(actorHash,out double last)&&real-last<1)return;
++                    s3WrongWorldTraceLast[actorHash]=real;
++                    var row=new JObject{["purpose"]=S3WrongWorldPurpose,["run_id"]=run,["profile"]=S1Game.Version,["protocol"]=204,
++                        ["sequence"]=++s3WrongWorldTraceSequence,["unix_ms"]=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
++                        ["operation"]=operation.ToString("D"),["actor_hash"]=actorHash,["expected_world_hash"]=S3Hash("s3-qa-world-v1:"+expected),
++                        ["supplied_world_hash"]=S3Hash("s3-qa-world-v1:"+supplied),["code"]="namespace_rejected"};
++                    Debug.Log("S3_QA_NAMESPACE_TRACE "+row.ToString(Formatting.None));
++                }
++            }
++            catch(Exception){ } // Диагностика не заменяет прежний silent return ни при какой ошибке.
++        }
++#endif
+         void InstallS3Messages()
+         {
+             InstallS3DocumentAcknowledgements();
+@@ -81,7 +127,12 @@
+                 if(reader.Length-reader.Position>32768||Time.realtimeSinceStartupAsDouble<session.NextIntent)return;
+                 session.NextIntent=Time.realtimeSinceStartupAsDouble+.15;
+                 try{reader.ReadValueSafe(out string json);if(json==null||json.Length>12000)return;var request=JObject.Parse(json);
+-                    if((string)request["server"]!=serverId||!Guid.TryParse((string)request["operation"],out var operation)||operation==Guid.Empty)return;
++                    if((string)request["server"]!=serverId||!Guid.TryParse((string)request["operation"],out var operation)||operation==Guid.Empty){
++#if DEVELOPMENT_BUILD || UNITY_EDITOR
++                        if((string)request["server"]!=serverId)ObserveS3WrongWorldProbe(session,request);
++#endif
++                        return;
++                    }
+                     if(s3Queued>=64){SendS3(session,new JObject{["operation"]=operation.ToString("D"),["error"]="Мир занят. Повторите действие"});return;}
+                     s3Queued++;_ = RunS3Request(session,operation,request);
+                 }catch(Exception){SendS3(session,new JObject{["error"]="Недопустимая команда"});}

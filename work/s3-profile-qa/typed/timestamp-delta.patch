@@ -1,0 +1,137 @@
+--- initial-v1/run.py
++++ run.py
+@@ -4,6 +4,7 @@
+ import hashlib
+ import importlib.util
+ import json
++import math
+ import os
+ from pathlib import Path
+ import re
+@@ -21,11 +22,13 @@
+ PURPOSE = 'devgame-s3-qa-v1'
+ PHASES = ('before', 'nonempty', 'unchanged', 'clear')
+ EXPECTED = 'Проверка профиля S3 R8'
++READ_CONTRACT = 'actor1-four-readonly-phases-v2-initial-time'
+ LIMIT = 1024 * 1024
+ IDENTITY_KEYS = {'Callsign', 'Biography', 'ServerCode', 'Appearance', 'SkinTone', 'Hair',
+                  'LastCallsignChangeUnixSeconds', 'LastAppearanceChangeUnixSeconds'}
+ ITEM_KEYS = {'Id', 'Template', 'Quantity', 'ParentId', 'Slot', 'H', 'M', 'ChargeSeconds',
+              'WaterMl', 'BoltState', 'ChamberState', 'Contaminated', 'Origin'}
++TIME_KEYS = ('LastCallsignChangeUnixSeconds', 'LastAppearanceChangeUnixSeconds')
+ 
+ 
+ class Rejected(ValueError):
+@@ -103,7 +106,7 @@
+ def freeze_guard():
+     freeze_path = HERE / 'freeze.json'
+     frozen = read_json(freeze_path, maximum=262144)
+-    need(frozen.get('purpose') == PURPOSE and frozen.get('profile') == 'actor1-four-readonly-phases-v1',
++    need(frozen.get('purpose') == PURPOSE and frozen.get('profile') == READ_CONTRACT,
+          'SOURCE_FREEZE_REQUIRED')
+     for group in ('sources', 'binaries', 'production_read_decoders'):
+         entries = frozen.get(group)
+@@ -167,7 +170,8 @@
+          and type(value.get('format')) is int and 1 <= value['format'] <= 6, 'TYPED_STATE_SCHEMA_REJECTED')
+     profile, items = value.get('profile'), value.get('items')
+     need(isinstance(profile, dict) and set(profile) == IDENTITY_KEYS
+-         and all(isinstance(profile[k], str) for k in ('Callsign', 'Biography', 'ServerCode')),
++         and all(isinstance(profile[k], str) for k in ('Callsign', 'Biography', 'ServerCode'))
++         and all(type(profile[k]) is int and profile[k] >= 0 for k in TIME_KEYS),
+          'IDENTITY_SCHEMA_REJECTED')
+     need(isinstance(items, list) and len(items) <= 64, 'TYPED_ITEM_LIMIT')
+     seen = set()
+@@ -183,6 +187,7 @@
+ def previous_phases(series, phase, freeze_sha, values, actor):
+     before = None
+     before_sha = None
++    history = {}
+     for previous in PHASES[:PHASES.index(phase)]:
+         folder = series / previous
+         private_dir(folder)
+@@ -190,13 +195,23 @@
+         snapshot = snapshot_guard(read_json(folder / 'snapshot.json', private=True), values, actor)
+         current_sha = sha(folder / 'snapshot.json')
+         need(summary.get('phase') == previous and summary.get('passed') is True
+-             and summary.get('source_freeze_sha256') == freeze_sha and summary.get('snapshot_sha256') == current_sha,
++             and summary.get('read_contract') == READ_CONTRACT
++             and summary.get('source_freeze_sha256') == freeze_sha and summary.get('snapshot_sha256') == current_sha
++             and valid_read_window(summary.get('read_started_unix'), summary.get('read_completed_unix'))
++             and type(summary.get('read_elapsed_monotonic_seconds')) in (int, float)
++             and math.isfinite(summary['read_elapsed_monotonic_seconds']) and summary['read_elapsed_monotonic_seconds'] >= 0,
+              'PREVIOUS_IMMUTABLE_PHASE_NOT_VERIFIED')
++        history[previous] = {'summary': summary, 'snapshot': snapshot}
+         if previous == 'before':
+             before, before_sha = snapshot, current_sha
+         else:
+             need(summary.get('before_snapshot_sha256') == before_sha, 'BASELINE_CHAIN_CHANGED')
+-    return before, before_sha
++    return before, before_sha, history
++
++
++def valid_read_window(start, completed):
++    return (type(start) in (int, float) and type(completed) in (int, float)
++            and math.isfinite(start) and math.isfinite(completed) and 0 < start <= completed)
+ 
+ 
+ def helper_env(values, actor):
+@@ -252,20 +267,38 @@
+         private_dir(series, create=True)
+     else:
+         private_dir(series)
+-    before, before_sha = previous_phases(series, args.phase, freeze_sha, values, actor)
++    before, before_sha, history = previous_phases(series, args.phase, freeze_sha, values, actor)
+     folder = series / args.phase
+     private_dir(folder, create=True)  # CreateNew: существующую фазу не изменяем.
+     write_private(folder / 'binding.json', dict(provenance, purpose=PURPOSE, run_id=values['run_id'],
+         server_id=values['server'], actor_ordinal=1, actor=actor['account_id'], source_freeze_sha256=freeze_sha))
+     started, failure, checks, snapshot = time.monotonic(), None, {}, None
++    read_started_unix, read_completed_unix, read_elapsed = time.time(), None, None
++    timestamp_rule = None
+     try:
+         snapshot = execute_read(folder, host, values, actor)
++        read_completed_unix, read_elapsed = time.time(), time.monotonic() - started
++        need(valid_read_window(read_started_unix, read_completed_unix), 'READONLY_UTC_WINDOW_INVALID')
+         checks['production_readonly_decoder_binding'] = True
+         if args.phase != 'before':
+             checks.update({key + '_exact_before': snapshot[key] == before[key]
+                            for key in ('body', 'publicId', 'money', 'xp', 'items')})
+-            checks['identity_except_biography_exact_before'] = ({k: v for k, v in snapshot['profile'].items() if k != 'Biography'}
+-                == {k: v for k, v in before['profile'].items() if k != 'Biography'})
++            checks['identity_except_biography_and_timestamps_exact_before'] = ({k: v for k, v in snapshot['profile'].items() if k not in ('Biography', *TIME_KEYS)}
++                == {k: v for k, v in before['profile'].items() if k not in ('Biography', *TIME_KEYS)})
++            initial = all(before['profile'][key] == 0 for key in TIME_KEYS)
++            if args.phase == 'nonempty' and initial:
++                # Production S2Identity.ProposeIdentityChange: first Save ставит ОБА
++                # поля одним now (Unix seconds), даже при одном biography-only изменении.
++                low = math.floor(history['before']['summary']['read_completed_unix'])
++                high = math.floor(read_completed_unix)
++                first, second = (snapshot['profile'][key] for key in TIME_KEYS)
++                checks['initial_timestamps_equal_positive_in_observed_window'] = (first == second and first > 0 and low <= first <= high)
++                timestamp_rule = {'kind': 'initial_zero_to_equal_positive', 'lower_inclusive': low, 'upper_inclusive': high}
++            else:
++                accepted = before['profile'] if args.phase == 'nonempty' else history['nonempty']['snapshot']['profile']
++                checks['timestamps_exact_' + ('before' if args.phase == 'nonempty' else 'accepted_nonempty')] = all(
++                    snapshot['profile'][key] == accepted[key] for key in TIME_KEYS)
++                timestamp_rule = {'kind': 'exact_before' if args.phase == 'nonempty' else 'exact_accepted_nonempty'}
+             checks['biography_expected_phase_value'] = snapshot['profile']['Biography'] == ('' if args.phase == 'clear' else EXPECTED)
+             need(all(checks.values()), 'PROFILE_STATE_ASSERTION_FAILED')
+         need(freeze_guard()[1] == freeze_sha, 'SOURCE_FREEZE_CHANGED_DURING_READ')
+@@ -273,12 +306,16 @@
+         failure = 'READONLY_WRAPPER_INTERRUPTED'
+     except Exception as error:
+         failure = str(error) if isinstance(error, Rejected) else 'READONLY_WRAPPER_FAILED'
++    if read_completed_unix is None:
++        read_completed_unix, read_elapsed = time.time(), time.monotonic() - started
+     snapshot_path = folder / 'snapshot.json'
+     initial_biography = (before if before is not None else snapshot)['profile']['Biography'] if (before is not None or snapshot is not None) else None
+-    summary = {'purpose': PURPOSE, 'phase': args.phase, 'actor_ordinal': 1, 'passed': failure is None,
++    summary = {'purpose': PURPOSE, 'read_contract': READ_CONTRACT, 'phase': args.phase, 'actor_ordinal': 1, 'passed': failure is None,
+         'failure': failure, 'checks': checks, 'source_freeze_sha256': freeze_sha,
+         'snapshot_sha256': sha(snapshot_path) if snapshot_path.exists() else None,
+         'before_snapshot_sha256': before_sha, 'elapsed_seconds': round(time.monotonic() - started, 3),
++        'read_started_unix': read_started_unix, 'read_completed_unix': read_completed_unix,
++        'read_elapsed_monotonic_seconds': read_elapsed, 'timestamp_rule': timestamp_rule,
+         'initial_biography_assumed_empty': False,
+         'initial_biography_sha256': hashlib.sha256(initial_biography.encode('utf-8')).hexdigest() if initial_biography is not None else None,
+         'biography_changed_from_before': (snapshot['profile']['Biography'] != initial_biography) if snapshot is not None and initial_biography is not None else None,

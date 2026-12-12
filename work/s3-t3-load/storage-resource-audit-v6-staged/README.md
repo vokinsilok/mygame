@@ -1,0 +1,13 @@
+# Resource audit V6 — source-only
+
+`load-clients-storage-resource-audit-v6.py` SHA256 `ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b` — sibling V5 `096ee91a…`. execution_ready=false; actual39 source/build/GA/runtime/outer/once/baseline pins NULL. Старые V5/V4/active driver, SDK/Unity и данные не изменены; запусков здесь нет.
+
+RSS: перед прежним WORLD_RSS_CAP требуется finite working_set_bytes>0, иначе WORLD_RSS_UNAVAILABLE. Прежние max-world default4096MiB и остальные caps/CLI bounds сохранены. Root39 VmRSS fallback должен дать actual positive observation; само наличие поля/нулевой counter не PASS.
+
+Единственная business instrumentation: существующий Use await возвращает use_ack, без изменения payload или числа команд. До Hands/Use сохраняются authoritative выбранные quantity и (Water10) native charge как WaterMl: только finite positive integral, затем min(250,preWaterMl). Это НЕ typed ChargeSeconds. После наблюдённого эффекта И успешного существующего V4 snapshot обновляется supply_use_acks[UID]: Template, confirmedUseCount, expected_food_units(+1 Food9), expected_water_ml(+portion Water10), first_preQuantity, optional first_preWaterMl, last_confirmed_operation из UseACK.last_action_operation. last_supply_uid меняется только тогда же. Metric≥60/noUse/noEffect/failure counter не добавляют. Исходный item dict не меняется.
+
+Это DERIVED aggregate ACK+effect, не actual postUseinventory/ledger/durable proof. Root сопоставляет typed WaterMl/quantity/UID set/Hands и все прочие поля с новым RO after8h; итоговое употребление/отсутствие потерь доказывается отдельно. Никаких event lists/full response/tokens/новых identity payloads. Dictionary ограничен использованными UID и прежним command4096; в заявленном sealed44 profile/rest8h новых shop UID нет (exhausted supply по-прежнему FAIL). Старый non-rest fallback не менялся, новых shop/refill/grant вызовов нет.
+
+Production S2Rules SHA93c50a05…: WaterPortionMl250/line10, consume1/line66, DrinkS2/line179; exacthash должен входить в final39 fullsourcepin. V6 честный profile `perimeter14-fifo-storage-v6-head-wake-wait-refresh-cleanup-parking-resource-audit`. FIFO/roles/moves/parking/rest/cadence15/120drain/4096/24060028800/latecredit0/timeouts прежние.
+
+Source-checks: inverse7блоков восстанавливает весь V5 byte-exact; все await command/request calls(payload/order), ServiceQueue/command/cycle/storage/parking/rest/worker отдельно равны. Только saved-file text/hash checks; AST/import/CLI/tests/build/SQL/runtime не выполнялись. Root: same-review source → actual39 fullsource/build/GA/RSS+outer+freshbaseline bindings → один согласованный5retest с parking/audit, затем отдельные50/8h после acceptance. Этот пакет не выдаёт runtime/T3 PASS.

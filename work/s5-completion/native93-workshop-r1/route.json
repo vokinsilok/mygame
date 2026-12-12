@@ -1,0 +1,115 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v93_workshop_coplanar_geometry_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "timeout": 30,
+      "choice": 0
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "timeout": 20,
+      "menu": "close"
+    },
+    {
+      "id": "repairBound",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 30,
+        "weapon_bolt": 1,
+        "weapon_chamber": 3,
+        "workshop_wall_repair_count": 10,
+        "workshop_lights.0.shadow_bias": 0.025,
+        "workshop_lights.1.shadow_bias": 0.03,
+        "workshop_scene": "ZoneWorld_S4",
+        "game_root_scene": "DontDestroyOnLoad"
+      }
+    },
+    {
+      "id": "stepBack",
+      "kind": "move",
+      "timeout": 10,
+      "x": -0.6064739,
+      "z": 8.662212,
+      "tolerance": 0.08
+    },
+    {
+      "id": "faceFront",
+      "kind": "move",
+      "timeout": 10,
+      "x": -0.6064739,
+      "z": 8.162212,
+      "tolerance": 0.08
+    },
+    {
+      "id": "settleFront",
+      "kind": "wait",
+      "timeout": 20,
+      "seconds": 0.3
+    },
+    {
+      "id": "frontState",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 30,
+        "weapon_bolt": 1,
+        "weapon_chamber": 3,
+        "workshop_wall_repair_count": 10,
+        "workshop_lights.0.shadow_bias": 0.025,
+        "workshop_lights.1.shadow_bias": 0.03,
+        "workshop_scene": "ZoneWorld_S4",
+        "game_root_scene": "DontDestroyOnLoad"
+      }
+    },
+    {
+      "id": "front",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "faceRight",
+      "kind": "move",
+      "timeout": 10,
+      "x": -0.10647390000000001,
+      "z": 8.162212,
+      "tolerance": 0.08
+    },
+    {
+      "id": "settleRight",
+      "kind": "wait",
+      "timeout": 20,
+      "seconds": 0.3
+    },
+    {
+      "id": "right",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 30,
+        "weapon_bolt": 1,
+        "weapon_chamber": 3,
+        "workshop_wall_repair_count": 10,
+        "workshop_lights.0.shadow_bias": 0.025,
+        "workshop_lights.1.shadow_bias": 0.03,
+        "workshop_scene": "ZoneWorld_S4",
+        "game_root_scene": "DontDestroyOnLoad"
+      }
+    }
+  ]
+}

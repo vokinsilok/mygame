@@ -1,0 +1,38 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "read_contract": "actor1-four-readonly-phases-v2-initial-time",
+  "phase": "nonempty",
+  "actor_ordinal": 1,
+  "passed": true,
+  "failure": null,
+  "checks": {
+    "production_readonly_decoder_binding": true,
+    "body_exact_before": true,
+    "publicId_exact_before": true,
+    "money_exact_before": true,
+    "xp_exact_before": true,
+    "items_exact_before": true,
+    "identity_except_biography_and_timestamps_exact_before": true,
+    "initial_timestamps_equal_positive_in_observed_window": true,
+    "biography_expected_phase_value": true
+  },
+  "source_freeze_sha256": "9f175de8b4b7ac331f105504b25c1f787aba188e18c905d93171970ecbe7b9ff",
+  "snapshot_sha256": "585020b91bd9bba871e0c4efa4f9d5e43d0632938f2c59158ccfc1fc8c136147",
+  "before_snapshot_sha256": "397d6ec8a51e836d8a15c91fca41b1287c733687480058fd8ee8635615801260",
+  "elapsed_seconds": 0.237,
+  "read_started_unix": 1793415162.185399,
+  "read_completed_unix": 1793415162.418095,
+  "read_elapsed_monotonic_seconds": 0.23269616602919996,
+  "timestamp_rule": {
+    "kind": "initial_zero_to_equal_positive",
+    "lower_inclusive": 1793412314,
+    "upper_inclusive": 1793415162
+  },
+  "initial_biography_assumed_empty": false,
+  "initial_biography_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "biography_changed_from_before": true,
+  "profile_write_or_gui_action_verified": false,
+  "wrapper_database_writes": false,
+  "helper_readonly_execution_requested": true,
+  "full_t3_verified": false
+}

@@ -1,0 +1,51 @@
+# S2 — durable readback нагрузки
+
+Статус 30.10.2026: новый source-пакет `tests/s2/LoadReadback/{LoadReadback.csproj,Program.cs}` и `tools/s2/load-readback.py` написан; сборки, native, сервисы и PostgreSQL runtime этим исполнителем не вызывались. Существующий ScenarioFixture source/DLL, boundary runtime и load helpers не изменены. Нужны независимое review и отдельная сборка **только нового LoadReadback** координатором.
+
+Цель — после настоящего load-metrics10×300с проверить durable состояние именно десяти новых accounts этого прогона. Attempts/движение/elapsed не выдаются за успешные операции: игровые результаты считаются только по production operation receipts и проверяются против actual Format4 snapshot. Это дополнительная проверка целостности, а непрерывность300с/CPU/network/отсутствие runtime errors подтверждает отдельный [load маршрут](S2-LOAD.md).
+
+## CLI и привязка
+
+```text
+python3 tools/s2/load-readback.py --run completion-20261030-r1 --load-private <absolute-QA-run/load-metrics-YYYYMMDD-HHMMSS-random> --readback-dll <absolute-built-LoadReadback.dll>
+```
+
+`--load-private` указывает на корень закрытого evidence каталога load-metrics, содержащего `worker-config.json`, `helper-summary.json`, `public-summary.json` и `clients/client-00.json`…`client-09.json`. Это не произвольная папка старых аккаунтов. Обёртка требует прямого родителя текущего `work/s2-isolated/<run>`, exact pattern имени,0700 каталоги,0600 файлы/одну hardlink/владельца текущего пользователя/отсутствие symlink и ровно десять credentials. Конфигурация обязана содержать profile2, count10, target300/helper340 и точный current QA serverId. Наличие завершённых helper/public summaries и подтверждённый lease cleanup обязательны.
+
+До login проходит existing own-key common preflight на5180. Каждый strict credential используется только для normal login → readonly `sessions/current` → logout. Ответ должен связать account с тем же serverId, generation1/state stopped; в `sessions/issue`, native admission, CREATE/seed/reset/heal/refill wrapper не обращается. Требуются десять разных accountId и login. В отличие от SQL части, эти разрешённые обычные login/logout краткоживуще меняют только common access tokens; logout подтверждается для каждого.
+
+В новый каталог `load-readback-<random>`0700 сохраняется `accounts.json`0600 с ordinal/accountId/login и QA purpose/run/server. C# получает только путь к этому private input, не credentials или значения соединений в argv. Raw IDs/логины/ключи/пароли не печатаются. Freshness accounts подтверждается связным load worker source (reuse=false), private evidence binding, generation1 и одним production STARTER_ISSUED version1, а не несуществующим created_at.
+
+## Readonly SQL и типизированное состояние
+
+В обеих отдельных QA БД проверяются точные database/user `s2qa_<runId>_common/world`, loopbackPG55432 и прежний `devgame_s2_qa.isolation`: purpose/run/server/kind/current_database/current_user. Применяется startup `default_transaction_read_only=on`, далее две `REPEATABLE READ` транзакции. SELECT `current_setting` обязан вернуть readonly=on/isolation=repeatable read. Ручной SQL ограничен **SELECT**; store migrations/Commit/UPDATE/INSERT/DELETE не вызываются. Две БД имеют собственные согласованные snapshots, общей межбазовой транзакции не заявлено.
+
+Канонические SELECT соответствуют `PostgreSqlCharacterStore.LoadAsync` (`devgame_world.characters`), operation journal (`devgame_world.operations`) и `ReadEntityAsync` (`devgame_world.entities`); common account/lease schema читается из `apps/common-server/schema.sql`. Запросы фильтруются exact serverId + известными десятью accountId; другие characters не сканируются. Из общих entities всегда читаются deterministic harvest source0/1, а также каждый stock dependency, реально упомянутый в их Gather/clock receipts. Exact allowlist: source0..4 и NPC stock только для S1ItemTemplate с публичной положительной S2SupplyCatalog.Price; UUID выводятся тем же production DeterministicId(server,"s2-source-i"/"s2-trader-"+type). Произвольные entities не читаются и не принимаются. Query limits —5000 операций на account,90с C# cancellation budget; wrapper ограничивает child95с. Неизвестный/неполный результат не проходит.
+
+Каждый snapshot обязан иметь stored format4/current Format4, пройти actual `ExpeditionState.Decode/Validate`, сохранить account identity, Conscious/full body HP/Health100/Blood5000/bleeding0/Money500/Ammo60/loaded30, без активного Craft/сна/переломов/болезни. Проверяются все активные UID между десятью actors; неизвестное или непроверенное состояние не объявляется уникальным/валидным.
+
+Базовые BodyId role UID вычисляются публичным deterministic catalog: два магазина и их30+30 патронов/родительские связи, torso/pants/boots/backpack/knife, starter Bandage2, Medkit1, Battery3600. Rifle и Detector в Create получают случайные UID: исходного снимка нет, поэтому проверены ровно по одному предмету/условия/слоты/граф и общая UID уникальность, **равенство прежним случайным UID не заявлено**. Снятие/передача предметов этим driver не выполняется; любой иной UID/template выходит за ожидаемый конечный набор и даёт fail.
+
+## Ledger подтверждённых операций
+
+Все операции account читаются по `(version,operation_id)`; требуется непрерывная последовательность1..currentVersion и первый `STARTER_ISSUED` с production deterministic `s2-first-create` operationId. Это также отклоняет ScenarioFixture seed вместо обычного нового load персонажа.
+
+`S2_INTENT_1` парсится по production `S2PersistenceServer.SurvivalReceipt`: action int, item GUID, target ulong, body part int, message. Receipt не равен попытке: он появляется только после durable commit. Для world transactions дополнительно проверяется canonical binary world_receipt version1 с exact actor/version и ожидаемым entity dependency.
+
+- `Gather(target0/1)` с успешным сообщением добавляет ровно2 Cloth/Metal в UID=`DeterministicId(operation,"result")`. World receipt должен ссылаться на соответствующий source0/1. Ожидаемые остатки ведутся по каждой отдельной UID, не только общим числом.
+- Craft reserve фиксирует operationId и конкретный Cloth UID без расхода. Completion допускается только от `DeterministicId(reserve,"complete")`, того же Cloth UID и текущего единственного резерва; списывает2 ткани и создаёт один Bandage UID=`DeterministicId(reserve,"result")`.
+- Plain cancellation «Изготовление отменено; материалы сохранены» связывается с единственным открытым reserve в порядке durable versions; она не расходует ткань. Нужны reserves=completed+cancelled и отсутствие открытого резерва/Craft после cleanup. Cancellation receipt не хранит исходный job UID; такое связывание опирается на server contract единственного активного craft, что обозначено явно.
+- Hands/Use считаются отдельно. Food/Water успешный Use обязан ссылаться на соответствующий deterministic starter UID; еда допускается один раз, вода — до четырёх порций фиксированного каталога250мл из начальных1000мл. Иные успешные actions, неизвестный непустой receipt или неподдержанная схема дают fail.
+- Empty receipt — только pose/physiology save, не успешное gameplay действие. `S2_STOCK_CLOCK_SAVED` учитывается отдельно и не считается Gather. Его1–2 entity dependency должны быть различными allowlisted stock UUID с положительными версиями; source3 после предыдущих QA и настоящие NPC stocks законны. Actor/version связываются с operation, произвольный UUID/дубликат отклоняется.
+
+На каждом actor и в сумме должны выполняться: Bandage=2+craft (в сумме20+craft), Cloth=2×durableClothGather−2×craft, Metal=2×durableMetalGather, GeneralXP=CraftingXP=5×craft; medicine/repairXP0. Все сохранные role UID/количества/поля проверяются поштучно, новые craft/material UID — по journal. Food/Water UID/остатки, полный ожидаемый active UID set и расчётная масса сверяются с реальным state.
+
+Для каждого выбранного stock читаются actual Kind/Format/Payload/Tombstone/Version из той же readonly repeatable-read транзакции. Kind обязан соответствовать typed allowlist: harvest capacity5 либо npc-stock NpcTarget100; Format1/2, полный payload без хвоста, Count0..capacity, finite Elapsed0..1800 и отсутствие tombstone обязательны. CurrentVersion должен быть не ниже максимальной версии всех clock/Gather receipt dependencies этого UUID; зависимость требует настоящую сохранённую entity, implicit default не заменяет отсутствующий receipt stock. Для нетронутого source0/1 без dependency допускается помеченный production implicit default5. Часы QA мира могли перейти через1800с и восстановить stock; в нём также есть прежние QA операции. Поэтому `5−остаток` **не используется** как число load сборов, а полный глобальный stock баланс от начала мира не заявляется. Нулевой текущий stock и ноль фактических craft/Gather новой нагрузки допустимы: сообщаются реальные completed counts, минимальный craft успех ради passed не навязывается. Чужие/прежние QA остатки не reset/refill.
+
+## Evidence и пределы
+
+Private `accounts.json` связывает ordinals с raw accounts; `readback.json`/`summary.json` сохраняют результат и привязки. Публичный `public-summary.json` содержит только schema/profile/ordinal counts/фиксированные failure codes/typed validation/поштучные conservation flags/хеши state и UID sets, receipts counts и текущие stock показатели. Пути raw UID/accountId/login/password/token/key/payload в публичный результат не включаются. `load_metrics_passed` передаёт исходный verdict отдельно: успешный durable readback сам не объявляет успешным native load или полный T2.
+
+Receipt не хранит before-state, фактическое количество порции или полный historical payload. Для данного ограниченного fresh driver количества выведены из фиксированного каталога/начального комплекта и затем сверены с durable snapshot; это **derived expected amount**, а не amount, записанный в receipt. История каждого промежуточного состояния и точное исходное равенство случайных rifle/detector UID без baseline остаются недоказанными. Новое production logging ради passed не добавлено.
+
+Исходники не означают runtime passed. AST wrapper/однократный `--help` завершились exit0; новый csproj прошёл XML parse, все ручные NpgsqlCommand проверены как SELECT. Helper executable. C# build и БД/runtime не выполнялись; их выполняет координатор после отдельного source/review GO.

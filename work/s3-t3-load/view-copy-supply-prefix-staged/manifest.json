@@ -1,0 +1,251 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_APPLIED",
+  "scope": "3existing sources; pure proposal duplicate copies and read-only early supply refusal before clone",
+  "changes": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+      "before_sha256": "706b2c8e375efdbe3dc5b9afcb2cefc58a3764e4c9d32912ff17e3370fd4d02c",
+      "after_sha256": "c1d4ce81956357a0621f0223d432fa0311cab1b63f94c2d8fdec4a7cff144b2c",
+      "meta_sha256": "6d9ea20cb4317a13f8355b27abf3840b96803fd5069678e5c77356ae8afd6d05",
+      "full_inverse_exact": true,
+      "literal_replacements": {
+        "S2Rules.ProposeHands(state.Copy(), item.Id)": "S2Rules.ProposeHands(state, item.Id)",
+        "S2Rules.ProposeHands(state.Copy(), Guid.Empty)": "S2Rules.ProposeHands(state, Guid.Empty)",
+        "S2Rules.ProposeEquip(state.Copy(), item.Id, true)": "S2Rules.ProposeEquip(state, item.Id, true)",
+        "S2Rules.ProposeEquip(state.Copy(), item.Id, false)": "S2Rules.ProposeEquip(state, item.Id, false)",
+        "S2Rules.ProposeUse(state.Copy(), item.Id, S2BodyPart.Chest, out ignored)": "S2Rules.ProposeUse(state, item.Id, S2BodyPart.Chest, out ignored)"
+      }
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs",
+      "before_sha256": "b86ad6147c079e0cbd99e94bf33c2974c16bb56a51baf5406edf12495b6487b0",
+      "after_sha256": "fd4fbe4049c3331f1de81918b98ce0dbac43f810cd927240a776b7cfbe17267e",
+      "meta_sha256": "63bc9a0ca832d6e3292ad7ffb0e4f7a472b665cd1ce72be47eb4c1b1599136f5",
+      "full_inverse_exact": true,
+      "inserted_helper": "        // Только прежний readonly-префикс Purchase; определение, права, деньги и запись проверяет сама Purchase.\n        public static void RequirePersonalPurchaseSupply(S3SpawnState state,S3SocietyState society,IDictionary<Guid,ExpeditionState> characters,Guid actor,Guid operation,long now,S3SpawnAccess access,S3SpawnSettings settings)\n        {MutateContext(state,society,actor,operation,now,access,settings);RequireSupply(characters,actor,access);}\n",
+      "purchase_old": "MutateContext(state,society,actor,operation,now,access,settings);RequireSupply(characters,actor,access);RequireKind(kind);TextId(definitionId);",
+      "purchase_new": "RequirePersonalPurchaseSupply(state,society,characters,actor,operation,now,access,settings);RequireKind(kind);TextId(definitionId);"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs",
+      "before_sha256": "aa455c3ab47bf183950e3a3bedfddb35189f88c363c4fa50c07e4b480ef424f9",
+      "after_sha256": "4a36545ea8ce4c18a2e839f5ed93bace76c6d112b7fbde125e54c90a61b38435",
+      "meta_sha256": "94c9928176c2c43590ff49d73eeb104f8d887f29b8c02e89d570a54f6225dbbc",
+      "full_inverse_exact": true,
+      "old": "            try{\n                var spawn=JsonConvert.DeserializeObject<S3SpawnState>(S3Json(s3Realm.Spawn));var society=JsonConvert.DeserializeObject<S3SocietyState>(S3Json(s3Realm.Society));var characters=new Dictionary<Guid,ExpeditionState>{{session.Character,state.Copy()}};long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();\n                if(group)S3SpawnRules.PurchaseGroupPoint(spawn,society,characters,session.Character,Guid.NewGuid(),now,id,access,settings);else S3SpawnRules.Purchase(spawn,society,characters,session.Character,Guid.NewGuid(),now,kind,id,access,settings);can=true;",
+      "new": "            try{\n                long personalNow=group?0:DateTimeOffset.UtcNow.ToUnixTimeSeconds();Guid personalOperation=group?Guid.Empty:Guid.NewGuid();\n                if(!group)S3SpawnRules.RequirePersonalPurchaseSupply(s3Realm.Spawn,s3Realm.Society,\n                    new Dictionary<Guid,ExpeditionState>{{session.Character,state}},session.Character,personalOperation,personalNow,access,settings);\n                var spawn=JsonConvert.DeserializeObject<S3SpawnState>(S3Json(s3Realm.Spawn));var society=JsonConvert.DeserializeObject<S3SocietyState>(S3Json(s3Realm.Society));var characters=new Dictionary<Guid,ExpeditionState>{{session.Character,state.Copy()}};long now=group?DateTimeOffset.UtcNow.ToUnixTimeSeconds():personalNow;\n                if(group)S3SpawnRules.PurchaseGroupPoint(spawn,society,characters,session.Character,Guid.NewGuid(),now,id,access,settings);else S3SpawnRules.Purchase(spawn,society,characters,session.Character,personalOperation,now,kind,id,access,settings);can=true;",
+      "full_positive_and_group_code_unchanged": false,
+      "group_semantic_branch_time_and_operation_unchanged": true,
+      "personal_single_now_and_operation_shared_prefix_and_purchase": true
+    }
+  ],
+  "no_cadence_caps_physics_authority_lane_or_durable_state_changes": true,
+  "personal_clock_scope": "personal view time captured before copies for prefix+canonical dry-run, authoritative actual action still rechecks later; group clock capture remains after clones",
+  "proofs": {
+    "inventory-equivalence-result.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/inventory-equivalence-result.json",
+      "sha256": "9dce17da44da4fe6fd8dbb567228e5e153ad188c6ad8dc7d1fe8d5fe8e94b226"
+    },
+    "inventory-extraction-proof.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/inventory-extraction-proof.json",
+      "sha256": "0ef698fe9037b93736179c4f86c894f74a3df4107f776142f0bd253f13df30ea"
+    },
+    "ProgramInventory.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/ProgramInventory.cs",
+      "sha256": "38026599b5f6a6f6223871c327b9a8a4ba00b8094e050ea2c39a7c8b6954b28c"
+    },
+    "OldInventoryExtracted.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/OldInventoryExtracted.cs",
+      "sha256": "c76970d4e32b63c8b7d796d753a10271d263987ba001f95ab0f8dfd1832d24aa"
+    },
+    "NewInventoryExtracted.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/NewInventoryExtracted.cs",
+      "sha256": "0b042a54328586a04a51419546ce5ef96f7adef8a4e74697007d7e025d87a049"
+    },
+    "InventoryCopyEquivalence.csproj": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/InventoryCopyEquivalence.csproj",
+      "sha256": "58e1a6a7155843cd4393694e706704d19a7217bebec02aa9ede5db234c5fcd93"
+    },
+    "spawn-equivalence-result.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/spawn-equivalence-result.json",
+      "sha256": "78e248bdf266578534d4a8c686b11682f6a00d9d06146b0b109b4254b92a9e18"
+    },
+    "spawn-extraction-proof-v2.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/spawn-extraction-proof-v2.json",
+      "sha256": "b253c035ec1d94b2565653e3d3c346abc961e431acfd9cae8c603dc9717e62c0"
+    },
+    "spawn-boundary-input-v3-proof.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/spawn-boundary-input-v3-proof.json",
+      "sha256": "b035a2bfd90b0e708f1cf05462172567106ede416460bdcc3ab2374d8bb92764"
+    },
+    "ProgramSpawn.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/ProgramSpawn.cs",
+      "sha256": "2dfe9f8439dd67842f1055a33bf20115e67801b2cbba14ded62a0204f1d0859c"
+    },
+    "OldSpawnExtracted.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/OldSpawnExtracted.cs",
+      "sha256": "85c7055cfd8357fe3eae865e6a627eac50c3fa75a4eb19dc40e0d478f57528ca"
+    },
+    "NewSpawnExtracted.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/NewSpawnExtracted.cs",
+      "sha256": "31137a5df60d8439b4718fd875f2f6801fdff735d1ff1b857eae879fcd1a75be"
+    },
+    "NewSpawnRuleBridge.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/NewSpawnRuleBridge.cs",
+      "sha256": "9ca02f5d6b8a833fec5a8ea692a6ba9b5b11a03c9a18b6b8111de67f71352e01"
+    },
+    "SpawnSupplyEquivalence.csproj": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/SpawnSupplyEquivalence.csproj",
+      "sha256": "24d5bc911f8ab05ffe0294dafba990d28d61c66b7dadc7399b695140448555ba"
+    },
+    "spawn-v5-build.log": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/spawn-v5-build.log",
+      "sha256": "9e0a13e76fe6995a907933bd6a504cf5d748d08572129019091f114636f09cff"
+    },
+    "spawn-v5-run.log": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/spawn-v5-run.log",
+      "sha256": "dad0b56de89b1c990f23c4816239399bf75a385ea553a70e4c717f8a49bbfd97"
+    }
+  },
+  "inventory_result": {
+    "purpose": "S3_INVENTORY_PREVIEW_EXTRACTED_OLD_NEW_EQUIVALENCE",
+    "status": "PASS",
+    "compared_cases": 2226,
+    "compared_item_rows": 99148,
+    "compared_action_dtos": 495740,
+    "exact_input_immutability_checks": 4452,
+    "families": {
+      "actual50": 50,
+      "actual50_blocked": 50,
+      "actual_derivative_hands": 105,
+      "actual_derivative_hands_blocked": 105,
+      "actual_derivative_unequipped": 18,
+      "actual_derivative_unequipped_blocked": 18,
+      "actual_derivative_used": 84,
+      "actual_derivative_used_blocked": 84,
+      "actual_derivative_stowed": 3,
+      "actual_derivative_stowed_blocked": 3,
+      "actual_derivative_equipped": 2,
+      "actual_derivative_equipped_blocked": 2,
+      "canonical_purchase": 11,
+      "canonical_purchase_blocked": 11,
+      "purchase_derivative_hands": 396,
+      "purchase_derivative_hands_blocked": 396,
+      "purchase_derivative_equipped": 13,
+      "purchase_derivative_equipped_blocked": 13,
+      "purchase_derivative_unequipped": 66,
+      "purchase_derivative_unequipped_blocked": 66,
+      "purchase_derivative_used": 308,
+      "purchase_derivative_used_blocked": 308,
+      "purchase_derivative_stowed": 11,
+      "purchase_derivative_stowed_blocked": 11,
+      "craft_reserved": 1,
+      "craft_reserved_blocked": 1,
+      "craft_other_hands": 1,
+      "craft_other_hands_blocked": 1,
+      "sleeping": 1,
+      "sleeping_blocked": 1,
+      "unconscious": 1,
+      "unconscious_blocked": 1,
+      "dead": 1,
+      "dead_blocked": 1,
+      "broken": 40,
+      "broken_blocked": 40,
+      "occupied_equipment_slot": 1,
+      "occupied_equipment_slot_blocked": 1
+    },
+    "templates": [
+      "Rifle",
+      "Magazine",
+      "Ammo",
+      "Torso",
+      "Pants",
+      "Boots",
+      "Backpack",
+      "Knife",
+      "Food",
+      "Water",
+      "Bandage",
+      "Medkit",
+      "Detector",
+      "Battery",
+      "Cloth",
+      "RepairKit",
+      "Metal",
+      "Saline",
+      "Sedative",
+      "Splint",
+      "Painkiller",
+      "Antiseptic",
+      "Enterosorbent",
+      "Antibiotic",
+      "Radio",
+      "ArmorVest",
+      "Helmet"
+    ],
+    "input_sha256": "2f03455629efd61eb42fe5949d7f04b1e1912c2e50c2374dfd91e37d87a057e4",
+    "fixture_sha256": "debaf6f2753f4bd1b9ef03e52be45219b17182ea551624b88badc27e7cf32507",
+    "newtonsoft_sha256": "7292d3eb508652d14726749dd27094f2d481aeccf2db6427b62f68a71460897e",
+    "diagnostic_only_50_projections": {
+      "old_elapsed_ms": 23.8397,
+      "new_elapsed_ms": 23.3174,
+      "old_allocated_bytes": 106501768,
+      "new_allocated_bytes": 95831912,
+      "unity_cpu_or_capacity_proof": false
+    },
+    "live_game_or_SQL_or_saved_state_writes": false
+  },
+  "spawn_result": {
+    "status": "OFFER_DTO_AND_IMMUTABILITY_EQUIVALENT",
+    "cases": 2976,
+    "available": 124,
+    "group_available": 6,
+    "denied": 2852,
+    "reasons": [
+      "",
+      "ArgumentNullException",
+      "S3_PERMISSION: Нет действующего права объединения",
+      "S3_SPAWN_CHARACTER: Персонаж отсутствует или не может действовать",
+      "S3_SPAWN_CONTEXT: Некорректный мир, участник или доверенный допуск",
+      "S3_SPAWN_FUNDS: Недостаточно личных денег",
+      "S3_SPAWN_GROUP_LEVEL_CHANGED: Уровень объединения изменился; обновите допуск",
+      "S3_SPAWN_MEMBERSHIP_CHANGED: Состав объединения изменился; обновите допуск",
+      "S3_SPAWN_MEMBERSHIP: Нужно текущее членство в объединении",
+      "S3_SPAWN_POINT: Точка не подготовлена",
+      "S3_SPAWN_SETTINGS: Некорректный профиль появления",
+      "S3_SPAWN_SUPPLY_OPERATOR: Подойдите к доступному оператору снабжения",
+      "S3_SPAWN_TIME: Нужно допустимое календарное время UTC",
+      "S3_SPAWN_WORLD: Объединения относятся к другому миру",
+      "S3_TREASURY_FUNDS: Недостаточно денег в казне"
+    ],
+    "input_immutability_checks": 5952,
+    "blocked100_old_ms": 26.6304,
+    "blocked100_new_ms": 27.143,
+    "blocked100_old_alloc_bytes": 91720744,
+    "blocked100_new_alloc_bytes": 90406176,
+    "offline_only": true,
+    "SQL_or_saved_state_writes": false,
+    "Unity_CPU_or_capacity_PASS": false,
+    "clock_scope": "Identical fixed time injection only; personal time now captured before clones and shared by prefix/canonical purchase; actual intents recheck"
+  },
+  "compiled_test_binaries": {
+    "InventoryCopyEquivalence.dll": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/bin/Release/net10.0/InventoryCopyEquivalence.dll",
+      "sha256": "c4f27a26a7d5c25332f1463be26793ce4a9aca25af1a0b090348be647795ad73"
+    },
+    "SpawnSupplyEquivalence.dll": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-copy-supply-prefix-staged/bin/Release/net10.0/SpawnSupplyEquivalence.dll",
+      "sha256": "058d03a316751383a90dcdbfe7df0ffb9b379a1ed38dac7ebe3851d0800d142f"
+    }
+  },
+  "limitations": [
+    "Actual3source Unity compilation/runtime not yet done",
+    "Spawn test executes actual old/new extracted offer and new prefixhelper against pinned production private prefix through reflection; positive/full/group delegates original production fixture. NewPurchase composition exact source inverse, full newdomain compile still required.",
+    "Input fixed-clock injection and test-onlysettings deserialize Replace with fullJSON roundtrip preserves initialized lists; no actualgame serializer change.",
+    "Wrapperinclusivebenchmarks not isolated production leaf cost/UnityCPU/capacity; do not claim speed from noisyms.",
+    "Prior whole-domain test extraction42accesserrors, diagnostic CS0136, and unmeaningfulall-denied2976coverage are preserved; v5 requires124allowed+6groupallowed plusnegativeprecedence before PASS."
+  ],
+  "active_source58747_exact": true,
+  "active_applied": false,
+  "runtime_SQL_or_native_in_this_packet": false
+}

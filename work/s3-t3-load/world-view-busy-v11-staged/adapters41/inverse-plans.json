@@ -1,0 +1,86 @@
+[
+  {
+    "donor": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate41-load-adapters-staged/generated41-r1/load-material-r4-v10-clock-common-rate2-candidate41.py",
+      "sha256": "20e280ca44d57121bc0ce83c2a046e805608bead7f4d7dc818eddb4ec9408f13"
+    },
+    "output": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/adapters41/load-material-r4-v11-world-view-common-rate2-candidate41.py",
+      "sha256": "27dab469fb351d6eec8bd40e97afb273efeb60cc01a28d6781c7b0fa5dddcef5"
+    },
+    "literal_changes": [
+      {
+        "before": "work/s3-t3-load/capture-clock-v10-staged/load-clients-capture-clock-v10.py",
+        "after": "work/s3-t3-load/world-view-busy-v11-staged/load-clients-world-view-busy-v11.py"
+      },
+      {
+        "before": "017c524be71d50f038144868e1480bb0e5f2557cf7986dc0514ab7f70a8880db",
+        "after": "52a5f898fbd6c4ff05c64d2a3d736c7a88596062f5b6ddc5777f5b07b1f03846"
+      },
+      {
+        "before": "material_capture_clock_v10_candidate41",
+        "after": "material_world_view_busy_v11_candidate41"
+      },
+      {
+        "before": "load-material-r4-v10-clock-common-rate2-candidate41-started.once.json",
+        "after": "load-material-r4-v11-world-view-common-rate2-candidate41-started.once.json"
+      },
+      {
+        "before": "perimeter14-fifo-storage-v10-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock",
+        "after": "perimeter14-fifo-storage-v11-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock-exact-world-view-retry"
+      }
+    ],
+    "inverse_byte_exact": true
+  },
+  {
+    "donor": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate41-load-adapters-staged/generated41-r1/run_atomic_awake_phase_candidate41.py",
+      "sha256": "265edb7548e4e477cefaf0b0006af055a8d743fdf35ace18efe431472535d09e"
+    },
+    "output": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/adapters41/run_atomic_awake_phase_candidate41_v11.py",
+      "sha256": "ea017f147cce5bd71fbd064adf93852d1cc3a684141f02006f4784ccee7f73d7"
+    },
+    "literal_changes": [
+      {
+        "before": "HERE=ROOT/'work/s3-t3-load/candidate41-load-adapters-staged/generated41-r1'",
+        "after": "HERE=ROOT/'work/s3-t3-load/world-view-busy-v11-staged/adapters41'"
+      },
+      {
+        "before": "work/s3-t3-load/candidate41-load-adapters-staged/generated41-r1/load-material-r4-v10-clock-common-rate2-candidate41.py",
+        "after": "work/s3-t3-load/world-view-busy-v11-staged/adapters41/load-material-r4-v11-world-view-common-rate2-candidate41.py"
+      },
+      {
+        "before": "20e280ca44d57121bc0ce83c2a046e805608bead7f4d7dc818eddb4ec9408f13",
+        "after": "27dab469fb351d6eec8bd40e97afb273efeb60cc01a28d6781c7b0fa5dddcef5"
+      },
+      {
+        "before": "load-material-r4-v10-clock-common-rate2-candidate41-started.once.json",
+        "after": "load-material-r4-v11-world-view-common-rate2-candidate41-started.once.json"
+      },
+      {
+        "before": "run_atomic_awake_phase_candidate41.py",
+        "after": "run_atomic_awake_phase_candidate41_v11.py"
+      }
+    ],
+    "inverse_byte_exact": true
+  },
+  {
+    "donor": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate41-load-adapters-staged/generated41-r1/guard-preliminary-v10-clock-common-rate2-candidate41-v2.py",
+      "sha256": "486510f6896bbdf2c106a048b4f06caf7c1ecb3f2c0f6c0cca65a8da0e67ce0b"
+    },
+    "output": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/adapters41/guard-preliminary-v11-world-view-candidate41.py",
+      "sha256": "68d2ec49b2154f678e5acd3e80d67f37458a6f9bcd084d6a20c13b569bdb4651"
+    },
+    "guard_added_pins": {
+      "work/s3-t3-load/world-view-busy-v11-staged/load-clients-world-view-busy-v11.py": "52a5f898fbd6c4ff05c64d2a3d736c7a88596062f5b6ddc5777f5b07b1f03846",
+      "work/s3-t3-load/world-view-busy-v11-staged/manifest.json": "7d8fdbbded969dbaf04b3307312a9fcb986cd0b088efa7bfd007c34937382696",
+      "work/s3-t3-load/world-view-busy-v11-staged/offline-request-regression.py": "90bd7c53814166e32301041836bee96468f030346c6da0b2634653008acd53a6",
+      "work/s3-t3-load/world-view-busy-v11-staged/adapters41/load-material-r4-v11-world-view-common-rate2-candidate41.py": "27dab469fb351d6eec8bd40e97afb273efeb60cc01a28d6781c7b0fa5dddcef5",
+      "work/s3-t3-load/world-view-busy-v11-staged/adapters41/run_atomic_awake_phase_candidate41_v11.py": "ea017f147cce5bd71fbd064adf93852d1cc3a684141f02006f4784ccee7f73d7"
+    },
+    "guard_line_inverse_exact": true
+  }
+]

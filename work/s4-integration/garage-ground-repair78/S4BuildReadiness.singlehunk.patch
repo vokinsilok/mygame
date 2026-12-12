@@ -1,0 +1,42 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BuildReadiness.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BuildReadiness.cs
+@@ -64,37 +64,37 @@
+             foreach(var pin in ((JArray)full["SourcePins"]).Cast<JObject>())
+             {
+                 string path=(string)pin["Path"];bool repositoryPin=path.StartsWith("repo:",StringComparison.Ordinal);
+                 string disk=repositoryPin?Path.GetFullPath(Path.Combine(repo,path.Substring(5))):path;
+                 Require(!repositoryPin||disk.StartsWith(repo+Path.DirectorySeparatorChar,StringComparison.Ordinal),"S4_BUILD_CENSUS_REPOSITORY_PATH:"+path);
+                 Require(File.Exists(disk)&&Hash(disk)==(string)pin["Sha256"],"S4_BUILD_CENSUS_SOURCE_PIN:"+path);
+                 string guid=(string)pin["Guid"];Require(string.IsNullOrEmpty(guid)||!repositoryPin&&AssetDatabase.AssetPathToGUID(path)==guid,"S4_BUILD_CENSUS_GUID:"+path);pinned.Add(path);
+             }
+             // This repair preserves all original pins; its new measurements and scene bind
+             // are separately sealed build evidence, rather than invented original source pins.
+-            var polish=S4WorldPolishRepair77.ValidateForBuild(manifest);
++            var polish=S4GarageGroundRepair78.ValidateForBuild(manifest);
+             string heightManifest=S4WorldPolishRepair77.BaseRuntime,heightEvidence=S4WorldPolishRepair77.BaseFull;
+             string repair=Path.GetDirectoryName(heightManifest).Replace('\\','/');
+             Require(repair=="Assets/DevGame/S4/OriginalWorld/original-002/Repairs/territory-height-070","S4_BUILD_CENSUS_HEIGHT_REPAIR_REQUIRED");
+             var repairReceipt=JObject.Parse(File.ReadAllText(repair+"/RECEIPT.json"));
+             var bindReceipt=JObject.Parse(File.ReadAllText(repair+"/SCENE_BIND_RECEIPT.json"));
+             Require(Hash(heightManifest)==(string)repairReceipt["manifestSha256"]&&Hash(heightEvidence)==(string)repairReceipt["fullSha256"]&&Hash(repair+"/MEASUREMENTS.json")== (string)repairReceipt["measurementsSha256"]&&
+                 (string)bindReceipt["newManifestSha256"]==Hash(heightManifest)&&(bool)bindReceipt["allOtherSceneBytesPreserved"]&&!(bool)bindReceipt["authorSceneSaved"],"S4_BUILD_CENSUS_REPAIR_RECEIPTS");
+             const string hostReceipt="Assets/DevGame/S4/HostBindings/host-072/COMPLETE.json",hostPlan="Assets/DevGame/S4/HostContent/host-071/BindingsPlan.json";
+             Require(Hash(hostReceipt)=="5621187f2bee5e6620f96e4f978fdd3ab19f24a908042b26d22343a680e197c5","S4_BUILD_CENSUS_HOST_5621187f2bee5e6620f96e4f978fdd3ab19f24a908042b26d22343a680e197c5");
+             var hostBind=JObject.Parse(File.ReadAllText(hostReceipt));var delta=hostBind["sceneDelta"];
+             Require((string)hostBind["status"]=="BOUND_NOT_GAME_PASS"&&(string)hostBind["scene"]==S4Builder.ScenePath&&
+                 (string)hostBind["sceneBeforeSha256"]==(string)bindReceipt["afterSha256"]&&(string)polish["sceneBeforeSha256"]==(string)hostBind["sceneAfterSha256"]&&
+                 (string)hostBind["sceneGuid"]==AssetDatabase.AssetPathToGUID(S4Builder.ScenePath)&&Hash(S4Builder.ScenePath+".meta")== (string)hostBind["sceneMetaSha256"]&&
+                 (string)hostBind["planSha256"]==Hash(hostPlan)&&!(bool)hostBind["sourceSceneSaved"]&&!(bool)hostBind["DBAccessed"]&&
+                 (bool)delta["allOtherExistingBlockBytesExact"]&&((JArray)delta["newSerializedObjects"]).Count==15&&((JArray)delta["allowedExistingChanges"]).Values<string>().SequenceEqual(new[]{"GameRoot.m_Component append S4ZoneHostContent","GameRoot.Transform.m_Children append S4ZoneHostBindings71"}),"S4_BUILD_CENSUS_HOST_BIND_CHAIN");
+-            pinned.Add(hostReceipt);pinned.Add(hostPlan);foreach(string path in S4WorldPolishRepair77.BuildEvidencePaths())pinned.Add(path);
++            pinned.Add(hostReceipt);pinned.Add(hostPlan);foreach(string path in S4GarageGroundRepair78.BuildEvidencePaths())pinned.Add(path);
+             foreach(string path in new[]{repair+"/RECEIPT.json",repair+"/MEASUREMENTS.json",repair+"/SCENE_BIND_RECEIPT.json",
+                 "Assets/DevGame/S4/SceneBindings/world-006/SCENE_COMPLETE.json","Assets/DevGame/S4/OriginalWorld/original-002/Repairs/special-nav-046/RECEIPT.json"})
+             {Require(File.Exists(path),"S4_BUILD_CENSUS_REPAIR_EVIDENCE:"+path);pinned.Add(path);}
+             string[] scenes=((JArray)doc["BuildScenes"]).Values<string>().ToArray();Require(scenes.Length==2049&&scenes.Distinct(StringComparer.Ordinal).Count()==scenes.Length&&scenes.Contains(S4Builder.ScenePath)&&scenes.All(File.Exists),"S4_BUILD_CENSUS_SCENE_SET");
+             var dependencies=AssetDatabase.GetDependencies(scenes,true).Where(File.Exists).Distinct(StringComparer.Ordinal).OrderBy(p=>p,StringComparer.Ordinal).ToArray();
+             string zonePath=AssetDatabase.GetAssetPath(host.ZoneDefinition),climatePath=AssetDatabase.GetAssetPath(host.ClimateProfile);
+             Require(!string.IsNullOrEmpty(zonePath)&&!string.IsNullOrEmpty(climatePath)&&dependencies.Contains(zonePath)&&dependencies.Contains(climatePath),"S4_BUILD_CENSUS_HOST_PROFILE_DEPENDENCIES");
+             Require(dependencies.Contains(manifest)&&dependencies.Any(p=>p.EndsWith("/NavigationData/surface-00-00.asset",StringComparison.Ordinal)),"S4_BUILD_CENSUS_REAL_NAVIGATION_DEPENDENCY");
+             S4VehicleVisiblePartsCatalog.RequireDamageShader();
+             Require(!ShaderUtil.ShaderHasError(S4VehicleVisiblePartsCatalog.RequireDamageShader()),"S4_VISIBLE_PARTS_SHADER_IMPORT_ERROR");

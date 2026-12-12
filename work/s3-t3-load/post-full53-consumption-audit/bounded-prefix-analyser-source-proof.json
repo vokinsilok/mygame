@@ -1,0 +1,26 @@
+{
+  "donor": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate53-load-adapters-staged/profile-phase37-v2.py",
+  "before": "754aed15d65f671318040989bc5c69b9781f6211621d6e97216db2031ad4be3d",
+  "after": "bd5849de193d07986d5d94516b3a7e52e128580a6012d7905ca186b189dcaf88",
+  "full_inverse_exact": true,
+  "replacements": [
+    [
+      "assert log.parent==P.parent/'logs' and log.stat().st_size<32*1024*1024",
+      "assert log.parent==P.parent/'logs' and 0<log.stat().st_size<512*1024*1024"
+    ],
+    [
+      "start=own['started_unix_seconds'];end=start+s['elapsed_wall_seconds'];raw=log.read_text();allrows=[json.loads(x.split('S2_WORLD_METRICS ',1)[1]) for x in raw.splitlines() if 'S2_WORLD_METRICS ' in x]",
+      "start=own['started_unix_seconds'];end=start+s['elapsed_wall_seconds'];allrows=[];prefix=[];prefix_bytes=0;found_first_post=False\n# Поздний idle tail не входит в фазу; читается только bounded32MiB prefix до ПЕРВОЙ post-публикации.\nwith log.open('rb') as stream:\n for wire in stream:\n  prefix_bytes+=len(wire);assert len(wire)<=131072 and prefix_bytes<=32*1024*1024,'BOUNDED_PHASE_PREFIX'\n  line=wire.decode('utf-8');prefix.append(line)\n  if 'S2_WORLD_METRICS ' not in line:continue\n  row=json.loads(line.split('S2_WORLD_METRICS ',1)[1]);allrows.append(row)\n  if row['unix_seconds']>=end:found_first_post=True;break\nassert found_first_post,'FIRST_POST_PUBLICATION_REQUIRED'\nraw=''.join(prefix)"
+    ],
+    [
+      "full_log_send_queue_full",
+      "bounded_prefix_send_queue_full"
+    ],
+    [
+      "full_log_pipeline_minus5",
+      "bounded_prefix_pipeline_minus5"
+    ]
+  ],
+  "reason": "world continuedidleafterfinitefailedphase; originallog42415498bytes >32MiB, nevertruncated. Boundedprefix32MiB endsatFIRSTmetricsatOrAfterphaseend; originalonline0assert unchanged; lateidleexcluded. WholeoriginalLogSHA retained.",
+  "no_metric_window_threshold_or_timestamp_acceptance_change": true
+}

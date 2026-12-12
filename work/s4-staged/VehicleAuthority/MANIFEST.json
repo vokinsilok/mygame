@@ -1,0 +1,147 @@
+{
+  "format": "devgame-s4-vehicle-authority-v1",
+  "date": "2026-11-07",
+  "mode": "source-only",
+  "active_applied": false,
+  "written": true,
+  "compiled": false,
+  "tested": false,
+  "unity_imported": false,
+  "game_verified": false,
+  "independent_review": false,
+  "inputs": {
+    "work/s4-staged/Vehicles/HANDOFF.md": "ba85ce1c2093f327674bd87fe2ea3245f77b7c3a31b85ee46937db7280f1c1d0",
+    "work/s4-staged/Vehicles/MANIFEST.json": "9d0a5be24eebee3f934b079466feeb02e8db454f586a1d6df950948c4a7a33bc",
+    "work/s4-staged/Vehicles/source/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs": "b09adf1623059052b0f4210871425ab21b89611063675fe8224fd8a342c79d11",
+    "work/s4-staged/Vehicles/source/Assets/DevGame/S1/Runtime/S4VehicleRules.cs": "928f1891bc0be9e5a9565cb97151d99eb57224e2583ecb4b99f39ead5673b265",
+    "work/s4-staged/Vehicles/source/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs": "aca45b28d868e36d36979e88d6c63db175d9c44d6d27d3043423e181ee51304b",
+    "work/s4-staged/Vehicles/source/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs": "dcfadd5f80743639db75b320b939c752f29a2a384a2457e300fd24f337a485c4",
+    "work/s4-staged/Vehicles/source/Assets/DevGame/S1/Runtime/S4Vehicles.cs": "a42140bb540879787183c48bcbe13fa4aabab14b4b998179b0ce7724d9ae0a16",
+    "work/s4-staged/VehiclePhysics/HANDOFF.md": "8334097957a8d2de867a407ec2d15e8a3bebf0c4eff93fd825aea4349dcc1335",
+    "work/s4-staged/VehiclePhysics/MANIFEST.json": "342a308222fdcc13c2c5612394c05f9eac786278ed3d1a19df8d719311bf94eb",
+    "work/s4-staged/VehiclePhysics/source/Assets/DevGame/S1/Runtime/S4VehicleMotorProfile.cs": "c5f81f53e81616755fc8e87eab285e690794d78dfb7d2bbf3017add98ec58919",
+    "work/s4-staged/VehiclePhysics/source/Assets/DevGame/S1/Server/S4VehiclePhysicsAuthority.cs": "a50b19acceb7056b87964e7180d140e3e160e704792657857bd9f499f0beb264",
+    "work/s4-staged/VehiclePhysics/source/Assets/DevGame/S1/Server/S4VehicleServerForces.cs": "5048f25647fb1a9c3d2180c0918d85eba5794cc62f999be2a5388ba576f62748",
+    "work/s4-staged/VehiclePhysics/source/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs": "004d2590f5beec52923bed157c2b786d53274b28583f37f745953a4bb1d627ae",
+    "work/s4-staged/VehicleSeating/HANDOFF.md": "403ae32dac06fde3a90bf5c18448ed56a3f24d2cd8a2ab11661579681cb25cd3",
+    "work/s4-staged/VehicleSeating/MANIFEST.json": "c4c5a49c57633345e96d5b8c29d3a80b349caf7a97076044ff2a46fe0a8bed79",
+    "work/s4-staged/VehicleSeating/source/Assets/DevGame/S1/Runtime/S4VehicleReplica.cs": "b0bf5f4274cba701eee7e8a490ba10d2a2dcefd38d17bdc8988d83fdbef01754",
+    "work/s4-staged/VehicleSeating/source/Assets/DevGame/S1/Runtime/S4VehicleReplicaData.cs": "e4d9c1f69bf632ea039329f039821303c189db4cc4227640b2ed5cfd35a3f7ad",
+    "work/s4-staged/VehicleSeating/source/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.VehicleSeating.cs": "094459e5c47fbb02cfd5b84a1a3955fd5b9b9d71a1e45d4c9315e57a9c4d71be",
+    "work/s4-staged/WorldIntegration/HANDOFF.md": "1346ed08eaa18c728feda5dd99df59458b7723930c040a574177add10ebb9f1c",
+    "work/s4-staged/WorldIntegration/MANIFEST.json": "5e0fd97e507d39c724283f128db69302edde8fc8ac815feb68d438e79d3b1b75",
+    "work/s4-staged/WorldIntegration/source/Assets/DevGame/S1/Server/S4TerritoryServer.cs": "30181f419eb34a1fe45b6e4f9c5336e41037794a230d742552ada1661ebe2c46",
+    "work/s4-staged/WorldIntegration/source/Assets/DevGame/S1/Server/S4TerritoryServicesServer.cs": "2f5601141a411fc1c234b3796b484ecfbf3e7cbfeb33b12b85594b9addf03729",
+    "work/s4-staged/WorldStreaming/HANDOFF.md": "5647ab9bf5525ea07ea8202cc807d9cdea4dd229bf7c436c042bfae09d9f8121",
+    "work/s4-staged/WorldStreaming/MANIFEST.json": "e24642b36ab9b35e9469bb042aea6c3da18a4df1c9958d305ca0e3f580687455",
+    "work/s4-staged/WorldStreaming/source/Assets/DevGame/S1/Runtime/S4InterestIndex.cs": "40e7b4aee57b1949f9c7dbba7da9e452637659fbad50027d201b8f0d15da96ff",
+    "work/s4-staged/WorldStreaming/source/Assets/DevGame/S1/Runtime/S4NetworkInterest.cs": "f6a4f882b9ab41ef53fffc6b0816493b45c463299496a4510d0d5f44a3e46950",
+    "work/s4-staged/WorldStreaming/source/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs": "bbec6ca8b59d66b1f7fb7d940bf60cd7ac3f38f8131f545a6fc4c33eb60bc857",
+    "work/s4-staged/WorldStreaming/source/Assets/DevGame/S1/Runtime/S4SurfaceTileContent.cs": "c44e48b6d7b06fe814b1f0d4f07f92dddd3c81c9b64041f7af5458ec94f5a9f9",
+    "work/s4-staged/WorldIntegration/PATCH_BASELINES.json": "9950f8ef0e057d9089d24d9018fa286db182302b02593bd070f151144e2df980",
+    "work/s4-staged/WorldIntegration/integration.patch": "2fe3f4d2bd45df0db3071210a5541a354a1b61694d8cb1f8296ff51cf88b33e1",
+    "CURRENT.md": "d500bf0d9366618d4cd6c1eec8268d955a1851a5fcef2f77da1200fdc7c92516",
+    "docs/tasks/S4.md": "a7c1bfd0074df0fc3631a9faa15be7cf0235545104c38abeffb6ecd0aa481fc6",
+    "agents/game/AGENTS.md": "94ab49cc6db39b05c392503bdfec30af90842a32e37799b398f14f099bc177e4",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs": "3f4c09f4eb3106ea3a6a6ed1d4a8d3fc800ce133b54d21e5744044c3bf2fafa4",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs": "aa455c3ab47bf183950e3a3bedfddb35189f88c363c4fa50c07e4b480ef424f9",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs": "1f34b0281ce52394d8dc23f99b4a3bedf50392a1cebe29a61aa09dd1b33cf3e3",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs": "381fea17dac8f5e8460b8c5e80542f61c1ed38ff34ec1991406072f79e8182e6",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "45d9ebec809c1d8d9e8d8cdc3c6765c4d22c5e8903e488e3f68bd2c9e3ab5169",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs": "c89f800ec65b0046b924f5af41578640d71634daabcb84855d5cfff07bdda860",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs": "93c50a05e76fe16dab10087dd9a9dbc9e2cb56ba7841e32bd5a43e2b37e96da1",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+    "packages/com.devgame.prototype/Runtime/Core/AuthorityWindow.cs": "80e324beaad3156e437f16cf75f08ba5964e37866f09c149d2f251c042c59750",
+    "packages/com.devgame.prototype/Runtime/Core/CapsulePoseRestore.cs": "9a824db61f6d02b3955fe26cf2bfff828d19ec55c81213eb1870c73361f434f5",
+    "packages/com.devgame.world/Runtime/Server/WorldTransaction.cs": "abe6f4c257b247932d2b4f3e4dec279154a0d5d91cf7551cf880b590eb337e62"
+  },
+  "sequential_world_integration_proposed_targets": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs": {
+      "sha256": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+      "proposed_sha256": "c06c17d109fccb5ac075b0f34c14bc1aed3d92f10a2b9c24a7d5195fa77faa43"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs": {
+      "sha256": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a",
+      "proposed_sha256": "725d22e1f39dd4c03f3e7846b39a58345d7ff4fe8eb24b2700a052dd2a90cf91"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": {
+      "sha256": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+      "proposed_sha256": "9f02bbcd1bc5f176b6298ff199f70e0248109130251432792177b5eaad118d3c"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs": {
+      "sha256": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379",
+      "proposed_sha256": "145035825d42b77ad88ac2e2e111ef7d66717880032ba224961ad214eed0076f"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs": {
+      "sha256": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311",
+      "proposed_sha256": "49c16bac6d376b32ab843a8289425a09f117dfaabe558a9c2b5e0e04b36ab7a4"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": {
+      "sha256": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48",
+      "proposed_sha256": "196b72eaef3c9e7cceedd5c63ad483c1c6c636a43c0b204a02cb806e056f1472"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs": {
+      "sha256": "3f4c09f4eb3106ea3a6a6ed1d4a8d3fc800ce133b54d21e5744044c3bf2fafa4",
+      "proposed_sha256": "53858485bee576d66cdf7c94e195dce4e3cbc1458d8046baedd4c3f2dd4e70e9"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs": {
+      "sha256": "39587381bd47aa600d2c2cbb0f96040686e726898b955a5c7cffc618ec46e30e",
+      "proposed_sha256": "fb47b9338a102d579ec2eeb6abfacfa3073c4a94bb7eb9ec5475a98c9a27e2a5"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs": {
+      "sha256": "aa455c3ab47bf183950e3a3bedfddb35189f88c363c4fa50c07e4b480ef424f9",
+      "proposed_sha256": "a44dd11f0447f42b72315764ff0f5e8be7a9f89ed7a5a98c4e0af882ec6f15ee"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": {
+      "sha256": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+      "proposed_sha256": "28698cd055723fe50bd443b8d2fd351a10c6693c8193bcfe0dea9a5bd771b51d"
+    }
+  },
+  "outputs": {
+    "COMPOSE_BASELINES.json": "572c90ade07da7a830842e5b781c5f3d663ac98c7b19f4acbccc69fe0eb2ef54",
+    "HANDOFF.md": "12c801e52d6c25afe0de2180a6df1c3f031cd86df25443dcdde9b692316ff345",
+    "INTEGRATION.md": "32f2552ae8b44e29e002e328cc56061dccc3849bd8370ff511f574da42f27ed0",
+    "PERSISTENCE_SEAM.md": "ff8bf456a608a37d3ddd28cb7af2aac976e74958500ea43833f96daba41e450e",
+    "integration.patch": "996f6bc5842393d14bf7d2d8f67d6b9bfebe2ab43a5af7f12c66fcac7485c436",
+    "prepare_patch.py": "8c301137d214a666dfe9dc95b20613a5db34cc946d64010a637c869ec92a649b",
+    "source/Assets/DevGame/S1/Runtime/S4VehicleContent.cs": "b8e0dc56b8e223075fdee80cf7deff6b01c1ede701c659a159bf29017238c88b",
+    "source/Assets/DevGame/S1/Runtime/S4VehicleContent.cs.meta": "ae3174e3f57692347c8306697fbdb544fc99157d88a697bbe4273e326742df02",
+    "source/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs": "c50b40f68caa76c2b3ce9e9938786d30d90453fb0b085e2c0b2f498041ad5dae",
+    "source/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs.meta": "f41be699a845c88c64724d3dd3a6a55df382f769d982fac55c711dd0f495a5e6",
+    "source/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs": "02a7f81a052a7c974aa72c4555c96e3c5ae6a56eedb57844ce9adce75017f4b5",
+    "source/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs.meta": "7988896095f7ddec92a432da544e9a8e76b41b16456cfefadf85bc81b0836ff8",
+    "source/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs": "4effa5f909939eab9f840daf24c0136ba3231fa880c75d895ee67f8fc1e89a3b",
+    "source/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs.meta": "36fc8e6cf119296ef6a7f3187bee855c9bc9b5eb5e1b212f55fad471631b245e",
+    "source/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs": "051b32cdf360fd5783a5338054a2fa102c34e49b1099fb484a88557973e790d7",
+    "source/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs.meta": "4b3bfab09f63f348c27d433bfad9f8d4071631933f1c79439c0d1de432b06198"
+  },
+  "limits_preserved": {
+    "entity_bytes": 4194304,
+    "transaction_characters": 128,
+    "transaction_entities": 128
+  },
+  "pending": [
+    "per-vehicle persistence migration and boot recovery",
+    "authored rigs/content/geometry/water/licenses",
+    "client controls/private grant UI",
+    "cargo/work/garage UI",
+    "part loot take/expiry binding",
+    "unified interest publication group",
+    "T4 integration/review/compile/game/load evidence"
+  ],
+  "authored_decisions": {
+    "technician": "S2Skills.Level(authoritativeActor.Skills.RepairXp)>0; recalculated on start/complete/live continuity; no separate licence"
+  },
+  "compose": {
+    "parent": "WorldIntegration",
+    "baselines": "COMPOSE_BASELINES.json",
+    "patch": "integration.patch",
+    "applied": false,
+    "generated_source_only": true
+  }
+}

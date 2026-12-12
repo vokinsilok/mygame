@@ -1,0 +1,18 @@
+{
+  "command": [
+    "dotnet",
+    "build",
+    "tests/s3/ScenarioFixture/ScenarioFixture.csproj",
+    "-c",
+    "Release",
+    "--no-restore",
+    "--nologo",
+    "--disable-build-servers",
+    "-p:UseSharedCompilation=false"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 1.566,
+  "build_servers_disabled": true,
+  "database_environment_removed": true,
+  "network_restore": false
+}

@@ -1,0 +1,1 @@
+var s=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();try{return new{valid=s.GetPhysicsScene().IsValid(),same=s.GetPhysicsScene().Equals(UnityEngine.Physics.defaultPhysicsScene)};}finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(s);}

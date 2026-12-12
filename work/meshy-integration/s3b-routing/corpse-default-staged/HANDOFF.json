@@ -1,0 +1,11 @@
+{
+  "id": "MESHY-S3B-CORPSE-DEFAULT-v1",
+  "status": "written-source-review-requested-not-compiled-not-run",
+  "scope": "Отдельный однофайловый presentation-only delta S2CorpseVisuals.cs. Reviewed7 и face-forward2 packet не меняются.",
+  "finding": "S2RenderClone создаёт renderer с default enabled=true и не переносит исходное enabled. Corpse затем Bake каждого skin тоже создаёт default-enabled MeshRenderer с новым именем, поэтому только Apply до bake без переноса enabled снова дублировал бы одежду.",
+  "delta": "После clone/rest pose/cosmetics, перед Bake: EquippedClothingVisibility.Apply(rendererList,0). При создании baked MeshRenderer сохраняется skin.enabled. Поэтому Meshy garment выключен, Base fallback включён и остаётся таким после bake. Повторный Upsert меняет только root position/yaw; Update/LateUpdate, повторно включающего renderer, здесь нет.",
+  "limitation": "Corpse всегда показывает старый base outfit, не точную одежду умершего. Это исправление визуального Base+Meshy дублирования. Публичные corpse clothing bits/RPC/Format не добавлены; inventory/loot/stats/UID/позиции/сроки не меняются.",
+  "dependencies": "Требует уже staged7 helper в Core и reference S2.Content→Core. Новых assembly references/cycle не добавлено.",
+  "validation": "Вручную просмотр пути Clone→Cosmetics→Bake→Bounds; preimage SHA и отдельные manifests сверены. Компиляция/Unity/Blender/native/сервисы/тесты не запускались. Root review и целевой corpse просмотр обязательны.",
+  "activeOrCloneWrites": []
+}

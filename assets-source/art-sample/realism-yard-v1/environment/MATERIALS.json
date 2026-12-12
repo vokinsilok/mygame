@@ -1,0 +1,1094 @@
+{
+  "schemaVersion": 1,
+  "pathBase": "repo-root",
+  "target": "Unity Built-in Standard / Linear",
+  "assignment": "Exact imported material name = materialName. Ignore FBX shader graphs.",
+  "materials": [
+    {
+      "materialName": "Yard_GravelWet",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.7,
+      "normalStrength": 0.9,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/environment/textures/YardGround_BaseColor.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/environment/textures/YardGround_Normal.png",
+        "Roughness": "assets-source/art-sample/realism-yard-v1/environment/textures/YardGround_Roughness.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/YardGround_MetallicSmoothness.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/environment/textures/YardGround_AO.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "MetallicSmoothness": false,
+        "AO": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Forest_DampLeafLitter",
+      "shader": "Standard",
+      "baseColor": [
+        0.67,
+        0.72,
+        0.57,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.84,
+      "normalStrength": 0.8,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/brown_mud_leaves_01_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/brown_mud_leaves_01_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/brown_mud_leaves_01_Roughness.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/brown_mud_leaves_01_AO.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/Forest_DampLeafLitter_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Road_WeatheredAsphalt",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.7,
+      "normalStrength": 0.55,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/environment/textures/RoadAsphalt_BaseColor.png",
+        "Roughness": "assets-source/art-sample/realism-yard-v1/environment/vendor/asphalt_03/asphalt_03_rough_2k.jpg",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/RoadAsphalt_MetallicSmoothness.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/environment/vendor/asphalt_03/asphalt_03_nor_gl_2k.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/environment/vendor/asphalt_03/asphalt_03_ao_2k.jpg"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Roughness": false,
+        "MetallicSmoothness": false,
+        "Normal": false,
+        "AO": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Building_WeatheredPlaster",
+      "shader": "Standard",
+      "baseColor": [
+        0.78,
+        0.76,
+        0.64,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.86,
+      "normalStrength": 0.65,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/plastered_wall_02_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/plastered_wall_02_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/plastered_wall_02_Roughness.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/plastered_wall_02_AO.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/Building_WeatheredPlaster_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Building_Concrete",
+      "shader": "Standard",
+      "baseColor": [
+        0.61,
+        0.62,
+        0.57,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.82,
+      "normalStrength": 0.85,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_Roughness.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_AO.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/Building_Concrete_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Building_ExposedBrick",
+      "shader": "Standard",
+      "baseColor": [
+        0.37,
+        0.2,
+        0.12,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.86,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_Roughness.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_AO.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/Building_ExposedBrick_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Prop_WeatheredTimber",
+      "shader": "Standard",
+      "baseColor": [
+        0.64,
+        0.6,
+        0.45,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.84,
+      "normalStrength": 0.65,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/wood_planks_grey_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/wood_planks_grey_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/wood_planks_grey_Roughness.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/wood_planks_grey_AO.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/Prop_WeatheredTimber_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Prop_OxidizedSteel",
+      "shader": "Standard",
+      "baseColor": [
+        0.75,
+        0.72,
+        0.65,
+        1
+      ],
+      "metallic": 0.35,
+      "roughness": 0.78,
+      "normalStrength": 0.7,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/rusty_metal_02_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/rusty_metal_02_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/rusty_metal_02_Roughness.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/rusty_metal_02_AO.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/Prop_OxidizedSteel_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Prop_FadedTealPaint",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.3,
+      "roughness": 0.7,
+      "normalStrength": 0.22,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/environment/textures/TealPaint_BaseColor.png",
+        "Roughness": "assets-source/art-sample/realism-yard-v1/environment/textures/TealPaint_Roughness.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/TealPaint_MetallicSmoothness.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/environment/vendor/rusty_painted_metal/rusty_painted_metal_nor_gl_2k.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Roughness": false,
+        "MetallicSmoothness": false,
+        "Normal": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Prop_FadedOchrePaint",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.15,
+      "roughness": 0.7,
+      "normalStrength": 0.22,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/environment/textures/OchrePaint_BaseColor.png",
+        "Roughness": "assets-source/art-sample/realism-yard-v1/environment/textures/OchrePaint_Roughness.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/OchrePaint_MetallicSmoothness.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/environment/vendor/rusty_painted_metal/rusty_painted_metal_nor_gl_2k.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Roughness": false,
+        "MetallicSmoothness": false,
+        "Normal": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Building_RustedGalvanizedRoof",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.6,
+      "roughness": 0.7,
+      "normalStrength": 0.35,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/environment/textures/RoofZinc_BaseColor.png",
+        "Roughness": "assets-source/art-sample/realism-yard-v1/environment/textures/RoofZinc_Roughness.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/RoofZinc_MetallicSmoothness.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/rusty_metal_02_Normal.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Roughness": false,
+        "MetallicSmoothness": false,
+        "Normal": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Prop_BareSteel",
+      "shader": "Standard",
+      "baseColor": [
+        0.24,
+        0.27,
+        0.26,
+        1
+      ],
+      "metallic": 0.85,
+      "roughness": 0.39,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Prop_AgedRubber",
+      "shader": "Standard",
+      "baseColor": [
+        0.026,
+        0.029,
+        0.025,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.88,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Interior_ShadowedPaint",
+      "shader": "Standard",
+      "baseColor": [
+        0.1,
+        0.125,
+        0.11,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.83,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Interior_Enamel",
+      "shader": "Standard",
+      "baseColor": [
+        0.48,
+        0.46,
+        0.34,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.65,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Ground_ShallowRainwater",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.025,
+      "roughness": 0.13,
+      "normalStrength": 0.6,
+      "alphaMode": "Transparent",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/environment/textures/Puddle_BaseColor.png",
+        "Roughness": "assets-source/art-sample/realism-yard-v1/environment/textures/Puddle_Roughness.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/Puddle_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Roughness": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Ground_WallMoss",
+      "shader": "Standard",
+      "baseColor": [
+        0.052,
+        0.078,
+        0.025,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.95,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_Grass_0",
+      "shader": "Standard",
+      "baseColor": [
+        0.105,
+        0.135,
+        0.035,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.85,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_Grass_1",
+      "shader": "Standard",
+      "baseColor": [
+        0.16,
+        0.17,
+        0.065,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.85,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_Grass_2",
+      "shader": "Standard",
+      "baseColor": [
+        0.22,
+        0.2,
+        0.095,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.85,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_Grass_3",
+      "shader": "Standard",
+      "baseColor": [
+        0.072,
+        0.11,
+        0.028,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.85,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_Leaf_0",
+      "shader": "Standard",
+      "baseColor": [
+        0.12,
+        0.17,
+        0.045,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.79,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_Leaf_1",
+      "shader": "Standard",
+      "baseColor": [
+        0.17,
+        0.2,
+        0.065,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.79,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_Leaf_2",
+      "shader": "Standard",
+      "baseColor": [
+        0.22,
+        0.21,
+        0.077,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.79,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_Leaf_3",
+      "shader": "Standard",
+      "baseColor": [
+        0.09,
+        0.145,
+        0.032,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.79,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_Bark",
+      "shader": "Standard",
+      "baseColor": [
+        0.31,
+        0.29,
+        0.21,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.92,
+      "normalStrength": 0.7,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/wood_planks_grey_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/wood_planks_grey_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/wood_planks_grey_Roughness.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/wood_planks_grey_AO.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/Vegetation_Bark_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Vegetation_BirchBark",
+      "shader": "Standard",
+      "baseColor": [
+        0.82,
+        0.78,
+        0.65,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.91,
+      "normalStrength": 0.65,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_Roughness.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_AO.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/Vegetation_BirchBark_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Ground_FallenLeaves",
+      "shader": "Standard",
+      "baseColor": [
+        0.16,
+        0.105,
+        0.037,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.93,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Ground_Pebble_0",
+      "shader": "Standard",
+      "baseColor": [
+        0.13,
+        0.14,
+        0.12,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.84,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Ground_Pebble_1",
+      "shader": "Standard",
+      "baseColor": [
+        0.2,
+        0.205,
+        0.18,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.84,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Ground_Pebble_2",
+      "shader": "Standard",
+      "baseColor": [
+        0.29,
+        0.27,
+        0.22,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.84,
+      "normalStrength": 0.6,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Facade_BakedPhotographicPlaster",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.75,
+      "normalStrength": 0.65,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/Facade_Atlas_BaseColor.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/Facade_Atlas_Roughness.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/Facade_Atlas_Normal.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/Facade_Atlas_AO.png",
+        "MetallicSmoothness": "assets-source/visual-slice/environment/realism-v1-r5/textures/Facade_BakedPhotographicPlaster_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Roughness": false,
+        "Normal": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Concrete_Plinth",
+      "shader": "Standard",
+      "baseColor": [
+        0.58,
+        0.6,
+        0.56,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.75,
+      "normalStrength": 0.8,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_Roughness.png",
+        "AO": "assets-source/visual-slice/environment/realism-v1-r5/textures/concrete_wall_004_AO.png",
+        "MetallicSmoothness": "assets-source/visual-slice/environment/realism-v1-r5/textures/Concrete_Plinth_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "GlazingPutty_Lime_r7",
+      "shader": "Standard",
+      "baseColor": [
+        0.43,
+        0.44,
+        0.39,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.84,
+      "normalStrength": 0.3,
+      "alphaMode": "Opaque",
+      "maps": {
+        "MetallicSmoothness": "assets-source/visual-slice/environment/realism-v1-r7/textures/GlazingPutty_Lime_r7_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Fastener_WornSteel_r7",
+      "shader": "Standard",
+      "baseColor": [
+        0.2,
+        0.22,
+        0.21,
+        1
+      ],
+      "metallic": 0.9,
+      "roughness": 0.38,
+      "normalStrength": 0.3,
+      "alphaMode": "Opaque",
+      "maps": {
+        "MetallicSmoothness": "assets-source/visual-slice/environment/realism-v1-r7/textures/Fastener_WornSteel_r7_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "Hinge_PaintedOxidizedSteel_r7",
+      "shader": "Standard",
+      "baseColor": [
+        0.073,
+        0.09,
+        0.081,
+        1
+      ],
+      "metallic": 0.35,
+      "roughness": 0.59,
+      "normalStrength": 0.3,
+      "alphaMode": "Opaque",
+      "maps": {
+        "MetallicSmoothness": "assets-source/visual-slice/environment/realism-v1-r7/textures/Hinge_PaintedOxidizedSteel_r7_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "WindowGlass_3mm_r7",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        0.0
+      ],
+      "metallic": 0,
+      "roughness": 0.06,
+      "normalStrength": 0.3,
+      "alphaMode": "Transparent",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r7/textures/WindowGlass_r7_BaseColor.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r7/textures/WindowGlass_r7_Roughness.png",
+        "MetallicSmoothness": "assets-source/visual-slice/environment/realism-v1-r7/textures/WindowGlass_3mm_r7_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Roughness": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "WindowTimber_r7",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.65,
+      "normalStrength": 0.22,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r7/textures/WindowTimber_r7_BaseColor.png",
+        "Normal": "assets-source/visual-slice/environment/realism-v1-r7/textures/WindowTimber_r7_Normal.png",
+        "Roughness": "assets-source/visual-slice/environment/realism-v1-r7/textures/WindowTimber_r7_Roughness.png",
+        "MetallicSmoothness": "assets-source/visual-slice/environment/realism-v1-r7/textures/WindowTimber_r7_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "Roughness": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "WindowEndgrain_r7",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.78,
+      "normalStrength": 0.3,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/visual-slice/environment/realism-v1-r7/textures/WindowEndgrain_r7_BaseColor.png",
+        "MetallicSmoothness": "assets-source/visual-slice/environment/realism-v1-r7/textures/WindowEndgrain_r7_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "WeatherSeal_r7",
+      "shader": "Standard",
+      "baseColor": [
+        0.018,
+        0.022,
+        0.019,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.89,
+      "normalStrength": 0.3,
+      "alphaMode": "Opaque",
+      "maps": {
+        "MetallicSmoothness": "assets-source/visual-slice/environment/realism-v1-r7/textures/WeatherSeal_r7_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "M_PaintedSteel",
+      "shader": "Standard",
+      "baseColor": [
+        0.2199999988079071,
+        0.2800000011920929,
+        0.2549999952316284,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6000000238418579,
+      "normalStrength": 1,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/model-production/personal-locker-game-v1/textures/Paint_v2_BaseColor.png",
+        "Metallic": "assets-source/model-production/personal-locker-game-v1/textures/Paint_v2_Metallic.png",
+        "Roughness": "assets-source/model-production/personal-locker-game-v1/textures/Paint_v2_Roughness.png",
+        "Normal": "assets-source/model-production/personal-locker-game-v1/textures/Paint_v2_Normal.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment/textures/M_PaintedSteel_MetallicSmoothness.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Metallic": false,
+        "Roughness": false,
+        "Normal": false,
+        "MetallicSmoothness": false
+      },
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "materialName": "M_ExposedSteel",
+      "shader": "Standard",
+      "baseColor": [
+        0.27000001072883606,
+        0.2849999964237213,
+        0.28999999165534973,
+        1.0
+      ],
+      "metallic": 0.8799999952316284,
+      "roughness": 0.3799999952316284,
+      "normalStrength": 1,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "materialName": "M_OxidizedSteel",
+      "shader": "Standard",
+      "baseColor": [
+        0.06499999761581421,
+        0.04800000041723251,
+        0.032999999821186066,
+        1.0
+      ],
+      "metallic": 0.6499999761581421,
+      "roughness": 0.7200000286102295,
+      "normalStrength": 1,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "materialName": "M_AgedEnamel",
+      "shader": "Standard",
+      "baseColor": [
+        0.6399999856948853,
+        0.6100000143051147,
+        0.49000000953674316,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.6800000071525574,
+      "normalStrength": 1,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y"
+    },
+    {
+      "materialName": "M_Rubber",
+      "shader": "Standard",
+      "baseColor": [
+        0.017999999225139618,
+        0.020999999716877937,
+        0.01899999938905239,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8600000143051147,
+      "normalStrength": 1,
+      "alphaMode": "Opaque",
+      "maps": {},
+      "srgb": {},
+      "normalConvention": "OpenGL +Y"
+    }
+  ],
+  "notes": [
+    "Normal maps import as tangent normal, OpenGL +Y.",
+    "BaseColor sRGB; scalar/normal/AO/packed linear.",
+    "Packed MetallicSmoothness R=metal, A=1-roughness. SmoothnessTextureChannel=MetallicAlpha.",
+    "Vegetation is opaque folded double-sided geometry; no alpha test, no collider on blades/leaves.",
+    "Rainwater is opaque Standard with low roughness; planar reflection is not supplied."
+  ]
+}

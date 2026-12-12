@@ -1,0 +1,20 @@
+--- read-armor-v3.py
++++ read-armor-v3a.py
+@@ -80,7 +80,7 @@
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute-owned-readonly',action='store_true')
+     for name in ('inputs','inputs-sha256','manifest-sha256','output'):p.add_argument('--'+name,required=True)
+     a=p.parse_args();need(a.execute_owned_readonly,'ROOT_READONLY_FLAG')
+-    m=read({'path':str(HERE/'manifest-v3.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
++    m=read({'path':str(HERE/'manifest-v3a.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
+     need(m.get('runner_source_pins_bound') is True and all(type(m['source_sha256'].get(n)) is str and re.fullmatch('[0-9a-f]{64}',m['source_sha256'][n]) for n in m['required_runner_source_paths']),'REVIEWED_V2_RUNNER_SOURCE_PINS_PENDING')
+     b=read({'path':a.inputs,'sha256':a.inputs_sha256});need(b.get('execution_ready') is True and b['run_id']==RUN and b['server_id']==SERVER,'REVIEWED_INPUTS_PENDING')
+     signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('READONLY60')));signal.alarm(60)
+@@ -91,7 +91,7 @@
+     need(runtime['run']=='t3-r1' and runtime['run_id']==RUN and runtime['server_id']==SERVER and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(k.startswith('qa_') and v for k,v in runtime.items()),'DEFAULT_OWN_RUNTIME')
+     summary=read(b['native_summary']);phase=read(b['armor_evidence']);index=read(b['native_index'])
+     case=Path(b['native_summary']['path']).parent;bound=read(b['case_binding'])
+-    need(case.parent==ROOT/'work/s3-t3-visual-armor-staged/runner/runs' and re.fullmatch('armor-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('armor_evidence','native_index','case_binding')) and bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['source_sha256']['work/s3-t3-visual-armor-staged/runner/armor-two-v2.py'],'ACTUAL_CASE_SOURCE_RUNTIME_LINK')
++    need(case.parent==ROOT/'work/s3-t3-visual-armor-staged/runner/runs' and re.fullmatch('armor-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('armor_evidence','native_index','case_binding')) and bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['source_sha256']['work/s3-t3-visual-armor-staged/runner/armor-two-v2a.py'],'ACTUAL_CASE_SOURCE_RUNTIME_LINK')
+     need(summary['status']=='NATIVE_ARMOR_TYPED_ART_REVIEW_PENDING' and summary['failure'] is None and not summary['cleanup_errors'] and summary['elapsed_seconds']<=600,'NATIVE_COMPLETE_CLEAN')
+     need(summary['new_shots']==summary['medical_actions']==summary['new_corpses']==0,'NO_FIRE_MEDICAL_CORPSE')
+     need({r['ordinal'] for r in summary['actors']}=={47,48} and all(r['native']['native_exit_code']==0 and r['native']['lease_cleanup_confirmed'] is True for r in summary['actors']),'BOTH_OWN_LEASES_CLOSED')

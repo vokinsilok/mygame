@@ -1,0 +1,31 @@
+{
+  "purpose": "V13_ACCEPTED_FIRST_VALID_STARTUP_POLICY_ONLY",
+  "status": "SOURCE_ONLY_PENDING_REVIEW",
+  "old_driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/load-clients-lease-confirmation-v12.py",
+    "sha256": "744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b"
+  },
+  "new_driver_sha256": "13c7d65c95fdc2111ae0f7edbcf164121ce1c1c2e7aeb1f17abcf3f4e5334876",
+  "factory": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/native-first-response30-staged/bind-startup30.py",
+    "sha256": "b758431c5175e355c6a707302405424717dde38e5c7236f2941a12e4d53f6b57"
+  },
+  "factory_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/native-first-response30-staged/manifest.json",
+    "sha256": "373470a7e5d5f00c4c3cea79d8f848833a5577dd9912a7d74a974b5005b7e67c"
+  },
+  "literal_replacements": [
+    [
+      "native = module('s3_load_native', ROOT / 'work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py')\n",
+      "native = module('s3_load_native', ROOT / 'work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py')\nstartup_policy_path = ROOT / 'work/s3-t3-load/native-first-response30-staged/bind-startup30.py'\nif hashlib.sha256(startup_policy_path.read_bytes()).hexdigest() != 'b758431c5175e355c6a707302405424717dde38e5c7236f2941a12e4d53f6b57':\n    raise ValueError('PINNED_ACCEPTED_STARTUP_POLICY_REQUIRED')\nstartup_policy = module('s3_load_accepted_startup30', startup_policy_path)\nnative.NativeClient = startup_policy.bind(native)\n"
+    ],
+    [
+      "perimeter14-fifo-storage-v12-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock-exact-world-view-retry-lease-confirmation",
+      "perimeter14-fifo-storage-v13-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock-exact-world-view-retry-lease-confirmation-first-valid-response-startup30"
+    ]
+  ],
+  "inverse_exact": true,
+  "uses_no_optional_observer_callback": true,
+  "first_valid_startup30_runtime12_request25_control29_stop28_caps_FIFO_input_physics_unchanged": true,
+  "profile_or_capacity_pass": false
+}

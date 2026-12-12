@@ -1,0 +1,89 @@
+{
+  "dateMoscow": "2026-11-03",
+  "recordedAtMoscow": "2026-11-03T12:48:05.291926+03:00",
+  "ownerApproval": "Хорошо — девятка APPPROVAL-SHOW-2026-11-03, АК уже существует",
+  "newApprovedAssets": [
+    "pm",
+    "load_vest",
+    "field_jacket",
+    "pm_holster",
+    "ratnik_goggles",
+    "ratnik_knee_pads",
+    "ratnik_elbow_pads",
+    "ratnik_patrol_pack"
+  ],
+  "createdBeforeCoordinationPause": [
+    {
+      "assetId": "pm",
+      "taskId": "01a1a0cb-d5fb-7218-8b60-17dd2389bf20",
+      "createdAtObserved": 1793699078155,
+      "createdAtMoscow": "2026-11-03T12:44:38.155000+03:00",
+      "lastCloudStatus": "SUCCEEDED",
+      "lastCloudProgress": 100,
+      "consumedCreditsReported": 35,
+      "journalState": "cloud_succeeded_pending_download",
+      "mediaDownloaded": false
+    },
+    {
+      "assetId": "load_vest",
+      "taskId": "01a1a0cb-ee4f-742f-aed8-1e117aa64c68",
+      "createdAtObserved": 1793699083916,
+      "createdAtMoscow": "2026-11-03T12:44:43.916000+03:00",
+      "lastCloudStatus": "IN_PROGRESS",
+      "lastCloudProgress": 99,
+      "consumedCreditsReported": 35,
+      "journalState": "accepted",
+      "mediaDownloaded": false
+    },
+    {
+      "assetId": "field_jacket",
+      "taskId": "01a1a0cc-03c5-70fa-b150-ecbb7144ddfa",
+      "createdAtObserved": 1793699089173,
+      "createdAtMoscow": "2026-11-03T12:44:49.173000+03:00",
+      "lastCloudStatus": "IN_PROGRESS",
+      "lastCloudProgress": 99,
+      "consumedCreditsReported": 35,
+      "journalState": "accepted",
+      "mediaDownloaded": false
+    },
+    {
+      "assetId": "pm_holster",
+      "taskId": "01a1a0cc-1048-7038-8aa6-d872e2ed033a",
+      "createdAtObserved": 1793699092418,
+      "createdAtMoscow": "2026-11-03T12:44:52.418000+03:00",
+      "lastCloudStatus": "SUCCEEDED",
+      "lastCloudProgress": 100,
+      "consumedCreditsReported": 35,
+      "journalState": "cloud_succeeded_pending_download",
+      "mediaDownloaded": false
+    }
+  ],
+  "notSubmitted": [
+    "ratnik_goggles",
+    "ratnik_knee_pads",
+    "ratnik_elbow_pads",
+    "ratnik_patrol_pack"
+  ],
+  "nextCreationRequiresExplicitRootAck": true,
+  "localDownloadsRequireSeparateResourceAck": true,
+  "budget": {
+    "priorSpent": 630,
+    "knownNewTaskConsumedCredits": 140,
+    "journalSettled": 700,
+    "journalReserved": 70,
+    "totalExistingCommitment": 770,
+    "plannedAfterAll8": 910,
+    "cap": 1000,
+    "perAssetCap": 40,
+    "lastBalanceObservedBeforeNewRequests": 2570,
+    "expectedBalanceAfter4NotRechecked": 2430
+  },
+  "sideEffects": {
+    "mediaDownloads": 0,
+    "collectors": 0,
+    "newNativeUI": 0,
+    "newBlenderOrUnity": 0
+  },
+  "existingAKAndBackpackDuplicated": false,
+  "nextStep": "Не отменять/не пересоздавать4existing. Ждать отдельный RootACK наcloudcreate оставшихся4; только затем вызовы. До отдельногоresourceACK нескачиватьдажепревью."
+}

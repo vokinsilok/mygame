@@ -1,0 +1,119 @@
+# T1 — независимое review / целевые API и store проверки
+
+28.10.2026. Версия совместимости `s1.0.1-dev`, проверка внутри первых единых ворот T1. Проверяющий: `t1_review`; продуктовые исходники не изменял. Полный S1/T1 **не пройден**: этот отчёт подтверждает только перечисленные интерфейсы и инварианты, не игровой сеанс и не приёмку владельцем.
+
+## Проверенный снимок и среда
+
+macOS Apple Silicon, .NET 10.0.301, локальный PostgreSQL16. Хеши рассмотренных исходников, common binary и release manifest/descriptor: [baseline-sha256.json](../../../work/s1-t1-review/baseline-sha256.json). В корне нет Git, поэтому baseline закреплён SHA256. Common API выполнялся из существующего `apps/common-server/bin/Debug/net10.0/CommonServer.dll`; store/rules probe компилирует непосредственно исходники PostgreSqlCharacterStore, CharacterCommit, ZoneExpedition, AuthorityWindow. Binary API и source baseline не заменяют воспроизводимую release-сборку.
+
+Для QA создавались новые synthetic DB/ограниченные роли `s1qa_*` в существующем локальном кластере; действующие `s1_common`, `s1_world`, common5080 и чужие процессы не изменялись. API/store retest: DB `s1qa_a52fe8afa6c1` (точное имя — в evidence); install/error retest: DB `s1qa_d462a506dda9`, common loopback5081; процесс QA common остановлен. Данные QA сохранены, пароли/токены не записаны в отчёт или fixtures. Вывод common остаётся локальным evidence, не предназначен для внешней публикации. Несколько ранних fixtures DB сохранены после уточнения тестового helper, пользовательские данные не удалялись.
+
+## Реально проверено
+
+[run_api.py](../../../tests/s1/run_api.py): 26 API/store assertions passed; 25 API проверки и агрегированный результат store probe. [api-store-results.json](../../../work/s1-t1-review/api-store-results.json). В этом файле последний failed относится к ошибке выбора fixture installer probe (.txt отсутствует), не к продукту; после исправления helper отдельный install retest passed: [api-results.json](../../../work/s1-t1-review/api-results.json).
+
+- Два synthetic аккаунта: регистрация, вход; 8 конкурентных issue дают ровно один200 и семь409.
+- Validate принимает правильный tuple; неверный ticket и клиентский доступ к private renew отвергаются401. Login/current не заменяет lease.
+- Чужой revoke409; revoke блокирует issue и renew до stopped ACK; новая generation увеличивается; старый stopped не останавливает новую сессию.
+- Snapshot: первая запись, exact replay, conflict одного revision, новая revision, stale rejection, unknown field400, собственный GET без чужой копии, unauthenticated GET401.
+
+[StoreProbe](../../../tests/s1/StoreProbe/Program.cs): 12 checks passed на реальном PostgreSQL. [store.log](../../../work/s1-t1-review/store.log).
+
+- Реальные переходы start→quest→artifact→reward; восемь конкурентных повторов одного durable commit возвращают replay версии4, деньги остаются1500, артефакт удалён, quest завершён.
+- Стабильные UID стартового комплекта переживают загрузку. Новый operation не повторяет награду выполненного quest.
+- Один operation с другими state или character отвергается. Две независимые операции одной expected revision: один CAS winner, один DBConcurrencyException, версия увеличивается ровно один раз.
+- Durable operation journal читается новым экземпляром store без исходной памяти. Late renew не оживляет истёкшее authority; revoke не отменяется renew.
+
+«Потерянный ACK» здесь означает: успешный реальный commit выполнен, результат намеренно отброшен, затем тот же request повторён. Разрыв TCP/исключение непосредственно при COMMIT и аварийный restart PostgreSQL этим не проверены.
+
+## Review и дефекты
+
+**P1 — дубликат transport через строковые формы account GUID.** Исходный `S1Dedicated.Approve` использовал `HashSet<string>` исходного account_id, хотя Guid.TryParse и common API нормализуют идентификатор. Второй клиент мог передать uppercase/N-форму того же GUID и обойти удержание аккаунта при том же tuple/ticket, получив параллельную загрузку одного персонажа. Передано координатору сразу; исправлено им в T1 r2 на `HashSet<Guid>`, `Add(id)` / `Remove(s.Character)`. Статическое review исправления выполнено. Попытка двух настоящих NGO transports с alias account **не проверена**, поэтому runtime regression пока открыта.
+
+**P2 — non-JSON errors могут завершить launcher.** `S1PlatformClient.Send` безусловно разбирает error response как JSON; `S1Window.Run` не ловит JsonException. Rate limiter common по умолчанию возвращает пустой429, Development binding malformed JSON — plaintext400. Реально подтверждён400 с non-JSON при unknown snapshot field. Нужно безопасно переводить невалидное/пустое error body в управляемую ошибку платформы и нормализовать ответы API. Исправлено platform исполнителем в этом T1: common нормализует binding400/429 в JSON, S1PlatformClient безопасно обрабатывает пустое/non-JSON тело и malformed success. Адресный retest passed: реальный malformed binding400 содержит INVALID_REQUEST; rate limiter429 содержит RATE_LIMITED; настоящий S1PlatformClient.Login на этом429 возвращает обработанный InvalidOperationException RATE_LIMITED, без JsonException. Evidence: launcher-error.log и api-store-results.json. Полное native UI окно в этом тесте не запускалось.
+
+По исходникам: gameplay принимает owner-only намерения; дальность/скорострельность/патроны/урон считает dedicated; публикация разрешённого snapshot происходит после world commit; token account остаётся launcher, private DB/world keys удаляются из child env. Общий сервер сериализует issue/renew/revoke через account row lock. Хранилище связывает operation с fingerprint и атомарно пишет state+journal с synchronous_commit=on. Эти выводы — review, не подмена сетевой/игровой проверки.
+
+Launcher release путь рассмотрен: pinned local TEST_ONLY keys, запрет HTTP вне loopback test, profile/target/digest/signature, sequence floor, stage→atomic activation, inventory/mode revalidation перед spawn и lifetime use lease. Отдельный manual development path не является проверенной доставкой. Реальный подписанный `s1.0.1-dev-macos-r2` (311 файлов, universal2, entry DevGameS1.app/Contents/MacOS/DevGameS1) проверен продуктовым InstallStore в собственной изолированной установке. 6 checks passed: установка+pre-spawn revalidation; изменение bytes изолированного executable блокирует revalidation; repair восстанавливает; tampered manifest и wrong pinned signing key отвергаются; account validation error обрабатывается. [install.log](../../../work/s1-t1-review/install.log). Оригинальный release и пользовательская установка не изменялись. В probe GameProcess.cs подключён ради настоящего InstallUseLeasePin; два неиспользуемых bootstrap типа — compile scaffolding, process launch/IPC этим не проверяются. Первая попытка helper не скомпилировалась без pin, вторая выявила отсутствие .txt fixture; helper исправлен и retest сужен до installer. Update rollback, cancellation, interrupted activation, actual spawn/running lease и Windows install **не проверены**.
+
+## Непроверенное и следующий шаг T1
+
+Реальный игровой цикл двух клиентов, restart/reconnect dedicated, подмена урона/несовместимого transport package, GUID alias regression, IPC/actual spawn на актуальном client build, звук/контент/анимации/коллизии, frame/tick/memory/network baseline и native Windows выполняются координатором либо остаются открытыми. Linux64 в Docker amd64 на Apple Silicon не доказывает native runtime/performance; сообщённый координатором Mono JIT crash до gameplay запрещает функциональный passed. macOS build success также не заменяет игровой запуск.
+
+Далее в этом же T1: выполнить actual spawn/IPC и двухклиентный gameplay маршрут, закрыть restart и оставшиеся обязательные среды. Известные ограничения transport loopback, single world owner process и dev trust задокументированы и не являются production acceptance.
+
+## Дополнение: фактический native показ и IPC fix (28.10.2026)
+
+Сообщение координатора после native CUA: launcher `.app` реально выполнил registration/login и signed install. Child Unity `--s1-client` стартовал, однако `Console.Out` Unity направил `catalog`/`pong` в Player.log вместо OS stdout; launcher не получил сообщения и остановил игру по heartbeat timeout. Это фактический провал связного IPC маршрута T1, не passed установки/процесса игры целиком.
+
+Координатор изменил `S1Game` на `StreamWriter(Console.OpenStandardOutput(), UTF8Encoding(false))` с AutoFlush и `StreamReader(Console.OpenStandardInput())`; platform исполнитель сбросил `lastPong` непосредственно перед Process.Start. Независимое чтение подтверждает: raw streams обходят Unity Console redirection; JSON-lines остаются UTF-8 без BOM, запись сериализована outputLock и сразу flush; stdin читается фоновым reader с очередью в main thread, доступ к Unity API в reader не добавлен. Это review correctness подхода; новой сборки/native IPC retest проверяющий не запускал. Актуальные исходники после этой правки отличаются от первоначального API/install baseline; дополнительный снимок — `work/s1-t1-review/ipc-review-sha256.json`.
+
+**Смежный P2, открыт:** `S1Game.Update` при pipeClosed/heartbeat timeout вызывает BeginShutdown, который только делает Network.Shutdown и не Application.Quit; при падении launcher может остаться orphan Unity UI. Проверка также обусловлена nonce!=null, поэтому EOF до bootstrap не завершает клиент. Требование контракта «прекращает управление и выходит» полностью не обеспечено. Передано координатору; рекомендуется единый guarded путь потери pipe/heartbeat со shutdown и exit вне Editor. Runtime воспроизведение проверяющим не выполнялось.
+
+В native render участок фактически почти белый; content исполнитель диагностирует `.mtl`/material import. Это ещё не принятый визуальный образец S1. Linux ARM64 toolchain исправляется и проверяется координатором; успешный native Linux gameplay не подтверждён. Живые common5080, native launcher/preview и Editor проверяющий не трогал.
+
+Итог остаётся **T1 not passed**: требуется новая сборка с IPC fixes, реальный launcher→Unity catalog/admission/heartbeat и двухклиентный игровой маршрут, исправленный визуальный показ и оставшиеся целевые среды.
+
+## Native pair r5 — начат связный прогон
+
+По следующему поручению координатора создан `tests/s1/NativePairProbe`: bounded headless driver (10мин от старта, stopfile `work/s1-t1-review/pair/stop`), который напрямую компилирует оригинальные S1PlatformClient, InstallStore/VerifiedInstallHandle и S1GameBridge. Подпись/digest/inventory и pre-spawn revalidation не обходятся; bootstrap/process launch использует продуктовый bridge с `--s1-client -logFile -`. Неиспользуемые BootstrapLeaseIdentity/AdmissionException нужны только для компиляции полного GameProcess.cs; process не подменяется. Новый synthetic аккаунт зарегистрирован/авторизован на действующем common5080, пароль/access token только RAM. Выбор сервера вручную через CUA координатора, autoSelect отсутствует.
+
+28.10.2026 11:41:37UTC actual второй native mac Unity PID4650 запущен из отдельной signed установки в `work/s1-t1-review/pair/install`; release `s1.0.1-dev-macos-r5`, payload SHA256 `91af52c4569b3c1e186a44e0f7a9912ae8916f59d57c47f1702f1c550aa0450c`. Публичные path/PID/login — `pair/metadata.json`; build 0 errors (2 platform warnings SetUnixFileMode для mac-only harness). Первый клиент/Editor и его установка не затронуты. На момент передачи координатору второй клиент ожидает ручного выбора мира; одновременная репликация и игровой маршрут ещё не подтверждены этим фактом запуска. Driver выполняет Stop/Logout только своего аккаунта/child по сигналу или deadline.
+
+Независимое подтверждение второго одновременного клиента: `pair/pair-confirmation.json` содержит authenticated catalog available=true, online2/capacity2; прямое read-only чтение common PostgreSQL показало heartbeat fresh=true (возраст0.71с), два active unexpired lease на двух distinct account/session. Одновременно найдены native client PID4650 и4695. Для catalog создан отдельный synthetic observer, ему game lease не выдавался (current204), access отозван logout. Координатор через CUA подтвердил видимость второй humanoid модели в первом клиенте и репликацию движения W1.2с, сохранил `docs/slices/S1/evidence/two-clients-r5.png`; first player1500/33 и second0/24 оставались раздельны. Это реальное подтверждение двух клиентов, не доказательство большого онлайна. Reconnect сохранений первого клиента подтверждён координатором отдельными `work/s1-local/reconnect-{before,after}.json`; проверяющий эти данные пока не сравнивал.
+
+Pair driver штатно завершён по stopfile координатора28.10.2026 11:49:12UTC: `pair/result.json` подтверждает child_exited=true, stop_marker=true, deadline=false. Process PID4650 отсутствует; managed S1GameBridge.Stop завершил только своего child, platform.Logout отозвал только свой access. Сам bounded driver завершён с exit0. Первый клиент, native dedicated и common остаются во владении координатора, проверяющий их не останавливал. Новые QA запуски не назначены; повтор всего suite не выполняется. Метрики/UI изменения r6 относятся к новому build baseline и не объявляются проверенными evidence r5.
+
+## Новые findings до canonical resource QA
+
+**P1 input focus, r5:** координатор установил, что клики/переключения окон после вылазки расходовали патроны: durable world audit содержит18 отдельных Fire operations (36 выдано−18 выстрелов=18 оставшихся), это не CAS duplication и не потеря БД. S1Game action input не проверял Application.isFocused/cursor/native arming, хотя movement использовал собственные gates. Root r6 добавил focused+CursorLocked+!paused, rearm после отпускания E/Q/Mouse0 при возврате фокуса, убрал повторное переключение cursor на Escape. Runtime retest r6 пока не подтверждён. Исторические synthetic saves не исправлялись: restart baseline18ammo/1500money со стабильными UID, без раскрытия UID в отчёте.
+
+**Canonical ZON-004:** показанный r5 маршрут использовал личный artifact, поэтому остаётся prototype evidence и не доказывает shared first claim канонического S1. Новая persistence модель world resource и интеграция требуют адресного T1 SQL/gameplay retest. Подготовлен WorldResourceProbe на отдельной synthetic PostgreSQL DB со схемами001+002; первый compile ожидает обещанный root optional sourceItemId в ExpeditionRules.Propose. Старый StoreProbe обновлён для recover из EnsureResource persistent source; старый per-player mint больше не считается canonical поведением.
+
+## Canonical resource — PostgreSQL targeted retest
+
+`tests/s1/WorldResourceProbe/run.py`, отдельная restricted synthetic DB `s1qa_resource_91aeefc326`, схемы001+002; 15 meaningful checks passed (exit0). Evidence: `work/s1-t1-review/resources/{result.json,probe.log,baseline-sha256.json}`. Нет запусков Editor/client/common, рабочие игровые saves не изменялись. RootRules теперь требует persistent source UID; новые персонажи получают60totalammo, прежние saved bytes не меняются.
+
+Проверено на реальном PostgreSQL: Load не mint;8 конкурентных Ensure дают одинUID; Recover без source отвергается; два персонажа конкурируют за один sharedUID — одинwinner, loser bytes/version неизменны; winner получает ровноsourceUID с устойчивым ownership. Sale одним commit начисляет1500, очищаетartifact, завершаетquest и создаёт generation2 с новымUID/подготовленнымevent;8 повторов возвращают replay без повторногоform. Повтор eventID и consumedUID нарушает unique constraint и полностью откатывает character/resource. Другой mutation под прежним operation отвергается. Старый fingerprint вручную создан по прежнему бинарному layout, запись seeded в PostgreSQL: оба null-mutation/new constructor и прежний constructor replay совместимы. SQL история содержит2 поколения, ровно1current и1consumed.
+
+Helper: первый compile ожидал ещё не сохранённый sourceItemId API; следующий прогон прошёл12 product checks и остановился на собственной ошибке legacy fixture (несколько positional SQL statements Npgsql); исправлено одним CTE, итоговый15check прогон passed. Fixtures не стирались. Старый StoreProbe Recover обновлён на persistent EnsureSource, его runner применяет все numbered schema; весь API/installer suite не повторялся.
+
+Это проверка нового persistence/правил, **не canonical gameplay acceptance**: Unity consumer/shared-visible disappearance, legacy failclosed, восстановление world resource при dedicated restart, magazines/ballistics/inventory и focus gates r6 ещё требуют текущего интеграционного T1.
+
+## Profile0.2 compatibility и native ARM64 lifecycle — без UI
+
+На заблокированном Mac выполнен только terminal T1 пакет, Editor/UI/ownerroute не затрагивались. `tests/s1/NativeLifecycleProbe` использует продуктовые ReleaseVerifier/InstallStore/VerifiedInstallHandle. Exact signed payload старого r5 при ожидаемых profile_revision `s1.0.2-dev` и profile_sha256 `fc90efad009598df5ebe57d7beb5c2942e21b396a9a953214af321075033d70f` отвергнут `EXPECTED_MISMATCH`; подпись не подменялась, ID/digest старого payload указаны точно, ожидаемая compatibility новая. Новый actual `s1.0.2-dev-macos-r7`, sequence5 установлен в отдельную QA копию и прошёл pre-spawn revalidation. CLI helper проверяет продуктовый installer core, не native launcher UI.
+
+Native Linux ARM64 IL2CPP: новые restricted synthetic DB `s1qa_life_6c214256_common/world`, новый worldUUID/privatekey, отдельный common5082 и DockerUDP127.0.0.1:17778. Official-derived local arm64 runtime image закреплён ID `sha256:f33867efabcc568bcfc7d2631a99cb85e91b5dcce1bbddddab98cef500acb7f3`; build mount read-only, rootfs read-only, uid10001, tmpfs, capabilities dropped, no-new-privileges; credentials временно0600 envfile, удалён после запуска. Дождался S1_SERVER_READY, 7с idle, затем `/tmp/devgame-s1.stop`; за bounded15с получены S1_SERVER_STOPPED, exit0, containerRunning=false, без docker stop/force kill. Owned container удалён, common5082 завершён; synthetic DB сохранены. Действующий common5080/UDP7777 и пользовательские данные не менялись.
+
+`S1_METRICS` разобран как JSON:393 frame samples, pacing frame interval p50≈19.00мс/p95≈21.25мс/max≈48.37мс, Unity allocated140106832bytes; working_set0 означает недоступность, RTT−1 без клиента. Это **idle frame intervals, не tick CPU и не полная игровая нагрузка**. Shutdown log содержит Unity warning о4 persistent allocations и MemoryLeaks summary; источник/последствия без allocation stacks не установлены, отсутствие утечки не заявляется.
+
+Evidence: `work/s1-t1-review/lifecycle/{compat.log,dedicated.log,result.json,baseline-sha256.json}`. Запусков игроков в этом probe нет: сохранение pending player operations, реальный UI/restart/reconnect profile0.2 этим не проверены. Полный T1 остаётся незавершённым.
+
+## Format2 codec/inventory — адресный neutral T1
+
+`tests/s1/InventoryProbe` напрямую компилирует текущие ZoneExpedition/S1Inventory/S1InventoryValidation без Unity, БД и сервисов: **35 checks passed**, exit0. Evidence `work/s1-t1-review/inventory/{probe.log,baseline-sha256.json}`. Independent fixture создаёт прежний97byte format1:18ammo/1500money/quest2/stashtrue, стабильные character/rifle/detector UID и pose/health. Decode сохраняет значения, EncodeFormat2/repeated decode сохраняет все itemUID/bytes; исходные legacy bytes не меняются. Отдельный legacy quest1 с heldartifact сохраняет точныйUID в protective case.
+
+Новый комплект60total=loaded30+spare30. После30 выстрелов Fire отвергается при пустом loaded magazine, хотя spare30 ещё есть; отказ не меняет state. Swap не меняет общий боезапас; stash даёт12loose; поочерёдный refill12 rounds сохраняет сумму и исчерпывает loose, последующее refill отвергается. Artifact Recover без sourceUID запрещён; с source использует его точно, deep proposal copy не изменяет исходник. Charge123.5seconds переживает codec roundtrip точно. DuplicateUID, cyclic attachment, magazine31round, trailing/truncated bytes отвергаются.
+
+Масса: валидный overweight snapshot намеренно сохраняется без удаления вещей; новая добыча при перевесе отвергается и состояние остаётся побайтово прежним. Это соответствует явной политике текущей реализации, а не утверждение, что любой overweight save невалиден.
+
+Независимый inspect S1Dedicated: migration выполняется CAS+постоянным operationID до spawn/control; неизвестный metadata-format отклоняется; bootstrap legacy heldartifact без согласованного sharedfield failclosed, без mint новогоUID. Session Busy сериализует Execute/SavePose, state/project обновляется после commit, заряд считается с последней подтверждённой Capture границы. Timed stash/reload/refill проверяет movement/damage и отменяется detector toggle/fire; shutdown снимает authority и ждёт Busy. Явной потери подтверждённых данных/гонки при этом чтении не обнаружено. Сбой LoadResource после успешного claim/sale может закрыть session, но committed имущество не откатывается — необходим reconnect, не wipe.
+
+Старые StoreProbe/WorldResourceProbe адаптированы к partial inventory sources, новому case при quest и Format constant; выполнен только compile (0 errors, Store0warnings/Resource1nullable-annotation warning). Прежние SQL/API/installer suites не повторялись. Durable migration на живой БД, Unity runtime magazines/timers/detector, client projection, input focus и полный canonical цикл этим neutral harness не проверены; полного T1 passed нет.
+
+## Узкий profile0.3 signed installer retest
+
+Actual `s1.0.3-dev-macos-r8`, sequence6, profileSHA `a53a5fba58a621935a9a907e0688c823468b41ec6b5e97407bc2652182f1e4cc`: **2 адресные проверки passed**, exit0. Product ReleaseVerifier отвергает exact старый signed r7 при ожидании новой0.3 compatibility (`EXPECTED_MISMATCH`); ID/hash прежнего payload заданы точно. Новый r8 установлен product InstallStore в отдельный `work/s1-t1-review/compat3/install`, прошёл signature/digest/inventory и pre-spawn Revalidate. Использованы только public trust/release files; временный loopback public-file endpoint принадлежал bounded harness и остановлен после проверки. Common/БД/Unity/Editor не запускались, живой ownerroute5080/7777 не затронут.
+
+Evidence: `work/s1-t1-review/compat3/{probe.log,result.json,baseline-sha256.json}`; harness `tests/s1/CompatibilityProbe`. Другие suites не повторялись. Native migration admission и GUI0.3 не проверены из-за locked Mac; прежние35neutral inventory checks не являются этим игровым доказательством.
+
+Адресный inspect последней Close/Capture: Capture больше не выходит при уничтоженном Player, поэтому elapsed detector charge считается и сохраняется с последней известной позой; Close снимает authority, отменяет Pending, ждёт Busy, выполняет SavePose до Disconnect/stopped ACK. Это статическое подтверждение направления исправления, не runtime проверка disconnect с pending charge/unknown commit.
+
+## Native0.3 shared claim → sale: read-only DB подтверждение
+
+После реальных действий координатора на native0.3r8 сделаны два согласованных `READ ONLY / REPEATABLE READ` снимка, без изменения gameplay данных: `work/s1-t1-review/native03/claim.json` и `sale.json`. Evidence содержит только summary/hash, raw UID/секретов нет; GUI эмпирика и кадры принадлежат T1-RUNTIME.
+
+Claim: Format2 персонаж имел20totalammo/loaded5/loose11, money0/quest1/artifacttrue. Поле generation1 `owned`; owner соответствует этому персонажу, общий resourceUID точно равен UID его artifact. Во всех сохранённых персонажах мира найден ровно один держатель этого exactUID.
+
+Sale: money_delta=1500, quest2/artifactremoved; durable journal содержит ровно1 CompleteQuest operation данного персонажа. Старый generation1 `consumed`/неcurrent, prepared event и consumed operation сохранены; старыйUID не держит ни один персонаж. Новый current generation2 `unclaimed`, owner отсутствует, UID отличается; formed_by_event нового поколения совпадает с prepared event consumed поколения. История содержит прежнее и новое поколение. Это подтверждает одну устойчивую продажу/реформирование после native маршрута; повтор E проверяет координатор отдельно, не подменяется этим SQL чтением.

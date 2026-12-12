@@ -1,0 +1,291 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_APPLIED_OR_COMPILED",
+  "target": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+  "before_sha256": "27c87a74760f29606ff5e329632bf0bdc6e3d967fd9e5027b870a7602d2914a2",
+  "staged_sha256": "d9a296885c59a69f01e89b5046f175b709e203aa4ade21943beb8b298b8864ad",
+  "literal_replacement": [
+    "moveStance==DevGame.Prototype.Core.PrototypeStance.Crouched?1.5f:4f;",
+    "moveStance==DevGame.Prototype.Core.PrototypeStance.Crouched?1.5f:2f;"
+  ],
+  "full_inverse_exact": true,
+  "only_standing_diagnostic_analog_approach_meters_4_to_2": true,
+  "prone05_crouched15_unchanged": true,
+  "all_runtime_physics_speed_acceleration_FPS_network_input_cadences_tolerance_deadline_storage14_FIFO1_unchanged": true,
+  "saved_state_changes": false,
+  "source_refs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "sha256": "27c87a74760f29606ff5e329632bf0bdc6e3d967fd9e5027b870a7602d2914a2"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "sha256": "45d9ebec809c1d8d9e8d8cdc3c6765c4d22c5e8903e488e3f68bd2c9e3ab5169"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs",
+      "sha256": "10b87e796204dc5f2283f6384a9151e7019c4929f2d38eb5a44320125c9bfdbb"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/native-first-response30-staged/load-clients-first-response30-v13.py",
+      "sha256": "13c7d65c95fdc2111ae0f7edbcf164121ce1c1c2e7aeb1f17abcf3f4e5334876"
+    }
+  ],
+  "idealized_model_not_game_or_math_bound_under_network_delay": {
+    "model": "instantaneous position-feedback integral dr/(3.2*min(1,r/approach)); endpoint tolerance.08, initial shortest distance segment-.08; ignores latency, inertia, collisions, requests and queue handoff",
+    "rows": [
+      {
+        "ordinal": 0,
+        "outbound_distances": [
+          1.0,
+          16.5,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 68.62990253419937,
+          "2": 39.95823333195929
+        }
+      },
+      {
+        "ordinal": 1,
+        "outbound_distances": [
+          1.0,
+          15.0,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 67.69240253419937,
+          "2": 39.02073333195929
+        }
+      },
+      {
+        "ordinal": 2,
+        "outbound_distances": [
+          1.0,
+          13.5,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 66.75490253419937,
+          "2": 38.08323333195929
+        }
+      },
+      {
+        "ordinal": 3,
+        "outbound_distances": [
+          1.0,
+          12.0,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 65.81740253419937,
+          "2": 37.14573333195929
+        }
+      },
+      {
+        "ordinal": 4,
+        "outbound_distances": [
+          1.0,
+          10.5,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 64.87990253419937,
+          "2": 36.20823333195929
+        }
+      },
+      {
+        "ordinal": 5,
+        "outbound_distances": [
+          1.0,
+          9.0,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 63.94240253419937,
+          "2": 35.27073333195929
+        }
+      },
+      {
+        "ordinal": 6,
+        "outbound_distances": [
+          1.0,
+          7.5,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 63.00490253419937,
+          "2": 34.33323333195929
+        }
+      },
+      {
+        "ordinal": 7,
+        "outbound_distances": [
+          1.0,
+          6.0,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 62.06740253419937,
+          "2": 33.39573333195929
+        }
+      },
+      {
+        "ordinal": 8,
+        "outbound_distances": [
+          1.0,
+          4.5,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 61.12990253419937,
+          "2": 32.45823333195929
+        }
+      },
+      {
+        "ordinal": 9,
+        "outbound_distances": [
+          1.0,
+          3.0,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 60.08062567210012,
+          "2": 31.520733331959292
+        }
+      },
+      {
+        "ordinal": 10,
+        "outbound_distances": [
+          1.0,
+          1.5,
+          7.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 58.27830881043257,
+          "2": 30.517620445775822
+        }
+      },
+      {
+        "ordinal": 21,
+        "outbound_distances": [
+          1.5,
+          4.75,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 50.60994122200955,
+          "2": 25.902186651564318
+        }
+      },
+      {
+        "ordinal": 32,
+        "outbound_distances": [
+          1.5,
+          3.25,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 49.6097842889328,
+          "2": 24.964686651564318
+        }
+      },
+      {
+        "ordinal": 42,
+        "outbound_distances": [
+          1.5,
+          1.75,
+          1.25,
+          2.25,
+          0.7071067811865476,
+          1.25,
+          1.118033988749895
+        ],
+        "idealized_roundtrip_seconds": {
+          "4": 48.00751438528149,
+          "2": 24.008032208900218
+        }
+      }
+    ],
+    "sum_seconds": {
+      "4": 850.5052971865508,
+      "2": 462.78735927739757
+    },
+    "cannot_establish_capacity_or_actual_late_position_overdrive": true
+  },
+  "observed_full53_first9_completion_offsets_seconds": [
+    76.45,
+    149.62,
+    219.54,
+    271.47,
+    341.1,
+    395.89,
+    448.05,
+    510.26,
+    583.2
+  ],
+  "fatigue_not_speed_factor": true,
+  "required_next": "source review, coherent3compile, actual same route at.08/25 plus short.25 standing.05 settle, full50 originalgates onlyafter ordinaryreturn+RO"
+}

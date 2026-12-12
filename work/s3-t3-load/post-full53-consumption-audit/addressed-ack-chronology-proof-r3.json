@@ -1,0 +1,18 @@
+{
+  "before": "fcc6e341fbc2d0f68614f59ae5199660ce0e19d7e7d9ab6132109da52252e0a3",
+  "after": "c50dd08670af24bc202a2972f8455b5918962af75d3b28a95de8fc1ac99666f4",
+  "full_inverse_exact_including_unique_order_helper": true,
+  "added_helper": " // Native Python dict хранит порядок первого settled ACK, last_supply_uid — последний settled ACK.\n // При Food<=1/Water<=2 эти два независимых факта однозначно восстанавливают до3 uses без чтения observed state.\n static JProperty[] OrderedUses(JObject acks,string last){\n  var properties=acks.Properties().ToArray();Need(properties.Length<=2,\"ACK_UID_COUNT_BOUND\");\n  if(properties.Length==0){Need(string.IsNullOrEmpty(last),\"EMPTY_ACK_LAST_UID\");return Array.Empty<JProperty>();}\n  Need(properties.Select(p=>(int)p.Value[\"Template\"]).Distinct().Count()==properties.Length,\"ONE_UID_PER_SUPPLY_TYPE\");\n  var counts=properties.Select(p=>(int)p.Value[\"confirmedUseCount\"]).ToArray();Need(counts.All(c=>c>=1&&c<=2)&&counts.Sum()<=3,\"ACK_USE_COUNT_BOUND\");\n  var used=new int[counts.Length];var matches=new List<JProperty[]>();var path=new List<JProperty>();\n  void Visit(int firstSeen){\n   if(path.Count==counts.Sum()){if(path[^1].Name==last)matches.Add(path.ToArray());return;}\n   for(int i=0;i<properties.Length;i++){\n    if(used[i]==counts[i]||used[i]==0&&i!=firstSeen)continue;\n    bool fresh=used[i]==0;used[i]++;path.Add(properties[i]);Visit(firstSeen+(fresh?1:0));path.RemoveAt(path.Count-1);used[i]--;\n   }\n  }\n  Visit(0);Need(matches.Count==1,\"UNIQUE_ACK_CHRONOLOGY_REQUIRED\");return matches[0];\n }\n",
+  "loop_replacement": [
+    "for(int cycle=0;cycle<2;cycle++)foreach(var ack in acks.Properties().Where(p=>(int)p.Value[\"confirmedUseCount\"]>cycle).OrderBy(p=>(int)p.Value[\"Template\"]==10?0:1)){",
+    "var useIndex=new Dictionary<string,int>();foreach(var ack in OrderedUses(acks,(string)client[\"last_supply_uid\"])){int cycle=useIndex.GetValueOrDefault(ack.Name);useIndex[ack.Name]=cycle+1;"
+  ],
+  "comment_replacement": [
+    "// Actual53: два bounded nourish цикла Water→Food; aggregateACK max2, все13 fields сравниваются без исключений.",
+    "// Actual53: unique first-ACK/last-ACK chronology, плюс один pinned native Use0; никаких исключений для observed DTO."
+  ],
+  "chronology_uses_only_summary_first_property_order_counts_and_last_supply_uid_NOT_observed_state": true,
+  "require_unique_candidate_or_REFUSE": true,
+  "initial_actor26_water_first_failure_and_binary_retained": true,
+  "all_original13bitweightimmutable_guards_and_extra_native0pins_unchanged": true
+}

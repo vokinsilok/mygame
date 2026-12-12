@@ -1,0 +1,48 @@
+--- before/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ after/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -102,6 +102,7 @@
+         string productionBeforeOperation="";byte productionBeforeResult;bool productionTimerSeen;float productionMaxDuration;
+         string uiBeforeAck="";
+         uint beforeShots;
++        string fireBeforeOwnerOperation="";
+         bool manualInput;
+         bool Ready()=>game!=null && !game.IsDedicated && game.Network!=null && game.Network.IsConnectedClient
+             && player!=null && player==game.LocalPlayer && player.IsSpawned && player.IsOwner && player.IsClient && !player.IsServer
+@@ -333,14 +334,35 @@
+             if(kind=="fire")
+             {
+                 if(!Guid.TryParse(Text(command,"operation"),out operation)||operation==Guid.Empty)throw new IOException("FIRE_OPERATION_REQUIRED");
++                if(command["owner_nv_commit"]!=null&&command["owner_nv_commit"].Type!=JTokenType.Boolean)throw new IOException("FIRE_OWNER_NV_FLAG_INVALID");
++                bool ownerNv=(bool?)command["owner_nv_commit"]??false;
+                 if(!submitted)
+                 {
+                     if(Capturing||(game.Presentation?.BlocksInput??false)||(game.GetComponent<S2Hud>()?.Open??false)||player.ArrivalSelectionAllowed.Value||player.S3ControlBlocked.Value||game.S3Blocking)throw new IOException("FIRE_INPUT_BLOCKED");
+-                    var camera=player.GetComponentInChildren<Camera>();if(camera==null)throw new IOException("FIRE_CAMERA_REQUIRED");
++                    Vector3 aim;
++                    if(command["aim"] is JObject provided){
++                        if(provided.Count!=3||new[]{"x","y","z"}.Any(k=>provided[k]==null||(provided[k].Type!=JTokenType.Integer&&provided[k].Type!=JTokenType.Float)))throw new IOException("FIRE_AIM_INVALID");
++                        aim=new Vector3((float?)provided["x"]??float.NaN,(float?)provided["y"]??float.NaN,(float?)provided["z"]??float.NaN);
++                        if(!float.IsFinite(aim.sqrMagnitude)||aim.sqrMagnitude<.9f||aim.sqrMagnitude>1.1f)throw new IOException("FIRE_AIM_INVALID");
++                    }else{
++                        if(command["aim"]!=null)throw new IOException("FIRE_AIM_INVALID");
++                        var camera=player.GetComponentInChildren<Camera>();if(camera==null)throw new IOException("FIRE_CAMERA_REQUIRED");aim=camera.transform.forward;
++                    }
++                    if(ownerNv){fireBeforeOwnerOperation=player.LastWeaponOperation.Value.ToString();if(fireBeforeOwnerOperation==operation.ToString("D"))throw new IOException("FIRE_OLD_OWNER_OPERATION_NOT_FRESH");}
+                     beforeShots=player.Shots.Value;submitted=true;
+-                    player.Request(ExpeditionAction.Fire,camera.transform.forward,operation);status="fire_submitted";
++                    player.Request(ExpeditionAction.Fire,aim,operation);status="fire_submitted";
+                 }
+                 if(player.Shots.Value>beforeShots+1)throw new IOException("UNEXPECTED_EXTRA_SHOTS");
++                if(ownerNv){
++                    bool matches=player.LastWeaponOperation.Value.ToString()==operation.ToString("D");int result=player.LastWeaponResult.Value;
++                    if(matches&&result==2){
++                        response=new JObject{["operation"]=operation.ToString("D"),["shot_commit_observed"]=false,["owner_NV_observed"]=true,["owner_NV_result"]=result,["ack_observed"]=false};Finish("fire_commit_rejected");return;
++                    }
++                    if(matches&&result==1&&player.Shots.Value==beforeShots+1){
++                        response=new JObject{["operation"]=operation.ToString("D"),["shot_commit_observed"]=true,["shots_delta"]=1,["owner_NV_observed"]=true,["owner_NV_result"]=result,["ack_observed"]=false};Finish("fire_commit_observed");
++                    }
++                    return;
++                }
+                 if(player.Shots.Value==beforeShots+1)
+                 {
+                     response=new JObject{["operation"]=operation.ToString("D"),["shot_commit_observed"]=true,["shots_delta"]=1,["ack_observed"]=false};Finish("fire_commit_observed");

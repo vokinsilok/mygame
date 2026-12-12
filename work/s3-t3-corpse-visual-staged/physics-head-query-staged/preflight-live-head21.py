@@ -1,0 +1,21 @@
+from pathlib import Path
+import hashlib,importlib.util,json,subprocess,time
+R=Path('/Users/vokinsilok/DevGame');H=Path(__file__).resolve().parent
+RP=R/'work/s3-t3-stand/stands/t3-visual-corpse-s3b-r1/runtime-20261102-063724-c9540a84-2.json'
+def sha(p):
+ with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def mod(n,p):
+ s=importlib.util.spec_from_file_location(n,p);v=importlib.util.module_from_spec(s);s.loader.exec_module(v);return v
+rt=json.loads(RP.read_text());planpath=H/'controller-no-fire-ready.json';plan=json.loads(planpath.read_text());bp=Path(plan['temporary_server_manifest']['path']);b=json.loads(bp.read_text());source=R/'work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json';s=json.loads(source.read_text());assert len(s)==459 and all(sha(R/p)==v for p,v in s.items())
+ids=subprocess.run(['docker','ps','--filter','label=devgame.s3.run='+plan['run_id'],'--format','{{.ID}}'],capture_output=True,text=True,check=True).stdout.split();assert len(ids)==1;fmt='{{json .Id}} {{json .Name}} {{json .Config.Image}} {{json .Config.Labels}} {{json .State}} {{json .Mounts}} {{json .Args}}';raw=subprocess.run(['docker','inspect','--format',fmt,ids[0]],capture_output=True,text=True,check=True).stdout.strip();dec=json.JSONDecoder();v=[]
+while raw:x,end=dec.raw_decode(raw);v.append(x);raw=raw[end:].lstrip()
+cid,name,image,labels,state,mounts,args=v;assert state['Running'] and name.lstrip('/')==rt['world_container'] and image==rt['world_image'] and labels['devgame.s3.owner']==rt['world_owner'] and labels['devgame.s3.run']==plan['run_id']
+assert len(mounts)==1 and mounts[0]['Source']==b['path'] and mounts[0]['Destination']=='/game' and mounts[0]['RW'] is False;assert args==['-batchmode','-nographics','-logFile','-','--s1-server','--s3-qa-shape-query',plan['query_id']]
+keys=['DEVGAME_S3_QA_SHAPE_QUERY','DEVGAME_S3_QA_PHYSICS_DIAGNOSTIC','DEVGAME_S3_QA_WEAPON_FAULT','DEVGAME_S3_QA_SHAPE_QUERY_ID','DEVGAME_S3_QA_SHAPE_ACTOR','DEVGAME_S3_QA_SHAPE_TARGET','DOTNET_ENVIRONMENT','DEVGAME_SYNTHETIC_TEST'];vals=subprocess.run(['docker','exec',cid,'/usr/bin/printenv',*keys],capture_output=True,text=True,check=True,timeout=5).stdout.splitlines();assert vals==['1','0','0',plan['query_id'],plan['actor'],plan['target'],'Development','1']
+assert rt['qa_shape_query']=={'plan_sha256':sha(planpath),'query_id':plan['query_id'],'outside459_QA_overlay_sha256':plan['QA_overlay_sha256']} and rt['world_bundle_manifest']==plan['temporary_server_manifest'] and rt['canonical_default_or_perf_image'] is False
+root=Path(b['path']);files={str(p.relative_to(root)):sha(p) for p in root.rglob('*') if p.is_file()};assert len(files)==955 and files==b['files'] and sha(root/'GameAssembly.so')==b['game_assembly_sha256']
+iso=mod('diag_pre_iso',R/'tools/s3/isolated-world.py');met=mod('diag_pre_met',R/'tools/s3/load-metrics.py');values=iso.load(plan['run']);sample=met.WorldLogMetrics(Path(rt['world_log']),values).sample(time.monotonic());assert sample['authoritative_online']==0
+out={'status':'ROOT_EXPLICIT_TEMPORARY_NO_FIRE_HEAD21_PREFLIGHT_NOT_CANONICAL','runtime_path':str(RP),'runtime_sha256':sha(RP),'run_id':rt['run_id'],'server_id':rt['server_id'],'world_pid':rt['world_pid'],'common_pid':rt['common_pid'],'world_log':rt['world_log'],'source_manifest_sha256':sha(source),'build_manifest_sha256':'9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e','server_game_assembly_sha256':b['game_assembly_sha256'],'fault_flags_off':True,'shape_query_exact':True,'new_fire_authorized':False,'qa_shape_query':rt['qa_shape_query'],'world_bundle_manifest':rt['world_bundle_manifest'],'canonical_default_or_perf_image':False,'source459_exact':True,'server955_exact':True,'authoritative_online_before_native':0,'live_container_id':cid,'actual_readonly_temp_mount_verified':True,'actual_binary_arguments_verified':True,'actual_explicit_environment_flags_verified':True,'reader_source_sha256':sha(__file__)}
+p=H/'before-no-fire-viewers-head21.json'
+with p.open('x') as f:json.dump(out,f,ensure_ascii=False,indent=2);f.write('\n')
+print(json.dumps({'preflight':str(p),'sha256':sha(p),'live_container':cid,'runtime':str(RP),'runtimeSHA':sha(RP),'online':0,'temp_files':955,'fault':'OFF','diag':'explicitON'}))

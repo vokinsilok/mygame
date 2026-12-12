@@ -1,0 +1,43 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs
+@@ -76,20 +76,37 @@
+             S2Vitals.Range(amount,0,500);if(bleeding>2)throw new ArgumentOutOfRangeException(nameof(bleeding));S2Vitals.Maximum(part);
+             var n=Edit(current,false);int p=(int)part;n.Vitals.Parts[p]=Math.Max(0,n.Vitals.Parts[p]-amount);n.Vitals.Sleeping=false;if(amount>0&&(n.Vitals.OpenWounds&(1<<p))==0){n.Vitals.OpenWounds|=(byte)(1<<p);n.Vitals.WoundExposureSeconds[p]=0;}n.Vitals.Pain=Math.Min(100,n.Vitals.Pain+amount*.5f);n.Vitals.Shock=Math.Min(100,n.Vitals.Shock+amount*.4f);n.Vitals.Bleeding[p]=Math.Max(n.Vitals.Bleeding[p],bleeding);if(fracture||S2InjuryProfile.CausesFracture(part,amount,n.Vitals.Parts[p])){n.Vitals.Fractures|=(byte)(1<<p);n.Vitals.StabilizedFractures&=(byte)~(1<<p);}n.Vitals.Evaluate();n.Craft=null;return Done(n);
+         }
++        internal static float ClothingInsulation(ExpeditionState state)
++        {
++            float total=0;
++            foreach(var item in state.Items)
++            {
++                float layer=item.Template==S1ItemTemplate.Torso&&item.Slot==S1ItemSlot.Torso?.25f:
++                    item.Template==S1ItemTemplate.Pants&&item.Slot==S1ItemSlot.Pants?.15f:
++                    item.Template==S1ItemTemplate.Boots&&item.Slot==S1ItemSlot.Boots?.1f:
++                    item.Template==S1ItemTemplate.EmissionProtection&&item.Slot==S1ItemSlot.Armor?.35f:0;
++                total+=layer*Math.Max(0,Math.Min(1,item.H/100));
++            }
++            return Math.Min(.75f,total);
++        }
+         // Pure simulation: root supplies elapsed only for a body currently simulated in this world.
+         public static ExpeditionState ProposeTick(ExpeditionState current,float seconds,S2Environment env)
+         {
+-            S2Vitals.Range(seconds,0,10);if(env.Submerged&&!env.Swimming)throw new ArgumentException("Погружённая голова требует водного объёма");S2Vitals.Range(env.AmbientTemperature,-60,60);foreach(float rate in new[]{env.RadiationPerSecond,env.PsiPerSecond})S2Vitals.Range(rate,0,500);foreach(float rate in new[]{env.RadiationReliefPerSecond,env.PsiReliefPerSecond})S2Vitals.Range(rate,0,25f/60);foreach(float benefit in new[]{env.ArtifactStaminaRecovery,env.ArtifactTemperatureResistance,env.ArtifactBleedingReduction})S2Vitals.Range(benefit,0,.5f);var n=Edit(current,false);var v=n.Vitals;
++            S2Vitals.Range(seconds,0,10);if(env.Submerged&&!env.Swimming)throw new ArgumentException("Погружённая голова требует водного объёма");S2Vitals.Range(env.AmbientTemperature,-60,60);foreach(float rate in new[]{env.RadiationPerSecond,env.PsiPerSecond})S2Vitals.Range(rate,0,500);foreach(float rate in new[]{env.RadiationReliefPerSecond,env.PsiReliefPerSecond})S2Vitals.Range(rate,0,25f/60);foreach(float benefit in new[]{env.ArtifactStaminaRecovery,env.ArtifactTemperatureResistance,env.ArtifactBleedingReduction})S2Vitals.Range(benefit,0,.5f);var n=Edit(current,false);var v=n.Vitals;float dryInsulation=ClothingInsulation(n);
+             // Шаг <=1с ограничивает ошибку пересечения порогов; не зависит от renderer FPS.
+             float left=seconds;while(left>0){float dt=Math.Min(1,left);left-=dt;float load=env.HeavyLoad?2:1;
+                 float drowning=0;if(env.Submerged){drowning=Math.Max(0,dt-v.OxygenSeconds);v.OxygenSeconds=Math.Max(0,v.OxygenSeconds-dt);}else v.OxygenSeconds=Math.Min(S2Catalog.OxygenCapacitySeconds,v.OxygenSeconds+dt*10);
+                 v.Parts[(int)S2BodyPart.Chest]=Math.Max(0,v.Parts[(int)S2BodyPart.Chest]-drowning*S2Catalog.DrowningChestHpPerSecond);
+-                v.Hunger=Math.Max(0,v.Hunger-dt*load/60);v.Thirst=Math.Max(0,v.Thirst-dt*load*(v.Diseases.HasFlag(S2Disease.FoodPoisoning)?3:1.5f)/60);v.Fatigue=Math.Max(0,Math.Min(100,v.Fatigue+dt*(v.Sleeping?-15:1)/60));
++                v.Hunger=Math.Max(0,v.Hunger-dt*load*(1+Math.Max(0,10-env.AmbientTemperature)/70*(1-dryInsulation))/60);v.Thirst=Math.Max(0,v.Thirst-dt*load*(v.Diseases.HasFlag(S2Disease.FoodPoisoning)?3:1.5f)*(1+Math.Max(0,env.AmbientTemperature-30)/30*(.5f+.5f*dryInsulation))/60);v.Fatigue=Math.Max(0,Math.Min(100,v.Fatigue+dt*(v.Sleeping?-15:1)/60));
+                 if(env.Sprinting&&v.Life==S2LifeState.Conscious){v.Stamina=Math.Max(0,v.Stamina-15*dt);v.RestSeconds=0;}else{float eligible=Math.Max(0,dt-Math.Max(0,2-v.RestSeconds));v.RestSeconds=Math.Min(2,v.RestSeconds+dt);v.Stamina=Math.Min(n.StaminaMaximum,v.Stamina+12*eligible*(1+env.ArtifactStaminaRecovery)*v.FatigueRecoveryMultiplier());}
+                 float bleed=v.Bleeding.Sum(b=>b==2?60:b==1?20:0);v.BloodMl=Math.Max(0,v.BloodMl-bleed*dt/60*(1-env.ArtifactBleedingReduction));
+                 // Стартовый климатический профиль: внешний холод/жара тянут температуру постепенно.
+                 v.Wetness=Math.Max(0,Math.Min(100,v.Wetness+dt*(env.Swimming?10:env.Raining?1:-.1f)));
+-                float target=env.AmbientTemperature<10?35-v.Wetness/100f:env.AmbientTemperature>35?39:37;
++                // Own gameplay profile: worn, damaged and wet layers lose thermal protection.
++                // No new save fields; Wetness remains the simulated body's existing saved value.
++                float wet=v.Wetness/100f,insulation=dryInsulation*(1-.8f*wet);
++                float cold=Math.Max(0,10-env.AmbientTemperature)/30,heat=Math.Max(0,env.AmbientTemperature-35)/15;
++                float target=37-cold*(2+wet)*(1-insulation)+heat*2*(1+.5f*dryInsulation);
+                 v.Temperature=Math.Max(20,Math.Min(45,v.Temperature+(target-v.Temperature)*dt/600*(1-env.ArtifactTemperatureResistance)));
+                 if(v.Temperature<35)v.Diseases|=S2Disease.Hypothermia;
+                 v.Radiation=Math.Max(0,Math.Min(100,v.Radiation+(env.RadiationPerSecond-env.RadiationReliefPerSecond)*dt));

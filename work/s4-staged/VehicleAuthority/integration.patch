@@ -1,0 +1,194 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
+@@ -102,6 +102,8 @@
+                 ProtocolVersion = 204, ConnectionApproval = true, ClientConnectionBufferTimeout = 20,
+                 EnableSceneManagement = false, ForceSamePrefabs = true };
+             Network.AddNetworkPrefab(playerPrefab);
++            var vehicleContent=GetComponent<S4VehicleContent>()??throw new InvalidOperationException("S4_VEHICLE_CONTENT_REQUIRED");
++            vehicleContent.RegisterPrefabs(Network,S4VehicleSettings.Initial(Guid.Empty));
+             Network.OnClientDisconnectCallback += id => {
+                 if (!IsDedicated && id == Network.LocalClientId) { pendingWeaponOperation=Guid.Empty;selected = false; Status = string.IsNullOrEmpty(Network.DisconnectReason) ? "Соединение с миром завершено" : Network.DisconnectReason; }
+             };
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -123,6 +123,7 @@
+                 if (field == null) field = await store.EnsureResourceAsync(worldId, FieldKey, lifetime.Token);
+                 if (stopping) return;
+                 if (!game.Network.StartServer()) throw new InvalidOperationException("S1_SERVER_START_FAILED");
++                ActivateS4Vehicles();
+                 InstallS3Messages();
+                 game.StartCommunication(this);
+                 game.Status = "Мир S1 запущен · " + S1Game.Version;
+@@ -143,6 +144,7 @@
+         void Approve(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
+         {
+             response.Approved = false; response.CreatePlayerObject = false; response.Reason = "S1_ADMISSION_REJECTED";
++            if(s4VehicleBooting||!s4VehiclesActivated)return;
+             if (pendingStopAcknowledgements.Count >= MaximumPendingStopAcknowledgements)
+             {
+                 response.Reason = "Сервер временно занят. Повторите вход позже.";
+@@ -303,7 +305,7 @@
+         void SimulateWorldFrame()
+         {
+             if (game == null || !game.Network.IsServer || stopping) return;
+-            SampleS4TerritoryBoundary();
++            SampleS4TerritoryBoundary();StepS4VehicleRuntime();
+             double now = Time.realtimeSinceStartupAsDouble;
+             foreach (Session closed in new List<Session>(pendingStopAcknowledgements))
+                 if (!closed.StopAckSending && now >= closed.NextStopAck) _ = AcknowledgeStopped(closed);
+@@ -643,6 +645,7 @@
+         async void Close(ulong client, Session s)
+         {
+             if(s.Closing)return;SampleS4TerritoryBoundary();var closingJob=s.SurvivalJob;s.Closing=true;SampleS4TerritoryBoundary();s.Authority?.Revoke();s.Pending=null;s.SurvivalJob=null;
++            MarkS4VehicleClosing(s);
+             if(s.Player!=null&&s.State!=null){s.Detached=true;s.VulnerableUntil=Time.realtimeSinceStartupAsDouble+120;}
+             if(s.Player!=null){
+                 // The revoked admission has no live jobs; a warm reconnect may reuse this detached body.
+@@ -689,7 +692,9 @@
+         }
+         async Task Shutdown()
+         {
++            PrepareS4VehicleShutdown();
+             stopping = true;SampleS4TerritoryBoundary();s4SamplingStopped=true;
++            if(!await FlushS4VehiclesForShutdown())return;
+             foreach (Session s in sessions.Values) { s.Authority?.Revoke(); if (s.Player != null) s.Player.Avatar.StopServerSimulation(); }
+             try{await DrainS4TerritoriesForShutdown();}catch(Exception e){Debug.LogError("S4_STOP_TERRITORIES_UNSAVED "+e.GetType().Name);return;}
+             double drainUntil=Time.realtimeSinceStartupAsDouble+15;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
+@@ -51,7 +51,7 @@
+         }
+         IEnumerable<Guid> S3AffectedCharacters(Guid actor,JObject request)
+         {
+-            yield return actor;var args=S3Args(request);string action=(string)request["action"];
++            yield return actor;foreach(var id in S4VehicleAffectedCharacters(actor,request))yield return id;var args=S3Args(request);string action=(string)request["action"];
+             foreach(var id in S3ResourceRequiredCharacters(actor,request))yield return id;
+             foreach(var key in new[]{"_recipient","_successor"})if(Guid.TryParse((string)request[key],out var id))yield return id;
+             if(action.StartsWith("auction-",StringComparison.Ordinal)&&Guid.TryParse((string)args["lot"],out var lot))foreach(var id in S3Auction.AffectedCharacters(s3Realm.Auction,lot,actor))yield return id;
+@@ -133,6 +133,7 @@
+             if(S3Auction.RequiresStorageWarningBeforeControl(realm.Auction,work.Actor,work.Now)&&action!="warning-delivered")throw new InvalidOperationException("Сначала дождитесь доставки предупреждения аукциона");
+             ApplyS3Settings(realm);S3Economy.Maintain(realm.Economy,work.Now);
+             if(ApplyS4TerritoryIntent(work,action,args)){foreach(var value in work.Characters.Values)value.Validate();return false;}
++            if(ApplyS4VehicleIntent(work,action,args))return false;
+             var progressAccess=ProgressAccess(realm,work.Actor,work.Characters);var society=SocietySettings(realm,work.Characters);
+             switch(action){
+                 case "auction-money":work.Message=S3Auction.CollectMoney(realm.Auction,work.Characters,work.Actor)>0?"Начисление аукциона переведено в кошелёк":"Кошелёк заполнен или ожидающего начисления нет";break;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
+@@ -27,11 +27,12 @@
+             IDictionary<Guid,ExpeditionState> consumedBefore=null,Action<S3Realm> edit=null,Func<bool> preDispatchGuard=null)
+         {
+             await s3Lane.WaitAsync(lifetime.Token);
++            S3Work work=null;
+             try{
+                 if(!s3Ready||s3Realm==null)throw new InvalidOperationException("S3_EVENT_WORLD_NOT_READY");
+                 var prior=await store.LoadWorldOperationAsync(worldId,raw.OperationId,lifetime.Token);
+                 if(prior!=null){if(prior.ActorCharacterId!=raw.ActorCharacterId||!prior.Result.SequenceEqual(raw.Result))throw new InvalidOperationException("S3_EVENT_OPERATION_BINDING");return await ReloadS3EventCommit(poststates.Keys);}
+-                var work=new S3Work{Actor=raw.ActorCharacterId,Operation=raw.OperationId,Now=DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=s3Realm.Copy(),Characters=poststates.ToDictionary(p=>p.Key,p=>p.Value.Copy())};
++                work=new S3Work{Actor=raw.ActorCharacterId,Operation=raw.OperationId,Now=DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=s3Realm.Copy(),Characters=poststates.ToDictionary(p=>p.Key,p=>p.Value.Copy())};
+                 StageS4TerritoryBoundary(work);
+                 edit?.Invoke(work.Realm);
+                 if(consumedBefore!=null){
+@@ -52,6 +53,7 @@
+                     ApplyProgress(work,S3ProgressRules.ApplyEvent(work.Realm.Progress,work.Characters,e.Actor,
+                         S1InventoryCatalog.DeterministicId(raw.OperationId,"event:"+e.Id),work.Now,e,ProgressAccess(work.Realm,e.Actor,work.Characters),ProgressSettings(work.Realm)));
+                 }
++                raw=PrepareS4VehicleEventCommit(work,raw);
+                 await PrepareS3History(work,raw.Entities.Count);
+                 var writes=raw.Characters.Select(c=>new CharacterWrite(c.CharacterId,c.ExpectedVersion,ExpeditionState.Format,work.Characters[c.CharacterId].Encode())).ToArray();
+                 var entities=raw.Entities.ToList();var before=s3Realm.Documents();var after=work.Realm.Documents();
+@@ -69,9 +71,10 @@
+                 // поэтому уже является подтверждённым poststate; дополнительного read/await здесь нет.
+                 s3Realm=work.Realm;s3WeaponCatalogPending=false;
+                 foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
++                CompleteS4VehicleCommit(work);
+                 CompleteS4TerritoryCommit(work);
+                 return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
+-            }finally{s3Lane.Release();}
++            }finally{AbortS4VehicleWork(work);s3Lane.Release();}
+         }
+ 
+         async Task<S3EventCommitResult> ReloadS3EventCommit(IEnumerable<Guid> characters)
+@@ -82,7 +85,7 @@
+             var result=new S3EventCommitResult{Replayed=true};
+             foreach(var id in characters){var saved=await store.LoadAsync(worldId,id,lifetime.Token);if(saved==null)throw new InvalidDataException("S3_EVENT_REPLAY_CHARACTER_MISSING");result.Characters[id]=ExpeditionState.Decode(saved.State);result.Versions[id]=saved.Version;}
+             s3Realm=realm;for(int i=0;i<S3DocumentNames.Length;i++)s3Versions[S3DocumentNames[i]]=records[i]?.Version??0;
+-            return result;
++            CompleteS4VehicleReload(result.Characters);return result;
+         }
+ 
+         static void MarkS3Combat(ExpeditionState state,long now)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -55,6 +55,7 @@
+             public S4TerritoryContext S4Context;
+             public long S4AdvancedThrough=-1;
+             public List<S4TerritoryNotice> S4Notices=new List<S4TerritoryNotice>();
++            public S4VehicleCommitPlan S4Vehicles;
+             public string Message="Сохранено";
+         }
+         Guid S3Entity(string name)=>S1InventoryCatalog.DeterministicId(worldId,"s3-"+name);
+@@ -76,6 +77,8 @@
+             await ImportS2TradingStock(records[0]==null,now);
+             await RestoreS3Deadlines();
+             await RestoreS4Territories();
++            await RestoreS4Vehicles(game.GetComponent<S4VehicleContent>()??throw new InvalidOperationException("S4_VEHICLE_CONTENT_REQUIRED"),
++                game.GetComponent<S4SurfaceStreaming>()??throw new InvalidOperationException("S4_VEHICLE_STREAMING_REQUIRED"));
+             s3Ready=true;
+             await RecoverS3EventReservations();
+         }
+@@ -205,6 +208,10 @@
+                 if(actor.Closing||actor.Player==null||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))return;
+                 string action=(string)request["action"]??"";
+                 if(action.Length>64)throw new InvalidOperationException("Неизвестное действие");
++                if(action=="vehicle-cargo-view"){
++                    if(!CurrentS3Admission(actor))return;
++                    SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["type"]="vehicle-cargo",["detail"]=ProjectS4VehicleCargo(actor,S3Id(S3Args(request),"vehicle"))});return;
++                }
+                 if(action=="view"){BindS3ClientProjection(actor,request);SendS3(actor,ProjectS3(actor,operation));return;}
+                 if(action=="territory-view"){BindS4TerritoryView(actor,S3Args(request));SendS3(actor,ProjectS3(actor,operation));return;}
+                 string intent=S3Hash(request.ToString(Formatting.None));
+@@ -214,6 +221,7 @@
+                 if(action=="show-documents"){ShowS3OwnDocuments(actor,operation,request,intent);return;}
+                 var resolved=await ResolveS3Request(request);
+                 var affected=S3AffectedCharacters(actor.Character,resolved).Append(actor.Character).Distinct().ToArray();
++                PrepareS4VehicleRequest(resolved);
+                 work=await LockS3Work(actor.Character,operation,resolved,affected);
+                 bool readOnly=await ApplyS3Command(work);
+                 if(!readOnly){
+@@ -235,6 +243,7 @@
+         {
+             var ids=affected.Where(id=>id!=Guid.Empty).Distinct().OrderBy(id=>id).ToArray();
+             if(ids.Length<1||ids.Length>WorldTransaction.MaximumCharacters)throw new InvalidOperationException("Слишком много участников одной операции");
++            CaptureS4VehiclesBeforeWork(ids);
+             var work=new S3Work{Actor=actor,Operation=operation,Request=request,Now=DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=s3Realm.Copy()};
+             try{
+                 // Единственный Unity main thread захватывает все блокировки без await между проверкой и установкой.
+@@ -258,9 +267,10 @@
+             }catch{UnlockS3Work(work);throw;}
+         }
+         void UnlockS3Work(S3Work work)
+-        {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);}
++        {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);AbortS4VehicleWork(work);ProjectS4VehicleSeatsAfterUnlock(work);}
+         async Task CommitS3Work(S3Work work,string intent)
+         {
++            ValidateS4VehicleCommit(work);
+             S4TerritoryRules.Validate(work.Realm.Territories,work.Realm.Society);
+             ApplyS3CompletionSpawnRights(work);
+             var resourceMutation=await PrepareS3ResourceCustody(work);
+@@ -276,6 +286,7 @@
+             // Replay того же immutable request также подтверждает исход при потере ответа commit.
+             s3Realm=work.Realm;s3WeaponCatalogPending=false;
+             for(int i=0;i<S3DocumentNames.Length;i++){var version=result.Entities.FirstOrDefault(x=>x.Id==S3Entity(S3DocumentNames[i]));if(version!=null)s3Versions[S3DocumentNames[i]]=version.Version;}
++            CompleteS4VehicleCommit(work);
+             foreach(var saved in result.Characters){var live=work.Sessions.FirstOrDefault(s=>s.Character==saved.Id);if(live==null)continue;
+                 var next=work.Characters[saved.Id];var previous=ExpeditionState.Decode(work.Before[saved.Id]);bool moved=Math.Abs(next.X-previous.X)>.1f||Math.Abs(next.Y-previous.Y)>.1f||Math.Abs(next.Z-previous.Z)>.1f;
+                 bool actorSpawnSelection=saved.Id==work.Actor&&(string)work.Request["action"]=="spawn-select";
+@@ -288,6 +299,7 @@
+             SyncS3CommunicationMemberships();
+             CompleteS4TerritoryCommit(work);
+             if(resourceMutation!=null){var r=resourceMutation;var formed=field!=null&&field.Generation==r.ExpectedGeneration?field.PreparedEventId:null;field=new WorldResourceSnapshot(r.Key,r.ExpectedGeneration,r.ExpectedItemId,r.Kind==WorldResourceMutationKind.TransferOwnership?(Guid?)r.NewOwnerCharacterId:r.ExpectedOwnerCharacterId,r.Kind==WorldResourceMutationKind.TransferOwnership?WorldResourceState.Owned:WorldResourceState.Consumed,formed);if(game.Network.IsListening)BroadcastField();}
++            await RefreshS4VehicleCorpsesAfterAck(work);
+         }
+         void SendS3(Session session,JObject message)
+         {

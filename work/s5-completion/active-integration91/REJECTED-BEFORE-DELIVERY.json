@@ -1,0 +1,12 @@
+{
+  "status": "COHERENT_COMPILED_CANDIDATE_REJECTED_BEFORE_PACKAGING_OR_INSTALL",
+  "manifestSha256": "34be897fc08b790918dbd469f0c134b507d09a944d40c67b1b04f372b6467cf9",
+  "witnessSha256": "1a47a34f91158cc6fa148afee2ac18da7a40c7a6a5b2df63d4e2d0f29d84b94c",
+  "cause": "NetworkManager.OnEnable moves S1Game root into DontDestroyOnLoad; looking up lamps from game.gameObject.scene is insufficient",
+  "localSourceEvidence": [
+    "S1Game.cs Start CaptureAuthoredScene before AddComponent<NetworkManager>",
+    "NetworkManager.cs OnEnable DontDestroyOnLoad"
+  ],
+  "next": "candidate92 captures original source Scene in RenderProfile.Awake; readonly probe uses that captured Scene",
+  "gameDataWrittenOrClientLaunched": false
+}

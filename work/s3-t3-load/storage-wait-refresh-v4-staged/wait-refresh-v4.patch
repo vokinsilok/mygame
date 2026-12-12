@@ -1,0 +1,19 @@
+--- before/load-clients-storage-headwake-v3.py
++++ load-clients-storage-wait-refresh-v4.py
+@@ -31,7 +31,7 @@
+ native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v3-head-wake'
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v4-head-wake-wait-refresh'
+ TRAFFIC_LAYOUT_SHA256 = '44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64'
+ TRAFFIC_BOUNDS_SHA256 = 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9'
+ STORAGE_PERIMETER_POSES = {**{i: (-7.5 + i * 1.5, -3.0) for i in range(11)},
+@@ -405,6 +405,7 @@
+                     break
+             else:
+                 raise ValueError('SUPPLY_EFFECT_NOT_OBSERVED')
++            await self.command('snapshot')
+ 
+     async def rest(self, stop):
+         fatigue = number(self.latest.get('fatigue'), 'REST_FATIGUE_NOT_OBSERVED')

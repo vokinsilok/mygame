@@ -1,0 +1,28 @@
+{
+  "schema": "devgame-t4-domain51-defects-v1",
+  "productDefects": [
+    {
+      "id": "D51-WINDOWS-JSON",
+      "status": "FIXED_BY_ROOT_AND_RETESTED",
+      "minimumEvidence": "evidence/DEFECT-WINDOWS.json",
+      "initialFailures": "evidence/attempt-01/RESULTS.json",
+      "rootReceipt": "work/s4-integration/root-fixes/territory-json-windows52/RECEIPT.json",
+      "fixedSourceSha256": "816c5afcaec761667054a5df454d28095aee38c2e441eff6ffaeeccc5f5b2de7",
+      "retested": [
+        "T02",
+        "T05",
+        "J01",
+        "J02"
+      ],
+      "retestEvidence": "evidence/attempt-02/RESULTS.json"
+    }
+  ],
+  "openProductDefects": [],
+  "fixtureAndExpectationFailures": [
+    "attempt-01 vehicle missing Origin",
+    "attempt-02 V07 insufficient repair materials",
+    "attempt-03 inner quote prevalidated actor contract expectation; replaced with public ApplyIntent context rejection and actual reborn actor check",
+    "attempt-04 insufficient engine repair skill44; corrected initial fixture verified level100 before refusal"
+  ],
+  "notAGameplayPass": true
+}

@@ -1,0 +1,30 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -38,7 +38,8 @@
+             public ulong ExternalDamageRevision;
+             public double LastSimulation, NextSimulationSave, NextIntent, RadioTransmitUntil, NextRadioHint, WorkbenchWindowUntil;
+             public double S3PlayedAnchor;
+-            public int S4HistoryOffset,S4ScheduleOffset,S4RewardsOffset;
++            public int S4HistoryOffset,S4ScheduleOffset,S4RewardsOffset,S4AllianceOffset;
++            public string S4SelectedBattle="",S4AllianceQuery="";
+             public float RadioTxPending;
+             public bool SimulationDirty;
+             public double NextRenew, NextSave, NextFire, NextSnapshot;
+@@ -644,7 +645,7 @@
+         }
+         async void Close(ulong client, Session s)
+         {
+-            if(s.Closing)return;SampleS4TerritoryBoundary();var closingJob=s.SurvivalJob;s.Closing=true;SampleS4TerritoryBoundary();s.Authority?.Revoke();s.Pending=null;s.SurvivalJob=null;
++            if(s.Closing)return;ClearS4MenuSession(s);SampleS4TerritoryBoundary();var closingJob=s.SurvivalJob;s.Closing=true;SampleS4TerritoryBoundary();s.Authority?.Revoke();s.Pending=null;s.SurvivalJob=null;
+             MarkS4VehicleClosing(s);
+             if(s.Player!=null&&s.State!=null){s.Detached=true;s.VulnerableUntil=Time.realtimeSinceStartupAsDouble+120;}
+             if(s.Player!=null){
+@@ -715,7 +716,7 @@
+         }
+         void OnDestroy()
+         {
+-            stopping = true;
++            stopping = true;ClearS4MenuConfirmations();
+             foreach (Session s in sessions.Values) { s.Authority?.Revoke(); if (s.Player != null) s.Player.Avatar.StopServerSimulation(); }
+             Application.wantsToQuit -= WantsToQuit;
+             lifetime.Cancel(); http.Dispose(); lifetime.Dispose();

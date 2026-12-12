@@ -1,0 +1,96 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s4_v77_found_direct_activate_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "settle",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 4
+    },
+    {
+      "id": "owner",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "barrier",
+      "kind": "wait",
+      "seconds": 0.4,
+      "timeout": 4
+    },
+    {
+      "id": "market",
+      "kind": "request",
+      "action": "vehicle-market",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.found.applied": false,
+        "response.detail.found.count": 9,
+        "response.detail.found.revision": 2
+      }
+    },
+    {
+      "id": "activate",
+      "kind": "request",
+      "action": "admin-vehicle-content-activate",
+      "operation": {
+        "$ref": "market.response.detail.found.operation"
+      },
+      "args": {
+        "signature": {
+          "$ref": "market.response.detail.found.signature"
+        },
+        "contentRevision": {
+          "$ref": "market.response.detail.found.contentRevision"
+        },
+        "revision": {
+          "$ref": "market.response.detail.found.revision"
+        },
+        "reason": "Активация изготовленного набора транспорта: original-002"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.worldEdit.outcome": "Accepted",
+        "response.detail.vehicleAcquisition.kind": "found-content",
+        "response.detail.vehicleAcquisition.charged": 0,
+        "response.detail.vehicleAcquisition.vehicles.8": {
+          "$exists": true
+        }
+      }
+    },
+    {
+      "id": "marketAfter",
+      "kind": "request",
+      "action": "vehicle-market",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.found.applied": true
+      }
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0
+      }
+    },
+    {
+      "id": "frame",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

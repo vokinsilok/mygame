@@ -1,0 +1,69 @@
+{
+  "package": "VehicleClientServer",
+  "contract": "VCS1",
+  "parent": "S4_SOURCE_03",
+  "status": "written-source-only; NOT compiled; NOT tested; NOT game-tested; no independent review",
+  "write_scope": "work/s4-staged/VehicleClientServer/",
+  "copy_mapping": [
+    {
+      "source": "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleQuotes.cs",
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleQuotes.cs",
+      "sha256": "3bcc3cb0336c3f1396ca718930ecc58272ee876de4bd2543443269c41f418295"
+    },
+    {
+      "source": "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleQuotes.cs.meta",
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleQuotes.cs.meta",
+      "sha256": "c251aafba09bf49291897b52951410f16751e584b7e31651ca3c6ce674f63668"
+    },
+    {
+      "source": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePrivateViewsServer.cs",
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePrivateViewsServer.cs",
+      "sha256": "9953951609fc4333902a5633d681e4b58dee469698516ce81096e6a088796f0f"
+    },
+    {
+      "source": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePrivateViewsServer.cs.meta",
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePrivateViewsServer.cs.meta",
+      "sha256": "ff6d8b9151c6c22069c6cb4d792712a6ccff2caac50ebe3a55fcce6bb4cca969"
+    },
+    {
+      "source": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleQuotesServer.cs",
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleQuotesServer.cs",
+      "sha256": "534e13de7d096c9304df763b9f16d3e160ec89901911909fa9511178621030c7"
+    },
+    {
+      "source": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleQuotesServer.cs.meta",
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleQuotesServer.cs.meta",
+      "sha256": "17f3f0196a54cd23f5517aac818ba3bd83c8aaa60e388bead87b8e9e8568a69b"
+    }
+  ],
+  "patch": "integration.patch",
+  "proposed_policy": "proposed/ contains review-only snapshots of modified existing targets; do not copy them over other packages",
+  "live_profiles_followup": "live-profiles-followup.patch; apply only after LiveProfiles; required for combined candidate",
+  "inputs": {
+    "work/s4-staged/VehicleClient/SERVER_ADDITIONS.md": "4bf34dce04cf95c49d2c4cbe58bade669030351122424c181ab98f475c62dc01",
+    "work/s4-staged/composed/source-03/COMPOSITION.json": "381502ce8398fb5a8d231d2129e4cb066adb30abe696427b5e69d4e7e0c7e611",
+    "work/s4-staged/VehicleAuthority/HANDOFF.md": "12c801e52d6c25afe0de2180a6df1c3f031cd86df25443dcdde9b692316ff345",
+    "work/s4-staged/VehicleSeating/HANDOFF.md": "403ae32dac06fde3a90bf5c18448ed56a3f24d2cd8a2ab11661579681cb25cd3"
+  },
+  "outputs": {
+    "CHECKPOINT.json": "155eb546d9f2980305fa51e999813ac1c480731b53bb67e73fd10570eaa8cc4e",
+    "COMPOSE_BASELINES.json": "68c117157e0cf63880dbc1fe2e6f153b534ae32c5cfab65f5ce668ef07325799",
+    "COMPOSE_LIVE_PROFILES_FOLLOWUP.json": "3818bdb66a89694022b431ddba90aa687124ddf52739ccf95b885fe21527f052",
+    "HANDOFF.md": "0451a0de48bb69e0996eb1c6409256ffe9c4e19a2c1d7aaf820712826d7af90e",
+    "integration.patch": "5bb9888e60b686ed06c395c5f9c47849b97f36f91eb5eb001a64d07a2790dedd",
+    "live-profiles-followup.patch": "427dc3818c98c3be08f26887159955e177189cada785e31d3724e04a02b695b8",
+    "package_outputs.py": "217f01aee98848d9d2578e40203c8f47f30afbe84527b749448db9fe4efab1b8",
+    "prepare_patch.py": "2175dba324c43286812848e10736f0cb4323abdae5450b10e64c0b702091b5b0",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs": "b27e4665343d51bc716b3623dacff561ef4d481be85ad1f73717bee7b7cdbd0c",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "fa3f25b21835d7647cc2e214559cc48a9f9d03f1dae39e0928183224efafb133",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs": "2162f01b56efa90b54b00ab42142da7582393d776947d49893ce2dd2336c13c7",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs": "9a69fbbe61f98a1ed51da5fd0985f682985d26c0a7e986e3a94612dd26785e1d",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs": "f4b8a01c8e611e42d8e929c8e3e15640e43a2813f1d9a60b79e7f879f96ebbae",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleQuotes.cs": "3bcc3cb0336c3f1396ca718930ecc58272ee876de4bd2543443269c41f418295",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleQuotes.cs.meta": "c251aafba09bf49291897b52951410f16751e584b7e31651ca3c6ce674f63668",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePrivateViewsServer.cs": "9953951609fc4333902a5633d681e4b58dee469698516ce81096e6a088796f0f",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePrivateViewsServer.cs.meta": "ff6d8b9151c6c22069c6cb4d792712a6ccff2caac50ebe3a55fcce6bb4cca969",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleQuotesServer.cs": "534e13de7d096c9304df763b9f16d3e160ec89901911909fa9511178621030c7",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleQuotesServer.cs.meta": "17f3f0196a54cd23f5517aac818ba3bd83c8aaa60e388bead87b8e9e8568a69b"
+  }
+}

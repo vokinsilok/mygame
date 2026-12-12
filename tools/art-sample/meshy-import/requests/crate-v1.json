@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "assetId": "crate",
+  "version": "v1",
+  "source": {
+    "path": "assets-source/meshy/crate/v1/raw/crate-original.glb",
+    "sha256": "d92abcf94da95dced82434dca767d31beb58e8fce5e31e00235390d150f4c0f5"
+  },
+  "ready": {
+    "path": "assets-source/meshy/crate/v1/READY.json",
+    "sha256": "424128cad8adac1074144be8546bce841869412b79fc20e48eaf68802915ac0c"
+  },
+  "passport": {
+    "path": "assets-source/meshy/crate/v1/PASSPORT.json",
+    "sha256": "eff7b2d9611f6dd19f66f471ba44c3b40aae3f0e0cb8b458bcfc98b5365a6733"
+  },
+  "delivery": {
+    "path": "assets-source/meshy/crate/v1/DELIVERY.json",
+    "sha256": "2295e5d517e628367911229c56bc80db91fc93e306651604abab57db4b420ec6"
+  },
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "pivot": "Исходный origin сохранён; целевой pivot — центр основания. Применение и проверка остаются отдельной подготовкой геометрии.",
+    "evidence": "glTF 2.0 meters convention. Целевой longest 0.6 м по согласованному референсу ящика 60×36×32 см; raw и его пропорции не изменяются. uniformScaleToReference — предложенный коэффициент следующего экспорта, не выполненная нормализация. POSITION accessor metadata, nodes identity; вершины здесь не пересчитывались.",
+    "axisConversion": "pending-isolated-verification",
+    "sourceLocalBounds": {
+      "min": [
+        -0.9518420100212097,
+        -0.4980599880218506,
+        -0.6212000250816345
+      ],
+      "max": [
+        0.9506000280380249,
+        0.5049309730529785,
+        0.6202870011329651
+      ],
+      "extents": [
+        1.9024420380592346,
+        1.002990961074829,
+        1.2414870262145996
+      ],
+      "longest": 1.9024420380592346,
+      "accessorMetadataOnly": true
+    },
+    "referenceDimensionsMeters": [
+      0.6,
+      0.36,
+      0.32
+    ],
+    "targetLongestMeters": 0.6,
+    "uniformScaleToReference": 0.3153841157820958,
+    "physicalDimensionsVerified": false,
+    "geometryUnchanged": true
+  },
+  "visualUse": {
+    "kind": "existing-world-stash-visual",
+    "itemTemplateRequired": false,
+    "note": "Мировой ящик; ItemTemplate/templateId не назначается."
+  },
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "licenseSelectionObserved": "Private",
+    "accountTierObserved": "Premium",
+    "taskId": "01a19713-5afc-71f0-9265-85609bb9d243",
+    "taskIdConfirmed": true
+  }
+}

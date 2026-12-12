@@ -1,0 +1,632 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
+@@ -50,7 +50,8 @@
+         public IS1Dedicated Dedicated { get; set; }
+         public S1RuntimeMetrics Metrics { get; private set; }
+         public string Status = "Вход через лаунчер";
+-        public bool IsShutdownComplete => Network == null || !Network.IsListening;
++        public bool IsShutdownComplete => (Network == null || !Network.IsListening) && (!S4WorldProfile || GetComponent<S4WorldBootstrap>()==null || GetComponent<S4WorldBootstrap>().IsShutdownComplete);
++        bool s4ShutdownRunning,s4QuitRequested;
+         public bool Detector { get; private set; }
+         public bool MutantProjectionReady { get; private set; }
+         public Vector3 MutantProjectedPosition { get; private set; }
+@@ -94,6 +95,7 @@
+ 
+         void Start()
+         {
++            if(S4WorldProfile&&!IsDedicated)Application.wantsToQuit+=S4ClientWantsToQuit;
+             S2Controls.Load();
+             Metrics = gameObject.AddComponent<S1RuntimeMetrics>(); Metrics.Game = this;
+             Network = gameObject.AddComponent<NetworkManager>();
+@@ -109,6 +111,7 @@
+             };
+             Network.OnClientConnectedCallback += id => {
+                 if (!IsDedicated && id == Network.LocalClientId) {
++                    if(S4WorldProfile)(GetComponent<S4WorldClientLifecycle>()??gameObject.AddComponent<S4WorldClientLifecycle>()).Bind(this,Guid.Parse(s3ServerId),s3AdmissionScope);
+                     StartCommunication(null);
+                     GetComponent<S3Hud>()?.Bind(Network,s3ServerId);
+                     Network.CustomMessagingManager.RegisterNamedMessageHandler("s2-corpse", (sender, reader) => { if(sender!=NetworkManager.ServerClientId)return;reader.ReadValueSafe(out string json); GetComponent<S2Hud>()?.ReceiveLoot(json); });
+@@ -168,7 +171,7 @@
+                 local = Network.LocalClient.PlayerObject.GetComponent<S1Player>();
+                 local.Game = this;
+                 if(!controlsApplied){S2Controls.Current.ApplyTo(local.Avatar);controlsApplied=true;}
+-                local.Avatar.Streaming = this;
++                local.Avatar.Streaming = S4WorldProfile ? GetComponent<S4WorldClientLifecycle>()?.Streaming : this;
+                 UpdateMountedWeapon();
+                 if(pendingWeaponOperation!=Guid.Empty){
+                     if(local.LastWeaponOperation.Value.ToString()==pendingWeaponOperation.ToString("D"))pendingWeaponOperation=Guid.Empty;
+@@ -269,6 +272,7 @@
+                 envelope[name] = value[name]?.DeepClone();
+             s3ServerId=(string)envelope["server_id"];
+             s3AdmissionScope=DevGame.S2.Communication.S2Communication.AdmissionScope((string)envelope["session_id"],(string)envelope["generation"]);
++            if(S4WorldProfile){if(!Guid.TryParse(s3ServerId,out var world)){Status="S4_WORLD_ID_REQUIRED";return;}(GetComponent<S4WorldBootstrap>()??throw new InvalidOperationException("S4_AUTHORED_BOOTSTRAP_REQUIRED")).Initialize(world,false);(GetComponent<S4PopulationContent>()??throw new InvalidOperationException("S4_POPULATION_CONTENT_REQUIRED")).ReadRoles(DevGame.S1.Zone.ZonePopulationProfiles.Create(),Network);}
+             Network.NetworkConfig.ConnectionData = System.Text.Encoding.UTF8.GetBytes(envelope.ToString(Newtonsoft.Json.Formatting.None));
+             // Первый локальный пакет ограничен loopback до подключения DTLS/release trust.
+             string host = (string)value["host"];
+@@ -389,11 +393,35 @@
+         public bool IsCollisionReady(Vector3 position, float radius)
+         {
+             if(IsShutdownComplete)return false;
+-            if(S4WorldProfile){var rooms=GetComponent<S3WorldPresentation>();if(rooms!=null&&rooms.TryRoomGeometryReady(position,out bool roomReady))return roomReady&&rooms.IsRoomCollisionReady(position,radius);return GetComponent<S4SurfaceStreaming>()?.IsCollisionReady(position,radius)??false;}
++            if(S4WorldProfile)return GetComponent<S4WorldBootstrap>()?.CollisionReady(S4InterestIndex.Surface,position,radius)??false;
+             if(Mathf.Abs(position.x)+radius<45&&position.z-radius> -70&&position.z+radius<440)return true;
+             return GetComponent<S3WorldPresentation>()?.IsRoomCollisionReady(position,radius)??false;
+         }
+-        public void BeginShutdown() { if (Network != null) Network.Shutdown(); }
+-        void OnDestroy() { if (Network != null && Network.IsListening) Network.Shutdown(); }
++        public void BeginShutdown()
++        {
++            if(!S4WorldProfile){if(Network!=null)Network.Shutdown();return;}
++            if(IsDedicated)return; // Dedicated останавливает/сохраняет пользователей своим штатным Shutdown.
++            if(!s4ShutdownRunning){s4ShutdownRunning=true;_ = ShutdownS4Client();}
++        }
++        bool S4ClientWantsToQuit()
++        {
++            if(IsShutdownComplete)return true;
++            s4QuitRequested=true;BeginShutdown();return false;
++        }
++        async Task ShutdownS4Client()
++        {
++            GetComponent<S4WorldClientLifecycle>()?.StopUsers();
++            if(Network!=null)Network.Shutdown();
++            var bootstrap=GetComponent<S4WorldBootstrap>();bootstrap?.BeginShutdown();
++            while(bootstrap!=null&&!bootstrap.IsShutdownComplete)await Task.Delay(25);
++            if(s4QuitRequested&&!Application.isEditor)Application.Quit();
++        }
++        void OnDestroy()
++        {
++            Application.wantsToQuit-=S4ClientWantsToQuit;
++            if(Network!=null&&Network.IsListening)Network.Shutdown();
++            var bootstrap=GetComponent<S4WorldBootstrap>();
++            if(S4WorldProfile&&bootstrap!=null&&!bootstrap.IsShutdownComplete)Debug.LogError("S4_UNEXPECTED_DESTROY_BEFORE_SURFACE_DRAIN");
++        }
+     }
+ }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
+@@ -10,6 +10,7 @@
+     [RequireComponent(typeof(PrototypeAvatar))]
+     public sealed class S1Player : NetworkBehaviour
+     {
++        public readonly NetworkVariable<FixedString64Bytes> S4WorldSpace=new NetworkVariable<FixedString64Bytes>(default,NetworkVariableReadPermission.Owner);
+         public readonly NetworkVariable<uint> Shots = new NetworkVariable<uint>(0, NetworkVariableReadPermission.Owner);
+         public readonly NetworkVariable<int> WeaponTemplate=new NetworkVariable<int>(0,NetworkVariableReadPermission.Owner);
+         public readonly NetworkVariable<int> WeaponCapacity=new NetworkVariable<int>(0,NetworkVariableReadPermission.Owner);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3WorldPresentation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3WorldPresentation.cs
+@@ -58,6 +58,21 @@
+                 return true;
+             }
+             return false;
++        }
++        public bool IsRoomGeometryReady(Guid roomId)
++        {
++            return roomId!=Guid.Empty&&s4RoomWorld!=Guid.Empty&&rooms.TryGetValue(roomId,out var room)&&room.Level>=1&&
++                room.Root!=null&&room.Root.gameObject.activeInHierarchy&&room.RequiredColliders.Length>=2+4*room.Level&&
++                room.RequiredColliders.All(c=>c!=null&&c.enabled&&!c.isTrigger&&c.gameObject.activeInHierarchy);
++        }
++        public bool IsRoomCollisionReady(Guid roomId,Vector3 position,float radius)
++        {
++            if(roomId==Guid.Empty||s4RoomWorld==Guid.Empty||!rooms.TryGetValue(roomId,out var room)||
++                !Finite(position.x)||!Finite(position.y)||!Finite(position.z)||!Finite(radius)||radius<0||
++                room.Root==null||!room.Root.gameObject.activeInHierarchy||room.Level<1||
++                room.RequiredColliders.Length<2+4*room.Level||!room.RequiredColliders.All(c=>c!=null&&c.enabled&&!c.isTrigger&&c.gameObject.activeInHierarchy))return false;
++            Vector3 local=position-room.Origin;
++            return Mathf.Abs(local.x)+radius<9&&local.z-radius>-2&&local.z+radius<8+3*(room.Level-1)&&local.y>=-.1f&&local.y<3.4f;
+         }
+         public bool IsRoomCollisionReady(Vector3 position,float radius)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4NetworkInterest.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4NetworkInterest.cs
+@@ -8,12 +8,19 @@
+     // Только dedicated/main thread. Присутствие объекта не даёт права видеть закрытые NetworkVariables.
+     public sealed class S4NetworkInterest
+     {
++        internal sealed class VisibilityFence
++        {
++            internal readonly Publication Publication;
++            internal VisibilityFence(Publication publication){Publication=publication;}
++            internal bool Allows(ulong client)=>Publication.Controller.CanPublish(Publication,client);
++        }
+         public sealed class Publication
+         {
+             internal S4NetworkInterest Controller;
+             internal NetworkObject Object;
+             internal NetworkObject.VisibilityDelegate PreviousVisibility, Visibility;
+             internal bool Registered, Closed;
++            internal VisibilityFence Fence;
+             internal ulong ObjectId, Generation;
+         }
+ 
+@@ -56,8 +63,16 @@
+         {
+             RequireMutation();
+             if (value == null || value.IsSpawned) throw new InvalidOperationException("S4_INTEREST_PREPARE_UNSPAWNED");
+-            var publication = new Publication { Controller = this, Object = value, PreviousVisibility = value.CheckObjectVisibility };
+-            publication.Visibility = client => CanPublish(publication, client);
++            var previous = value.CheckObjectVisibility;
++            if(previous?.Target is VisibilityFence old)
++            {
++                if(!ReferenceEquals(old.Publication.Controller,this)||!old.Publication.Closed)
++                    throw new InvalidOperationException("S4_INTEREST_PREPARE_ACTIVE_FENCE");
++                previous=old.Publication.PreviousVisibility;
++            }
++            var publication = new Publication { Controller = this, Object = value, PreviousVisibility = previous };
++            publication.Fence=new VisibilityFence(publication);
++            publication.Visibility = publication.Fence.Allows;
+             value.SpawnWithObservers = false;
+             value.CheckObjectVisibility = publication.Visibility;
+             return publication;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -77,7 +77,7 @@
+         WorldResourceSnapshot field;
+         string serverId, commonUrl;
+         bool stopping, quitAllowed;
+-        sealed class Round { public Vector3 Position, Velocity; public float Age; public Guid Operation, Shooter; public bool ShooterProtectedAtAttack; public double BlockedAt; public S3WeaponProfile Profile; }
++        sealed class Round { public Vector3 Position, Velocity; public float Age; public Guid Operation, Shooter; public bool ShooterProtectedAtAttack; public double BlockedAt, StreamingBlockedAt; public Guid CollisionPin; public string Space; public S3WeaponProfile Profile; }
+         readonly List<Round> rounds = new List<Round>(64);
+         
+         float mutantHealth = 90, nextAttack;
+@@ -117,6 +117,7 @@
+         async Task RestoreWorldAndStart()
+         {
+             try {
++                InitializeS4WorldLifecycle();
+                 field = await store.LoadResourceAsync(worldId, FieldKey, lifetime.Token);
+                 await RestoreSurvivalWorld();
+                 await RestoreCombatWorld();
+@@ -125,6 +126,7 @@
+                 await RestoreS4WorldHost();
+                 if (stopping) return;
+                 if (!game.Network.StartServer()) throw new InvalidOperationException("S1_SERVER_START_FAILED");
++                ActivateS4WorldInterest();
+                 ActivateS4Vehicles();
+                 InstallS3Messages();
+                 game.StartCommunication(this);
+@@ -140,7 +142,7 @@
+         static string SafeS3BootCode(Exception error)
+         {
+             string value=error.Message??"";int length=0;while(length<value.Length&&length<96&&(value[length]>='A'&&value[length]<='Z'||value[length]>='0'&&value[length]<='9'||value[length]=='_'))length++;
+-            string code=value.Substring(0,length);return code.StartsWith("S1_",StringComparison.Ordinal)||code.StartsWith("S2_",StringComparison.Ordinal)||code.StartsWith("S3_",StringComparison.Ordinal)?code:error.GetType().Name;
++            string code=value.Substring(0,length);return code.StartsWith("S1_",StringComparison.Ordinal)||code.StartsWith("S2_",StringComparison.Ordinal)||code.StartsWith("S3_",StringComparison.Ordinal)||code.StartsWith("S4_",StringComparison.Ordinal)?code:error.GetType().Name;
+         }
+         static string Required(string key) => Environment.GetEnvironmentVariable(key) ?? throw new InvalidOperationException(key + "_REQUIRED");
+         void Approve(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
+@@ -152,7 +154,7 @@
+                 response.Reason = "Сервер временно занят. Повторите вход позже.";
+                 return;
+             }
+-            if (stopping || sessions.Values.Count(s=>!s.Closing) >= 50 || request.Payload == null || request.Payload.Length > 4096) return;
++            if (stopping || (!S4WorldEnabled && sessions.Values.Count(s=>!s.Closing) >= 50) || request.Payload == null || request.Payload.Length > 4096) return;
+             try
+             {
+                 var ticket = JObject.Parse(Encoding.UTF8.GetString(request.Payload));
+@@ -160,10 +162,10 @@
+                 if ((string)ticket["server_id"] != serverId || (string)ticket["profile_version"] != S1Game.Version ||
+                     !Guid.TryParse(account, out Guid id) || !Guid.TryParse((string)ticket["session_id"], out _) ||
+                     (long?)ticket["generation"] <= 0 || string.IsNullOrEmpty((string)ticket["ticket"]) ||
+-                    !heldAccounts.Add(id)) return;
++                    !CanAdmitS4Body(id) || !heldAccounts.Add(id)) return;
+                 ticket.Remove("profile_version"); ticket.Remove("expires_at");
+                 response.Pending = true;
+-                int slot=Enumerable.Range(0,100).Where(n=>!sessions.Values.Any(v=>v.SpawnSlot==n)).DefaultIfEmpty(-1).First();
++                int slot=Enumerable.Range(0,S4SpawnSlotLimit).Where(n=>!sessions.Values.Any(v=>v.SpawnSlot==n)).DefaultIfEmpty(-1).First();
+                 if(slot<0){heldAccounts.Remove(id);response.Pending=false;response.Reason="S2_BODY_CAPACITY";return;}
+                 var session = new Session { Ticket = ticket, Character = id, Busy = true, SpawnSlot=slot };
+                 sessions.Add(request.ClientNetworkId, session);
+@@ -192,8 +194,8 @@
+                 if(session.State!=null){ await PrepareCharacter(session,false); }
+                 else if (saved == null)
+                 {
+-                    Vector3 spawn = new Vector3(-4+2*(session.SpawnSlot%5),game.spawnA.position.y,-2-2*(session.SpawnSlot/5));
+-                    session.State = ExpeditionState.Create(session.Character, spawn.x, spawn.y + .15f, spawn.z);
++                    Vector3 spawn = S4WorldEnabled ? await ChooseS4InitialArrival(client,session) : new Vector3(-4+2*(session.SpawnSlot%5),game.spawnA.position.y,-2-2*(session.SpawnSlot/5));
++                    session.State = ExpeditionState.Create(session.Character, spawn.x, S4WorldEnabled ? spawn.y : spawn.y + .15f, spawn.z);
+                     arrivalChosenThisRun.Add(session.Character);
+                     session.Version = 0;
+                     await PrepareCharacter(session, true);
+@@ -205,6 +207,7 @@
+                     if (session.State.CharacterId != session.Character || session.State.SourceFormat != saved.FormatVersion) throw new InvalidOperationException("SAVE_OWNER_FORMAT");
+                     await PrepareCharacter(session, false);
+                 }
++                await EnsureS4FirstWorldForAdmission(session);
+                 if (session.Closing || !session.Authority.IsActive(Time.realtimeSinceStartupAsDouble) || stopping) throw new InvalidOperationException("ADMISSION_EXPIRED");
+                 session.LastSimulation = Time.realtimeSinceStartupAsDouble;
+                 session.S3PlayedAnchor=Time.realtimeSinceStartupAsDouble;
+@@ -218,16 +221,23 @@
+         void Connected(ulong client)
+         {
+             if (!sessions.TryGetValue(client, out Session session) || session.Closing || session.State == null) return;
++            if(S4WorldEnabled){BeginS4PlayerConnection(client,session);return;}
++            PublishConnectedPlayer(client,session);
++        }
++        void PublishConnectedPlayer(ulong client,Session session)
++        {
+             var obj = session.Player!=null?session.Player.gameObject:Instantiate(game.playerPrefab);
+             var networkObject=obj.GetComponent<NetworkObject>();
+-            if(networkObject.IsSpawned)networkObject.Despawn(false);
++            if(networkObject.IsSpawned){networkObject.Despawn(false);ForgetS4Despawn(networkObject);}
+             networkObject.DontDestroyWithOwner=true;
+             var avatar = obj.GetComponent<PrototypeAvatar>();
+-            avatar.Streaming = game; avatar.Authority = session.Authority;
++            avatar.Streaming = S4WorldEnabled ? S4StreamingFor(session) : game; avatar.Authority = session.Authority;
+             avatar.ExtendedLocomotion=true;avatar.ServerTrySpendStamina=amount=>SpendMovementStamina(session,amount);
+             avatar.InitializeServerBeforeSpawn(game.Network, new Vector3(session.State.X, session.State.Y, session.State.Z), 180, session.State.Vitals.Life==S2LifeState.Dead?0:session.State.Health);
+             session.Player = obj.GetComponent<S1Player>(); session.Player.Game = game;
+-            obj.GetComponent<NetworkObject>().SpawnAsPlayerObject(client, true);
++            S4NetworkInterest.Publication publication=S4WorldEnabled?s4Interest.PrepareSpawn(networkObject):null;
++            try { networkObject.SpawnAsPlayerObject(client,true);if(S4WorldEnabled)CompleteS4AvatarSpawn(client,session,publication); }
++            catch { if(networkObject.IsSpawned){networkObject.Despawn(false);ForgetS4Despawn(networkObject);}else if(S4WorldEnabled)s4Interest.AbortUnspawned(publication);throw; }
+             session.Player.InteractionClient.Value=client;
+             session.Player.S3ControlBlocked.Value=S3Auction.RequiresStorageWarningBeforeControl(s3Realm.Auction,session.Character,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+             session.Player.ArrivalSelectionAllowed.Value=session.State.Vitals.Life!=S2LifeState.Dead&&!arrivalChosenThisRun.Contains(session.Character);
+@@ -253,7 +263,7 @@
+             heartbeating = true;
+             try {
+                 var value = new JObject { ["server_id"] = serverId, ["online"] = game.Network.ConnectedClients.Count,
+-                    ["capacity"] = 50, ["profile_version"] = S1Game.Version, ["protocol_version"] = "s1-v1" };
++                    ["capacity"] = S4AdmissionLimit, ["profile_version"] = S1Game.Version, ["protocol_version"] = "s1-v1" };
+                 using (var body = new StringContent(value.ToString(Newtonsoft.Json.Formatting.None), Encoding.UTF8, "application/json"))
+                 using (var response = await http.PostAsync(commonUrl + "/s1/v1/server/heartbeat", body, lifetime.Token)) { }
+             }
+@@ -307,7 +317,7 @@
+         void SimulateWorldFrame()
+         {
+             if (game == null || !game.Network.IsServer || stopping) return;
+-            SampleS4TerritoryBoundary();SetS4HostStreamingTargets();StepS4VehicleRuntime();
++            SampleS4TerritoryBoundary();UpdateS4PhysicsTargets();StepS4VehicleRuntime();RefreshS4WorldLifecycle();
+             double now = Time.realtimeSinceStartupAsDouble;
+             foreach (Session closed in new List<Session>(pendingStopAcknowledgements))
+                 if (!closed.StopAckSending && now >= closed.NextStopAck) _ = AcknowledgeStopped(closed);
+@@ -570,18 +580,20 @@
+         void Shoot(Vector3 origin, Vector3 aim, Guid shooter, Guid operation, bool protectedAtAttack,S3WeaponProfile profile)
+         {
+             // Профиль неизменяем: смена оружия после launch не меняет уже летящую пулю.
+-            rounds.Add(new Round { Position=origin,Velocity=aim.normalized*profile.MuzzleSpeed,Shooter=shooter,Operation=operation,ShooterProtectedAtAttack=protectedAtAttack,Profile=profile });
++            rounds.Add(new Round { Position=origin,Velocity=aim.normalized*profile.MuzzleSpeed,Shooter=shooter,Operation=operation,ShooterProtectedAtAttack=protectedAtAttack,Space=S4WorldEnabled?S4CharacterSpace(shooter):S4InterestIndex.Surface,Profile=profile });
+             S3QaWeaponFault.Launch(worldId,shooter,operation);
+         }
+         void StepProjectiles()
+         {
+             float dt = Mathf.Min(Time.deltaTime, .05f);
+             for (int i = rounds.Count - 1; i >= 0; i--) {
+-                Round round = rounds[i]; if(round.BlockedAt==0)round.Age += dt;
++                Round round = rounds[i];
+                 try {
+                 Vector3 delta = round.Velocity * dt + Physics.gravity * (.5f * dt * dt);
++                if(!PrepareS4ProjectileSweep(round,delta))continue;
++                if(round.BlockedAt==0)round.Age += dt;
+                 float length = delta.magnitude;
+-                if (length <= .00001f || round.Age > 2) { rounds.RemoveAt(i); continue; }
++                if (length <= .00001f || round.Age > 2) { RemoveRoundAt(i); continue; }
+                 Vector3 direction = delta / length;
+                 bool wall = Physics.Raycast(round.Position, direction, out RaycastHit hit, length, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                 Vector3 offset = round.Position - (mutantPosition + Vector3.up * .65f);
+@@ -589,11 +601,11 @@
+                 float disc = b * b - c;
+                 float bodyDistance = disc < 0 ? -1 : -b - Mathf.Sqrt(disc);
+                 if (c < 0) bodyDistance = 0;
+-                if (mutantHealth > 0 && bodyDistance >= 0 && bodyDistance <= length && (!wall || bodyDistance < hit.distance)) {
++                if (!S4WorldEnabled && mutantHealth > 0 && bodyDistance >= 0 && bodyDistance <= length && (!wall || bodyDistance < hit.distance)) {
+                     float energy = round.Velocity.sqrMagnitude / (round.Profile.AmmunitionProfile.ReferenceSpeed * round.Profile.AmmunitionProfile.ReferenceSpeed);
+-                    HandleMutantImpact(round,energy); rounds.RemoveAt(i); continue;
+-                }
+-                if (wall) { float energy=round.Velocity.sqrMagnitude/(round.Profile.AmmunitionProfile.ReferenceSpeed*round.Profile.AmmunitionProfile.ReferenceSpeed); if(HandlePlayerImpact(round,hit,direction,energy)){rounds.RemoveAt(i);continue;} if(HandleWorldImpact(round,hit,direction,energy))continue; rounds.RemoveAt(i); continue; }
++                    HandleMutantImpact(round,energy); RemoveRoundAt(i); continue;
++                }
++                if (wall) { float energy=round.Velocity.sqrMagnitude/(round.Profile.AmmunitionProfile.ReferenceSpeed*round.Profile.AmmunitionProfile.ReferenceSpeed); if(HandlePlayerImpact(round,hit,direction,energy)){RemoveRoundAt(i);continue;} if(HandleWorldImpact(round,hit,direction,energy))continue; RemoveRoundAt(i); continue; }
+                 round.Position += delta;
+                 round.Velocity = round.Velocity * Mathf.Exp(-round.Profile.DragPerMetre * length) + Physics.gravity * dt;
+                 } catch(InvalidOperationException e) when(e.Message=="S2_COMBAT_QUEUE_FULL") { if(round.BlockedAt==0)round.BlockedAt=Time.realtimeSinceStartupAsDouble; if(Time.realtimeSinceStartupAsDouble-round.BlockedAt>5){CombatPersistenceFailed=true;return;} }
+@@ -657,6 +669,7 @@
+                 // The revoked admission has no live jobs; a warm reconnect may reuse this detached body.
+                 s.Player.ActionEnds.Value=0;s.Player.ActionDuration.Value=0;s.Player.WeaponAction.Value=-1;
+                 s.Player.Avatar.DetachServerBody();var networkObject=s.Player.GetComponent<NetworkObject>();networkObject.DontDestroyWithOwner=true;if(networkObject.IsSpawned)networkObject.RemoveOwnership();
++                RefreshS4WorldLifecycle(true);
+             }
+             while((s.Busy||HasQueuedCombat(s))&&!lifetime.IsCancellationRequested)await Task.Delay(25);
+             if(s.State!=null&&!lifetime.IsCancellationRequested){
+@@ -715,6 +728,7 @@
+                 try { await Call("stopped", s); } catch (Exception) { Debug.LogWarning("S1_STOP_ACK_PENDING_LEASE"); }
+             }
+             try { await FlushStocks(); } catch(Exception exception) { Debug.LogError("S2_STOCK_STOP_SAVE_FAILED " + exception.GetType().Name); }
++            await DrainS4SurfaceAfterUsersStopped();
+             if (game.Network.IsListening) game.Network.Shutdown();
+             Debug.Log("S1_METRICS " + game.Metrics.CaptureJson());
+             Debug.Log("S1_SERVER_STOPPED");
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs
+@@ -47,7 +47,7 @@
+         {
+             var player=hit.collider==null?null:hit.collider.GetComponentInParent<S1Player>();if(player==null)return false;
+             var victim=sessions.Values.FirstOrDefault(s=>s.Player==player);
+-            if(victim==null||!Vulnerable(victim)||victim.State.Vitals.Life==S2LifeState.Dead||round.ShooterProtectedAtAttack||S2WorldLayout.TraderDistance(victim.Player.transform.position)<=12)return true;
++            if(victim==null||S4WorldEnabled&&round.Space!=S4CharacterSpace(victim.Character)||!Vulnerable(victim)||victim.State.Vitals.Life==S2LifeState.Dead||round.ShooterProtectedAtAttack||S2WorldLayout.TraderDistance(victim.Player.transform.position)<=12)return true;
+             if(round.Operation==Guid.Empty||round.Shooter==Guid.Empty||!float.IsFinite(energy)||energy<=0||energy>4||!float.IsFinite(direction.sqrMagnitude))throw new InvalidOperationException("S2_COMBAT_ROUND_INVARIANT");
+             var body=hit.collider.GetComponentInParent<CharacterController>()??player.GetComponent<CharacterController>();float height=body!=null?body.height:1.8f;
+             var part=HitPart(player,hit.point,height);
+@@ -67,12 +67,12 @@
+             Vector3 origin=actor.Player.Avatar.ServerEyePosition,forward=Quaternion.Euler(0,actor.Player.Avatar.Yaw.Value,0)*Vector3.forward;Session selected=null;float nearest=S2CombatCatalog.KnifeRange;Vector3 targetPoint=Vector3.zero;
+             foreach(var candidate in sessions.Values)
+             {
+-                if(S2WorldLayout.TraderDistance(actor.Player.transform.position)<=12||S2WorldLayout.TraderDistance(candidate.Player==null?Vector3.positiveInfinity:candidate.Player.transform.position)<=12||candidate==actor||!Vulnerable(candidate)||candidate.State.Vitals.Life==S2LifeState.Dead)continue;
++                if(S2WorldLayout.TraderDistance(actor.Player.transform.position)<=12||S2WorldLayout.TraderDistance(candidate.Player==null?Vector3.positiveInfinity:candidate.Player.transform.position)<=12||candidate==actor||S4WorldEnabled&&S4CharacterSpace(actor.Character)!=S4CharacterSpace(candidate.Character)||!Vulnerable(candidate)||candidate.State.Vitals.Life==S2LifeState.Dead)continue;
+                 var controller=candidate.Player.GetComponent<CharacterController>();Vector3 point=candidate.Player.transform.position+Vector3.up*(controller!=null?controller.height*.55f:.9f);float d=Vector3.Distance(origin,point);Vector3 flat=point-origin;flat.y=0;
+                 if(d>nearest||flat.sqrMagnitude<.001f||Vector3.Dot(forward,flat.normalized)<.65f||!KnifeLine(origin,point,candidate.Player))continue;nearest=d;selected=candidate;targetPoint=point;
+             }
+             Vector3 mutantPoint=mutantPosition+Vector3.up*.65f,mutantDelta=mutantPoint-origin;Vector3 mutantFlat=mutantDelta;mutantFlat.y=0;
+-            bool mutant=mutantHealth>0&&mutantDelta.magnitude<nearest&&mutantFlat.sqrMagnitude>.001f&&Vector3.Dot(forward,mutantFlat.normalized)>=.65f&&KnifeLine(origin,mutantPoint,null);
++            bool mutant=!S4WorldEnabled&&mutantHealth>0&&mutantDelta.magnitude<nearest&&mutantFlat.sqrMagnitude>.001f&&Vector3.Dot(forward,mutantFlat.normalized)>=.65f&&KnifeLine(origin,mutantPoint,null);
+             if(selected==null&&!mutant){Say(actor,"Нож: цель вне досягаемости");return;}
+             EnqueueCombat(new CombatHit{Operation=S1InventoryCatalog.DeterministicId(operation,"knife-impact"),SourceOperation=operation,Shooter=actor.Character,Actor=actor,ActorBody=actor.State.BodyId,Knife=knife.Id,Victim=mutant?null:selected,VictimBody=mutant?Guid.Empty:selected.State.BodyId,Mutant=mutant,Part=mutant?S2BodyPart.Chest:HitPart(selected.Player,targetPoint,selected.Player.GetComponent<CharacterController>()?.height??1.8f),Damage=S2CombatCatalog.KnifeDamage,Cos=1});
+         }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
+@@ -39,7 +39,7 @@
+         async Task FreezeDetached(Session s)
+         {
+             s.Freezing=true;
+-            try{if(!await SavePose(ulong.MaxValue,s)){s.VulnerableUntil=Time.realtimeSinceStartupAsDouble+1;return;}if(s.Player!=null){var obj=s.Player.GetComponent<NetworkObject>();if(obj.IsSpawned)obj.Despawn(true);else Destroy(s.Player.gameObject);s.Player=null;}var entry=sessions.FirstOrDefault(v=>v.Value==s);if(entry.Value!=null)sessions.Remove(entry.Key);}
++            try{if(!await SavePose(ulong.MaxValue,s)){s.VulnerableUntil=Time.realtimeSinceStartupAsDouble+1;return;}if(s.Player!=null){var obj=s.Player.GetComponent<NetworkObject>();if(obj.IsSpawned){obj.Despawn(true);ForgetS4Despawn(obj);}else Destroy(s.Player.gameObject);s.Player=null;}var entry=sessions.FirstOrDefault(v=>v.Value==s);if(entry.Value!=null)sessions.Remove(entry.Key);}
+             finally{s.Freezing=false;}
+         }
+         void CheckNlr(Session s,double now)
+@@ -240,6 +240,8 @@
+         }
+         void SendItemInspection(Session s,string corpseId,IReadOnlyList<S1InventoryItem> inventory,ulong? target=null)
+         {
++            if(S4WorldEnabled&&!target.HasValue)throw new InvalidOperationException("S4_CORPSE_SPACE_MIGRATION_REQUIRED");
++            if(S4WorldEnabled&&target.HasValue&&(!sessions.TryGetValue(target.Value,out var inspected)||S4CharacterSpace(inspected.Character)!=S4CharacterSpace(s.Character)))throw new InvalidOperationException("Персонаж находится в другом помещении");
+             var items=new JArray(inventory.Where(i=>i.ParentId==Guid.Empty).Select(i=>new JObject{["id"]=i.Id.ToString("D"),["name"]=i.Template.ToString(),["quantity"]=i.Quantity}));
+             var payload=new JObject{["corpse_id"]=corpseId,["items"]=items};if(target.HasValue)payload["target_client"]=target.Value;
+             string json=payload.ToString(Newtonsoft.Json.Formatting.None);if(Encoding.UTF8.GetByteCount(json)>16000)throw new InvalidOperationException("S2_CORPSE_VIEW_LIMIT");
+@@ -247,6 +249,7 @@
+         }
+         async Task LootCorpse(Session s,S2ActionJob job,ExpeditionState current)
+         {
++            if(S4WorldEnabled)throw new InvalidOperationException("S4_CORPSE_SPACE_MIGRATION_REQUIRED: вещи сохранены, обыск закрыт до привязки помещения");
+             if(current.Vitals.Life!=S2LifeState.Conscious||current.Vitals.Sleeping)throw new InvalidOperationException("Обыск сейчас недоступен");
+             var utc=DateTimeOffset.UtcNow;
+             var nearby=corpses.Values.Where(r=>!r.Tombstone&&r.ExpiresAt>utc).Select(r=>new{Record=r,Body=S2Corpse.Decode(r.Payload)}).Where(v=>Vector3.Distance(s.Player.transform.position,new Vector3(v.Body.X,v.Body.Y,v.Body.Z))<=2.5f).OrderBy(v=>Vector3.SqrMagnitude(s.Player.transform.position-new Vector3(v.Body.X,v.Body.Y,v.Body.Z)));
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2ProjectionServer.cs
+@@ -12,6 +12,14 @@
+         void ProjectCorpses()
+         {
+             double now=Time.realtimeSinceStartupAsDouble;if(now<nextCorpseProjection)return;nextCorpseProjection=now+2;
++            if(S4WorldEnabled)
++            {
++                // S2Corpse payload не содержит durable room scope. До CorpseSpace никакого XYZ-only shell leak.
++                foreach(var pair in sessions)
++                    if(pair.Value.Player!=null&&!pair.Value.Closing&&!pair.Value.Detached&&game.Network.ConnectedClients.ContainsKey(pair.Key))
++                        using(var writer=new FastBufferWriter(16,Allocator.Temp)){writer.WriteValueSafe("[]");game.Network.CustomMessagingManager.SendNamedMessage("s2-corpses",pair.Key,writer,NetworkDelivery.ReliableSequenced);}
++                return;
++            }
+             var utc=DateTimeOffset.UtcNow;
+             var visible=corpses.Values.Where(x=>!x.Tombstone&&x.ExpiresAt>utc).Select(x=>S2Corpse.Decode(x.Payload)).ToArray();
+             foreach(var pair in sessions){
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -45,7 +45,7 @@
+                     var job = s.SurvivalJob;
+                     bool cancelled = (job.AllowsWalking ? s.Player.Avatar.ServerHorizontalSpeed > 1.6f || s.Player.Avatar.ServerIsSprinting : Vector3.Distance(job.Position, s.Player.transform.position) > .15f) || s.ExternalDamageRevision != job.ExternalDamageRevision || s.State.Vitals.Life != S2LifeState.Conscious;
+                     if(job.RepairPlan!=null&&(!S3RepairTableAvailable(s,job,false)||now>s.WorkbenchWindowUntil))cancelled=true;
+-                    if ((job.Action == S2Action.Aid || job.Action == S2Action.Revive || job.Action == S2Action.LootUnconscious || (job.Action == S2Action.StationTreatment && job.Target != ulong.MaxValue)) && (!sessions.TryGetValue(job.Target, out var target) || (target.Closing&&!target.Detached) || target.Player == null || Vector3.Distance(target.Player.transform.position, s.Player.transform.position) > 2.5f)) cancelled = true;
++                    if ((job.Action == S2Action.Aid || job.Action == S2Action.Revive || job.Action == S2Action.LootUnconscious || (job.Action == S2Action.StationTreatment && job.Target != ulong.MaxValue)) && (!sessions.TryGetValue(job.Target, out var target) || (target.Closing&&!target.Detached) || target.Player == null || S4WorldEnabled&&S4CharacterSpace(target.Character)!=S4CharacterSpace(s.Character) || Vector3.Distance(target.Player.transform.position, s.Player.transform.position) > 2.5f)) cancelled = true;
+                     if (cancelled) { s.SurvivalJob = null; s.Player.ActionEnds.Value = 0; _ = CancelSurvivalJob(s,job); continue; }
+                     else if (now >= job.Due) { s.SurvivalJob = null; s.Player.ActionEnds.Value = 0; _ = FinishSurvival(s, job); continue; }
+                 }
+@@ -76,6 +76,7 @@
+         {
+             if (!sessions.TryGetValue(player.OwnerClientId, out var s) || s.Closing || s.State == null || !Guid.TryParse(operation, out var op) || !Guid.TryParse(item, out var uid) || !Enum.IsDefined(typeof(S2Action), action) || (bodyPart<0||bodyPart>(int)S2BodyPart.RightLeg) || s.Authority == null || !s.Authority.IsActive(Time.realtimeSinceStartupAsDouble)) return;
+             var kind = (S2Action)action;
++            if(S4WorldEnabled&&(kind==S2Action.ChooseArrival||kind==S2Action.Respawn)){Say(s,"Выберите точку через штатное меню входа мира");return;}
+             if(player.S3ControlBlocked.Value)return;
+             if(kind==S2Action.Purchase){Say(s,"Откройте Мир / RP → Торговля: для новой цены нужно подтверждение");return;}
+             if(s.SurvivalJob!=null&&s.SurvivalJob.Request==op){if(!SameIntent(s.SurvivalJob,kind,uid,target,(S2BodyPart)bodyPart)){Say(s,"Идентификатор действия уже относится к другому намерению");AckS3UiAction(s,op,kind,true);}return;}
+@@ -239,7 +240,7 @@
+                         next = S2Rules.ProposeDamage(next, S2BodyPart.Head, 500); await RegisterDeathLocked(s, next, job.Operation,job); return;
+                     case S2Action.Aid: case S2Action.Revive: case S2Action.LootUnconscious: case S2Action.StationTreatment:
+                         if (job.Action == S2Action.StationTreatment && job.Target == ulong.MaxValue) patient = s;
+-                        else if (!sessions.TryGetValue(job.Target, out patient) || patient.Busy || HasQueuedCombat(patient) || (patient.Closing&&!patient.Detached) || patient.Player == null || Vector3.Distance(patient.Player.transform.position, s.Player.transform.position) > 2.5f) throw new InvalidOperationException("Персонаж недоступен");
++                        else if (!sessions.TryGetValue(job.Target, out patient) || patient.Busy || HasQueuedCombat(patient) || (patient.Closing&&!patient.Detached) || patient.Player == null || S4WorldEnabled&&S4CharacterSpace(patient.Character)!=S4CharacterSpace(s.Character) || Vector3.Distance(patient.Player.transform.position, s.Player.transform.position) > 2.5f) throw new InvalidOperationException("Персонаж недоступен");
+                         if (patient != s) patient.Busy = true;
+                         var target = patient == s ? next : patient.State.Copy(); if (patient != s) Capture(patient, target);
+                         S2AidProposal pair;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
+@@ -23,13 +23,15 @@
+             if(S4WorldEnabled)s3Presentation.ConfigureS4RoomScope(worldId,s4WorldBoot.ToString("N"));
+             s3Presentation.ApplyRooms(realm.Storage.Bunkers);s3Presentation.ApplyEquipment(realm.Storage.Equipment);
+         }
+-        S3StoragePoint ReserveS3Point(S3Work work,Guid characterId,S3StoragePoint around,bool searchNearby=true)
++        S3StoragePoint ReserveS3Point(S3Work work,Guid characterId,S3StoragePoint around,bool searchNearby=true,Guid destinationRoom=default)
+         {
+             var state=work.Characters[characterId];var owner=work.Sessions.FirstOrDefault(s=>s.Character==characterId)?.Player;
+             var offsets=searchNearby?new[]{Vector2.zero,new Vector2(1.5f,0),new Vector2(-1.5f,0),new Vector2(0,1.5f),new Vector2(0,-1.5f),new Vector2(3,0),new Vector2(-3,0)}:new[]{Vector2.zero};
++            if(!RequireS4Destination(work,characterId,destinationRoom,new Vector3(around.X,around.Y,around.Z),destinationRoom==Guid.Empty?(searchNearby?6:2):.5f))return null;
+             Physics.SyncTransforms();
+             foreach(var offset in offsets){
+                 Vector3 near=new Vector3(around.X+offset.x,around.Y,around.Z+offset.y);
++                if(S4WorldEnabled&&!S4Content.CollisionReady(S4WorldBootstrap.Space(destinationRoom),near,.4f))continue;
+                 var supports=Physics.RaycastAll(near+Vector3.up*4,Vector3.down,10,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).Where(h=>h.normal.y>=.7f).OrderBy(h=>Math.Abs(h.point.y-near.y));
+                 foreach(var hit in supports){
+                     var foot=new Vector3(near.x,hit.point.y+.09f,near.z);
+@@ -59,7 +61,7 @@
+             PresentS3Geometry(realm);
+             if(command.Action==S3StorageAction.EnterBunker){
+                 var bunker=realm.Storage.Bunkers.SingleOrDefault(b=>b.Id==command.BunkerId)??throw new InvalidOperationException("Помещение не найдено");var entrance=settings.Entrances.Single(e=>e.Id==bunker.EntranceId);
+-                var destination=ReserveS3Point(work,work.Actor,S3StorageRules.InteriorPoint(bunker,entrance.Interior),false)??throw new InvalidOperationException("Вход занят. Дождитесь освобождения");
++                var destination=ReserveS3Point(work,work.Actor,S3StorageRules.InteriorPoint(bunker,entrance.Interior),false,bunker.Id)??throw new InvalidOperationException("Вход занят. Дождитесь освобождения");
+                 entrance.Interior=new S3StoragePoint{X=destination.X-bunker.InteriorOrigin.X,Y=destination.Y-bunker.InteriorOrigin.Y,Z=destination.Z-bunker.InteriorOrigin.Z};
+             }
+             if(command.Action==S3StorageAction.ExitBunker){
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs
+@@ -46,8 +46,9 @@
+             if(!dead&&!session.Player.ArrivalSelectionAllowed.Value)throw new InvalidOperationException("Выбор входа доступен после запуска мира");
+             string requested=(string)args["point"]??"camp",kit=(string)args["kit"]??"base";
+             if(!dead&&requested=="continue"){
+-                var safe=ReserveS3Point(work,work.Actor,new S3StoragePoint{X=original.X,Y=original.Y,Z=original.Z},false);
++                var safe=ReserveS3Point(work,work.Actor,new S3StoragePoint{X=original.X,Y=original.Y,Z=original.Z},false,CurrentBunkerId(work.Realm,work.Actor));
+                 if(safe!=null){original.X=safe.X;original.Y=safe.Y;original.Z=safe.Z;work.Message="Продолжение с сохранённым телом и имуществом";return;}
++                if(S4WorldEnabled)throw new InvalidOperationException("Сохранённая точка пока не готова. Координаты сохранены; повторите позже");
+                 requested="camp";
+             }
+             var settings=SpawnSettings(work.Realm,work.Actor,work.Characters);var access=SpawnAccess(work.Realm,work.Actor,original);var selection=S3SpawnRules.ResolveSelection(work.Realm.Spawn,work.Realm.Society,work.Actor,work.Now,requested,kit,access,settings);
+@@ -55,7 +56,7 @@
+             Guid body=S1InventoryCatalog.DeterministicId(work.Operation,"s3-new-body");
+             foreach(var point in new[]{selection.Point}.Concat(selection.BaseAlternatives).GroupBy(p=>p.Id).Select(g=>g.First())){
+                 var candidate=dead?S2LifeRules.ProposeRespawn(original,body,DateTimeOffset.FromUnixTimeSeconds(work.Now),point.X,point.Y,point.Z):original.Copy();work.Characters[work.Actor]=candidate;
+-                var safe=ReserveS3Point(work,work.Actor,new S3StoragePoint{X=point.X,Y=point.Y,Z=point.Z});if(safe==null)continue;
++                var safe=ReserveS3Point(work,work.Actor,new S3StoragePoint{X=point.X,Y=point.Y,Z=point.Z},true,point.BunkerId);if(safe==null)continue;
+                 candidate.X=safe.X;candidate.Y=safe.Y;candidate.Z=safe.Z;next=candidate;chosen=point;break;
+             }
+             if(next==null)throw new InvalidOperationException("Все разрешённые стартовые точки заняты или находятся в NLR. Останьтесь в меню и повторите позже");
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -55,6 +55,8 @@
+             public List<Guid> OfflineLocks=new List<Guid>();
+             public List<EntityWrite> AdditionalEntities=new List<EntityWrite>();
+             public List<GameObject> Reservations=new List<GameObject>();
++            public List<Guid> S4CollisionPins=new List<Guid>();
++            public Dictionary<Guid,Guid> S4BeforeRooms=new Dictionary<Guid,Guid>();
+             public HashSet<Guid> RequiredCharacterWrites=new HashSet<Guid>();
+             public S4TerritoryContext S4Context;
+             public bool S4MenuDurableAcknowledged;
+@@ -211,7 +213,8 @@
+         }
+         async Task RunS3Request(Session actor,Guid operation,JObject request)
+         {
+-            await s3Lane.WaitAsync(lifetime.Token);
++            if(!await PrepareS4RequestPhysics(actor,operation,request)){s3Queued--;return;}
++            try{await s3Lane.WaitAsync(lifetime.Token);}catch(OperationCanceledException){ReleaseS4RequestPhysics(operation);s3Queued--;return;}
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+             ObserveS3AuctionRace(actor,operation,request,"lane_start");
+ #endif
+@@ -250,7 +253,7 @@
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+                 ObserveS3AuctionRace(actor,operation,request,"terminal");
+ #endif
+-                UnlockS3Work(work);s3Lane.Release();s3Queued--;}
++                UnlockS3Work(work);ReleaseS4RequestPhysics(operation);s3Lane.Release();s3Queued--;}
+         }
+         async Task<S3Work> LockS3Work(Guid actor,Guid operation,JObject request,IEnumerable<Guid> affected)
+         {
+@@ -274,13 +277,13 @@
+                     if(live!=null){state=live.State.Copy();if(live.Player!=null)Capture(live,state);version=live.Version;}
+                     else{var saved=await store.LoadAsync(worldId,id,lifetime.Token);if(saved==null)throw new InvalidOperationException("Персонаж отсутствует в этом мире");state=ExpeditionState.Decode(saved.State);version=saved.Version;}
+                     if(state.CharacterId!=id)throw new InvalidOperationException("S3_CHARACTER_NAMESPACE");
+-                    work.Characters.Add(id,state);work.Versions.Add(id,version);work.Before.Add(id,state.Encode());
++                    work.Characters.Add(id,state);work.Versions.Add(id,version);work.Before.Add(id,state.Encode());work.S4BeforeRooms[id]=CurrentBunkerId(s3Realm,id);
+                 }
+                 return work;
+             }catch{UnlockS3Work(work);throw;}
+         }
+         void UnlockS3Work(S3Work work)
+-        {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);AbortS4VehicleWork(work);ProjectS4VehicleSeatsAfterUnlock(work);}
++        {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);AbortS4VehicleWork(work);ProjectS4VehicleSeatsAfterUnlock(work);ReleaseS4WorkPins(work);}
+         async Task CommitS3Work(S3Work work,string intent)
+         {
+             ValidateS4VehicleCommit(work);
+@@ -311,6 +314,7 @@
+                 if(live.Player!=null&&(moved||(actorSpawnSelection&&!live.Player.Avatar.Ready.Value)))live.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);
+             }
+             PresentS3Geometry(s3Realm);
++            CompleteS4WorldTransfer(work);
+             SyncS3CommunicationMemberships();
+             CompleteS4TerritoryCommit(work);
+             if(resourceMutation!=null){var r=resourceMutation;var formed=field!=null&&field.Generation==r.ExpectedGeneration?field.PreparedEventId:null;field=new WorldResourceSnapshot(r.Key,r.ExpectedGeneration,r.ExpectedItemId,r.Kind==WorldResourceMutationKind.TransferOwnership?(Guid?)r.NewOwnerCharacterId:r.ExpectedOwnerCharacterId,r.Kind==WorldResourceMutationKind.TransferOwnership?WorldResourceState.Owned:WorldResourceState.Consumed,formed);if(game.Network.IsListening)BroadcastField();}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
+@@ -195,6 +195,7 @@
+         }
+         void RefreshS4VehicleObservers(S4LiveVehicle live,S4Vehicle vehicle)
+         {
++            if(S4WorldEnabled)return; // Единственный S4 publisher — S4NetworkInterest, включая occupants.
+             if(!live.Network.IsSpawned)return;
+             foreach(var peer in game.Network.ConnectedClientsIds)
+             {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs
+@@ -19,7 +19,16 @@
+             s4VehicleContent=content;s4VehicleStreaming=streaming;s4VehicleSettings=content.CreateSettings(worldId);
+             S4VehicleRules.Validate(s3Realm.Vehicles,s4VehicleSettings);RefreshS4VehicleIndex();
+             s4VehicleClockOrigin=S4Uptime;
+-            foreach(var vehicle in s3Realm.Vehicles.Vehicles.Where(v=>v.Location==S4VehicleLocation.World))CreateS4VehicleObject(vehicle);
++            foreach(var vehicle in s3Realm.Vehicles.Vehicles.Where(v=>v.Location==S4VehicleLocation.World))
++            {
++                Guid pin=Guid.NewGuid();
++                try
++                {
++                    if(S4WorldEnabled){var p=vehicle.Pose;var definition=content.Resolve(vehicle.ModelId);await WaitS4Collision(pin,S4InterestIndex.Surface,new Vector3(p.X,p.Y,p.Z),definition.IssueHalfExtents.magnitude+1);}
++                    CreateS4VehicleObject(vehicle);UpdateS4PhysicsTargets();
++                }
++                finally{if(S4WorldEnabled)S4Content.Release(pin);}
++            }
+             // Сохраняем bindings ДО BeginRuntime, который очищает seats. Ни один не теряется молча.
+             var occupied=s3Realm.Vehicles.Vehicles.SelectMany(v=>v.Seats.Where(s=>s.CharacterId!=Guid.Empty)
+                 .Select(s=>new {Vehicle=v.Id,Character=s.CharacterId,Body=s.BodyId})).ToArray();
+@@ -72,7 +81,7 @@
+             {
+                 foreach(var live in s4LiveVehicles.Values)
+                 {
+-                    live.Motor.BindServer(game.Network,this,s4VehicleStreaming,live.Id);live.Network.Spawn(false);
++                    live.Motor.BindServer(game.Network,this,s4VehicleStreaming,live.Id);SpawnS4VehicleNetworkObject(live);
+                     live.Replica.ServerBind(live.Motor,s3Realm.Vehicles.RuntimeEpoch,live.PoseRevision);live.Frozen=false;live.ProjectionPending=true;
+                     UpdateS4VehicleMass(live,s3Realm.Vehicles,null);
+                 }
+@@ -99,13 +108,13 @@
+                 if(vehicle.Location==S4VehicleLocation.World&&!s4LiveVehicles.ContainsKey(vehicle.Id))
+                 {
+                     CreateS4VehicleObject(vehicle);var live=s4LiveVehicles[vehicle.Id];live.Motor.BindServer(game.Network,this,s4VehicleStreaming,vehicle.Id);
+-                    live.Network.Spawn(false);live.Replica.ServerBind(live.Motor,s4VehicleEpoch,live.PoseRevision);live.Frozen=false;live.ProjectionPending=true;UpdateS4VehicleMass(live,s3Realm.Vehicles,null);
++                    SpawnS4VehicleNetworkObject(live);live.Replica.ServerBind(live.Motor,s4VehicleEpoch,live.PoseRevision);live.Frozen=false;live.ProjectionPending=true;UpdateS4VehicleMass(live,s3Realm.Vehicles,null);
+                 }
+                 if(vehicle.Location!=S4VehicleLocation.World&&s4LiveVehicles.TryGetValue(vehicle.Id,out var removed))
+                 {
+                     if(vehicle.Seats.Any(s=>s.CharacterId!=Guid.Empty))throw new InvalidOperationException("S4_VEHICLE_DESPAWN_OCCUPIED");
+                     removed.Replica.ServerSeatLost-=EnqueueS4VehicleSeatLoss;removed.Motor.UnbindServer();
+-                    if(removed.Network.IsSpawned)removed.Network.Despawn(true);else Destroy(removed.Object);s4LiveVehicles.Remove(vehicle.Id);
++                    if(removed.Network.IsSpawned){removed.Network.Despawn(true);ForgetS4Despawn(removed.Network);}else Destroy(removed.Object);s4LiveVehicles.Remove(vehicle.Id);
+                 }
+             }
+         }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
+@@ -76,7 +76,7 @@
+             {
+                 float angle=(origin.Yaw+sector*30)*Mathf.Deg2Rad,distance=radius+ring;
+                 var near=new Vector3(origin.X+Mathf.Sin(angle)*distance,origin.Y,origin.Z+Mathf.Cos(angle)*distance);
+-                if(!s4VehicleStreaming.IsCollisionReady(near,2))continue;
++                if(S4WorldEnabled?!RequireS4Destination(work,character,Guid.Empty,near,2):!s4VehicleStreaming.IsCollisionReady(near,2))continue;
+                 int count=work.Reservations.Count;var safe=ReserveS3Point(work,character,new S3StoragePoint{X=near.x,Y=near.y,Z=near.z},false);
+                 if(safe==null)continue;
+                 // Обычный Exit ограничен настоящим VEH range. Boot/cleanup может выбрать available spawn.
+@@ -90,7 +90,8 @@
+             foreach(var point in available.Points)
+             {
+                 var definition=settings.Points.SingleOrDefault(p=>p.Id==point.Id);if(definition==null)continue;
+-                if(!s4VehicleStreaming.IsCollisionReady(new Vector3(definition.X,definition.Y,definition.Z),2))continue;
++                if(S4WorldEnabled&&definition.BunkerId!=Guid.Empty)continue; // Аварийный выход из транспорта остаётся на surface.
++                if(S4WorldEnabled?!RequireS4Destination(work,character,Guid.Empty,new Vector3(definition.X,definition.Y,definition.Z),6):!s4VehicleStreaming.IsCollisionReady(new Vector3(definition.X,definition.Y,definition.Z),2))continue;
+                 var safe=ReserveS3Point(work,character,new S3StoragePoint{X=definition.X,Y=definition.Y,Z=definition.Z});
+                 if(safe!=null)return S4VehicleRules.PoseFromPhysics(safe.X,safe.Y,safe.Z,0);
+             }
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
+@@ -28,10 +28,10 @@
+         public const float InteractionDistance = 2.5f;
+         public readonly NetworkVariable<Vector3> Position = new NetworkVariable<Vector3>();
+         public readonly NetworkVariable<float> Yaw = new NetworkVariable<float>();
+-        public readonly NetworkVariable<float> Health = new NetworkVariable<float>(100);
+-        public readonly NetworkVariable<bool> InDanger = new NetworkVariable<bool>();
++        public readonly NetworkVariable<float> Health = new NetworkVariable<float>(100, NetworkVariableReadPermission.Owner);
++        public readonly NetworkVariable<bool> InDanger = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Owner);
+         public readonly NetworkVariable<bool> Ready = new NetworkVariable<bool>();
+-        public readonly NetworkVariable<FixedString128Bytes> Status = new NetworkVariable<FixedString128Bytes>();
++        public readonly NetworkVariable<FixedString128Bytes> Status = new NetworkVariable<FixedString128Bytes>(default, NetworkVariableReadPermission.Owner);
+         public readonly NetworkVariable<uint> LastAcceptedInputSequence = new NetworkVariable<uint>(0, NetworkVariableReadPermission.Owner);
+         public readonly NetworkVariable<uint> RejectedInputCount = new NetworkVariable<uint>(0, NetworkVariableReadPermission.Owner);
+         public NetworkList<InventoryEntry> Inventory;

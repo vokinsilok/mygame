@@ -1,0 +1,41 @@
+{
+  "purpose": "devgame-s3-load-final-pins-v3-canonical31",
+  "execution_ready": false,
+  "final_candidate_accepted": false,
+  "client_server_pair_reviewed": false,
+  "guard_sha256": "11807e5507fc830c180797ec9588c6a491810d8d87b445fe9b0a4a1e78ae5242",
+  "source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-31-display-r2/source-pins.json",
+    "sha256": "ea632a45e2bd9fe23159d094d8d91570927e2bcd8721d54a824ae5e13aa2499b"
+  },
+  "client_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-31-display-r2/FROZEN_BUILD_HASHES.json",
+    "sha256": "dfa329c13c9e09c7ff0150523d2b09c01671903fdaa9b6800d56d8c882706575"
+  },
+  "client_build_key": "Mac31",
+  "server_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-31-display-r2/FROZEN_BUILD_HASHES.json",
+    "sha256": "dfa329c13c9e09c7ff0150523d2b09c01671903fdaa9b6800d56d8c882706575"
+  },
+  "server_build_key": "LinuxARM64r16",
+  "game_assembly_sha256": "379c0b76cfbf667fd04521c249d24551105074fcad34537dca906a9ab1b79031",
+  "compile_witness": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-31-display-r2/compile-witness.json",
+    "sha256": "59727be917819ba10bb80796be3343564251d89bed7fa407d0c439a9bcc5ee82"
+  },
+  "expected_counts": {
+    "source_files": 458,
+    "client_full_bundle_files": 311,
+    "server_full_bundle_files": 956
+  },
+  "load_layout": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-sites-s3b-r2.json",
+    "sha256": "5b753485d222e749e5b7db32b6cc5989ed3271c0a84ebc9cc355741026605017"
+  },
+  "phase_load_runtimes": {
+    "t3-load-meshy-smoke1": null,
+    "t3-load-meshy-r1": null,
+    "t3-soak-meshy-r1": null
+  },
+  "note": "Actual coherent Mac31/Windows9/LinuxARM64r16 exit0/source458 exact. This binding is NOT executable: final visual/clinical/final pair review remains unaccepted here, three load runtimes are null. Root must freeze a new explicitly reviewed sibling; no auto-rebind, no t3-r1 runtime."
+}

@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return new{scene=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path,dirty=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty,play=UnityEditor.EditorApplication.isPlaying,previewComponents=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(DevGame.VisualSlice.EditorTools.OwnerKolyaGenericSample.Root+\"/GenericSample.prefab\").GetComponentsInChildren<DevGame.VisualSlice.GenericPreview.GenericSamplePreview>().Length,controllerStates=((UnityEditor.Animations.AnimatorController)UnityEngine.Object.FindFirstObjectByType<UnityEngine.Animator>().runtimeAnimatorController).layers[0].stateMachine.states.Select(s=>s.state.name).ToArray()};"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "scene": "Assets/DevGame/VisualSlice/Scenes/OwnerKolyaGenericSample.unity",
+        "dirty": false,
+        "play": false,
+        "previewComponents": 0,
+        "controllerStates": [
+          "Idle",
+          "Walk"
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

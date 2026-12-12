@@ -1,0 +1,72 @@
+{
+  "profile": "s2.0.1-dev",
+  "channel": "TEST_ONLY",
+  "elapsed_seconds": 225.0,
+  "scenario": {
+    "observed": {
+      "single_chest_hit": {
+        "before_health": 100.0,
+        "after_health": 44.99999237060547,
+        "bleeding": 1,
+        "actual_shots": 1
+      },
+      "bandage_aid": {
+        "bleeding": 0,
+        "consumed_bandages": 1
+      },
+      "death": {
+        "life": 2,
+        "respawn_wait_remaining_seconds": 177.13,
+        "actual_shots_since_start": 2
+      },
+      "pre_reconnect_cleanup": true,
+      "dead_reconnect": {
+        "life": 2,
+        "respawn_timer_preserved": true
+      },
+      "early_respawn_remained_dead": true,
+      "camp_respawn": {
+        "life": 0,
+        "position": {
+          "x": 0.0,
+          "y": 0.08999992907047272,
+          "z": 380.0
+        },
+        "observed_seconds_since_death": 181.59
+      }
+    },
+    "attempted_phases": [
+      "rendezvous",
+      "wound",
+      "aid",
+      "kill",
+      "dead",
+      "early_respawn",
+      "wait_respawn",
+      "respawn",
+      "done"
+    ],
+    "not_verified": []
+  },
+  "attempts": [
+    {
+      "index": 0,
+      "errors": 0,
+      "samples": 111,
+      "lease_cleanup_confirmed": true
+    },
+    {
+      "index": 1,
+      "errors": 0,
+      "samples": 21,
+      "lease_cleanup_confirmed": true
+    },
+    {
+      "index": 1,
+      "errors": 0,
+      "samples": 91,
+      "lease_cleanup_confirmed": true
+    }
+  ],
+  "scope": "native macOS headless clients -> native Linux ARM64 dedicated; no Windows, microphone, GUI rendering or detached-body-damage claim; NPC existed in world, observations do not prove exclusive cause of all damage"
+}

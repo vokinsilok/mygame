@@ -1,0 +1,70 @@
+{
+  "status": "FAILED",
+  "error": "System.InvalidOperationException: S5_REMOTE98_K1_both_hands_reach_grips\n  at DevGame.QA.S5RemoteWeaponCheck98.Check (System.String name, System.Boolean pass) [0x00045] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/QAReadiness98/S5RemoteWeaponCheck98.cs:28 \n  at DevGame.QA.S5RemoteWeaponCheck98.Changed (UnityEditor.PlayModeStateChange state) [0x0089d] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/QAReadiness98/S5RemoteWeaponCheck98.cs:106 ",
+  "checks": [
+    {
+      "case": "empty_isolated_scene",
+      "passed": true
+    },
+    {
+      "case": "real_ephemeral_host_started",
+      "passed": true
+    },
+    {
+      "case": "S1_spawn_installs_remote_projection",
+      "passed": true
+    },
+    {
+      "case": "physical_body_without_input_ready",
+      "passed": true
+    },
+    {
+      "case": "rules_select_actual_held_K1",
+      "passed": true
+    },
+    {
+      "case": "rules_do_not_mutate_saved_bytes",
+      "passed": true
+    },
+    {
+      "case": "sleeping_has_no_public_held_firearm",
+      "passed": true
+    },
+    {
+      "case": "unconscious_has_no_public_held_firearm",
+      "passed": true
+    },
+    {
+      "case": "dead_has_no_public_held_firearm",
+      "passed": true
+    },
+    {
+      "case": "invalid_combined_bits_decode_to_none",
+      "passed": true
+    },
+    {
+      "case": "K1_visible_with_ready_false",
+      "passed": true
+    },
+    {
+      "case": "K1_render_only_no_gameplay_or_FP_arms",
+      "passed": true
+    },
+    {
+      "case": "K1_all_bones_and_world_geometry_layer_bound",
+      "passed": true
+    },
+    {
+      "case": "K1_both_hands_reach_grips",
+      "passed": false
+    }
+  ],
+  "grips": [
+    {
+      "template": "K1",
+      "rightErrorMetres": 3.54437839E-06,
+      "leftErrorMetres": 0.286375046
+    }
+  ],
+  "frames": []
+}

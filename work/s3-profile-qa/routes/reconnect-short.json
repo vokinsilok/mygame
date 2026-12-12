@@ -1,0 +1,38 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "r8-gui-clear-reconnect-r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "open-profile",
+      "kind": "menu",
+      "menu": "profile"
+    },
+    {
+      "id": "profile-load",
+      "kind": "wait",
+      "seconds": 8,
+      "timeout": 12
+    },
+    {
+      "id": "empty-loaded",
+      "kind": "snapshot",
+      "expect": {
+        "owner_profile.loaded": true,
+        "owner_profile.data.biography": "",
+        "profile_editor.loaded": true,
+        "profile_editor.biography": ""
+      }
+    },
+    {
+      "id": "empty-frame",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

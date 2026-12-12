@@ -1,0 +1,37 @@
+{
+  "schema": "devgame-common-rate-v2-alias-inverse-v1",
+  "program": {
+    "before_sha256": "9e4b5a6750d71e56859ca0e4aa42415b739e4ef2722064dacd532dad5376a617",
+    "after_sha256": "772e5d75ec1561dafe017f7c54be9905114de956ba2a872f919b0386b3781643",
+    "inverse_byte_exact": true,
+    "replacements": [
+      {
+        "find": "    return Results.Ok(new { account_id = accountId, access_token = access, expires_at = expiry });\n}).WithMetadata(CommonRequestRateLimits.CredentialsScope);",
+        "replace": "    return Results.Ok(new { account_id = accountId, access_token = access, expires_at = expiry });\n});",
+        "count": 1
+      },
+      {
+        "find": "    return Results.Created(\"\", new { account_id = id });\n}).WithMetadata(CommonRequestRateLimits.CredentialsScope);",
+        "replace": "    return Results.Created(\"\", new { account_id = id });\n});",
+        "count": 1
+      },
+      {
+        "find": "        else if (context.GetEndpoint()?.Metadata.Contains(CommonRequestRateLimits.CredentialsScope) is true) {",
+        "replace": "        else if (context.Request.Path==\"/s1/v1/login\" || context.Request.Path==\"/s1/v1/accounts\") {",
+        "count": 1
+      }
+    ]
+  },
+  "helper": {
+    "before_sha256": "ca6a304d1322b5a87a55265f0d654a469cbd32e83bf57a1fcf7a89ceeed1f37a",
+    "after_sha256": "32a4dfbd36516737ead26438debd4be79b5a636784760c1b0e198a45d6cc77ce",
+    "inverse_byte_exact": true,
+    "replacements": [
+      {
+        "find": "    internal static readonly object ApiScope = new();\n    internal static readonly object CredentialsScope = new();",
+        "replace": "    internal static readonly object ApiScope = new();",
+        "count": 1
+      }
+    ]
+  }
+}

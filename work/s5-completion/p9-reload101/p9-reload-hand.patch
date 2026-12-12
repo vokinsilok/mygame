@@ -1,0 +1,23 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5P9OwnerPose.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5P9OwnerPose.cs
+@@ -48,15 +48,15 @@
+             UpdateBasis();
+             var profile=S3WeaponCatalog.P9;bool ads=actor.WeaponAiming.Value;
+             var offset=new Vector3(ads?profile.AdsX:profile.HipX,ads?profile.AdsY:profile.HipY,ads?profile.AdsZ:profile.HipZ);
+-            pose.SamplePistol(model,rightPalm,leftPalm,muzzle,offset);
++            double remaining=actor.ActionEnds.Value-game.Network.ServerTime.Time;
++            bool reload=actor.WeaponAction.Value==(int)ExpeditionAction.ReloadMagazine&&remaining>0&&actor.ActionDuration.Value>0;
++            float phase=reload?Mathf.Clamp01(1-(float)remaining/actor.ActionDuration.Value):0;
++            float drop=reload?Mathf.Sin(Mathf.PI*phase):0;
++            pose.SamplePistol(model,rightPalm,leftPalm+Vector3.down*(.13f*drop),muzzle,offset);
+             float t=(float)(Time.unscaledTimeAsDouble-shotAt);
+             float back=t>=0&&t<.14f?(t<.035f?t/.035f:1-(t-.035f)/.105f):0;
+             if(actor.WeaponBolt.Value==(byte)S3BoltState.Open)back=1;
+             for(int i=0;i<slides.Length;i++)slides[i].localPosition=slideRest[i]+Vector3.back*(.027f*back);
+-            double remaining=actor.ActionEnds.Value-game.Network.ServerTime.Time;
+-            bool reload=actor.WeaponAction.Value==(int)ExpeditionAction.ReloadMagazine&&remaining>0&&actor.ActionDuration.Value>0;
+-            float phase=reload?Mathf.Clamp01(1-(float)remaining/actor.ActionDuration.Value):0;
+-            float drop=reload?Mathf.Sin(Mathf.PI*phase):0;
+             for(int i=0;i<magazines.Length;i++)magazines[i].localPosition=magazineRest[i]+Vector3.down*(.13f*drop);
+         }
+     }

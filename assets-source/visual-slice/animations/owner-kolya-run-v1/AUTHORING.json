@@ -1,0 +1,84 @@
+{
+  "asset": "owner-kolya-run-v1",
+  "authoring": "собственный новый run, не ускоренный Walk и не mocap",
+  "unit": "meter",
+  "fps": 60,
+  "cycleSeconds": 0.6,
+  "stanceFraction": 0.16666666666666666,
+  "targetSpeed": 6.0,
+  "speedSource": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs:SprintSpeed",
+  "prototypeWalkSpeed": 3.5,
+  "contactPelvisY": 0.88,
+  "gravityForTrajectory": 9.81,
+  "footHalfWidth": 0.105,
+  "armSwingDegrees": 30.0,
+  "elbowFlexDegrees": 90.0,
+  "torsoLeanDegrees": 12.0,
+  "rootMotion": false,
+  "contactPitchDegrees": [
+    18.0,
+    8.0,
+    40.0
+  ],
+  "swingKeys": [
+    {
+      "u": 0.0,
+      "z": -0.3,
+      "height": 0.0,
+      "pitch": 40.0,
+      "dzdu": -3.0,
+      "dydu": 2.0
+    },
+    {
+      "u": 0.12,
+      "z": -0.4,
+      "height": 0.22,
+      "pitch": 60.0,
+      "dzdu": 0.0,
+      "dydu": 1.1
+    },
+    {
+      "u": 0.4,
+      "z": -0.18,
+      "height": 0.39,
+      "pitch": 65.0,
+      "dzdu": 1.8,
+      "dydu": 0.0
+    },
+    {
+      "u": 0.68,
+      "z": 0.28,
+      "height": 0.28,
+      "pitch": 0.0,
+      "dzdu": 0.7,
+      "dydu": -0.8
+    },
+    {
+      "u": 0.86,
+      "z": 0.4,
+      "height": 0.14,
+      "pitch": -6.0,
+      "dzdu": 0.0,
+      "dydu": -0.8
+    },
+    {
+      "u": 1.0,
+      "z": 0.3,
+      "height": 0.0,
+      "pitch": 18.0,
+      "dzdu": -3.0,
+      "dydu": -0.8
+    }
+  ],
+  "previewIdleSeconds": 2.5,
+  "previewRunSeconds": 3.6,
+  "transitionSeconds": 0.22,
+  "testServerId": "v01-zone",
+  "limits": "source/author checks не являются визуальным approval или игровым speed integration",
+  "targetSpace": "forefoot proxy x/z относительно hips bind; height=min sole; не ankle path",
+  "fingerCurlDegrees": [
+    25,
+    35,
+    15
+  ]
+}

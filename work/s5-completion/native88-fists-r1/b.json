@@ -1,0 +1,247 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v88_fists_b_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "inventory",
+      "kind": "menu",
+      "menu": "inventory",
+      "timeout": 5
+    },
+    {
+      "id": "selectRifle",
+      "kind": "ui-button",
+      "button_name": "item:519abe04-d794-ae36-1983-93f2ea0d5b6e",
+      "label": "Карабин К-1",
+      "timeout": 10
+    },
+    {
+      "id": "stow",
+      "kind": "ui-button",
+      "button_name": "action:StowHands",
+      "label": "Убрать из рук",
+      "expect_ack": true,
+      "timeout": 20
+    },
+    {
+      "id": "closeInventory",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "handsSettle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 4
+    },
+    {
+      "id": "freeHands",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_template": 0,
+        "melee_motion.owner_rig_ready": true,
+        "melee_motion.owner_visible": true
+      }
+    },
+    {
+      "id": "walk1",
+      "kind": "move",
+      "x": 30.125,
+      "z": 1.5625,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk2",
+      "kind": "move",
+      "x": 58.25,
+      "z": 28.125,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk3",
+      "kind": "move",
+      "x": 86.375,
+      "z": 54.6875,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk4",
+      "kind": "move",
+      "x": 114.5,
+      "z": 81.25,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk5",
+      "kind": "move",
+      "x": 142.625,
+      "z": 107.8125,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk6",
+      "kind": "move",
+      "x": 170.75,
+      "z": 134.375,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk7",
+      "kind": "move",
+      "x": 198.875,
+      "z": 160.9375,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk8",
+      "kind": "move",
+      "x": 227.0,
+      "z": 187.5,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk9",
+      "kind": "move",
+      "x": 255.125,
+      "z": 214.0625,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk10",
+      "kind": "move",
+      "x": 283.25,
+      "z": 240.625,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk11",
+      "kind": "move",
+      "x": 311.375,
+      "z": 267.1875,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk12",
+      "kind": "move",
+      "x": 339.5,
+      "z": 293.75,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk13",
+      "kind": "move",
+      "x": 367.625,
+      "z": 320.3125,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk14",
+      "kind": "move",
+      "x": 395.75,
+      "z": 346.875,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk15",
+      "kind": "move",
+      "x": 423.875,
+      "z": 373.4375,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk16",
+      "kind": "move",
+      "x": 452.0,
+      "z": 400.0,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "face",
+      "kind": "move",
+      "x": 450,
+      "z": 400,
+      "tolerance": 0.05,
+      "timeout": 10
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "weapon_template": 0,
+        "melee_motion.owner_visible": true
+      }
+    },
+    {
+      "id": "afterHit",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "hit-done",
+        "seconds": 300
+      },
+      "expect": {
+        "life": 0,
+        "medical.body_health.2": {
+          "$lte": 68
+        }
+      }
+    },
+    {
+      "id": "hitView",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "afterReplay",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "replay-done",
+        "seconds": 300
+      },
+      "expect": {
+        "life": 0,
+        "medical.body_health.2": {
+          "$lte": 68
+        }
+      }
+    },
+    {
+      "id": "remoteView",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

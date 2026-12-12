@@ -1,0 +1,51 @@
+# Calendar orchestrator — staged, запусков не было
+
+31.10.2026. Предложенный новый файл `tools/s3/calendar-route.py` находится только в `after/`. Активные исходники, paint-staged, БД, namespace, приложения и сборки не менялись/не запускались. Проверены Python AST и безопасный `--help`, без импорта project helpers и без чтения stand. **STAGED ONLY, executable runtime не проверен.** Root сначала review/merge, coherent Mac/Linux candidate и экономический run.
+
+Это один конечный CLI, а не сервис/automation/goal. Он не создаёт stand, аккаунты или fixture, не вызывает seed/reset/restore backup, не меняет времена/настройки и не поднимает controller/PG/Docker. Вход — уже READY новый `t3-calendar-r1`, protocol204, initial profile calendar-offline-v1, private seed/population и пустой собственный phase-dir того же stand. READY runtime marker, run/server IDs, client binary SHA, источники и начальные bytes ролей5/7 проверяются; старт позжеD−65 отвергается. D берётся только из seed: N+180, outage lot D+150.
+
+## Подготовка root и команда
+
+Root отдельно создаёт namespace, приватный phase-каталог0700 и запускает `run-isolated.py up --prepare-population --initial-profile calendar-offline-v1 --phases <тот каталог>`. Сам orchestrator ничего из этого не делает. До create/up можно выполнить ту же CLI-команду с `--check-source-only`: она сверяет SHA binary и наличие source markers/templates без stand/network/app; это не compilation/runtime proof. Future phase-path при этой проверке не читается. Staged copy рассчитана на установку в предложенный tools path (in-place допустим только --help). После настоящего READY его нужно запустить сразу, не позднее N+115. Не использовать существующий t3-r1 или перезаписывать одноразовый calendar run.
+
+```sh
+python3 /Users/vokinsilok/DevGame/tools/s3/calendar-route.py \
+  --run t3-calendar-r1 \
+  --client /absolute/verified/DevGameS3 \
+  --client-sha256 <64hex_SHA_фактического_binary> \
+  --phases /Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-calendar-r1/private/calendar-phase-r1 \
+  --label calendar-r1
+```
+
+Команда здесь не выполнялась. До первого запуска должны быть объединены reviewed paint/provenance QA изменения. Нужны exact paint metadata/route schema из `paint-staged`; actor_message/focus/graphics и first-frame capture должны действительно находиться в player. Два private warning templates читаются из `work/s3-t3-calendar-prep/paint-staged/routes/` без их изменения. Linux bundle/его старт остаются обязанностью root: client SHA не является проверкой server bundle coherence.
+
+Файл с признаком попытки `stand/private/calendar-route-started.json` создаётся O_EXCL. Повторный orchestrator на том же run отказывает; новый label не отменяет использование fixture. `.calendar-route.lock`, `.calendar-driver.lock` и shared `.calendar-native.lock` предотвращают конкурирующие собственные маршруты. Частичная ошибка остаётся для диагностики, не приводит к пересозданию/откату.
+
+## Последовательность и проверки
+
+1. **Live5 околоD−60.** Используется существующий `economic-route.Actor/GuardedNative`, чтобы ждать абсолютные UTC границы без ошибки от длительности startup/статического wait. Startup≤25с, каждое IPC≤30с. Проверяется настоящий focused renderer. Через inventory menu выбирается реальная card `item:<initial Rifle UID>` с authored label «Карабин К-1»; вызывается настоящий uGUI `action:StowHands` («Убрать из рук»), требуется свежий owner ACK/result1. Прямого item RPC для priming нет. ACK обязан прийти раньшеD−9, после close выдерживается8.5с, UID/money сохраняются. Это precondition HUD notice v2 retest.
+2. **Notice/grace/eviction.** ОтD−2 доD+42 сохраняются focused actual frame и snapshot примерно раз в1.5с. Получение точного room notice NV + framebuffer фиксируется отдельно. Пока visit существует, typed inspect-world сохраняет действительный InvalidSince. Eviction frame принимается только после InvalidSince+30, conscious state и выхода из изолированного interior; последующий typed inspect подтверждает закрытый visit, прежний BodyId и позицию. Текст не обязан непрерывно отображаться30с. Реальный текст на пикселях всё равно оценивает reviewer; raw actor_message не приравнивается к paint.
+3. **Offline settlement и dedicated outage.** Seller1/bidders2/3 ещё не входили. ПослеD+45 проверяются primary Sold/Pending/escrow release, unsold Active, debt2000/500 и точные cupboard UID. ПередD+140 отправляется world-stop. Его exact ACK должен прийти доD+150; остановленный durable world ещё содержит Active unsold. НачинаяD+160 отправляется world-start, READY ACK; после него unsold должен стать Expired/Pending. Primary SettlementOperationId и денежный итог не должны повториться. Typed character readback требует seller initial+142, loser2 initial+100, winner3 initial без второй оплаты.
+4. **Warning7.** Перед headless leg проверяется NeedsLoginWarning=true/delivery0. Исполняется beforepaint private template через `calendar-native.py`, затем серверный delivery0 проверяется повторно. Новый focused renderer получает opt-in до client.start, production выполняет delivery самостоятельно. Сверяются first source key/lot/kind/frame, actual PNG/SHA, focus/non-Null GPU и durable delivery>0. Затем отдельный world-restart и повторный headless вход проверяют неизменность timestamp. Если focus/frame отсутствуют или headless сделал repaint/delivery, runner останавливается с failed evidence, без fakeACK и без fallback.
+5. **Collect.** Existing materializer создаёт private routes3/1/2. Вызов тех же operation replay и новая stale-version операция проверяются existing wrapper и точной причиной «Версия лота изменилась». Typed world/characters подтверждают исходные UID ровно один раз, Issued/Item=null и прежний денежный итог.
+6. **Rent recovery.** Явный порядок:4 insufficient quote →6 insufficient quote →owner0 bank funding →4 treasury deposit/renew →6 renew. После двух отказов до funding выполняется typed readback прежних debts/концов и нулевых кошельков. Причины отказов должны относиться к личным деньгам/казне. Owner money сверяется с фактическими Total из обеих bank quotes. Из persisted Storage.Audit matching operation определяется точное серверное время RenewRent: сумма4000/1000, новый конец audit.UnixSeconds+604800, debt0 и treasury/кошельки4/6=0.
+7. **Withdraw.** После fresh renewed-world materializer даёт реальные entry/walk routes4/6. Истёкший cupboard должен отказать в добавлении именно как «только для изъятия» и выдать прежний Cloth UID6. Typed final world сохраняет прежние equipment/owner/lease, пустое содержимое; character readback подтверждает конкретные UID/quantity. Итоговые деньги и уникальность UID проверяются для всех8 затронутых персонажей плюс всех storage/auction деревьев. Остальные42 персонажа не выдаются за повторно проверенные/активные.
+
+Это полный предложенный программный data path, но он **не исполнялся** и нуждается в review до одноразового run. Авторские UI labels/button names проверены по текущим GameplayPresentation/ApprovedUi/S2Hud; при изменении authored UI нужен адресный update этого QA route, а не обход через прямой RPC. Ошибка любой проверки останавливает цепочку, failed/WIP evidence сохраняются.
+
+## Ограничения времени и управление
+
+- Общий предел от реального seed N —900с. Рабочие операции заканчиваются за40с до него; оставлено время own cleanup. Дополнительно используется monotonic clock; скачок host UTC более2с относительно monotonic вызывает отказ, часы не меняются.
+- IPC command≤30с; fixture inspect CLI≤30с; local materializer≤20с; native wrapper leg≤210с с его собственным180с маршрутом и cleanup; controller lifecycle exact ACK≤60с. Все ожидания короткими async интервалами, без бесконечных retries.
+- Phase request содержит только purpose/run_id/собственные nonce+number и разрешённую world-stop/start/restart. Ответ принимается лишь при точном совпадении всех этих полей/типов и completed=true. До старта request/response в phase-dir должны отсутствовать. Driver не посылает команд чужому controller и не ищет/не убивает его процессы.
+- Статус stdout не чаще одного сообщения за60с; дочерние выводы остаются в private logs. При быстром завершении/ошибке финальная строка может отсутствовать из-за этого лимита: итог всегда по `stand/private/calendar-route-<label>/summary.json` и exit code.
+
+## Evidence, cleanup и значения PASS
+
+`stand/private/calendar-route-<label>/` создаётся0700, JSON/log0600; native output остаётся в existing `private/native-*`. Там сохраняются исходники SHA, child logs/pids/exits, phase request/ACK, typed inspection paths, prime ACK, notice/eviction frame metadata, first warning PNG metadata и summary. Credentials не печатаются. Readonly inspection не мигрирует старые данные, но этот driver принимает только новые Format6 initial rows данного profile.
+
+Driver закрывает только свои native processes/leases через существующие helpers. SIGINT/SIGTERM прерывает их и выполняет bounded graceful cleanup; forced termination отмечается как ошибка, не PASS. Если собственный phase request уже остановил мир, cleanup один раз пытается восстановить его через тот же controller не раньшеD+160 и в оставшемся общем бюджете. Неуспех/неполный cleanup явно сохраняется. БД/evidence не удаляются. Driver не отправляет quit/terminate root-owned controller/common; их liveness после controller error не объявляется проверенной. Финальный `quit`/проверку состояния выполняет root в своём controller. Это явно отмечено в summary, а не скрытый daemon orchestrator.
+
+Exit0 означает только завершённую программную последовательность и own cleanup. `runtime_pass=false`, `full_t3_complete=false` остаются всегда: нужны проверка PNG фактического notice/mandatory banner и остальная T3 проверка. `gaps` отдельно содержит визуальное review, непроверенное истечение default extra86400, Windows/load/soak/backup. Current typed inspect экспортирует устойчивый warning delivery timestamp, но не operation receipt ID автоматического warning-delivered — этот предел указан отдельно; screenshot/exit0 не выдаются за receipt. Collect durable replay проверяется реальным серверным `replayed=true` и независимыми UID/money readbacks.
+
+Собственных runtime процессов при подготовке не создавалось. `t3-calendar-r1` не создан; paint-staged не изменялся. До merge/единого candidate/runtime всё выше — предложенный QA-код, не результат игры.

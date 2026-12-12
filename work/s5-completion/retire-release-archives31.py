@@ -1,0 +1,14 @@
+from pathlib import Path
+import hashlib,json,subprocess
+R=Path('/Users/vokinsilok/DevGame');B=R/'work/s4-integration';H=lambda p:hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+for n in (31,):
+ d=B/f'local-release{n}';out=d/'RETIRED-ARCHIVES.json';assert not out.exists();j=json.loads((d/'PACKAGE.json').read_text());archives=[]
+ for name,expected in j['files'].items():
+  if not name.endswith('.tar'):continue
+  p=d/name;assert p.is_file() and not p.is_symlink() and H(p)==expected
+  active=subprocess.run(['lsof','-nP',str(p)],capture_output=True,timeout=30);assert active.returncode==1,'ARCHIVE_IN_USE'
+  archives.append({'path':name,'sha256':expected,'bytes':p.stat().st_size})
+ assert len(archives)==2
+ out.write_text(json.dumps({'status':'UNUSED_OLD_LOCAL_ARCHIVES_RETIRED','release':j['release'],'packageSha256':H(d/'PACKAGE.json'),'archives':archives,'scope':'archives only; signed manifests, proofs, source and author assets retained; QA32/90 current tested install and frozen90 kept'},indent=2)+'\n')
+ for a in archives:(d/a['path']).unlink()
+ print(json.dumps({'release':j['release'],'bytesRetired':sum(a['bytes'] for a in archives)}),flush=True)

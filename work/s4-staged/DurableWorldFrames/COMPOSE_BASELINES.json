@@ -1,0 +1,48 @@
+{
+  "parent": "S4_WORLD_HOST_1",
+  "parent_manifest": "work/s4-staged/WorldHost/MANIFEST.json",
+  "parent_manifest_sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968",
+  "ancestor": "S4_SOURCE_03",
+  "ancestor_source_set": "5f410462120670f13653de8e6cd35d858d772aa19be3c4470b8ec9aab4f19213",
+  "patch": "integration.patch",
+  "targets": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "baseline_source": "S4_WORLD_HOST_1",
+      "baseline_file": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "before_sha256": "77655d943dd2f5646f22569c2be8961b20ee57f52c1a3ec3c78c923d2084996f",
+      "after_sha256": "a78b5fd766aa2d4fcd4f0ac593ffb58949fed0cd46ae8600b8697fc1f672568a",
+      "proposed_file": "work/s4-staged/DurableWorldFrames/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "meta_sha256": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "baseline_source": "S4_WORLD_HOST_1",
+      "baseline_file": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "before_sha256": "db652cf28268181ef4bc2f741d62e83b757089c9a04cdbc833a58d7c01e41ec9",
+      "after_sha256": "61e0ac98b4810ff5f114b2073ae58d57506c103fe4af14345ee798352e13bc43",
+      "proposed_file": "work/s4-staged/DurableWorldFrames/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "meta_sha256": "a837134ece4ccfa3f8f2be5388c3f0100cf0dd880bd758d1712b348c11535838"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "baseline_source": "S4_WORLD_HOST_1",
+      "baseline_file": "work/s4-staged/WorldHost/source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "before_sha256": "38954680e84f336270f1e85065777281cc3009ddf3db5c66304650e59baea15b",
+      "after_sha256": "2e76b00fed5369a50fa8b4fd8a32dcab675ca25e4ab77f5430ab8c050208766c",
+      "proposed_file": "work/s4-staged/DurableWorldFrames/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "meta_sha256": "458b351e89dee2d81f340c5c75ddf9b18b02dd2fe9dbbea2063197a180f1938d"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs",
+      "baseline_source": "exact-active-unchanged-in-parent",
+      "baseline_file": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs",
+      "before_sha256": "c15befe3e93948ed81da294c1089c99713074100ad45502f8615946c35766512",
+      "after_sha256": "a10c0492fa40c81790d271e0f17b0f02cee89616aa71e6d6d9c3fbb97054e6b9",
+      "proposed_file": "work/s4-staged/DurableWorldFrames/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs",
+      "meta_sha256": "80a3f719f59c36505d3793276e37149b154aa40fcf3a67821194b7843ad349ae"
+    }
+  ],
+  "new_files_mapping": "copy_mapping.json",
+  "active_or_parent_writes": false
+}

@@ -1,0 +1,115 @@
+{
+  "package": "S4_DURABLE_WORLD_FRAMES_1",
+  "parent": "S4_WORLD_HOST_1",
+  "date": "2026-11-07",
+  "status": "written-source-only-not-integrated-not-compiled-not-tested-not-game-not-accepted",
+  "parent_manifest_sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968",
+  "patch_sha256": "47aaf11c645a81ee3a46bd3e48d0830c3554848a8713e55d464de17300df5f52",
+  "new_cs": 2,
+  "patched_cs": 4,
+  "files": [
+    {
+      "path": "CHECKPOINT.json",
+      "sha256": "87133b142edc93afc573e02c550ea3b205f42fd5abcbab929b30c1b6d6ebe341",
+      "bytes": 2230
+    },
+    {
+      "path": "COMPOSE_BASELINES.json",
+      "sha256": "8c3ac83f245df1b2d4976eeef5caa8d38051fac1ab4742684bf489b18437f582",
+      "bytes": 3063
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "40d73cc10381cc0e343cafbfa6b6703a2ca13300c66209359ff66bc209164936",
+      "bytes": 14422
+    },
+    {
+      "path": "copy_mapping.json",
+      "sha256": "344e4d854e10e1007ab81564519b2b9cfeab7309cc15d2e165830953938f825d",
+      "bytes": 1458
+    },
+    {
+      "path": "integration.patch",
+      "sha256": "47aaf11c645a81ee3a46bd3e48d0830c3554848a8713e55d464de17300df5f52",
+      "bytes": 28466
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "sha256": "a78b5fd766aa2d4fcd4f0ac593ffb58949fed0cd46ae8600b8697fc1f672568a",
+      "bytes": 56667
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs.meta",
+      "sha256": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae",
+      "bytes": 60
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "sha256": "61e0ac98b4810ff5f114b2073ae58d57506c103fe4af14345ee798352e13bc43",
+      "bytes": 19014
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs.meta",
+      "sha256": "a837134ece4ccfa3f8f2be5388c3f0100cf0dd880bd758d1712b348c11535838",
+      "bytes": 60
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs",
+      "sha256": "a10c0492fa40c81790d271e0f17b0f02cee89616aa71e6d6d9c3fbb97054e6b9",
+      "bytes": 16502
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs.meta",
+      "sha256": "80a3f719f59c36505d3793276e37149b154aa40fcf3a67821194b7843ad349ae",
+      "bytes": 60
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "sha256": "2e76b00fed5369a50fa8b4fd8a32dcab675ca25e4ab77f5430ab8c050208766c",
+      "bytes": 20059
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs.meta",
+      "sha256": "458b351e89dee2d81f340c5c75ddf9b18b02dd2fe9dbbea2063197a180f1938d",
+      "bytes": 60
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFrame.cs",
+      "sha256": "270a0f09ce753029165eea22c2afaf241e82fd6cdbdaf67e6ea58303fe115f81",
+      "bytes": 6483
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFrame.cs.meta",
+      "sha256": "94b2cf5ca54820c8ff78a26efaa3e8778a24e13d728c9d50d56e6789215ffd52",
+      "bytes": 60
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs",
+      "sha256": "b18c04f6d8d72afdea452a5551a61a0c9b9870cf55b589655b29299350d26f43",
+      "bytes": 36321
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs.meta",
+      "sha256": "6893a52fa55af7c0ae41805b1900ccdf1c382cc797f10eaa5922a02dba2ce84e",
+      "bytes": 60
+    }
+  ],
+  "tests_or_runtime_started": [],
+  "store_or_schema_changes": false,
+  "limits_unchanged": [
+    "WorldTransaction.MaximumCharacters=128",
+    "WorldTransaction.MaximumEntities=128",
+    "snapshot/entity4MiB",
+    "existing FK/format"
+  ],
+  "must_not_claim": [
+    "working500",
+    "capacity PASS",
+    "compiled",
+    "tested",
+    "game verified",
+    "owner accepted"
+  ],
+  "planned_body_budget": 512,
+  "pre_admission_consumer": "Main WorldLifecycle CanAdmitS4Body must use min(config,S4DurableWorldMaximumBodies), counting active/admitting/retained"
+}

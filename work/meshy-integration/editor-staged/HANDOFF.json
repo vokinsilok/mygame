@@ -1,0 +1,75 @@
+{
+  "id": "MESHY-UNITY-PREVIEW-BUILDER-STAGED-v2",
+  "dateMoscow": "2026-11-01",
+  "status": "Написано в staging; компиляция/импорт/игровой просмотр не выполнялись",
+  "writeScope": "Только work/meshy-integration/editor-staged/; активный Unity, CURRENT, source Meshy, .meta и сборки не менялись этим исполнителем",
+  "artifactsSHA256": {
+    "UNITY_IMPORT.example.json": "c511a777c2d8636d4fc244cbfb15d800580ef068014a1d56c3c4cfae9e799470",
+    "READ_ONLY_BEFORE_SHA256.json": "475b6a259dab6131dda7f729277fc5ecf3fb65cce71545cc91e8a72468e1b330",
+    "Shaders/MeshyDoubleSidedStandard.shader": "ff376233aabcc9e1240dc77f8b6aa91c111c6ad119cb41bb5169ff3a30c21ab5",
+    "Editor/S3MeshyPreviewBuilder.cs": "df501dbd77db2e84526bf1389e6308b3d90c0b236e0d75780b4838aa3faf50b0"
+  },
+  "readOnlyBeforeSHA256": "READ_ONLY_BEFORE_SHA256.json",
+  "readonlyAfterComparison": {
+    "compared": 16,
+    "unchanged": 15,
+    "externallyChanged": [
+      "CURRENT.md"
+    ],
+    "explanation": "CURRENT.md изменён параллельным координатором. Все прочитанные active Unity, manifest/prepared/material inputs и icon meta совпали с записанными SHA."
+  },
+  "installInCopy": [
+    "Копия root: /Users/vokinsilok/DevGame/work/meshy-integration/PreviewProject; не переносить этот пакет в активный Unity во время frozen T3.",
+    "Editor/S3MeshyPreviewBuilder.cs → Assets/DevGame/S1/Editor/S3MeshyPreviewBuilder.cs под существующим DevGame.S1.Editor.asmdef. Новых зависимостей/asmdef нет.",
+    "Shaders/MeshyDoubleSidedStandard.shader → Assets/DevGame/S3/Content/Meshy/Shaders/MeshyDoubleSidedStandard.shader.",
+    "Реальные FBX + textures из подготовленной поставки → Assets/DevGame/S3/Content/Meshy/ak74m-v1/ и crate-v1/ в соответствии с путями UNITY_IMPORT.example.json.",
+    "UNITY_IMPORT.example.json → Assets/DevGame/S3/Content/Meshy/UNITY_IMPORT.json; исходный manifest содержит реальные SHA, но пример позы Rifle требует калибровки root.",
+    "В корне копии положить MESHY_ISOLATED_PREVIEW.json: {\"projectPath\":\"/Users/vokinsilok/DevGame/work/meshy-integration/PreviewProject\",\"previewOnly\":true}. Активный путь явно запрещён."
+  ],
+  "entrypoints": {
+    "import": "DevGame.S1.Editor.S3MeshyPreviewBuilder.Prepare",
+    "build": "DevGame.S1.Editor.S3MeshyPreviewBuilder.BuildMac",
+    "graphics": "Для настоящей генерации иконок нужен graphics device; не запускать Prepare с -nographics.",
+    "buildEnv": "MESHY_BUILD_PATH=/Users/vokinsilok/DevGame/work/meshy-integration/Builds/<новый-каталог>/DevGameS3.app",
+    "buildScene": "Assets/DevGame/S3/Scenes/S3_Meshy.unity",
+    "buildOutput": "Development macOS Player, product DevGameS3, executable Contents/MacOS/DevGameS3, id com.devgame.s3.meshypreview; legacy S3Builder.Build не вызывается.",
+    "sceneRebuild": "Prepare не перезаписывает существующую S3_Meshy. После отдельного просмотра root может удалить только эту производную в копии либо изменить её путь. Авторскую VIS-v1 не сохранять."
+  },
+  "implemented": [
+    "FBX и каждая PBR карта проверяются SHA256 из manifest. Реальный exportedMaterialName remap обязателен: AK74M_M0/Crate_M0; staged m000_material-0 не используется как неверное имя FBX.",
+    "BaseColor sRGB; остальные карты linear; NormalMap +Y/flipGreen=false; MS alpha FromInput/alphaIsTransparency=false; Rmetallic/Asmoothness; AO из G. Пределы4K/2K/2K из handoff, исходные8K/4K не переписываются.",
+    "Cull Off Standard surface shader, нормаль обратной стороны разворачивается; для одностороннего материала обычный Standard.",
+    "Три LOD_* собираются в LODGroup. Source X-length проверяется ±2.5% до geometry pose. В output записываются фактические индексные triangle counts и длина; World prefab получает простой BoxCollider по LOD0bounds.",
+    "512×512 PNG снимается Camera.Render→RenderTexture→ReadPixels в отдельной Editor preview scene с настоящими3D mesh/material/light, LOD0. Placeholder/2Dреференс не применяется.",
+    "Rifle icon дублируется в Assets/Resources/DevGameItems/Rifle.png в копии для существующего S3ItemIcons. Существующий Rifle.png.meta сохраняется, SHA до/после проверяется. Для нового template без meta импортируется SpriteSingle.",
+    "Открывается VIS-v1 либо указанный manifest sourceScene; fallback только enabled S3 scene из EditorBuildSettings. SaveScene(saveAsCopy=true) создаёт S3_Meshy, затем открывается производная. SHA author scene проверяется, исходная не сохраняется.",
+    "RifleGameplay клонирует ровно проверенный CarbineVisual с одним root GunFeedback. Старые MeshRenderer Carbine_LOD0/1 и их LODGroup отключаются; ни один старый объект, MeshFilter, MonoBehaviour, сокет, рука либо serialized reference не удаляется. Новый visual — прямой ребёнок GunFeedback, поэтому существующий recoil и ShotClip остаются. Muzzle=null сохраняется; существующий GunFeedback создаёт прежний (.0,.045,.88) в игре.",
+    "Если исходный gunPrefab/path/render/script контракт другой, Rifle автоматически не подменяется; отдельные visual/world/icon всё равно созданы, причина записывается в blocker.",
+    "stashVisual не является S1ItemTemplate. Новый Crate visual назначается дочерним game.stash; старые MeshRenderer/LOD выключаются, interaction Transform/коллизии/скрипты/ID остаются. Stash PNG не копируется в каталог предметов.",
+    "Item.heldOverridePrefab — необязательная ссылка на заранее доведённый prefab под Meshy root. Builder через SerializedObject назначает HeldPrefabOverrides[].Template/Prefab, сохраняя прочие записи. Rifle/M700/Detector сюда не допускаются. API соответствует held-staged/HANDOFF.json; само производство новых held с arms/use-animation этим полем не подменяется."
+  ],
+  "actualReportsWhenExecuted": [
+    "MeshyPreviewEvidence/UNITY_IMPORT_RESULT.json — Unityversion, manifestSHA, scene/sourceSHA, фактические размеры/треугольники/пути, icon metaSHA, Rifle blocker; inGameVerified/ownerAccepted остаются false.",
+    "MeshyPreviewEvidence/MAC_BUILD.json — только после BuildResult.Succeeded, executableSHA/sceneSHA/bytes/Unityversion; это факт сборки, не проверка в игре."
+  ],
+  "notVerified": [
+    "C#/shader compilation, actual Unity import/material assignment/normals/culling, 512icon rendered output, native build и игровой запуск: поручены root и не запускались исполнителем.",
+    "Поза AK, направление ствола, muzzle/grip/ADS, хват, FPруки, store/reload/movingparts и наблюдение с другого клиента ещё не проверены. poseVerified=false; пример geometryEuler(0,+90,0) и heldPosition(0,-.155,.408) — исходная точка калибровки, не приёмка. По уточнению root ствол sourceXnegative, поэтому +90Y направляет ствол в UnityZpositive; прежний -90Y в черновике исправлен.",
+    "Crate габарит longest-axis0.6м; фактическая глубина около.392м до Unity, а не точные.36м. LOD2 имеет заметно изменённые bounds; trianglebudget не доказывает визуальное качество.",
+    "taskId/license обоих исходников pending; внешняя публикация не разрешена. Ничего не публиковалось.",
+    "Только held Rifle, icon Rifle и stashVisual связываются текущим примером. World prefab Rifle не выдаётся за wired world/equipment presentation; остальные32предмета потребуют своей реальной поставки."
+  ],
+  "processesStarted": [],
+  "testsRun": [],
+  "activeWrites": [],
+  "iconScaleFix": {
+    "scope": "Только stagedbuilder BuildVisual/RenderIcon и локальная диагностика; isolatedproject и active не изменялись.",
+    "actualEvidenceRead": "PreviewProject/MeshyPreviewEvidence/UNITY_IMPORT_RESULT.json + оба actual PNG/Visual.prefab; actualPrepare root завершилсяexit0.",
+    "diagnosis": "FBXroot импортировался с conversion TRS, включая scale100. Прежняя запись model.localScale=1 сбрасывала100→1 после preposemetricguard; AKLODGroup.m_Size=.009438703 вместо~.943. Для crate тот же100×shrink. Перезапись model.localRotation уничтожала и axisconversion, поэтому AK выглядел плоским. minortho.03 давал~80/51px, согласуется с actualtinyPNG.",
+    "fix": "Добавлен GeometryPose parent; item geometryTRS применяется только ему. FBXroot importedTRS сохранён. После позы mesh.bounds corners повторно проектируются в GeometryPoseframe, физическая sourceaxisдлина с scale измеряется и проверяется±2.5%; actualLengthAfterPoseMeters записывается в actualreport.",
+    "icon": "RenderTexture назначается до кадрирования, aspect=1, rectfull и явная Matrix4x4.Ortho; meshcorners bounds вместо кешированного Renderer.bounds. Рядом с PNG сохраняется .camera.json: boundscenter/size, camerapose, ortho/aspect/projectionmatrix и projectedAABBpixelrect. Эта projectedAABBобласть не является анализом непрозрачных пикселей.",
+    "notRun": "Исполнитель не запускал Unity/компиляцию/генерацию/тесты. Новые PNG ещё не созданы и не приняты; root применяет diff и повторяет Prepare в копии.",
+    "isolatedBuilderObservedSHA256": "abd6026cd09c7d1e53d0bb9e568ec50ca881791b10374b46f2c4c4f50437a9ee",
+    "concurrentRootUpdate": "При финальном сравнении root уже перенёс GeometryPose/RenderIconfix в isolatedcopy и добавил свой S3MeshyFpArmsBuilder.CreateForRifle. Этот новый rootcall не включён в staged базовую версию; не удалять его заменой всего файла. Отдельный diff не поставляется, поскольку установленные целевые методы уже совпали."
+  }
+}

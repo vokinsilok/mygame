@@ -1,0 +1,61 @@
+{
+  "status": "Both candidates actually rendered and viewed; final uses ORIGINAL RGB without green inversion",
+  "normalSource": "T_SniperR700_N.png",
+  "candidates": [
+    "original",
+    "G=255-G derivative"
+  ],
+  "heightFieldComparison": {
+    "wood_checkering": {
+      "sourceCropXY": [
+        150,
+        900,
+        600,
+        1300
+      ],
+      "sampleCount": 29202,
+      "unchangedMixedDerivativeResidual": 0.050188612003738066,
+      "greenFlipMixedDerivativeResidual": 0.033144550282667946
+    },
+    "receiver_details": {
+      "sourceCropXY": [
+        1180,
+        240,
+        1840,
+        470
+      ],
+      "sampleCount": 17468,
+      "unchangedMixedDerivativeResidual": 0.02058295786760814,
+      "greenFlipMixedDerivativeResidual": 0.01877270611315714
+    },
+    "bolt_detail": {
+      "sourceCropXY": [
+        940,
+        640,
+        1450,
+        900
+      ],
+      "sampleCount": 20557,
+      "unchangedMixedDerivativeResidual": 0.05055311737260538,
+      "greenFlipMixedDerivativeResidual": 0.03778148317579838
+    },
+    "buttplate": {
+      "sourceCropXY": [
+        60,
+        820,
+        270,
+        1500
+      ],
+      "sampleCount": 28454,
+      "unchangedMixedDerivativeResidual": 0.027927631413423807,
+      "greenFlipMixedDerivativeResidual": 0.030647040000190348
+    }
+  },
+  "selected": "original",
+  "visualDecision": "Original gives consistent rounded rail teeth and screw bevels; Gflip creates alternating broken highlights. Mixed-derivative estimates were inconclusive and not the sole decision criterion.",
+  "previewPaths": [
+    "preview/normal-comparison/original.png",
+    "preview/normal-comparison/green-flipped.png"
+  ],
+  "nativeTangentVerificationPending": true
+}

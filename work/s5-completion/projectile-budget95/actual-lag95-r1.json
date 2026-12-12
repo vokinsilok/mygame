@@ -1,0 +1,133 @@
+{
+  "status": "ACTUAL_ISOLATED_EDITOR_PLAY_HISTORY_PHYSX_AND_IDENTITY_CONTROLS_PASS_NOT_NATIVE_LATENCY_PROOF",
+  "checks": [
+    {
+      "case": "zero_transport_and_processing",
+      "passed": true
+    },
+    {
+      "case": "transport_plus_processing",
+      "passed": true
+    },
+    {
+      "case": "hard_150ms_cap",
+      "passed": true
+    },
+    {
+      "case": "invalid_server_clock_fails_closed",
+      "passed": true
+    },
+    {
+      "case": "interpolated_position",
+      "passed": true
+    },
+    {
+      "case": "no_extrapolation_or_future",
+      "passed": true
+    },
+    {
+      "case": "out_of_window_rejected",
+      "passed": true
+    },
+    {
+      "case": "hitch_clears_history",
+      "passed": true
+    },
+    {
+      "case": "room_change_clears_history",
+      "passed": true
+    },
+    {
+      "case": "restore_clears_history",
+      "passed": true
+    },
+    {
+      "case": "teleport_clears_history",
+      "passed": true
+    },
+    {
+      "case": "high_rate_ring_keeps_window_with_bounded_capacity",
+      "passed": true
+    },
+    {
+      "case": "historical_protection_conservative",
+      "passed": true
+    },
+    {
+      "case": "no_existing_game_or_network",
+      "passed": true
+    },
+    {
+      "case": "real_loopback_server_started",
+      "passed": true
+    },
+    {
+      "case": "authored_player_really_spawned",
+      "passed": true
+    },
+    {
+      "case": "current_pose_misses_historical_ray",
+      "passed": true
+    },
+    {
+      "case": "actual_physx_historical_capsule_hit",
+      "passed": true
+    },
+    {
+      "case": "historical_head_part_uses_historical_matrix",
+      "passed": true
+    },
+    {
+      "case": "player_controller_and_proxy_restored",
+      "passed": true
+    },
+    {
+      "case": "current_pose_has_positive_control",
+      "passed": true
+    },
+    {
+      "case": "no_current_only_second_chance",
+      "passed": true
+    },
+    {
+      "case": "shooter_is_not_rewound_into_own_bullet",
+      "passed": true
+    },
+    {
+      "case": "shooter_current_collision_semantics_kept",
+      "passed": true
+    },
+    {
+      "case": "current_static_wall_wins_over_history",
+      "passed": true
+    },
+    {
+      "case": "exception_unwind_restores_proxy",
+      "passed": true
+    },
+    {
+      "case": "new_body_has_no_old_proxy_or_history",
+      "passed": true
+    },
+    {
+      "case": "dead_body_query_retired",
+      "passed": true
+    },
+    {
+      "case": "seated_body_query_retired",
+      "passed": true
+    },
+    {
+      "case": "other_physics_space_has_no_surface_hit",
+      "passed": true
+    },
+    {
+      "case": "no_store_or_game_boot",
+      "passed": true
+    }
+  ],
+  "actualServerOwnedSpawnedTarget": true,
+  "loopbackEphemeralServer": true,
+  "persistentSeedOrGameDataAccessed": false,
+  "naturalTransportLatencyProven": false
+}

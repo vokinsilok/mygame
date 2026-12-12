@@ -1,0 +1,16 @@
+--- /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -476,7 +476,12 @@
+                 }
+                 var delta=new Vector3(x,player.Avatar.Position.Value.y,z)-player.Avatar.Position.Value;
+                 if(delta.magnitude<=tolerance){Finish("movement_arrived");return;}
+-                player.Avatar.SetDiagnosticInput(Vector2.up,Mathf.Repeat(Mathf.Atan2(delta.x,delta.z)*Mathf.Rad2Deg,360),(bool?)command["sprint"]??false);status="network_movement_input";return;
++                // Обычный аналоговый ввод замедляет подход к точке при задержке сетевой позиции.
++                // Порог прибытия, срок команды и серверная физика остаются прежними.
++                var moveStance=player.Avatar.Stance.Value;
++                float approachMeters=moveStance==DevGame.Prototype.Core.PrototypeStance.Prone?.5f:moveStance==DevGame.Prototype.Core.PrototypeStance.Crouched?1.5f:4f;
++                float amount=Mathf.Clamp01(delta.magnitude/approachMeters);
++                player.Avatar.SetDiagnosticInput(Vector2.up*amount,Mathf.Repeat(Mathf.Atan2(delta.x,delta.z)*Mathf.Rad2Deg,360),(bool?)command["sprint"]??false);status="network_movement_input";return;
+             }
+             throw new IOException("COMMAND_KIND_INVALID");
+         }

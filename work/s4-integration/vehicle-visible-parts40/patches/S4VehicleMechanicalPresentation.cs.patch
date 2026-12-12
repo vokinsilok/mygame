@@ -1,0 +1,84 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleMechanicalPresentation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleMechanicalPresentation.cs
+@@ -1,4 +1,5 @@
+ using System;
++using System.Collections.Generic;
+ using UnityEngine;
+ 
+ namespace DevGame.S1
+@@ -28,6 +29,60 @@
+         float forwardSpeed,steeringDegrees,mainRpm,propRpm,mainAngle,tailAngle,propAngle;
+         bool initialized;
+ 
++        public bool VisiblePartsReady=>visibleBinding!=null&&string.IsNullOrEmpty(VisiblePartsFailure);
++        public bool VisiblePartsProjected{get;private set;}
++        public string VisiblePartsFailure{get;private set;}="";
++        S4VehicleVisiblePartsCatalog.Binding visibleBinding;
++        Material[][] originalMaterials;
++        MaterialPropertyBlock[][] originalBlocks;
++        bool[] originalForceOff;
++        readonly Dictionary<Material,Material> damagedMaterials=new Dictionary<Material,Material>();
++        ulong visibleSequence;bool visibleWreck;
++        void InitializeVisibleParts()
++        {
++            try
++            {
++                visibleBinding=S4VehicleVisiblePartsCatalog.Bind(gameObject);int count=visibleBinding.Renderers.Length;originalMaterials=new Material[count][];originalBlocks=new MaterialPropertyBlock[count][];originalForceOff=new bool[count];
++                for(int i=0;i<count;i++){var r=visibleBinding.Renderers[i];originalForceOff[i]=r.forceRenderingOff;originalMaterials[i]=r.sharedMaterials;originalBlocks[i]=new MaterialPropertyBlock[originalMaterials[i].Length];for(int m=0;m<originalBlocks[i].Length;m++){var block=new MaterialPropertyBlock();r.GetPropertyBlock(block,m);originalBlocks[i][m]=block;}}
++            }
++            catch(Exception){visibleBinding=null;VisiblePartsFailure="S4_VISIBLE_PARTS_CONTENT_MATRIX_FAILED";Debug.LogError(VisiblePartsFailure,this);}
++        }
++        void ApplyVisibleParts()
++        {
++            if(!VisiblePartsReady||Replica==null||!Replica.IsClient)return;var state=Replica.Parts.Value;
++            if(state.Sequence==0){VisiblePartsProjected=false;foreach(var r in visibleBinding.Renderers)r.forceRenderingOff=true;return;}
++            if(!state.Valid()||state.ModelId.ToString()!=visibleBinding.ModelId||state.Layout!=visibleBinding.Layout||state.SlotCount!=visibleBinding.Slots.Length)
++            {VisiblePartsProjected=false;if(VisiblePartsFailure.Length==0){VisiblePartsFailure="S4_VISIBLE_PARTS_PROJECTION_LAYOUT_MISMATCH";Debug.LogError(VisiblePartsFailure,this);}return;}
++            bool wreck=Replica.Motion.Value.Wreck;if(VisiblePartsProjected&&visibleSequence==state.Sequence&&visibleWreck==wreck)return;
++            try
++            {
++                var damageShader=S4VehicleVisiblePartsCatalog.RequireDamageShader();
++                for(int i=0;i<visibleBinding.Renderers.Length;i++)
++                {
++                    var r=visibleBinding.Renderers[i];int slot=visibleBinding.RendererSlots[i];uint bit=1u<<slot;bool installed=(state.Installed&bit)!=0,body=visibleBinding.Slots[slot]=="body",destroyed=(state.Destroyed&bit)!=0||body&&wreck,damaged=(state.Damaged&bit)!=0||destroyed;
++                    r.forceRenderingOff=originalForceOff[i]||!installed;
++                    if(!installed||!damaged){r.sharedMaterials=originalMaterials[i];for(int m=0;m<originalBlocks[i].Length;m++)r.SetPropertyBlock(originalBlocks[i][m],m);continue;}
++                    var materials=new Material[originalMaterials[i].Length];
++                    for(int m=0;m<materials.Length;m++)
++                    {
++                        var source=originalMaterials[i][m];if(!damagedMaterials.TryGetValue(source,out var material)){material=new Material(source){shader=damageShader,name=source.name+"_CommittedDamage"};material.CopyPropertiesFromMaterial(source);damagedMaterials.Add(source,material);}materials[m]=material;
++                    }
++                    r.sharedMaterials=materials;
++                    for(int m=0;m<materials.Length;m++){var block=new MaterialPropertyBlock();r.GetPropertyBlock(block,m);block.SetFloat("_S4PartDamage",destroyed?1:.28f);block.SetFloat("_S4PartDestroyed",destroyed?1:0);block.SetFloat("_S4PartBody",body?1:0);block.SetFloat("_S4PartSeed",slot*17+.5f);r.SetPropertyBlock(block,m);}
++                }
++                visibleSequence=state.Sequence;visibleWreck=wreck;VisiblePartsProjected=true;
++            }
++            catch(Exception){VisiblePartsProjected=false;VisiblePartsFailure="S4_VISIBLE_PARTS_DAMAGE_PRESENTATION_FAILED";Debug.LogError(VisiblePartsFailure,this);}
++        }
++        void RestoreVisibleParts()
++        {
++            if(visibleBinding==null||originalMaterials==null)return;
++            for(int i=0;i<visibleBinding.Renderers.Length;i++)if(visibleBinding.Renderers[i]!=null){var r=visibleBinding.Renderers[i];r.forceRenderingOff=originalForceOff[i];r.sharedMaterials=originalMaterials[i];for(int m=0;m<originalBlocks[i].Length;m++)r.SetPropertyBlock(originalBlocks[i][m],m);}
++            visibleSequence=0;VisiblePartsProjected=false;
++        }
++        void OnDisable(){RestoreVisibleParts();}
++        void OnDestroy(){RestoreVisibleParts();foreach(var material in damagedMaterials.Values)if(material!=null)Destroy(material);damagedMaterials.Clear();}
++        void OnGUI(){if(VisiblePartsFailure.Length>0&&Replica!=null&&Replica.IsClient){GUI.color=Color.red;GUI.Label(new Rect(20,70,700,32),"Ошибка содержимого транспорта: "+VisiblePartsFailure);GUI.color=Color.white;}}
+         void Awake(){Initialize();}
+         void Initialize()
+         {
+@@ -38,10 +93,13 @@
+             mainRest=MainRotorPivot!=null?MainRotorPivot.localRotation:Quaternion.identity;
+             tailRest=TailRotorPivot!=null?TailRotorPivot.localRotation:Quaternion.identity;
+             propellerRest=PropellerPivot!=null?PropellerPivot.localRotation:Quaternion.identity;initialized=true;
++#if !UNITY_SERVER
++            InitializeVisibleParts();
++#endif
+         }
+         void LateUpdate()
+         {
+-            if(Replica==null||Body==null||!Replica.IsSpawned)return;Initialize();
++            if(Replica==null||Body==null||!Replica.IsSpawned)return;Initialize();ApplyVisibleParts();
+             float dt=Mathf.Clamp(Time.deltaTime,0,.1f);if(dt<=0)return;
+             var motion=Replica.Motion.Value;
+             bool stale=Replica.ReplicaStale||motion.Sequence==0;

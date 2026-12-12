@@ -1,0 +1,290 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -76,9 +76,9 @@
+         const string FieldKey = "zone.s1.pump-field";
+         WorldResourceSnapshot field;
+         string serverId, commonUrl;
+         bool stopping, quitAllowed;
+-        sealed class Round { public Vector3 Position, Velocity; public float Age; public Guid Operation, Shooter; public bool ShooterProtectedAtAttack; public double BlockedAt; public S3WeaponProfile Profile; }
++        sealed class Round { public Vector3 Position, Velocity; public float Age; public Guid Operation, Shooter, ShooterBody; public bool ShooterProtectedAtAttack; public double BlockedAt; public S3WeaponProfile Profile; }
+         readonly List<Round> rounds = new List<Round>(64);
+         
+         float mutantHealth = 90, nextAttack;
+         Vector3 mutantPosition;
+@@ -118,15 +118,18 @@
+         {
+             try {
+                 field = await store.LoadResourceAsync(worldId, FieldKey, lifetime.Token);
+                 await RestoreSurvivalWorld();
+-                await RestoreCombatWorld();
++                if(!S4WorldEnabled)await RestoreCombatWorld();
+                 await RestoreS3World();
+                 if (field == null) field = await store.EnsureResourceAsync(worldId, FieldKey, lifetime.Token);
++                PrepareS4PopulationContent();
+                 await RestoreS4WorldHost();
++                await RestoreS4PopulationHost();
+                 if (stopping) return;
+                 if (!game.Network.StartServer()) throw new InvalidOperationException("S1_SERVER_START_FAILED");
+                 ActivateS4Vehicles();
++                ActivateS4PopulationHost();
+                 InstallS3Messages();
+                 game.StartCommunication(this);
+                 game.Status = "Мир S1 запущен · " + S1Game.Version;
+                 Debug.Log("S1_SERVER_READY " + S1Game.Version);
+@@ -139,9 +142,9 @@
+ 
+         static string SafeS3BootCode(Exception error)
+         {
+             string value=error.Message??"";int length=0;while(length<value.Length&&length<96&&(value[length]>='A'&&value[length]<='Z'||value[length]>='0'&&value[length]<='9'||value[length]=='_'))length++;
+-            string code=value.Substring(0,length);return code.StartsWith("S1_",StringComparison.Ordinal)||code.StartsWith("S2_",StringComparison.Ordinal)||code.StartsWith("S3_",StringComparison.Ordinal)?code:error.GetType().Name;
++            string code=value.Substring(0,length);return code.StartsWith("S1_",StringComparison.Ordinal)||code.StartsWith("S2_",StringComparison.Ordinal)||code.StartsWith("S3_",StringComparison.Ordinal)||code.StartsWith("S4_",StringComparison.Ordinal)?code:error.GetType().Name;
+         }
+         static string Required(string key) => Environment.GetEnvironmentVariable(key) ?? throw new InvalidOperationException(key + "_REQUIRED");
+         void Approve(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
+         {
+@@ -336,11 +339,12 @@
+             }
+             if (File.Exists(Path.Combine(Path.GetTempPath(), "devgame-s1.stop"))) { _ = Shutdown(); return; }
+             StepSurvival();
+             StepS4WorldHost();
++            StepS4PopulationHost();
+             StepS3();
+             StepProjectiles();
+-            if(!S4WorldEnabled)StepMutant(); // S4 population имеет отдельный следующий cut; legacy actor не выдаётся за неё.
++            if(!S4WorldEnabled)StepMutant(); // S4 использует PopulationHost; legacy actor не симулируется.
+         }
+         async Task Renew(ulong client, Session s)
+         {
+             s.Renewing = true;
+@@ -535,9 +539,9 @@
+                 // Receipt уже был исключён до proposal; CommitAttempted означает подтверждённый
+                 // исход отправленного здесь immutable request, в том числе после потерянного DB response.
+                 // Accepted выстрел не отменяется последующим disconnect/revoke: pose/profile/protection захвачены до I/O.
+                 if(action==ExpeditionAction.Fire&&result.CommitAttempted){
+-                    Shoot(shotOrigin,shotAim,current.CharacterId,operation,shotProtected,shotProfile);
++                    Shoot(shotOrigin,shotAim,current.CharacterId,operation,shotProtected,shotProfile,current.BodyId);
+                     if(requestPlayer!=null)requestPlayer.Shots.Value=shotSequence;
+                 }
+                 if(IntentSessionActive(s,requestPlayer,requestClient,requestAuthority)){requestPlayer.DetectorActive.Value=s.Detector;requestPlayer.Project(next,requestPlayer.Message.Value.ToString());}
+                 if(resourceChange!=null){field=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);BroadcastField();}
+@@ -566,12 +570,12 @@
+             bool ads=player.WeaponAiming.Value;
+             Vector3 offset=new Vector3(ads?profile.AdsX:profile.HipX,ads?profile.AdsY:profile.HipY,ads?profile.AdsZ:profile.HipZ);
+             return player.Avatar.ServerEyePosition+Quaternion.LookRotation(aim.normalized,Vector3.up)*offset;
+         }
+-        void Shoot(Vector3 origin, Vector3 aim, Guid shooter, Guid operation, bool protectedAtAttack,S3WeaponProfile profile)
++        void Shoot(Vector3 origin, Vector3 aim, Guid shooter, Guid operation, bool protectedAtAttack,S3WeaponProfile profile,Guid shooterBody)
+         {
+             // Профиль неизменяем: смена оружия после launch не меняет уже летящую пулю.
+-            rounds.Add(new Round { Position=origin,Velocity=aim.normalized*profile.MuzzleSpeed,Shooter=shooter,Operation=operation,ShooterProtectedAtAttack=protectedAtAttack,Profile=profile });
++            rounds.Add(new Round { Position=origin,Velocity=aim.normalized*profile.MuzzleSpeed,Shooter=shooter,ShooterBody=shooterBody,Operation=operation,ShooterProtectedAtAttack=protectedAtAttack,Profile=profile });
+             S3QaWeaponFault.Launch(worldId,shooter,operation);
+         }
+         void StepProjectiles()
+         {
+@@ -588,13 +592,13 @@
+                 float b = Vector3.Dot(offset, direction), c = offset.sqrMagnitude - .65f * .65f;
+                 float disc = b * b - c;
+                 float bodyDistance = disc < 0 ? -1 : -b - Mathf.Sqrt(disc);
+                 if (c < 0) bodyDistance = 0;
+-                if (mutantHealth > 0 && bodyDistance >= 0 && bodyDistance <= length && (!wall || bodyDistance < hit.distance)) {
++                if (!S4WorldEnabled && mutantHealth > 0 && bodyDistance >= 0 && bodyDistance <= length && (!wall || bodyDistance < hit.distance)) {
+                     float energy = round.Velocity.sqrMagnitude / (round.Profile.AmmunitionProfile.ReferenceSpeed * round.Profile.AmmunitionProfile.ReferenceSpeed);
+                     HandleMutantImpact(round,energy); rounds.RemoveAt(i); continue;
+                 }
+-                if (wall) { float energy=round.Velocity.sqrMagnitude/(round.Profile.AmmunitionProfile.ReferenceSpeed*round.Profile.AmmunitionProfile.ReferenceSpeed); if(HandlePlayerImpact(round,hit,direction,energy)){rounds.RemoveAt(i);continue;} if(HandleWorldImpact(round,hit,direction,energy))continue; rounds.RemoveAt(i); continue; }
++                if (wall) { float energy=round.Velocity.sqrMagnitude/(round.Profile.AmmunitionProfile.ReferenceSpeed*round.Profile.AmmunitionProfile.ReferenceSpeed); if(HandleS4PopulationImpact(round,hit,energy)||HandlePlayerImpact(round,hit,direction,energy)){rounds.RemoveAt(i);continue;} if(HandleWorldImpact(round,hit,direction,energy))continue; rounds.RemoveAt(i); continue; }
+                 round.Position += delta;
+                 round.Velocity = round.Velocity * Mathf.Exp(-round.Profile.DragPerMetre * length) + Physics.gravity * dt;
+                 } catch(InvalidOperationException e) when(e.Message=="S2_COMBAT_QUEUE_FULL") { if(round.BlockedAt==0)round.BlockedAt=Time.realtimeSinceStartupAsDouble; if(Time.realtimeSinceStartupAsDouble-round.BlockedAt>5){CombatPersistenceFailed=true;return;} }
+             }
+@@ -700,8 +704,9 @@
+         {
+             PrepareS4VehicleShutdown();
+             stopping = true;SampleS4TerritoryBoundary();s4SamplingStopped=true;
+             if(!await DrainS4WorldHost())return;
++            if(!await FlushS4PopulationForShutdown())return;
+             if(!await FlushS4VehiclesForShutdown())return;
+             foreach (Session s in sessions.Values) { s.Authority?.Revoke(); if (s.Player != null) s.Player.Avatar.StopServerSimulation(); }
+             try{await DrainS4TerritoriesForShutdown();}catch(Exception e){Debug.LogError("S4_STOP_TERRITORIES_UNSAVED "+e.GetType().Name);return;}
+             double drainUntil=Time.realtimeSinceStartupAsDouble+15;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs
+@@ -11,9 +11,9 @@
+     public sealed partial class S1Dedicated
+     {
+         sealed class CombatHit
+         {
+-            public Guid Operation,SourceOperation,Shooter,VictimBody,Knife,ActorBody;
++            public Guid Operation,SourceOperation,Shooter,VictimBody,Knife,ActorBody,PopulationAgent;
+             public Session Victim,Actor;
+             public S2BodyPart Part;
+             public float Damage,Penetration,Cos;
+             public bool Mutant;
+@@ -30,9 +30,9 @@
+         public bool CombatPersistenceFailed {get;private set;}
+         bool HasQueuedCombat(Session s)=>combatHits.Any(h=>h.Victim==s||h.Actor==s);
+         static byte[] CombatReceipt(CombatHit h)
+         {
+-            using(var stream=new MemoryStream())using(var w=new BinaryWriter(stream)){w.Write("S2_COMBAT_V1");w.Write(h.SourceOperation.ToByteArray());w.Write(h.Shooter.ToByteArray());w.Write((h.Victim?.Character??Guid.Empty).ToByteArray());w.Write(h.VictimBody.ToByteArray());w.Write(h.ActorBody.ToByteArray());w.Write(h.Knife.ToByteArray());w.Write((byte)h.Part);w.Write(h.Damage);w.Write(h.Penetration);w.Write(h.Cos);w.Write(h.Mutant);w.Flush();return stream.ToArray();}
++            using(var stream=new MemoryStream())using(var w=new BinaryWriter(stream)){w.Write("S2_COMBAT_V1");w.Write(h.SourceOperation.ToByteArray());w.Write(h.Shooter.ToByteArray());w.Write((h.Victim?.Character??Guid.Empty).ToByteArray());w.Write(h.VictimBody.ToByteArray());w.Write(h.ActorBody.ToByteArray());w.Write(h.Knife.ToByteArray());w.Write((byte)h.Part);w.Write(h.Damage);w.Write(h.Penetration);w.Write(h.Cos);w.Write(h.Mutant);if(h.PopulationAgent!=Guid.Empty){w.Write("S4_POPULATION_TARGET_1");w.Write(h.PopulationAgent.ToByteArray());}w.Flush();return stream.ToArray();}
+         }
+         void EnqueueCombat(CombatHit hit)
+         {
+             if(hit.EventUnix==0)hit.EventUnix=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+@@ -70,10 +70,11 @@
+                 if(S2WorldLayout.TraderDistance(actor.Player.transform.position)<=12||S2WorldLayout.TraderDistance(candidate.Player==null?Vector3.positiveInfinity:candidate.Player.transform.position)<=12||candidate==actor||!Vulnerable(candidate)||candidate.State.Vitals.Life==S2LifeState.Dead)continue;
+                 var controller=candidate.Player.GetComponent<CharacterController>();Vector3 point=candidate.Player.transform.position+Vector3.up*(controller!=null?controller.height*.55f:.9f);float d=Vector3.Distance(origin,point);Vector3 flat=point-origin;flat.y=0;
+                 if(d>nearest||flat.sqrMagnitude<.001f||Vector3.Dot(forward,flat.normalized)<.65f||!KnifeLine(origin,point,candidate.Player))continue;nearest=d;selected=candidate;targetPoint=point;
+             }
++            if(S4WorldEnabled&&TryS4PopulationKnife(actor,operation,origin,forward,nearest))return;
+             Vector3 mutantPoint=mutantPosition+Vector3.up*.65f,mutantDelta=mutantPoint-origin;Vector3 mutantFlat=mutantDelta;mutantFlat.y=0;
+-            bool mutant=mutantHealth>0&&mutantDelta.magnitude<nearest&&mutantFlat.sqrMagnitude>.001f&&Vector3.Dot(forward,mutantFlat.normalized)>=.65f&&KnifeLine(origin,mutantPoint,null);
++            bool mutant=!S4WorldEnabled&&mutantHealth>0&&mutantDelta.magnitude<nearest&&mutantFlat.sqrMagnitude>.001f&&Vector3.Dot(forward,mutantFlat.normalized)>=.65f&&KnifeLine(origin,mutantPoint,null);
+             if(selected==null&&!mutant){Say(actor,"Нож: цель вне досягаемости");return;}
+             EnqueueCombat(new CombatHit{Operation=S1InventoryCatalog.DeterministicId(operation,"knife-impact"),SourceOperation=operation,Shooter=actor.Character,Actor=actor,ActorBody=actor.State.BodyId,Knife=knife.Id,Victim=mutant?null:selected,VictimBody=mutant?Guid.Empty:selected.State.BodyId,Mutant=mutant,Part=mutant?S2BodyPart.Chest:HitPart(selected.Player,targetPoint,selected.Player.GetComponent<CharacterController>()?.height??1.8f),Damage=S2CombatCatalog.KnifeDamage,Cos=1});
+         }
+         bool KnifeLine(Vector3 origin,Vector3 target,S1Player expected)
+@@ -96,8 +97,9 @@
+         {
+             bool completed=false;
+             try
+             {
++                if(hit.PopulationAgent!=Guid.Empty){completed=await ApplyS4PopulationHit(hit);return;}
+                 var old=await store.LoadOperationAsync(worldId,hit.Operation,lifetime.Token);Guid owner=hit.Victim!=null&&hit.Knife==Guid.Empty?hit.Victim.Character:hit.Actor.Character;
+                 if(old!=null){if(old.CharacterId!=owner||!old.Result.SequenceEqual(hit.Receipt))throw new InvalidOperationException("S2_COMBAT_OPERATION_BINDING");await ReloadCombatParticipants(hit);RecordCombatInjury(hit);completed=true;return;}
+                 var entities=new List<EntityWrite>();ExpeditionState victimNext=null,actorNext=null;S2Corpse corpse=null;string message="";float actualDamage=0;bool killed=false;
+                 if(hit.Victim!=null)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -195,14 +195,15 @@
+                         if((string)request["server"]!=serverId)ObserveS3WrongWorldProbe(session,request);
+ #endif
+                         return;
+                     }
+-                    if(s3Queued>=64){SendS3(session,S4MenuQueueReply(session,operation,request,"Мир занят. Повторите действие"));return;}
++                    if(s3Queued>=64){SendS3(session,IsS4PopulationCommand((string)request["action"])?S4PopulationQueueReply(operation,"Мир занят. Повторите действие"):S4MenuQueueReply(session,operation,request,"Мир занят. Повторите действие"));return;}
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+                     ObserveS3AuctionRace(session,operation,request,"enqueue");
+ #endif
+                     s3Queued++;
+-                    if(IsS4ZoneCommand((string)request["action"]))_ = RunS4ZoneRequest(session,operation,request);
++                    if(IsS4PopulationCommand((string)request["action"]))_ = RunS4PopulationRequest(session,operation,request);
++                    else if(IsS4ZoneCommand((string)request["action"]))_ = RunS4ZoneRequest(session,operation,request);
+                     else _ = RunS3Request(session,operation,request);
+                 }catch(Exception){
+                     if(operation!=Guid.Empty&&IsS4MenuCommand((string)request?["action"]))
+                     {try{SendS3(session,S4MenuQueueReply(session,operation,request,"Операция не подтверждена. Повторите с тем же идентификатором"));}catch(Exception){}}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
+@@ -17,8 +17,9 @@
+             // Replayed отдельно описывает способ получения сохранённого состояния, а не запуск runtime эффекта.
+             public bool CommitAttempted;
+             public Dictionary<Guid,ExpeditionState> Characters=new Dictionary<Guid,ExpeditionState>();
+             public Dictionary<Guid,long> Versions=new Dictionary<Guid,long>();
++            public Dictionary<Guid,long> EntityVersions=new Dictionary<Guid,long>();
+         }
+ 
+         // Вызывающий владеет Busy всех online участников. Предложение и результат передаются явно:
+         // последующий Accept не может заменить начисленный XP прежним локальным next.
+@@ -73,9 +74,9 @@
+                 s3Realm=work.Realm;s3WeaponCatalogPending=false;
+                 foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
+                 CompleteS4VehicleCommit(work);
+                 CompleteS4TerritoryCommit(work);
+-                return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
++                return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version),EntityVersions=committed.Entities.ToDictionary(x=>x.Id,x=>x.Version)};
+             }finally{AbortS4VehicleWork(work);s3Lane.Release();}
+         }
+ 
+         async Task<S3EventCommitResult> ReloadS3EventCommit(IEnumerable<Guid> characters)
+--- a/packages/com.devgame.world/Runtime/Population/PopulationState.cs
++++ b/packages/com.devgame.world/Runtime/Population/PopulationState.cs
+@@ -187,8 +187,9 @@
+         public Guid Character, Body, Session, Tool;
+         public PopulationPoint Position;
+         public ulong InjuryRevision;
+         public bool ConnectedAuthority, Conscious, HoldingSuitableTool, HoldingAction;
++        public float ActionRate=1; // Только server-owned hazard impairment, один раз при прогрессе.
+     }
+     public sealed class PopulationProp
+     {
+         public Guid Id;
+@@ -196,8 +197,9 @@
+         public float Radius;
+     }
+ 
+     // Единственная граница сцены: perception/LOS/navigation/sweep/камера/доступные props.
++    public interface IPopulationMaterialization { bool IsPublished(Guid agent); }
+     public interface IPopulationWorld
+     {
+         IReadOnlyList<PopulationTarget> Targets { get; }
+         bool ClearLine(Guid ignoreAgent, PopulationPoint from, PopulationPoint to, Guid targetBody);
+--- a/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs
++++ b/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs
+@@ -33,13 +33,13 @@
+             if(world==null||!Finite(seconds)||seconds<=0||seconds>.25f)throw new ArgumentOutOfRangeException(nameof(seconds));
+             if(current.ProfileSignature!=profileSignature)throw new InvalidOperationException("POPULATION_PROFILE_MIGRATION_REQUIRED");
+             var n=current.Copy();n.Revision=checked(n.Revision+1);n.WorkingSeconds+=seconds;
+             n.BodyEffects.RemoveAll(e=>e.ExpiresAt<=n.WorkingSeconds);
+-            Refill(n);SelectMaterialization(n,world);projected=n.Agents.Where(a=>a.Materialized).ToList();
++            Refill(n);SelectMaterialization(n,world);projected=n.Agents.Where(a=>a.Materialized&&(!(world is IPopulationMaterialization publishing)||publishing.IsPublished(a.Id))).ToList();
+             projectedDensity=projected.Where(a=>a.Health>0).ToDictionary(a=>a.Id,a=>projected.Count(b=>b.Health>0&&PopulationPoint.Distance(a.Position,b.Position)<=HotspotRadius));
+             foreach(var a in n.Agents) {
+                 if(a.Health<=0) { TickCarcass(n,a,seconds,world);continue; }
+-                if(a.Materialized)StepNear(n,a,seconds,world);
++                if(a.Materialized&&(!(world is IPopulationMaterialization publication)||publication.IsPublished(a.Id)))StepNear(n,a,seconds,world);
+             }
+             if(n.WorkingSeconds>=n.NextCoarseAt) { n.NextCoarseAt=n.WorkingSeconds+CoarseInterval;StepFar(n,world); }
+             // BirthSequence сохраняется независимо от удаления старого пустого остова: старый UID не возрождается.
+             n.Agents.RemoveAll(a=>a.Health<=0&&a.Carcass!=null&&a.Carcass.Remaining==0&&n.WorkingSeconds>=a.Carcass.ExpireAt&&
+@@ -308,15 +308,15 @@
+             var c=a.Carcass;if(c==null)return;
+             if(n.WorkingSeconds>=c.ExpireAt){c.Remaining=0;c.Carving=null;return;}
+             var job=c.Carving;if(job==null)return;
+             if(!world.TryCarver(job.Actor,out var actor)||!Continuous(a,job,actor,world)) { c.Carving=null;return; }
+-            if(job.Ready)return;job.Progress=Math.Min(profiles[a.Profile].CarvingSeconds,job.Progress+dt);job.Ready=job.Progress>=profiles[a.Profile].CarvingSeconds;
++            if(job.Ready)return;job.Progress=Math.Min(profiles[a.Profile].CarvingSeconds,job.Progress+dt*actor.ActionRate);job.Ready=job.Progress>=profiles[a.Profile].CarvingSeconds;
+         }
+         public static bool Continuous(PopulationAgent a,PopulationCarving job,PopulationCarver actor,IPopulationWorld world)
+             => actor!=null&&job.Body==actor.Body&&job.Session==actor.Session&&job.Tool==actor.Tool&&job.Actor==actor.Character&&job.InjuryRevision==actor.InjuryRevision&&
+                 PopulationPoint.Distance(job.StartedAt,actor.Position)<=.15f&&ValidCarver(a,actor,world);
+         static bool ValidCarver(PopulationAgent a,PopulationCarver actor,IPopulationWorld world)
+-            => actor.Character!=Guid.Empty&&actor.Body!=Guid.Empty&&actor.Session!=Guid.Empty&&actor.Tool!=Guid.Empty&&actor.ConnectedAuthority&&actor.Conscious&&actor.HoldingSuitableTool&&actor.HoldingAction&&
++            => actor!=null&&Finite(actor.ActionRate)&&actor.ActionRate>0&&actor.ActionRate<=1&&actor.Character!=Guid.Empty&&actor.Body!=Guid.Empty&&actor.Session!=Guid.Empty&&actor.Tool!=Guid.Empty&&actor.ConnectedAuthority&&actor.Conscious&&actor.HoldingSuitableTool&&actor.HoldingAction&&
+                 PopulationPoint.Distance(a.Position,actor.Position)<=2.5f&&world.ClearLine(a.Id,actor.Position+new PopulationPoint(0,.8f,0),a.Position+new PopulationPoint(0,.3f,0),a.Id);
+         public static float SegmentDistance(PopulationPoint point,PopulationPoint start,PopulationPoint end)
+         { var d=end-start;float length=d.Length;if(length<.0001f)return PopulationPoint.Distance(point,start);float t=Math.Max(0,Math.Min(1,PopulationPoint.Dot(point-start,d)/(length*length)));return PopulationPoint.Distance(point,start+d*t); }
+         static bool Finite(float n) => !float.IsNaN(n)&&!float.IsInfinity(n);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneS2PopulationBridge.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneS2PopulationBridge.cs
+@@ -49,20 +49,25 @@
+                 profile.Kind==PopulationAttackKind.Stomp?S2BodyPart.RightLeg:profile.Kind==PopulationAttackKind.Disorient?S2BodyPart.Head:S2BodyPart.Chest;
+             ExpeditionState n;
+             if(profile.Kind==PopulationAttackKind.Shot)n=S2Rules.ProposeBallisticHit(victim,part,profile.Damage,profile.Penetration,1,out _);
+             else n=S2Rules.ProposeDamage(victim,part,profile.Damage,profile.Damage>0?(byte)1:(byte)0);
++            float appliedPsi=profile.Psi;
+             if(profile.Psi>0) {
+-                n.Vitals.Psi=Math.Min(100,n.Vitals.Psi+profile.Psi);n.Vitals.Shock=Math.Min(100,n.Vitals.Shock+profile.Psi*.25f);n.Vitals.Evaluate();n.Validate();
++                float seconds=Math.Max(.001f,profile.CommitSeconds),shield=0;
++                foreach(var item in n.Items.Where(i=>i.Template==S4ZoneItems.PsiProtection&&i.Slot==S1ItemSlot.Headgear&&i.ParentId==Guid.Empty&&i.H>0)) {
++                    float available=Math.Min(seconds,item.ChargeSeconds);shield=Math.Min(1,shield+Math.Min(1,item.H/100)*available/seconds);item.ChargeSeconds=Math.Max(0,item.ChargeSeconds-seconds);
++                }
++                appliedPsi=profile.Psi*(1-shield);n.Vitals.Psi=Math.Min(100,n.Vitals.Psi+appliedPsi);n.Vitals.Shock=Math.Min(100,n.Vitals.Shock+appliedPsi*.25f);n.Vitals.Evaluate();n.SyncHealth();n.Validate();
+             }
+-            if(profile.DisorientationSeconds>0) {
++            if(profile.DisorientationSeconds>0&&appliedPsi>0) {
+                 var effect=next.BodyEffects.FirstOrDefault(e=>e.Body==victim.BodyId);
+                 if(effect==null) {
+                     if(next.BodyEffects.Count>=4096)throw new InvalidOperationException("ZONE_EFFECT_BUDGET");
+                     effect=new PopulationBodyEffect { Body=victim.BodyId };next.BodyEffects.Add(effect);
+                 }
+-                effect.SourceOperation=operation;effect.ExpiresAt=Math.Max(effect.ExpiresAt,next.WorkingSeconds+profile.DisorientationSeconds);effect.Intensity=Math.Max(effect.Intensity,Math.Min(1,profile.Psi/20));
++                effect.SourceOperation=operation;effect.ExpiresAt=Math.Max(effect.ExpiresAt,next.WorkingSeconds+profile.DisorientationSeconds);effect.Intensity=Math.Max(effect.Intensity,Math.Min(1,appliedPsi/20));
+             }
+-            result.InterruptsAction=profile.Damage>0||profile.Psi>0;result.Applied=true;
++            result.InterruptsAction=profile.Damage>0||appliedPsi>0;result.Applied=true;
+             if(n.Vitals.Life==S2LifeState.Dead) {
+                 var death=S2LifeRules.ProposeDeath(n,operation,S1InventoryCatalog.DeterministicId(operation,"corpse"),utc);n=death.Character;result.Corpse=death.Corpse;
+             }
+             result.Character=n;return result;

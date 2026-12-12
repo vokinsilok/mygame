@@ -1,0 +1,99 @@
+{
+  "purpose": "devgame-s3-external-load-activity-storage-v2-first-measured",
+  "state": "FROZEN_SOURCE_PREPARED_REVIEW_AND_OFFLINE_ELIGIBILITY_PENDING",
+  "execution_ready": false,
+  "offline_eligibility_source_ready": true,
+  "offline_eligibility_requires_same_review_and_explicit_Root_flag": true,
+  "preimage": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/activity-storage-v2/before/load-clients-activity-v1.py",
+    "sha256": "5da7f98c4f942cca80e03971b92fc5031dfd77b6d44a6da227d4f8478228a10b"
+  },
+  "protected_V1_external": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-clients-activity-v1.py",
+    "sha256": "5da7f98c4f942cca80e03971b92fc5031dfd77b6d44a6da227d4f8478228a10b"
+  },
+  "protected_V1_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/activity-ingest-v1/manifest.json",
+    "sha256": "12c6eb4c1e5ecd331a0dd6f464038fc1713fd1f44a6c99b71caa6ac4c1f97036"
+  },
+  "external_driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-clients-activity-storage-v2.py",
+    "sha256": "7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68"
+  },
+  "external_driver_in_compiled459": false,
+  "external_driver_parents2_root": "/Users/vokinsilok/DevGame",
+  "traffic_profile_before": "perimeter14-fifo-storage-v1",
+  "traffic_profile_after": "perimeter14-fifo-storage-v2-first-measured",
+  "temporal_change_explicit": "first eligible measured cycle queues until first actual full roundtrip; then original16 cadence",
+  "first_completion_timestamp_source_unchanged": true,
+  "runtime_binding": null,
+  "targeted_retest_authorized_by_packet": false,
+  "protected_active": {
+    "path": "/Users/vokinsilok/DevGame/tools/s3/load-clients.py",
+    "sha256": "f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c"
+  },
+  "compiled_source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json",
+    "sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14"
+  },
+  "compiled_source_count": 459,
+  "compiled_build_reference": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+    "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+  },
+  "source_qualification": "separately bound external driver and same-review carry before Root actual saved-world retest; active full459 remains f6a/41bb; no binary/source/apply/guard change",
+  "protected_FAILs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261102-021434-b13b2577/summary.json",
+      "sha256": "203d74dfca9f28a8dc6dac633d33ce9ad189fdf1c4b61cadd4230f2412bddecd"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261102-025226-48a03cc9/summary.json",
+      "sha256": "1ecd1a846f1bc0e4c26932dea2456225bd415078bdd1fa0c4d21187cb78df98c"
+    }
+  ],
+  "actual_retakes_by_this_packet": [],
+  "actual_compile_import_test_native_SQL_services": [],
+  "source_checks": {
+    "AST_only_no_import_execution_compile_or_tests": true,
+    "reverse_two_byte_edits_exact_to_V1_5da7": true,
+    "full_AST_after_reverting_only_profile_value_and_eligibility_test_equals_V1": true,
+    "all_Actor_methods_except_cycle_AST_identical": [
+      "__init__",
+      "observe",
+      "ingest",
+      "active",
+      "input_hz",
+      "near_cluster",
+      "in_cluster",
+      "sleeping_active",
+      "rest_transition",
+      "command",
+      "check_inventory",
+      "request",
+      "start",
+      "move",
+      "nourish",
+      "rest",
+      "storage_roundtrip",
+      "summary"
+    ],
+    "telemetry_shared_ingest_active_and_failure_diagnostics_byte_equivalent": true,
+    "ServiceQueue_FIFO_capacity_grant_return_guards_unchanged": true,
+    "production_first_completion_assignment_and_actual_return_path_unchanged": true,
+    "strict_actual_return_and_fixed_measured_deadline_accounting_unchanged": true,
+    "no_drain_credit_or_route_shortening": true,
+    "worker_15s_all_command_and_resource_caps_unchanged": true,
+    "roles_perimeter_UID_money_transactions_unchanged": true,
+    "harness_source_only_with_opaque_non_timestamp_post_completion_branch_sentinel": true,
+    "new_external_parents2_root": "/Users/vokinsilok/DevGame",
+    "external_outside459": true,
+    "active_f6a_source41bb_oldV1manifest12c6_and_bothFAILs_exact": true
+  },
+  "files_sha256": {
+    "README.md": "fe1d663d129cd61bfe79860291dc3fc20b7e07fdee86a49ca461b91d6565cfd3",
+    "source-checks.json": "ed2a2876afcbd9cb28f4b110f4c92b8c19c46e9ca1bbe7c622f1e933efeb65d3",
+    "storage-first-eligibility.patch": "4f230f2f26285ea81b2846e16277bf83b68d91d6dd882994f85719ecd2888601",
+    "replay-eligibility.py": "c94d97e8b73f9119d18b0b37822174ec41ea84091fb2834281e97d6940dfc7fe"
+  }
+}

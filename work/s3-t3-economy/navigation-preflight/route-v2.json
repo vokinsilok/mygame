@@ -1,0 +1,248 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s3-navigation-preflight-v2",
+  "steps": [
+    {
+      "id": "continue-existing-body",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "recover-inside-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 5.2,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "garage-exit-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-front-walk",
+      "kind": "move",
+      "x": 8.5,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-corridor-walk",
+      "kind": "move",
+      "x": 8.5,
+      "z": 9.2,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-walk",
+      "kind": "move",
+      "x": 7.5,
+      "z": 9,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "storage-walk",
+      "kind": "move",
+      "x": 5,
+      "z": 7,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "storage-retreat-walk",
+      "kind": "move",
+      "x": 8.5,
+      "z": 7,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-south-walk",
+      "kind": "move",
+      "x": 8.5,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "garage-front-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "garage-enter-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 5.2,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-room-entrance-walk",
+      "kind": "move",
+      "x": -6,
+      "z": 6,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-room-entrance-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "shared-retreat-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 5.2,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "garage-exit-again-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "auction-east-front-walk",
+      "kind": "move",
+      "x": 10,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "auction-approach-walk",
+      "kind": "move",
+      "x": 10,
+      "z": 8.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "auction-walk",
+      "kind": "move",
+      "x": 9,
+      "z": 9,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "auction-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "auction-retreat-walk",
+      "kind": "move",
+      "x": 10,
+      "z": 8.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "guide-approach-walk",
+      "kind": "move",
+      "x": 10,
+      "z": 4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "guide-walk",
+      "kind": "move",
+      "x": 8,
+      "z": 4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "guide-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "guide-retreat-walk",
+      "kind": "move",
+      "x": 10,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "return-south-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "return-south-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    }
+  ]
+}

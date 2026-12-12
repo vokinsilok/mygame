@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var g=UnityEngine.GameObject.Find(\"LockerClosed\").GetComponent<UnityEngine.LODGroup>();return new{bias=UnityEngine.QualitySettings.lodBias,maximum=UnityEngine.QualitySettings.maximumLODLevel,size=g.size,reference=g.localReferencePoint.ToString()};"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "bias": 2,
+        "maximum": 0,
+        "size": 1.84999967,
+        "reference": "(0.00, 0.92, 0.03)"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

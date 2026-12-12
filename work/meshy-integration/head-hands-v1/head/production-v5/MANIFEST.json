@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "assetId": "base_male_head",
+  "source": {
+    "path": "assets-source/meshy/base_male/v1/raw/base_male-original.glb",
+    "sha256": "f55ae73a30bcae39797c4326d9b8d1f0d1d38fa95fcf2378d41b718cc221ff97",
+    "readySHA256": "4c1b23b36caf9bb41fcea6ae4cdf2963572df0d61445456c697e02d42aadad98",
+    "passportSHA256": "47f49d5a21511fe4dc65647b26e15359b85fbce96a4da8844bda2cfe48e9fd1d",
+    "taskId": "01a19841-39ee-7790-99f1-80dc6f93fb24"
+  },
+  "license": {
+    "selectionObservedAtSubmission": null,
+    "accountTierObserved": "Premium",
+    "sourceTerms": "https://www.meshy.ai/terms-of-use",
+    "note": "Premium подтверждён на аккаунте; частное владение платных результатов по официальной справке, отдельного license-переключателя API нет.",
+    "ownershipHelp": "https://help.meshy.ai/en/articles/10137554-what-is-the-ownership-of-the-generated-models"
+  },
+  "units": "meters",
+  "canonicalAxes": {
+    "up": "+Y",
+    "faceForward": "+Z",
+    "right": "+X"
+  },
+  "blenderAxes": {
+    "up": "+Z",
+    "faceForward": "-Y"
+  },
+  "fbxExportAxes": {
+    "up": "+Y",
+    "forwardSetting": "-Z",
+    "bakedSpaceTransform": true,
+    "UnityAxesVerified": false
+  },
+  "pivot": "Neck / lower head attachment; rigid child of existing jnt_head",
+  "hair": {
+    "separate": false,
+    "sourceConnectedComponents": 1,
+    "reason": "Meshy delivers skin/hair as one continuous mesh and atlas. No invented hair boundary.",
+    "mask": "HAIR_SCALP_MASK.json",
+    "fbxVertexColor": "HairScalpMask.R",
+    "maskPurpose": "Conservative upper scalp deformations and hair recolor; never hide/remove geometry",
+    "maskLowerBoundary": "Front sourceY .873..900, back .805..830, upper-ear exclusion; lower sideburns deliberately zero",
+    "fbxColorEncoding": "LINEAR (R is mask data, not diffuse RGB)",
+    "maskVisualReviewCompleted": true
+  },
+  "uv": {
+    "rewrapped": false,
+    "crop": false,
+    "reason": "Head UVs span almost entire source atlas; simple crop would lose islands."
+  },
+  "rig": false,
+  "colliders": false,
+  "status": "neck-only-produced-Blender-reviewed-awaiting-Unity-native",
+  "derivativeSource": {
+    "path": "../production-v4/HumanHead_Editable.blend",
+    "sha256": "648c4d1480b87e760ed516c1955e24cccd65ec8524050006f145e061c08a1746",
+    "manifestSHA256": "9b9ec783ec48a618b82ce92c30c29745f11e43996c83404661c818d1daacde83"
+  },
+  "neckExtension": {
+    "canonicalMinY": -0.1,
+    "oldMinY": -0.02694379,
+    "originalVerticesMoved": false,
+    "pivotScaleSkullFaceUnchanged": true,
+    "sideMaterialIndex": 0,
+    "capMaterialIndex": 1,
+    "sideUV": "Новая боковина использует малый спокойный patch исходной neck skin, близкий к медианному тону кромки; все исходные UV/текстуры не изменены.",
+    "levels": {
+      "HumanHead_EditableSource": [
+        [
+          -0.045,
+          0.985,
+          0.99
+        ],
+        [
+          -0.072,
+          1.015,
+          1.01
+        ],
+        [
+          -0.1,
+          1.06,
+          1.035
+        ]
+      ],
+      "HumanHead_LOD0": [
+        [
+          -0.045,
+          0.985,
+          0.99
+        ],
+        [
+          -0.072,
+          1.015,
+          1.01
+        ],
+        [
+          -0.1,
+          1.06,
+          1.035
+        ]
+      ],
+      "HumanHead_LOD1": [
+        [
+          -0.055,
+          0.995,
+          1.0
+        ],
+        [
+          -0.1,
+          1.06,
+          1.035
+        ]
+      ],
+      "HumanHead_LOD2": [
+        [
+          -0.1,
+          1.06,
+          1.035
+        ]
+      ]
+    },
+    "lowerCenterShiftCanonicalZ": -0.003
+  },
+  "editableHead": {
+    "name": "HumanHead_EditableSource",
+    "vertices": 22533,
+    "triangles": 45062,
+    "boundsCanonicalMeters": {
+      "min": [
+        -0.08812592178583145,
+        -0.10000000149011612,
+        -0.10499396175146103
+      ],
+      "max": [
+        0.08728913962841034,
+        0.2220003753900528,
+        0.12569761276245117
+      ],
+      "size": [
+        0.1754150614142418,
+        0.3220003768801689,
+        0.2306915745139122
+      ]
+    },
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "oldVertexCount": 21680,
+    "addedVertexCount": 853,
+    "neckRingVertices": 284,
+    "oldNeckMinY": -0.026943791657686234,
+    "extensionLevelsCanonicalY": [
+      [
+        -0.045,
+        0.985,
+        0.99
+      ],
+      [
+        -0.072,
+        1.015,
+        1.01
+      ],
+      [
+        -0.1,
+        1.06,
+        1.035
+      ]
+    ]
+  },
+  "lods": [
+    {
+      "name": "HumanHead_LOD0",
+      "vertices": 9840,
+      "triangles": 19676,
+      "boundsCanonicalMeters": {
+        "min": [
+          -0.08813181519508362,
+          -0.10000000149011612,
+          -0.10496999323368073
+        ],
+        "max": [
+          0.08734385669231415,
+          0.2219896912574768,
+          0.12565523386001587
+        ],
+        "size": [
+          0.17547567188739777,
+          0.3219896927475929,
+          0.2306252270936966
+        ]
+      },
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "oldVertexCount": 8987,
+      "addedVertexCount": 853,
+      "neckRingVertices": 284,
+      "oldNeckMinY": -0.026943791657686234,
+      "extensionLevelsCanonicalY": [
+        [
+          -0.045,
+          0.985,
+          0.99
+        ],
+        [
+          -0.072,
+          1.015,
+          1.01
+        ],
+        [
+          -0.1,
+          1.06,
+          1.035
+        ]
+      ]
+    },
+    {
+      "name": "HumanHead_LOD1",
+      "vertices": 4556,
+      "triangles": 9108,
+      "boundsCanonicalMeters": {
+        "min": [
+          -0.08809708803892136,
+          -0.10000000149011612,
+          -0.10493330657482147
+        ],
+        "max": [
+          0.08736921846866608,
+          0.22208534181118011,
+          0.1256842464208603
+        ],
+        "size": [
+          0.17546630650758743,
+          0.32208534330129623,
+          0.23061755299568176
+        ]
+      },
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "oldVertexCount": 3987,
+      "addedVertexCount": 569,
+      "neckRingVertices": 284,
+      "oldNeckMinY": -0.026943791657686234,
+      "extensionLevelsCanonicalY": [
+        [
+          -0.055,
+          0.995,
+          1.0
+        ],
+        [
+          -0.1,
+          1.06,
+          1.035
+        ]
+      ]
+    },
+    {
+      "name": "HumanHead_LOD2",
+      "vertices": 1772,
+      "triangles": 3540,
+      "boundsCanonicalMeters": {
+        "min": [
+          -0.08785028755664825,
+          -0.10000000149011612,
+          -0.10488403588533401
+        ],
+        "max": [
+          0.0874781608581543,
+          0.22225356101989746,
+          0.12616200745105743
+        ],
+        "size": [
+          0.17532844841480255,
+          0.3222535625100136,
+          0.23104604333639145
+        ]
+      },
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "oldVertexCount": 1487,
+      "addedVertexCount": 285,
+      "neckRingVertices": 284,
+      "oldNeckMinY": -0.026943791657686234,
+      "extensionLevelsCanonicalY": [
+        [
+          -0.1,
+          1.06,
+          1.035
+        ]
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "role": "albedo",
+      "path": "textures/HumanHead_albedo.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "7c4558030ed70a21effce521a7619ed23e58315e76accd0f08ef4b89d9cbe130",
+      "source": "assets-source/meshy/base_male/v1/previews/texture_0_base_color.png",
+      "uv": "Source UV0, unchanged on surviving faces"
+    },
+    {
+      "role": "normal",
+      "path": "textures/HumanHead_normal.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "dc02d2ef3a1491d746602952f9ecb56ad304027af4856eec0dabcfcd1b0d9e4c",
+      "source": "assets-source/meshy/base_male/v1/previews/texture_0_normal.png",
+      "uv": "Source UV0, unchanged on surviving faces"
+    },
+    {
+      "role": "roughness",
+      "path": "textures/HumanHead_roughness.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "e2600a88bbf1f1d35ad8d24ce61b81ab0b346b4662bd34b9ca445774f3a9c1ad",
+      "source": "assets-source/meshy/base_male/v1/previews/texture_0_roughness.png",
+      "uv": "Source UV0, unchanged on surviving faces"
+    }
+  ],
+  "exports": [
+    {
+      "path": "HumanHead_LOD0.fbx",
+      "sha256": "115f53bdbc21d13f7f361ad50399bd3250121b09c84848b1ef0a7588ad6c7046",
+      "bytes": 762044
+    },
+    {
+      "path": "HumanHead_LOD1.fbx",
+      "sha256": "b85f644242d120375a3519f12d8924080f4268a1af11294fed3f4e02faaae033",
+      "bytes": 361644
+    },
+    {
+      "path": "HumanHead_LOD2.fbx",
+      "sha256": "96da69f7e11309ae2bb36d682c75be4a135228215490d11f5050f60ab945872c",
+      "bytes": 152396
+    },
+    {
+      "path": "HumanHead_LODs.glb",
+      "sha256": "2c71479b57b653669955aff536cb2d665a84a0a0fa392f496f472d52503dc78a",
+      "bytes": 48161972
+    }
+  ],
+  "editableBlend": {
+    "path": "HumanHead_Editable.blend",
+    "sha256": "94f22728781aa78fc84a5035624452437fedfa756ebd7b4129761d88d29b43f3"
+  },
+  "proof": "INVARIANT_PROOF.json",
+  "preview": {
+    "images": [
+      "neck-front.png",
+      "neck-side.png",
+      "neck-threequarter.png"
+    ],
+    "renderer": "Cycles CPU",
+    "threads": 2,
+    "samples": 12,
+    "agentVisualReviewCompleted": true,
+    "unityScreenshot": false,
+    "findings": "Просмотрены front/side/threequarter: добавленная боковина замкнута, длинные UV-полосы устранены; исходные голова/лицо/волосы не перемещались. Skin новой боковины упрощён малым спокойным patch; посадка/стык с воротником требуют actual Unity."
+  },
+  "sourceUnchanged": true,
+  "bodyOrHandsIncluded": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "peakProcessGiB": 1.3978118896484375,
+  "limitations": [
+    "Runtime neck/collar fit ещё не проверен.",
+    "Новые нижние кольца добавляют triangles; исходная голова повторно не редуцировалась.",
+    "Волосы и исходные appearance-ограничения v4 не изменены.",
+    "Skin новой нижней боковины использует небольшой исходный skin patch без растяжения полос; граница тона и воротник требуют actual просмотра."
+  ],
+  "productionScript": {
+    "path": "extend_neck.py",
+    "sha256": "03723fe091c2db5900227a416b6ee38f380972b14e1c9ad0f38cd053f3324bdd"
+  },
+  "validationSummary": {
+    "exportAndTextureHashesMatch": true,
+    "allOriginalVertexPositionsExact": true,
+    "upperYGe0ExactInMeshesAndGLB": true,
+    "originalSkinUVAndRExact": true,
+    "watertightAll4Meshes": true,
+    "fbxSidewallSkinBottomCapNeckCut": true,
+    "newNeckHairRZero": true,
+    "processActive": false,
+    "unityVerified": false
+  }
+}

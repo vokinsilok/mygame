@@ -1,0 +1,43 @@
+{
+  "status": "SOURCE_ONLY_DIAGNOSTIC_PROPOSAL_REVIEW_PENDING_NOT_APPLIED_OR_COMPILED",
+  "target": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs",
+  "before_sha256": "efc37ece6004a297f1b7a302bd100b6697826efbaef31e531a26cc3fb9d1a082",
+  "staged_source_sha256": "4c2403c7d5b4ba248b9d5090afae734b4b12d57d69d83d9ea97cc95515ca0d49",
+  "changes": [
+    [
+      "int measuredUpdates,metricsCount;long previousUpdateTimestamp;double nextWorldMetrics;bool observingNetworkTicks;long observedNetworkTicks;",
+      "int measuredUpdates,metricsCount;long previousUpdateTimestamp;double nextWorldMetrics;bool observingNetworkTicks;long observedNetworkTicks;\n        double networkTickLastRealtime,networkTickLastUnscaled,networkTickLastLocal,networkTickGapMaxMs;\n        int networkTickFrame=-1,networkTickFrameBatch,networkTickBatchMax;"
+    ],
+    [
+      "        void ObserveNetworkTick(){observedNetworkTicks++;}",
+      "        void ObserveNetworkTick()\n        {\n            // \u0422\u043e\u0442 \u0436\u0435 tick counter; \u0442\u043e\u043b\u044c\u043a\u043e paired clocks/gap/batch \u0434\u043b\u044f \u0434\u0438\u0430\u0433\u043d\u043e\u0441\u0442\u0438\u043a\u0438 \u0444\u0430\u0437\u044b \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438.\n            double now=Time.realtimeSinceStartupAsDouble;\n            if(observedNetworkTicks>0)networkTickGapMaxMs=Math.Max(networkTickGapMaxMs,Math.Max(0,(now-networkTickLastRealtime)*1000));\n            observedNetworkTicks++;networkTickLastRealtime=now;networkTickLastUnscaled=Time.unscaledTimeAsDouble;\n            networkTickLastLocal=game.Network.LocalTime.Time;\n            int frame=Time.frameCount;\n            if(frame==networkTickFrame)networkTickFrameBatch++;else{networkTickFrame=frame;networkTickFrameBatch=1;}\n            networkTickBatchMax=Math.Max(networkTickBatchMax,networkTickFrameBatch);\n        }"
+    ],
+    [
+      "            Debug.Log(\"S2_WORLD_METRICS \"+JsonUtility.ToJson(new WorldMetrics{",
+      "            var sample=new WorldMetrics{"
+    ],
+    [
+      "                working_set_bytes=workingSet,s3=CaptureS3Timing()}));",
+      "                working_set_bytes=workingSet,s3=CaptureS3Timing(),\n                frame_unscaled_seconds=Time.unscaledTimeAsDouble,network_tick_last_realtime_seconds=networkTickLastRealtime,\n                network_tick_last_unscaled_seconds=networkTickLastUnscaled,network_tick_last_local_seconds=networkTickLastLocal,\n                network_tick_gap_max_ms=networkTickGapMaxMs,network_tick_batch_max=networkTickBatchMax};\n            // \u041f\u0440\u0435\u0436\u043d\u0438\u0439 elapsed_seconds \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u043f\u043e\u0437\u0434\u043d\u0435\u0439 \u043e\u0442\u043c\u0435\u0442\u043a\u043e\u0439 \u043f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438; age \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442 \u044d\u0442\u043e \u0436\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435.\n            sample.network_tick_age_ms=observedNetworkTicks>0?Math.Max(0,(sample.elapsed_seconds-networkTickLastRealtime)*1000):0;\n            networkTickGapMaxMs=0;networkTickBatchMax=0;\n            Debug.Log(\"S2_WORLD_METRICS \"+JsonUtility.ToJson(sample));"
+    ],
+    [
+      "            public double elapsed_seconds;public int updates,connected_sessions,simulated_bodies;public long network_ticks,working_set_bytes;",
+      "            public double elapsed_seconds;public int updates,connected_sessions,simulated_bodies;public long network_ticks,working_set_bytes;\n            public double frame_unscaled_seconds,network_tick_last_realtime_seconds,network_tick_last_unscaled_seconds,network_tick_last_local_seconds,network_tick_gap_max_ms,network_tick_age_ms;\n            public int network_tick_batch_max;"
+    ]
+  ],
+  "full_inverse_exact": true,
+  "original_counter_increment_one_per_same_NGO_callback": true,
+  "paired_clocks_in_callback": [
+    "Unity.realtimeSinceStartupAsDouble",
+    "Unity.unscaledTimeAsDouble",
+    "NetworkManager.LocalTime.Time"
+  ],
+  "gap_max_and_max_batch_per_world_publication": true,
+  "publication_clock_and_counters_existing_fields_unchanged": true,
+  "tick_age_exact_existing_elapsed_minus_last_callback_realtime": true,
+  "no_guard_or_NetworkTimeProvider_rate_physics_FPS_cadences_queue_FIFOs_threshold_deadline_state_changes": true,
+  "no_external_packages_or_cache_files_modified": true,
+  "required_next": "Source review/coherent3build; separate short50 diagnostic with original27Hz/500ms guard unchanged; compare paired rates+tickage+maxgap+batch; not capacity600 or8hPASS",
+  "hypothesis_not_yet_proven": true,
+  "actual_native_or_capacity_PASS": false
+}

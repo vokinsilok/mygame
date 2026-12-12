@@ -1,0 +1,90 @@
+{
+  "status": "STATIC_OVERLAP_PROOF_NOT_RUNTIME_FAIL",
+  "scene": "apps/unity/DevGame/Assets/DevGame/S4/Scenes/ZoneWorld_S4.unity",
+  "truck": {
+    "authoredId": "2bdcf0f3-f5fa-4bf7-ec11-abd0e666e81f",
+    "model": "truck",
+    "pose": {
+      "X": 650.0,
+      "Y": 57.15445,
+      "Z": 850.0,
+      "Yaw": 0.0,
+      "Pitch": 0.0,
+      "Roll": 0.0
+    },
+    "minimumHealth": 72.0,
+    "halfExtents": {
+      "X": 1.648,
+      "Y": 1.3982999,
+      "Z": 4.1
+    },
+    "issueCenterY": 1.2267,
+    "acceptedResponseArrayIndex": 1,
+    "aabb": {
+      "X": [
+        648.352,
+        651.648
+      ],
+      "Y": [
+        56.9828501,
+        59.779449899999996
+      ],
+      "Z": [
+        845.9,
+        854.1
+      ]
+    }
+  },
+  "bicycle": {
+    "authoredId": "4d88ad21-7e85-fdcf-a44a-945b79506bde",
+    "model": "bicycle",
+    "pose": {
+      "X": 650.0,
+      "Y": 57.147842,
+      "Z": 850.0,
+      "Yaw": 0.0,
+      "Pitch": 0.0,
+      "Roll": 0.0
+    },
+    "minimumHealth": 72.0,
+    "halfExtents": {
+      "X": 0.5212,
+      "Y": 0.715715,
+      "Z": 1.17575
+    },
+    "issueCenterY": 0.54996496,
+    "acceptedResponseArrayIndex": 3,
+    "aabb": {
+      "X": [
+        649.4788,
+        650.5212
+      ],
+      "Y": [
+        56.98209195999999,
+        58.41352196
+      ],
+      "Z": [
+        848.82425,
+        851.17575
+      ]
+    }
+  },
+  "overlapLengths": {
+    "X": 1.0424000000000433,
+    "Y": 1.4306718599999968,
+    "Z": 2.3514999999999873
+  },
+  "reserveOrder": [
+    "truck",
+    "bicycle"
+  ],
+  "mechanism": [
+    "ReadS4FoundBatch sorts AuthoredId ordinal",
+    "ReserveS4FoundVehicle queries same Surface PhysicsScene before adding each BoxCollider",
+    "Prior truck reservation is enabled default-layer non-trigger GameObject in Surface; SyncTransforms called",
+    "OverlapBox uses DefaultRaycastLayers and QueryTriggerInteraction.Ignore; no sibling/self exclusion",
+    "Bicycle future box does not yet exist when its check finds prior truck reservation"
+  ],
+  "producerRootCause": "groundIndex increment is executed for Boat before Boat overwrites place to measured-water-triangle; seven ground places wrap on Truck",
+  "runtimeExecutedByAgent": false
+}

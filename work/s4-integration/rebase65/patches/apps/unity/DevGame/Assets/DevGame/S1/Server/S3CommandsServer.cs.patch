@@ -1,0 +1,65 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
+@@ -23,9 +23,11 @@
+             if(records[0]==null){S3Economy.AddTrader(economy,S3MainTrader,"Торговец заставы",now);S3Economy.AddTrader(economy,S3BackupTrader,"Торговец запасного лагеря",now);}
+             var realm=new S3Realm{Economy=economy,Auction=S3Decode<S3AuctionState>(records[1])??S3Auction.Create(serverId),
+                 Society=S3Decode<S3SocietyState>(records[2])??S3SocietyRules.CreateState(worldId),Storage=S3Decode<S3StorageState>(records[3])??S3StorageRules.CreateState(worldId),
+-                Progress=S3Decode<S3ProgressState>(records[4])??new S3ProgressState{ServerId=worldId},Administration=S3Decode<S3AdministrationState>(records[5])??S3Administration.Create(worldId,owner),Spawn=S3Decode<S3SpawnState>(records[6])??S3SpawnRules.CreateState(worldId)};
+-            if(realm.Economy.ServerId!=serverId||realm.Auction.ServerId!=serverId||realm.Society.ServerId!=worldId||realm.Storage.ServerId!=worldId||realm.Progress.ServerId!=worldId||realm.Administration.ServerId!=worldId||realm.Spawn.ServerId!=worldId)throw new InvalidOperationException("S3_WORLD_NAMESPACE");
+-            ApplyS3Settings(realm);economy.Validate();realm.Auction.Validate();S3SocietyRules.Validate(realm.Society);S3StorageRules.Validate(realm.Storage);S3SpawnRules.Validate(realm.Spawn,SpawnSettings(realm,Guid.Empty,null));ValidateS3LiveConfiguration(realm);return realm;
++                Progress=S3Decode<S3ProgressState>(records[4])??new S3ProgressState{ServerId=worldId},Administration=S3Decode<S3AdministrationState>(records[5])??S3Administration.Create(worldId,owner),Spawn=S3Decode<S3SpawnState>(records[6])??S3SpawnRules.CreateState(worldId),
++                Territories=S3Decode<S4TerritoryState>(records[7])??S4TerritoryRules.CreateState(worldId),Vehicles=S3Decode<S4VehicleState>(records[8])??S4VehicleRules.Create(worldId,s4TerritoryRun)};
++            if(S4WorldEnabled){realm.Climate=RestoreS4ClimateDocument(records[10],realm.Administration);realm.Zone=RestoreS4ZoneDocument(records[9],realm.Climate);}
++            if(realm.Economy.ServerId!=serverId||realm.Auction.ServerId!=serverId||realm.Society.ServerId!=worldId||realm.Storage.ServerId!=worldId||realm.Progress.ServerId!=worldId||realm.Administration.ServerId!=worldId||realm.Spawn.ServerId!=worldId||realm.Territories.ServerId!=worldId||realm.Vehicles.ServerId!=worldId)throw new InvalidOperationException("S3_WORLD_NAMESPACE");
++            ApplyS3Settings(realm);economy.Validate();realm.Auction.Validate();S3SocietyRules.Validate(realm.Society);S3StorageRules.Validate(realm.Storage);S3SpawnRules.Validate(realm.Spawn,SpawnSettings(realm,Guid.Empty,null));ValidateS3LiveConfiguration(realm);S4TerritoryRules.Validate(realm.Territories,realm.Society);return realm;
+         }
+         async Task ImportS2TradingStock(bool first,long now)
+         {
+@@ -50,7 +52,7 @@
+         }
+         IEnumerable<Guid> S3AffectedCharacters(Guid actor,JObject request)
+         {
+-            yield return actor;var args=S3Args(request);string action=(string)request["action"];
++            yield return actor;foreach(var id in S4VehicleAffectedCharacters(actor,request))yield return id;var args=S3Args(request);string action=(string)request["action"];
+             foreach(var id in S3ResourceRequiredCharacters(actor,request))yield return id;
+             foreach(var key in new[]{"_recipient","_successor"})if(Guid.TryParse((string)request[key],out var id))yield return id;
+             if(action.StartsWith("auction-",StringComparison.Ordinal)&&Guid.TryParse((string)args["lot"],out var lot))foreach(var id in S3Auction.AffectedCharacters(s3Realm.Auction,lot,actor))yield return id;
+@@ -112,9 +114,9 @@
+             if(trader==S3MainTrader)allowed=Near(actor,new Vector3(0,0,6),3.5f);
+             if(!allowed){var service=realm.Storage.Equipment.SingleOrDefault(e=>e.Id==trader&&e.Kind==S3StorageEquipmentKind.Trader);allowed=service!=null&&HasBunkerService(realm,actor,S3StorageEquipmentKind.Trader)&&Near(actor,new Vector3(service.Position.X,service.Position.Y,service.Position.Z),3);}
+             var group=S3SocietyRules.Membership(realm.Society,work.Actor);var settings=SocietySettings(realm,work.Characters);
+-            return new S3TradeAccess{Allowed=allowed,AccessRevision=realm.Administration.Revision+":"+(group?.Id.ToString()??"")+":"+(group?.Experience??0)+":"+S3ProgressRules.Reputation(realm.Progress,work.Actor,S3ProgressRules.TraderNpcId),
++            return ApplyS4TerritoryTradeAccess(work,trader,new S3TradeAccess{Allowed=allowed,AccessRevision=realm.Administration.Revision+":"+(group?.Id.ToString()??"")+":"+(group?.Experience??0)+":"+S3ProgressRules.Reputation(realm.Progress,work.Actor,S3ProgressRules.TraderNpcId),
+                 GroupId=group?.Id??Guid.Empty,GroupBonusPercent=group==null?0:S3SocietyRules.TradeBonusPercent(group,settings),ReputationBonusPercent=S3ProgressRules.ReputationPriceBonusPercent(realm.Progress,work.Actor,S3ProgressRules.TraderNpcId),SkillBonusPercent=S3ProgressRules.TradeBonusPercent(realm.Progress,actor),
+-                TreasuryFundingEnabled=group?.TreasuryFunding??false,TreasuryFundingAllowed=group!=null,TreasuryBalance=(int)Math.Min(int.MaxValue,group?.TreasuryBalance??0)};
++                TreasuryFundingEnabled=group?.TreasuryFunding??false,TreasuryFundingAllowed=group!=null,TreasuryBalance=(int)Math.Min(int.MaxValue,group?.TreasuryBalance??0)});
+         }
+         void ApplyProgress(S3Work work,S3ProgressProposal proposal)
+         {
+@@ -124,12 +126,18 @@
+         async Task<bool> ApplyS3Command(S3Work work)
+         {
+             var realm=work.Realm;var args=S3Args(work.Request);string action=(string)work.Request["action"];var actor=work.Characters[work.Actor];
++            StageS4TerritoryBoundary(work);
+             if(action=="admin-reveal"){await ApplyS3AnonymousReveal(work,args);return false;}
+             if(action!="spawn-select"&&action!="warning-delivered"&&(actor.Vitals.Life!=S2LifeState.Conscious||actor.Vitals.Sleeping))throw new InvalidOperationException("Персонаж сейчас не может действовать");
+             if(actor.Craft!=null||work.Sessions.Any(s=>s.Character==work.Actor&&(s.SurvivalJob!=null||s.Pending!=null)))throw new InvalidOperationException("Сначала завершите текущее действие");
+             if(actor.CombatUntilUnixSeconds>120)S3StorageRules.RecordCombat(realm.Storage,work.Actor,actor.CombatUntilUnixSeconds-120,StorageSettings(realm,work.Characters).CombatPeriodSeconds);
+             if(S3Auction.RequiresStorageWarningBeforeControl(realm.Auction,work.Actor,work.Now)&&action!="warning-delivered")throw new InvalidOperationException("Сначала дождитесь доставки предупреждения аукциона");
+             ApplyS3Settings(realm);S3Economy.Maintain(realm.Economy,work.Now);
++            if(ApplyS4TerritoryIntent(work,action,args)){foreach(var value in work.Characters.Values)value.Validate();return false;}
++            if(ApplyS4VehicleIntent(work,action,args))return false;
++            if(ApplyS4ZoneClimateOperator(work,action,args))return false;
++            if(action=="admin-corpse-scope-view"){ProjectCorpseScopeAdministration(work,args);return true;}
++            if(action=="admin-corpse-scope-resolve"){await ResolveLegacyCorpseScope(work,args);return false;}
+             var progressAccess=ProgressAccess(realm,work.Actor,work.Characters);var society=SocietySettings(realm,work.Characters);
+             switch(action){
+                 case "auction-money":work.Message=S3Auction.CollectMoney(realm.Auction,work.Characters,work.Actor)>0?"Начисление аукциона переведено в кошелёк":"Кошелёк заполнен или ожидающего начисления нет";break;
+@@ -169,6 +177,7 @@
+                 case "spawn-purchase":ApplyS3ServiceAction(work,"spawn-purchase",args);break;
+                 case "admin-change":case "admin-role":case "admin-money":{
+                     S3AuditEntry entry;
++                    if(action=="admin-change"&&!S4WorldEnabled&&S4ZoneClimateConfiguration.Definitions.Any(d=>d.Key==(string)args["key"]))throw new InvalidOperationException("Настройки Зоны доступны в мире S4");
+                     if(action=="admin-change")entry=S3Administration.Change(realm.Administration,worldId,work.Actor,work.Operation,work.Now,(long?)args["revision"]??-1,(string)args["key"],(decimal?)args["value"]??-1,(string)args["reason"]);
+                     else if(action=="admin-role")entry=S3Administration.AssignRole(realm.Administration,worldId,work.Actor,work.Operation,work.Now,(long?)args["revision"]??-1,Guid.Parse((string)work.Request["_recipient"]),(S3WorldPermission)((int?)args["rights"]??0),(string)args["reason"]);
+                     else entry=S3Administration.CorrectMoney(realm.Administration,worldId,work.Characters,work.Actor,work.Operation,work.Now,(long?)args["revision"]??-1,Guid.Parse((string)work.Request["_recipient"]),(int?)args["balance"]??-1,(string)args["reason"]);

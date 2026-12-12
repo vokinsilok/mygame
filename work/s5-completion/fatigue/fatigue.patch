@@ -1,0 +1,29 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs
+@@ -33,9 +33,13 @@
+             int p=(int)part;float health=.5f+.5f*Math.Max(0,Math.Min(1,Parts[p]/Maximum(part)));byte bit=(byte)(1<<p);
+             if((Fractures&bit)!=0)health*=((StabilizedFractures&bit)!=0?.85f:.6f);return health;
+         }
+-        public float LegMovementMultiplier()=>Math.Min(LimbFunction(S2BodyPart.LeftLeg),LimbFunction(S2BodyPart.RightLeg));
++        // Fatigue uses the existing saved 0..100 scale; ordinary movement is unchanged until 60.
++        // No forced sleep/unconsciousness: rest remains an explicit player action.
++        public float FatigueSeverity()=>Math.Max(0,Math.Min(1,(Fatigue-60f)/40f));
++        public float FatigueRecoveryMultiplier()=>1f-.6f*FatigueSeverity();
++        public float LegMovementMultiplier()=>(1f-.25f*FatigueSeverity())*Math.Min(LimbFunction(S2BodyPart.LeftLeg),LimbFunction(S2BodyPart.RightLeg));
+         // 1 — здоровые руки; большее значение увеличивает качание/отдачу, не урон.
+-        public float ArmStabilityMultiplier()=>1/Math.Min(LimbFunction(S2BodyPart.LeftArm),LimbFunction(S2BodyPart.RightArm));
++        public float ArmStabilityMultiplier()=>(1f+.5f*FatigueSeverity())/Math.Min(LimbFunction(S2BodyPart.LeftArm),LimbFunction(S2BodyPart.RightArm));
+         internal void Evaluate()
+         {
+             if(Life==S2LifeState.Dead)return;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs
+@@ -85,7 +85,7 @@
+                 float drowning=0;if(env.Submerged){drowning=Math.Max(0,dt-v.OxygenSeconds);v.OxygenSeconds=Math.Max(0,v.OxygenSeconds-dt);}else v.OxygenSeconds=Math.Min(S2Catalog.OxygenCapacitySeconds,v.OxygenSeconds+dt*10);
+                 v.Parts[(int)S2BodyPart.Chest]=Math.Max(0,v.Parts[(int)S2BodyPart.Chest]-drowning*S2Catalog.DrowningChestHpPerSecond);
+                 v.Hunger=Math.Max(0,v.Hunger-dt*load/60);v.Thirst=Math.Max(0,v.Thirst-dt*load*(v.Diseases.HasFlag(S2Disease.FoodPoisoning)?3:1.5f)/60);v.Fatigue=Math.Max(0,Math.Min(100,v.Fatigue+dt*(v.Sleeping?-15:1)/60));
+-                if(env.Sprinting&&v.Life==S2LifeState.Conscious){v.Stamina=Math.Max(0,v.Stamina-15*dt);v.RestSeconds=0;}else{float eligible=Math.Max(0,dt-Math.Max(0,2-v.RestSeconds));v.RestSeconds=Math.Min(2,v.RestSeconds+dt);v.Stamina=Math.Min(n.StaminaMaximum,v.Stamina+12*eligible*(1+env.ArtifactStaminaRecovery));}
++                if(env.Sprinting&&v.Life==S2LifeState.Conscious){v.Stamina=Math.Max(0,v.Stamina-15*dt);v.RestSeconds=0;}else{float eligible=Math.Max(0,dt-Math.Max(0,2-v.RestSeconds));v.RestSeconds=Math.Min(2,v.RestSeconds+dt);v.Stamina=Math.Min(n.StaminaMaximum,v.Stamina+12*eligible*(1+env.ArtifactStaminaRecovery)*v.FatigueRecoveryMultiplier());}
+                 float bleed=v.Bleeding.Sum(b=>b==2?60:b==1?20:0);v.BloodMl=Math.Max(0,v.BloodMl-bleed*dt/60*(1-env.ArtifactBleedingReduction));
+                 // Стартовый климатический профиль: внешний холод/жара тянут температуру постепенно.
+                 v.Wetness=Math.Max(0,Math.Min(100,v.Wetness+dt*(env.Swimming?10:env.Raining?1:-.1f)));

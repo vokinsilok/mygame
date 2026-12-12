@@ -1,0 +1,29 @@
+{
+  "status": "STAGED_NOT_COMPILED_OR_ACTIVE_OR_GAME_PASS",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Controls.cs",
+      "beforeSha256": "7f6a027f9c43d42226b36d2a9ed5c4b3084f3bffe21e3177ff81640c0377527c",
+      "proposedSha256": "585f7e0cc34423cac330099bbaa8ed750877128495fde194835b0111f28bf4df"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "beforeSha256": "eb193eb692fef2cb327d956705d6d92633482e556cc7b7b5b14f64c5fd2c5584",
+      "proposedSha256": "41bda90aed74ff2b6945b81b44af2afaa21569f941d4f1f0e463439923719139"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "beforeSha256": "62ddad6abd2917198151cfec66d0dbe1acbed1609c61fe80dca539869c8fb0b5",
+      "proposedSha256": "b92de26871d9bef3bb260a42c1aa15f25b79e1fa269912cd529996683b4ec9f7"
+    }
+  ],
+  "reason": "real OpenBolt applied and persisted; test waited for absent fault-trace collector",
+  "verificationMode": "explicit owner_nv_commit opt-in, fresh before/after operation/result, expected outcome and exact shot delta; does not claim server stdout ACK trace or lost ACK proof",
+  "existingTraceModeUnchanged": true,
+  "secondaryUI": "generic bolt control label and persistent open-bolt HUD for K1",
+  "remaining": [
+    "integrate with coherent83",
+    "actual Editor/native compile",
+    "resume saved open K1, reject fire while open, close/verify persistence"
+  ]
+}

@@ -1,0 +1,20 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldResourcesServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldResourcesServer.cs
+@@ -37,8 +37,15 @@
+             if(Vector3.Distance(s.Player.transform.position,d.Position)>2.5f||!S4Content.CollisionReady(S4InterestIndex.Surface,d.Position,2)||
+                 !S4WorldResourceMarker.Present(d.Anchor,s4Resources.Signature,d.Position))throw new InvalidOperationException("Подойдите к видимому источнику");
+             var eye=s.Player.Avatar.ServerEyePosition;var target=d.Position+Vector3.up*.5f;
+-            if(S4PhysicsQuery.Linecast(S4PhysicsScene(S4InterestIndex.Surface),eye,target,out var hit,Physics.DefaultRaycastLayers)&&
+-                hit.collider.GetComponentInParent<S1Player>()!=s.Player&&Vector3.Distance(hit.point,target)>.25f)throw new InvalidOperationException("Между персонажем и источником препятствие");
++            var delta=target-eye;
++            if(delta.sqrMagnitude>1e-10f)
++                foreach(var hit in S4PhysicsQuery.RaycastAll(S4PhysicsScene(S4InterestIndex.Surface),eye,delta.normalized,delta.magnitude,Physics.DefaultRaycastLayers))
++                {
++                    if(hit.collider.GetComponentInParent<S1Player>()==s.Player)continue;
++                    if(d.Water&&S4WorldResourceMarker.OwnsObstacle(d.Anchor,s4Resources.Signature,d.Position,hit.collider))continue;
++                    // Проверяется весь отрезок: насос не скрывает стену или другого игрока за ним.
++                    throw new InvalidOperationException("Между персонажем и источником препятствие");
++                }
+         }
+         bool S4ResourceHoldValid(Session s,S4ResourceHold h,bool holding)
+         {

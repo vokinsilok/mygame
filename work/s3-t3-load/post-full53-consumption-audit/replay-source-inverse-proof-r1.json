@@ -1,0 +1,24 @@
+{
+  "before": "de2ab18a769fb0fcfbad3f5aeae9488787a9a930667967ccc0627825454f504c",
+  "after": "660c883cb843d89e2b0639911f9e86284f882cd541783205a08eb36e294f7f67",
+  "full_inverse_exact": true,
+  "whole64hex_substitutions_only": true,
+  "replacements": {
+    "retake-capture-7c5a4e6e28c24bd3a7a05eb6074d0ab8": "retake-capture-cc581f9f19534aab8c72122d0aba5df8",
+    "retake-capture-162b3dfd373e4c03999cd3685f6a0699": "retake-capture-190dcbfb828e479284e2d671a432d749",
+    "e2de61ce275a5602c0ebf03e386bfb395aebf3577ba0f9daf70a10ec7cc5a732": "f4cf4d3fa99b64bcdf2abaa29510c3ac39391c7f756c7695c5571a442cda3f2c",
+    "161df0b626466f71ba7248e1508abb7e5fd0213b51bef9dcc7c750b5147b2f67": "bb8b6f0c28deb2659cc9bf784facd24bbe9d516308d66f5f83a0629cb9e5db60",
+    "t3-load-meshy-r1-20261107-235331-5d6d7d50": "t3-load-meshy-r1-20261108-005245-d7a4457b",
+    "196352f9bd7d7e6a4cebed5f544fb2e5b6673b61f4d9b80c4e61ccd757c90531": "2c33a471f1a70746a04e20ca7091182312a0cec5fca82674416f939956bb853f",
+    "foreach(var ack in acks.Properties().OrderBy(p=>(int)p.Value[\"Template\"]==10?0:1))": "for(int cycle=0;cycle<2;cycle++)foreach(var ack in acks.Properties().Where(p=>(int)p.Value[\"confirmedUseCount\"]>cycle).OrderBy(p=>(int)p.Value[\"Template\"]==10?0:1))",
+    "Need(t is 9 or 10&&(int)v[\"confirmedUseCount\"]==1,\"ONE_CONFIRMED_FOOD_OR_WATER\");": "int count=(int)v[\"confirmedUseCount\"];Need((t is 9 or 10)&&count>=1&&count<=2&&(t!=9||count==1),\"BOUNDED_CONFIRMED_FOOD_OR_WATER\");",
+    "(t==9?1:0)&&(int)v[\"expected_water_ml\"]==(t==10?250:0)": "(t==9?count:0)&&(int)v[\"expected_water_ml\"]==(t==10?250*count:0)",
+    "item.WaterMl==(int)v[\"first_preWaterMl\"]&&item.WaterMl>=250": "(cycle!=0||item.WaterMl==(int)v[\"first_preWaterMl\"])&&item.WaterMl>=250",
+    "food==1&&water==1250&&uses==6&&handsOnly==0&&depletedWater==5": "food==23&&water==8250&&uses==56&&handsOnly==0&&depletedWater==10",
+    "ROOT52_FAILED_FULL30": "ROOT53_FAILED_FULL50",
+    "2154": "2121",
+    "food1 water1250ml uses6": "food23 water8250ml uses56",
+    "// В этом actual52 нет дополнительного settled Hands: replay только шесть подтверждённых Uses; все13 fields затем сравниваются.": "// Actual53: два bounded nourish цикла Water→Food; aggregateACK max2, все13 fields сравниваются без исключений."
+  },
+  "initial_bounded_cycle_replay_must_match_all13_fields_no_pass_yet": true
+}

@@ -1,0 +1,1024 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var preview=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();var records=new System.Collections.Generic.List<object>();var policy=UnityEngine.QualitySettings.skinWeights;\ntry{foreach(var pair in new[]{new{name=\"before\",path=DevGame.VisualSlice.EditorTools.OwnerKolyaRigValidation.Root+\"/OwnerKolyaRigV1.prefab\"},new{name=\"after\",path=DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Root+\"/OwnerKolyaCalibration.prefab\"}}){\n var root=UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(pair.path));UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root,preview);\n try{var a=root.GetComponentInChildren<UnityEngine.Animator>();var skin=root.GetComponentInChildren<UnityEngine.SkinnedMeshRenderer>();var handler=new UnityEngine.HumanPoseHandler(a.avatar,a.transform);\n try{\n  System.Func<UnityEngine.Vector3[]> vertices=()=>{var mesh=new UnityEngine.Mesh();try{skin.BakeMesh(mesh);return mesh.vertices.Select(skin.transform.TransformPoint).ToArray();}finally{UnityEngine.Object.DestroyImmediate(mesh);}};\n  var importer=(UnityEditor.ModelImporter)UnityEditor.AssetImporter.GetAtPath(pair.name==\"before\"?DevGame.VisualSlice.EditorTools.OwnerKolyaRigValidation.Model:DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Model);\n  var tool=typeof(UnityEditor.Editor).Assembly.GetType(\"UnityEditor.AvatarSetupTool\");var flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;\n  var lp=a.transform.localPosition;var lr=a.transform.localRotation;var ls=a.transform.localScale;\n  tool.GetMethod(\"TransferDescriptionToPose\",flags,null,new[]{typeof(UnityEditor.SerializedObject),typeof(UnityEngine.Transform)},null).Invoke(null,new object[]{new UnityEditor.SerializedObject(importer),a.transform});a.transform.localPosition=lp;a.transform.localRotation=lr;a.transform.localScale=ls;\n  UnityEngine.QualitySettings.skinWeights=UnityEngine.SkinWeights.FourBones;var before=vertices();var p=new UnityEngine.HumanPose();handler.GetHumanPose(ref p);var hp=(float[])p.muscles.Clone();\n  handler.SetHumanPose(ref p);var after=vertices();var delta=after.Select((v,i)=>UnityEngine.Vector3.Distance(v,before[i])).ToArray();\n  records.Add(new{pair.name,policy=UnityEngine.QualitySettings.skinWeights.ToString(),a.avatar.isValid,a.avatar.isHuman,max=delta.Max(),rms=System.Math.Sqrt(delta.Select(d=>(double)d*d).Average()),maxVertex=System.Array.IndexOf(delta,delta.Max()),height=before.Max(v=>v.y)-before.Min(v=>v.y),sole=before.Min(v=>v.y),muscles=UnityEngine.HumanTrait.MuscleName.Select((n,i)=>new{name=n,index=i,value=hp[i]}).ToArray(),outside=UnityEngine.HumanTrait.MuscleName.Select((n,i)=>new{name=n,index=i,value=hp[i]}).Where(m=>System.Math.Abs(m.value)>1.0001f).ToArray()});\n }finally{handler.Dispose();}}\n finally{UnityEngine.Object.DestroyImmediate(root);}\n}}finally{UnityEngine.QualitySettings.skinWeights=policy;UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);}\nSystem.IO.File.WriteAllText(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Output+\"/reference-roundtrip.json\",Newtonsoft.Json.JsonConvert.SerializeObject(records,Newtonsoft.Json.Formatting.Indented));return records;\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "name": "before",
+          "policy": "FourBones",
+          "isValid": true,
+          "isHuman": true,
+          "max": 0.05011114,
+          "rms": 0.007912463652881173,
+          "maxVertex": 20632,
+          "height": 1.84881759,
+          "sole": -1.930166e-7,
+          "muscles": [
+            {
+              "name": "Spine Front-Back",
+              "index": 0,
+              "value": -7.633333e-15
+            },
+            {
+              "name": "Spine Left-Right",
+              "index": 1,
+              "value": -7.12444155e-14
+            },
+            {
+              "name": "Spine Twist Left-Right",
+              "index": 2,
+              "value": 1.98784657e-16
+            },
+            {
+              "name": "Chest Front-Back",
+              "index": 3,
+              "value": -1.65388848e-13
+            },
+            {
+              "name": "Chest Left-Right",
+              "index": 4,
+              "value": 6.361109e-16
+            },
+            {
+              "name": "Chest Twist Left-Right",
+              "index": 5,
+              "value": -2.03555485e-14
+            },
+            {
+              "name": "UpperChest Front-Back",
+              "index": 6,
+              "value": -1.105561e-12
+            },
+            {
+              "name": "UpperChest Left-Right",
+              "index": 7,
+              "value": -1.3027551e-12
+            },
+            {
+              "name": "UpperChest Twist Left-Right",
+              "index": 8,
+              "value": -2.54444356e-15
+            },
+            {
+              "name": "Neck Nod Down-Up",
+              "index": 9,
+              "value": -9.656168e-12
+            },
+            {
+              "name": "Neck Tilt Left-Right",
+              "index": 10,
+              "value": 1.38417728e-12
+            },
+            {
+              "name": "Neck Turn Left-Right",
+              "index": 11,
+              "value": 1.62844388e-13
+            },
+            {
+              "name": "Head Nod Down-Up",
+              "index": 12,
+              "value": 4.26911377e-8
+            },
+            {
+              "name": "Head Tilt Left-Right",
+              "index": 13,
+              "value": -2.88788272e-7
+            },
+            {
+              "name": "Head Turn Left-Right",
+              "index": 14,
+              "value": -3.08149851e-7
+            },
+            {
+              "name": "Left Eye Down-Up",
+              "index": 15,
+              "value": 0
+            },
+            {
+              "name": "Left Eye In-Out",
+              "index": 16,
+              "value": 0
+            },
+            {
+              "name": "Right Eye Down-Up",
+              "index": 17,
+              "value": 0
+            },
+            {
+              "name": "Right Eye In-Out",
+              "index": 18,
+              "value": 0
+            },
+            {
+              "name": "Jaw Close",
+              "index": 19,
+              "value": 0
+            },
+            {
+              "name": "Jaw Left-Right",
+              "index": 20,
+              "value": 0
+            },
+            {
+              "name": "Left Upper Leg Front-Back",
+              "index": 21,
+              "value": 0.5762388
+            },
+            {
+              "name": "Left Upper Leg In-Out",
+              "index": 22,
+              "value": 0.03170915
+            },
+            {
+              "name": "Left Upper Leg Twist In-Out",
+              "index": 23,
+              "value": -0.6772957
+            },
+            {
+              "name": "Left Lower Leg Stretch",
+              "index": 24,
+              "value": 1.01298451
+            },
+            {
+              "name": "Left Lower Leg Twist In-Out",
+              "index": 25,
+              "value": 0.479521245
+            },
+            {
+              "name": "Left Foot Up-Down",
+              "index": 26,
+              "value": -0.0132946726
+            },
+            {
+              "name": "Left Foot Twist In-Out",
+              "index": 27,
+              "value": 0.0224215426
+            },
+            {
+              "name": "Left Toes Up-Down",
+              "index": 28,
+              "value": -6.830187e-8
+            },
+            {
+              "name": "Right Upper Leg Front-Back",
+              "index": 29,
+              "value": 0.5763145
+            },
+            {
+              "name": "Right Upper Leg In-Out",
+              "index": 30,
+              "value": 0.03169267
+            },
+            {
+              "name": "Right Upper Leg Twist In-Out",
+              "index": 31,
+              "value": -0.6762996
+            },
+            {
+              "name": "Right Lower Leg Stretch",
+              "index": 32,
+              "value": 1.013102
+            },
+            {
+              "name": "Right Lower Leg Twist In-Out",
+              "index": 33,
+              "value": 0.4787375
+            },
+            {
+              "name": "Right Foot Up-Down",
+              "index": 34,
+              "value": -0.0132274367
+            },
+            {
+              "name": "Right Foot Twist In-Out",
+              "index": 35,
+              "value": 0.02236725
+            },
+            {
+              "name": "Right Toes Up-Down",
+              "index": 36,
+              "value": 0
+            },
+            {
+              "name": "Left Shoulder Down-Up",
+              "index": 37,
+              "value": -1.13836457e-7
+            },
+            {
+              "name": "Left Shoulder Front-Back",
+              "index": 38,
+              "value": 3.39259e-15
+            },
+            {
+              "name": "Left Arm Down-Up",
+              "index": 39,
+              "value": 0.399206
+            },
+            {
+              "name": "Left Arm Front-Back",
+              "index": 40,
+              "value": 0.304070354
+            },
+            {
+              "name": "Left Arm Twist In-Out",
+              "index": 41,
+              "value": 0.0610772148
+            },
+            {
+              "name": "Left Forearm Stretch",
+              "index": 42,
+              "value": 0.9969805
+            },
+            {
+              "name": "Left Forearm Twist In-Out",
+              "index": 43,
+              "value": -0.05601433
+            },
+            {
+              "name": "Left Hand Down-Up",
+              "index": 44,
+              "value": 0.00214702566
+            },
+            {
+              "name": "Left Hand In-Out",
+              "index": 45,
+              "value": 0.0003937989
+            },
+            {
+              "name": "Right Shoulder Down-Up",
+              "index": 46,
+              "value": 1.13836471e-7
+            },
+            {
+              "name": "Right Shoulder Front-Back",
+              "index": 47,
+              "value": -6.78518156e-15
+            },
+            {
+              "name": "Right Arm Down-Up",
+              "index": 48,
+              "value": 0.399194062
+            },
+            {
+              "name": "Right Arm Front-Back",
+              "index": 49,
+              "value": 0.304068476
+            },
+            {
+              "name": "Right Arm Twist In-Out",
+              "index": 50,
+              "value": 0.0608967729
+            },
+            {
+              "name": "Right Forearm Stretch",
+              "index": 51,
+              "value": 0.9969958
+            },
+            {
+              "name": "Right Forearm Twist In-Out",
+              "index": 52,
+              "value": -0.0558086447
+            },
+            {
+              "name": "Right Hand Down-Up",
+              "index": 53,
+              "value": 0.002134734
+            },
+            {
+              "name": "Right Hand In-Out",
+              "index": 54,
+              "value": 0.000390288042
+            },
+            {
+              "name": "Left Thumb 1 Stretched",
+              "index": 55,
+              "value": -0.5449047
+            },
+            {
+              "name": "Left Thumb Spread",
+              "index": 56,
+              "value": 0.397763848
+            },
+            {
+              "name": "Left Thumb 2 Stretched",
+              "index": 57,
+              "value": 0.6422733
+            },
+            {
+              "name": "Left Thumb 3 Stretched",
+              "index": 58,
+              "value": 0.6422733
+            },
+            {
+              "name": "Left Index 1 Stretched",
+              "index": 59,
+              "value": 0.669183731
+            },
+            {
+              "name": "Left Index Spread",
+              "index": 60,
+              "value": -0.376514435
+            },
+            {
+              "name": "Left Index 2 Stretched",
+              "index": 61,
+              "value": 0.806517959
+            },
+            {
+              "name": "Left Index 3 Stretched",
+              "index": 62,
+              "value": 0.806517839
+            },
+            {
+              "name": "Left Middle 1 Stretched",
+              "index": 63,
+              "value": 0.665322244
+            },
+            {
+              "name": "Left Middle Spread",
+              "index": 64,
+              "value": -0.43583113
+            },
+            {
+              "name": "Left Middle 2 Stretched",
+              "index": 65,
+              "value": 0.79987067
+            },
+            {
+              "name": "Left Middle 3 Stretched",
+              "index": 66,
+              "value": 0.7998706
+            },
+            {
+              "name": "Left Ring 1 Stretched",
+              "index": 67,
+              "value": 0.6596039
+            },
+            {
+              "name": "Left Ring Spread",
+              "index": 68,
+              "value": -0.7722703
+            },
+            {
+              "name": "Left Ring 2 Stretched",
+              "index": 69,
+              "value": 0.7964166
+            },
+            {
+              "name": "Left Ring 3 Stretched",
+              "index": 70,
+              "value": 0.796416938
+            },
+            {
+              "name": "Left Little 1 Stretched",
+              "index": 71,
+              "value": 0.6426018
+            },
+            {
+              "name": "Left Little Spread",
+              "index": 72,
+              "value": -0.55592984
+            },
+            {
+              "name": "Left Little 2 Stretched",
+              "index": 73,
+              "value": 0.801742
+            },
+            {
+              "name": "Left Little 3 Stretched",
+              "index": 74,
+              "value": 0.8017419
+            },
+            {
+              "name": "Right Thumb 1 Stretched",
+              "index": 75,
+              "value": -0.5449907
+            },
+            {
+              "name": "Right Thumb Spread",
+              "index": 76,
+              "value": 0.395523846
+            },
+            {
+              "name": "Right Thumb 2 Stretched",
+              "index": 77,
+              "value": 0.642962
+            },
+            {
+              "name": "Right Thumb 3 Stretched",
+              "index": 78,
+              "value": 0.6429623
+            },
+            {
+              "name": "Right Index 1 Stretched",
+              "index": 79,
+              "value": 0.6691532
+            },
+            {
+              "name": "Right Index Spread",
+              "index": 80,
+              "value": -0.3814585
+            },
+            {
+              "name": "Right Index 2 Stretched",
+              "index": 81,
+              "value": 0.808031559
+            },
+            {
+              "name": "Right Index 3 Stretched",
+              "index": 82,
+              "value": 0.8080313
+            },
+            {
+              "name": "Right Middle 1 Stretched",
+              "index": 83,
+              "value": 0.6654474
+            },
+            {
+              "name": "Right Middle Spread",
+              "index": 84,
+              "value": -0.438426226
+            },
+            {
+              "name": "Right Middle 2 Stretched",
+              "index": 85,
+              "value": 0.800117552
+            },
+            {
+              "name": "Right Middle 3 Stretched",
+              "index": 86,
+              "value": 0.800117552
+            },
+            {
+              "name": "Right Ring 1 Stretched",
+              "index": 87,
+              "value": 0.662042558
+            },
+            {
+              "name": "Right Ring Spread",
+              "index": 88,
+              "value": -0.7419436
+            },
+            {
+              "name": "Right Ring 2 Stretched",
+              "index": 89,
+              "value": 0.800319135
+            },
+            {
+              "name": "Right Ring 3 Stretched",
+              "index": 90,
+              "value": 0.800319135
+            },
+            {
+              "name": "Right Little 1 Stretched",
+              "index": 91,
+              "value": 0.6429069
+            },
+            {
+              "name": "Right Little Spread",
+              "index": 92,
+              "value": -0.5553375
+            },
+            {
+              "name": "Right Little 2 Stretched",
+              "index": 93,
+              "value": 0.802197337
+            },
+            {
+              "name": "Right Little 3 Stretched",
+              "index": 94,
+              "value": 0.802197337
+            }
+          ],
+          "outside": [
+            {
+              "name": "Left Lower Leg Stretch",
+              "index": 24,
+              "value": 1.01298451
+            },
+            {
+              "name": "Right Lower Leg Stretch",
+              "index": 32,
+              "value": 1.013102
+            }
+          ]
+        },
+        {
+          "name": "after",
+          "policy": "FourBones",
+          "isValid": true,
+          "isHuman": true,
+          "max": 0.05011151,
+          "rms": 0.007928690309631562,
+          "maxVertex": 20632,
+          "height": 1.84881759,
+          "sole": -1.930166e-7,
+          "muscles": [
+            {
+              "name": "Spine Front-Back",
+              "index": 0,
+              "value": 1.01777793e-14
+            },
+            {
+              "name": "Spine Left-Right",
+              "index": 1,
+              "value": 3.05333219e-14
+            },
+            {
+              "name": "Spine Twist Left-Right",
+              "index": 2,
+              "value": -7.951386e-17
+            },
+            {
+              "name": "Chest Front-Back",
+              "index": 3,
+              "value": -4.07111e-14
+            },
+            {
+              "name": "Chest Left-Right",
+              "index": 4,
+              "value": 0
+            },
+            {
+              "name": "Chest Twist Left-Right",
+              "index": 5,
+              "value": 0
+            },
+            {
+              "name": "UpperChest Front-Back",
+              "index": 6,
+              "value": -6.10666628e-13
+            },
+            {
+              "name": "UpperChest Left-Right",
+              "index": 7,
+              "value": -6.514571e-13
+            },
+            {
+              "name": "UpperChest Twist Left-Right",
+              "index": 8,
+              "value": 3.94388739e-14
+            },
+            {
+              "name": "Neck Nod Down-Up",
+              "index": 9,
+              "value": -9.200711e-12
+            },
+            {
+              "name": "Neck Tilt Left-Right",
+              "index": 10,
+              "value": 6.92088639e-13
+            },
+            {
+              "name": "Neck Turn Left-Right",
+              "index": 11,
+              "value": 1.62844388e-13
+            },
+            {
+              "name": "Head Nod Down-Up",
+              "index": 12,
+              "value": 1.28068052e-7
+            },
+            {
+              "name": "Head Tilt Left-Right",
+              "index": 13,
+              "value": 3.56921248e-8
+            },
+            {
+              "name": "Head Turn Left-Right",
+              "index": 14,
+              "value": -3.22402315e-7
+            },
+            {
+              "name": "Left Eye Down-Up",
+              "index": 15,
+              "value": 0
+            },
+            {
+              "name": "Left Eye In-Out",
+              "index": 16,
+              "value": 0
+            },
+            {
+              "name": "Right Eye Down-Up",
+              "index": 17,
+              "value": 0
+            },
+            {
+              "name": "Right Eye In-Out",
+              "index": 18,
+              "value": 0
+            },
+            {
+              "name": "Jaw Close",
+              "index": 19,
+              "value": 0
+            },
+            {
+              "name": "Jaw Left-Right",
+              "index": 20,
+              "value": 0
+            },
+            {
+              "name": "Left Upper Leg Front-Back",
+              "index": 21,
+              "value": 0.576238453
+            },
+            {
+              "name": "Left Upper Leg In-Out",
+              "index": 22,
+              "value": 0.03170914
+            },
+            {
+              "name": "Left Upper Leg Twist In-Out",
+              "index": 23,
+              "value": -0.677295744
+            },
+            {
+              "name": "Left Lower Leg Stretch",
+              "index": 24,
+              "value": 1.01298451
+            },
+            {
+              "name": "Left Lower Leg Twist In-Out",
+              "index": 25,
+              "value": 0.479521245
+            },
+            {
+              "name": "Left Foot Up-Down",
+              "index": 26,
+              "value": -0.0132945227
+            },
+            {
+              "name": "Left Foot Twist In-Out",
+              "index": 27,
+              "value": 0.0224216077
+            },
+            {
+              "name": "Left Toes Up-Down",
+              "index": 28,
+              "value": -5.088886e-16
+            },
+            {
+              "name": "Right Upper Leg Front-Back",
+              "index": 29,
+              "value": 0.576314151
+            },
+            {
+              "name": "Right Upper Leg In-Out",
+              "index": 30,
+              "value": 0.0316928178
+            },
+            {
+              "name": "Right Upper Leg Twist In-Out",
+              "index": 31,
+              "value": -0.6763005
+            },
+            {
+              "name": "Right Lower Leg Stretch",
+              "index": 32,
+              "value": 1.01310158
+            },
+            {
+              "name": "Right Lower Leg Twist In-Out",
+              "index": 33,
+              "value": 0.478738219
+            },
+            {
+              "name": "Right Foot Up-Down",
+              "index": 34,
+              "value": -0.0132277478
+            },
+            {
+              "name": "Right Foot Twist In-Out",
+              "index": 35,
+              "value": 0.0223662853
+            },
+            {
+              "name": "Right Toes Up-Down",
+              "index": 36,
+              "value": -3.415095e-8
+            },
+            {
+              "name": "Left Shoulder Down-Up",
+              "index": 37,
+              "value": 5.69182426e-8
+            },
+            {
+              "name": "Left Shoulder Front-Back",
+              "index": 38,
+              "value": -1.13836485e-7
+            },
+            {
+              "name": "Left Arm Down-Up",
+              "index": 39,
+              "value": 0.399205923
+            },
+            {
+              "name": "Left Arm Front-Back",
+              "index": 40,
+              "value": 0.304070473
+            },
+            {
+              "name": "Left Arm Twist In-Out",
+              "index": 41,
+              "value": 0.0610779226
+            },
+            {
+              "name": "Left Forearm Stretch",
+              "index": 42,
+              "value": 0.996980548
+            },
+            {
+              "name": "Left Forearm Twist In-Out",
+              "index": 43,
+              "value": -0.0560151674
+            },
+            {
+              "name": "Left Hand Down-Up",
+              "index": 44,
+              "value": 0.00214695837
+            },
+            {
+              "name": "Left Hand In-Out",
+              "index": 45,
+              "value": 0.000393596449
+            },
+            {
+              "name": "Right Shoulder Down-Up",
+              "index": 46,
+              "value": 1.13836485e-7
+            },
+            {
+              "name": "Right Shoulder Front-Back",
+              "index": 47,
+              "value": -0.00000182138376
+            },
+            {
+              "name": "Right Arm Down-Up",
+              "index": 48,
+              "value": 0.3991939
+            },
+            {
+              "name": "Right Arm Front-Back",
+              "index": 49,
+              "value": 0.304068834
+            },
+            {
+              "name": "Right Arm Twist In-Out",
+              "index": 50,
+              "value": 0.0608970448
+            },
+            {
+              "name": "Right Forearm Stretch",
+              "index": 51,
+              "value": 0.9969959
+            },
+            {
+              "name": "Right Forearm Twist In-Out",
+              "index": 52,
+              "value": -0.05580864
+            },
+            {
+              "name": "Right Hand Down-Up",
+              "index": 53,
+              "value": 0.002134938
+            },
+            {
+              "name": "Right Hand In-Out",
+              "index": 54,
+              "value": 0.000389815134
+            },
+            {
+              "name": "Left Thumb 1 Stretched",
+              "index": 55,
+              "value": -0.5449049
+            },
+            {
+              "name": "Left Thumb Spread",
+              "index": 56,
+              "value": 0.397764057
+            },
+            {
+              "name": "Left Thumb 2 Stretched",
+              "index": 57,
+              "value": 0.642273366
+            },
+            {
+              "name": "Left Thumb 3 Stretched",
+              "index": 58,
+              "value": 0.642273247
+            },
+            {
+              "name": "Left Index 1 Stretched",
+              "index": 59,
+              "value": 0.6691836
+            },
+            {
+              "name": "Left Index Spread",
+              "index": 60,
+              "value": -0.376514435
+            },
+            {
+              "name": "Left Index 2 Stretched",
+              "index": 61,
+              "value": 0.8065179
+            },
+            {
+              "name": "Left Index 3 Stretched",
+              "index": 62,
+              "value": 0.8065181
+            },
+            {
+              "name": "Left Middle 1 Stretched",
+              "index": 63,
+              "value": 0.6653223
+            },
+            {
+              "name": "Left Middle Spread",
+              "index": 64,
+              "value": -0.43583113
+            },
+            {
+              "name": "Left Middle 2 Stretched",
+              "index": 65,
+              "value": 0.799870968
+            },
+            {
+              "name": "Left Middle 3 Stretched",
+              "index": 66,
+              "value": 0.79987067
+            },
+            {
+              "name": "Left Ring 1 Stretched",
+              "index": 67,
+              "value": 0.6596038
+            },
+            {
+              "name": "Left Ring Spread",
+              "index": 68,
+              "value": -0.77227
+            },
+            {
+              "name": "Left Ring 2 Stretched",
+              "index": 69,
+              "value": 0.79641664
+            },
+            {
+              "name": "Left Ring 3 Stretched",
+              "index": 70,
+              "value": 0.79641664
+            },
+            {
+              "name": "Left Little 1 Stretched",
+              "index": 71,
+              "value": 0.6426019
+            },
+            {
+              "name": "Left Little Spread",
+              "index": 72,
+              "value": -0.555929542
+            },
+            {
+              "name": "Left Little 2 Stretched",
+              "index": 73,
+              "value": 0.8017419
+            },
+            {
+              "name": "Left Little 3 Stretched",
+              "index": 74,
+              "value": 0.8017421
+            },
+            {
+              "name": "Right Thumb 1 Stretched",
+              "index": 75,
+              "value": -0.5449903
+            },
+            {
+              "name": "Right Thumb Spread",
+              "index": 76,
+              "value": 0.3955243
+            },
+            {
+              "name": "Right Thumb 2 Stretched",
+              "index": 77,
+              "value": 0.642962
+            },
+            {
+              "name": "Right Thumb 3 Stretched",
+              "index": 78,
+              "value": 0.6429619
+            },
+            {
+              "name": "Right Index 1 Stretched",
+              "index": 79,
+              "value": 0.669153154
+            },
+            {
+              "name": "Right Index Spread",
+              "index": 80,
+              "value": -0.381458431
+            },
+            {
+              "name": "Right Index 2 Stretched",
+              "index": 81,
+              "value": 0.8080313
+            },
+            {
+              "name": "Right Index 3 Stretched",
+              "index": 82,
+              "value": 0.808031142
+            },
+            {
+              "name": "Right Middle 1 Stretched",
+              "index": 83,
+              "value": 0.6654474
+            },
+            {
+              "name": "Right Middle Spread",
+              "index": 84,
+              "value": -0.43842876
+            },
+            {
+              "name": "Right Middle 2 Stretched",
+              "index": 85,
+              "value": 0.800117552
+            },
+            {
+              "name": "Right Middle 3 Stretched",
+              "index": 86,
+              "value": 0.800117433
+            },
+            {
+              "name": "Right Ring 1 Stretched",
+              "index": 87,
+              "value": 0.6620425
+            },
+            {
+              "name": "Right Ring Spread",
+              "index": 88,
+              "value": -0.7419432
+            },
+            {
+              "name": "Right Ring 2 Stretched",
+              "index": 89,
+              "value": 0.8003197
+            },
+            {
+              "name": "Right Ring 3 Stretched",
+              "index": 90,
+              "value": 0.800319552
+            },
+            {
+              "name": "Right Little 1 Stretched",
+              "index": 91,
+              "value": 0.6429069
+            },
+            {
+              "name": "Right Little Spread",
+              "index": 92,
+              "value": -0.5553377
+            },
+            {
+              "name": "Right Little 2 Stretched",
+              "index": 93,
+              "value": 0.8021979
+            },
+            {
+              "name": "Right Little 3 Stretched",
+              "index": 94,
+              "value": 0.8021973
+            }
+          ],
+          "outside": [
+            {
+              "name": "Left Lower Leg Stretch",
+              "index": 24,
+              "value": 1.01298451
+            },
+            {
+              "name": "Right Lower Leg Stretch",
+              "index": 32,
+              "value": 1.01310158
+            }
+          ]
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

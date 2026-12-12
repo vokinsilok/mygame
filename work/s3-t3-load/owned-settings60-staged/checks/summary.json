@@ -1,0 +1,50 @@
+{
+  "status": "OFFLINE_SOURCE441_EQUIVALENT_NOT_UNITY_CAPACITY_PASS",
+  "report": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/owned-settings60-staged/checks/equivalence-and-benchmark-r1.json",
+    "sha256": "86bea56442efaf3b32a957a97a0332678db790f14f7a009469aef23478ed7cce"
+  },
+  "benchmarks": [
+    {
+      "kind": "society",
+      "iterations": 300,
+      "old_ms_median": 14.5042,
+      "owned_ms_median": 4.342700000000001,
+      "speedup": 3.3399037465171433,
+      "old_alloc_bytes": 6097112.0,
+      "owned_alloc_bytes": 1697912.0,
+      "allocation_reduction_percent": 72.15219271025364
+    },
+    {
+      "kind": "storage",
+      "iterations": 300,
+      "old_ms_median": 185.23615,
+      "owned_ms_median": 29.65135,
+      "speedup": 6.2471405180539845,
+      "old_alloc_bytes": 36939304.0,
+      "owned_alloc_bytes": 9440984.0,
+      "allocation_reduction_percent": 74.44190069201086
+    },
+    {
+      "kind": "spawn",
+      "iterations": 300,
+      "old_ms_median": 54.83410000000001,
+      "owned_ms_median": 31.0455,
+      "speedup": 1.7662495369699314,
+      "old_alloc_bytes": 74083588.0,
+      "owned_alloc_bytes": 39084664.0,
+      "allocation_reduction_percent": 47.2424796703961
+    }
+  ],
+  "source_inputs": {
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/owned-settings60-staged/S3LiveConfiguration.cs.before": "8ec0e20902d6a8d73f89e93495d01c89348ca0b0e7881a7ef3ea309598162236",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/owned-settings60-staged/S3LiveConfiguration.cs": "e24a1c8105a0378c70965fefe37e5314582fc9069b544291cfd243c05e00cabd",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/owned-settings60-staged/S3LiveConfigurationServer.cs.before": "e1242ff7dfe5d75747f20c3f7a55b096096dc4cd9a89b72acaead7eb498d5ceb",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/owned-settings60-staged/S3LiveConfigurationServer.cs": "ca001631768d6ed498ced588fced5890bdcfe974be5b9979f22acbe53da65afa",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/owned-settings60-staged/checks/Program.cs": "a51d86dc8a7f7d4e30e1b5dc961702f52c8a901e7d75a953ae57c230521ccce3",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/owned-settings60-staged/checks/Baseline.cs": "8e096b07510348ad55b4a5070bcb513a8e6ec55307557b147f726714fccfd63b",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/owned-settings60-staged/checks/Candidate.cs": "e322f103018ec7a19dfc694922c68190d003411e4ec547ae765404e1bcaedeee",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/owned-settings60-staged/checks/Checks.csproj": "8dfa44102256303b18c074abbe0d7a310e4b88b7efba65168e4dcaacf5745eff"
+  },
+  "alias_only_classnames_inverse_verified": true
+}

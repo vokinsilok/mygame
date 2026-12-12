@@ -1,0 +1,177 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4VehicleClientBridge.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4VehicleClientBridge.cs
+@@ -29,7 +29,7 @@
+         double lastControlTime;
+         bool wasLive, armed, initialized;
+         string message = "";
+-        JObject inspection, cargo, confirmation;
++        JObject inspection, cargo, confirmation, market;
+         string inspectionVehicle = "", cargoVehicle = "", targetUid = "";
+         Guid knownBody;
+         string page = "drive";
+@@ -199,6 +199,14 @@
+             return true;
+         }
+ 
++        public void ShowMarket()
++        {
++            if(!initialized||!SameContext()||!Live(owner)||!game.S4WorldProfile)return;
++            game.Presentation?.CloseAll();CloseGrant(true);selected=null;page="market";market=null;confirmation=null;
++            message="Покупки и выдача доступны у физической станции. Условия и деньги проверяет мир.";
++            view.Open();game.SuppressActionsUntilReleased();ModalChanged?.Invoke(true);
++            if(request==null)Refresh();Render();
++        }
+         public void Close()
+         {
+             if (!initialized) return;
+@@ -210,15 +218,17 @@
+         void Page(string key) { page = key; confirmation = null; Refresh(); Render(); }
+         void Refresh()
+         {
+-            if (!IsOpen || targetUid.Length == 0 || request != null) return;
++            if(!IsOpen||request!=null)return;
++            if(page=="market"){BeginRequest("vehicle-market",new JObject());return;}
++            if(targetUid.Length==0)return;
+             if (page == "cargo") BeginRequest("vehicle-cargo-view", new JObject { ["vehicle"] = targetUid });
+             else BeginRequest("vehicle-inspect-view", new JObject { ["vehicle"] = targetUid });
+         }
+ 
+-        void BeginRequest(string action, JObject args)
++        void BeginRequest(string action, JObject args, Guid operation=default)
+         {
+             if (!SameContext() || !Live(owner) || request != null || hud == null) return;
+-            request = new Request { Operation = Guid.NewGuid(), Action = action, Args = (JObject)args.DeepClone(),
++            request = new Request { Operation = operation==Guid.Empty?Guid.NewGuid():operation, Action = action, Args = (JObject)args.DeepClone(),
+                 Admission = admission, Character = character, Server = server, Owner = owner };
+             SendSameRequest();
+         }
+@@ -257,21 +267,31 @@
+             }
+             if (completed == null) return;
+             string error = Text(response, "error");
+-            if ((completed.Action == "vehicle" || completed.Action == "vehicle-confirm")
+-                && (error == "Мир занят. Повторите действие" || error.Contains("Повторите с тем же идентификатором")))
++            if ((completed.Action == "vehicle" || completed.Action == "vehicle-confirm" || completed.Action == "vehicle-buy-confirm" || completed.Action == "admin-vehicle-content-activate")
++                && (Text(response["worldEdit"],"outcome")=="RetrySameOperation"||error == "Мир занят. Повторите действие" || error.Contains("Повторите с тем же идентификатором")))
+             {
+                 // Нет окончательного результата: не подменяем возможный commit новой оплатой/передачей.
+                 completed.Sent = Time.unscaledTime; message = "Мир ещё не подтвердил результат. Продолжаем ждать то же действие.";
+                 CloseGrant(true); if (IsOpen) Render(); return;
+             }
+             request = null;
+-            if (response["error"] != null)
++            if (response["error"] != null && error.Length > 0)
+             {
+                 CloseGrant(true);
+                 message = HumanError(error);
+                 if (completed.Action == "vehicle-cargo-view") { cargo = null; cargoVehicle = ""; }
+                 if (completed.Action == "vehicle-inspect-view") { inspection = null; inspectionVehicle = ""; }
+             }
++            else if(type=="vehicle-market"&&completed.Action=="vehicle-market"&&IsOpen&&page=="market"&&
++                Text(response["detail"],"contract")=="VAC1"&&Text(response["detail"],"admission")==admission&&
++                Text(response["detail"],"body")==owner.PopulationOwner.Value.Body.ToString())
++            {market=(JObject)response["detail"].DeepClone();message="Выберите модель, станцию и собственника. Оплата произойдёт после отдельного подтверждения.";}
++            else if(type=="vehicle-buy-quote"&&completed.Action=="vehicle-buy-quote"&&IsOpen&&page=="market"&&
++                Text(response["detail"],"kind")=="purchase"&&Text(response["detail"],"admission")==admission&&
++                Text(response["detail"],"body")==owner.PopulationOwner.Value.Body.ToString()&&Text(response["detail"],"token").Length>0)
++            {confirmation=(JObject)response["detail"].DeepClone();message="Проверьте собственника, узлы и полную цену.";}
++            else if(completed.Action=="vehicle-buy-confirm"||completed.Action=="admin-vehicle-content-activate")
++            {confirmation=null;market=null;message=Text(response,"message");if(IsOpen){page="market";Refresh();}}
+             else if (type == "vehicle-cargo" && IsOpen && Text(response["detail"], "vehicle") == targetUid)
+             {
+                 cargo = (JObject)response["detail"].DeepClone(); cargoVehicle = targetUid;
+@@ -424,7 +444,20 @@
+         void Confirm()
+         {
+             var action = confirmation; confirmation = null;
+-            if (action == null || inspectionVehicle != targetUid || request != null || !SameContext() || !Live(owner)) return;
++            if(action==null||request!=null||!SameContext()||!Live(owner))return;
++            if(Text(action,"kind")=="purchase")
++            {
++                if(Text(action,"admission")!=admission||Text(action,"body")!=owner.PopulationOwner.Value.Body.ToString()||
++                    ((long?)action["expiresUnixSeconds"]??0)<=DateTimeOffset.UtcNow.ToUnixTimeSeconds())
++                {message="Смета устарела. Получите новую.";Render();return;}
++                BeginRequest("vehicle-buy-confirm",new JObject{["token"]=Text(action,"token")});Render();return;
++            }
++            if(Text(action,"kind")=="found-content")
++            {
++                if(!Guid.TryParse(Text(action,"operation"),out var stableOperation)||stableOperation==Guid.Empty)return;
++                BeginRequest("admin-vehicle-content-activate",(JObject)action["args"].DeepClone(),stableOperation);Render();return;
++            }
++            if(inspectionVehicle!=targetUid)return;
+             if (Text(action, "token").Length > 0)
+             {
+                 if (Text(action, "admission") != admission || ((long?)action["expiresUnixSeconds"] ?? 0) <= DateTimeOffset.UtcNow.ToUnixTimeSeconds())
+@@ -455,6 +488,7 @@
+         void Render()
+         {
+             if (!IsOpen) return;
++            if(page=="market"){RenderMarket();return;}
+             if (selected == null || !selected.IsSpawned)
+             {
+                 var privateRows = new List<S4VehicleClientView.Row>();
+@@ -498,6 +532,64 @@
+             view.Render(name.Length > 0 ? name : "Транспорт", page, message, rows, confirmation, request != null);
+         }
+ 
++        void RenderMarket()
++        {
++            var rows=new List<S4VehicleClientView.Row>();
++            if(market==null||Text(market,"admission")!=admission||Text(market,"body")!=owner.PopulationOwner.Value.Body.ToString())
++                rows.Add(S4VehicleClientView.Row.Info("Условия станции ещё не получены. Нажмите «Обновить»."));
++            else
++            {
++                var offers=market["offers"] as JArray??new JArray();
++                if(offers.Count==0)rows.Add(S4VehicleClientView.Row.Info("Подойдите к действующему гаражу или пристани: продажа доступна только у станции поддерживаемой категории."));
++                foreach(var token in offers)
++                {
++                    var offer=token as JObject;if(offer==null)continue;
++                    string caption=Text(offer,"name")+" · "+((long?)offer["price"]??0).ToString(CultureInfo.InvariantCulture)+" ₽";
++                    rows.Add(S4VehicleClientView.Row.Action(caption+" · лично",()=>SelectPurchase(offer,"Character"),(bool?)offer["personalAllowed"]==true&&request==null,
++                        Text(offer,"stationName")+". Личная собственность; оплата из кошелька."));
++                    rows.Add(S4VehicleClientView.Row.Action(caption+" · объединению",()=>SelectPurchase(offer,"Group"),(bool?)offer["groupAllowed"]==true&&request==null,
++                        Text(offer,"stationName")+". Оплата из казны с правом на услуги; доступ назначает руководитель."));
++                }
++                rows.Add(S4VehicleClientView.Row.Info("Сохраняемый транспорт с вашим правом гаража"));
++                foreach(var token in market["owned"] as JArray??new JArray())
++                {
++                    var row=token as JObject;if(row==null)continue;string id=Text(row,"vehicle");
++                    rows.Add(S4VehicleClientView.Row.Action(Text(row,"model")+" · "+LocationName(Text(row,"location")),()=>OpenOwned(id),
++                        (bool?)row["accessible"]==true&&request==null,"Для сведений о машине в мире подойдите к ней; для сохранённой — к её станции."));
++                }
++                if(market["found"] is JObject found)
++                {
++                    bool applied=(bool?)found["applied"]==true;
++                    rows.Add(S4VehicleClientView.Row.Action(applied?"Изготовленный набор уже активирован":"Активировать найденный транспорт · "+((int?)found["count"]??0)+" шт.",
++                        ()=>SelectFoundContent(found),!applied&&request==null,"Административное действие по подготовленному набору карты. Один раз; существующие машины и имущество сохраняются."));
++                }
++            }
++            view.Render("Транспорт и гараж",page,message,rows,confirmation,request!=null);
++        }
++        void SelectPurchase(JObject offer,string kind)
++        {
++            if(request!=null||market==null||!(market["offers"] as JArray??new JArray()).Any(row=>JToken.DeepEquals(row,offer)))return;
++            confirmation=null;BeginRequest("vehicle-buy-quote",new JObject{["model"]=Text(offer,"model"),["station"]=Text(offer,"station"),["ownerKind"]=kind});Render();
++        }
++        void SelectFoundContent(JObject found)
++        {
++            if(request!=null||market==null||!JToken.DeepEquals(market["found"],found)||(bool?)found["applied"]==true)return;
++            string revision=Text(found,"contentRevision");
++            confirmation=new JObject{["kind"]="found-content",["operation"]=Text(found,"operation"),["caption"]="Активация изготовленного транспорта",
++                ["consequence"]="Будет добавлено "+((int?)found["count"]??0)+" общих машин из набора "+revision+". Существующие машины, деньги и предметы сохранятся. Повтор подтверждения не создаёт копий.",
++                ["args"]=new JObject{["signature"]=Text(found,"signature"),["contentRevision"]=revision,["revision"]=(long?)found["revision"]??0,
++                    ["reason"]="Активация изготовленного набора транспорта: "+revision}};Render();
++        }
++        void OpenOwned(string id)
++        {
++            if(request!=null)return;selected=null;targetUid=id;page="garage";confirmation=null;inspection=null;inspectionVehicle="";Refresh();Render();
++        }
++        static string LocationName(string location)
++        {
++            switch(location){case "World":return "в мире";case "Garage":return "в гараже";case "Evacuating":return "эвакуируется";
++                case "Workshop":return "в мастерской";case "ClearedWreck":return "сохраняемый остов";default:return "обновляется";}
++        }
++
+         void RenderCargo(List<S4VehicleClientView.Row> rows)
+         {
+             if (cargo == null || cargoVehicle != targetUid)

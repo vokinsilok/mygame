@@ -1,0 +1,86 @@
+{
+  "source": "assets-source/meshy/medical_pouch/v1/raw/medical_pouch-original.glb",
+  "sourceSHA256": "a74cfe85bf7dff7a7a839fb336344cfed6c34380b2d5962c44a8d798f95cb55a",
+  "rawUnchanged": true,
+  "initialTriangles": 513810,
+  "lengthMeters": 0.22,
+  "dimensionEvidence": "Утверждённый references-v2/PROMPTS.json medical_pouch: около 22×15×8 см. Longest 0.22 м по референсу; равномерный масштаб, сырой GLB не меняется; Unity-размеры/посадка ещё не проверены.",
+  "uniformScaleApplied": 0.1156699686151309,
+  "longestBlenderAxis": "X",
+  "pivot": "bottom centre of imported bounds, not a calibrated weapon grip",
+  "lods": [
+    {
+      "name": "Medkit_LOD0",
+      "triangles": 8000,
+      "budget": 8000,
+      "boundsBlenderZUp": {
+        "min": [
+          -0.10998989641666412,
+          -0.05495395138859749,
+          -0.0011832267045974731
+        ],
+        "max": [
+          0.10998009145259857,
+          0.05450346693396568,
+          0.16342124342918396
+        ]
+      },
+      "visualQualityVerified": false
+    },
+    {
+      "name": "Medkit_LOD1",
+      "triangles": 2500,
+      "budget": 2500,
+      "boundsBlenderZUp": {
+        "min": [
+          -0.10942435264587402,
+          -0.05597919225692749,
+          -0.00037989765405654907
+        ],
+        "max": [
+          0.10998009145259857,
+          0.053971365094184875,
+          0.16357120871543884
+        ]
+      },
+      "visualQualityVerified": false
+    },
+    {
+      "name": "Medkit_LOD2",
+      "triangles": 800,
+      "budget": 800,
+      "boundsBlenderZUp": {
+        "min": [
+          -0.10942435264587402,
+          -0.05542904883623123,
+          -0.001417495310306549
+        ],
+        "max": [
+          0.10998009145259857,
+          0.05566524714231491,
+          0.16357120871543884
+        ]
+      },
+      "visualQualityVerified": false
+    }
+  ],
+  "fbx": "Medkit_StaticLODs.fbx",
+  "fbxSHA256": "18997a3c95e4d80b4c1acf3ba7dda77030ff0dd739ed559afea1d9a7c4645872",
+  "fbxAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "materialRemap": [
+    {
+      "name": "Medkit_M0",
+      "gltfMaterialIndex": 0
+    }
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "limitations": [
+    "Static source: moving parts, grips and muzzle are not separated/calibrated.",
+    "Decimation requires visual inspection; triangle count does not prove quality.",
+    "Unity material binding/culling and axis verification are still required."
+  ]
+}

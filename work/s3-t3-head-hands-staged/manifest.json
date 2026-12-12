@@ -1,0 +1,50 @@
+{
+  "purpose": "devgame-s3-head-hands-addressed-source-v1",
+  "state": "SOURCE_ONLY_REVIEW_PENDING",
+  "execution_performed": false,
+  "execution_ready": false,
+  "source_active_written": false,
+  "files": {
+    "head-hands-two.py": "fbb5772320ce81d01d3de3816d0414b0d0851d3cfc75ce245cd080ac87d2328d",
+    "head-hands-phase.py": "cb2ac2ccae25bfef450f2fcf89b470cfb8a7a218658391ce6e864ee369223357",
+    "binding.pending.json": "19ba302fbe4d4770e31da0554da6f2f9fb78dc7581f5d436da9b7d9c7e3eeafc",
+    "README.md": "9875fb6b3a0b954be13255dcccd90e090bc29e9b9fdfc2964696b70af7a4432c",
+    "source.patch": "3eef5b640604943ab9687ccafb25a7f9d3613799c73ee4fc220e8fcd022e7967"
+  },
+  "prototype_sources": {
+    "work/s3-t3-visual-armor-staged/existing-gear/gear-two-warm-v2.py": "eacbabb5f11579f62c7cd68141a3da120ce6cf864b2a670baad8392795dbb51f",
+    "work/s3-t3-visual-armor-staged/existing-gear/phase.py": "18c8e9312baf33b96d4d941e624d707f7d615345596dff97033a8af29b906bfa"
+  },
+  "production_or_SDK_edits": [],
+  "SDK_reused": [
+    "economic-route.Actor",
+    "economic-route.GuardedNative",
+    "economic-route.Route",
+    "NativeClient"
+  ],
+  "baseline_source_refs": {
+    "work/s3-t3-stand/stands/t3-r1/evidence/3c6f5b56-9802-4052-8dec-a933ac0b2b26-inspect-after-armor32-v2a.json": "ecf6f5d72c3207aaf7b69c2e591dfde66e6c98a84927d5268bd80eea926840f4",
+    "work/s3-t3-stand/stands/t3-r1/evidence/64f6c1ec-c78e-4f69-9652-bf28b5dda394-inspect-after-armor32-v2a.json": "cccf253600e164a16376bcf971f2916262957c9e170892be14e1bd135c200b67"
+  },
+  "RepairKit_611_checked_absent": {
+    "path": "work/s3-t3-economy/provenance-composite/after-35c185683b464abe8a09e4e82af41f17/snapshot.json",
+    "sha256": "180419f3bcc2d00054a7f4c5d4f0c552273ea96bd48f0d02cf8bff05abd4dab3",
+    "template18_count": 0
+  },
+  "checks_performed": [
+    "stdlib AST parse of new scripts without importing/executing",
+    "source/schema inspection",
+    "SHA binding generation"
+  ],
+  "not_performed": [
+    "runner CLI/help/import",
+    "tests",
+    "Unity/build",
+    "HTTP/SQL/native/apps/services"
+  ],
+  "actual_runtime_ref": null,
+  "actual_current_CP_refs": null,
+  "new_intents_authorized_by_packet": false,
+  "all_five_held_verified": false,
+  "human_art_or_T3_PASS": false
+}

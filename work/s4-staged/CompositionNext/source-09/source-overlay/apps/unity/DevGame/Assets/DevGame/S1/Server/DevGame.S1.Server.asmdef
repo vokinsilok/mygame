@@ -1,0 +1,23 @@
+{
+  "name": "DevGame.S1.Server",
+  "references": [
+    "DevGame.S1",
+    "DevGame.Prototype.Core",
+    "DevGame.World.Server",
+    "DevGame.World.PostgreSql",
+    "Unity.Netcode.Runtime",
+    "Unity.Netcode.Transports.UTP",
+    "Unity.Collections",
+    "Unity.Networking.Transport",
+    "DevGame.S2.Communication",
+    "DevGame.World.Population"
+  ],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_SERVER || UNITY_EDITOR"
+  ]
+}

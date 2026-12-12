@@ -1,0 +1,51 @@
+{
+  "purpose": "devgame-s3-rescue49-qa-staged-v1",
+  "state": "SOURCE_READY_ONLY_NEW_CANONICAL_CLIENT_BUILD_AND_ROOT_ORCHESTRATOR_PENDING",
+  "target": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+  "before_sha256": "57174c3e25d0e422f1199af7036d874b3cd4503543ad09c34f9ac6c5b60730db",
+  "after_sha256": "2896b2cf2bb0c58bc797ffa0f64ef6b21f986e648b38744d4dfbf9aedc93810b",
+  "diff_lines": {
+    "added": 18,
+    "removed": 3
+  },
+  "input_sha256": {
+    "work/s3-t3-rescue49/staged/before/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "57174c3e25d0e422f1199af7036d874b3cd4503543ad09c34f9ac6c5b60730db",
+    "work/s3-t3-rescue49/staged/after/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "2896b2cf2bb0c58bc797ffa0f64ef6b21f986e648b38744d4dfbf9aedc93810b",
+    "work/s3-t3-rescue49/staged/target_boot.py": "2bc53c112db9f3f8101dee46db35f4ddc846a1bc2cce91dbc61becd62645136a",
+    "work/s3-t3-rescue49/staged/README.md": "0a18ca0ec97cdbab4b5c41607e54c1787e911bfd5330f5f6d0c495f772718480",
+    "work/s3-t3-rescue49/staged/helper.patch": "45bf72a1f576ef78551f33039c058ccb6c13414e36cd37bed62e5f3f9e4a17ef",
+    "work/s3-t3-integration/meshyr2-actor49-checkpoint/inspect49.json": "4f27f308601b4d4721e1f3de0c944567ad14b3897ba4807ac4843a0cfc352d7b",
+    "work/s3-t3-integration/meshyr2-actor49-checkpoint/inspect48-before.json": "eb75ce7c41b77071297bc684a0cf7bc9456899de144046ffc9ae382d6c0d9b23",
+    "work/s3-t3-stand/stands/t3-r1/runtime-20261101-171502-903bf57c-2.json": "31365648e5919b031d4e96132a941c888595afe71ede658a35f676f4ad97ce06",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs": "381fea17dac8f5e8460b8c5e80542f61c1ed38ff34ec1991406072f79e8182e6",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs": "93c50a05e76fe16dab10087dd9a9dbc9e2cb56ba7841e32bd5a43e2b37e96da1",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs": "90fddcdb6265c4691b22e0ac85096f4d34f71e1fdc91ec84bb7752a237f181ae",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs": "15af2f02e23af4970d434c008e28cb5e1093ea85175fba72fbc377872a62a439",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs": "bd4d642e3d26440e0a0dc044731a0e108d3a1ecbfa721b7dda0e96db16aca808",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "tools/s3/economic-route.py": "0d1935982f31da8feedc51db1a57b9676012b7778f57274f9ca2ed7a0956ff0b",
+    "tools/s3/isolated-world.py": "5b31b72eefb261c9ee6f26c40f61fa614709aeab98f6f1e8331fcbb882300d9e",
+    "work/s3-t3-integration/candidate-25-server13/BUILD_HASHES.json": "bc6047b5b066fee49a9a8bf8ec80bf5bd71ed814f99aa889b7532982308dc784",
+    "work/s3-t3-rescue49/staged/binding-requirements.json": "8bf0a55c0784fdd952241aa9ffe86f3f9f27dfb9ba4c6d7719b0ec32364f1432"
+  },
+  "checks": {
+    "target_adapter_AST": "PASS",
+    "active_helper_preimage_exact": "PASS",
+    "wholefile_DEVELOPMENT_EDITOR_notUNITY_SERVER_guard": "PASS",
+    "new_NGO_protocol_or_server_data": false,
+    "CSharp_compile": false,
+    "full_orchestrator": false,
+    "native_SQL_HTTP_apps_services_here": false,
+    "credentials_or_keys_read": false
+  },
+  "limitations": [
+    "root reviewed new canonical client compile/hash binding required",
+    "full two-client orchestrator not supplied",
+    "mutant projection has no receive-age timestamp; require alive→drop→dead transition + realshot ACK",
+    "safe approach/fire line not runtime-proven here",
+    "persistent BodyId proven by root typed checkpoint/after, not client NetworkObjectId"
+  ]
+}

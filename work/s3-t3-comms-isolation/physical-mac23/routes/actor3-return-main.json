@@ -1,0 +1,199 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "run_id": "a41a03de27c14e63abf94e4d750808a8",
+  "route_id": "mac23-comms-actor3-guide-return-v1",
+  "steps": [
+    {
+      "id": "backup-before",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "sleeping": false,
+        "money": 99400,
+        "current_position.z": {
+          "$gte": 379
+        },
+        "current_position.x": {
+          "$gte": -3.25
+        }
+      }
+    },
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "arrival_selection_allowed": false
+      }
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "arrival-settle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 3
+    },
+    {
+      "id": "backup-ready",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false,
+        "s3_control_blocked": false,
+        "money": 99400,
+        "current_position.z": {
+          "$lte": 381
+        },
+        "current_position.x": {
+          "$lte": 3.25
+        }
+      }
+    },
+    {
+      "id": "backup-guide-approach",
+      "kind": "move",
+      "x": 6.75,
+      "z": 380,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "return-quote",
+      "kind": "request",
+      "action": "service-quote",
+      "args": {
+        "action": "storage",
+        "params": {
+          "command": "Travel",
+          "point": "guide-backup",
+          "route": "road-camp",
+          "destination": "main"
+        }
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.service.Action": "storage",
+        "response.detail.service.Args": {
+          "command": "Travel",
+          "point": "guide-backup",
+          "route": "road-camp",
+          "destination": "main"
+        },
+        "response.detail.service.Personal": {
+          "$gte": 1
+        },
+        "response.detail.service.Total": {
+          "$lte": 99400
+        },
+        "response.detail.service.Treasury": 0,
+        "response.detail.service.UsesTreasury": false,
+        "response.detail.service.Token": {
+          "$exists": true
+        }
+      }
+    },
+    {
+      "id": "return-pay",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "Travel",
+        "point": "guide-backup",
+        "route": "road-camp",
+        "destination": "main",
+        "token": {
+          "$ref": "return-quote.response.detail.service.Token"
+        }
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.storage.Teleported": true,
+        "response.detail.storage.Charged": {
+          "$ref": "return-quote.response.detail.service.Personal"
+        },
+        "response.detail.storage.Position.X": {
+          "$exists": true
+        },
+        "response.detail.storage.Position.Y": {
+          "$exists": true
+        },
+        "response.detail.storage.Position.Z": {
+          "$exists": true
+        },
+        "response.self.money": {
+          "$lte": 99399
+        }
+      }
+    },
+    {
+      "id": "main-nv-settle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 3
+    },
+    {
+      "id": "main-lower-bounds",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "money": {
+          "$ref": "return-pay.response.self.money"
+        },
+        "current_position.x": {
+          "$gte": -3.25
+        },
+        "current_position.z": {
+          "$gte": 4.25
+        }
+      }
+    },
+    {
+      "id": "main-upper-bounds",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "avatar_ready": true,
+        "s3_control_blocked": false,
+        "money": {
+          "$ref": "return-pay.response.self.money"
+        },
+        "current_position.x": {
+          "$lte": 3.25
+        },
+        "current_position.z": {
+          "$lte": 7.75
+        }
+      }
+    },
+    {
+      "id": "main-final-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20,
+      "expect": {
+        "response.self.money": {
+          "$ref": "return-pay.response.self.money"
+        },
+        "response.self.publicId": {
+          "$ref": "initial.owner_public_id"
+        }
+      }
+    }
+  ]
+}

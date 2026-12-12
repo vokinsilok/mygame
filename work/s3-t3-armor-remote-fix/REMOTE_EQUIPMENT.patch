@@ -1,0 +1,11 @@
+--- apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
++++ apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
+@@ -101,7 +101,7 @@
+                 var visual=GetComponent<DevGame.V01.Presentation.RemoteCharacterPresentation>();
+                 if(visual!=null)visual.VisibleClothingFlags=EquipmentFlags.Value;
+             }
+-            var presentation=Game?.GetComponent<S2PresentationController>();
++            var presentation=NetworkManager!=null?NetworkManager.GetComponent<S2PresentationController>():null;
+             presentation?.Equipment?.Apply(gameObject,!IsOwner&&(EquipmentFlags.Value&1)!=0,!IsOwner&&(EquipmentFlags.Value&2)!=0);
+             if(IsOwner)GetComponent<DevGame.S2.Content.S2AvatarCosmetics>()?.SetHairCovered(true);
+         }

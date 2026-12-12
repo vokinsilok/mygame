@@ -1,0 +1,51 @@
+{
+  "schema": "devgame-t4-domain51-results-v1",
+  "synthetic": true,
+  "existingSaveRead": false,
+  "resourceSignature": "e1af3b9ed972ae14c8358e08a827d1aa59d04e863d109aa9919d5cbc1cede2c0",
+  "manifestSha256": "a9c17faf057db826f3fb40bd29a9b1e419fee16c177999e3b6aa24d634e141ab",
+  "scenarios": [
+    {
+      "id": "V02",
+      "name": "personal/group leader/rank/character rights do not bleed",
+      "status": "PASS",
+      "assertions": 6
+    },
+    {
+      "id": "T01",
+      "name": "admin/attack permissions, declaration replay and private progress",
+      "status": "PASS",
+      "assertions": 4
+    }
+  ],
+  "rejections": [
+    {
+      "scenario": "V02",
+      "message": "stranger cannot issue electronic rights",
+      "expected": "S4_VEHICLE_ACCESS:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_ACCESS: Нет текущего электронного права"
+    },
+    {
+      "scenario": "T01",
+      "message": "member cannot declare without attacks permission",
+      "expected": "S4_TERRITORY_PERMISSION:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_TERRITORY_PERMISSION: Нет текущего права группы"
+    },
+    {
+      "scenario": "T01",
+      "message": "nonadmin owner edit",
+      "expected": "S4_TERRITORY_ADMIN_ONLY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_TERRITORY_ADMIN_ONLY: Требуется серверное административное право"
+    }
+  ],
+  "assertions": 11,
+  "notVerified": [
+    "Unity physics/nav/actual observations",
+    "server quote-token confirmation/admission/deadline wrapper",
+    "durable WorldTransaction/DB atomicity/crash recovery",
+    "real gameplay/native multi-client/visual art"
+  ]
+}

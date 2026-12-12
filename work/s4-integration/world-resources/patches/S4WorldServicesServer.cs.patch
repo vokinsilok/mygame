@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldServicesServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldServicesServer.cs
+@@ -12,7 +12,7 @@
+         {
+             if (!S4WorldEnabled) return;
+             s4Services = game.GetComponent<S4WorldServicesContent>() ?? throw new InvalidOperationException("S4_WORLD_SERVICES_CONTENT_REQUIRED");
+-            s4Services.Prepare(S4Content);
++            s4Services.Prepare(S4Content);PrepareS4WorldResources();
+         }
+         bool S4PlayerProtected(Vector3 position, string space)
+         {

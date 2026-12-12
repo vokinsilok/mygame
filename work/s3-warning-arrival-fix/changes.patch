@@ -1,0 +1,22 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs
+@@ -75,7 +75,7 @@
+         }
+         void OnGUI()
+         {
+-            var p=Game?.LocalPlayer;TrackProfileOwner(p);TrackConfirmationEpisode(p);if(p==null)return;
++            var p=Game?.LocalPlayer;TrackProfileOwner(p);TrackConfirmationEpisode(p);if(p==null||Game.S3Blocking)return;
+             GUI.skin.label.fontSize=S2Controls.Current.FontSize;GUI.skin.button.fontSize=S2Controls.Current.FontSize;
+             if(Game.Presentation?.IsActive!=true)GUI.Label(new Rect(520,20,700,32),"Сытость "+p.Hunger.Value.ToString("F0")+" · Вода "+p.Thirst.Value.ToString("F0")+" · Выносливость "+p.Stamina.Value.ToString("F0")+"/"+p.StaminaMaximum.Value.ToString("F0")+" · Кровь "+p.Blood.Value.ToString("F0")+" мл");
+             if(p.ActionEnds.Value>Game.Network.ServerTime.Time)GUI.Label(new Rect(520,52,600,30),"Действие: осталось "+(p.ActionEnds.Value-Game.Network.ServerTime.Time).ToString("F1")+" с · бег, травма или смена действия прерывают");
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
+@@ -340,7 +340,7 @@
+         void OnGUI()
+         {
+             if(GetComponent<S2Hud>()?.Open==true)return;
+-            if (IsDedicated) return;
++            if (IsDedicated||S3Blocking) return;
+             if(local!=null&&Presentation?.IsActive==true){
+                 if(!Presentation.BlocksInput&&!paused)GUI.Label(new Rect(Screen.width/2f-5,Screen.height/2f-12,20,24),"+");
+                 return;

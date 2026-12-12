@@ -1,0 +1,70 @@
+{
+  "purpose": "devgame-s3-ordinary-launcher-bootstrap-source-preparation-v1",
+  "state": "SOURCE_PREPARED_REVIEW_PENDING_NOT_APPLIED_NOT_COMPILED",
+  "execution_ready": false,
+  "application_authorized": false,
+  "apply_requires": "actual ordinary installed GUI failure evidence OR separate explicit Root review decision; preparation is not authorization",
+  "target": "apps/launcher/DevGame.Launcher/S1GameBridge.cs",
+  "preimage_sha256": "100e554dfeba51160d106774b8e078a9b72dc83875acaeb5a76a2be548abeb6e",
+  "payload_sha256": "fface5130e8a0a975563952dc9ef99bb3003c8b5a4fcee338f47e0a3947aab47",
+  "diff_sha256": "47886f44ce3f1966df05c46981dee5d50198d5d3c8c268294cbde43e464c902f",
+  "timing_contract": {
+    "startup_accept_cutoff_seconds": 30,
+    "startup_clock": "monotonic Stopwatch.Restart immediately before Process.Start",
+    "ready_kinds_with_matching_nonce": [
+      "catalog",
+      "pong"
+    ],
+    "expiry_latched": true,
+    "runtime_heartbeat_seconds_unchanged": 10,
+    "ping_interval_seconds_unchanged": 2,
+    "stop_grace_seconds_unchanged": 5,
+    "QA_heartbeat_seconds_unchanged": 12,
+    "command_seconds_unchanged": 30,
+    "whole_case_seconds_unchanged": 600,
+    "ordinary_GUI_acceptance_seconds_separate": 60
+  },
+  "preserved": [
+    "StartVerified revalidate and install-use pin until actual child exit",
+    "process exit and EOF handling",
+    "max stdout packet 16384 and JSON/nonce validation",
+    "Stop/Revoke and lease lifecycle",
+    "catalog/select/admission after bootstrap readiness",
+    "no product UI or public flags",
+    "game source459 and Mac33/QA9 binaries unchanged"
+  ],
+  "not_addressed": [
+    "inline awaited Catalog HTTP can stall reader for runtime heartbeat10",
+    "existing cross-Start/Stop task ownership races",
+    "cause of observed native cold startup delay",
+    "actual ordinary GUI startup, admission and cleanup"
+  ],
+  "source_checks": {
+    "reverse_exact_diff": true,
+    "preserved_method_source_equal": true,
+    "late_packet_checked_before_ready_transition": true,
+    "nonce_gate_before_bootstrap_observation": true,
+    "all_pins_and_active_preimage_exact": true,
+    "watchdog_started_before_stdout_reader": true
+  },
+  "actual_execution": {
+    "imports_project": false,
+    "build": false,
+    "tests": false,
+    "GUI": false,
+    "services": false,
+    "HTTP": false,
+    "SQL": false,
+    "native": false
+  },
+  "input_sha256": {
+    "apps/launcher/DevGame.Launcher/S1GameBridge.cs": "100e554dfeba51160d106774b8e078a9b72dc83875acaeb5a76a2be548abeb6e",
+    "apps/launcher/DevGame.Launcher/DevGame.Launcher.csproj": "236e874f26faf1f241474b13789fec8040412d62f1d9f676e9e88834869323d5",
+    "apps/launcher/DevGame.Launcher/S1Window.cs": "55730c0341e4a44626a34898d829a7485becdc542a0b993532efb0ef16564361",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs": "381fea17dac8f5e8460b8c5e80542f61c1ed38ff34ec1991406072f79e8182e6",
+    "work/s3-t3-integration/candidate-32-counter-final/startup-source-risk-readonly.json": "c7592079396b55dd8e74adecc6e767e4376d79c554637d0c9953094259deddd7",
+    "work/s3-t3-visual-armor-staged/existing-gear/runs/gear-two-e1bf9906f55c4b41a3a55894caa4cba8/summary.json": "40821f7e35885f8a505f7a546409bc8725109f3d31f7a0f2087d33319c7ed2b1"
+  },
+  "future_application_or_runtime_bindings": null,
+  "readme_sha256": "f2388eaf04b540278ad0b563b20b60b056cbc37b2a6e6aa21e0d5f45c0ac13a3"
+}

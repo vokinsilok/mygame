@@ -1,0 +1,115 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v85_actor2_nlr_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "stationary",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "s4_content.collision_ready_at_owner": true
+      }
+    },
+    {
+      "id": "hitWindow",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "ordinaryDeath",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 2,
+        "money": 95000
+      }
+    },
+    {
+      "id": "deathView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "respawnBackup",
+      "kind": "request",
+      "action": "spawn-select",
+      "args": {
+        "point": "backup",
+        "kit": "base"
+      },
+      "delay_after": {
+        "step": "ordinaryDeath",
+        "seconds": 181
+      },
+      "retry_busy": true,
+      "timeout": 30
+    },
+    {
+      "id": "newBodySettle",
+      "kind": "wait",
+      "seconds": 3,
+      "timeout": 6
+    },
+    {
+      "id": "newBody",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 95000
+      }
+    },
+    {
+      "id": "ownerMap",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "returnApproach",
+      "kind": "move",
+      "x": 40,
+      "z": 325,
+      "tolerance": 0.4,
+      "timeout": 30
+    },
+    {
+      "id": "enterOwnNlr",
+      "kind": "move",
+      "x": 76,
+      "z": 280,
+      "tolerance": 0.4,
+      "timeout": 30
+    },
+    {
+      "id": "warningState",
+      "kind": "snapshot",
+      "timeout": 5,
+      "expect": {
+        "life": 0,
+        "money": 95000
+      }
+    },
+    {
+      "id": "warningView",
+      "kind": "capture",
+      "timeout": 10
+    }
+  ]
+}

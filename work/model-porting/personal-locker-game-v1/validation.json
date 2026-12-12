@@ -1,0 +1,267 @@
+{
+  "version": "6000.3.27f1",
+  "levels": [
+    {
+      "level": 0,
+      "tris": 30414,
+      "meshes": 2,
+      "slots": 8,
+      "vertices": 24775,
+      "normalsFinite": true,
+      "uvRange": [
+        {
+          "name": "Locker_Door_LOD0",
+          "min": "(0.00, -0.56)",
+          "max": "(4.87, 5.48)"
+        },
+        {
+          "name": "Locker_Body_LOD0",
+          "min": "(0.00, 0.01)",
+          "max": "(5.47, 6.86)"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "tris": 5940,
+      "meshes": 2,
+      "slots": 8,
+      "vertices": 5871,
+      "normalsFinite": true,
+      "uvRange": [
+        {
+          "name": "Locker_Door_LOD1",
+          "min": "(0.00, -0.56)",
+          "max": "(4.87, 5.48)"
+        },
+        {
+          "name": "Locker_Body_LOD1",
+          "min": "(0.00, 0.01)",
+          "max": "(5.47, 6.86)"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "tris": 2620,
+      "meshes": 2,
+      "slots": 8,
+      "vertices": 3360,
+      "normalsFinite": true,
+      "uvRange": [
+        {
+          "name": "Locker_Door_LOD2",
+          "min": "(0.00, -0.56)",
+          "max": "(4.87, 5.48)"
+        },
+        {
+          "name": "Locker_Body_LOD2",
+          "min": "(0.00, 0.01)",
+          "max": "(5.47, 6.86)"
+        }
+      ]
+    }
+  ],
+  "collision": [
+    {
+      "name": "COL_Back",
+      "centerError": 0.0,
+      "sizeError": 2.42143869E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Left",
+      "centerError": 0.0,
+      "sizeError": 2.42143869E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Right",
+      "centerError": 0.0,
+      "sizeError": 2.42143869E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Bottom",
+      "centerError": 0.0,
+      "sizeError": 5.58793545E-09,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Top",
+      "centerError": 0.0,
+      "sizeError": 8.381903E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Shelf0",
+      "centerError": 0.0,
+      "sizeError": 2.42143869E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Shelf1",
+      "centerError": 0.0,
+      "sizeError": 3.53902578E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Shelf2",
+      "centerError": 0.0,
+      "sizeError": 8.381903E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Foot0",
+      "centerError": 0.0,
+      "sizeError": 1.66600049E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Foot1",
+      "centerError": 0.0,
+      "sizeError": 1.66600049E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Foot2",
+      "centerError": 0.0,
+      "sizeError": 1.66600049E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Foot3",
+      "centerError": 0.0,
+      "sizeError": 1.66600049E-08,
+      "parent": "LockerClosed(Clone)"
+    },
+    {
+      "name": "COL_Door",
+      "centerError": 1.49011612E-07,
+      "sizeError": 1.19572533E-07,
+      "parent": "Door_Pivot"
+    }
+  ],
+  "samples": [
+    {
+      "x": 0,
+      "y": 0,
+      "r": 0.0,
+      "g": 0.0,
+      "b": 0.0,
+      "a": 0.4392157
+    },
+    {
+      "x": 256,
+      "y": 500,
+      "r": 0.0,
+      "g": 0.0,
+      "b": 0.0,
+      "a": 0.380392164
+    },
+    {
+      "x": 900,
+      "y": 900,
+      "r": 0.0,
+      "g": 0.0,
+      "b": 0.0,
+      "a": 0.423529416
+    }
+  ],
+  "textures": [
+    {
+      "path": "Assets/DevGame/Content/ZoneV01/Props/PersonalLockerGameV1/Derived/Paint_MetalSmooth.png",
+      "sRGBTexture": false,
+      "type": "Default",
+      "alpha": "FromInput",
+      "alphaIsTransparency": false,
+      "flipGreenChannel": false,
+      "wrap": "Repeat",
+      "compression": "Uncompressed"
+    },
+    {
+      "path": "Assets/DevGame/Content/ZoneV01/Props/PersonalLockerGameV1/textures/Paint_v2_BaseColor.png",
+      "sRGBTexture": true,
+      "type": "Default",
+      "alpha": "None",
+      "alphaIsTransparency": false,
+      "flipGreenChannel": false,
+      "wrap": "Repeat",
+      "compression": "Uncompressed"
+    },
+    {
+      "path": "Assets/DevGame/Content/ZoneV01/Props/PersonalLockerGameV1/textures/Paint_v2_Metallic.png",
+      "sRGBTexture": false,
+      "type": "Default",
+      "alpha": "None",
+      "alphaIsTransparency": false,
+      "flipGreenChannel": false,
+      "wrap": "Repeat",
+      "compression": "Uncompressed"
+    },
+    {
+      "path": "Assets/DevGame/Content/ZoneV01/Props/PersonalLockerGameV1/textures/Paint_v2_Normal.png",
+      "sRGBTexture": false,
+      "type": "NormalMap",
+      "alpha": "None",
+      "alphaIsTransparency": false,
+      "flipGreenChannel": false,
+      "wrap": "Repeat",
+      "compression": "Uncompressed"
+    },
+    {
+      "path": "Assets/DevGame/Content/ZoneV01/Props/PersonalLockerGameV1/textures/Paint_v2_Roughness.png",
+      "sRGBTexture": false,
+      "type": "Default",
+      "alpha": "None",
+      "alphaIsTransparency": false,
+      "flipGreenChannel": false,
+      "wrap": "Repeat",
+      "compression": "Uncompressed"
+    }
+  ],
+  "lodThresholds": [
+    0.5,
+    0.2,
+    0.03
+  ],
+  "materials": [
+    {
+      "name": "M_PaintedSteel",
+      "shader": "Standard",
+      "isSupported": true,
+      "metallic": 1.0,
+      "gloss": 0.399999976
+    },
+    {
+      "name": "M_ExposedSteel",
+      "shader": "Standard",
+      "isSupported": true,
+      "metallic": 0.88,
+      "gloss": 0.62
+    },
+    {
+      "name": "M_OxidizedSteel",
+      "shader": "Standard",
+      "isSupported": true,
+      "metallic": 0.65,
+      "gloss": 0.279999971
+    },
+    {
+      "name": "M_AgedEnamel",
+      "shader": "Standard",
+      "isSupported": true,
+      "metallic": 0.0,
+      "gloss": 0.32
+    },
+    {
+      "name": "M_Rubber",
+      "shader": "Standard",
+      "isSupported": true,
+      "metallic": 0.0,
+      "gloss": 0.139999986
+    }
+  ],
+  "play": false,
+  "dirty": false
+}

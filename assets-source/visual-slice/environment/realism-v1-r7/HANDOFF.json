@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "package": "ENV-FACADE-007",
+  "version": "1.0.0-r7",
+  "status": "source-only-candidate / independent-review-pending / owner-approval-pending / Unity-not-verified",
+  "component": "Один фасадный узел Zone/sample",
+  "backend": "N/A",
+  "server_id": "v01-zone",
+  "source": "source/ENV-FACADE-007_r7.blend",
+  "exports": [
+    "export/r7/Facade_Window_3m_r7.obj"
+  ],
+  "material_registry": "materials-r7.json",
+  "binding_guide": "source/BINDING_R7.md",
+  "passport": "PASSPORT.md",
+  "provenance": "PROVENANCE_R7.json",
+  "dependencies": "dependencies-sha256.json",
+  "units": "metres",
+  "source_up_axis": "+Z",
+  "source_front": "-Y",
+  "export_up_axis": "+Y",
+  "export_front": "+Z",
+  "import_scale": 1,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds_source_m": {
+    "x": [
+      -1.5125000476837158,
+      1.5125000476837158
+    ],
+    "y": [
+      -0.3671339750289917,
+      1.035000205039978
+    ],
+    "z": [
+      -2.461231574102385e-08,
+      3.0
+    ]
+  },
+  "triangles": 36200,
+  "vertices": 18328,
+  "parts": 118,
+  "materials": 13,
+  "proof_views": {
+    "front": "previews/ENV-FACADE-007_r7_front.png",
+    "three-quarter": "previews/ENV-FACADE-007_r7_three-quarter.png",
+    "hinge": "previews/ENV-FACADE-007_r7_hinge.png",
+    "neutral-full": "previews/ENV-FACADE-007_r7_neutral-full.png"
+  },
+  "checks": {
+    "actual_export_and_fresh_scene_reimport": "passed",
+    "material_binding_missing": 0,
+    "nonfinite_or_degenerate_triangles": 0,
+    "zero_uv_triangles": 0,
+    "saved_blend_and_packed_maps": "passed",
+    "frozen_r3_r4_r5_r6": "passed",
+    "author_viewed_all_final_png": true,
+    "Unity_import_gameplay_builds": "not-verified",
+    "independent_review": "pending",
+    "owner_approval": "pending"
+  },
+  "limitations": [
+    "Один статический source-only sample, не готовый игровой prefab.",
+    "13materials/118parts не оптимизированы под runtime. LOD/collision/UV2/performance/масштаб рядом с телами не проверены.",
+    "Фронтальное стекло остаётся тёмным; физическая толщина/reflection/transmission проверены в Blender, Standard approximation ещё требует Unity.",
+    "Древесный рисунок местами повторяется; hardware без индивидуальных царапин каждой карты; внутренний объём тестовый.",
+    "Нельзя массово оформлять карту без явного решения владельца."
+  ],
+  "next_owner": "Куратор: фактический просмотр frozen4PNG → независимое review → назначенная Unity-интеграция/QA → показ владельцу",
+  "manifest": "manifest-sha256.json"
+}

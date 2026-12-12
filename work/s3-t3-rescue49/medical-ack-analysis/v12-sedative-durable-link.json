@@ -1,0 +1,139 @@
+{
+  "readonly": "on",
+  "isolation": "repeatable read",
+  "database": "s3qa_a41a03de27c14e63abf94e4d750808a8_world",
+  "role": "s3qa_a41a03de27c14e63abf94e4d750808a8_world",
+  "marker": {
+    "purpose": "devgame-s3-qa-v1",
+    "run_id": "a41a03de-27c1-4e63-abf9-4e4d750808a8",
+    "server_id": "157bec0d-ed45-49be-9d32-196f3fa8b555",
+    "database_kind": "world"
+  },
+  "rows": [
+    {
+      "operation_id": "330e493a-31cd-4ac2-a3f1-9955150a5fab",
+      "character_id": "64f6c1ec-c78e-4f69-9652-bf28b5dda394",
+      "version": 480,
+      "committed_at": "2026-11-01T22:41:52.179323+03:00",
+      "fingerprint_sha256": "f0f882486cce71d9fc591935cae0ec8f9d98a0c0416540fcafa7414070dfd752",
+      "world_receipt_bytes": 108,
+      "action": 2,
+      "item": "84d66c54-60e6-d3ab-80a9-28e9f2efa169",
+      "target_client_id": 6,
+      "part": 1,
+      "message": "Шок снижен",
+      "receipt_sha256": "957d903f25c25470b4f5a50d0fff9ecab0c984bbe94caf8e97015ab8baa803d6"
+    }
+  ],
+  "purpose": "devgame-s3-v12-first-sedative-committed-with-fresh-ack",
+  "source_sha256": "faa2efba6d4db08f28a6734ff1b1a26c0b2f833afbfc1f047c1a50110bdb624c",
+  "links": [
+    {
+      "character_id": "64f6c1ec-c78e-4f69-9652-bf28b5dda394",
+      "body_id": "2371960a-3424-4f9e-ba3f-2cadf8e9f83e",
+      "uid_count": 19,
+      "money": 9985,
+      "before": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/evidence/64f6c1ec-c78e-4f69-9652-bf28b5dda394-inspect-after-v10-before-medical-target-fix.json",
+      "before_sha256": "7f0cb1bf3357942f745ca12c5d006ad987d2a06b7ed6f9b95846700082088980",
+      "after": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/evidence/64f6c1ec-c78e-4f69-9652-bf28b5dda394-inspect-after-v12-one-sedative-before-continuation.json",
+      "after_sha256": "c4beff46a566581d84501b704a3bedab561d48d83dc5b3b24a73e4a0ca01cdac",
+      "item_changes": [
+        {
+          "uid": "2e212077-846b-13cc-dccf-dcc59e318368",
+          "changes": {
+            "slot": [
+              "Hands",
+              "Storage"
+            ]
+          }
+        },
+        {
+          "uid": "84d66c54-60e6-d3ab-80a9-28e9f2efa169",
+          "changes": {
+            "quantity": [
+              3,
+              2
+            ],
+            "slot": [
+              "Storage",
+              "Hands"
+            ]
+          }
+        }
+      ],
+      "field_changes": {
+        "hunger": [
+          81.05832,
+          79.94789
+        ],
+        "thirst": [
+          71.59177,
+          69.92637
+        ],
+        "fatigue": [
+          18.937586,
+          20.047762
+        ],
+        "weight_grams": [
+          12433,
+          12383
+        ],
+        "general_xp": [
+          20,
+          25
+        ],
+        "skills": [
+          {
+            "Strength": 0,
+            "Endurance": 0,
+            "Weapons": 10,
+            "Medicine": 5,
+            "Repair": 0,
+            "Crafting": 0,
+            "Gathering": 0,
+            "Trading": 5,
+            "ArtifactSearch": 0
+          },
+          {
+            "Strength": 0,
+            "Endurance": 0,
+            "Weapons": 10,
+            "Medicine": 10,
+            "Repair": 0,
+            "Crafting": 0,
+            "Gathering": 0,
+            "Trading": 5,
+            "ArtifactSearch": 0
+          }
+        ]
+      }
+    },
+    {
+      "character_id": "8bcbd9d8-fa2b-4184-be66-f03c3f8ac316",
+      "body_id": "6c85aba6-aece-46e7-92cf-4d43b3274c0e",
+      "uid_count": 18,
+      "money": 10000,
+      "before": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/evidence/8bcbd9d8-fa2b-4184-be66-f03c3f8ac316-inspect-after-v10-before-medical-target-fix.json",
+      "before_sha256": "c71160c3b4b2d221c6666f1b5f8eac676834139c07ee3b1b9bf72bcc21ef00c2",
+      "after": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/evidence/8bcbd9d8-fa2b-4184-be66-f03c3f8ac316-inspect-after-v12-one-sedative-before-continuation.json",
+      "after_sha256": "2f235f39c419e9ef71eb954bb33b03dd3ff876a823697367c01050bb2d6d5b80",
+      "item_changes": [],
+      "field_changes": {
+        "hunger": [
+          87.06661,
+          86.00532
+        ],
+        "thirst": [
+          80.60307,
+          79.0114
+        ],
+        "fatigue": [
+          12.930562,
+          13.991607
+        ]
+      }
+    }
+  ],
+  "scope": "one existing QA operation; read only; no replay or new intent; fresh native ACK observed; whole clinical FAIL preserved",
+  "t3_go": false
+}

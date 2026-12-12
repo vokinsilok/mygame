@@ -1,0 +1,199 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -259,6 +259,8 @@
+                 if(!new[]{"Hands","Equip","Use","Sleep","Wake","Gather","CraftBandage"}.Contains(action)||!Enum.TryParse(action,out S2Action itemAction)
+                     ||!Guid.TryParse(Text(command,"operation"),out operation)||operation==Guid.Empty)throw new IOException("ITEM_ACTION_INVALID");
+                 bool production=action=="Gather"||action=="CraftBandage",savedReplay=(bool?)command["saved_replay"]??false;
++                bool stopAfterPending=(bool?)command["stop_after_pending"]??false;
++                if(stopAfterPending&&(action!="CraftBandage"||savedReplay))throw new IOException("PENDING_OBSERVATION_REQUIRES_NEW_CRAFT");
+                 ulong sourceTarget=ulong.MaxValue;
+                 if(action=="Gather"){int source=(int?)command["source_index"]??-1;if(source<0||source>1||Text(command,"item").Length>0)throw new IOException("GATHER_SOURCE_INVALID");sourceTarget=(ulong)source;}
+                 else if(command["source_index"]!=null||savedReplay&&!production)throw new IOException("PRODUCTION_REPLAY_OR_SOURCE_INVALID");
+@@ -273,6 +275,14 @@
+                     wakeWasSleeping=player.Sleeping.Value;submitted=true;nextRequest=Time.unscaledTime+5;player.Request(itemAction,item,target:sourceTarget,operation:operation);status="item_action_submitted";
+                 }
+                 if(production&&player.ActionEnds.Value>0){productionTimerSeen=true;productionMaxDuration=Math.Max(productionMaxDuration,player.ActionDuration.Value);}
++                if(stopAfterPending&&productionTimerSeen&&player.ActionEnds.Value>0){
++                    bool premature=player.LastActionOperation.Value.ToString()==operation.ToString("D")&&player.LastActionResult.Value==1;
++                    response=new JObject{["operation"]=operation.ToString("D"),["terminal"]=false,["pending_timer_observed"]=true,["terminal_success_ack_observed"]=premature,
++                        ["remaining_seconds"]=player.ActionEnds.Value-game.Network.ServerTime.Time,["action_duration"]=player.ActionDuration.Value,
++                        ["owner_nv_before"]=new JObject{["operation"]=productionBeforeOperation,["result"]=(int)productionBeforeResult},
++                        ["owner_nv_after"]=new JObject{["operation"]=player.LastActionOperation.Value.ToString(),["result"]=(int)player.LastActionResult.Value}};
++                    Finish(premature?"production_premature_success_ack":"production_pending_observed");return;
++                }
+                 if(action=="Sleep"){
+                     if(player.Sleeping.Value){response=new JObject{["ack_observed"]=false,["sleeping_transition_observed"]=!wakeWasSleeping};Finish(wakeWasSleeping?"sleep_already_asleep":"sleep_observed");}else if(Time.unscaledTime>=nextRequest){nextRequest=Time.unscaledTime+5;player.Request(itemAction,item,operation:operation);}return;
+                 }
+--- a/tools/s3/provenance-route.py
++++ b/tools/s3/provenance-route.py
+@@ -47,12 +47,14 @@
+         self.events, self.requests, self.replays = [], [], []
+         self.initial_core = None
+         self.craft_replay_gap = False
++        self.sale_total = 0
++        self.interrupted_craft = None
+ 
+     def operation(self, ordinal, label):
+         return str(uuid.uuid5(uuid.UUID(self.values['run_id']),
+                    f'personal-provenance:{self.args.route_id}:{ordinal}:{label}'))
+ 
+-    async def intent(self, action, label, *, source=None, uid=None, operation=None, replay=False):
++    async def intent(self, action, label, *, source=None, uid=None, operation=None, replay=False, result=1):
+         payload = {'kind': 'item-action', 'action': action,
+                    'operation': operation or self.operation(self.actor.ordinal, label)}
+         if source is not None:
+@@ -63,7 +65,7 @@
+             payload['saved_replay'] = True
+         sample = await self.actor.command(payload, label)
+         response = sample.get('response', {})
+-        if action == 'CraftBandage' and replay and sample.get('status') == 'production_replay_ack_unavailable':
++        if action == 'CraftBandage' and replay and result == 1 and sample.get('status') == 'production_replay_ack_unavailable':
+             # Current StartSurvivalCraft prior-receipt branch has no ACK. This is an explicit gap,
+             # not proof that an unchanged previous NV acknowledged this command.
+             self.check(response.get('timer_cycle_observed') is False
+@@ -74,8 +76,8 @@
+             self.replays.append({'kind': action, 'operation': payload['operation'],
+                                  'status': 'unsupported_fresh_ack', 'native_status': 'production_replay_ack_unavailable'})
+             return sample
+-        self.check(sample.get('status') == 'item_action_confirmed'
+-                   and response.get('operation') == payload['operation'] and response.get('result') == 1,
++        self.check(sample.get('status') == ('item_action_confirmed' if result == 1 else 'item_action_rejected')
++                   and response.get('operation') == payload['operation'] and response.get('result') == result,
+                    'REAL_PRODUCTION_EXACT_OPERATION_RESULT')
+         if action in S2_ACTION_WIRE:
+             self.check(response.get('owner_nv_matches') is True, 'PRODUCTION_OWNER_NV_MATCHES')
+@@ -89,6 +91,64 @@
+             else:
+                 self.check(response.get('timer_cycle_observed') is False, 'CRAFT_REPLAY_NO_NEW_TIMER')
+         return sample
++
++    async def sell_crafted_result(self, uid):
++        a = self.actor
++        await a.move(-1.5, 6, 'crafted-bandage-trader')
++        await a.refresh('crafted-bandage-sale-before')
++        trader = economy.find(a.view.get('traders', []), lambda row: row.get('near')
++                              and row.get('name') == 'Торговец заставы', 'CRAFT_RESULT_TRADER_NOT_NEAR')['id']
++        quote = await a.request('shop-sale-quote', {'trader': trader, 'item': uid}, 'crafted-bandage-sale-quote')
++        price = quote.get('detail', {}).get('trade', {})
++        require(type(price.get('Total')) is int and price['Total'] > 0 and price.get('Token'), 'ACTUAL_CRAFT_SALE_QUOTE')
++        before = economy.money(a.view)
++        args = {'trader': trader, 'item': uid, 'token': price['Token']}
++        op = self.operation(a.ordinal, 'crafted-bandage-sale')
++        await a.request('shop-sell', args, 'crafted-bandage-sale', operation=op)
++        self.check(uid not in economy.ids(a.view) and economy.money(a.view) == before + price['Total'], 'CRAFT_RESULT_ACTUALLY_SOLD_EXACT_UID_PRICE')
++        after = core(a.view)
++        reply = await a.request('shop-sell', args, 'crafted-bandage-sale-replay', operation=op)
++        self.check(reply.get('replayed') is True and core(a.view) == after, 'CRAFT_SALE_REPLAY_NO_SECOND_PAYMENT')
++        self.sale_total = price['Total']
++        self.requests.append({'action': 'shop-sell', 'operation': op, 'item': uid, 'actual_total': self.sale_total,
++                              'event_id_rule': 'operation', 'earned_general_xp': 5, 'earned_trading_xp': 5,
++                              'provenance_retirement': 's3-history-provenance npc-sale; preserve Craft ProofBefore'})
++
++    async def interrupt_new_craft(self, active_run):
++        a = self.actor
++        cloth = await self.gather(0, 'gather-interrupted-craft-cloth', active_run)
++        await self.services('interrupted-craft-return')
++        await a.move(0, 8, 'C2-workbench-aisle')
++        await a.move(-4, 8, 'C2-workbench-position')
++        await a.refresh('C2-before-reservation')
++        before = core(a.view); owner = a.owner
++        C2 = self.operation(a.ordinal, 'C2-interrupted-bandage')
++        pending = await a.command({'kind': 'item-action', 'action': 'CraftBandage', 'item': cloth,
++            'operation': C2, 'stop_after_pending': True}, 'C2-reservation-pending-observed')
++        response = pending.get('response', {})
++        self.check(pending.get('status') == 'production_pending_observed' and response.get('operation') == C2
++                   and response.get('terminal') is False and response.get('pending_timer_observed') is True
++                   and response.get('terminal_success_ack_observed') is False and response.get('remaining_seconds', 0) >= 8,
++                   'C2_REAL_PENDING_IS_NOT_TERMINAL_SUCCESS')
++        await a.stop()
++        self.check(a.transports[-1]['metrics'].get('lease_cleanup_confirmed') is True, 'C2_OWN_FIRST_NATIVE_LEASE_CLEANED')
++        await a.boot(reconnect=True)
++        self.check(a.owner == owner, 'C2_RECONNECTED_SAME_PUBLIC_ID')
++        await a.refresh('C2-after-reconnect-prepared')
++        self.check(core(a.view) == before and quantity(a.view, cloth) == 2, 'C2_CANCELLED_RESERVATION_PRESERVED_EXACT_CLOTH_AND_UIDS')
++        await self.outside('C2-replay-away-from-workbench')
++        rejected = await self.intent('CraftBandage', 'C2-reservation-only-replay-reject', uid=cloth,
++                                     operation=C2, replay=True, result=2)
++        await a.refresh('C2-after-rejected-replay')
++        self.check(core(a.view) == before and quantity(a.view, cloth) == 2
++                   and rejected['response'].get('timer_cycle_observed') is False, 'C2_REJECT_NO_TIMER_RESULT_CONSUMPTION')
++        self.interrupted_craft = {'request_operation': C2, 'ingredient_uid': cloth, 'ingredient_quantity': 2,
++            'result_uid_rule': 'DeterministicId(request_operation,"result")',
++            'completion_operation_rule': 'DeterministicId(request_operation,"complete")',
++            'completion_must_be_absent': True, 'reservation_count': 1, 'terminal_replay_result': 2,
++            'same_public_id_observed': True, 'pending_response': response}
++        native.write_private(self.evidence / 'private-C2-interrupted.json',
++                             {'before': before, 'after': core(a.view), 'contract': self.interrupted_craft})
+ 
+     async def outside(self, label):
+         await self.actor.move(0, 5.2, label + '-inner-door')
+@@ -221,6 +281,8 @@
+             'template': 11, 'quantity': 1, 'active_run': workshop,
+             'event_id_rule': 'DeterministicId(commit_operation,"s3-result")'})
+         craft_after = core(a.view)
++        await self.sell_crafted_result(bandage)
++        await self.outside('C1-completed-replay-away-from-workbench')
+         # A new real Hands request makes the old Craft NV insufficient as a replay proof.
+         food = economy.item(a.view, 9)['id']
+         await self.intent('Hands', 'craft-replay-ack-challenge', uid=food)
+@@ -229,17 +291,19 @@
+         replay = await self.intent('CraftBandage', 'craft-saved-replay-after-hands', uid=craft_cloth,
+                                    operation=craft_op, replay=True)
+         await a.refresh('craft-after-replay-attempt')
+-        self.check(core(a.view) == replay_baseline, 'CRAFT_REPLAY_ATTEMPT_NO_EXTRA_INVENTORY_OR_MONEY')
++        self.check(core(a.view) == replay_baseline and bandage not in economy.ids(a.view),
++                   'C1_SOLD_RESULT_REPLAY_NO_NEW_ITEM_TIMER_OR_MONEY')
+         native.write_private(self.evidence / 'private-craft.json', {'before': before_craft, 'after': craft_after,
+             'replay_baseline_after_hands': replay_baseline,
+             'replay_status': replay.get('status'), 'fresh_ack_gap': self.craft_replay_gap})
+-        await a.move(-1.5, 6, 'workshop-trader-submit')
++        await self.interrupt_new_craft(workshop)
++        await self.services('workshop-final-submit')
+         await a.refresh('before-metal-submit')
+         await self.submit(workshop, 'metal', metal_a, 2, 'submit-workshop-metal-a')
+         await self.submit(workshop, 'metal', metal_b, 1, 'submit-workshop-metal-b')
+         self.check(quantity(a.view, metal_b) == 1 and quantity(a.view, initial_metal) == 6, 'REAL_METAL_REMAINDER_SYNTHETIC_UNTOUCHED')
+         await self.complete(workshop, 250, 'complete-workshop')
+-        self.check(economy.money(a.view) == 10400 and not a.view.get('rewards')
++        self.check(economy.money(a.view) == 10400 + self.sale_total and not a.view.get('rewards')
+                    and any(q['id'] == 'zastava-supply-repeat' for q in a.view.get('questDefinitions', [])),
+                    'PERSONAL_CHAIN_MONEY_ITEMS_ACCESS')
+         final = await a.command({'kind': 'snapshot'}, 'final-progression-NV')
+@@ -248,17 +312,22 @@
+             'run_id': self.values['run_id'], 'server_id': self.values['server'], 'actor_ordinal': a.ordinal,
+             'actor_id': a.row['account_id'], 'initial_core': self.initial_core, 'expected_final_core': core(a.view),
+             'events': self.events, 'quest_requests': self.requests, 'replay_evidence': self.replays,
++            'C1_crafted_result_sold_uid': bandage, 'C1_sale_actual_total': self.sale_total,
++            'C2_interrupted_craft': self.interrupted_craft,
+             'craft_replay_fresh_ack_gap': self.craft_replay_gap,
+-            'expected_earned_delta': {'GeneralXp': 325, 'GatheringXp': 70, 'CraftingXp': 5, 'Money': 400,
+-                                     'NpcReputation': {'zastava-trader': 10, 'zastava-registrar': 10}},
++            'expected_earned_delta': {'GeneralXp': 335, 'GatheringXp': 75, 'CraftingXp': 5, 'TradingXp': 5,
++                                     'Money': 400 + self.sale_total,
++                                     'NpcReputation': {'zastava-trader': 10 + self.sale_total // 1000, 'zastava-registrar': 10}},
+             'checks': ['Format6 decode after own native+lease cleanup; compare every UID/template/parent/H/M/quantity and money',
+                        'Every Gather request has exactly one ledger/world receipt, event s3-result and harvest entity write; no replay XP/stock/item duplicate',
+                        'Metal provenance eligible for workshop only when personally gathered after accept; submit2+1 consumes3 and leaves1 tied to own Gather event',
+                        'Synthetic baseline metal6 unchanged; rejected synthetic submit receipt absent',
+                        'Supply gathered cloth2 consumed once; supply Bandage2 claimed once; immutable rights retained',
+-                       'Craft start and deterministic complete receipts once each; crafted Bandage1 provenance producer/event/eligible run, ingredient cloth2 retired',
+-                       'General325/Gathering70/Crafting5 are earned deltas from ordinary fixture baseline, not synthetic society intro',
+-                       'No target damage/combat/recovery/soak claim; craft replay ACK gap remains if no fresh native ACK within5s']})
++                       'C1 start and deterministic complete receipts once each; one Craft event. Crafted Bandage sold: s3-history-provenance npc-sale retirement must preserve ProofBefore/RetiredQuantity; active proof may be pruned',
++                       'C1 replay succeeds after actual result UID sale, HandsFood, outside workbench; no extra result/XP/timer',
++                       'C2 reservation exactly once, deterministic complete absent, no C2 Craft event/result UID; same publicID reconnect preserves new Cloth2/UID and sameC2 rejects without timer',
++                       'General335/Gathering75/Crafting5/Trading5 and money400+actualsale are earned deltas; interrupted C2 gives zero Craft XP',
++                       'No target damage/combat/recovery/soak claim; any missing fresh native ACK remains a gap']})
+ 
+     async def claim_supply(self):
+         a = self.actor
+@@ -336,6 +405,9 @@
+             'failure_step': route.step if failure else None, 'cleanup_error': cleanup,
+             'lease_cleanup_confirmed': route.actor.client.metrics.get('lease_cleanup_confirmed') if route.actor.client else None,
+             'checks': dict(route.checks), 'operations': len(route.requests), 'produced_events': len(route.events),
++            'C1_sale_actual_total': route.sale_total, 'C2_interruption_observed': route.interrupted_craft is not None,
++            'native_sessions': len(route.actor.transports),
++            'all_own_leases_cleaned': all(row['metrics'].get('lease_cleanup_confirmed') is True for row in route.actor.transports),
+             'money': economy.money(route.actor.view) if route.actor.view else None,
+             'uid_hash': economy.uid_hash(economy.inventory(route.actor.view)) if route.actor.view else None,
+             'elapsed_seconds': round(time.monotonic() - started, 3), 'deadline_seconds': args.seconds,

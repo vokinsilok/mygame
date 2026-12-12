@@ -1,0 +1,120 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5WeaponGeometry.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5WeaponGeometry.cs
+@@ -0,0 +1,27 @@
++using System;
++using UnityEngine;
++namespace DevGame.S1
++{
++    public static class S5WeaponGeometry
++    {
++        public const float BarrelRadius=.035f;
++        public static Vector3 Muzzle(Vector3 eye,float yaw,Vector3 aim,bool ads,S3WeaponProfile profile)
++        {
++            if(profile==null||!float.IsFinite(aim.sqrMagnitude)||aim.sqrMagnitude<.9f||aim.sqrMagnitude>1.1f)
++                throw new InvalidOperationException("S5_WEAPON_AIM_INVALID");
++            if(profile.Weapon==S1ItemTemplate.Rifle)
++                return eye-Vector3.up*.205f+(Quaternion.Euler(0,yaw,0)*Vector3.right)*.22f+aim.normalized*1.37f;
++            Vector3 offset=new Vector3(ads?profile.AdsX:profile.HipX,ads?profile.AdsY:profile.HipY,ads?profile.AdsZ:profile.HipZ);
++            return eye+Quaternion.LookRotation(aim.normalized,Vector3.up)*offset;
++        }
++        // Включает начальное перекрытие: ray/sphere sweep не обнаруживает все случаи старта внутри стены.
++        public static bool Blocked(PhysicsScene scene,Vector3 eye,Vector3 muzzle,Transform owner)
++        {
++            if(!scene.IsValid()||owner==null||!float.IsFinite(eye.sqrMagnitude)||!float.IsFinite(muzzle.sqrMagnitude))return true;
++            var colliders=S4PhysicsQuery.OverlapCapsule(scene,eye-Vector3.up*.205f,muzzle,BarrelRadius,Physics.DefaultRaycastLayers);
++            foreach(var collider in colliders)
++                if(collider!=null&&!collider.transform.IsChildOf(owner))return true;
++            return false;
++        }
++    }
++}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5LongWeaponPresentation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5LongWeaponPresentation.cs
+@@ -0,0 +1,35 @@
++using System;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++namespace DevGame.S1
++{
++    // Только владелец видит этот pivot. Все решения о выстреле принимает сервер по своей physics scene.
++    [DefaultExecutionOrder(600)]
++    public sealed class S5LongWeaponPresentation:MonoBehaviour
++    {
++        S1Player actor;Camera view;float lowered;
++        public bool Obstructed{get;private set;}
++        public void Configure(S1Player owner,Camera camera){actor=owner;view=camera;}
++        void LateUpdate()
++        {
++            if(actor==null||view==null||!actor.IsOwner||!actor.IsSpawned)return;
++            var type=(S1ItemTemplate)actor.WeaponTemplate.Value;bool blocked=false;
++            if(S3WeaponCatalog.IsFirearm(type))
++            {
++                try
++                {
++                    var muzzle=S5WeaponGeometry.Muzzle(view.transform.position,actor.Avatar.Yaw.Value,
++                        view.transform.forward,actor.WeaponAiming.Value,S3WeaponCatalog.Profile(type));
++                    blocked=S5WeaponGeometry.Blocked(actor.gameObject.scene.GetPhysicsScene(),view.transform.position,muzzle,actor.transform);
++                }
++                catch(InvalidOperationException){blocked=true;}
++            }
++            Obstructed=blocked;
++            // Когда путь чист, barrel немедленно возвращён в canonical firing pose; возврат отдачи камеры здесь не выполняется.
++            lowered=blocked?Mathf.MoveTowards(lowered,1,Time.unscaledDeltaTime*10):0;
++            transform.localPosition=new Vector3(0,-.09f,-.22f)*lowered;
++            transform.localRotation=Quaternion.Euler(28*lowered,0,0);
++        }
++        void OnDisable(){lowered=0;Obstructed=false;transform.localPosition=Vector3.zero;transform.localRotation=Quaternion.identity;}
++    }
++}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -517,8 +517,7 @@
+                 if (kind == ExpeditionAction.Fire) {
+                     if (rounds.Count >= 64 || Time.realtimeSinceStartupAsDouble < s.NextFire || aim.sqrMagnitude < .9f || aim.sqrMagnitude > 1.1f ||
+                         Vector3.Dot(Quaternion.Euler(0, player.Avatar.Yaw.Value, 0) * Vector3.forward, new Vector3(aim.x, 0, aim.z).normalized) < .5f){AckWeapon(s,id,true);return;}
+-                    Vector3 shoulder = player.Avatar.ServerEyePosition - Vector3.up * .205f;
+-                    if (S4PhysicsQuery.Linecast(S4ActorPhysics(s),shoulder,Muzzle(player,aim),out _,Physics.DefaultRaycastLayers)) {
++                    if (S5WeaponGeometry.Blocked(S4ActorPhysics(s),player.Avatar.ServerEyePosition,Muzzle(player,aim),player.transform)) {
+                         player.Message.Value = new FixedString512Bytes("Опустите ствол: перед оружием препятствие");AckWeapon(s,id,true); return;
+                     }
+                     s.NextFire = Time.realtimeSinceStartupAsDouble + .22 * Math.Min(2,s.State.Vitals.ArmStabilityMultiplier());
+@@ -641,10 +640,7 @@
+         static Vector3 Muzzle(S1Player player, Vector3 aim,S3WeaponProfile profile=null)
+         {
+             profile=profile??S3WeaponCatalog.Profile((S1ItemTemplate)player.WeaponTemplate.Value);
+-            if(profile.Weapon==S1ItemTemplate.Rifle){Vector3 right=Quaternion.Euler(0,player.Avatar.Yaw.Value,0)*Vector3.right;return player.Avatar.ServerEyePosition-Vector3.up*.205f+right*.22f+aim.normalized*1.37f;}
+-            bool ads=player.WeaponAiming.Value;
+-            Vector3 offset=new Vector3(ads?profile.AdsX:profile.HipX,ads?profile.AdsY:profile.HipY,ads?profile.AdsZ:profile.HipZ);
+-            return player.Avatar.ServerEyePosition+Quaternion.LookRotation(aim.normalized,Vector3.up)*offset;
++            return S5WeaponGeometry.Muzzle(player.Avatar.ServerEyePosition,player.Avatar.Yaw.Value,aim,player.WeaponAiming.Value,profile);
+         }
+         void Shoot(Vector3 origin, Vector3 aim, Guid shooter, Guid operation, bool protectedAtAttack,S3WeaponProfile profile,Guid shooterBody)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
+@@ -43,7 +43,7 @@
+         Vector3 pendingWeaponAim;
+         double nextWeaponRetry;
+         bool gunMounted, detectorMounted;
+-        GameObject mountedGun;
++        GameObject mountedGun, mountedWeaponPivot;
+         GunFeedback gunFeedback;
+         public DetectorFeedback detectorFeedback;
+         double nextDetectorPing;
+@@ -246,10 +246,14 @@
+             var type=(S1ItemTemplate)local.WeaponTemplate.Value;
+             if(!S3WeaponCatalog.IsFirearm(type))return;
+             if(mountedGun!=null&&MountedWeaponTemplate==type)return;
+-            if(mountedGun!=null)Destroy(mountedGun);mountedGun=null;gunFeedback=null;MountedMuzzle=null;gunMounted=false;MountedWeaponTemplate=type;
++            if(mountedWeaponPivot!=null)Destroy(mountedWeaponPivot);else if(mountedGun!=null)Destroy(mountedGun);
++            mountedWeaponPivot=null;mountedGun=null;gunFeedback=null;MountedMuzzle=null;gunMounted=false;MountedWeaponTemplate=type;
+             var prefab=type==S1ItemTemplate.M700?m700Prefab:gunPrefab;
+             var camera=local.GetComponentInChildren<Camera>();if(prefab==null||camera==null)return;
+-            camera.cullingMask&=~(1<<31);mountedGun=Instantiate(prefab,camera.transform,false);
++            camera.cullingMask&=~(1<<31);
++            mountedWeaponPivot=new GameObject("Упор оружия");mountedWeaponPivot.transform.SetParent(camera.transform,false);
++            mountedWeaponPivot.AddComponent<S5LongWeaponPresentation>().Configure(local,camera);
++            mountedGun=Instantiate(prefab,mountedWeaponPivot.transform,false);
+             mountedGun.transform.localPosition=type==S1ItemTemplate.M700?Vector3.zero:new Vector3(.22f,-.25f,.5f);
+             if(type==S1ItemTemplate.M700){mountedGun.transform.localRotation=Quaternion.identity;mountedGun.transform.localScale=Vector3.one;mountedGun.AddComponent<S3M700Animation>().Configure(this,local);}
+             gunFeedback=mountedGun.GetComponentInChildren<GunFeedback>();MountedMuzzle=gunFeedback?.Muzzle;

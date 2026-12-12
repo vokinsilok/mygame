@@ -1,0 +1,11 @@
+--- a/S1Game.cs
++++ b/S1Game.cs
+@@ -98,6 +98,8 @@
+             Metrics = gameObject.AddComponent<S1RuntimeMetrics>(); Metrics.Game = this;
+             Network = gameObject.AddComponent<NetworkManager>();
+             var transport = gameObject.AddComponent<UnityTransport>();
++            // Ограниченные очереди пакетов для одновременных входов и репликации мира.
++            transport.MaxPacketQueueSize = IsDedicated ? 1024 : 256;
+             Network.NetworkConfig = new NetworkConfig { NetworkTransport = transport, TickRate = 30,
+                 ProtocolVersion = 204, ConnectionApproval = true, ClientConnectionBufferTimeout = 20,
+                 EnableSceneManagement = false, ForceSamePrefabs = true };

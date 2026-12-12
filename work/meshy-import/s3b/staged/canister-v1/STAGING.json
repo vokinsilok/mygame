@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "assetId": "canister",
+  "version": "v1",
+  "status": "staged-not-unity-verified",
+  "model": "source/raw/canister-original.glb",
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Рабочая высота обычной 20-литровой канистры по типу референса; объём не измерен.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.47,
+    "uniformScaleToTarget": 0.24702518025514422,
+    "physicalDimensionsVerified": false
+  },
+  "targetAxes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "left"
+  },
+  "itemMapping": [],
+  "materials": "MATERIALS.json",
+  "inspection": "INSPECTION.json",
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "taskId": "01a197f5-53f7-75a8-9f34-c4d7e9946680",
+    "taskIdConfirmed": true
+  },
+  "sourceFiles": [
+    {
+      "source": "assets-source/meshy/canister/v1/READY.json",
+      "staged": "provenance/READY.json",
+      "sha256": "1ba8d5d3bde023a4700a6336791d25577021a799a094c6f1265a9abd76a67708"
+    },
+    {
+      "source": "assets-source/meshy/canister/v1/PASSPORT.json",
+      "staged": "provenance/PASSPORT.json",
+      "sha256": "ddbd84e3553504544b074d4dc7a77cb99dd24ef1a45ced50beaade7ee27951d4"
+    },
+    {
+      "source": "assets-source/meshy/canister/v1/raw/canister-original.glb",
+      "staged": "source/raw/canister-original.glb",
+      "sha256": "b360d3072690cda8de132795720c33bb859c20146c4c25c65436a50900352fc7"
+    }
+  ],
+  "textureSources": [
+    {
+      "original": "textures/original/glb-image-0.bin",
+      "sha256": "0b3af8cc9cfc7f4c7d1b4f21b4c6a773933b5601f39110ba800396ed8320cd7d",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-2.bin",
+      "sha256": "138f1ff647820014bd1919962196566400da82340ab10000748f7a4e43599dd4",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-1.bin",
+      "sha256": "bd987579df5a6bfd2bdbc2875ec58b58ec7e611f8c9e477bdd48c8efe46dc53e",
+      "role": "glTF-image",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "blockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "limitations": [
+    "Геометрия, масштаб, pivot, UV/LOD/коллизии и скрытые поверхности не проверены",
+    "S3ApprovedItemImporter frozen ItemsV2 не читает этот staging manifest без отдельной адаптации",
+    "Alpha metallic-smoothness — данные; не включать alphaIsTransparency для этой карты",
+    "Исходники сохранены; преобразованы только производные PNG, координаты модели не менялись"
+  ]
+}

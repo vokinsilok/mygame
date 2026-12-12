@@ -1,0 +1,15 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
+@@ -86,6 +86,12 @@
+             return Time.unscaledTime < hudMessageUntil ? lastHudMessage : "";
+         }
+ 
++#if (DEVELOPMENT_BUILD || UNITY_EDITOR) && !UNITY_SERVER
++        public bool TryDiagnosticVehicleInput(float throttle,float steer,float brake,float collective,float pitch,float roll,float seconds)
++            => vehicleBridge!=null&&vehicleBridge.TryDiagnosticInput(throttle,steer,brake,collective,pitch,roll,seconds);
++        public void StopDiagnosticVehicleInput()=>vehicleBridge?.StopDiagnosticInput();
++        public JObject ReadDiagnosticVehicleInput()=>vehicleBridge!=null?vehicleBridge.ReadDiagnosticInput():new JObject{["available"]=false};
++#endif
+         public bool IsActive => initialized && isActiveAndEnabled && game != null && game.LocalPlayer != null;
+         public bool TryWorldInteraction() => IsActive &&
+             ((populationBridge?.TryInteract() ?? false) || (vehicleBridge?.TryInteract() ?? false));

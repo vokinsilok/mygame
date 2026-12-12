@@ -1,0 +1,25 @@
+{
+  "status": "KNOWN_PUBLIC_OFFER_NUMERIC_TYPE_GUARD_FAILED_BEFORE_QUOTE_BUY",
+  "summary_sha256": "f25f10813aa97b72efcb7d06bcc731edda22a69edb9129d448ba6823afa04321",
+  "before": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/evidence/fcbea643-85ef-4838-b314-5aade17cf627-inspect-repair46-route1-fail.json",
+  "after": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/evidence/fcbea643-85ef-4838-b314-5aade17cf627-inspect-repair46-offer2-fail.json",
+  "after_sha256": "cbfa9b2ccf17dd20d0275c7949c0b6fa78dc45cf09c92a5169fa666b1b010957",
+  "all18_UID_Origin_slots_body_money10000_ammo60_XP0_exact": true,
+  "actual_changed_fields": [
+    "position",
+    "hunger",
+    "thirst",
+    "fatigue"
+  ],
+  "quote_commands": 0,
+  "buy_commands": 0,
+  "actual_RepairKit_offer": {
+    "stock": 100,
+    "sell": true,
+    "catalogSellMin": 3.75,
+    "catalogSellMax": 6.25
+  },
+  "cause": "Catalog price DTO fields are decimal serialized as JSON real; external guard incorrectly required int",
+  "product_pricing_code": "S3Economy.cs:36 decimal fields, SellUnit:476 rounds price to integer",
+  "no_resign_reset_refund_rebuy": true
+}

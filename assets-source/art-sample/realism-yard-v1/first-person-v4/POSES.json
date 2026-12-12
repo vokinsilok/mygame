@@ -1,0 +1,111 @@
+{
+  "schema": "devgame.fp-poses.v1",
+  "version": "realism-fp-v4",
+  "rest": "v4: локти подведены под естественную длину предплечий, опорная кисть на10.5см ближе к коробке; исходный артикулированный bind хват/rig сохранён.",
+  "fixedMagazine": true,
+  "durations_seconds": {
+    "Idle": 2,
+    "Aim": 0.2,
+    "Fire": 0.14,
+    "BoltCycleDemo": 1.1
+  },
+  "transforms_unity": {
+    "Idle": {
+      "WeaponRoot": {
+        "position": [
+          0.16,
+          -0.17,
+          0.42
+        ],
+        "euler": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "Aim": {
+      "WeaponRoot": {
+        "position": [
+          0,
+          -0.054016,
+          0.18
+        ],
+        "euler": [
+          0,
+          0,
+          0
+        ]
+      },
+      "arms_note": "Legacy socket review only: у bare M700 нет пригодной пары целик/мушка или оптики. Это не готовый ADS. Для отдельного предложенного модуля смотреть OPTIC_PROPOSED.json; root и руки двигать на общую дельту, затем проверить native alignment/clipping."
+    },
+    "Fire": {
+      "samples": [
+        {
+          "time": 0,
+          "root_delta": [
+            0,
+            0,
+            0
+          ],
+          "pitch": 0
+        },
+        {
+          "time": 0.035,
+          "root_delta": [
+            0,
+            0.004,
+            -0.025
+          ],
+          "pitch": -2.2
+        },
+        {
+          "time": 0.14,
+          "root_delta": [
+            0,
+            0,
+            0
+          ],
+          "pitch": 0
+        }
+      ]
+    },
+    "BoltCycleDemo": {
+      "status": "Реальная weighted bone BOLT; визуальная демонстрация механизма, кисти остаются в bind хвате. Это не reload с взаимодействием руки.",
+      "rig": "M700_WeaponRig",
+      "bone": "BOLT",
+      "lookupSocket": "BoltPivot",
+      "bindingNote": "BoltPivot — только lookup; движение одного empty не двигает geometry. Менять реальную BOLT bone, учитывая её parent/rest matrix. Нет MagazinePivot и анимации выпадения магазина.",
+      "sampleSpace": "WeaponRoot: lift вокруг оси +Z; slide вдоль -Z. Blender source bone эквивалент: rotation localY65deg/location localY+.092m.",
+      "samples": [
+        {
+          "time": 0,
+          "liftDegrees": 0,
+          "slideBackMetres": 0
+        },
+        {
+          "time": 0.25,
+          "liftDegrees": 65,
+          "slideBackMetres": 0
+        },
+        {
+          "time": 0.55,
+          "liftDegrees": 65,
+          "slideBackMetres": 0.092
+        },
+        {
+          "time": 0.85,
+          "liftDegrees": 65,
+          "slideBackMetres": 0
+        },
+        {
+          "time": 1.1,
+          "liftDegrees": 0,
+          "slideBackMetres": 0
+        }
+      ]
+    }
+  },
+  "authoredClips": false,
+  "handBoltReloadInteraction": false
+}

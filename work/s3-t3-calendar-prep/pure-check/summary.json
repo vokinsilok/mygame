@@ -1,0 +1,109 @@
+{
+  "status": "PASS_SYNTHETIC_FIXTURE_PREPARATION_ONLY",
+  "changed_sources": [
+    "tests/s3/ScenarioFixture/Program.cs"
+  ],
+  "calendar_fixture_changed": false,
+  "csproj_changed": false,
+  "build": {
+    "final_exit_code": 0,
+    "warnings": 0,
+    "errors": 0,
+    "network_restore": false,
+    "first_failed_build_preserved": "build.log",
+    "first_failed_reason": "CS0136: локальные now/progress конфликтовали с нижним bootstrap scope; переименованы в calendarNow/calendarProgress",
+    "final_log": "build-r3.log",
+    "final_result": "build-r3-result.json"
+  },
+  "calendar_case": {
+    "action": "self-check-calendar",
+    "profile": "calendar-offline-v1",
+    "passed": true,
+    "synthetic_initial_state": true,
+    "gameplay_progress_claimed": false,
+    "runtime_or_database_checked": false,
+    "system_clock_changed": false,
+    "server_clock_override": false,
+    "characters": 50,
+    "character_format": 6,
+    "typed_documents": [
+      "economy",
+      "auction",
+      "society",
+      "storage",
+      "progress",
+      "administration",
+      "spawn"
+    ],
+    "captured_real_unix_seconds": 1793391532,
+    "deadline_unix_seconds": 1793391712,
+    "default_bid_duration_seconds": 86400,
+    "default_rent_period_seconds": 604800,
+    "visits": 3,
+    "cupboards": 2,
+    "unique_item_uids": 900,
+    "escrow": [
+      100,
+      150
+    ],
+    "pure_offline_settlement": {
+      "seller_credit": 142,
+      "losing_refund": 100,
+      "winner_extra_charge": 0,
+      "repeated_settlement_unchanged": true
+    },
+    "characters_and_seven_documents_roundtrip": true,
+    "prepared_profile_unchanged_by_settlement": true
+  },
+  "baseline_case": {
+    "action": "self-check",
+    "character_format": 6,
+    "typed_documents": [
+      "economy",
+      "auction",
+      "society",
+      "storage",
+      "progress",
+      "administration",
+      "spawn"
+    ],
+    "passed": true,
+    "runtime_or_database_checked": false,
+    "sustain_supplies": {
+      "characters": 50,
+      "food_per_character": 20,
+      "distinct_water_bottles_per_character": 8,
+      "water_ml_per_character": 8000,
+      "max_weight_grams": 27710,
+      "min_carry_limit_grams": 45000,
+      "no_overweight": true,
+      "global_uids_unique": true,
+      "starter_uids_preserved": true
+    },
+    "ordinary_profile_unchanged": true
+  },
+  "pure_case_guards": {
+    "calendar_and_baseline_return_before_env_open_store": true,
+    "qa_db_pg_environment_removed": true,
+    "successful_execution_would_fail_at_Env_if_pure_return_were_not_taken": true
+  },
+  "test_results": {
+    "calendar_exit": 0,
+    "baseline_exit": 0
+  },
+  "binary_sha256": "344be254ee29b37d85af8e68b4c84fb214278a68eda4a395be7e6a8726178e45",
+  "own_processes_remaining": [],
+  "process_basis": "Все собственные dotnet subprocess дождались завершения; build servers disabled. Долгоживущих процессов не запускалось.",
+  "new_run_exists": false,
+  "stand_created_or_seeded": false,
+  "database_or_network_used": false,
+  "unity_native_services_started": false,
+  "calendar_runtime_verified": false,
+  "actualRepaint_verified": false,
+  "full_t3_complete": false,
+  "snapshot_added_fields": {
+    "items.bolt": "S1InventoryItem.BoltState: enum numeric JSON",
+    "items.chamber": "S1InventoryItem.ChamberState: enum numeric JSON"
+  },
+  "last_combat_source": "Существующий typed inspect-world storage.Combat.LastCombatUnixSeconds; Snapshot не вычисляет дату и не добавляет DBread"
+}

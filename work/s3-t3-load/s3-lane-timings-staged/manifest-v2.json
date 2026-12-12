@@ -1,0 +1,202 @@
+{
+  "purpose": "BOUNDED_S3_LANE_AND_PROJECTION_ELAPSED_TIMINGS_ONLY",
+  "status": "SOURCE_ONLY_REVIEW_PENDING",
+  "base_source_sha256": "a53fe7a39e85d2d251e1360e43602ab1c898b1e0005e03f67a19f88b4f0dd53f",
+  "source_files": 587,
+  "changes": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "before_sha256": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+      "after_sha256": "b52d60e1bb5540bfd0c2ed50014f96dddb8faaae5f693280e4a23760a06bb4d1",
+      "meta_sha256": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af",
+      "literal_replacements": [
+        [
+          "        int s3Queued;",
+          "        int s3Queued;\n\n        // Ограниченные замеры времени: без аргументов запросов, идентификаторов и сохранённых данных.\n        enum S3TimingPart { RequestWait,RequestHold,Lookup,Resolve,LockWork,Apply,Commit,CalendarWait,CalendarHold,CalendarMaintain,PlayedCheckpoint,EventsWait,EventsHold,Projection,Spawns,Inventory,Availability,SendSerialize,SendDispatch,Navigation,PoseSave,Survival,StepS3,Count }\n        [Serializable] sealed class S3TimingRow { public string name;public long count;public double elapsed_ms_total,elapsed_ms_max; }\n        [Serializable] sealed class S3TimingReport {\n            public bool valid;public int queue_current,queue_max;public long queue_rejected,serialized_json_chars,serialized_json_utf8_bytes;\n            public string lane_owner;public double lane_current_age_ms;public S3TimingRow[] parts;\n        }\n        readonly long[] s3TimingCounts=new long[(int)S3TimingPart.Count],s3TimingTicks=new long[(int)S3TimingPart.Count],s3TimingMaxTicks=new long[(int)S3TimingPart.Count];\n        bool s3TimingValid=true;int s3TimingQueueMax,s3TimingOwner=-1;long s3TimingRejected,s3TimingJsonChars,s3TimingUtf8Bytes,s3TimingOwnedAt;\n        static long S3TimingBegin()=>System.Diagnostics.Stopwatch.GetTimestamp();\n        void S3TimingEnd(S3TimingPart part,long began) {\n            try { long ticks=S3TimingBegin()-began;if(ticks<0){s3TimingValid=false;return;}int i=(int)part;\n                unchecked{s3TimingCounts[i]++;s3TimingTicks[i]+=ticks;}if(ticks>s3TimingMaxTicks[i])s3TimingMaxTicks[i]=ticks;\n            }catch(Exception){s3TimingValid=false;}\n        }\n        void S3TimingOwn(S3TimingPart part,long began){s3TimingOwner=(int)part;s3TimingOwnedAt=began;}\n        void S3TimingRelease(S3TimingPart part,long began){S3TimingEnd(part,began);s3TimingOwner=-1;s3TimingOwnedAt=0;}\n        void S3TimingReject(){unchecked{s3TimingRejected++;}}\n        void S3TimingQueue(){if(s3Queued>s3TimingQueueMax)s3TimingQueueMax=s3Queued;}\n        void S3TimingJson(int chars,int bytes){unchecked{s3TimingJsonChars+=chars;s3TimingUtf8Bytes+=bytes;}}\n        S3TimingReport CaptureS3Timing() {\n            try {\n                double ms=1000d/System.Diagnostics.Stopwatch.Frequency;\n                var report=new S3TimingReport{valid=s3TimingValid,queue_current=s3Queued,queue_max=Math.Max(s3Queued,s3TimingQueueMax),queue_rejected=s3TimingRejected,\n                    serialized_json_chars=s3TimingJsonChars,serialized_json_utf8_bytes=s3TimingUtf8Bytes,\n                    lane_owner=s3TimingOwner<0?\"\":((S3TimingPart)s3TimingOwner).ToString(),lane_current_age_ms=s3TimingOwnedAt==0?0:Math.Max(0,(S3TimingBegin()-s3TimingOwnedAt)*ms),\n                    parts=new S3TimingRow[(int)S3TimingPart.Count]};\n                for(int i=0;i<report.parts.Length;i++){report.parts[i]=new S3TimingRow{name=((S3TimingPart)i).ToString(),count=s3TimingCounts[i],elapsed_ms_total=s3TimingTicks[i]*ms,elapsed_ms_max=s3TimingMaxTicks[i]*ms};s3TimingCounts[i]=s3TimingTicks[i]=s3TimingMaxTicks[i]=0;}\n                s3TimingQueueMax=s3Queued;s3TimingRejected=s3TimingJsonChars=s3TimingUtf8Bytes=0;return report;\n            }catch(Exception){s3TimingValid=false;return null;}\n        }\n"
+        ],
+        [
+          "if(s3Queued>=64){SendS3(session,",
+          "if(s3Queued>=64){S3TimingReject();SendS3(session,"
+        ],
+        [
+          "s3Queued++;_ = RunS3Request(session,operation,request);",
+          "s3Queued++;S3TimingQueue();_ = RunS3Request(session,operation,request);"
+        ],
+        [
+          "            await s3Lane.WaitAsync(lifetime.Token);",
+          "            long timingWait=S3TimingBegin();await s3Lane.WaitAsync(lifetime.Token);S3TimingEnd(S3TimingPart.RequestWait,timingWait);\n            long timingHold=S3TimingBegin();S3TimingOwn(S3TimingPart.RequestHold,timingHold);"
+        ],
+        [
+          "                var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);",
+          "                long timingStage=S3TimingBegin();var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);S3TimingEnd(S3TimingPart.Lookup,timingStage);"
+        ],
+        [
+          "                var resolved=await ResolveS3Request(request);",
+          "                timingStage=S3TimingBegin();var resolved=await ResolveS3Request(request);S3TimingEnd(S3TimingPart.Resolve,timingStage);"
+        ],
+        [
+          "                work=await LockS3Work(actor.Character,operation,resolved,affected);",
+          "                timingStage=S3TimingBegin();work=await LockS3Work(actor.Character,operation,resolved,affected);S3TimingEnd(S3TimingPart.LockWork,timingStage);"
+        ],
+        [
+          "                bool readOnly=await ApplyS3Command(work);",
+          "                timingStage=S3TimingBegin();bool readOnly=await ApplyS3Command(work);S3TimingEnd(S3TimingPart.Apply,timingStage);"
+        ],
+        [
+          "                    await CommitS3Work(work,intent);",
+          "                    timingStage=S3TimingBegin();await CommitS3Work(work,intent);S3TimingEnd(S3TimingPart.Commit,timingStage);"
+        ],
+        [
+          "                UnlockS3Work(work);s3Lane.Release();s3Queued--;}",
+          "                UnlockS3Work(work);S3TimingRelease(S3TimingPart.RequestHold,timingHold);s3Lane.Release();s3Queued--;}"
+        ],
+        [
+          "message[\"server\"]=serverId;string json=message.ToString(Formatting.None);int size=Encoding.UTF8.GetByteCount(json)*2+32;",
+          "long timingSerialize=S3TimingBegin();message[\"server\"]=serverId;string json=message.ToString(Formatting.None);int utf8Bytes=Encoding.UTF8.GetByteCount(json);int size=utf8Bytes*2+32;S3TimingJson(json.Length,utf8Bytes);S3TimingEnd(S3TimingPart.SendSerialize,timingSerialize);"
+        ],
+        [
+          "            using(var writer=new FastBufferWriter(size,Allocator.Temp)){writer.WriteValueSafe(json);game.Network.CustomMessagingManager.SendNamedMessage(\"s3-result\",session.Player.OwnerClientId,writer,NetworkDelivery.ReliableFragmentedSequenced);}",
+          "            long timingDispatch=S3TimingBegin();try{using(var writer=new FastBufferWriter(size,Allocator.Temp)){writer.WriteValueSafe(json);game.Network.CustomMessagingManager.SendNamedMessage(\"s3-result\",session.Player.OwnerClientId,writer,NetworkDelivery.ReliableFragmentedSequenced);}}finally{S3TimingEnd(S3TimingPart.SendDispatch,timingDispatch);}"
+        ]
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "before_sha256": "39587381bd47aa600d2c2cbb0f96040686e726898b955a5c7cffc618ec46e30e",
+      "after_sha256": "bb0408d70d3ebc88b3fd19f5809ce2c95af8e5ed55b90e58985131601ac90360",
+      "meta_sha256": "a8e36cc87c61fc2effc95e79efe24514180efb6928c83141e81e0509cfb0363f",
+      "literal_replacements": [
+        [
+          "            var reply=S3ProjectionEnvelope(operation);",
+          "            long timingProjection=S3TimingBegin();var reply=S3ProjectionEnvelope(operation);"
+        ],
+        [
+          "                reply[\"spawns\"]=ProjectS3Spawns(actor);",
+          "                long timingPart=S3TimingBegin();reply[\"spawns\"]=ProjectS3Spawns(actor);S3TimingEnd(S3TimingPart.Spawns,timingPart);"
+        ],
+        [
+          "                reply[\"inventory\"]=ProjectS3Inventory(actor);",
+          "                timingPart=S3TimingBegin();reply[\"inventory\"]=ProjectS3Inventory(actor);S3TimingEnd(S3TimingPart.Inventory,timingPart);"
+        ],
+        [
+          "                var availability=ProjectS3Availability(actor);",
+          "                timingPart=S3TimingBegin();var availability=ProjectS3Availability(actor);S3TimingEnd(S3TimingPart.Availability,timingPart);"
+        ],
+        [
+          "                return S3ProjectionError(operation,\"Сведения временно недоступны. Повторите обновление\");\n            }",
+          "                return S3ProjectionError(operation,\"Сведения временно недоступны. Повторите обновление\");\n            }finally{S3TimingEnd(S3TimingPart.Projection,timingProjection);}"
+        ]
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "before_sha256": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311",
+      "after_sha256": "2996e8f12c31c7645eea2303233fa446a3dda4a7fc69507a0023ae0ec90f3056",
+      "meta_sha256": "a4e1eee3e7090601d3e007d4f7ee891b19bd8dbddfeebf144bc6647a062cdde7",
+      "literal_replacements": [
+        [
+          "            await s3Lane.WaitAsync(lifetime.Token);",
+          "            long timingWait=S3TimingBegin();await s3Lane.WaitAsync(lifetime.Token);S3TimingEnd(S3TimingPart.CalendarWait,timingWait);\n            long timingHold=S3TimingBegin();S3TimingOwn(S3TimingPart.CalendarHold,timingHold);"
+        ],
+        [
+          "if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0)await MaintainS3Calendar(true);await CheckpointS3PlayedTime();",
+          "if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0){long timingPart=S3TimingBegin();await MaintainS3Calendar(true);S3TimingEnd(S3TimingPart.CalendarMaintain,timingPart);}long timingPlayed=S3TimingBegin();await CheckpointS3PlayedTime();S3TimingEnd(S3TimingPart.PlayedCheckpoint,timingPlayed);"
+        ],
+        [
+          "finally{s3MaintenanceRunning=false;s3Lane.Release();}",
+          "finally{s3MaintenanceRunning=false;S3TimingRelease(S3TimingPart.CalendarHold,timingHold);s3Lane.Release();}"
+        ]
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "before_sha256": "3f4c09f4eb3106ea3a6a6ed1d4a8d3fc800ce133b54d21e5744044c3bf2fafa4",
+      "after_sha256": "e18893643fb990c29b1703231e5c744a37e1c8e80b2e7cde386cd45d59569d8f",
+      "meta_sha256": "a837134ece4ccfa3f8f2be5388c3f0100cf0dd880bd758d1712b348c11535838",
+      "literal_replacements": [
+        [
+          "            await s3Lane.WaitAsync(lifetime.Token);",
+          "            long timingWait=S3TimingBegin();await s3Lane.WaitAsync(lifetime.Token);S3TimingEnd(S3TimingPart.EventsWait,timingWait);\n            long timingHold=S3TimingBegin();S3TimingOwn(S3TimingPart.EventsHold,timingHold);"
+        ],
+        [
+          "            }finally{s3Lane.Release();}",
+          "            }finally{S3TimingRelease(S3TimingPart.EventsHold,timingHold);s3Lane.Release();}"
+        ]
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs",
+      "before_sha256": "dc7e32b21fcf90dcafb93a0d639045be80ff6f1826933fe5a9916cb73f861f30",
+      "after_sha256": "8b0a004a5126c2a37425b0a901ef1c9f134d44f38e7f9e1bdbdd44e2f36b5114",
+      "meta_sha256": "921ee5deb4f1883c11f649eb1167961c042618bcc090afaa274286bd0ca9c2e9",
+      "literal_replacements": [
+        [
+          "            ExpireS3DocumentDeliveries();",
+          "            long timingNavigation=S3TimingBegin();try{ExpireS3DocumentDeliveries();"
+        ],
+        [
+          "                SendS3(session,new JObject{[\"type\"]=\"navigation-update\",[\"map\"]=map,[\"navigation\"]=S3NavigationEnvelope(session)});\n            }",
+          "                SendS3(session,new JObject{[\"type\"]=\"navigation-update\",[\"map\"]=map,[\"navigation\"]=S3NavigationEnvelope(session)});\n            }}finally{S3TimingEnd(S3TimingPart.Navigation,timingNavigation);}"
+        ]
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "before_sha256": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+      "after_sha256": "ccb78d6b26a847483e1be0e5272be0503a06a9ff34cfacac4d728a4394415d49",
+      "meta_sha256": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae",
+      "literal_replacements": [
+        [
+          "            StepSurvival();\n            StepS3();",
+          "            long timingStep=S3TimingBegin();StepSurvival();S3TimingEnd(S3TimingPart.Survival,timingStep);\n            timingStep=S3TimingBegin();StepS3();S3TimingEnd(S3TimingPart.StepS3,timingStep);"
+        ],
+        [
+          "        async Task<bool> SavePose(ulong client, Session s)\n        {\n            s.Busy = true;",
+          "        async Task<bool> SavePose(ulong client, Session s)\n        {\n            long timingPose=S3TimingBegin();s.Busy = true;"
+        ],
+        [
+          "            finally { s.Busy = false; }\n        }\n        public void Intent",
+          "            finally { s.Busy = false;S3TimingEnd(S3TimingPart.PoseSave,timingPose); }\n        }\n        public void Intent"
+        ]
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs",
+      "before_sha256": "56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d",
+      "after_sha256": "efc37ece6004a297f1b7a302bd100b6697826efbaef31e531a26cc3fb9d1a082",
+      "meta_sha256": "2d67a58343e5f8763e187c21f63697bfb3373c9994b35491fcfc23fe515939fb",
+      "literal_replacements": [
+        [
+          "                working_set_bytes=workingSet}));",
+          "                working_set_bytes=workingSet,s3=CaptureS3Timing()}));"
+        ],
+        [
+          "            public string purpose,run_id,server_id,version;",
+          "            public S3TimingReport s3;\n            public string purpose,run_id,server_id,version;"
+        ]
+      ],
+      "inverse_exact": true
+    }
+  ],
+  "existing_file_count": 7,
+  "new_source_or_meta_files": 0,
+  "queue64_traffic_retry_deadline_physics_cadence_or_gameplay_changed": false,
+  "metadata_only_no_arguments_UUID_or_state_payloads": true,
+  "async_elapsed_includes_await_and_Unity_scheduling": true,
+  "sync_elapsed_is_not_OS_CPU_time": true,
+  "completed_subspans_only_total_finally_spans_cover_failures": true,
+  "window": "same existing2s WorldMetrics publish;23fixed rows/no dynamic tags; valid=false/null on observer failure; total/max percompletedspan, nestedspans overlap",
+  "gameplay_protocol_character_corpse_or_persistence_schema_or_scene_changes": false,
+  "telemetry_json_schema_additive_s3_field": true,
+  "existing_telemetry_fields_unchanged": true,
+  "previous_metadata_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/s3-lane-timings-staged/manifest.json",
+    "sha256": "ca924462cb4ac81049e0d41f80dfe4de533a30fd24586ec149724a272941518b"
+  }
+}

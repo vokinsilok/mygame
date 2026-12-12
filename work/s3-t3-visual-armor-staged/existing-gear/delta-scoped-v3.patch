@@ -1,0 +1,68 @@
+--- read-gear-warm-v2.py
++++ read-gear-scoped-v3.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Root-only bounded readonly Armor47 linkage; never drives clients or changes saves."""
++"""Root-only durable proof for one sealed framing-failed gear case; original macro stays FAILED."""
+ import argparse
+ import copy
+ import hashlib
+@@ -80,7 +80,7 @@
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute-owned-readonly',action='store_true')
+     for name in ('inputs','inputs-sha256','manifest-sha256','output'):p.add_argument('--'+name,required=True)
+     a=p.parse_args();need(a.execute_owned_readonly,'ROOT_READONLY_FLAG')
+-    m=read({'path':str(HERE/'reader-manifest-warm-v2.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
++    m=read({'path':str(HERE/'reader-manifest-scoped-v3.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
+     need(m.get('runner_source_pins_bound') is True and all(type(m['source_sha256'].get(n)) is str and re.fullmatch('[0-9a-f]{64}',m['source_sha256'][n]) for n in m['required_runner_source_paths']),'REVIEWED_EXISTING_GEAR_SOURCE_PINS_PENDING')
+     b=read({'path':a.inputs,'sha256':a.inputs_sha256});need(b.get('execution_ready') is True and b['run_id']==RUN and b['server_id']==SERVER,'REVIEWED_INPUTS_PENDING')
+     signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('READONLY60')));signal.alarm(60)
+@@ -89,13 +89,14 @@
+     runtime=read(b['runtime']);info=Path(b['runtime']['path']).stat()
+     need(Path(b['runtime']['path']).parent==PRIVATE.parent and stat.S_IMODE(info.st_mode)==0o600 and info.st_uid==os.getuid() and info.st_nlink==1,'OWN_PRIVATE_RUNTIME_FILE')
+     need(runtime['run']=='t3-r1' and runtime['run_id']==RUN and runtime['server_id']==SERVER and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(k.startswith('qa_') and v for k,v in runtime.items()),'DEFAULT_OWN_RUNTIME')
+-    summary=read(b['native_summary']);phase=read(b['gear_evidence']);index=read(b['native_index'])
++    summary=read(b['native_summary']);phase=read(b['gear_progress']);index=read(b['native_index'])
+     case=Path(b['native_summary']['path']).parent;bound=read(b['case_binding'])
+-    need(case.parent==HERE/'runs' and re.fullmatch('gear-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('gear_evidence','native_index','case_binding')) and bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['source_sha256']['work/s3-t3-visual-armor-staged/existing-gear/gear-two-warm-v2.py'],'ACTUAL_CASE_SOURCE_RUNTIME_LINK')
+-    need(summary['status']=='NATIVE_EXISTING_GEAR_TYPED_ART_REVIEW_PENDING' and summary['failure'] is None and not summary['cleanup_errors'] and summary['elapsed_seconds']<=600,'NATIVE_COMPLETE_CLEAN')
++    sealed=m['sealed_framing_case'];need(case==HERE/'runs/gear-two-c4f3b9d84f304c2abbc0ea5773a85692' and b['native_summary']['sha256']=='128db9e6d654922ad6b713a7dd344044e29fb2bbcb9e0bd83ed7729bd19ca160' and all(b[k]==sealed[k] for k in ('native_summary','gear_progress','native_index','case_binding')) and len(index)==108 and not (case/'gear-evidence.json').exists() and not (case/'gear-evidence.json').is_symlink(),'EXACT_SEALED_FAILED_FRAMING_CASE_NO_SYNTHETIC_SUCCESS')
++    need(case.parent==HERE/'runs' and re.fullmatch('gear-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('gear_progress','native_index','case_binding')) and bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['source_sha256']['work/s3-t3-visual-armor-staged/existing-gear/gear-two-warm-v2.py'],'ACTUAL_CASE_SOURCE_RUNTIME_LINK')
++    need(summary['status']=='FAILED' and summary['failure']=='ACTUAL_FRAME_GEOMETRY_PENDING_FAIL' and summary['proof']==[] and summary['all_art_or_T3_PASS'] is False and not summary['cleanup_errors'] and summary['elapsed_seconds']<=600,'EXACT_ORIGINAL_FRAMING_FAIL_RETAINED_CLEAN_NATIVE_EXIT')
+     need(summary['new_shots']==summary['medical_actions']==summary['new_corpses']==0,'NO_FIRE_MEDICAL_CORPSE')
+     need({r['ordinal'] for r in summary['actors']}=={47,48} and all(r['native']['native_exit_code']==0 and r['native']['lease_cleanup_confirmed'] is True for r in summary['actors']),'BOTH_OWN_LEASES_CLOSED')
+-    need(phase['status']=='NATIVE_EXISTING_GEAR_FRAMES_TYPED_HUMAN_REVIEW_PENDING' and not phase.get('failure') and phase['uncertain_stage'] is None and phase['restoration_pending'] is False,'COMPLETE_PHASE_ONLY')
++    need(phase['status']=='IN_PROGRESS' and phase['failure']==summary['failure'] and phase['uncertain_stage'] is None and phase['restoration_pending'] is False and phase['pending_views']==sealed['pending_views'],'ONLY_FINAL_FRAMING_GUARD_FAILURE_NO_UNCERTAIN_MUTATION')
+     before={i:snapshot(b['before'][str(i)],c) for i,c in ((47,BUYER),(48,OBSERVER))};after={i:snapshot(b['after'][str(i)],c) for i,c in ((47,BUYER),(48,OBSERVER))}
+     gear=m['owned_gear_UIDs'];prior=read(b['prior_durable_proof']);need(b['prior_durable_proof']==m['prior_durable_proof'] and prior['full_progress_normalized_exact'] is True and prior['spent']==280 and prior['new_UIDs']==gear and len(prior['receipts'])==8,'PRIOR_DURABLE_OWNERSHIP')
+     need(phase['existing_UIDs']==gear and phase['spent']==phase['new_purchases']==summary['new_purchases']==0,'NO_ITEM_ACQUISITION')
+@@ -104,6 +105,21 @@
+     for r in flags:
+         if not transitions or transitions[-1]!=r['flags']:transitions.append(r['flags'])
+     need(transitions==[28,29,31,29,28] and len({r['owner_client_id'] for r in flags})==len({r['observer_client_id'] for r in flags})==1 and flags[0]['owner_client_id']!=flags[0]['observer_client_id'],'SAME_TWO_CLIENT_FLAGS')
++    verified_native=[]
++    def selected(ordinal,label,kind,status):
++        rows=[r for r in index if r['ordinal']==ordinal and r['label']==label and r['kind']==kind and r['status']==status];need(len(rows)==1,'ONE_ACTUAL_SELECTED_STEP');entry=rows[0]
++        need(Path(entry['evidence']).parent==Path(sealed['native_directories'][str(ordinal)]),'ACTUAL_SEALED_OWN_NATIVE_DIRECTORY')
++        ref={'path':entry['evidence'],'sha256':b['step_files'][entry['evidence']]};sample=read(ref);verified_native.append(ref)
++        need(sample['purpose']=='devgame-s3-qa-v1' and sample['run_id']==RUN and sample['server_id']==SERVER and sample['protocol']==204 and sample['sequence']==entry['sequence'] and sample['status']==status and sample['complete'] is True and sample['ready'] is True and not sample['failure'] and sample['owner_public_id']==before[ordinal]['snapshot']['public_id'],'ACTUAL_FRESH_OWN_SELECTED_STEP');return sample
++    need([[f['actor'],f['label'],f['expected_flags']] for f in phase['frames']]==sealed['frames'] and len({f['file'] for f in phase['frames']})==10,'TEN_ORIGINAL_CAPTURE_LABELS_NOT_RECLASSIFIED');pngbytes=0
++    for frame in phase['frames']:
++        sample=selected(frame['actor'],frame['label'],'capture','capture_written');c=sample['capture'];png=Path(frame['file']);size=png.stat().st_size
++        need(c==frame['capture'] and png.parent==Path(sealed['native_directories'][str(frame['actor'])]) and png.name==c['file'] and png.suffix=='.png' and 0<size<=32*1024*1024 and digest(png)==c['sha256'] and c['actual_screen_readback'] is True and c['owner_ready_at_capture'] is True and c['avatar_camera_present'] is True and c['graphics_device']=='Metal' and frame['human_review_pending'] is True,'AUTHENTIC_PNG_METADATA_ONLY_NOT_ART_PASS');pngbytes+=size;SEEN[str(png)]=c['sha256']
++    need(pngbytes==phase['PNG_bytes'] and pngbytes<=128*1024*1024,'UNCHANGED_PNG128M')
++    for ordinal,viewlabel,healthlabel in ((47,'armor-final-view-59','armor-final-healthy'),(48,'observer-final-view-45','observer-final-healthy')):
++        sample=selected(ordinal,viewlabel,'request','response_received');reply=sample['response'];items=reply['inventory']['items'];final=selected(ordinal,healthlabel,'snapshot','snapshot_ready')
++        need(reply['self']['publicId']==before[ordinal]['snapshot']['public_id'] and not reply['error'] and reply['self']['money']==final['money']==after[ordinal]['snapshot']['money'] and len(items)==len({r['id'] for r in items})==(20 if ordinal==47 else 17) and {r['id'] for r in items}=={r['uid'] for r in after[ordinal]['snapshot']['items']} and final['life']==0 and final['blood']==5000,'ACTUAL_FINAL_VIEWS_HEALTH_UIDS_WALLETS')
++        if ordinal==47:need(all(len([r for r in items if r['id']==uid and r['slot']==0 and r['quantity']==1])==1 for uid in gear.values()) and final['clothing_projection']['owner_equipment_flags']==28,'BOTH_OWNED_GEARS_RESTORED_STORAGE_FLAGS28')
+     ops={};steps=[]
+     for row in equip:
+         op=guid(row['actual_owner_ACK_operation']);need(op not in ops and row['UID']==gear[row['catalog']],'EXACT_EXISTING_UID_OPERATION');ops[op]=row;matches=[]
+@@ -160,7 +176,7 @@
+         clock_proof.append(dict(operation=op,actor=actor,fingerprint_sha256=row['fingerprint_sha256'],result_sha256=hashlib.sha256(raw).hexdigest(),committed_characters=chars,committed_entities=entities))
+     need(normalized_progress(expected_progress)==actual,'FULL_PROGRESS_MODULE_EXACT_NORMALIZED_SOURCE_DELTA')
+     need(all(digest(ROOT/n)==h for n,h in sources.items()) and all(digest(ROOT/n)==h for n,h in m['source_sha256'].items()) and all(digest(Path(n))==h for n,h in SEEN.items()),'SOURCE_INPUTS_EXACT_AFTER')
+-    save('summary.json',dict(status='SCOPED_EXISTING_GEAR_TYPED_RECEIPTS_PASS_REVIEW_PENDING',run_id=RUN,server_id=SERVER,inputs_sha256=a.inputs_sha256,reader_sha256=digest(__file__),native_steps=steps,spent=0,new_purchases=0,existing_UIDs=gear,receipts=receipts,clock_receipts=clock_proof,played_seconds=played,full_progress_normalized_exact=True,full_Wtx_fingerprint_rehashed=False,direct_replay_tested=False,human_armor_fit_and_whole_T3_PASS=False))
++    save('summary.json',dict(status='SCOPED_EXISTING_GEAR_TYPED_RECEIPTS_PASS_REVIEW_PENDING',run_id=RUN,server_id=SERVER,inputs_sha256=a.inputs_sha256,reader_sha256=digest(__file__),native_steps=steps,scoped_native_steps=verified_native,original_macro_failed_framing=True,original_failure=summary['failure'],original_macro_summary=b['native_summary'],original_phase_status=phase['status'],original_pending_views=phase['pending_views'],frame_metadata_verified=10,spent=0,new_purchases=0,existing_UIDs=gear,receipts=receipts,clock_receipts=clock_proof,played_seconds=played,full_progress_normalized_exact=True,full_Wtx_fingerprint_rehashed=False,direct_replay_tested=False,human_armor_fit_and_whole_T3_PASS=False))
+     signal.alarm(0);print(json.dumps({'output':str(OUT),'summary_sha256':digest(OUT/'summary.json'),'readonly':True,'receipt_rows':4}))
+ 
+ if __name__=='__main__':

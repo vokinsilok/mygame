@@ -1,0 +1,89 @@
+{
+  "schema": "devgame.s5.nlr-sanction-handoff.v1",
+  "status": "PROPOSED_SOURCE_ONLY_NOT_APPLIED",
+  "created_on": "2026-12-09",
+  "objective": "NLR-003: санкционная смерть + обычный corpse/fee/delay/pending NLR и локальный4ч world-ban в одной устойчивой транзакции.",
+  "artifacts": {
+    "patch": "nlr-sanction.patch",
+    "manifest": "manifest.json",
+    "before": "before/apps/unity/DevGame/Assets/DevGame/S1/Server",
+    "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server"
+  },
+  "atomic_path": [
+    "BanNlr синхронно фиксирует авторитетный character/body/position/UTC snapshot при истекшем предупреждении; по BodyId получает постоянный operation id.",
+    "Загружает сохранённый receipt этой operation. Если он существует, проверяет binding и только reload/adopt, без нового write, штрафа или тела.",
+    "Для новой operation готовит world-ban EntityWrite и structured audit; ProposeDamage создаёт dead candidate. RegisterDeathLocked получает этот ban, receipt и frozen deathUtc.",
+    "RegisterDeathLocked использует неизменённую S2LifeRules.ProposeDeath: весь inventory graph в corpse, Money/20, death+180с, Death record для pending NLR; corpse TTL=death+3600с.",
+    "Один raw WorldTransaction несёт character poststate + corpse + world-ban + audit receipt. Нет отдельного ban commit после смерти.",
+    "Существующий CommitS3EventsAsync добавляет S3 документы/историю, vehicle death handling и corpse room scope, не теряя world-ban EntityWrite; существующий durable helper повторяет один immutable request.",
+    "PostgreSqlCharacterStore.CommitWorldAsync записывает characters, entities и operation receipt в одной транзакции, проверяет expected versions и фиксирует tx.Commit один раз.",
+    "После durable acknowledgement используется прежняя adoption/корпс-проекция и Close. После restart сохранённые ban и dead character читаются обычным admission/restore; новое тело активирует NLR через обычный respawn."
+  ],
+  "ordinary_semantics_preserved": {
+    "identity_progress": "ProposeDeath копирует прежнего персонажа; character/public/body/item UID сохраняются по прежним правилам.",
+    "items": "Все вещи с UID/состоянием/parent tree переходят в обычный corpse; отдельного короткого TTL нет.",
+    "penalty": "Один Money/20 при durable регистрации; escrow уже находится вне Money. Replay не вызывает death proposal.",
+    "respawn": "180с от фиксированной санкционной смерти; pending Death record активирует новую NLR при обычном новом теле.",
+    "ban_scope": "Ключ s2-nlr-ban сохраняется, account берётся из s.Ticket.account_id, а account==Session.Character и ticket.server_id/configured serverId/worldId проверяются явно до proposal. Launcher/другой server_id этим путём не блокируются.",
+    "room_vehicle": "Существующие PrepareCorpseScopes/PrepareS4VehicleEventCommit остаются в цепочке; wardrobe/corpse format не меняется."
+  },
+  "changes_by_file": [
+    {
+      "path": "S1Dedicated.cs",
+      "change": "Только3 in-memory поля начала предупреждения: UTC, позиция, zone ids. Форматы save/network не меняются."
+    },
+    {
+      "path": "S2PersistenceServer.cs",
+      "change": "Фиксация warning audit; account/server берутся из authoritative ticket с явным binding guard. BanNlr вместо живого ban-only state использует один ordinary-death commit с ban. Deterministic BodyId intent; validated read/adopt replay."
+    },
+    {
+      "path": "S2SurvivalServer.cs",
+      "change": "RegisterDeathLocked получает optional additionalEntities/resultReceipt/deathUtc/capturePose. Все прежние вызовы сохраняют defaults. Frozen NLR snapshot не захватывается повторно после await."
+    }
+  ],
+  "audit_fields": [
+    "kind",
+    "reason",
+    "server_id",
+    "account_id",
+    "character_id",
+    "body_id",
+    "operation_id",
+    "corpse_id",
+    "warning_started_unix",
+    "warning_position",
+    "warning_zone_ids",
+    "death_unix",
+    "violation_position",
+    "violation_zones (ids/active/expires/xyz/radius)",
+    "ban_until_unix"
+  ],
+  "replay_note": "S3 replay выполняется ReloadS3EventCommit под s3Lane; фиктивного WorldTransaction для обхода ранней prior-ветки нет. Этот путь не отправляет mutation request. Non-S3 fallback читает актуальный snapshot не старше acknowledged version.",
+  "review_findings_corrected": [
+    "До-dispatch guard, если зона истекла на границе тика: return больше не отключает клиента без санкции.",
+    "Receipt validator явно превращает отсутствующие death/ban timestamps в0 и отклоняет их; nullable comparisons не принимают два null.",
+    "Audit account_id и ban key больше не формируются предположением Character==account: источник s.Ticket, равенство и server binding проверяются явно."
+  ],
+  "compatibility_risks": [
+    "До реальной интеграции сравнить все before/dependency SHA: root78 и proposed не смешивать автоматически.",
+    "S3 event/reload path сильно связан с vehicle/territory/acknowledgement; он сохранён, но compilation/runtime не проводились.",
+    "Existing immutable request retry защищает неопределённый исход после первой отправки. При confirmed rejected request новый вызов с тем же body-derived id безопасен только через prior lookup/CAS; не заменять его случайным Guid.",
+    "Structured world-ban payload сохраняет format1: текущий reader читает только key/tombstone/ExpiresAt. Если появится reader payload==NLR, потребуется согласованное обновление.",
+    "Frozen violation/death snapshot может отличаться от живой позиции во время ожидания I/O; corpse/обычная death record единообразно используют frozen snapshot, а vehicle pipeline может штатно выбрать безопасное corpse placement. Audit violation_position отражает момент нарушения.",
+    "Новый editor body/профиль или миграции жизни здесь не вводятся; это не подтверждает всю главу04 и С5."
+  ],
+  "known_remaining_gaps": [
+    "C5-CHAR-05: warning/reset при disconnect и warm reentry остаётся отдельной задачей; in-memory audit поля не решают этот bypass.",
+    "C5-CHAR-04: owner death/NLR map и непрерывный countdown UI не реализованы этим patch.",
+    "C5-CHAR-07: ошибочный server relocation recovery/admin sanction correction не реализованы."
+  ],
+  "not_run": [
+    "compiler/build",
+    "unit/integration/gameplay tests",
+    "Unity",
+    "native clients",
+    "services",
+    "SQL/database queries"
+  ],
+  "next_integration_step": "Передать root изолированный patch с точными pins. Применение в активные исходники, сборка и gameplay validation требуют отдельной интеграции после78; текущее предложение не объявляется принято/закрыто."
+}

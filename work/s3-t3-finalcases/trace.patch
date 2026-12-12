@@ -1,0 +1,185 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -119,6 +119,53 @@
+             catch(Exception){ } // Диагностика не заменяет прежний silent return ни при какой ошибке.
+         }
+ #endif
++#if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
++        readonly object s3AuctionRaceTraceGate=new object();
++        int s3AuctionRaceTraceSequence;
++        void ObserveS3AuctionRace(Session session,Guid operation,JObject request,string phase)
++        {
++            try{
++                string E(string key)=>Environment.GetEnvironmentVariable(key)??"";
++                if(E("DEVGAME_S3_QA_AUCTION_RACE_TRACE")!="1"||E("DEVGAME_SYNTHETIC_TEST")!="1"||
++                    E("DEVGAME_S3_QA_PURPOSE")!="devgame-s3-qa-v1"||E("DEVGAME_S3_QA_RUN_NAME")!="t3-r1"||
++                    E("DOTNET_ENVIRONMENT")!="Development"||!Debug.isDebugBuild||S1Game.Version!="s3.0.0-dev"||
++                    Array.IndexOf(Environment.GetCommandLineArgs(),"--s1-server")<0||game?.Network?.NetworkConfig==null||
++                    game.Network.NetworkConfig.ProtocolVersion!=204)return;
++                string common=E("DEVGAME_COMMON_URL");
++                if(common!="http://host.docker.internal:5280"&&common!="http://127.0.0.1:5280")return;
++                string run=E("DEVGAME_S3_QA_RUN_ID"),world=worldId.ToString("D");
++                if(!Guid.TryParseExact(run,"N",out var runGuid)||runGuid==Guid.Empty||runGuid.ToString("N")!=run||
++                    worldId==Guid.Empty||world==S3WrongWorldDefaultServer||serverId!=world||
++                    E("DEVGAME_S3_QA_SERVER_ID")!=world||E("DEVGAME_WORLD_ID")!=world||E("DEVGAME_SERVER_ID")!=world)return;
++                var pairs=new Dictionary<Guid,Guid>();
++                foreach(string role in new[]{"11","12"}){
++                    string op=E("DEVGAME_S3_QA_RACE_OP"+role),actor=E("DEVGAME_S3_QA_RACE_ACTOR"+role);
++                    if(!Guid.TryParseExact(op,"D",out var opId)||opId==Guid.Empty||opId.ToString("D")!=op||
++                        !Guid.TryParseExact(actor,"D",out var actorId)||actorId==Guid.Empty||actorId.ToString("D")!=actor||
++                        actor==E("DEVGAME_WORLD_OWNER_CHARACTER_ID")||pairs.ContainsKey(opId)||pairs.ContainsValue(actorId))return;
++                    pairs.Add(opId,actorId);
++                }
++                if(session==null||!pairs.TryGetValue(operation,out var expectedActor)||session.Character!=expectedActor||
++                    request==null||request.Count!=4||(string)request["server"]!=world||
++                    (string)request["operation"]!=operation.ToString("D")||(string)request["action"]!="auction-buy")return;
++                var args=request["args"] as JObject;
++                if(args==null||args.Count!=2||args["lot"]?.Type!=JTokenType.String||args["version"]?.Type!=JTokenType.Integer||
++                    !Guid.TryParseExact((string)args["lot"],"D",out var lot)||lot==Guid.Empty||lot.ToString("D")!=(string)args["lot"]||
++                    (long)args["version"]<1)return;
++                lock(s3AuctionRaceTraceGate){
++                    if(s3AuctionRaceTraceSequence>=12)return;
++                    var row=new JObject{["purpose"]="devgame-s3-qa-v1",["run_id"]=run,["profile"]=S1Game.Version,["protocol"]=204,
++                        ["sequence"]=++s3AuctionRaceTraceSequence,["unix_ms"]=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
++                        ["server_monotonic"]=Time.realtimeSinceStartupAsDouble,["operation"]=operation.ToString("D"),
++                        ["actor_hash"]=S3Hash("s3-qa-auction-race-actor-v1:"+run+":"+world+":"+session.Character.ToString("D")),
++                        ["lot_hash"]=S3Hash("s3-qa-auction-race-lot-v1:"+run+":"+world+":"+lot.ToString("D")),
++                        ["version"]=(long)args["version"],["payload_sha256"]=S3Hash(request.ToString(Formatting.None)),
++                        ["phase"]=phase,["queue_depth_before"]=s3Queued};
++                    Debug.Log("S3_QA_AUCTION_RACE_TRACE "+row.ToString(Formatting.None));
++                }
++            }catch(Exception){ } // Наблюдение никогда не меняет request/экономику/lane/ACK.
++        }
++#endif
+         void InstallS3Messages()
+         {
+             InstallS3DocumentAcknowledgements();
+@@ -134,6 +181,9 @@
+                         return;
+                     }
+                     if(s3Queued>=64){SendS3(session,new JObject{["operation"]=operation.ToString("D"),["error"]="Мир занят. Повторите действие"});return;}
++#if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
++                    ObserveS3AuctionRace(session,operation,request,"enqueue");
++#endif
+                     s3Queued++;_ = RunS3Request(session,operation,request);
+                 }catch(Exception){SendS3(session,new JObject{["error"]="Недопустимая команда"});}
+             });
+@@ -141,6 +191,9 @@
+         async Task RunS3Request(Session actor,Guid operation,JObject request)
+         {
+             await s3Lane.WaitAsync(lifetime.Token);
++#if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
++            ObserveS3AuctionRace(actor,operation,request,"lane_start");
++#endif
+             S3Work work=null;
+             try{
+                 if(actor.Closing||actor.Player==null||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))return;
+@@ -165,7 +218,11 @@
+             catch(DBConcurrencyException){SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["error"]="Объект изменился. Обновите окно и подтвердите заново"});}
+             catch(OperationCanceledException){}
+             catch(Exception e){Debug.LogWarning("S3_REQUEST_FAILED "+e.GetType().Name);SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["error"]="Операция не подтверждена. Повторите с тем же идентификатором"});}
+-            finally{UnlockS3Work(work);s3Lane.Release();s3Queued--;}
++            finally{
++#if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
++                ObserveS3AuctionRace(actor,operation,request,"terminal");
++#endif
++                UnlockS3Work(work);s3Lane.Release();s3Queued--;}
+         }
+         async Task<S3Work> LockS3Work(Guid actor,Guid operation,JObject request,IEnumerable<Guid> affected)
+         {
+--- a/tools/s3/run-isolated.py
++++ b/tools/s3/run-isolated.py
+@@ -93,14 +93,40 @@
+     return True
+ 
+ 
++def auction_race_plan(values, source):
++    if source is None:
++        return None
++    wrong_world_trace_profile(values, True)  # Только existing owned t3-r1/population50; без запуска trace.
++    path = Path(os.path.abspath(source))
++    isolated.private_directory(path.parent)
++    plan = isolated.read_json(path, private=True)
++    if (set(plan) != {'purpose', 'run', 'run_id', 'server_id', 'profile', 'protocol', 'actors', 'operations'}
++            or plan['purpose'] != 'devgame-s3-finalcases-race-v1' or plan['run'] != 't3-r1'
++            or plan['run_id'] != values['run_id'] or plan['server_id'] != values['server']
++            or plan['profile'] != isolated.PROFILE or plan['protocol'] != 204
++            or not isinstance(plan['actors'], dict) or not isinstance(plan['operations'], dict)
++            or set(plan['actors']) != {'11', '12'} or set(plan['operations']) != {'11', '12'}):
++        raise RuntimeError('S3_QA_RACE_PLAN_SCHEMA')
++    population = isolated.read_json(isolated.run_path('t3-r1') / 'private/population.json', private=True)
++    for ordinal in (11, 12):
++        row = next(r for r in population['accounts'] if r['ordinal'] == ordinal)
++        expected = str(uuid.uuid5(uuid.UUID(values['run_id']), f'finalcases:auction-r1:{ordinal}:buy'))
++        if plan['actors'][str(ordinal)] != row['account_id'] or plan['operations'][str(ordinal)] != expected:
++            raise RuntimeError('S3_QA_RACE_FIXED_ORDINAL_OPERATION')
++    return dict(plan, source=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
++
++
+ class Route:
+-    def __init__(self, name, phases=None, qa_weapon_fault_plan=None, qa_wrong_world_trace=False):
++    def __init__(self, name, phases=None, qa_weapon_fault_plan=None, qa_wrong_world_trace=False, qa_auction_race_plan=None):
+         self.values = isolated.load(name)
+         if qa_wrong_world_trace and qa_weapon_fault_plan is not None:
+             raise RuntimeError('S3_QA_WRONG_WORLD_TRACE_FORBIDS_WEAPON_FAULT')
+         self.wrong_world_trace = wrong_world_trace_profile(self.values, qa_wrong_world_trace)
+         self.trace_identity = tuple(self.values[key] for key in ('run_id', 'server', 'foreign_server', 'owner_account')) if self.wrong_world_trace else None
+         self.weapon_fault = weapon_fault_plan(self.values, qa_weapon_fault_plan)
++        self.auction_race = auction_race_plan(self.values, qa_auction_race_plan)
++        if self.auction_race and (self.weapon_fault or self.wrong_world_trace):
++            raise RuntimeError('S3_QA_RACE_FORBIDS_OTHER_FAULT_TRACE')
+         self.run, self.directory, self.phases = name, isolated.run_path(name), phases
+         self.lock = os.open(self.directory / '.route.lock', os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+         fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+@@ -157,6 +183,8 @@
+         if self.world and self.world.poll() is None:
+             return
+         self.values = isolated.load(self.run)
++        if self.auction_race and auction_race_plan(self.values, self.auction_race['source']) != self.auction_race:
++            raise RuntimeError('S3_QA_RACE_RESTART_PLAN_CHANGED')
+         if self.wrong_world_trace:
+             wrong_world_trace_profile(self.values, True)
+             if tuple(self.values[key] for key in ('run_id', 'server', 'foreign_server', 'owner_account')) != self.trace_identity:
+@@ -175,6 +203,11 @@
+         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+             probe.bind(('127.0.0.1', 7977))
+         env = isolated.environment(self.values, container=True)
++        if self.auction_race:
++            env.update(DEVGAME_SYNTHETIC_TEST='1', DEVGAME_S3_QA_AUCTION_RACE_TRACE='1')
++            for role in ('11', '12'):
++                env['DEVGAME_S3_QA_RACE_OP' + role] = self.auction_race['operations'][role]
++                env['DEVGAME_S3_QA_RACE_ACTOR' + role] = self.auction_race['actors'][role]
+         if self.wrong_world_trace:
+             env.update(DEVGAME_SYNTHETIC_TEST='1', DEVGAME_S3_QA_WRONG_WORLD_TRACE='1')
+         if self.weapon_fault is not None:
+@@ -226,6 +259,8 @@
+                              'run': self.run, 'profile': isolated.PROFILE, 'protocol_revision': 204}
+                     if self.wrong_world_trace:
+                         state['qa_wrong_world_trace'] = True  # Startup opt-in, не доказательство trace event/ACK.
++                    if self.auction_race:
++                        state['qa_auction_race_trace'] = {'purpose': self.auction_race['purpose'], 'plan_sha256': self.auction_race['sha256']}
+                     if self.weapon_fault is not None:
+                         state['qa_weapon_fault'] = {key: self.weapon_fault[key] for key in ('fire_operation', 'load_operation', 'actor_ordinal', 'case_id')}
+                     isolated.private_write(self.directory / ('runtime-' + self.session + '-' + str(self.count) + '.json'), json.dumps(state))
+@@ -350,7 +385,12 @@
+     parser.add_argument('--qa-weapon-fault-plan', type=Path, help='Local private ordinal4 Fire/ACK fault plan, default off')
+     parser.add_argument('--qa-wrong-world-trace', action='store_true',
+                         help='Явный readonly WrongWorld trace только готового owned t3-r1, default off; без weapon fault')
++    parser.add_argument('--qa-auction-race-plan', type=Path, help='Private fixed ordinal11/12 readonly trace plan, default off')
+     args = parser.parse_args()
++    if args.qa_auction_race_plan and (args.run != 't3-r1' or args.common_only or args.prepare_population
++            or args.sustain_supplies or args.load_sites is not None or args.initial_profile != 'baseline'
++            or args.qa_weapon_fault_plan is not None or args.qa_wrong_world_trace):
++        parser.error('--qa-auction-race-plan: existing owned t3-r1 only, no prepare/supplies/calendar/fault/other trace')
+     if args.load_sites is not None and (not args.prepare_population or not args.sustain_supplies
+             or not re.fullmatch(r't3-(load|soak)-[a-z0-9][a-z0-9-]{0,35}', args.run)
+             or args.initial_profile != 'baseline' or args.qa_weapon_fault_plan is not None
+@@ -388,7 +428,7 @@
+             parser.error('--load-sites report не подтверждён; services не запускались')
+     if args.phases:
+         isolated.private_directory(args.phases)
+-    route = Route(args.run, args.phases, args.qa_weapon_fault_plan, args.qa_wrong_world_trace)
++    route = Route(args.run, args.phases, args.qa_weapon_fault_plan, args.qa_wrong_world_trace, args.qa_auction_race_plan)
+     try:
+         route.start_common()
+         if args.prepare_population:

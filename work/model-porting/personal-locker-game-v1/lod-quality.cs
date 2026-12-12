@@ -1,0 +1,1 @@
+var g=UnityEngine.GameObject.Find("LockerClosed").GetComponent<UnityEngine.LODGroup>();return new{bias=UnityEngine.QualitySettings.lodBias,maximum=UnityEngine.QualitySettings.maximumLODLevel,size=g.size,reference=g.localReferencePoint.ToString()};

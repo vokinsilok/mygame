@@ -1,0 +1,42 @@
+{
+  "purpose": "devgame-s2-isolated-synthetic-v1",
+  "profile": "s2.0.2-dev",
+  "mode": "overweight",
+  "synthetic_initial_state": true,
+  "fixture_gameplay_progress": false,
+  "verified": {
+    "ordinary_denial": {
+      "reason": "overweight",
+      "native_inventory_digest_unchanged": true
+    },
+    "durable_conservation": [
+      {
+        "exact_original_uids_and_expected_fields": true,
+        "added_water_uids": 0,
+        "inventory_money_ammo_weight_xp_conserved": true,
+        "body_hp_blood_not_refilled": true,
+        "item_uids_sha256": "6d7c463c182566afa290d1fc994a80588dd3f754dadd222585a11a30a387ed69"
+      }
+    ]
+  },
+  "failure": null,
+  "not_verified": [],
+  "elapsed_seconds": 5.144,
+  "passed": true,
+  "clients": [
+    {
+      "samples": 37,
+      "errors": 0,
+      "pongs": 9,
+      "lease_cleanup_confirmed": true,
+      "boundary_cleanup_fallback": false,
+      "boundary_terminate_attempts": 0,
+      "boundary_kill_attempts": 0,
+      "exit_code": 0
+    }
+  ],
+  "release": "s2.0.2-dev-macos-r3",
+  "sequence": 26,
+  "client_build": "Macr29",
+  "server_build": "LinuxARM64r19"
+}

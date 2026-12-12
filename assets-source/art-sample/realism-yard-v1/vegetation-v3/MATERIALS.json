@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pathBase": "repo-root",
+  "target": "Unity Built-in Standard / Linear",
+  "assignment": "Exact imported materialName. FBX graph is preview only.",
+  "materials": [
+    {
+      "materialName": "TreeV3_Bark",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.92352674147662,
+      "normalStrength": 1,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/vegetation-v3/textures/FirBark_BaseColor_2K.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/vegetation-v3/textures/FirBark_Normal_2K.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/vegetation-v3/textures/FirBark_MetallicSmoothness_2K.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/vegetation-v3/textures/FirBark_AO_2K.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "MetallicSmoothness": false,
+        "AO": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A"
+    },
+    {
+      "materialName": "TreeV3_Foliage",
+      "shader": "Standard",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.5929879740172741,
+      "normalStrength": 1,
+      "alphaMode": "Cutout",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/vegetation-v3/textures/FirFoliage_BaseColor_2K.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/vegetation-v3/textures/FirFoliage_Normal_2K.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/vegetation-v3/textures/FirFoliage_MetallicSmoothness_2K.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/vegetation-v3/textures/FirFoliage_AO_2K.png"
+      },
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "MetallicSmoothness": false,
+        "AO": false
+      },
+      "normalConvention": "OpenGL +Y",
+      "metallicChannel": "R",
+      "smoothnessChannel": "A",
+      "alphaCutoff": 0.38,
+      "doubleSided": true,
+      "shadowCasting": "TwoSided",
+      "notes": "BaseColor.a = author alpha; preserve authored branch cards; Standard Cutout needs Cull Off variant or two-sided mesh."
+    }
+  ]
+}

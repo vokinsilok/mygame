@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs
+@@ -45,7 +45,7 @@
+             {
+                 if(vehicle==null||vehicle.Id==Guid.Empty||!allIds.Add(vehicle.Id)||!Enum.IsDefined(typeof(S4VehicleOwnerKind),vehicle.OwnerKind)||!Enum.IsDefined(typeof(S4VehicleLocation),vehicle.Location)||!Enum.IsDefined(typeof(S4VehicleLock),vehicle.Lock)||
+                     (vehicle.OwnerKind==S4VehicleOwnerKind.Common?vehicle.OwnerId!=Guid.Empty:vehicle.OwnerId==Guid.Empty)||vehicle.OwnerId==vehicle.Id||vehicle.Seats==null||vehicle.Access==null||vehicle.Cargo==null||vehicle.Cargo.Count>100000||
+-                    !Finite(vehicle.LockHealth)||vehicle.LockHealth<0||vehicle.LockHealth>100||vehicle.LockRevision<0||vehicle.LastPoseSimulationMilliseconds<0||vehicle.EvacuationRemainingMilliseconds<0||vehicle.EmptyWreckAgeMilliseconds<0||vehicle.EmptyWreckAgeMilliseconds>settings.EmptyWreckMilliseconds)Fail("STATE","Повреждена запись транспорта");
++                    !Finite(vehicle.LockHealth)||vehicle.LockHealth<0||vehicle.LockHealth>100||vehicle.LockRevision<0||vehicle.LastPoseSimulationMilliseconds<0||vehicle.LastCombatUnixSeconds<0||vehicle.LastCombatUnixSeconds>253402293719||vehicle.EvacuationRemainingMilliseconds<0||vehicle.EmptyWreckAgeMilliseconds<0||vehicle.EmptyWreckAgeMilliseconds>settings.EmptyWreckMilliseconds)Fail("STATE","Повреждена запись транспорта");
+                 var model=Model(settings,vehicle.ModelId);Point(vehicle.Pose);
+                 if(vehicle.Seats.Count!=model.Seats||vehicle.Seats.Any(x=>x==null||x.Index<0||x.Index>=model.Seats)||vehicle.Seats.Select(x=>x.Index).Distinct().Count()!=model.Seats)Fail("SEATS","Повреждены места");
+                 foreach(var seat in vehicle.Seats)

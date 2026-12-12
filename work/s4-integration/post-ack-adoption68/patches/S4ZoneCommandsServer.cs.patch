@@ -1,0 +1,42 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneCommandsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneCommandsServer.cs
+@@ -59,7 +59,7 @@
+                 if(prior!=null)
+                 {
+                     if(prior.ActorCharacterId!=session.Character||Encoding.UTF8.GetString(prior.Result)!=binding)throw new InvalidOperationException("S4_ZONE_REQUEST_REUSED");
+-                    replayed=true;accepted=true;return;
++                    replayed=true;accepted=true;await ReloadS3EventCommit(prior.Characters.Select(v=>v.Id),prior,operation);return;
+                 }
+                 if(queuedBody==Guid.Empty||session.State?.BodyId!=queuedBody)throw new InvalidOperationException("Тело персонажа изменилось; проверьте состояние перед новым действием");
+                 if(session.Busy||HasQueuedCombat(session)||session.Freezing)throw new InvalidOperationException("Мир занят. Повторите действие");
+@@ -76,24 +76,26 @@
+                 accepted=true;replayed=result.Replayed; // Durable ACK precedes fallible live projection.
+                 AcceptSurvivor(session,result.Characters[session.Character],result.Versions[session.Character],"Действие в Зоне сохранено");
+             }
++            catch(S3CommittedRecoveryRequired e){accepted=true;replayed=e.Replayed;retry=false;error=e.Message;}
+             catch(DBConcurrencyException){retry=true;error="Объект изменился. Повторите действие с тем же идентификатором";await ReloadS4WorldDocuments();}
+             catch(InvalidOperationException e){error=e.Message;retry=commitEntered||!receiptChecked||e.Message=="Мир занят. Повторите действие"||e.Message=="Дождитесь подготовки тела в мире"||e.Message=="S4_ZONE_BODY_CLOCK_PENDING";}
+             catch(OperationCanceledException){retry=true;}
+             catch(Exception e){retry=true;Debug.LogWarning("S4_ZONE_REQUEST_UNCONFIRMED "+e.GetType().Name);error="Операция не подтверждена. Повторите с тем же идентификатором";}
+             finally
+             {
+-                if(ownsBusy){s4WorldCaptureOwners.Remove(session);session.Busy=false;}
++                if(ownsBusy&&!s3AcknowledgementQuarantined){s4WorldCaptureOwners.Remove(session);session.Busy=false;}
+                 try
+                 {
+-                    if(IntentSessionActive(session,player,client,authority))
++                    if(IntentSessionActive(session,player,client,authority)||accepted&&ReferenceEquals(session.Player,player)&&player!=null&&player.OwnerClientId==client)
+                     {
+                         string outcome=accepted?"committed":retry?"retry":"rejected";
+                         SendS3(session,new JObject{["operation"]=request.ToString("D"),["type"]="zone-command",["accepted"]=accepted,["replayed"]=replayed,
+                             ["outcome"]=outcome,["error"]=error==null?JValue.CreateNull():new JValue(error)});
+-                        if(accepted&&!session.Busy)SendS4WorldProjection(session);
++                        if(accepted&&!session.Busy&&!s3AcknowledgementQuarantined)SendS4WorldProjection(session);
+                     }
+                 }
+-                finally{if(gateHeld)s4WorldGate.Release();s3Queued--;}
++                catch(Exception e) when(accepted){QuarantineS3Acknowledgement(S4ZoneServerBridge.Operation(worldId,session.Character,request),e);}
++                finally{if(gateHeld&&!s3AcknowledgementQuarantined)s4WorldGate.Release();s3Queued--;}
+ 
+             }
+         }

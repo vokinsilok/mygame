@@ -1,0 +1,119 @@
+{
+  "purpose": "devgame-s3-return0-braking-source-analysis-v2",
+  "actual_previous": {
+    "movement_arrived": [
+      -7.816675,
+      0.0299997032,
+      -2.99592376
+    ],
+    "after_neutral_settle": {
+      "x": -7.464274,
+      "y": 0.029999763,
+      "z": -2.7015128
+    },
+    "delta_XZ": [
+      0.352401,
+      0.29441095
+    ],
+    "horizontal_metres": 0.4591995996088224,
+    "yaw_degrees": 50.1232147,
+    "stable_after_1s_wait_and_two_snapshots": true,
+    "old_macro_pass": false
+  },
+  "source_ranges": {
+    "probe_Finish_Neutral": "S3GameplayProbe.cs:121-123",
+    "probe_movement": "S3GameplayProbe.cs:467-473",
+    "Avatar_input_send": "PrototypeAvatar.cs:418-429",
+    "Avatar_fixedstep": "PrototypeAvatar.cs:283-295,344-366",
+    "extended_accel_brake": "PrototypeAvatarLocomotion.cs:165-173",
+    "speed": "PrototypeAvatarLocomotion.cs:30",
+    "fixed_dt": "ProjectSettings/TimeManager.asset:6"
+  },
+  "source_arithmetic_only": {
+    "dt": 0.02,
+    "full_speed_metres_per_second": 3.2,
+    "accel_metres_per_second_squared": 8,
+    "brake_metres_per_second_squared": 12,
+    "fullspeed_accel_ticks": 20,
+    "fullspeed_accel_seconds": 0.4,
+    "fullspeed_accel_distance_metres": 0.672,
+    "neutral_braking_metres": 0.3952,
+    "one_extra_fixedstep_metres": 0.064,
+    "observed_model_total_metres": 0.4592,
+    "final_stop_target_XZ": [
+      -7.8,
+      -3.4592
+    ],
+    "minimum_staged_goal_distance_metres": 2.15,
+    "minimum_staged_stop_target_distance_metres": 1.6908,
+    "move_tolerance_min_legal": 0.05,
+    "requested_02_04_rejected_by_current_helper": true,
+    "final_acceptance_per_axis": 0.08
+  },
+  "static_bounds_read": {
+    "scene": "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity",
+    "collider_count": 200,
+    "relevant_AABBs": [
+      {
+        "path": "/S3 · одобренный участок VIS-v1[6]/GEO_Ground_Forest_03_04[309]",
+        "type": "MeshCollider",
+        "collision_type": "static",
+        "min": {
+          "x": -16.0,
+          "y": -0.045000948,
+          "z": -7.99999857
+        },
+        "max": {
+          "x": -8.0,
+          "y": -0.0449999943,
+          "z": 0.0
+        }
+      },
+      {
+        "path": "/S3 · одобренный участок VIS-v1[6]/GEO_Ground_Forest_04_04[319]",
+        "type": "MeshCollider",
+        "collision_type": "static",
+        "min": {
+          "x": -8.0,
+          "y": -0.045000948,
+          "z": -7.99999857
+        },
+        "max": {
+          "x": 0.0,
+          "y": -0.0449999943,
+          "z": 0.0
+        }
+      },
+      {
+        "path": "/ZastavaPump[0]/Ground[0]/Ground_LOD0[0]/default[0]",
+        "type": "MeshCollider",
+        "collision_type": "static",
+        "min": {
+          "x": -48.0,
+          "y": 0.0,
+          "z": -74.0
+        },
+        "max": {
+          "x": 48.0,
+          "y": 2.069803,
+          "z": 22.0
+        }
+      }
+    ],
+    "vertical_obstacle_AABBs_except_ground": 0,
+    "support_mesh_global_AABB_not_local_triangle_proof": true,
+    "new_z_minus5_current_candidate_ground_carry_verified": false
+  },
+  "specific_limitations": [
+    ".4592 is one historical observation and a strong source-consistent model, not a bound on future input/replication delay",
+    "source sends movement at nextInput=now+.05; neutral delay is not guaranteed exactly one .02s fixedstep",
+    "two extra vs zero extra fullspeed steps shift endpoint by .064 relative to model, before .05 arrival-window uncertainty",
+    "historical MeshCollider Ground bounds reach Y2.069803 globally; cannot infer local foot support at z=-5 from that AABB alone",
+    "no new candidate/capsule/physics/runtime/source equivalence claimed; Root must bind current immutable candidate and geometry carry after art boundary"
+  ],
+  "current_candidate": null,
+  "runtime": null,
+  "execution_ready": false,
+  "reliable_endpoint_guarantee": false,
+  "loop_or_retry": false
+}

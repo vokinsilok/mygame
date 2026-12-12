@@ -1,0 +1,41 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -66,6 +66,7 @@
+             public Guid FieldMetal, FieldRifle, BunkerEquipment, BunkerId;
+             public S2RepairPlan RepairPlan;
+             public S2RecipePlan RecipePlan;
++            public S4ResourceHold Resource;
+         }
+         static readonly Vector3 WorkbenchPosition = new Vector3(-4, .03f, 8);
+         static readonly Vector3[] GatherPositions = { new Vector3(-8, .03f, -12), new Vector3(8, .03f, -15), new Vector3(11, .03f, -18), new Vector3(-5, .03f, 28), new Vector3(15, .03f, -12) };
+@@ -74,7 +75,7 @@
+         void StepSurvival()
+         {
+             double now = Time.realtimeSinceStartupAsDouble;
+-            ProjectCorpses();
++            ProjectCorpses();StepS4ResourceWindows();
+             if(now>=nextStockCheckpoint&&!flushingStocks){nextStockCheckpoint=now+10;_ = CheckpointStocks();}
+             if(now>=nextCorpseExpiry){nextCorpseExpiry=now+1;_ = ExpireCorpses();}
+             foreach (var s in sessions.Values.ToArray()) {
+@@ -83,10 +84,11 @@
+                 if (s.SurvivalJob != null) {
+                     var job = s.SurvivalJob;
+                     bool cancelled = (job.AllowsWalking ? s.Player.Avatar.ServerHorizontalSpeed > 1.6f || s.Player.Avatar.ServerIsSprinting : Vector3.Distance(job.Position, s.Player.transform.position) > .15f) || s.ExternalDamageRevision != job.ExternalDamageRevision || s.State.Vitals.Life != S2LifeState.Conscious;
++                    if(job.Resource!=null&&!S4ResourceHoldValid(s,job.Resource,true))cancelled=true;
+                     if(job.RepairPlan!=null&&(!S3RepairTableAvailable(s,job,false)||now>s.WorkbenchWindowUntil))cancelled=true;
+                     if ((job.Action == S2Action.Aid || job.Action == S2Action.Revive || job.Action == S2Action.LootUnconscious || (job.Action == S2Action.StationTreatment && job.Target != ulong.MaxValue)) && (!sessions.TryGetValue(job.Target, out var target) || (target.Closing&&!target.Detached) || target.Player == null || S4WorldEnabled&&S4CharacterSpace(target.Character)!=S4CharacterSpace(s.Character) || Vector3.Distance(target.Player.transform.position, s.Player.transform.position) > 2.5f)) cancelled = true;
+-                    if (cancelled) { TraceSurvivalQa("job-cancelled",s.Player,job.Request.ToString("D"),(int)job.Action); s.SurvivalJob = null; s.Player.ActionEnds.Value = 0; _ = CancelSurvivalJob(s,job); continue; }
+-                    else if (now >= job.Due) { TraceSurvivalQa("job-due",s.Player,job.Request.ToString("D"),(int)job.Action); s.SurvivalJob = null; s.Player.ActionEnds.Value = 0; _ = FinishSurvival(s, job); continue; }
++                    if (cancelled) { TraceSurvivalQa("job-cancelled",s.Player,job.Request.ToString("D"),(int)job.Action); s.SurvivalJob = null; s.Player.ActionEnds.Value = 0; if(!CancelS4ResourceJob(s,job))_ = CancelSurvivalJob(s,job); continue; }
++                    else if (job.Resource!=null?S4ResourceClock(s3Realm)>=job.Resource.Due:now >= job.Due) { TraceSurvivalQa("job-due",s.Player,job.Request.ToString("D"),(int)job.Action); s.SurvivalJob = null; s.Player.ActionEnds.Value = 0; _ = FinishSurvival(s, job); continue; }
+                 }
+                 if (now - s.LastSimulation < 1 || s.State.Vitals.Life == S2LifeState.Dead) continue;
+                 if(S4WorldEnabled)continue; // Единственный физиологический tick принадлежит S4 world/body commit.
+@@ -263,6 +265,7 @@
+         }
+         async Task FinishSurvival(Session s, S2ActionJob job)
+         {
++            if(job.Resource!=null){await FinishS4ResourceJob(s,job);return;}
+             TraceSurvivalQa("finish-entry",s.Player,job.Request.ToString("D"),(int)job.Action);
+             if (s.Busy || s.Closing) {TraceSurvivalQa("finish-not-admitted",s.Player,job.Request.ToString("D"),(int)job.Action);return;}
+             s.Busy = true; Session patient = null;

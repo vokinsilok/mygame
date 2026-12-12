@@ -1,0 +1,15 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
+@@ -232,7 +232,11 @@
+                     var aimCamera=local.GetComponentInChildren<Camera>();
+                     if(aimCamera!=null){local.Request(ExpeditionAction.AimWeapon,aimCamera.transform.forward);nextFirearmLook=Time.realtimeSinceStartupAsDouble+.1;}
+                 }
+-                if(Input.GetKeyUp(S2Controls.Current.Aim))local.Request(ExpeditionAction.LowerWeapon,Vector3.zero);
++                if(Input.GetKeyUp(S2Controls.Current.Aim)||!Input.GetKey(S2Controls.Current.Aim)&&local.WeaponAiming.Value&&Time.realtimeSinceStartupAsDouble>=nextFirearmLook)
++                {
++                    local.Request(ExpeditionAction.LowerWeapon,Vector3.zero);
++                    nextFirearmLook=Time.realtimeSinceStartupAsDouble+.1;
++                }
+                 if (Input.GetKeyDown(S2Controls.Current.LoadRound)) RequestWeapon(ExpeditionAction.LoadSpareRound, Vector3.zero);
+                 SetArtifactVisible(Detector && fieldAvailable && local.Quest.Value == 1);
+                 if (Detector && fieldAvailable && local.Quest.Value == 1 && detectorFeedback != null && Time.realtimeSinceStartupAsDouble >= nextDetectorPing) {

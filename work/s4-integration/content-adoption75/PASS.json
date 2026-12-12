@@ -1,0 +1,99 @@
+{
+  "schema": "devgame-s4-world-content-functional-v1",
+  "candidate": 75,
+  "release": "s4.0.0-dev-qa-r19",
+  "operation": "767d3475-af9f-514b-b652-282dc35efd9c",
+  "worldManifestSHA256": "c81e949b990822a98f232df67305647d3ac93f44737579e8626e6c4fae73bc6a",
+  "runtimeEvidence": [
+    {
+      "scope": "adopt-and-replay",
+      "directory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-1d392510c6dc4163b4f3c4b01c627915",
+      "summarySHA256": "046e69fa4d38cc54ff276df9e7b0126ae2a66db37a58d1098801de4c817cf624",
+      "steps": [
+        {
+          "file": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-1d392510c6dc4163b4f3c4b01c627915/step-0006.json",
+          "sha256": "f54e6b3d6ae2dbc8767d1b58b44f4635ef752297b9171b18a2006e2610c53236"
+        },
+        {
+          "file": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-1d392510c6dc4163b4f3c4b01c627915/step-0007.json",
+          "sha256": "ce0d107dbea756b3c2d87a5fb2d025d1842344578b380abfc8710d1adf210592"
+        },
+        {
+          "file": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-1d392510c6dc4163b4f3c4b01c627915/step-0008.json",
+          "sha256": "a9f302be7862b1454636258477c77df60fdce77f5c2c9e9287064f8cc994f130"
+        }
+      ],
+      "routeComplete": true,
+      "leaseCleanupConfirmed": true
+    },
+    {
+      "scope": "ordinary-permission-rejection",
+      "directory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-a5546983a6b9407c9b850aad8d6ef67e",
+      "summarySHA256": "2c6f943b0650e45f9ad81d9276da9a5c14bcf2dc7c19cde7c1e286cbe6346d62",
+      "steps": [
+        {
+          "file": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-a5546983a6b9407c9b850aad8d6ef67e/step-0005.json",
+          "sha256": "d4de390490272ba53798bc180b3df591f70f54acb86d3501be74e75a931404e1"
+        },
+        {
+          "file": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-a5546983a6b9407c9b850aad8d6ef67e/step-0007.json",
+          "sha256": "46d6a3d3d34fd8e83fc999578e8d2c1b22dc934602c938a262a32327d0848768"
+        }
+      ],
+      "routeComplete": true,
+      "leaseCleanupConfirmed": true
+    },
+    {
+      "scope": "stale-revision-rejection",
+      "directory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-20c7f8f7308840ee89980db2208341da",
+      "summarySHA256": "403306ab3ba79bd187b565fcb196bc29173426b03ea7e1ffc0ce2cf07dee0f28",
+      "steps": [
+        {
+          "file": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-20c7f8f7308840ee89980db2208341da/step-0005.json",
+          "sha256": "c66dd55a8c0a80ec2df97a033e36d26e5aaa30acdc83ba86a830182feca65915"
+        },
+        {
+          "file": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-20c7f8f7308840ee89980db2208341da/step-0007.json",
+          "sha256": "1460130e106be54b3c5a41ddb1f7c9985ca37a09fb06345c60942809adc70f10"
+        }
+      ],
+      "routeComplete": true,
+      "leaseCleanupConfirmed": true
+    }
+  ],
+  "result": {
+    "adopted": true,
+    "services": 18,
+    "territories": 6,
+    "administrationRevision": 1,
+    "firstAccepted": true,
+    "sameOperationReplayed": true,
+    "ordinaryPermissionRejected": true,
+    "staleRevisionRejected": true
+  },
+  "visibleAuditMatchingActionCount": 1,
+  "conservation50": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/evidence/runtime75-world-adoption-guards-conservation50.json",
+    "sha256": "67281aee23ff871f9f1fd4ebe1e969f68863ff7366f13c6f7b87c268fde1bdb9",
+    "summary": {
+      "characters": 50,
+      "allMoneyExact": true,
+      "allItemUIDsExact": true,
+      "allBodiesExact": true,
+      "allCharactersExact": true,
+      "readOnly": true,
+      "resetOrReseed": false,
+      "changedSnapshotOrdinals": [
+        0,
+        1
+      ]
+    },
+    "allFullItemsExactComparedIndependently": true
+  },
+  "failedPreBootstrapQuery": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-631d97414e234864a43e3c8cc8b276ca/summary.json",
+    "cause": "not proven; normal owner-view barrier used in succeeding route; failed evidence retained"
+  },
+  "scope": "package adoption/replay/local permission/revision guards only; towns/transport/AI/Zone gameplay and full T4 remain unverified",
+  "reviewPending": true
+}

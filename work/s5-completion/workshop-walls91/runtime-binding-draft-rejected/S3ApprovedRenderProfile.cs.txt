@@ -1,0 +1,85 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace DevGame.S1
+{
+    public sealed class S3ApprovedRenderProfile : MonoBehaviour
+    {
+        Camera applied;
+        Scene workshopScene;
+        public Scene WorkshopScene=>workshopScene;
+        public int WorkshopWallRepairCount { get {int count=0;foreach(var pair in workshopWalls)if(pair.Key!=null&&pair.Key.sharedMesh==pair.Value.Replacement)count++;return count;} }
+        sealed class WallOverride {public Mesh Original,Replacement;}
+        readonly Dictionary<MeshFilter,WallOverride> workshopWalls=new Dictionary<MeshFilter,WallOverride>();
+#if !UNITY_SERVER
+        readonly struct WallBinding
+        {
+            public readonly string Scene,Source,Resource;public readonly int Vertices,Indices;
+            public WallBinding(string scene,string source,int vertices,int indices,string resource){Scene=scene;Source=source;Vertices=vertices;Indices=indices;Resource=resource;}
+        }
+        static readonly WallBinding[] WallBindings={
+            new WallBinding("surface-15-16-visual","legacy-structures-visual-78",324,324,"S5WorkshopWalls93/surface-15-16-legacy-structures-visual-78"),
+            new WallBinding("surface-15-16-visual","legacy-structures-visual-124",234,234,"S5WorkshopWalls93/surface-15-16-legacy-structures-visual-124"),
+            new WallBinding("surface-16-16-visual","legacy-structures-visual-198",234,234,"S5WorkshopWalls93/surface-16-16-legacy-structures-visual-198"),
+            new WallBinding("surface-15-16-visual","legacy-structures-visual-114",324,324,"S5WorkshopWalls93/surface-15-16-legacy-structures-visual-114"),
+            new WallBinding("surface-15-16-visual","legacy-structures-visual-115",324,324,"S5WorkshopWalls93/surface-15-16-legacy-structures-visual-115"),
+            new WallBinding("surface-15-16-visual","legacy-structures-visual-116",324,324,"S5WorkshopWalls93/surface-15-16-legacy-structures-visual-116"),
+            new WallBinding("surface-16-16-visual","legacy-structures-visual-190",324,324,"S5WorkshopWalls93/surface-16-16-legacy-structures-visual-190"),
+            new WallBinding("surface-15-16-visual","legacy-structures-visual-155",324,324,"S5WorkshopWalls93/surface-15-16-legacy-structures-visual-155"),
+            new WallBinding("surface-15-16-visual","legacy-structures-visual-67",234,234,"S5WorkshopWalls93/surface-15-16-legacy-structures-visual-67"),
+            new WallBinding("surface-16-16-visual","legacy-structures-visual-210",324,324,"S5WorkshopWalls93/surface-16-16-legacy-structures-visual-210"),
+        };
+        bool wallsInitialized;
+        void Awake(){workshopScene=gameObject.scene;}
+        void OnEnable(){SceneManager.sceneLoaded+=WallSceneLoaded;SceneManager.sceneUnloaded+=WallSceneUnloaded;}
+        void WallSceneLoaded(Scene scene,LoadSceneMode mode){var game=GetComponent<S1Game>();if(game!=null&&!game.IsDedicated&&game.S4WorldProfile)ApplyWorkshopWalls(scene);}
+        void WallSceneUnloaded(Scene scene){var gone=new List<MeshFilter>();foreach(var pair in workshopWalls)if(pair.Key==null)gone.Add(pair.Key);foreach(var key in gone)workshopWalls.Remove(key);}
+        void ApplyWorkshopWalls(Scene scene)
+        {
+            if(!scene.IsValid()||!scene.isLoaded)return;
+            bool selected=false;foreach(var b in WallBindings)if(scene.name==b.Scene){selected=true;break;}if(!selected)return;
+            foreach(var root in scene.GetRootGameObjects())foreach(var filter in root.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if(filter.sharedMesh==null||workshopWalls.ContainsKey(filter)||filter.GetComponent<MeshRenderer>()==null)continue;
+                foreach(var binding in WallBindings)
+                {
+                    var original=filter.sharedMesh;
+                    if(scene.name!=binding.Scene||original.name!=binding.Source||original.vertexCount!=binding.Vertices||original.subMeshCount!=1||original.GetIndexCount(0)!=(uint)binding.Indices)continue;
+                    var matrix=filter.transform.localToWorldMatrix;bool identity=true;for(int a=0;a<4;a++)for(int b=0;b<4;b++)if(Mathf.Abs(matrix[a,b]-(a==b?1:0))>1e-6f)identity=false;if(!identity)continue;
+                    var replacement=Resources.Load<Mesh>(binding.Resource);if(replacement==null){Debug.LogError("S5_WORKSHOP_REPAIR_RESOURCE_MISSING");continue;}
+                    // MeshFilter only: materials, lights, author assets and MeshCollider stay untouched.
+                    workshopWalls.Add(filter,new WallOverride{Original=original,Replacement=replacement});filter.sharedMesh=replacement;break;
+                }
+            }
+        }
+        void Update()
+        {
+            var game=GetComponent<S1Game>();if(game==null||game.IsDedicated)return;
+            if(game.S4WorldProfile&&!wallsInitialized){for(int i=0;i<SceneManager.sceneCount;i++)ApplyWorkshopWalls(SceneManager.GetSceneAt(i));wallsInitialized=true;}
+            if(game.LocalPlayer==null)return;var camera=game.LocalPlayer.GetComponentInChildren<Camera>();if(camera==null||camera==applied)return;
+            // На маленьком участке 250м тени расходовали разрешение каскадов
+            // на пустую даль. Профиль не является заявлением о целевом FPS.
+            QualitySettings.shadows = ShadowQuality.All;
+            QualitySettings.shadowResolution = ShadowResolution.VeryHigh;
+            QualitySettings.shadowDistance = 70;
+            QualitySettings.shadowCascades = 4;
+            QualitySettings.shadowCascade4Split = new Vector3(.10f, .28f, .56f);
+            QualitySettings.shadowProjection = ShadowProjection.StableFit;
+            QualitySettings.antiAliasing = 4;
+            QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
+            QualitySettings.realtimeReflectionProbes = true;
+            QualitySettings.pixelLightCount = Mathf.Max(4, QualitySettings.pixelLightCount);
+            camera.allowHDR = true;
+            camera.allowMSAA = true;
+            applied = camera;
+        }
+        void OnDisable()
+        {
+            SceneManager.sceneLoaded-=WallSceneLoaded;SceneManager.sceneUnloaded-=WallSceneUnloaded;
+            foreach(var pair in workshopWalls)if(pair.Key!=null&&pair.Key.sharedMesh==pair.Value.Replacement)pair.Key.sharedMesh=pair.Value.Original;
+            workshopWalls.Clear();wallsInitialized=false;applied=null;
+        }
+#endif
+    }
+}

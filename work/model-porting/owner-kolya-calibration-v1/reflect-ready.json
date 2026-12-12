@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var t=typeof(UnityEditor.Editor).Assembly.GetType(\"UnityEditor.AvatarSetupTool\");return new{found=t!=null,methods=t?.GetMethods(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Where(m=>m.Name.Contains(\"Pose\")||m.Name.Contains(\"Human\")||m.Name.Contains(\"Skeleton\")).Select(m=>m.ToString())};\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "found": true,
+        "methods": [
+          "Int32 GetFirstHumanBoneAncestor(BoneWrapper[], Int32)",
+          "Int32 GetHumanBoneChild(BoneWrapper[], Int32)",
+          "BoneWrapper[] GetHumanBones(UnityEditor.SerializedProperty, System.Collections.Generic.Dictionary`2[UnityEngine.Transform,System.Boolean])",
+          "BoneWrapper[] GetHumanBones(System.Collections.Generic.Dictionary`2[System.String,System.String], System.Collections.Generic.Dictionary`2[UnityEngine.Transform,System.Boolean])",
+          "Void ClearHumanBoneArray(UnityEditor.SerializedProperty)",
+          "Void ClearSkeletonBoneArray(UnityEditor.SerializedProperty)",
+          "Boolean IsPoseValidOnInstance(UnityEngine.GameObject, UnityEditor.SerializedObject)",
+          "Void SetupHumanSkeleton(UnityEngine.GameObject, UnityEngine.HumanBone[] ByRef, UnityEngine.SkeletonBone[] ByRef, Boolean ByRef)",
+          "UnityEditor.SerializedProperty FindSkeletonBone(UnityEditor.SerializedObject, UnityEngine.Transform, Boolean, Boolean)",
+          "UnityEditor.SerializedProperty FindSkeletonBone(UnityEditor.SerializedProperty, UnityEngine.Transform, Boolean, Boolean)",
+          "Void CopyPose(UnityEngine.GameObject, UnityEngine.GameObject)",
+          "Void CopyPose(UnityEngine.Transform, UnityEngine.Transform)",
+          "Void GetBindPoseBonePositionRotation(UnityEngine.Matrix4x4, UnityEngine.Matrix4x4, UnityEngine.Transform, UnityEngine.Vector3 ByRef, UnityEngine.Quaternion ByRef)",
+          "Void SampleBindPose(UnityEngine.GameObject)",
+          "Void ShowBindPose(UnityEngine.SkinnedMeshRenderer)",
+          "Void TransferPoseToDescription(UnityEditor.SerializedProperty, UnityEngine.Transform)",
+          "UnityEngine.SkeletonBone[] GetSkeletonBones(UnityEngine.Transform)",
+          "Void TransferPoseToDescription(UnityEngine.Transform, Boolean, System.Collections.Generic.List`1[UnityEngine.SkeletonBone])",
+          "Void TransferDescriptionToPose(UnityEditor.SerializedObject, UnityEngine.Transform)",
+          "Void TransferDescriptionToPose(UnityEditor.SerializedObject, UnityEngine.Transform, Boolean)",
+          "Boolean IsPoseValid(BoneWrapper[])",
+          "Single GetPoseError(BoneWrapper[])",
+          "Void MakePoseValid(BoneWrapper[])"
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

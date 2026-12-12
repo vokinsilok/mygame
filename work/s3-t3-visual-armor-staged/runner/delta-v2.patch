@@ -1,0 +1,44 @@
+--- armor-two.py
++++ armor-two-v2.py
+@@ -98,9 +98,19 @@
+          and compiled['build_manifest_sha256']==args.client_build_manifest_sha256,'ACTUAL_COHERENT_COMPILE_WITNESS')
+     server=own['server_reference'];server_build=builds['builds'][server['build_key']]
+     need(len(server_build['files'])==counts['server_full_bundle_files'] and server_build['files'].get(server['game_assembly_relative_path'])==server['game_assembly_sha256'],'EXPLICIT_SERVER_FULL_BUNDLE_REFERENCE')
++    prior=own['prior_v1_no_buy'];need(all(type(prior.get(k)) is str and prior[k] in own['input_sha256'] for k in ('summary','progress','index','typed_comparison')),'PINNED_PRIOR_V1_NO_BUY_AND_ROOT_TYPED_REQUIRED')
++    need(own['input_sha256'][prior['summary']]=='65923767fb4c4413710e61d6d0799dc96004ffdb9b99b963892a406d126ca1eb','EXACT_PRIOR_V1_FAILED_SUMMARY')
++    ps,pp,pi,pt=(json.loads((ROOT/prior[k]).read_text()) for k in ('summary','progress','index','typed_comparison'))
++    need(ps.get('status')=='FAILED' and ps.get('failure')=='EXACT_PERSONAL_FRESH_QUOTE_CAP350' and ps.get('cleanup_errors')==[] and ps.get('new_shots')==0
++         and sorted(a.get('ordinal') for a in ps.get('actors',[]))==[47,48] and all(a.get('native',{}).get('lease_cleanup_confirmed') is True and a.get('native',{}).get('native_exit_code')==0 for a in ps['actors']),'PRIOR_V1_EXACT_PREBUY_FAILURE_TWO_CLEAN_LEASES')
++    need(pp.get('purchases')==[] and pp.get('spent')==0 and pp.get('new_UIDs')=={} and pp.get('uncertain_stage') is None,'PRIOR_V1_NO_COMMITTED_OR_PENDING_BUY')
++    need(type(pi) is list and len(pi)==25 and all('buy' not in str(r.get('label','')).lower() for r in pi)
++         and sum(r.get('label')=='ordinary-quote-ArmorVest' and r.get('kind')=='request' for r in pi)==1,'PRIOR_V1_INDEX_NO_BUY_AND_ONE_QUOTE')
++    need(pt.get('purpose')=='devgame-s3-armor-v1-no-buy-typed-link-v1' and pt.get('prior_summary_sha256')==own['input_sha256'][prior['summary']]
++         and pt.get('roles')==[47,48] and pt.get('same_body_full_items_wallet_health_ammo') is True and pt.get('no_purchases') is True,'ROOT_POST_V1_TYPED_EXACT_NO_BUY_LINK')
+     e=module('visual_economy',ROOT/'tools/s3/economic-route.py');n=e.native
+     metrics=module('visual_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('visual_phase',ROOT/'work/s3-t3-visual-two-client-staged/clothing-phases.py')
+-    armor=module('armor_phase',ROOT/'work/s3-t3-visual-armor-staged/runner/armor-phase.py')
++    armor=module('armor_phase',ROOT/'work/s3-t3-visual-armor-staged/runner/armor-phase-v2.py')
+     values=n.isolated.load('t3-r1');population=n.read_private(n.isolated.run_path('t3-r1')/'private/population.json');runtime=n.read_private(args.runtime)
+     need(values['ready'] is True and population['seeded'] is True and values['run_id']==population['run_id']==runtime['run_id']
+          and values['server']==population['server_id']==runtime['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204
+@@ -144,7 +154,7 @@
+     lock=os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     try:
+         route.live();need(telemetry.sample(time.monotonic())['authoritative_online']==0,'FRESH_ZERO_BEFORE_BOTH_NATIVE')
+-        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/armor-two-buyer47-v1-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
++        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/armor-two-buyer47-v2-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
+         loop=asyncio.get_running_loop()
+         for sig in (signal.SIGINT,signal.SIGTERM):loop.add_signal_handler(sig,route.interrupted.set)
+         heartbeat=asyncio.create_task(route.heartbeat())
+
+--- armor-phase.py
++++ armor-phase-v2.py
+@@ -89,7 +89,7 @@
+             need(checkpoints[47]['carry_limit_grams']-root_weight()>=grams,'AVAILABLE_CURRENT_CARRY_FOR_ITEM')
+             parameters={'trader':trader['id'],'catalog':catalog,'quantity':1};qop=route.operation(47,'armor-quote-'+catalog)
+             reply=await buyer.request('shop-quote',parameters,'ordinary-quote-'+catalog,operation=qop);q=reply.get('detail',{}).get('trade',{});lines=q.get('Lines',[])
+-            need(q.get('ActorId')==buyer.row['account_id'] and q.get('TraderId')==trader['id'] and len(lines)==1 and lines[0].get('CatalogId')==catalog and lines[0].get('Template')==template and lines[0].get('Quantity')==1 and lines[0].get('Sold') is True
++            need('ActorId' not in q and reply.get('self',{}).get('publicId')==buyer.owner and q.get('TraderId')==trader['id'] and len(lines)==1 and lines[0].get('CatalogId')==catalog and lines[0].get('Template')==template and lines[0].get('Quantity')==1 and lines[0].get('Sold') is True
+                  and type(q.get('Total')) is int and 0<q['Total']<=maximum and lines[0].get('Total')==q['Total'] and q.get('UsesTreasury') is False
+                  and isinstance(q.get('Token'),str) and q['Token'] and state['spent']+q['Total']<=350 and e.money(buyer.view)>=q['Total'],'EXACT_PERSONAL_FRESH_QUOTE_CAP350')
+             previous=e.ids(buyer.view);money=e.money(buyer.view);op=route.operation(47,'armor-buy-'+catalog)

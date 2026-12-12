@@ -1,0 +1,77 @@
+{
+  "mode": "staged-only-not-applied",
+  "created_utc": "2026-10-30T18:11:52.575123+00:00",
+  "task": "S3 T3 targeted R5/R6 native fault preparation",
+  "product_dependency": {
+    "patch": "work/s3-m700/review-fixes/staged.patch",
+    "sha256": "44a42776d5d8bd4988c31ecfac0a8c32c1c8761251fcf8540a26d569a08ca929",
+    "apply_first": true
+  },
+  "patch_sha256": "8cac9439574e21b0c062e93f1926f15fe23076b2d78ccdc50ef9f1b214b78571",
+  "files": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": {
+      "before_sha256": "b75b6fb044939444f74d00a46868fd948bfb173d798c6c79e6cc4bd125abbd33",
+      "after_sha256": "6d4e81e0c622f68a881daab295f4a41f05830bb0139bd4c1d534ce8bdfbad6dd",
+      "new": false
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs": {
+      "before_sha256": "2822b4f2f7e11f71a1b0c65f44eef86177365483a05fa774bba904295e10a49d",
+      "after_sha256": "a8a9146f9d34b5766edf6789e552ac363fde7b039d20061587a4b78b1a2120df",
+      "new": false
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs": {
+      "before_sha256": null,
+      "after_sha256": "cc7bef2fac7743a70fa3c8c8a749a72b893af2c9f929689deb3983a2a3cdf802",
+      "new": true
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs.meta": {
+      "before_sha256": null,
+      "after_sha256": "ee9dbde043abc6242eafe264b5f103a6e71f0d1c92948d4af0520861aa2e3adf",
+      "new": true
+    },
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": {
+      "before_sha256": "322a6d37ae1201bf905c7f05e90bb47cd3d0011ee5f6a6e3e0fdbbe421100153",
+      "after_sha256": "4c6febff831a093def1b492726d23567ec34d43d497095be277f26800c70b4af",
+      "new": false
+    },
+    "tools/s3/gameplay-probe.py": {
+      "before_sha256": "ab3f82f88cbc078f19ded3e783fc67d8fc0795cb2728f9e7ffca60dc837f76c3",
+      "after_sha256": "75f4cbc6a0a9f745590aae45b8680b96107d4592624ad91725fd34e6e003217c",
+      "new": false
+    },
+    "tools/s3/run-isolated.py": {
+      "before_sha256": "8f35d91b96edc558718ccce6b04bd8e64118e87b53668f581b4d2966289a8cb8",
+      "after_sha256": "96b34b921e6a484e6ed1d2b15dfecc27dc92ad38463ac15bab659b90ca18af6f",
+      "new": false
+    },
+    "tools/s3/weapon-fault-route.py": {
+      "before_sha256": null,
+      "after_sha256": "039eed99e84f02ef166e48cf7182a7a5a9905c272a83575292c8d69f5a98e6b6",
+      "new": true
+    }
+  },
+  "wire_contract": {
+    "protocol": 204,
+    "weapon_action_wire": {
+      "Fire": 4,
+      "OpenBolt": 8,
+      "CloseBolt": 9,
+      "LoadFixedRound": 10
+    },
+    "AimWeapon11_excluded": true,
+    "enum_source_sha256": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+    "protocol_source_sha256": "c3b85cf8a3082b500c0399ebed78525f038859bb0b9e47288c07fb385443dc12"
+  },
+  "ack_evidence": "fresh server trace / owner NV match / observed owner NV change recorded separately; same F does not claim new owner transport",
+  "active_preimages_unchanged": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs": true,
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": true,
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": true,
+    "tools/s3/gameplay-probe.py": true,
+    "tools/s3/run-isolated.py": true
+  },
+  "compilation": "NOT RUN",
+  "runtime": "NOT RUN",
+  "tests": "NOT RUN",
+  "t3_go": false
+}

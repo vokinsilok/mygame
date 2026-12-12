@@ -1,0 +1,125 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3WorldPresentation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3WorldPresentation.cs
+@@ -1,5 +1,6 @@
+ using System;
+ using System.Collections.Generic;
++using System.Linq;
+ using UnityEngine;
+ 
+ namespace DevGame.S1
+@@ -13,6 +14,8 @@
+             public Transform Root, EndWall;
+             public Vector3 Origin;
+             public int Level;
++            public Guid Id;
++            public Collider[] RequiredColliders=Array.Empty<Collider>();
+         }
+         sealed class EquipmentView
+         {
+@@ -26,8 +29,64 @@
+         Material concrete, steel, timber, cloth, paper, amber, skin;
+         Font font;
+ 
++        Guid s4RoomWorld;
++        string s4RoomGeneration;
++        public void ConfigureS4RoomScope(Guid worldId,string generation)
++        {
++            if(worldId==Guid.Empty||string.IsNullOrWhiteSpace(generation))throw new ArgumentException("S4_ROOM_SCOPE");
++            if(s4RoomWorld!=Guid.Empty&&(s4RoomWorld!=worldId||s4RoomGeneration!=generation))throw new InvalidOperationException("S4_ROOM_SCOPE_CHANGED");
++            s4RoomWorld=worldId;s4RoomGeneration=generation;
++            foreach(var view in rooms.Values){BindS4RoomStructure(view);OwnS4Room(view);}
++        }
++        void BindS4RoomStructure(RoomView room)
++        {
++            if(s4RoomWorld==Guid.Empty||room.Root==null)return;
++            var marker=room.Root.GetComponent<S4ShelterStructure>()??room.Root.gameObject.AddComponent<S4ShelterStructure>();
++            marker.StructureId=room.Id.ToString("N");marker.BindScope(s4RoomWorld,"bunker:"+room.Id.ToString("N"),s4RoomGeneration);
++        }
++        S4PhysicsSpaces Spaces => GetComponent<S4WorldBootstrap>()?.PhysicsSpaces;
++        void OwnS4Room(RoomView view)
++        {
++            if(s4RoomWorld==Guid.Empty)return;
++            var spaces=Spaces??throw new InvalidOperationException("S4_ROOM_PHYSICS_OWNER_REQUIRED");
++            spaces.OwnRoom(view.Id,view.Root.gameObject,view.RequiredColliders,s4RoomWorld,s4RoomGeneration);
++        }
++        public bool IsRoomGeometryReady(Vector3 position)=>TryRoomGeometryReady(position,out bool ready)&&ready;
++        public bool TryRoomGeometryReady(Vector3 position,out bool ready)
++        {
++            ready=false;
++            if(s4RoomWorld!=Guid.Empty)return false; // S4 требует явный room UID, XYZ не являются identity.
++            if(!Finite(position.x)||!Finite(position.y)||!Finite(position.z))return false;
++            foreach(var room in rooms.Values)
++            {
++                Vector3 local=position-room.Origin;
++                if(room.Level<1||Mathf.Abs(local.x)>=9||local.z<=-2||local.z>=8+3*(room.Level-1)||local.y<-.1f||local.y>=3.4f)continue;
++                ready=s4RoomWorld!=Guid.Empty&&room.Root!=null&&room.Root.gameObject.activeInHierarchy&&room.RequiredColliders.Length>=2+4*room.Level&&
++                    room.RequiredColliders.All(c=>c!=null&&c.enabled&&!c.isTrigger&&c.gameObject.activeInHierarchy);
++                return true;
++            }
++            return false;
++        }
++        public bool IsRoomGeometryReady(Guid roomId)
++        {
++            if(s4RoomWorld!=Guid.Empty&&!(Spaces?.RoomReady(roomId)??false))return false;
++            return roomId!=Guid.Empty&&s4RoomWorld!=Guid.Empty&&rooms.TryGetValue(roomId,out var room)&&room.Level>=1&&
++                room.Root!=null&&room.Root.gameObject.activeInHierarchy&&room.RequiredColliders.Length>=2+4*room.Level&&
++                room.RequiredColliders.All(c=>c!=null&&c.enabled&&!c.isTrigger&&c.gameObject.activeInHierarchy);
++        }
++        public bool IsRoomCollisionReady(Guid roomId,Vector3 position,float radius)
++        {
++            if(s4RoomWorld!=Guid.Empty&&!(Spaces?.RoomReady(roomId)??false))return false;
++            if(roomId==Guid.Empty||s4RoomWorld==Guid.Empty||!rooms.TryGetValue(roomId,out var room)||
++                !Finite(position.x)||!Finite(position.y)||!Finite(position.z)||!Finite(radius)||radius<0||
++                room.Root==null||!room.Root.gameObject.activeInHierarchy||room.Level<1||
++                room.RequiredColliders.Length<2+4*room.Level||!room.RequiredColliders.All(c=>c!=null&&c.enabled&&!c.isTrigger&&c.gameObject.activeInHierarchy))return false;
++            Vector3 local=position-room.Origin;
++            return Mathf.Abs(local.x)+radius<9&&local.z-radius>-2&&local.z+radius<8+3*(room.Level-1)&&local.y>=-.1f&&local.y<3.4f;
++        }
+         public bool IsRoomCollisionReady(Vector3 position,float radius)
+         {
++            if(s4RoomWorld!=Guid.Empty)return false; // Не разрешать scope-less readiness внутри S4.
+             if(!Finite(position.x)||!Finite(position.y)||!Finite(position.z)||!Finite(radius)||radius<0)return false;
+             foreach(var room in rooms.Values){
+                 if(room.Level<1||room.Root==null||!room.Root.gameObject.activeInHierarchy)continue;
+@@ -68,7 +127,9 @@
+                     view.Level = next;
+                     // Торцевая граница перемещается только после появления нового пола.
+                     view.EndWall.localPosition = new Vector3(0, 1.7f, to + .1f);
++                    view.RequiredColliders=view.Root.GetComponentsInChildren<Collider>(true).Where(c=>c.enabled&&!c.isTrigger&&!equipmentViews.Values.Any(e=>e.Root!=null&&c.transform.IsChildOf(e.Root.transform))).ToArray();
+                 }
++                BindS4RoomStructure(view);OwnS4Room(view);
+             }
+         }
+ 
+@@ -93,6 +154,13 @@
+                 else if (view.Kind != item.Kind)
+                     throw new InvalidOperationException("S3_PRESENTATION_EQUIPMENT_KIND_CHANGED");
+                 view.Root.transform.position = position;
++                if(s4RoomWorld!=Guid.Empty)
++                {
++                    if(!rooms.TryGetValue(item.BunkerId,out var room)||!IsRoomGeometryReady(item.BunkerId))throw new InvalidOperationException("S4_EQUIPMENT_ROOM_UNKNOWN");
++                    view.Root.transform.SetParent(null,true);
++                    Spaces.OwnRoomObject(item.BunkerId,view.Root);
++                    view.Root.transform.SetParent(room.Root,true);
++                }
+             }
+             var removed = new List<Guid>();
+             foreach (var pair in equipmentViews)
+@@ -108,7 +176,7 @@
+ 
+         RoomView CreateRoom(S3StorageBunker bunker, Vector3 origin)
+         {
+-            var root = Root("Бункер / " + bunker.Id.ToString("N"), transform).transform;
++            var root = Root("Бункер / " + bunker.Id.ToString("N"), s4RoomWorld==Guid.Empty?transform:null).transform;
+             root.position = origin;
+             Box(root, "Передняя стена", new Vector3(0, 1.7f, -2.1f), new Vector3(18.4f, 3.4f, .2f), concrete);
+             var end = Box(root, "Переносной торец расширения", new Vector3(0, 1.7f, 8.1f), new Vector3(18.4f, 3.4f, .2f), concrete).transform;
+@@ -122,7 +190,7 @@
+                 warehouse.localPosition = new Vector3(-6, 0, 3);
+                 Cabinet(warehouse, "ОБЩИЙ СКЛАД", true);
+             }
+-            return new RoomView { Root = root, EndWall = end, Origin = origin };
++            return new RoomView { Id=bunker.Id, Root = root, EndWall = end, Origin = origin };
+         }
+ 
+         void AddSection(Transform parent, int level, float from, float to)

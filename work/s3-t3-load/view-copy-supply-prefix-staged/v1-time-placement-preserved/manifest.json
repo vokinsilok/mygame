@@ -1,0 +1,41 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_APPLIED",
+  "scope": "3existing sources; pure proposal duplicate copies and read-only early supply refusal before clone",
+  "changes": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+      "before_sha256": "706b2c8e375efdbe3dc5b9afcb2cefc58a3764e4c9d32912ff17e3370fd4d02c",
+      "after_sha256": "c1d4ce81956357a0621f0223d432fa0311cab1b63f94c2d8fdec4a7cff144b2c",
+      "meta_sha256": "6d9ea20cb4317a13f8355b27abf3840b96803fd5069678e5c77356ae8afd6d05",
+      "full_inverse_exact": true,
+      "literal_replacements": {
+        "S2Rules.ProposeHands(state.Copy(), item.Id)": "S2Rules.ProposeHands(state, item.Id)",
+        "S2Rules.ProposeHands(state.Copy(), Guid.Empty)": "S2Rules.ProposeHands(state, Guid.Empty)",
+        "S2Rules.ProposeEquip(state.Copy(), item.Id, true)": "S2Rules.ProposeEquip(state, item.Id, true)",
+        "S2Rules.ProposeEquip(state.Copy(), item.Id, false)": "S2Rules.ProposeEquip(state, item.Id, false)",
+        "S2Rules.ProposeUse(state.Copy(), item.Id, S2BodyPart.Chest, out ignored)": "S2Rules.ProposeUse(state, item.Id, S2BodyPart.Chest, out ignored)"
+      }
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs",
+      "before_sha256": "b86ad6147c079e0cbd99e94bf33c2974c16bb56a51baf5406edf12495b6487b0",
+      "after_sha256": "fd4fbe4049c3331f1de81918b98ce0dbac43f810cd927240a776b7cfbe17267e",
+      "meta_sha256": "63bc9a0ca832d6e3292ad7ffb0e4f7a472b665cd1ce72be47eb4c1b1599136f5",
+      "full_inverse_exact": true,
+      "inserted_helper": "        // Только прежний readonly-префикс Purchase; определение, права, деньги и запись проверяет сама Purchase.\n        public static void RequirePersonalPurchaseSupply(S3SpawnState state,S3SocietyState society,IDictionary<Guid,ExpeditionState> characters,Guid actor,Guid operation,long now,S3SpawnAccess access,S3SpawnSettings settings)\n        {MutateContext(state,society,actor,operation,now,access,settings);RequireSupply(characters,actor,access);}\n",
+      "purchase_old": "MutateContext(state,society,actor,operation,now,access,settings);RequireSupply(characters,actor,access);RequireKind(kind);TextId(definitionId);",
+      "purchase_new": "RequirePersonalPurchaseSupply(state,society,characters,actor,operation,now,access,settings);RequireKind(kind);TextId(definitionId);"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs",
+      "before_sha256": "aa455c3ab47bf183950e3a3bedfddb35189f88c363c4fa50c07e4b480ef424f9",
+      "after_sha256": "e03f923a675c3f6ed12f725112853445aa20cd4130266f12fd6812607baccf8f",
+      "meta_sha256": "94c9928176c2c43590ff49d73eeb104f8d887f29b8c02e89d570a54f6225dbbc",
+      "full_inverse_exact": true,
+      "old": "            try{\n                var spawn=JsonConvert.DeserializeObject<S3SpawnState>(S3Json(s3Realm.Spawn));",
+      "new": "            try{\n                if(!group)S3SpawnRules.RequirePersonalPurchaseSupply(s3Realm.Spawn,s3Realm.Society,\n                    new Dictionary<Guid,ExpeditionState>{{session.Character,state}},session.Character,Guid.NewGuid(),DateTimeOffset.UtcNow.ToUnixTimeSeconds(),access,settings);\n                var spawn=JsonConvert.DeserializeObject<S3SpawnState>(S3Json(s3Realm.Spawn));",
+      "full_positive_and_group_code_unchanged": true
+    }
+  ],
+  "no_cadence_caps_physics_authority_lane_or_durable_state_changes": true
+}

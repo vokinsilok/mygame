@@ -1,0 +1,77 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
+@@ -7,8 +7,11 @@
+ 
+ namespace DevGame.S1
+ {
+-    public enum S1ItemTemplate : byte { Rifle=1, Magazine, Ammo, Torso, Pants, Boots, Backpack, Knife, Food, Water, Bandage, Medkit, Detector, Battery, ArtifactCase, Artifact, Cloth, RepairKit, Metal, Saline, Sedative, Splint, Painkiller, Antiseptic, Enterosorbent, Antibiotic, Radio, ArmorVest, Helmet, M700, M700FixedMagazine, Ammo308 }
+-    public enum S1ItemSlot : byte { Storage, Weapon, Torso, Pants, Boots, Backpack, Sheath, CaseMount, Attachment, Hands, Armor, Headgear, Chamber }
++    public enum S1ItemTemplate : byte { Rifle=1, Magazine, Ammo, Torso, Pants, Boots, Backpack, Knife, Food, Water, Bandage, Medkit, Detector, Battery, ArtifactCase, Artifact, Cloth, RepairKit, Metal, Saline, Sedative, Splint, Painkiller, Antiseptic, Enterosorbent, Antibiotic, Radio, ArmorVest, Helmet, M700, M700FixedMagazine, Ammo308,
++        ZoneDogTail=64, ZoneFleshEye=65, ZoneBoarTusk=66, ZoneTushkanoHide=67, ZoneRatGland=68, ZoneSnorkFoot=69, ZoneBloodsuckerGland=70, ZonePsyDogFang=71,
++        ZoneBayunEar=72, ZoneElkAntler=73, ZoneZombifiedTissue=74, ZoneBurerHand=75, ZoneControllerCortex=76, ZonePoltergeistCore=77, ZoneChimeraClaw=78, ZoneGiantTissue=79,
++        ArtifactBelt=80, RadiationMedicine=81, PsiMedicine=82, EmissionProtection=83, PsiProtection=84 }
++    public enum S1ItemSlot : byte { Storage, Weapon, Torso, Pants, Boots, Backpack, Sheath, CaseMount, Attachment, Hands, Armor, Headgear, Chamber, ArtifactBelt=13, Artifact1=14, Artifact2=15, Artifact3=16, Artifact4=17, Artifact5=18, Artifact6=19 }
+     public sealed class S1InventoryItem
+     {
+         public Guid Id { get; internal set; }
+@@ -31,11 +34,30 @@
+     public static class S1InventoryCatalog
+     {
+         public const int BaseCapacityGrams=25000, BackpackBonusGrams=20000, MagazineCapacity=30;
+-        public const float BatteryCapacitySeconds=3600, ArtifactCapacitySeconds=36000;
+-        public static int UnitGrams(S1ItemTemplate type)
++        public const float BatteryCapacitySeconds=3600, ArtifactCapacitySeconds=36000, ZoneProtectionCapacitySeconds=180;
++        // Только создание новой authored вещи; restore/transfer берут фактический ChargeSeconds.
++        public static float InitialChargeSeconds(S1ItemTemplate type)=>type==S1ItemTemplate.EmissionProtection||type==S1ItemTemplate.PsiProtection?ZoneProtectionCapacitySeconds:type==S1ItemTemplate.Battery?BatteryCapacitySeconds:type==S1ItemTemplate.Artifact?ArtifactCapacitySeconds:0;
++        public static bool IsZoneEquipment(S1ItemTemplate type)=>type==S1ItemTemplate.ArtifactBelt||type==S1ItemTemplate.RadiationMedicine||type==S1ItemTemplate.PsiMedicine||type==S1ItemTemplate.EmissionProtection||type==S1ItemTemplate.PsiProtection;
++        public static string ZoneEquipmentName(S1ItemTemplate type)
+         {
+             switch(type)
+             {
++                case S1ItemTemplate.ArtifactBelt:return "Пояс артефактов";
++                case S1ItemTemplate.RadiationMedicine:return "Противорадиационный препарат";
++                case S1ItemTemplate.PsiMedicine:return "Пси-препарат";
++                case S1ItemTemplate.EmissionProtection:return "Защитный костюм выброса";
++                case S1ItemTemplate.PsiProtection:return "Пси-защитный шлем";
++                default:throw new InvalidDataException("S4_ZONE_EQUIPMENT_TEMPLATE");
++            }
++        }
++        public static int UnitGrams(S1ItemTemplate type)
++        {
++            if(Zone.ZonePartCatalog.TryGet(type,out var zonePart))return zonePart.UnitGrams;
++            switch(type)
++            {
++                case S1ItemTemplate.ArtifactBelt:return 450;
++                case S1ItemTemplate.RadiationMedicine:case S1ItemTemplate.PsiMedicine:return 50;
++                case S1ItemTemplate.EmissionProtection:return 6500;case S1ItemTemplate.PsiProtection:return 1500;
+                 case S1ItemTemplate.ArmorVest:return 6000;case S1ItemTemplate.Helmet:return 1200;case S1ItemTemplate.Radio:return 800;case S1ItemTemplate.Saline:return 600;case S1ItemTemplate.Splint:return 250;case S1ItemTemplate.Sedative:case S1ItemTemplate.Painkiller:case S1ItemTemplate.Antiseptic:case S1ItemTemplate.Enterosorbent:case S1ItemTemplate.Antibiotic:return 50;
+                 case S1ItemTemplate.Cloth:return 100;case S1ItemTemplate.RepairKit:return 500;case S1ItemTemplate.Metal:return 200;
+                 case S1ItemTemplate.M700:return S3WeaponCatalog.M700Grams; case S1ItemTemplate.M700FixedMagazine:return 0; case S1ItemTemplate.Ammo308:return S3WeaponCatalog.Ammo308Grams;
+@@ -50,8 +72,8 @@
+                 default:throw new InvalidDataException("S1_ITEM_TEMPLATE");
+             }
+         }
+-        public static int StackLimit(S1ItemTemplate type) => type==S1ItemTemplate.Radio ? 1 : type==S1ItemTemplate.Cloth||type==S1ItemTemplate.Metal ? 20 : S3WeaponCatalog.IsAmmo(type) ? 60 :
+-            type==S1ItemTemplate.Saline||type==S1ItemTemplate.Sedative||type==S1ItemTemplate.Splint||type==S1ItemTemplate.Painkiller||type==S1ItemTemplate.Antiseptic||type==S1ItemTemplate.Enterosorbent||type==S1ItemTemplate.Antibiotic|| type==S1ItemTemplate.Food || type==S1ItemTemplate.Water || type==S1ItemTemplate.Bandage || type==S1ItemTemplate.Medkit ? 5 : 1;
++        public static int StackLimit(S1ItemTemplate type) => Zone.ZonePartCatalog.TryGet(type,out var zonePart) ? zonePart.StackLimit : type==S1ItemTemplate.Radio ? 1 : type==S1ItemTemplate.Cloth||type==S1ItemTemplate.Metal ? 20 : S3WeaponCatalog.IsAmmo(type) ? 60 :
++            type==S1ItemTemplate.RadiationMedicine||type==S1ItemTemplate.PsiMedicine||type==S1ItemTemplate.Saline||type==S1ItemTemplate.Sedative||type==S1ItemTemplate.Splint||type==S1ItemTemplate.Painkiller||type==S1ItemTemplate.Antiseptic||type==S1ItemTemplate.Enterosorbent||type==S1ItemTemplate.Antibiotic|| type==S1ItemTemplate.Food || type==S1ItemTemplate.Water || type==S1ItemTemplate.Bandage || type==S1ItemTemplate.Medkit ? 5 : 1;
+         public static Guid DeterministicId(Guid characterId,string role)
+         {
+             using(var hash=SHA256.Create())
+@@ -75,14 +97,14 @@
+         public int LooseAmmo => items.Where(i=>i.Template==S1ItemTemplate.Ammo && i.ParentId==Guid.Empty).Sum(i=>i.Quantity);
+         public float DetectorChargeSeconds => items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Battery&&i.ParentId==DetectorId)?.ChargeSeconds??0;
+         public int WeightGrams => items.Sum(i=>checked(i.Template==S1ItemTemplate.Water?100*i.Quantity+i.WaterMl:S1InventoryCatalog.UnitGrams(i.Template)*i.Quantity));
+-        public int CarryLimitGrams => checked(S1InventoryCatalog.BaseCapacityGrams+(items.Any(i=>i.Template==S1ItemTemplate.Backpack && i.Slot==S1ItemSlot.Backpack)?S1InventoryCatalog.BackpackBonusGrams:0)+StrengthCarryBonusGrams);
++        public int CarryLimitGrams => checked((int)Math.Floor((S1InventoryCatalog.BaseCapacityGrams+(items.Any(i=>i.Template==S1ItemTemplate.Backpack && i.Slot==S1ItemSlot.Backpack)?S1InventoryCatalog.BackpackBonusGrams:0)+StrengthCarryBonusGrams)*(1+S4ArtifactCarryFraction)));
+         public bool Overweight => WeightGrams>CarryLimitGrams;
+         private S1InventoryItem One(S1ItemTemplate type) => items.First(i=>i.Template==type);
+         private S1InventoryItem LoadedMagazine() => RifleId==Guid.Empty?null:items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Magazine && i.ParentId==RifleId);
+         private S1InventoryItem AmmoFor(S1InventoryItem magazine) => items.Single(i=>i.Template==S1ItemTemplate.Ammo && i.ParentId==magazine.Id);
+         private S1InventoryItem Make(S1ItemTemplate template,string role,int count=1,S1ItemSlot slot=S1ItemSlot.Storage,Guid parent=default,Guid id=default)
+         {
+-            var item=new S1InventoryItem {Id=id==Guid.Empty?S1InventoryCatalog.DeterministicId(BodyId==Guid.Empty?CharacterId:BodyId,role):id,Template=template,Quantity=count,Slot=slot,ParentId=parent,Origin="ordinary",WaterMl=template==S1ItemTemplate.Water?count*1000:0,ChargeSeconds=template==S1ItemTemplate.Battery?S1InventoryCatalog.BatteryCapacitySeconds:template==S1ItemTemplate.Artifact?S1InventoryCatalog.ArtifactCapacitySeconds:0};
++            var item=new S1InventoryItem {Id=id==Guid.Empty?S1InventoryCatalog.DeterministicId(BodyId==Guid.Empty?CharacterId:BodyId,role):id,Template=template,Quantity=count,Slot=slot,ParentId=parent,Origin="ordinary",WaterMl=template==S1ItemTemplate.Water?count*1000:0,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(template)};
+             items.Add(item); return item;
+         }
+         private void Populate(Guid rifle,Guid detector,Guid artifact,int rounds)

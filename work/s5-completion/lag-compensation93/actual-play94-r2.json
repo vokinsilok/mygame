@@ -1,0 +1,66 @@
+{
+  "status": "FAILED",
+  "error": "System.NullReferenceException: Object reference not set to an instance of an object\n  at DevGame.QA.S5LagCompensationCheck94.Get (System.Object value, System.String field) [0x00000] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/QA/S5LagCompensation94/S5LagCompensationCheck94.cs:28 \n  at DevGame.QA.S5LagCompensationCheck94.Changed (UnityEditor.PlayModeStateChange state) [0x00362] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/QA/S5LagCompensation94/S5LagCompensationCheck94.cs:77 ",
+  "checks": [
+    {
+      "case": "zero_transport_and_processing",
+      "passed": true
+    },
+    {
+      "case": "transport_plus_processing",
+      "passed": true
+    },
+    {
+      "case": "hard_150ms_cap",
+      "passed": true
+    },
+    {
+      "case": "invalid_server_clock_fails_closed",
+      "passed": true
+    },
+    {
+      "case": "interpolated_position",
+      "passed": true
+    },
+    {
+      "case": "no_extrapolation_or_future",
+      "passed": true
+    },
+    {
+      "case": "out_of_window_rejected",
+      "passed": true
+    },
+    {
+      "case": "hitch_clears_history",
+      "passed": true
+    },
+    {
+      "case": "room_change_clears_history",
+      "passed": true
+    },
+    {
+      "case": "restore_clears_history",
+      "passed": true
+    },
+    {
+      "case": "teleport_clears_history",
+      "passed": true
+    },
+    {
+      "case": "high_rate_ring_keeps_window_with_bounded_capacity",
+      "passed": true
+    },
+    {
+      "case": "historical_protection_conservative",
+      "passed": true
+    },
+    {
+      "case": "no_existing_game_or_network",
+      "passed": true
+    },
+    {
+      "case": "real_loopback_server_started",
+      "passed": true
+    }
+  ]
+}

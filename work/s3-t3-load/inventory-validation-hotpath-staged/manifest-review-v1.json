@@ -1,0 +1,116 @@
+{
+  "status": "SOURCE_REVIEW_PENDING_NOT_APPLIED",
+  "purpose": "Validation hotpath same rules plus exact rollback failed32ms to8ms",
+  "changes": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "before": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5",
+      "after": "4538527fb0c3f89c492d20876ffb1e51ba8d22c4b28096f7d24318d97b20ffed",
+      "meta": "3408462f25174bb83812b189ded462f97d83de6c7da6335482466fb6ed4b3985",
+      "replacements": [
+        [
+          "var ids=new Dictionary<Guid,S1InventoryItem>();var slots=new HashSet<S1ItemSlot>();",
+          "var ids=new Dictionary<Guid,S1InventoryItem>();var slots=new HashSet<S1ItemSlot>();var originUtf8=new UTF8Encoding(false,true);"
+        ],
+        [
+          "!Enum.IsDefined(typeof(S1ItemSlot),item.Slot)",
+          "(byte)item.Slot>(byte)S1ItemSlot.Chamber"
+        ],
+        [
+          "new UTF8Encoding(false,true).GetByteCount(item.Origin)",
+          "originUtf8.GetByteCount(item.Origin)"
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "before": "1b71cfd63cf8d6154d8865913848e60eec2f29a85e2389618569b2984772c22d",
+      "after": "4f09fefa0e5fe7ef40cd8a97a4e805e9d22221b19529f08423d44f7625bcba14",
+      "meta": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af",
+      "replacements": [
+        [
+          "frameBudgetTicks=Math.Max(1,frequency/125*4); // 32 ms queued work на кадр; один owner может превысить бюджет.",
+          "frameBudgetTicks=Math.Max(1,frequency/125); // 8 ms на добавленную передачу queued owners за кадр."
+        ]
+      ],
+      "full_inverse_exact": true,
+      "exact_known8ms_rollback": true
+    }
+  ],
+  "evidence": {
+    "Program.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/Program.cs",
+      "sha256": "bce434bf87b1a1df968b0865b543f035d53725ebdb26f389111f20af224ccdda"
+    },
+    "Bridge.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/Bridge.cs",
+      "sha256": "3919e5ca7316a0de6859ea20a5bc7c89cbc07a4cb5ae180aeba76fc516f36fbc"
+    },
+    "OldInventoryValidator.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/OldInventoryValidator.cs",
+      "sha256": "d7367415b6b96fe7f51d38eb4f5c03cdaf0fe64f57bb5f097dfa5d9691a6c6fe"
+    },
+    "NewInventoryValidator.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/NewInventoryValidator.cs",
+      "sha256": "39ebe862971ede7911dfc75078323de527e9ce6621bde1579f91259d70471d56"
+    },
+    "InventoryValidationEquivalence.csproj": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/InventoryValidationEquivalence.csproj",
+      "sha256": "8011b621a2be8cd90208708031cda5a87a5caf4166c0d997d01e9bab39d34665"
+    },
+    "extraction-proof.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/extraction-proof.json",
+      "sha256": "e83546c2976b773640795321f281fa415ac125a43d929305894a5102b9870774"
+    },
+    "build.log": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/build.log",
+      "sha256": "2f6994517bbb045416f7a7e617bded4c6bbd5716c56680333663bfdbbb9374f6"
+    },
+    "equivalence-run-r1.log": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/equivalence-run-r1.log",
+      "sha256": "9322aa172a111b1da533d4f34477a35bd759db3e2395c4e56bf066373391e7af"
+    },
+    "equivalence-result.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/equivalence-result.json",
+      "sha256": "07e3bfd843f3a6c73962664153a2b2be854bbd5c278e97924b470ed688cc3379"
+    },
+    "bin/Release/net10.0/InventoryValidationEquivalence.dll": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/bin/Release/net10.0/InventoryValidationEquivalence.dll",
+      "sha256": "6b0911fb12e5b9c42db13cbd857624225472e7720711b38852889f4ebd8f87ef"
+    },
+    "S1InventoryValidation.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/S1InventoryValidation.cs",
+      "sha256": "4538527fb0c3f89c492d20876ffb1e51ba8d22c4b28096f7d24318d97b20ffed"
+    },
+    "S1InventoryValidation.before.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/S1InventoryValidation.before.cs",
+      "sha256": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5"
+    },
+    "S3WorldServer.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/S3WorldServer.cs",
+      "sha256": "4f09fefa0e5fe7ef40cd8a97a4e805e9d22221b19529f08423d44f7625bcba14"
+    },
+    "S3WorldServer.before.cs": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/S3WorldServer.before.cs",
+      "sha256": "1b71cfd63cf8d6154d8865913848e60eec2f29a85e2389618569b2984772c22d"
+    },
+    "manifest-source-only.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/manifest-source-only.json",
+      "sha256": "f7a2ca40ad025a0b862054d169498cfcd353f779d48133a6bd678f0f5dd04e80"
+    }
+  },
+  "current51_source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-51-frame-budget32/source-pins.json",
+    "sha256": "84b5e80cbf808009290f725fdb776980a70571d6cbadfa3acb680f67326b447d"
+  },
+  "all_invalid_fixtures_raw_only_before_both_methods": true,
+  "real_weapons_weight_carry_bridge_no_stub": true,
+  "only_current_byte_dense0through12_enum_equivalence": true,
+  "future_slot_enum_changes_require_rechecking_range_guard": true,
+  "raw_inventory_list_item_identity_13fields_plus_character_body_money_health_XYZ_immutability_only": true,
+  "dotnet_diagnostic_not_Unity_CPU_or_capacity": true,
+  "active_source_unchanged": true,
+  "runtime_or_capacity_proven": false,
+  "ordinaryReturn20_then_parkedRO_required_before_apply": true
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "devgame-isolated-source-packet-v1",
+  "packet": "S4-special-nav-repair46",
+  "status": "RELEASE_SOURCE_ONLY_NOT_COMPILED_OR_EXECUTED",
+  "targetCount": 4,
+  "sourceSetSha256": "d420760714b93a48fd35820a1055d92801542408ec241ff882f50d87caddb9c7",
+  "sourceSetDefinition": "SHA256(sorted target + TAB + afterSha256 + LF UTF-8)",
+  "targets": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs",
+      "beforeSha256": "52f6603de6a4c3f6b918f908f5f5559720b06e94a70e6d2dd617c154d0bc9833",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs",
+      "afterSha256": "5fcc261688da77149c782b1f82ef55d97bb63f19e0e42c346759cafa088a9c95",
+      "patch": "patches/S4SceneBindingsCreateNew.cs.patch",
+      "patchSha256": "f80862896c978cb2c19b4ec28a2fefcb409034f70c67905b1193cefee9c7cc0b",
+      "metaSha256": "5ca6fc1e9a21669703bfbb9417c5123c98fbce0314708ddbe638394b87a9eff9",
+      "metaAction": "preserve-exact-no-write",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs",
+      "metaTarget": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs.meta",
+      "metaBeforeSha256": "5ca6fc1e9a21669703bfbb9417c5123c98fbce0314708ddbe638394b87a9eff9",
+      "metaAfterSha256": "5ca6fc1e9a21669703bfbb9417c5123c98fbce0314708ddbe638394b87a9eff9"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs",
+      "beforeSha256": "14d12f8d3005be6aff9eebe9349d9f1ba1d068346de547cf18e95c8139fb7e2f",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs",
+      "afterSha256": "b14a437e59b400607cd8c07e05259604535510aa7824b6c61e531d832e4fe909",
+      "patch": "patches/S4SceneAuthoringShared.cs.patch",
+      "patchSha256": "fcc43b7e165513cd746396212d33e05c7bcbebcd2f6aa17a22720f64e3df2225",
+      "metaSha256": "f19307fcb74f657241dd4c2bd33d4d5fb14d2ad5508e1de70295a3dece3a884e",
+      "metaAction": "preserve-exact-no-write",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs",
+      "metaTarget": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs.meta",
+      "metaBeforeSha256": "f19307fcb74f657241dd4c2bd33d4d5fb14d2ad5508e1de70295a3dece3a884e",
+      "metaAfterSha256": "f19307fcb74f657241dd4c2bd33d4d5fb14d2ad5508e1de70295a3dece3a884e"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4RepairBoatNavigation46.cs",
+      "before": "ABSENT",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4RepairBoatNavigation46.cs",
+      "afterSha256": "9f2d78d7f0c4a40b486af2bbd8e4812f71545cd1e7dbafa7c0960df0c71f07f3",
+      "patch": "patches/S4RepairBoatNavigation46.cs.patch",
+      "patchSha256": "efcc21242c827477dda51a9fba90525445b557790e836edf76936783a4322bf8"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4RepairBoatNavigation46.cs.meta",
+      "before": "ABSENT",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4RepairBoatNavigation46.cs.meta",
+      "afterSha256": "5a806820f4e71b0993a35c9c98ad8ca37e79e313af88a452938031f5a3086c93",
+      "patch": "patches/S4RepairBoatNavigation46.cs.meta.patch",
+      "patchSha256": "9d28d1ea0f9700ba84e261e8c4540f5f5c411ecdd713a10932b2c19afddc9efb"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "work/s4-integration/special-nav-fix45/diagnostic-45.json",
+      "sha256": "7da4f097d2e6c16151541a49070fa60de4e9054935c678f5aabee0aac613dc57"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/manifest-navigable.json",
+      "sha256": "7627228898124c0d6978d1b68f3d9d15db0ed2aeff347e284392a2910c681626"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/manifest-runtime.json",
+      "sha256": "a9c17faf057db826f3fb40bd29a9b1e419fee16c177999e3b6aa24d634e141ab"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/ContractPins.json",
+      "sha256": "0b091e71e24ffee385e1c586f19965118cbd30a44513538499c38440d4f08d8e"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SpecialVehicleServicesCreateNew.cs",
+      "sha256": "fe1cec523f8c01498ebcf3151c7a6ae39d1669fc617fccc6bbe5bd3c43099f83"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SpecialNavigationSurvey.cs",
+      "sha256": "24595dfcf09001bde4008e920d1b929b2e153694269edb2553404715d7cda135"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Decorations/special-services-002/service-bindings.json",
+      "sha256": "2868456aae81ace297617d65be019915570258f2d40c56b7f06f9f8761552ebb"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Decorations/special-services-002/RECEIPT.json",
+      "sha256": "0a54adf53490ad969439328248b7a21a27a11a7937e9a56a2975353068d0c450"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Decorations/special-services-002/navigation-source-catalog.json",
+      "sha256": "a5a2643687ac4ca66c483a58f6a709c90ce4dbdefc65f2c4ac17e12cbdd8781d"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Decorations/special-services-002/NavigationSources/surface-21-26.json",
+      "sha256": "55895a568c883ec1727c87984514c0c8e2d0919f4c313e2c84c2f9ec0c8138a2"
+    }
+  ],
+  "entryMethod": "DevGame.S4.SceneAuthoring.S4SceneBindingsCreateNew.RepairBoatNavigation46",
+  "fullOutput": "Assets/DevGame/S4/OriginalWorld/original-002/Repairs/special-nav-046/manifest-navigable.json",
+  "compactOutputOwnedByRoot": "Assets/DevGame/S4/OriginalWorld/original-002/Repairs/special-nav-046/manifest-runtime.json",
+  "handoffSha256": "ef9d888cd35b9815b2bdf651dc6cc7e0748ac4b4a6e2914a06699ca99cd32f34"
+}

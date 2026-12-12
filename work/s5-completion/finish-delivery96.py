@@ -1,0 +1,16 @@
+"""After coherent96 completion: sign local QA37, then integrate only the isolated launcher display fix."""
+from pathlib import Path
+import hashlib,json,subprocess
+R=Path('/Users/vokinsilok/DevGame');C=R/'work/s3-t3-integration/candidate-96-s5-world';A=R/'work/s5-completion/active-integration96';L=R/'work/s5-completion/launcher-ui39';H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+w=json.loads((C/'compile-witness.json').read_text());m=C/'FROZEN_BUILD_HASHES.json';assert w['candidate']==96 and w['all_three_compiled_from_same_sources'] and w['build_manifest_sha256']==H(m)
+freeze=json.loads((C/'FREEZE.json').read_text());assert freeze['candidate']==96 and freeze['files']==26519
+rows=[json.loads((C/('build-'+label+'.json')).read_text()) for label in ['LinuxARM64r79','Mac96','Windows72']];assert all(x['exit_code']==0 and x['sources_unchanged'] and not x['source_drift'] for x in rows)
+out=A/'BUILD.json';assert not out.exists();out.write_text(json.dumps({'status':'ACTUAL_COHERENT96_TRIPLE_COMPILED_NOT_NATIVE_GAME_PROOF','sourceCount':freeze['files'],'sourceSha256':H(C/'source-pins.json'),'manifestSha256':H(m),'witnessSha256':H(C/'compile-witness.json'),'builds':rows,'networkProtocol':208,'saveFormat':8,'corpseFormat':6},indent=2)+'\n')
+p=R/'work/s4-integration/run-s5-world96.py';before=H(p);s=p.read_text();assert s.count('BIND_AFTER_COHERENT96_FINISH')==1;s=s.replace('BIND_AFTER_COHERENT96_FINISH',H(m));p.write_text(s);(A/'RUNNER-BOUND.json').write_text(json.dumps({'path':str(p),'beforeSha256':before,'afterSha256':H(p),'manifestSha256':H(m),'status':'STRICT_RUNNER_BOUND_TO_ACTUAL_COHERENT96'},indent=2)+'\n')
+python=R/'work/s4-integration/release-python69/venv/bin/python';package=R/'work/s4-integration/package-local-release37.py'
+for phase in ['prepare','activate']:
+ print('QA37_DELIVERY '+phase,flush=True);subprocess.run([str(python),str(package),phase],cwd=R,check=True)
+prepared=json.loads((L/'PREPARED.json').read_text());delta=json.loads((L/'SCOPED-DELTA.json').read_text());assert delta['allOtherLauncherCSharpSourcesExact'] and delta['profileCompatibilitySourceExact'] and not delta['runtimeLogicOrProtocolOrSecurityChange']
+p=R/prepared['path'];proposed=L/'source'/prepared['path'];assert H(p)==prepared['beforeSha256'] and H(proposed)==prepared['afterSha256'];before=p.read_bytes();p.write_bytes(proposed.read_bytes());assert H(p)==prepared['afterSha256']
+(L/'INTEGRATED.json').write_text(json.dumps({'status':'TWO_DISPLAY_LITERALS_INTEGRATED_AFTER_COHERENT96_PACKAGE_AND_ACTIVATION','path':prepared['path'],'beforeSha256':hashlib.sha256(before).hexdigest(),'afterSha256':H(p),'package37ProofSha256':H(R/'work/s4-integration/local-release37/PACKAGE.json'),'package37ActivationSha256':H(R/'work/s4-integration/local-release37/ACTIVATED.json'),'frozen96ManifestSha256StillExact':H(m)==w['build_manifest_sha256'],'worldOrCommonOrProtocolLogicChanged':False,'scope':'separately built launcher39 display-only fix; frozen96 compiler witness remains immutable and describes inputs at compilation, active source now intentionally has this one later launcher-only delta'},indent=2)+'\n')
+print('QA37_SIGNED_SELECTED_LAUNCHER39_DISPLAY_SOURCE_INTEGRATED_ACTUAL_GUI_INSTALL_PENDING',flush=True)

@@ -1,0 +1,10 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs
+@@ -28,6 +28,7 @@
+         }
+         bool ApplyS4VehicleIntent(S3Work work,string action,JObject args)
+         {
++            if(ApplyS4VehicleAcquisition(work,action,args))return true;
+             if(action!="vehicle")return false;
+             if(s4VehicleBooting||s4VehicleSettings==null||work.Realm.Vehicles.RuntimeEpoch!=s4VehicleEpoch)throw new InvalidOperationException("S4_VEHICLE_RUNTIME_NOT_READY");
+             var command=ParseS4VehicleCommand(args);

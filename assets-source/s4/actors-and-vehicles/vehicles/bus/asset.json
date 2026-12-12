@@ -1,0 +1,1935 @@
+{
+  "kind": "vehicle",
+  "model_id": "bus",
+  "label_ru": "Автобус",
+  "seats": 24,
+  "empty_chassis_kg": 7400,
+  "wheel_rigs": [
+    {
+      "index": 0,
+      "mesh": "Wheel_00",
+      "pivot": "WheelAnchor_00",
+      "position_unity_m": [
+        -1.176,
+        0.49,
+        3.1790000000000003
+      ],
+      "radius_m": 0.49,
+      "width_m": 0.3,
+      "steering": true,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-0"
+    },
+    {
+      "index": 1,
+      "mesh": "Wheel_01",
+      "pivot": "WheelAnchor_01",
+      "position_unity_m": [
+        1.176,
+        0.49,
+        3.1790000000000003
+      ],
+      "radius_m": 0.49,
+      "width_m": 0.3,
+      "steering": true,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-1"
+    },
+    {
+      "index": 2,
+      "mesh": "Wheel_02",
+      "pivot": "WheelAnchor_02",
+      "position_unity_m": [
+        -1.176,
+        0.49,
+        -2.1505
+      ],
+      "radius_m": 0.49,
+      "width_m": 0.3,
+      "steering": false,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-2"
+    },
+    {
+      "index": 3,
+      "mesh": "Wheel_03",
+      "pivot": "WheelAnchor_03",
+      "position_unity_m": [
+        1.176,
+        0.49,
+        -2.1505
+      ],
+      "radius_m": 0.49,
+      "width_m": 0.3,
+      "steering": false,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-3"
+    },
+    {
+      "index": 4,
+      "mesh": "Wheel_04",
+      "pivot": "WheelAnchor_04",
+      "position_unity_m": [
+        -1.176,
+        0.49,
+        -3.4595
+      ],
+      "radius_m": 0.49,
+      "width_m": 0.3,
+      "steering": false,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-4"
+    },
+    {
+      "index": 5,
+      "mesh": "Wheel_05",
+      "pivot": "WheelAnchor_05",
+      "position_unity_m": [
+        1.176,
+        0.49,
+        -3.4595
+      ],
+      "radius_m": 0.49,
+      "width_m": 0.3,
+      "steering": false,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-5"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "WheelAnchor_00",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.176,
+        0.49,
+        3.1790000000000003
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WheelAnchor_01",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.176,
+        0.49,
+        3.1790000000000003
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WheelAnchor_02",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.176,
+        0.49,
+        -2.1505
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WheelAnchor_03",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.176,
+        0.49,
+        -2.1505
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WheelAnchor_04",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.176,
+        0.49,
+        -3.4595
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WheelAnchor_05",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.176,
+        0.49,
+        -3.4595
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_00",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.75,
+        1.3399999999999999,
+        3.22
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_00",
+      "parent": "Seat_00",
+      "local_position_unity_m": [
+        0,
+        0.73,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_00",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        3.22
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_01",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.83,
+        1.24,
+        2.0
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_01",
+      "parent": "Seat_01",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_01",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        2.0
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_02",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.34,
+        1.24,
+        2.0
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_02",
+      "parent": "Seat_02",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_02",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        2.0
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_03",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.34,
+        1.24,
+        2.0
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_03",
+      "parent": "Seat_03",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_03",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        2.0
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_04",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.83,
+        1.24,
+        2.0
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_04",
+      "parent": "Seat_04",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_04",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        2.0
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_05",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.83,
+        1.24,
+        1.0899999999999999
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_05",
+      "parent": "Seat_05",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_05",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        1.0899999999999999
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_06",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.34,
+        1.24,
+        1.0899999999999999
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_06",
+      "parent": "Seat_06",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_06",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        1.0899999999999999
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_07",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.34,
+        1.24,
+        1.0899999999999999
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_07",
+      "parent": "Seat_07",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_07",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        1.0899999999999999
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_08",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.83,
+        1.24,
+        1.0899999999999999
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_08",
+      "parent": "Seat_08",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_08",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        1.0899999999999999
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_09",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.83,
+        1.24,
+        0.17999999999999994
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_09",
+      "parent": "Seat_09",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_09",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        0.17999999999999994
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_10",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.34,
+        1.24,
+        0.17999999999999994
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_10",
+      "parent": "Seat_10",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_10",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        0.17999999999999994
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_11",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.34,
+        1.24,
+        0.17999999999999994
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_11",
+      "parent": "Seat_11",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_11",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        0.17999999999999994
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_12",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.83,
+        1.24,
+        0.17999999999999994
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_12",
+      "parent": "Seat_12",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_12",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        0.17999999999999994
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_13",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.83,
+        1.24,
+        -0.73
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_13",
+      "parent": "Seat_13",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_13",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        -0.73
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_14",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.34,
+        1.24,
+        -0.73
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_14",
+      "parent": "Seat_14",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_14",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        -0.73
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_15",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.34,
+        1.24,
+        -0.73
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_15",
+      "parent": "Seat_15",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_15",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        -0.73
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_16",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.83,
+        1.24,
+        -0.73
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_16",
+      "parent": "Seat_16",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_16",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        -0.73
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_17",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.83,
+        1.24,
+        -1.6400000000000001
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_17",
+      "parent": "Seat_17",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_17",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        -1.6400000000000001
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_18",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.34,
+        1.24,
+        -1.6400000000000001
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_18",
+      "parent": "Seat_18",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_18",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        -1.6400000000000001
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_19",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.34,
+        1.24,
+        -1.6400000000000001
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_19",
+      "parent": "Seat_19",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_19",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        -1.6400000000000001
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_20",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.83,
+        1.24,
+        -1.6400000000000001
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_20",
+      "parent": "Seat_20",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_20",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        -1.6400000000000001
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_21",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.83,
+        1.24,
+        -2.55
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_21",
+      "parent": "Seat_21",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_21",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        -2.55
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_22",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.34,
+        1.24,
+        -2.55
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_22",
+      "parent": "Seat_22",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_22",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -1.7,
+        0.12,
+        -2.55
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_23",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.34,
+        1.24,
+        -2.55
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_23",
+      "parent": "Seat_23",
+      "local_position_unity_m": [
+        0,
+        0.74,
+        0.02
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_23",
+      "parent": "bus",
+      "local_position_unity_m": [
+        1.7,
+        0.12,
+        -2.55
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SteeringPivot",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.75,
+        1.93,
+        3.5839999999999996
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "EngineService",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0,
+        0.7,
+        -3.3
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "BatteryService",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0.25,
+        0.7,
+        -3.5
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "FuelService",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.55,
+        0.65,
+        -0.85
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "FluidService",
+      "parent": "bus",
+      "local_position_unity_m": [
+        -0.15,
+        0.82,
+        -3.3
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "CargoAnchor",
+      "parent": "bus",
+      "local_position_unity_m": [
+        0,
+        0.65,
+        -0.8
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "mechanical_meshes": {
+    "wheels": [
+      "Wheel_00",
+      "Wheel_01",
+      "Wheel_02",
+      "Wheel_03",
+      "Wheel_04",
+      "Wheel_05"
+    ],
+    "steering": "SteeringWheel",
+    "rotor": [],
+    "propeller": []
+  },
+  "collision_recommendation": {
+    "type": "compound_box_capsule_convex_hull; exclude glazing, cabin interior, fine details and spinning blades",
+    "wheel_colliders": "Use WheelAnchor_## centres and measured wheel radii, keep render meshes separate",
+    "mass_kg": 7400,
+    "draft_m": 0,
+    "convex_hull_authoring_pending": true
+  },
+  "source_method": "original metric panel/loft/tube geometry, open glazing, driver dashboard/pedals and individual seats, separate service nodes; no external meshes",
+  "integration_status": "Blender/FBX осмотрены; Unity импорт, controller, shader, коллизии и игра не проверены",
+  "lods": [
+    {
+      "level": 0,
+      "screen_relative_transition_height": 0.45,
+      "triangles": 60752,
+      "vertices": 31312,
+      "bounds_unity_m": {
+        "min": [
+          -1.658,
+          -0.02205,
+          -5.429
+        ],
+        "max": [
+          1.658,
+          3.125,
+          5.429
+        ],
+        "size": [
+          3.316,
+          3.14705,
+          10.858
+        ]
+      },
+      "meshes": [
+        "Chassis",
+        "Wheel_00",
+        "Wheel_01",
+        "Wheel_02",
+        "Wheel_03",
+        "Wheel_04",
+        "Wheel_05",
+        "WheelArch",
+        "WheelArch.001",
+        "WheelArch.002",
+        "WheelArch.003",
+        "WheelArch.004",
+        "WheelArch.005",
+        "Sill",
+        "Sill.001",
+        "CabinFloor",
+        "Roof",
+        "DoorL",
+        "DoorR",
+        "WindowPillar",
+        "WindowPillar.001",
+        "WindowPillar.002",
+        "SideGlass",
+        "DoorHandle",
+        "MirrorArm",
+        "SideMirror",
+        "MirrorFace",
+        "WindowPillar.003",
+        "WindowPillar.004",
+        "WindowPillar.005",
+        "SideGlass.001",
+        "DoorHandle.001",
+        "MirrorArm.001",
+        "SideMirror.001",
+        "MirrorFace.001",
+        "Windscreen",
+        "RearGlass",
+        "Wiper",
+        "Wiper.001",
+        "FrontApron",
+        "IvoryBelt",
+        "WindowPost",
+        "WindowPost.001",
+        "WindowPost.002",
+        "WindowPost.003",
+        "WindowPost.004",
+        "WindowPost.005",
+        "WindowPost.006",
+        "WindowPost.007",
+        "WindowPost.008",
+        "IvoryBelt.001",
+        "WindowPost.009",
+        "WindowPost.010",
+        "WindowPost.011",
+        "WindowPost.012",
+        "WindowPost.013",
+        "WindowPost.014",
+        "WindowPost.015",
+        "WindowPost.016",
+        "WindowPost.017",
+        "SeatCushion_00",
+        "SeatBack_00",
+        "Headrest_00",
+        "SeatCushion_01",
+        "SeatBack_01",
+        "Headrest_01",
+        "SeatCushion_02",
+        "SeatBack_02",
+        "Headrest_02",
+        "SeatCushion_03",
+        "SeatBack_03",
+        "Headrest_03",
+        "SeatCushion_04",
+        "SeatBack_04",
+        "Headrest_04",
+        "SeatCushion_05",
+        "SeatBack_05",
+        "Headrest_05",
+        "SeatCushion_06",
+        "SeatBack_06",
+        "Headrest_06",
+        "SeatCushion_07",
+        "SeatBack_07",
+        "Headrest_07",
+        "SeatCushion_08",
+        "SeatBack_08",
+        "Headrest_08",
+        "SeatCushion_09",
+        "SeatBack_09",
+        "Headrest_09",
+        "SeatCushion_10",
+        "SeatBack_10",
+        "Headrest_10",
+        "SeatCushion_11",
+        "SeatBack_11",
+        "Headrest_11",
+        "SeatCushion_12",
+        "SeatBack_12",
+        "Headrest_12",
+        "SeatCushion_13",
+        "SeatBack_13",
+        "Headrest_13",
+        "SeatCushion_14",
+        "SeatBack_14",
+        "Headrest_14",
+        "SeatCushion_15",
+        "SeatBack_15",
+        "Headrest_15",
+        "SeatCushion_16",
+        "SeatBack_16",
+        "Headrest_16",
+        "SeatCushion_17",
+        "SeatBack_17",
+        "Headrest_17",
+        "SeatCushion_18",
+        "SeatBack_18",
+        "Headrest_18",
+        "SeatCushion_19",
+        "SeatBack_19",
+        "Headrest_19",
+        "SeatCushion_20",
+        "SeatBack_20",
+        "Headrest_20",
+        "SeatCushion_21",
+        "SeatBack_21",
+        "Headrest_21",
+        "SeatCushion_22",
+        "SeatBack_22",
+        "Headrest_22",
+        "SeatCushion_23",
+        "SeatBack_23",
+        "Headrest_23",
+        "Dashboard",
+        "SteeringWheel",
+        "SteeringColumn",
+        "InstrumentBezel",
+        "InstrumentDial",
+        "GaugeNeedle",
+        "InstrumentBezel.001",
+        "InstrumentDial.001",
+        "GaugeNeedle.001",
+        "InstrumentBezel.002",
+        "InstrumentDial.002",
+        "GaugeNeedle.002",
+        "DashVent",
+        "DashVent.001",
+        "DashVent.002",
+        "DashVent.003",
+        "PedalBrake",
+        "PedalThrottle",
+        "ShiftLever",
+        "ShiftKnob",
+        "EntryStep",
+        "PassengerDoor",
+        "PassengerDoor.001",
+        "BumperFront",
+        "BumperRear",
+        "Headlamp",
+        "TailLamp",
+        "Headlamp.001",
+        "TailLamp.001",
+        "GrilleSlat",
+        "GrilleSlat.001",
+        "GrilleSlat.002",
+        "GrilleSlat.003",
+        "GrilleSlat.004",
+        "GrilleSlat.005",
+        "PlateFront",
+        "PlateRear",
+        "BatteryCase",
+        "BatteryTerminal",
+        "BatteryTerminal.001"
+      ]
+    },
+    {
+      "level": 1,
+      "screen_relative_transition_height": 0.16,
+      "triangles": 31348,
+      "vertices": 16610,
+      "bounds_unity_m": {
+        "min": [
+          -1.65729,
+          -0.02182,
+          -5.42895
+        ],
+        "max": [
+          1.6573,
+          3.1243,
+          5.42894
+        ],
+        "size": [
+          3.31459,
+          3.14612,
+          10.85789
+        ]
+      },
+      "meshes": [
+        "Chassis_LOD1",
+        "Wheel_00_LOD1",
+        "Wheel_01_LOD1",
+        "Wheel_02_LOD1",
+        "Wheel_03_LOD1",
+        "Wheel_04_LOD1",
+        "Wheel_05_LOD1",
+        "WheelArch_LOD1",
+        "WheelArch.001_LOD1",
+        "WheelArch.002_LOD1",
+        "WheelArch.003_LOD1",
+        "WheelArch.004_LOD1",
+        "WheelArch.005_LOD1",
+        "Sill_LOD1",
+        "Sill.001_LOD1",
+        "CabinFloor_LOD1",
+        "Roof_LOD1",
+        "DoorL_LOD1",
+        "DoorR_LOD1",
+        "WindowPillar_LOD1",
+        "WindowPillar.001_LOD1",
+        "WindowPillar.002_LOD1",
+        "SideGlass_LOD1",
+        "DoorHandle_LOD1",
+        "MirrorArm_LOD1",
+        "SideMirror_LOD1",
+        "MirrorFace_LOD1",
+        "WindowPillar.003_LOD1",
+        "WindowPillar.004_LOD1",
+        "WindowPillar.005_LOD1",
+        "SideGlass.001_LOD1",
+        "DoorHandle.001_LOD1",
+        "MirrorArm.001_LOD1",
+        "SideMirror.001_LOD1",
+        "MirrorFace.001_LOD1",
+        "Windscreen_LOD1",
+        "RearGlass_LOD1",
+        "Wiper_LOD1",
+        "Wiper.001_LOD1",
+        "FrontApron_LOD1",
+        "IvoryBelt_LOD1",
+        "WindowPost_LOD1",
+        "WindowPost.001_LOD1",
+        "WindowPost.002_LOD1",
+        "WindowPost.003_LOD1",
+        "WindowPost.004_LOD1",
+        "WindowPost.005_LOD1",
+        "WindowPost.006_LOD1",
+        "WindowPost.007_LOD1",
+        "WindowPost.008_LOD1",
+        "IvoryBelt.001_LOD1",
+        "WindowPost.009_LOD1",
+        "WindowPost.010_LOD1",
+        "WindowPost.011_LOD1",
+        "WindowPost.012_LOD1",
+        "WindowPost.013_LOD1",
+        "WindowPost.014_LOD1",
+        "WindowPost.015_LOD1",
+        "WindowPost.016_LOD1",
+        "WindowPost.017_LOD1",
+        "SeatCushion_00_LOD1",
+        "SeatBack_00_LOD1",
+        "Headrest_00_LOD1",
+        "SeatCushion_01_LOD1",
+        "SeatBack_01_LOD1",
+        "Headrest_01_LOD1",
+        "SeatCushion_02_LOD1",
+        "SeatBack_02_LOD1",
+        "Headrest_02_LOD1",
+        "SeatCushion_03_LOD1",
+        "SeatBack_03_LOD1",
+        "Headrest_03_LOD1",
+        "SeatCushion_04_LOD1",
+        "SeatBack_04_LOD1",
+        "Headrest_04_LOD1",
+        "SeatCushion_05_LOD1",
+        "SeatBack_05_LOD1",
+        "Headrest_05_LOD1",
+        "SeatCushion_06_LOD1",
+        "SeatBack_06_LOD1",
+        "Headrest_06_LOD1",
+        "SeatCushion_07_LOD1",
+        "SeatBack_07_LOD1",
+        "Headrest_07_LOD1",
+        "SeatCushion_08_LOD1",
+        "SeatBack_08_LOD1",
+        "Headrest_08_LOD1",
+        "SeatCushion_09_LOD1",
+        "SeatBack_09_LOD1",
+        "Headrest_09_LOD1",
+        "SeatCushion_10_LOD1",
+        "SeatBack_10_LOD1",
+        "Headrest_10_LOD1",
+        "SeatCushion_11_LOD1",
+        "SeatBack_11_LOD1",
+        "Headrest_11_LOD1",
+        "SeatCushion_12_LOD1",
+        "SeatBack_12_LOD1",
+        "Headrest_12_LOD1",
+        "SeatCushion_13_LOD1",
+        "SeatBack_13_LOD1",
+        "Headrest_13_LOD1",
+        "SeatCushion_14_LOD1",
+        "SeatBack_14_LOD1",
+        "Headrest_14_LOD1",
+        "SeatCushion_15_LOD1",
+        "SeatBack_15_LOD1",
+        "Headrest_15_LOD1",
+        "SeatCushion_16_LOD1",
+        "SeatBack_16_LOD1",
+        "Headrest_16_LOD1",
+        "SeatCushion_17_LOD1",
+        "SeatBack_17_LOD1",
+        "Headrest_17_LOD1",
+        "SeatCushion_18_LOD1",
+        "SeatBack_18_LOD1",
+        "Headrest_18_LOD1",
+        "SeatCushion_19_LOD1",
+        "SeatBack_19_LOD1",
+        "Headrest_19_LOD1",
+        "SeatCushion_20_LOD1",
+        "SeatBack_20_LOD1",
+        "Headrest_20_LOD1",
+        "SeatCushion_21_LOD1",
+        "SeatBack_21_LOD1",
+        "Headrest_21_LOD1",
+        "SeatCushion_22_LOD1",
+        "SeatBack_22_LOD1",
+        "Headrest_22_LOD1",
+        "SeatCushion_23_LOD1",
+        "SeatBack_23_LOD1",
+        "Headrest_23_LOD1",
+        "Dashboard_LOD1",
+        "SteeringWheel_LOD1",
+        "SteeringColumn_LOD1",
+        "InstrumentBezel_LOD1",
+        "InstrumentDial_LOD1",
+        "GaugeNeedle_LOD1",
+        "InstrumentBezel.001_LOD1",
+        "InstrumentDial.001_LOD1",
+        "GaugeNeedle.001_LOD1",
+        "InstrumentBezel.002_LOD1",
+        "InstrumentDial.002_LOD1",
+        "GaugeNeedle.002_LOD1",
+        "DashVent_LOD1",
+        "DashVent.001_LOD1",
+        "DashVent.002_LOD1",
+        "DashVent.003_LOD1",
+        "PedalBrake_LOD1",
+        "PedalThrottle_LOD1",
+        "ShiftLever_LOD1",
+        "ShiftKnob_LOD1",
+        "EntryStep_LOD1",
+        "PassengerDoor_LOD1",
+        "PassengerDoor.001_LOD1",
+        "BumperFront_LOD1",
+        "BumperRear_LOD1",
+        "Headlamp_LOD1",
+        "TailLamp_LOD1",
+        "Headlamp.001_LOD1",
+        "TailLamp.001_LOD1",
+        "GrilleSlat_LOD1",
+        "GrilleSlat.001_LOD1",
+        "GrilleSlat.002_LOD1",
+        "GrilleSlat.003_LOD1",
+        "GrilleSlat.004_LOD1",
+        "GrilleSlat.005_LOD1",
+        "PlateFront_LOD1",
+        "PlateRear_LOD1",
+        "BatteryCase_LOD1",
+        "BatteryTerminal_LOD1",
+        "BatteryTerminal.001_LOD1"
+      ]
+    },
+    {
+      "level": 2,
+      "screen_relative_transition_height": 0.045,
+      "triangles": 15058,
+      "vertices": 8465,
+      "bounds_unity_m": {
+        "min": [
+          -1.65665,
+          -0.02154,
+          -5.42895
+        ],
+        "max": [
+          1.65668,
+          3.12346,
+          5.42889
+        ],
+        "size": [
+          3.31333,
+          3.145,
+          10.85784
+        ]
+      },
+      "meshes": [
+        "Chassis_LOD2",
+        "Wheel_00_LOD2",
+        "Wheel_01_LOD2",
+        "Wheel_02_LOD2",
+        "Wheel_03_LOD2",
+        "Wheel_04_LOD2",
+        "Wheel_05_LOD2",
+        "WheelArch_LOD2",
+        "WheelArch.001_LOD2",
+        "WheelArch.002_LOD2",
+        "WheelArch.003_LOD2",
+        "WheelArch.004_LOD2",
+        "WheelArch.005_LOD2",
+        "Sill_LOD2",
+        "Sill.001_LOD2",
+        "CabinFloor_LOD2",
+        "Roof_LOD2",
+        "DoorL_LOD2",
+        "DoorR_LOD2",
+        "WindowPillar_LOD2",
+        "WindowPillar.001_LOD2",
+        "WindowPillar.002_LOD2",
+        "SideGlass_LOD2",
+        "DoorHandle_LOD2",
+        "MirrorArm_LOD2",
+        "SideMirror_LOD2",
+        "MirrorFace_LOD2",
+        "WindowPillar.003_LOD2",
+        "WindowPillar.004_LOD2",
+        "WindowPillar.005_LOD2",
+        "SideGlass.001_LOD2",
+        "DoorHandle.001_LOD2",
+        "MirrorArm.001_LOD2",
+        "SideMirror.001_LOD2",
+        "MirrorFace.001_LOD2",
+        "Windscreen_LOD2",
+        "RearGlass_LOD2",
+        "Wiper_LOD2",
+        "Wiper.001_LOD2",
+        "FrontApron_LOD2",
+        "IvoryBelt_LOD2",
+        "WindowPost_LOD2",
+        "WindowPost.001_LOD2",
+        "WindowPost.002_LOD2",
+        "WindowPost.003_LOD2",
+        "WindowPost.004_LOD2",
+        "WindowPost.005_LOD2",
+        "WindowPost.006_LOD2",
+        "WindowPost.007_LOD2",
+        "WindowPost.008_LOD2",
+        "IvoryBelt.001_LOD2",
+        "WindowPost.009_LOD2",
+        "WindowPost.010_LOD2",
+        "WindowPost.011_LOD2",
+        "WindowPost.012_LOD2",
+        "WindowPost.013_LOD2",
+        "WindowPost.014_LOD2",
+        "WindowPost.015_LOD2",
+        "WindowPost.016_LOD2",
+        "WindowPost.017_LOD2",
+        "SeatCushion_00_LOD2",
+        "SeatBack_00_LOD2",
+        "Headrest_00_LOD2",
+        "SeatCushion_01_LOD2",
+        "SeatBack_01_LOD2",
+        "Headrest_01_LOD2",
+        "SeatCushion_02_LOD2",
+        "SeatBack_02_LOD2",
+        "Headrest_02_LOD2",
+        "SeatCushion_03_LOD2",
+        "SeatBack_03_LOD2",
+        "Headrest_03_LOD2",
+        "SeatCushion_04_LOD2",
+        "SeatBack_04_LOD2",
+        "Headrest_04_LOD2",
+        "SeatCushion_05_LOD2",
+        "SeatBack_05_LOD2",
+        "Headrest_05_LOD2",
+        "SeatCushion_06_LOD2",
+        "SeatBack_06_LOD2",
+        "Headrest_06_LOD2",
+        "SeatCushion_07_LOD2",
+        "SeatBack_07_LOD2",
+        "Headrest_07_LOD2",
+        "SeatCushion_08_LOD2",
+        "SeatBack_08_LOD2",
+        "Headrest_08_LOD2",
+        "SeatCushion_09_LOD2",
+        "SeatBack_09_LOD2",
+        "Headrest_09_LOD2",
+        "SeatCushion_10_LOD2",
+        "SeatBack_10_LOD2",
+        "Headrest_10_LOD2",
+        "SeatCushion_11_LOD2",
+        "SeatBack_11_LOD2",
+        "Headrest_11_LOD2",
+        "SeatCushion_12_LOD2",
+        "SeatBack_12_LOD2",
+        "Headrest_12_LOD2",
+        "SeatCushion_13_LOD2",
+        "SeatBack_13_LOD2",
+        "Headrest_13_LOD2",
+        "SeatCushion_14_LOD2",
+        "SeatBack_14_LOD2",
+        "Headrest_14_LOD2",
+        "SeatCushion_15_LOD2",
+        "SeatBack_15_LOD2",
+        "Headrest_15_LOD2",
+        "SeatCushion_16_LOD2",
+        "SeatBack_16_LOD2",
+        "Headrest_16_LOD2",
+        "SeatCushion_17_LOD2",
+        "SeatBack_17_LOD2",
+        "Headrest_17_LOD2",
+        "SeatCushion_18_LOD2",
+        "SeatBack_18_LOD2",
+        "Headrest_18_LOD2",
+        "SeatCushion_19_LOD2",
+        "SeatBack_19_LOD2",
+        "Headrest_19_LOD2",
+        "SeatCushion_20_LOD2",
+        "SeatBack_20_LOD2",
+        "Headrest_20_LOD2",
+        "SeatCushion_21_LOD2",
+        "SeatBack_21_LOD2",
+        "Headrest_21_LOD2",
+        "SeatCushion_22_LOD2",
+        "SeatBack_22_LOD2",
+        "Headrest_22_LOD2",
+        "SeatCushion_23_LOD2",
+        "SeatBack_23_LOD2",
+        "Headrest_23_LOD2",
+        "Dashboard_LOD2",
+        "SteeringWheel_LOD2",
+        "SteeringColumn_LOD2",
+        "InstrumentBezel_LOD2",
+        "InstrumentDial_LOD2",
+        "GaugeNeedle_LOD2",
+        "InstrumentBezel.001_LOD2",
+        "InstrumentDial.001_LOD2",
+        "GaugeNeedle.001_LOD2",
+        "InstrumentBezel.002_LOD2",
+        "InstrumentDial.002_LOD2",
+        "GaugeNeedle.002_LOD2",
+        "DashVent_LOD2",
+        "DashVent.001_LOD2",
+        "DashVent.002_LOD2",
+        "DashVent.003_LOD2",
+        "PedalBrake_LOD2",
+        "PedalThrottle_LOD2",
+        "ShiftLever_LOD2",
+        "ShiftKnob_LOD2",
+        "EntryStep_LOD2",
+        "PassengerDoor_LOD2",
+        "PassengerDoor.001_LOD2",
+        "BumperFront_LOD2",
+        "BumperRear_LOD2",
+        "Headlamp_LOD2",
+        "TailLamp_LOD2",
+        "Headlamp.001_LOD2",
+        "TailLamp.001_LOD2",
+        "GrilleSlat_LOD2",
+        "GrilleSlat.001_LOD2",
+        "GrilleSlat.002_LOD2",
+        "GrilleSlat.003_LOD2",
+        "GrilleSlat.004_LOD2",
+        "GrilleSlat.005_LOD2",
+        "PlateFront_LOD2",
+        "PlateRear_LOD2",
+        "BatteryCase_LOD2",
+        "BatteryTerminal_LOD2",
+        "BatteryTerminal.001_LOD2"
+      ]
+    }
+  ],
+  "export": {
+    "unit": "metre",
+    "scale": 1,
+    "authoring": "Blender X right / -Y forward / Z up",
+    "fbx_axis_forward": "-Z",
+    "fbx_axis_up": "Y",
+    "apply_unit_scale": true,
+    "apply_scale_options": "FBX_SCALE_UNITS",
+    "add_leaf_bones": false,
+    "root_identity": true,
+    "unity_expected": "Y up / +Z forward; verify imported dimensions against bounds_unity_m"
+  },
+  "license": "../../LICENSE.txt",
+  "provenance": "Собственная геометрия/rig/keyframes/пиксели DevGame, 21.11.2026; сторонние ассеты не переносились",
+  "art_status": "рабочий игровой контент для интеграции; художественная и игровая приёмка не выполнены",
+  "generator_source_sha256": "dbfba3fc25f9092e521aaba22f0d237fbeafdacefe573c1edc388ceb79a7f79b",
+  "materials": [
+    "BodyPaint_PBR",
+    "Cloth_WornGrey",
+    "Glass_Smoke",
+    "Lamp_Red",
+    "Lamp_Warm",
+    "Paint_RiverBlue",
+    "Steel_Dark",
+    "Steel_Edge",
+    "TyreRubber_PBR"
+  ],
+  "files": {
+    "blend": "vehicles/bus/bus.blend",
+    "fbx": "vehicles/bus/bus.fbx",
+    "blend_sha256": "19e675b16055da2f8e472cdc6ca4aeb0137cc4792da640a9cdf5c3e209356d38",
+    "fbx_sha256": "e86aec24e3790bc42eb45ad1b237896e8bfe58ea6aa66b509d172dbcaff27900"
+  },
+  "preview": "previews/bus.png",
+  "interchange_inspection": {
+    "source_reopened": true,
+    "fbx_reimported": true,
+    "foreign_roots": 0,
+    "max_dimension_delta_m": 1.0717481373490045e-06,
+    "uv_present": true,
+    "root_identity": true,
+    "report": "../../../work/s4-integration/content-production/export-inspection.json"
+  }
+}

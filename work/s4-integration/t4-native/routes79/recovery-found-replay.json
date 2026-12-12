@@ -1,0 +1,159 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s4_v79_world_recovery_found_replay_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "entrySettle",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 3.6
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "viewSettle",
+      "kind": "wait",
+      "seconds": 0.4,
+      "timeout": 3.4
+    },
+    {
+      "id": "query",
+      "kind": "request",
+      "action": "world-content-view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "adopt78",
+      "kind": "request",
+      "action": "admin-world-content-adopt",
+      "args": {
+        "manifest": "30af5dff5f9b0f178f173af1288fec024761b441cf1e4af87b33e03b08c634e4",
+        "revision": {
+          "$ref": "query.response.detail.world_content.administration_revision"
+        },
+        "reason": "Подключение адресного исправления S4 77 на сохранённой копии мира для T4"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.worldEdit.outcome": "Accepted"
+      }
+    },
+    {
+      "id": "sameAdoptionReplay",
+      "kind": "request",
+      "action": "admin-world-content-adopt",
+      "args": {
+        "manifest": "30af5dff5f9b0f178f173af1288fec024761b441cf1e4af87b33e03b08c634e4",
+        "revision": {
+          "$ref": "query.response.detail.world_content.administration_revision"
+        },
+        "reason": "Подключение адресного исправления S4 77 на сохранённой копии мира для T4"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.replayed": true,
+        "response.worldEdit.outcome": "Accepted"
+      },
+      "operation": {
+        "$ref": "adopt78.response.operation"
+      }
+    },
+    {
+      "id": "adoptedState",
+      "kind": "request",
+      "action": "world-content-view",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.world_content.adopted": true,
+        "response.detail.world_content.services": 18,
+        "response.detail.world_content.territories": 6
+      }
+    },
+    {
+      "id": "foundBeforeReplay",
+      "kind": "request",
+      "action": "vehicle-market",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.found.applied": true,
+        "response.detail.found.count": 9
+      }
+    },
+    {
+      "id": "originalFoundReplay",
+      "kind": "request",
+      "action": "admin-vehicle-content-activate",
+      "operation": "e7600f31-531e-8429-5ba6-ac1e5bbc701d",
+      "args": {
+        "signature": "a0814642604e3e1e76810ff402ac891ef0dfa8867f535e7bfaa10eb6a370aa35",
+        "contentRevision": "original-002",
+        "revision": 2,
+        "reason": "Активация изготовленного набора транспорта: original-002"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.replayed": true,
+        "response.worldEdit.outcome": "Accepted"
+      }
+    },
+    {
+      "id": "foundAfterReplay",
+      "kind": "request",
+      "action": "vehicle-market",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.found.applied": true,
+        "response.detail.found.count": 9
+      }
+    },
+    {
+      "id": "normalTicksAfterAdopt",
+      "kind": "wait",
+      "seconds": 4,
+      "timeout": 7
+    },
+    {
+      "id": "ownerAfter",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.error": ""
+      }
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0,
+        "arrival_selection_allowed": false,
+        "s4_content.manifest_sha256": "30af5dff5f9b0f178f173af1288fec024761b441cf1e4af87b33e03b08c634e4",
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    },
+    {
+      "id": "adoptedFrame",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

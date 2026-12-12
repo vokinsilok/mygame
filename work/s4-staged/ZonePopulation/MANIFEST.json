@@ -1,0 +1,242 @@
+{
+  "schema": "devgame-s4-zone-population-source-v1",
+  "created_utc": "2026-11-07T07:50:03.030994+00:00",
+  "status": "SOURCE_WRITTEN_ONLY",
+  "write_scope": "work/s4-staged/ZonePopulation/",
+  "active_patch_applied": false,
+  "compiled": false,
+  "tests_run": false,
+  "editor_or_services_run": false,
+  "independent_review": "pending unified T4",
+  "provenance": "All new packet C# authored locally; no third-party code/assets/downloads. integration.patch derives only from pinned existing DevGame files.",
+  "inputs": [
+    {
+      "path": "CURRENT.md",
+      "bytes": 9259,
+      "sha256": "a7035ca804ebb1cfe2268d87cfdc69d4a8242bebc54c0b9d2222e0cab8214661"
+    },
+    {
+      "path": "docs/tasks/S4.md",
+      "bytes": 5368,
+      "sha256": "a7c1bfd0074df0fc3631a9faa15be7cf0235545104c38abeffb6ecd0aa481fc6"
+    },
+    {
+      "path": "agents/game/AGENTS.md",
+      "bytes": 1809,
+      "sha256": "94ab49cc6db39b05c392503bdfec30af90842a32e37799b398f14f099bc177e4"
+    },
+    {
+      "path": "docs/spec/14-zone.md",
+      "bytes": 7259,
+      "sha256": "f72125506f2417372fce7e3f80fe24ddf98bd88452198a08f4cdf0c9c2d4c898"
+    },
+    {
+      "path": "docs/spec/18-balance.md",
+      "bytes": 35926,
+      "sha256": "48f33877a79e685ffa68ef6575b88016a67eac59dfd00d5fff0db2213105aad9"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs",
+      "bytes": 10261,
+      "sha256": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+      "bytes": 11687,
+      "sha256": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "bytes": 6357,
+      "sha256": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs",
+      "bytes": 19779,
+      "sha256": "93c50a05e76fe16dab10087dd9a9dbc9e2cb56ba7841e32bd5a43e2b37e96da1"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs",
+      "bytes": 12180,
+      "sha256": "90fddcdb6265c4691b22e0ac85096f4d34f71e1fdc91ec84bb7752a237f181ae"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs",
+      "bytes": 9168,
+      "sha256": "15af2f02e23af4970d434c008e28cb5e1093ea85175fba72fbc377872a62a439"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "bytes": 13955,
+      "sha256": "c89f800ec65b0046b924f5af41578640d71634daabcb84855d5cfff07bdda860"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs",
+      "bytes": 6051,
+      "sha256": "bea5b7a19c0973dc0423e4fcec6569b35b2dddf149eab20590483d71541ba212"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs",
+      "bytes": 27994,
+      "sha256": "c70068557cef90e0c49e52e25712a5fbacc9d24f0f692ce5e6f8b2d937b369cf"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "bytes": 21184,
+      "sha256": "45d9ebec809c1d8d9e8d8cdc3c6765c4d22c5e8903e488e3f68bd2c9e3ab5169"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs",
+      "bytes": 42514,
+      "sha256": "cc6d6381730ecd93395533150e27b095e9df671ac5dc3e431755fd28fba940af"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs",
+      "bytes": 57835,
+      "sha256": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "bytes": 27683,
+      "sha256": "381fea17dac8f5e8460b8c5e80542f61c1ed38ff34ec1991406072f79e8182e6"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/DevGame.S1.asmdef",
+      "bytes": 436,
+      "sha256": "fa1a342c689fe1a6fdfbdeef539f4b1d3d0892f37c5d7c1e8676f0be04f2ecb7"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "bytes": 54754,
+      "sha256": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "bytes": 37138,
+      "sha256": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "bytes": 19425,
+      "sha256": "bd4d642e3d26440e0a0dc044731a0e108d3a1ecbfa721b7dda0e96db16aca808"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "bytes": 33251,
+      "sha256": "39587381bd47aa600d2c2cbb0f96040686e726898b955a5c7cffc618ec46e30e"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/DevGame.S1.Server.asmdef",
+      "bytes": 502,
+      "sha256": "e9bfe045f2c5c27c55c2f4a1e6573a1c36e3f4f12f94d2638e9bc13bfa06a586"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3Builder.cs",
+      "bytes": 23670,
+      "sha256": "a6792dd3ad94f6614365292bd5cd260fb6722196a08a2b2505ad76d3b6d9a617"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "work/s4-staged/ZonePopulation/HANDOFF.md",
+      "bytes": 10924,
+      "sha256": "4622c954d879f8b74b075724fc8d1b10e6595338a1861ac1c02cd0f3ba6f4131"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/PopulationPersistence.cs",
+      "bytes": 15063,
+      "sha256": "799dbba6e8bd4100f0d0bef2242bb8a64a0ca3e915d8e8dd656b5a0357d7fe19"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/PopulationPersistence.cs.meta",
+      "bytes": 240,
+      "sha256": "554337e574475dce0052bebeaa4011bc39fbae67743973797a0aad2712f00557"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/PopulationSimulation.cs",
+      "bytes": 28593,
+      "sha256": "9a4957bc8915bea028f18b3d982b4ad85b0574b4b849cb8016f68489ce38841d"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/PopulationSimulation.cs.meta",
+      "bytes": 240,
+      "sha256": "bd45345257c973a87d945d3f91600d65150db295ab80d80ffba1ab86a958b709"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/PopulationState.cs",
+      "bytes": 10515,
+      "sha256": "4e9f6fd1cdd66d09015aab24338104e4c9b1f86528ef6aaaf9531e997fd4c500"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/PopulationState.cs.meta",
+      "bytes": 240,
+      "sha256": "0786a406766cde8e2dc441f3f43a371c5785c2be263ec21f89e43af70038aead"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZonePartCatalog.cs",
+      "bytes": 3805,
+      "sha256": "838567a6e67b27d386e17f8302d4c2eb336dd0452a877e6820972e2b455658f9"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZonePartCatalog.cs.meta",
+      "bytes": 240,
+      "sha256": "ff016724a78a26e24adad3f50391e448d63f44520ceba2cde95ec6db9ecbeb15"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZonePopulationProfiles.cs",
+      "bytes": 5544,
+      "sha256": "ba2d223c83714d25fdd3b2e596c3ea647ccff59e1facda982e6b6667de2e3a82"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZonePopulationProfiles.cs.meta",
+      "bytes": 240,
+      "sha256": "b5c2b4d48b7fc923d28ef25c7bfe7a31e22c70e6f0a906f7cb2af851e126a10c"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZonePopulationProjection.cs",
+      "bytes": 2706,
+      "sha256": "7718985522ff78278e30162fcc1827222392cf55f5d1264e89ce8c4b6ee811fb"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZonePopulationProjection.cs.meta",
+      "bytes": 240,
+      "sha256": "e41ef40b0008af0d91bc09bcf48f98e981f1f37844cc551847c3ef3a632a7370"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZonePopulationWorldAdapter.cs",
+      "bytes": 9869,
+      "sha256": "d8157ce0b6b172523f3385c75dad6732d3fcf2471f1bb73fb556e932767a3943"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZonePopulationWorldAdapter.cs.meta",
+      "bytes": 240,
+      "sha256": "48a931efdc9c7e4fe73e1f928f7d828740be74aac043c5d678df1a9d81671b5f"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZoneS2PopulationBridge.cs",
+      "bytes": 8902,
+      "sha256": "2d151f1b74904aaa230824a0995975d2b3edc4cefec08f39a36b7e80279dc975"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZoneS2PopulationBridge.cs.meta",
+      "bytes": 240,
+      "sha256": "8656e22c7e7c2ecbe94dfc7f381a13b4db600213ab51fb3c941b141155d9330c"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/integration-targets.json",
+      "bytes": 2224,
+      "sha256": "ade628c13ee7eebcb83e7699e2de082f8f72ca9f7d348a8309c034eb0ad624bb"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/integration.patch",
+      "bytes": 6725,
+      "sha256": "be1816030c0b239084828157cd443a80865a4a28be3bd1bfd068691375ed7c88"
+    }
+  ],
+  "patch_targets_file": "integration-targets.json",
+  "notes": [
+    "Pins capture input bytes at handoff; CURRENT is contextual state, not a promoted S4 freeze.",
+    "New C# source requires installation mapping and the unapplied catalog patch; flat folder is not a standalone compilable assembly.",
+    "Existing character format6/corpse format3/byte template+Guid ABI preserved by catalog patch."
+  ]
+}

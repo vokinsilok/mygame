@@ -1,0 +1,67 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s4_v80_ground_views_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "entrySettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "garageStanding",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "southEast",
+      "kind": "move",
+      "x": 32,
+      "z": -25,
+      "tolerance": 1,
+      "timeout": 30
+    },
+    {
+      "id": "approachGround",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "garageApproach",
+      "kind": "move",
+      "x": 42,
+      "z": -12,
+      "tolerance": 1,
+      "timeout": 30
+    },
+    {
+      "id": "garageGround",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "postViewState",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0,
+        "s4_content.manifest_sha256": "30af5dff5f9b0f178f173af1288fec024761b441cf1e4af87b33e03b08c634e4",
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    }
+  ]
+}

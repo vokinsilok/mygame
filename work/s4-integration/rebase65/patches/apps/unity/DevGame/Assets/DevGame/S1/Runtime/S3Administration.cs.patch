@@ -1,0 +1,19 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs
+@@ -31,6 +31,7 @@
+         public long Revision;
+         public Dictionary<Guid,S3WorldPermission> Roles=new Dictionary<Guid,S3WorldPermission>();
+         public Dictionary<string,decimal> Values=new Dictionary<string,decimal>();
++        public List<S4ZoneCalendarEntry> ZoneCalendar=new List<S4ZoneCalendarEntry>();
+         public List<S3AuditEntry> RecentAudit=new List<S3AuditEntry>();
+         public S3AdministrationState Copy()=>JsonConvert.DeserializeObject<S3AdministrationState>(JsonConvert.SerializeObject(this));
+     }
+@@ -54,7 +55,7 @@
+             new S3SettingDefinition("trader.step","Изменение запаса",20,1,200,"шт.",S3WorldPermission.Economy,true),
+             new S3SettingDefinition("trader.break","Перерыв на границе запаса",900,1,31536000,"с",S3WorldPermission.Economy,true),
+             new S3SettingDefinition("guide.fee","Услуга проводника",200,1,1000000,"₽",S3WorldPermission.Economy,true)
+-        }.Concat(S3LiveConfiguration.Definitions).ToArray();
++        }.Concat(S3LiveConfiguration.Definitions).Concat(S4LiveConfiguration.Definitions).Concat(S4ZoneClimateConfiguration.Definitions).ToArray();
+         public static S3AdministrationState Create(Guid server,Guid owner)
+         {
+             if(server==Guid.Empty)throw new ArgumentException("Не указан игровой мир");

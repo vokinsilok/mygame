@@ -1,0 +1,64 @@
+{
+  "state": "STAGED_ONLY",
+  "active_files_written": [],
+  "applications_services_network_database_unity_builds_started": false,
+  "own_processes_remaining": [],
+  "native_pass": false,
+  "csharp_compile": "NOT_RUN",
+  "artifacts": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "before_sha256": "b085c7fd3b865d65865a83cdf33973bbf4f99d72946007bf4263c251d1c417b2",
+      "after_sha256": "005784fec44985bab8296016625e8d4f12eaba99865604a3432f053e31ea711f"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before_sha256": "4c6febff831a093def1b492726d23567ec34d43d497095be277f26800c70b4af",
+      "after_sha256": "cdd6fb622bf363347d101cca3eb8e637a485b14d061dc69c2cc0de218ff7b6d6"
+    },
+    {
+      "path": "tools/s3/gameplay-probe.py",
+      "before_sha256": "75f4cbc6a0a9f745590aae45b8680b96107d4592624ad91725fd34e6e003217c",
+      "after_sha256": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd"
+    }
+  ],
+  "patch_sha256": "d22fdd80a5b9a03483ca0084cad259922fa12d780fd224902d52367f558517b4",
+  "routes": [
+    {
+      "path": "routes/before-paint-private-template.json",
+      "sha256": "ad25241a9110d885c7991de20cbe2da1f875651b782a0ac8b22855104219524d",
+      "mode": "0600",
+      "executed": false
+    },
+    {
+      "path": "routes/focused-first-frame-private-template.json",
+      "sha256": "9c78f40d7e03dfa4f5ceb3416dcf98db023e24b2205a169eeb4732e05241a8d9",
+      "mode": "0600",
+      "executed": false
+    }
+  ],
+  "source_only_finding_dependencies_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs": "27dbc002d288372e32f7987c442163b633a9ff70c46499975a65a63bb5239cbf",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs": "6072a2d04dc0c2004e017bcc8049106669fb396512ea2ff01b84b35db64d73e1",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs": "302873815e7f812dcdf663b1eb41d744135cbb99699ee1671611931c91675ae3",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs": "afac408c133dcea2ca1000c0d801f2b43bc6b05a9863f24ddb0a1b5ea3e03972",
+    "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs": "6bf09b3ff85033c346631dfa02d04d61a581cb7a3c9a3eea5b01e9ea8684a7ed"
+  },
+  "semantic_capture_contract": {
+    "opt_in": "strict JSON bool capture_warning_first_repaint=true in initial control0 BEFORE client.start; default false; headless true rejected",
+    "history": "dev-only from HUD construction/Awake,32 unique warning keys; first/last frame+UTC; binding epoch; drop/error counters",
+    "source_event": "existing EventType.Repaint && Application.isFocused after genuine GUILayout.Label/paintedWarnings.Add for exact lot/kind/token key",
+    "framebuffer": "native opt-in source callback → WaitForEndOfFrame → same source frame, first_frame/key, focus+real graphics → actual RGBA ReadPixels PNG/SHA; max4; independent of Finish/current command",
+    "failure": "late/missing/focus-lost/null-GPU readback does not count as first-frame evidence; history alone is insufficient",
+    "receipt": "UI evidence is separate from server production warning-delivered receipt/durable timestamp; no QA delivery call",
+    "room_notice": "Snapshot actor_message proves NV receipt only; cached adapter message masking source finding remains outside patch"
+  },
+  "merge_required": [
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs with fault/provenance helper changes",
+    "tools/s3/gameplay-probe.py with provenance patch",
+    "Recheck all3 baseline SHA after release; do not overwrite other WIP"
+  ],
+  "room_notice_finding_status": "PRE-HUD-notice-v2; root сообщил о применённом product fix; compile/runtime/retest pending, новая версия этим исполнителем не review",
+  "required_room_retest_precondition": "Настоящий uGUI item intent/owner ACK через adapter → ожидание >8с → notice послеD → eviction не ранее InvalidSince+30; прямой item RPC недостаточен"
+}

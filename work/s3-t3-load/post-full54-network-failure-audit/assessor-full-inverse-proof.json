@@ -1,0 +1,137 @@
+{
+  "old": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-full53-consumption-audit/assess-protected50.py",
+    "sha256": "dca04fdda6c973b464b3843ebfb8c473612401044ef263273ba91733c806b120"
+  },
+  "new": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-full54-network-failure-audit/assess-protected50.py",
+    "sha256": "9231ef0cf18016ffbad5417df31539587ba28e5a517a063004f8e9b867d3f1a1"
+  },
+  "replacements": [
+    [
+      "retake-capture-cc581f9f19534aab8c72122d0aba5df8",
+      "retake-capture-0f54780257e240ec8f15ff5bf468e055"
+    ],
+    [
+      "retake-capture-190dcbfb828e479284e2d671a432d749",
+      "retake-capture-587b1ec094d842d983e2b8e075f91fac"
+    ],
+    [
+      "post-full53-consumption-audit",
+      "post-full54-network-failure-audit"
+    ],
+    [
+      "cf02a189cb6a9ea892c796aed3eb0211cb6835ec11f3505be5410b2d1349b32e",
+      "074131b6dd960340019282eca4a2d99cc839289305c7e90c31e05ee04f63a97a"
+    ],
+    [
+      "306044661dceddb3d7a53dd9a67fc996493826399a276c262e7801fbdefc20f9",
+      "e32922f3104dc61259abbd6bd528c1418f66927ac26b71da2844d38a093f7da9"
+    ],
+    [
+      "5e2ebc509100522f9e590aa3956f51e34d19784593700d2b10a66463a12ca98f",
+      "b0ae87dcd354883662f6745bfe698992162c7275b624cccf2258422e6370df47"
+    ],
+    [
+      "ac1e3f05097e1377b8e3a6388356050ab22eef708b820c04d3668176c5328a9c",
+      "785a8c8186b2c46df6fc6a80ca1d88aebd24e2a11f4e81f4d502fab97ffbd0f5"
+    ],
+    [
+      "t3-load-meshy-r1-20261108-005245-d7a4457b",
+      "t3-load-meshy-r1-20261109-211529-fa502904"
+    ],
+    [
+      "2c33a471f1a70746a04e20ca7091182312a0cec5fca82674416f939956bb853f",
+      "d98ab764e07318f40677c6fcadba36c23deaa354029ca1cbcc7ca33f6fe78b40"
+    ],
+    [
+      "b['scoped_unique_item_uids']==2154 and a['scoped_unique_item_uids']==2121",
+      "b['scoped_unique_item_uids']==2121 and a['scoped_unique_item_uids']==2112"
+    ],
+    [
+      "(23,8500,57)",
+      "(6,2750,17)"
+    ],
+    [
+      "replay['depleted_water_uids']==10",
+      "replay['depleted_water_uids']==3"
+    ],
+    [
+      "completed={0,1,2,3,4,10,21,32,42}",
+      "completed={1,10}"
+    ],
+    [
+      "sum(c['storage_withdrawals'] for c in summary['clients'])==9",
+      "sum(c['storage_withdrawals'] for c in summary['clients'])==2"
+    ],
+    [
+      "+(250 if ordinal==0 and uid=='133b6a12-3132-4ce8-8691-f4dfe2b4743d' else 0)",
+      ""
+    ],
+    [
+      "ordinal in set(range(10,20))",
+      "ordinal in expected_depleted_roles"
+    ],
+    [
+      "len(uids)==2121 and len(removed)==23 and len(water)==20 and len(depleted)==10",
+      "len(uids)==2112 and len(removed)==6 and len(water)==8 and len(depleted)==3"
+    ],
+    [
+      "{o for o,u in removed}==(set(range(5))|set(range(11,24))|set(range(25,30))) and {o for o,u in water}==(set(range(10))|set(range(20,30)))",
+      "{o for o,u in removed}==expected_food_roles and {o for o,u in water}==expected_water_roles"
+    ],
+    [
+      "7fbe32ccb6ec375b48f53631b941ea6e0375f1258e273fc363438c5e7f122374",
+      "f0da355c3470addce39d218c88717b42e906f7f31340e53d75cf282bc3e5a6bd"
+    ],
+    [
+      "candidate-53-null-graphics-ui",
+      "candidate-54-standing-diagnostic-approach2"
+    ],
+    [
+      "ROOT53_FULL50_AFTER_FAILED_STORAGE_COVERAGE_PROTECTED_DATA_AUDIT",
+      "ROOT54_FULL50_AFTER_FAILED_NETWORK_RATE_PROTECTED_DATA_AUDIT"
+    ],
+    [
+      "all_remaining2121",
+      "all_remaining2112"
+    ],
+    [
+      "confirmed_water_uses34_ml",
+      "confirmed_water_uses11_ml"
+    ],
+    [
+      "confirmed_food_uid_removals23",
+      "confirmed_food_uid_removals6"
+    ],
+    [
+      "confirmed_depleted_water_uid_removals10",
+      "confirmed_depleted_water_uid_removals3"
+    ],
+    [
+      "'pinned_extra_native_confirmed_use0_replayed':True",
+      "'all50_cancelled_rawcopies_wait_only_no_extra_use':True"
+    ],
+    [
+      "source587_current53_exact_after",
+      "source587_current54_exact_after"
+    ],
+    [
+      "'water_ml':8500,'food_removed':23",
+      "'water_ml':2750,'food_removed':6"
+    ],
+    [
+      "'confirmed_water_uses11_ml':8500",
+      "'confirmed_water_uses11_ml':2750"
+    ],
+    [
+      "exclude={'row_version'",
+      "expected_food_roles={c['ordinal'] for c in summary['clients'] if any(v['Template']==9 for v in c['supply_use_acks'].values())}\nexpected_depleted_roles={c['ordinal'] for c in summary['clients'] if any(v['Template']==10 and v['first_preWaterMl']==v['expected_water_ml'] for v in c['supply_use_acks'].values())}\nexpected_water_roles={c['ordinal'] for c in summary['clients'] if any(v['Template']==10 for v in c['supply_use_acks'].values())}-expected_depleted_roles\nexclude={'row_version'"
+    ]
+  ],
+  "full_inverse_exact_with_old_only_extraUse_clause_reinserted": true,
+  "same50core_money_health_XP_fullcanonical13UID_origin_bits_weight_and_progress_guards": true,
+  "expected_consumption_roles_derived_ONLYfrom_summary_ACKs_not_observed_DTO": true,
+  "two_balanced_storagepairs_roles1_10_and_four_bank_transfers_no_capacity_credit": true,
+  "cancelled_terminal_copy_validation_in_pinned_CSharp_replay": true
+}

@@ -1,0 +1,63 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "calendar-warning-first-frame-template",
+  "capture_warning_first_repaint": true,
+  "prerequisites": [
+    "Coherent Development/native с этим staged patch; реальный GPU и focused окно до первого target Repaint.",
+    "Тот же OfflineExpired warning пока не доставлен; ровно один mandatory warning в данном маршруте.",
+    "Сначала сохранить отдельный beforepaint durable timestamp0; никакого direct warning-delivered из QA."
+  ],
+  "steps": [
+    {
+      "id": "production-delivery-window",
+      "kind": "wait",
+      "seconds": 3,
+      "timeout": 10
+    },
+    {
+      "id": "first-frame-proof",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "application_focused": true,
+        "warning_capture_enabled": true,
+        "warning_paint.observing_since_hud_awake": true,
+        "warning_paint_entries_at_attach": 0,
+        "warning_paint.total_actual_repaints": {
+          "$gte": 1
+        },
+        "warning_paint.history_dropped": 0,
+        "warning_paint.trace_errors": 0,
+        "automatic_warning_skipped": 0,
+        "automatic_warning_frames.0.status": "captured",
+        "automatic_warning_frames.0.actual_screen_readback": true,
+        "automatic_warning_frames.0.focused_at_capture": true,
+        "automatic_warning_frames.0.warning_repaints_in_frame.0.actualRepaint": true,
+        "automatic_warning_frames.0.warning_repaints_in_frame.0.focused_at_repaint": true,
+        "automatic_warning_frames.0.warning_repaints_in_frame.0.kind": 3,
+        "automatic_warning_frames.0.warning_repaints_in_frame.0.blocks": true,
+        "s3_control_blocked": false
+      }
+    },
+    {
+      "id": "same-first-repaint-frame",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "automatic_warning_frames.0.frame": {
+          "$ref": "first-frame-proof.automatic_warning_frames.0.warning_repaints_in_frame.0.first_frame"
+        },
+        "automatic_warning_frames.0.trigger_warning_key": {
+          "$ref": "first-frame-proof.automatic_warning_frames.0.warning_repaints_in_frame.0.warning_key"
+        },
+        "automatic_warning_frames.0.warning_paint_instance": {
+          "$ref": "first-frame-proof.warning_paint.instance"
+        },
+        "automatic_warning_frames.0.warning_paint_binding_epoch": {
+          "$ref": "first-frame-proof.warning_paint.binding_epoch"
+        }
+      }
+    }
+  ],
+  "required_separate_evidence": "Открыть сохранённый warning-paint-01.png по metadata; сверить баннер с warning key/lot/kind/token и отдельно production receipt/durable timestamp. Поздняя capture исчезнувшего баннера не нужна и не заменяет первый framebuffer."
+}

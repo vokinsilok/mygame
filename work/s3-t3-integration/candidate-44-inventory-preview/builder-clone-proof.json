@@ -1,0 +1,19 @@
+{
+  "purpose": "ROOT_CACHED_BUILD_ENV_VARIABLE_COLLISION_FIX",
+  "old_driver_sha256": "0adfbb864ae5e5e5793994c3d8bd118dcb67fa4942446c13a730f1f8bd87b733",
+  "new_driver_sha256": "e64ef1821937c6fb864ec609fa4b8fc0976e40130924e4ec9e317c4825924661",
+  "literal_replacements": [
+    [
+      "for key in ('HTTP_PROXY','HTTPS_PROXY','http_proxy','https_proxy'):build_env[key]",
+      "for build_env_key in ('HTTP_PROXY','HTTPS_PROXY','http_proxy','https_proxy'):build_env[build_env_key]"
+    ],
+    [
+      "for key in ('NO_PROXY','no_proxy'):build_env[key]",
+      "for build_env_key in ('NO_PROXY','no_proxy'):build_env[build_env_key]"
+    ]
+  ],
+  "inverse_exact": true,
+  "same_child_only_network_policy_and_manifest_lock_source_bundle_checks": true,
+  "attempt4_preserved": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-44-inventory-preview/attempt4-cached-build-label-collision",
+  "all_three_builds_will_be_repeated": true
+}

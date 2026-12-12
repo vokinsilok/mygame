@@ -1,0 +1,95 @@
+{
+  "task": "VIS-003 / REALISM-CHAR-001-r2",
+  "package": "REALISM-CHAR-001-r2",
+  "status": "frozen-narrow-alpha-retest-and-static-import-candidate",
+  "frozen": true,
+  "component": "neutral-core/client-static-character-reference",
+  "backend": "N/A",
+  "server_id": "N/A",
+  "units": "meters",
+  "source_axes": {
+    "up": "+Z",
+    "forward": "-Y"
+  },
+  "fbx_axes": {
+    "axis_forward": "-Z",
+    "axis_up": "Y",
+    "scale": 1
+  },
+  "unity_required_axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "verified": false
+  },
+  "variants": [
+    {
+      "variant": "adult-male-static-short04-crop",
+      "source": "assets-source/visual-slice/characters/realism-v1-r2/REALISM-CHAR-001-r2-short04-source.blend",
+      "fbx": "assets-source/visual-slice/characters/realism-v1-r2/REALISM-CHAR-001-r2-short04.fbx",
+      "actual_reimport_preview": "assets-source/visual-slice/characters/realism-v1-r2/REALISM-CHAR-001-r2-reimport-preview.blend",
+      "render": "assets-source/visual-slice/characters/realism-v1-r2/reimport-bound-short04-portrait.png",
+      "upperbody": "assets-source/visual-slice/characters/realism-v1-r2/reimport-bound-upperbody.png",
+      "default_import_render": "assets-source/visual-slice/characters/realism-v1-r2/reimport-default-short04.png",
+      "vertices": 50322,
+      "triangles": 99478,
+      "meshes": 6,
+      "height_with_hair_m": 1.8009504079818726
+    }
+  ],
+  "rig": null,
+  "skinning": null,
+  "animation": null,
+  "lod": null,
+  "collision": null,
+  "material_binding": "assets-source/visual-slice/characters/realism-v1-r2/MATERIAL_BINDING.json",
+  "passport": "assets-source/visual-slice/characters/realism-v1-r2/PASSPORT.md",
+  "provenance": "assets-source/visual-slice/characters/realism-v1-r2/PROVENANCE.json",
+  "manifest": "assets-source/visual-slice/characters/realism-v1-r2/manifest-sha256.json",
+  "verification": "assets-source/visual-slice/characters/realism-v1-r2/verification.json",
+  "eye_alpha_regression": "assets-source/visual-slice/characters/realism-v1-r2/evidence/eye-alpha-regression.png",
+  "resources": {
+    "blender_threads_max": 4,
+    "mode": "background CPU"
+  },
+  "quality": {
+    "eye_alpha_author_checks": "passed source + actual FBX defaults + canonical render and Opaque negative",
+    "hair_quality": "partial/unresolved; bulk reduced but cap-like atlas/strands limitation remains",
+    "independent_r2_qa": "pending",
+    "unity_verified": false,
+    "owner_approved": false
+  },
+  "integration_notes": [
+    "Брать только r2 FBX/textures; frozen r1/старые варианты не заменять на месте",
+    "Eye material обязательно Fade, alpha_from_albedo=true; _Color.a=1, texture alpha FromInput. Старый consumer Opaque должен быть исправлен",
+    "Source/default FBX eye Alpha linked; cornea default alpha .025. Проверить фактическое поведение в Unity, не считать Blender proof engine acceptance",
+    "Волосы short04 scalp-fit 2.5 mm, CC0; не считать финальной решённой стрижкой",
+    "Static reference без rig; не подменять gameplay avatar/capsule/authority",
+    "После narrow QA — actual Unity показ. Не расширять в female/rig/LOD/карту этим пакетом"
+  ],
+  "predecessors": [
+    {
+      "manifest": "assets-source/visual-slice/characters/manifest-sha256.json",
+      "sha256": "6feb11b26bba1eb830b5628ecb7c1804b6cea4caa50e2c45c7f63754f6f6eec7",
+      "files": 66,
+      "changed": []
+    },
+    {
+      "manifest": "assets-source/visual-slice/characters/v2/manifest-sha256.json",
+      "sha256": "3d0cbc81366f76becc926b0b2461d92f6c4883f69b15449c53fafa0486464ba5",
+      "files": 132,
+      "changed": []
+    },
+    {
+      "manifest": "assets-source/visual-slice/characters/realism-v1/manifest-sha256.json",
+      "sha256": "3e81138dd8e7de790278d4b5032aadfe586bfc57a3e214521346defedf7787d2",
+      "files": 48,
+      "changed": []
+    }
+  ],
+  "limitations": [
+    "Тонкие пряди/естественный hair silhouette не достигнуты; новый core вариант всё ещё имеет эффект сплошной поверхности",
+    "Fade/alpha sorting/cards/cornea в Unity не проверены",
+    "Анатомия/skin/одежда унаследованы из r1 без новой художественной полировки",
+    "Нет rig/female/анимации/LOD/performance proof"
+  ]
+}

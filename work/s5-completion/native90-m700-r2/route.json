@@ -1,0 +1,293 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v90_m700_fault_clear_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "timeout": 30,
+      "choice": 0
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "timeout": 20,
+      "menu": "close"
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "life": 0,
+        "weapon_bolt": 1,
+        "weapon_template": 1
+      }
+    },
+    {
+      "id": "approachTrader",
+      "kind": "move",
+      "timeout": 15,
+      "x": -1,
+      "z": 8,
+      "tolerance": 0.2
+    },
+    {
+      "id": "quoteM700",
+      "kind": "request",
+      "timeout": 30,
+      "action": "shop-quote",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "M700",
+        "quantity": 1
+      }
+    },
+    {
+      "id": "buyM700",
+      "kind": "request",
+      "timeout": 30,
+      "action": "shop-buy",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "M700",
+        "quantity": 1,
+        "token": {
+          "$ref": "quoteM700.response.detail.trade.Token"
+        }
+      },
+      "operation": "7cacf204-9e22-5059-88e0-9bfbe9e2ba29"
+    },
+    {
+      "id": "quoteAmmo",
+      "kind": "request",
+      "timeout": 30,
+      "action": "shop-quote",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "Ammo308",
+        "quantity": 5
+      }
+    },
+    {
+      "id": "buyAmmo",
+      "kind": "request",
+      "timeout": 30,
+      "action": "shop-buy",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "Ammo308",
+        "quantity": 5,
+        "token": {
+          "$ref": "quoteAmmo.response.detail.trade.Token"
+        }
+      }
+    },
+    {
+      "id": "inventory",
+      "kind": "menu",
+      "timeout": 20,
+      "menu": "inventory"
+    },
+    {
+      "id": "selectM700",
+      "kind": "ui-button",
+      "timeout": 20,
+      "button_name": "item:efc0e131-2f14-c725-be7c-ccd1627891b7",
+      "label": "Винтовка M700"
+    },
+    {
+      "id": "takeM700",
+      "kind": "ui-button",
+      "timeout": 20,
+      "button_name": "action:TakeInHands",
+      "label": "Взять в руки",
+      "expect_ack": true
+    },
+    {
+      "id": "closeInventory",
+      "kind": "menu",
+      "timeout": 20,
+      "menu": "close"
+    },
+    {
+      "id": "settle",
+      "kind": "wait",
+      "timeout": 20,
+      "seconds": 0.25
+    },
+    {
+      "id": "m700Empty",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "weapon_template": 30,
+        "weapon_bolt": 1,
+        "weapon_chamber": 1
+      }
+    },
+    {
+      "id": "openBolt",
+      "kind": "weapon-action",
+      "timeout": 20,
+      "action": "OpenBolt",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "loadFirst",
+      "kind": "weapon-action",
+      "timeout": 20,
+      "action": "LoadFixedRound",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "loadSecond",
+      "kind": "weapon-action",
+      "timeout": 20,
+      "action": "LoadFixedRound",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "closeBolt",
+      "kind": "weapon-action",
+      "timeout": 20,
+      "action": "CloseBolt",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "m700Loaded",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "weapon_template": 30,
+        "weapon_bolt": 1,
+        "weapon_chamber": 2
+      }
+    },
+    {
+      "id": "forceM700Fault",
+      "kind": "weapon-action",
+      "timeout": 20,
+      "action": "Fire",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "operation": "43dc459c-b4e4-53bb-aba2-13650a31cb66",
+      "expect": {
+        "weapon_bolt": 3,
+        "weapon_chamber": 2,
+        "response.result": 1
+      },
+      "aim_forward_from": "m700Loaded"
+    },
+    {
+      "id": "faultHud",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "clearM700",
+      "kind": "weapon-action",
+      "timeout": 20,
+      "action": "ClearWeaponMalfunction",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "expect": {
+        "weapon_bolt": 2,
+        "weapon_chamber": 1,
+        "response.result": 1,
+        "response.new_timer_observed": true
+      }
+    },
+    {
+      "id": "openAndEmpty",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "weapon_bolt": 2,
+        "weapon_chamber": 1,
+        "shots": 0
+      }
+    },
+    {
+      "id": "feedAfterClear",
+      "kind": "weapon-action",
+      "timeout": 20,
+      "action": "CloseBolt",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "expect": {
+        "weapon_bolt": 1,
+        "weapon_chamber": 2
+      }
+    },
+    {
+      "id": "replayFault",
+      "kind": "weapon-action",
+      "timeout": 20,
+      "action": "Fire",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "operation": "43dc459c-b4e4-53bb-aba2-13650a31cb66",
+      "aim": {
+        "$ref": "forceM700Fault.response.sent_aim"
+      },
+      "expect": {
+        "weapon_bolt": 1,
+        "response.result": 1,
+        "response.new_timer_observed": false
+      }
+    },
+    {
+      "id": "replayClear",
+      "kind": "weapon-action",
+      "timeout": 20,
+      "action": "ClearWeaponMalfunction",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "operation": "3c88366c-f66f-53de-ab9e-a7caf90bd238",
+      "expect": {
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "response.result": 1,
+        "response.new_timer_observed": false
+      }
+    },
+    {
+      "id": "ordinaryHealthyShot",
+      "kind": "weapon-action",
+      "action": "Fire",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 1,
+      "expect": {
+        "response.result": 1,
+        "response.shots_delta": 1,
+        "weapon_template": 30,
+        "weapon_bolt": 1,
+        "weapon_chamber": 3
+      },
+      "timeout": 20,
+      "aim_forward_from": "openAndEmpty",
+      "aim_vertical": -0.8
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "weapon_template": 30,
+        "weapon_bolt": 1,
+        "weapon_chamber": 3,
+        "shots": 1
+      }
+    },
+    {
+      "id": "clearedHud",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

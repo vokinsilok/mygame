@@ -1,0 +1,115 @@
+{
+  "assetId": "canister",
+  "version": "v1",
+  "taskId": "01a197f5-53f7-75a8-9f34-c4d7e9946680",
+  "geometryTaskId": null,
+  "dateMoscow": "2026-11-01",
+  "source": "Официальный Meshy CLI/API; оригинальный экспорт без изменения масштаба",
+  "sourceFileName": "model.glb",
+  "reportedCredits": 35,
+  "license": {
+    "selectionObservedAtSubmission": null,
+    "accountTierObserved": "Premium",
+    "sourceTerms": "https://www.meshy.ai/terms-of-use",
+    "note": "Premium подтверждён на аккаунте; частное владение платных результатов по официальной справке, отдельного license-переключателя API нет.",
+    "ownershipHelp": "https://help.meshy.ai/en/articles/10137554-what-is-the-ownership-of-the-generated-models"
+  },
+  "gltfAsset": {
+    "generator": "pygltflib@v1.16.5",
+    "version": "2.0"
+  },
+  "meshes": 1,
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 1.0,
+        "baseColorTexture": {
+          "index": 0,
+          "texCoord": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1,
+          "texCoord": 0
+        }
+      },
+      "normalTexture": {
+        "index": 2,
+        "texCoord": 0
+      },
+      "alphaMode": "OPAQUE",
+      "doubleSided": true
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 1,
+      "source": 1
+    },
+    {
+      "sampler": 2,
+      "source": 2
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/jpeg",
+      "bufferView": 4
+    },
+    {
+      "mimeType": "image/jpeg",
+      "bufferView": 5
+    },
+    {
+      "mimeType": "image/jpeg",
+      "bufferView": 6
+    }
+  ],
+  "files": [
+    {
+      "path": "raw/canister-original.glb",
+      "bytes": 24361432,
+      "sha256": "b360d3072690cda8de132795720c33bb859c20146c4c25c65436a50900352fc7"
+    },
+    {
+      "path": "textures/embedded-00.jpg",
+      "bytes": 9421801,
+      "sha256": "0b3af8cc9cfc7f4c7d1b4f21b4c6a773933b5601f39110ba800396ed8320cd7d"
+    },
+    {
+      "path": "textures/embedded-01.jpg",
+      "bytes": 2008239,
+      "sha256": "bd987579df5a6bfd2bdbc2875ec58b58ec7e611f8c9e477bdd48c8efe46dc53e"
+    },
+    {
+      "path": "textures/embedded-02.jpg",
+      "bytes": 6957684,
+      "sha256": "138f1ff647820014bd1919962196566400da82340ab10000748f7a4e43599dd4"
+    },
+    {
+      "path": "previews/thumbnail.png",
+      "bytes": 187397,
+      "sha256": "57904de53b3654a68941383684c11a018e11f959cf096523a60918d4ef92b132"
+    }
+  ],
+  "validation": {
+    "glbHeaderLengthChunks": true,
+    "sha256": true,
+    "unityVerified": false
+  },
+  "limitations": [
+    "High-poly источник: требуются масштаб/pivot/LOD/коллизии и игровой просмотр",
+    "Изображения извлечены без перекодирования; связи карт в materials/textures/images",
+    "FBX не поставлен; основной чат может сделать производный импорт из GLB"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v86_saved_dead_respawn_depot_r1",
+  "steps": [
+    {
+      "id": "savedDeath",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "life": 2,
+        "money": 95000
+      }
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "savedDeathView",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "observerWindow",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "respawnDepot",
+      "kind": "request",
+      "action": "spawn-select",
+      "args": {
+        "point": "backup",
+        "kit": "base"
+      },
+      "retry_busy": true,
+      "timeout": 30
+    },
+    {
+      "id": "newBodySettle",
+      "kind": "wait",
+      "seconds": 4,
+      "timeout": 6
+    },
+    {
+      "id": "newBody",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 95000,
+        "s4_content.collision_ready_at_owner": true
+      }
+    },
+    {
+      "id": "ownerMap",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "depotView",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

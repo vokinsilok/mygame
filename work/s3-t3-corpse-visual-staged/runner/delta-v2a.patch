@@ -1,0 +1,34 @@
+--- corpse-two-v2.py
++++ corpse-two-v2a.py
+@@ -65,6 +65,7 @@
+     need(sha(Path(__file__))==args.driver_sha256==own['driver_sha256'],'EXPLICIT_REVIEWED_DRIVER')
+     need(own.get('execution_ready') is True and own.get('canonical_rebind_pending') is False and own.get('runtime_rebind_pending') is False,'STAGED_NOT_EXECUTABLE_NEW_CANONICAL_PENDING')
+     need(own.get('fresh_namespace_reviewed') is True and own.get('static_geometry_reviewed') is True,'FRESH_NAMESPACE_AND_ACTUAL_STATIC_GEOMETRY_REQUIRED')
++    need(own.get('victim_headless') is True and own.get('shooter_headless') is False and own.get('boot_order')==[3,2],'EXPLICIT_ONE_RENDERED_SHOOTER_TWO_NATIVE_BOOT_ORDER')
+     counts=own['expected_counts'];need(all(type(counts.get(k)) is int and counts[k]>0 for k in ('source_files','full_bundle_files','server_full_bundle_files')),'EXACT_REVIEWED_COUNTS')
+     need(type(own['build_key']) is str and args.build_key==own['build_key'],'EXACT_NEW_BUILD_KEY')
+     pins={}
+@@ -136,6 +137,14 @@
+         raw=json.dumps(data,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'PRIVATE_SUMMARY64K');n.isolated.private_write(output/name,raw)
+     args.client=args.client.absolute();args.headless=False;args.probe_metrics_only=False;args.probe_command_limit=600;args.probe_status_interval=.2
+     args.route_id='corpse-two-'+uuid.uuid4().hex;args.seconds=600
++    native_base=e.GuardedNative
++    shooter_account=e.find(population['accounts'],lambda row:row['ordinal']==2,'SHOOTER_ROLE')['account_id'];victim_account=e.find(population['accounts'],lambda row:row['ordinal']==3,'VICTIM_ROLE')['account_id']
++    class RoleNative(native_base):
++        def __init__(self,client_args,client_values,directory,credential,account):
++            need(client_args is args and client_args.headless is False and account in (shooter_account,victim_account),'UNCHANGED_RENDERED_ROUTE_ARGS_FIXED_TWO_ACCOUNTS')
++            private_args=argparse.Namespace(**vars(client_args));private_args.headless=account==victim_account
++            super().__init__(private_args,client_values,directory,credential,account)
++    e.GuardedNative=RoleNative
+     telemetry=metrics.WorldLogMetrics(Path(runtime['world_log']),values)
+     class Visual(e.Route):
+         def __init__(self):
+@@ -165,7 +174,7 @@
+         for sig in (signal.SIGINT,signal.SIGTERM):loop.add_signal_handler(sig,route.interrupted.set)
+         heartbeat=asyncio.create_task(route.heartbeat())
+         try:
+-            for i in (2,3):
++            for i in own['boot_order']:
+                 a=route.actors[i];route.max_online+=1;await a.boot();s=await a.command({'kind':'snapshot'},'initial-owner-healthy-pose');phase.health(s)
+                 need(s['blood']==5000 and s['owner_public_id']==checkpoints[i]['public_id'] and distance(s['current_position'],checkpoints[i]['position'])<=.5,'COLD_CONTINUE_OWN_SAVED_POSE_POINT5_NO_FALLBACK')
+                 cam=s.get('owner_aim_projection',{});need(all(type(cam.get(k)) is dict and all(type(cam[k].get(x)) in (int,float) and math.isfinite(cam[k][x]) for x in ('x','y','z')) for k in ('camera_position','camera_forward')),'ACTUAL_OWNER_CAMERA_PROJECTION')

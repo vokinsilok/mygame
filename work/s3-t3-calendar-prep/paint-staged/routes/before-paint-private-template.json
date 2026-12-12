@@ -1,0 +1,55 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "calendar-warning-before-paint-template",
+  "capture_warning_first_repaint": false,
+  "prerequisites": [
+    "Новая QA session того же Pending OfflineExpired lot; durable delivery timestamp0 до старта.",
+    "До первого OnGUI сохранить headless Null либо вручную unfocused; focus не меняется QA кодом.",
+    "Нет иных предупреждений до целевого warning; ID/token не заданы, owner/run берутся existing helper."
+  ],
+  "steps": [
+    {
+      "id": "blocked-before-paint",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "s3_control_blocked": true,
+        "warning_capture_enabled": false,
+        "warning_paint.observing_since_hud_awake": true,
+        "warning_paint.history_count": 0,
+        "warning_paint.total_actual_repaints": 0,
+        "warning_paint.history_dropped": 0,
+        "warning_paint.trace_errors": 0,
+        "automatic_warning_attempts": 0,
+        "automatic_warning_frames.0": {
+          "$exists": false
+        }
+      }
+    },
+    {
+      "id": "remain-unpainted",
+      "kind": "wait",
+      "seconds": 2,
+      "timeout": 8
+    },
+    {
+      "id": "still-blocked",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "s3_control_blocked": true,
+        "warning_capture_enabled": false,
+        "warning_paint.observing_since_hud_awake": true,
+        "warning_paint.history_count": 0,
+        "warning_paint.total_actual_repaints": 0,
+        "warning_paint.history_dropped": 0,
+        "warning_paint.trace_errors": 0,
+        "automatic_warning_attempts": 0,
+        "automatic_warning_frames.0": {
+          "$exists": false
+        }
+      }
+    }
+  ],
+  "required_separate_evidence": "Readonly server lot delivery timestamp0; этот JSON не проверяет БД и не приравнивает headless к видимой доставке."
+}

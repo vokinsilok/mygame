@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "status": "authored-horizontal-content-not-built-not-native-verified",
+  "provenance": "Original DevGame horizontal layout; no extracted DayZ geometry/models/textures/heights",
+  "worldMeters": {
+    "width": 20480,
+    "depth": 20480,
+    "originX": -10240,
+    "originZ": -10240
+  },
+  "verticalRule": "Y is deliberately absent; authoring must sample and verify actual terrain/entrance collision before entity/spawn activation",
+  "pois": [
+    {
+      "id": "zastava",
+      "name": "Застава",
+      "kind": "hub",
+      "x": 0,
+      "z": 0,
+      "mapVisibility": "immediate"
+    },
+    {
+      "id": "depot",
+      "name": "Депо",
+      "kind": "hub",
+      "x": 2400,
+      "z": 3400,
+      "mapVisibility": "immediate"
+    },
+    {
+      "id": "station",
+      "name": "Станция",
+      "kind": "hub",
+      "x": -2800,
+      "z": 6200,
+      "mapVisibility": "immediate"
+    },
+    {
+      "id": "farm",
+      "name": "Старая ферма",
+      "kind": "farm",
+      "x": 650,
+      "z": 850,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "sawmill",
+      "name": "Лесопилка",
+      "kind": "sawmill",
+      "x": -1200,
+      "z": 1400,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "quarry",
+      "name": "Карьер",
+      "kind": "quarry",
+      "x": 3200,
+      "z": 4000,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "rail-crossing",
+      "name": "Железнодорожный переезд",
+      "kind": "rail",
+      "x": 1600,
+      "z": 2600,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "river-bridge",
+      "name": "Речной мост",
+      "kind": "bridge",
+      "x": 0,
+      "z": 7200,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "pump",
+      "name": "Насосная",
+      "kind": "pump",
+      "x": 1800,
+      "z": -1200,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "warehouses",
+      "name": "Складской двор",
+      "kind": "warehouse",
+      "x": 3800,
+      "z": 1200,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "substation",
+      "name": "Подстанция",
+      "kind": "power",
+      "x": -2400,
+      "z": 2200,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "water-tower",
+      "name": "Водонапорная башня",
+      "kind": "tower",
+      "x": 900,
+      "z": -2000,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "checkpoint",
+      "name": "Заброшенный блокпост",
+      "kind": "military",
+      "x": -1000,
+      "z": -1600,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "relay",
+      "name": "Релейная вышка",
+      "kind": "radio",
+      "x": -3200,
+      "z": 5200,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "laboratory",
+      "name": "Лабораторный корпус",
+      "kind": "laboratory",
+      "x": -5000,
+      "z": 6800,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "camp",
+      "name": "Покинутый лагерь",
+      "kind": "camp",
+      "x": -900,
+      "z": 4400,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "chapel",
+      "name": "Часовня у болота",
+      "kind": "chapel",
+      "x": 4800,
+      "z": -2400,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "gas-station",
+      "name": "Старая заправка",
+      "kind": "gas",
+      "x": 2200,
+      "z": 600,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "factory",
+      "name": "Механический завод",
+      "kind": "factory",
+      "x": 4200,
+      "z": 5000,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "village",
+      "name": "Пустая деревня",
+      "kind": "village",
+      "x": -4200,
+      "z": 900,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "canal",
+      "name": "Обводной канал",
+      "kind": "canal",
+      "x": 3600,
+      "z": 6800,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "ravine",
+      "name": "Тихий овраг",
+      "kind": "ravine",
+      "x": -6200,
+      "z": 3800,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "earthworks",
+      "name": "Земляные укрепления",
+      "kind": "earthworks",
+      "x": -1600,
+      "z": 8000,
+      "mapVisibility": "discovered"
+    },
+    {
+      "id": "helipad",
+      "name": "Вертолётная площадка",
+      "kind": "helipad",
+      "x": -5600,
+      "z": 8400,
+      "mapVisibility": "discovered"
+    }
+  ],
+  "safeZones": [
+    {
+      "poi": "zastava",
+      "radiusMeters": 60,
+      "policy": "player-caused-damage-only",
+      "activateOnlyWithAuthoredGeometry": true
+    },
+    {
+      "poi": "depot",
+      "radiusMeters": 60,
+      "policy": "player-caused-damage-only",
+      "activateOnlyWithAuthoredGeometry": true
+    },
+    {
+      "poi": "station",
+      "radiusMeters": 60,
+      "policy": "player-caused-damage-only",
+      "activateOnlyWithAuthoredGeometry": true
+    }
+  ],
+  "territories": [
+    {
+      "id": "zone-territory-quarry",
+      "poi": "quarry",
+      "name": "Карьер",
+      "radiusMeters": 60,
+      "minimumHeightOffset": -10,
+      "maximumHeightOffset": 20,
+      "startWindowMsk": {
+        "begin": "18:00",
+        "end": "23:00"
+      },
+      "durationSeconds": 2700,
+      "initialOwner": null,
+      "rewardsProfile": "BAL-060..063",
+      "activation": "explicit-authorized-world-content-operation"
+    },
+    {
+      "id": "zone-territory-substation",
+      "poi": "substation",
+      "name": "Подстанция",
+      "radiusMeters": 60,
+      "minimumHeightOffset": -10,
+      "maximumHeightOffset": 20,
+      "startWindowMsk": {
+        "begin": "18:00",
+        "end": "23:00"
+      },
+      "durationSeconds": 2700,
+      "initialOwner": null,
+      "rewardsProfile": "BAL-060..063",
+      "activation": "explicit-authorized-world-content-operation"
+    },
+    {
+      "id": "zone-territory-pump",
+      "poi": "pump",
+      "name": "Насосная",
+      "radiusMeters": 60,
+      "minimumHeightOffset": -10,
+      "maximumHeightOffset": 20,
+      "startWindowMsk": {
+        "begin": "18:00",
+        "end": "23:00"
+      },
+      "durationSeconds": 2700,
+      "initialOwner": null,
+      "rewardsProfile": "BAL-060..063",
+      "activation": "explicit-authorized-world-content-operation"
+    },
+    {
+      "id": "zone-territory-factory",
+      "poi": "factory",
+      "name": "Механический завод",
+      "radiusMeters": 60,
+      "minimumHeightOffset": -10,
+      "maximumHeightOffset": 20,
+      "startWindowMsk": {
+        "begin": "18:00",
+        "end": "23:00"
+      },
+      "durationSeconds": 2700,
+      "initialOwner": null,
+      "rewardsProfile": "BAL-060..063",
+      "activation": "explicit-authorized-world-content-operation"
+    },
+    {
+      "id": "zone-territory-relay",
+      "poi": "relay",
+      "name": "Релейная вышка",
+      "radiusMeters": 60,
+      "minimumHeightOffset": -10,
+      "maximumHeightOffset": 20,
+      "startWindowMsk": {
+        "begin": "18:00",
+        "end": "23:00"
+      },
+      "durationSeconds": 2700,
+      "initialOwner": null,
+      "rewardsProfile": "BAL-060..063",
+      "activation": "explicit-authorized-world-content-operation"
+    },
+    {
+      "id": "zone-territory-river-bridge",
+      "poi": "river-bridge",
+      "name": "Речной мост",
+      "radiusMeters": 60,
+      "minimumHeightOffset": -10,
+      "maximumHeightOffset": 20,
+      "startWindowMsk": {
+        "begin": "18:00",
+        "end": "23:00"
+      },
+      "durationSeconds": 2700,
+      "initialOwner": null,
+      "rewardsProfile": "BAL-060..063",
+      "activation": "explicit-authorized-world-content-operation"
+    }
+  ],
+  "contentPending": [
+    "terrain/collision/LOD/navmesh",
+    "buildings/roads/water/cover and actual scene manifest",
+    "NPC/service/map/discovery bindings",
+    "six server territory definitions with verified Y/geometry",
+    "safezone geometric boundaries and source/target PvP/property checks",
+    "actual three-hub/24-POI traversal and visual T4 acceptance"
+  ]
+}

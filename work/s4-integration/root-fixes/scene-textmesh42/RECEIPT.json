@@ -1,0 +1,18 @@
+{
+  "changes": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs",
+      "before": "7cac99d98a2321dc1b5ed6850a2b196dadad5c61059c834597705a62fe26ccb5",
+      "after": "a47fdacc6f70b42a39417898b4ca6a6f1a49acf4cb72b03c0d3906da9af283c6"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs",
+      "before": "78814a03acfed4657d65e2de950546b45fcb1c6a3a5498a1c5df859ba5cc95cf",
+      "after": "103d0ee023dde4e981868a4ed1c3acc3326e96f349e3aac85995fb81e76bd546"
+    }
+  ],
+  "reason": "Unity editor missing component fake-null must use Unity null equality before MeshFilter access; preserve actual TextMesh20",
+  "partialRetained": "SceneBindings/world-001/SCENE_FAILED.json; no source/target scene saved",
+  "nextOutput": "SceneBindings/world-002",
+  "protected6Exact": true
+}

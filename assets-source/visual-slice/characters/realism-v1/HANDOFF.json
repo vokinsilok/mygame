@@ -1,0 +1,94 @@
+{
+  "task": "REALISM-CHAR-001",
+  "package": "REALISM-CHAR-001-r1",
+  "date": "2026-10-22",
+  "status": "frozen-static-anatomy-reference-for-import-review",
+  "frozen": true,
+  "component": "neutral-core/client-character-reference",
+  "backend": "N/A",
+  "server_id": "N/A",
+  "units": "meters",
+  "source_axes": {
+    "up": "+Z",
+    "forward": "-Y"
+  },
+  "fbx_axes": {
+    "axis_forward": "-Z",
+    "axis_up": "Y",
+    "scale": 1
+  },
+  "unity_required_axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "verified": false
+  },
+  "origin": "ground-between-feet",
+  "nominal_height_m": 1.8,
+  "height_with_hair_m": 1.8173279762268066,
+  "variants": [
+    {
+      "variant": "adult-male-static",
+      "source": "assets-source/visual-slice/characters/realism-v1/REALISM-CHAR-001-source.blend",
+      "fbx": "assets-source/visual-slice/characters/realism-v1/REALISM-CHAR-001-static.fbx",
+      "render": "assets-source/visual-slice/characters/realism-v1/portrait.png",
+      "views": [
+        "assets-source/visual-slice/characters/realism-v1/upperbody.png",
+        "assets-source/visual-slice/characters/realism-v1/profile.png",
+        "assets-source/visual-slice/characters/realism-v1/topology-head.png"
+      ],
+      "mesh_count": 6,
+      "vertices": 52441,
+      "triangles": 102106
+    }
+  ],
+  "rig": null,
+  "skinning": null,
+  "animation": null,
+  "collision": null,
+  "lod": null,
+  "material_binding": "assets-source/visual-slice/characters/realism-v1/MATERIAL_BINDING.json",
+  "passport": "assets-source/visual-slice/characters/realism-v1/PASSPORT.md",
+  "provenance": "assets-source/visual-slice/characters/realism-v1/PROVENANCE.json",
+  "manifest": "assets-source/visual-slice/characters/realism-v1/manifest-sha256.json",
+  "checks": [
+    "assets-source/visual-slice/characters/realism-v1/verification.json",
+    "assets-source/visual-slice/characters/realism-v1/author-build.json"
+  ],
+  "comparison": "assets-source/visual-slice/characters/realism-v1/comparison-concept-rejected-new.png",
+  "approval": {
+    "direction_reference": "CHAR-001-v1 2D only",
+    "this_result_owner_approved": false,
+    "review": "pending",
+    "qa": "pending",
+    "unity_verified": false
+  },
+  "predecessors": [
+    {
+      "package": "CHAR3D-001-v1",
+      "status": "rejected-direction/technical-only",
+      "unchanged": true
+    },
+    {
+      "package": "CHAR3D-001-v2",
+      "status": "rejected-direction/technical-only",
+      "unchanged": true
+    }
+  ],
+  "integration_notes": [
+    "Статичный showcase/reference: не подменять gameplay avatar/capsule, rig/skinning отсутствуют",
+    "Импортировать FBX и versioned textures; source .blend оставить вне product Assets",
+    "Обязательно применить MATERIAL_BINDING; default opaque cornea закроет глаз. До настройки скрыть только cornea mesh",
+    "Проверить +Z forward, метровый масштаб, UV/normals, alpha cards и цвет в Built-in; renderer не менять",
+    "Skin SSS и Fresnel graph Cycles автоматически не переходят в Standard; сравнить после явного shader binding",
+    "Следующие female/rig/LOD только по отдельному scope; frozen r1 не переписывать"
+  ],
+  "limitations": [
+    "Skin/волосы/core одежда имеют ограниченную исходную детализацию; это первый эталон, не финальный Tarkov-quality",
+    "Переиспользованы документированные CC0 core meshes/textures; наш вклад отдельно указан, это не собственный исходный скульпт всех частей",
+    "Export body subdiv=1, portrait body render subdiv=2; игровой вид требует проверки",
+    "Нет rig/анимации/LOD/сокетов, полного wardrobe/clipping/ground-contact QA",
+    "Tear-film аппроксимация без объёмной рефракции; Unity fallback не проверен",
+    "Официальные Tarkov media не отобразились web tool; визуальное сравнение с ними не заявлено. Сравнение выполнено с ранее одобренным 2D-концептом",
+    "Производительность/1000 игроков/целевой FPS не измерены"
+  ]
+}

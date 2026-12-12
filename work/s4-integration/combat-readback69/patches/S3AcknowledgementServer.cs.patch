@@ -1,0 +1,75 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3AcknowledgementServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3AcknowledgementServer.cs
+@@ -2,6 +2,7 @@
+ using System.Collections.Generic;
+ using System.IO;
+ using System.Linq;
++using System.Threading.Tasks;
+ using DevGame.World.Server;
+ using Newtonsoft.Json.Linq;
+ using UnityEngine;
+@@ -114,6 +115,64 @@
+             }
+             if(newUnownedSession)throw new InvalidDataException("S3_ACK_NEW_SESSION_PUBLICATION_REQUIRES_RECOVERY");
+         }
++        // Только подтверждённый character readback; без lane/realm/entity cache/vehicle reconciliation.
++        // Caller не передаёт State/Version: все значения и новый ACK note выводятся из настоящего store.
++        async Task<S3EventCommitResult> ReadbackS3AcknowledgedCharacters(Guid operation,Guid actor,byte[] binding,WorldTransactionResult prior,IEnumerable<Session> retained)
++        {
++            var retainedSessions=(retained??Array.Empty<Session>()).Where(s=>s!=null).Distinct().ToArray();
++            var entryScope=CaptureS3AcknowledgementScope(retainedSessions.Select(s=>s.Character),retainedSessions);
++            try
++            {
++                if(operation==Guid.Empty||actor==Guid.Empty||binding==null)throw new InvalidDataException("S3_READBACK_OPERATION_SCOPE");
++                prior=prior??await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
++                if(prior==null||prior.ActorCharacterId!=actor||!prior.Result.SequenceEqual(binding)||prior.Characters.Count<1||prior.Characters.Count>WorldTransaction.MaximumCharacters||
++                    prior.Characters.Any(c=>c.Id==Guid.Empty||c.Version<=0)||prior.Characters.Select(c=>c.Id).Distinct().Count()!=prior.Characters.Count||!prior.Characters.Any(c=>c.Id==actor))
++                    throw new InvalidDataException("S3_READBACK_RECEIPT_BINDING");
++                var ids=new HashSet<Guid>(prior.Characters.Select(c=>c.Id));
++                var scope=entryScope.Where(c=>ids.Contains(c.Character)).Concat(CaptureS3AcknowledgementScope(ids,retainedSessions)).GroupBy(c=>c.Session).Select(g=>g.First()).ToArray();
++                var beforeHashes=scope.ToDictionary(c=>c.Session,c=>c.Session.State==null?null:S4DurableWorldFrameCodec.Hash(c.Session.State.Encode()));
++                var result=new S3EventCommitResult{Acknowledged=true,Replayed=true,Operation=operation};var hashes=new Dictionary<Guid,string>();
++                foreach(var minimum in prior.Characters)
++                {
++                    var saved=await store.LoadAsync(worldId,minimum.Id,lifetime.Token);
++                    if(saved==null||saved.Version<minimum.Version||saved.Version<=0)throw new InvalidDataException("S3_READBACK_MISSING_OR_OLDER");
++                    var bytes=saved.State;var state=ExpeditionState.Decode(bytes);if(state.CharacterId!=minimum.Id||state.BodyId==Guid.Empty)throw new InvalidDataException("S3_READBACK_CHARACTER_BODY");
++                    if(S4WorldEnabled&&s3Realm?.Zone!=null)S4ZoneArtifactRules.Bind(state,s3Realm.Zone.LiveSettings);
++                    var canonical=state.Encode();if(state.SourceFormat==ExpeditionState.Format&&!canonical.SequenceEqual(bytes))throw new InvalidDataException("S3_READBACK_PERSISTED_BYTES");
++                    result.Characters.Add(minimum.Id,state);result.Versions.Add(minimum.Id,saved.Version);hashes.Add(minimum.Id,S4DurableWorldFrameCodec.Hash(canonical));
++                }
++                if(S4WorldEnabled&&s3Realm?.Zone!=null)foreach(var state in result.Characters.Values)S4ZoneArtifactRules.Bind(state,s3Realm.Zone.LiveSettings);
++                var targets=sessions.Values.Concat(scope.Select(c=>c.Session)).Where(s=>s!=null&&ids.Contains(s.Character)).Distinct().ToArray();
++                if(scope.Any(c=>c.Session.Character!=c.Character))throw new InvalidDataException("S3_READBACK_SESSION_CHARACTER_CHANGED");
++                var assignments=new List<KeyValuePair<Session,S3AcknowledgedState>>();
++                foreach(var session in targets)
++                {
++                    var next=result.Characters[session.Character];long version=result.Versions[session.Character];string hash=hashes[session.Character];
++                    if(session.State==null||session.State.CharacterId!=session.Character||session.Version<0||session.Version>version)throw new InvalidDataException("S3_READBACK_VERSION_REWIND");
++                    string currentHash=S4DurableWorldFrameCodec.Hash(session.State.Encode());bool alreadyExact=session.Version==version&&session.State.BodyId==next.BodyId&&currentHash==hash;
++                    var original=scope.FirstOrDefault(c=>ReferenceEquals(c.Session,session));
++                    if(!alreadyExact&&(original==null||session.Version!=original.Version||session.State.BodyId!=original.Body||currentHash!=beforeHashes[session]))
++                        throw new InvalidDataException("S3_READBACK_GENERATION_CHANGED");
++                    if(session.Version==version&&!alreadyExact)throw new InvalidDataException("S3_READBACK_SAME_VERSION_STATE_MISMATCH");
++                    var note=session.Acknowledged;
++                    if(note!=null&&(note.Version>version||note.Version==version&&(note.Hash!=hash||note.State.BodyId!=next.BodyId||S4DurableWorldFrameCodec.Hash(note.State.Encode())!=hash)))
++                        throw new InvalidDataException("S3_READBACK_ACK_PROOF_MISMATCH");
++                    bool detector=next.HandsId!=Guid.Empty&&next.HandsId==next.DetectorId&&next.DetectorChargeSeconds>0;
++                    if(S4WorldEnabled&&s3Realm?.Zone!=null)detector=detector&&s3Realm.Zone.Bodies.TryGetValue(next.BodyId,out var body)&&body.DetectorActive;
++                    assignments.Add(new KeyValuePair<Session,S3AcknowledgedState>(session,new S3AcknowledgedState{Operation=operation,State=next,Version=version,Hash=hash,Detector=detector,Replayed=true}));
++                }
++                // Все stored bytes/minimum versions и все online fences уже проверены. Только RAM assignments.
++                result.Online=assignments.Select(p=>p.Key).ToArray();
++                foreach(var pair in assignments)
++                {
++                    var session=pair.Key;var note=pair.Value;session.State=note.State;session.Version=note.Version;session.Acknowledged=note;
++                    session.SimulationDirty=false;session.NextSnapshot=0;session.DetectorChargedAt=session.CapturedAt;session.Detector=note.Detector;
++                }
++                return result;
++            }
++            catch(S3CommittedRecoveryRequired){throw;}
++            catch(Exception error){QuarantineS3Acknowledgement(operation,error);throw new S3CommittedRecoveryRequired(operation,true,error);}
++        }
+         bool IsS3AcknowledgedAcceptance(Session session,ExpeditionState state,long version)
+         {
+             if(s3AcknowledgementQuarantined)throw new S3CommittedRecoveryRequired(session.Acknowledged?.Operation??Guid.Empty,session.Acknowledged?.Replayed??false,new InvalidOperationException("S3_ACK_QUARANTINED"));

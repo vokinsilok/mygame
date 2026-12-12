@@ -1,0 +1,18 @@
+[
+  [
+    "TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v10-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock'",
+    "TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v11-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock-exact-world-view-retry'"
+  ],
+  [
+    "PARTICIPANT_BUSY_ERROR = 'Участник занят другим действием. Повторите позже'",
+    "PARTICIPANT_BUSY_ERROR = 'Участник занят другим действием. Повторите позже'\nWORLD_VIEW_BUSY_ERROR = 'Мир занят. Повторите действие'"
+  ],
+  [
+    "                if full['response'].get('error') != PARTICIPANT_BUSY_ERROR:\n                    raise ValueError('NATIVE_ACTION_FAILED')",
+    "                error = full['response'].get('error')\n                if error != PARTICIPANT_BUSY_ERROR and not (action == 'view' and error == WORLD_VIEW_BUSY_ERROR):\n                    raise ValueError('NATIVE_ACTION_FAILED')\n                if error == WORLD_VIEW_BUSY_ERROR:\n                    self.request_busy_counts['world_view_rejections'] += 1"
+  ],
+  [
+    "for key in ('rejections', 'retry_attempts', 'successful_requests')} | {",
+    "for key in ('rejections', 'retry_attempts', 'successful_requests', 'world_view_rejections')} | {"
+  ]
+]

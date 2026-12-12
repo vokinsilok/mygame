@@ -1,0 +1,48 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationReplica.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationReplica.cs
+@@ -6,6 +6,8 @@
+ using Unity.Collections;
+ using Unity.Netcode;
+ using UnityEngine;
++using UnityEngine.Animations;
++using UnityEngine.Playables;
+ 
+ namespace DevGame.S1
+ {
+@@ -53,8 +55,7 @@
+             foreach(var collider in GetComponentsInChildren<Collider>(true))
+                 if(!(collider is CapsuleCollider)&&!(collider is SphereCollider)&&!(collider is BoxCollider)&&!(collider is MeshCollider mesh&&mesh.convex))throw new InvalidDataException("S4_POPULATION_QUERY_COLLIDER_REQUIRED:"+profile.Key);
+             if(Animation==null||Animation.runtimeAnimatorController==null||Animation.applyRootMotion)throw new InvalidDataException("S4_POPULATION_ANIMATION_REQUIRED:"+profile.Key);
+-            RequireParameter(BehaviourParameter,AnimatorControllerParameterType.Int);RequireParameter(StageParameter,AnimatorControllerParameterType.Int);
+-            RequireParameter(AttackKindParameter,AnimatorControllerParameterType.Int);RequireParameter(HealthParameter,AnimatorControllerParameterType.Float);RequireParameter(CarcassParameter,AnimatorControllerParameterType.Bool);
++            ValidateAnimationParameterContract();
+             if(profile.Attacks.Any(a=>a.Kind==PopulationAttackKind.Shot||a.Kind==PopulationAttackKind.Disorient)&&(AimPivot==null||AimPivot==transform||!AimPivot.IsChildOf(transform)))throw new InvalidDataException("S4_POPULATION_AIM_RIG_REQUIRED:"+profile.Key);
+             if(AimPivot!=null&&(!Finite(AimLocalForward)||!Finite(AimLocalUp)||AimLocalForward.sqrMagnitude<.0001f||AimLocalUp.sqrMagnitude<.0001f||Mathf.Abs(Vector3.Dot(AimLocalForward.normalized,AimLocalUp.normalized))>.99f))throw new InvalidDataException("S4_POPULATION_AIM_BASIS_REQUIRED:"+profile.Key);
+ #if !UNITY_SERVER
+@@ -64,8 +65,24 @@
+                     if(material==null||!material.HasProperty(OpacityProperty))throw new InvalidDataException("S4_POPULATION_MASK_MATERIAL_REQUIRED:"+profile.Key);
+ #endif
+         }
+-        void RequireParameter(string name,AnimatorControllerParameterType kind)
+-        {if(string.IsNullOrEmpty(name)||!Animation.parameters.Any(p=>p.name==name&&p.type==kind))throw new InvalidDataException("S4_POPULATION_ANIMATION_PARAMETER:"+name);}
++        void ValidateAnimationParameterContract()
++        {
++            // Controller metadata is not the runtime playable attached to an Animator prefab asset.
++            // No output/Play/Evaluate/Animator instance: only the same five strict names and types.
++            var graph=PlayableGraph.Create("S4-population-controller-contract");
++            try
++            {
++                var playable=AnimatorControllerPlayable.Create(graph,Animation.runtimeAnimatorController);
++                if(!playable.IsValid())throw new InvalidDataException("S4_POPULATION_ANIMATION_PARAMETER:controller");
++                var parameters=new AnimatorControllerParameter[playable.GetParameterCount()];
++                for(int i=0;i<parameters.Length;i++)parameters[i]=playable.GetParameter(i);
++                RequireParameter(parameters,BehaviourParameter,AnimatorControllerParameterType.Int);RequireParameter(parameters,StageParameter,AnimatorControllerParameterType.Int);
++                RequireParameter(parameters,AttackKindParameter,AnimatorControllerParameterType.Int);RequireParameter(parameters,HealthParameter,AnimatorControllerParameterType.Float);RequireParameter(parameters,CarcassParameter,AnimatorControllerParameterType.Bool);
++            }
++            finally{if(graph.IsValid())graph.Destroy();}
++        }
++        static void RequireParameter(AnimatorControllerParameter[] parameters,string name,AnimatorControllerParameterType kind)
++        {if(string.IsNullOrEmpty(name)||!parameters.Any(p=>p.name==name&&p.type==kind))throw new InvalidDataException("S4_POPULATION_ANIMATION_PARAMETER:"+name);}
+         public void StopPhysics(){foreach(var c in colliders??GetComponentsInChildren<Collider>(true))c.enabled=false;}
+         public void PrepareDecoy(){StopPhysics();}
+         public void PrepareServer(NetworkManager server,ZonePopulationProjection frame,PopulationAgent source)

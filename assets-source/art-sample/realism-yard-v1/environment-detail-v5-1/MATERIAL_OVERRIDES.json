@@ -1,0 +1,42 @@
+{
+  "materials": [
+    {
+      "materialName": "Yard_GravelWet",
+      "shader": "DevGame/RealismSample/GroundDetailV5",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/environment-detail-v5-1/textures/Ground_PhotoGravel_BaseColor_2048.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Ground_CompactedGrayGravel_Normal.png",
+        "Roughness": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Ground_CompactedGrayGravel_Roughness.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Ground_CompactedGrayGravel_MetallicSmoothness.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Ground_CompactedGrayGravel_AO.png"
+      },
+      "normalStrength": 0.7,
+      "tileMeters": 2.25,
+      "textureScale": [
+        1,
+        1
+      ],
+      "macroTexture": "assets-source/art-sample/realism-yard-v1/environment-detail-v5-1/textures/Ground_MacroColor_512.png",
+      "macroMaskTexture": "assets-source/art-sample/realism-yard-v1/environment-detail-v5-1/textures/Ground_CompactionWetness_512.png",
+      "macroMean": [
+        0.19966339091805932,
+        0.19291743078083814,
+        0.18616455557696163
+      ]
+    }
+  ],
+  "wall": {
+    "materialName": "Building_WeatheredPlaster",
+    "shader": "DevGame/RealismSample/WallWeatheringV5",
+    "additionalMaps": {
+      "_WeatheringColor": "assets-source/art-sample/realism-yard-v1/environment-detail-v5/textures/Wall_PhotoWeatheringColor_1024.png",
+      "_WeatheringMask": "assets-source/art-sample/realism-yard-v1/environment-detail-v5/textures/Wall_SourceAwareWeatheringMask_1024.png"
+    },
+    "weatheringMean": [
+      0.22042315462359477,
+      0.21492403604781404,
+      0.20746834291888688
+    ],
+    "retainExistingCleanWornPBR": true
+  }
+}

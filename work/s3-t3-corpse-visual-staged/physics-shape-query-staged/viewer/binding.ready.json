@@ -1,0 +1,80 @@
+{
+  "purpose": "devgame-s3-no-fire-shape-viewers-v1",
+  "execution_ready": true,
+  "root_review_and_execution_authorized": true,
+  "viewer_sha256": "016d38f03630e17ab4590d83f68082040c9750bd352ed3badb1558b44d875989",
+  "run": "t3-visual-corpse-s3b-r1",
+  "run_id": "4ecfdf74f82b4ea8aef81413cc001ef4",
+  "server_id": "627b1fae-7420-4177-9128-3ad5e7bab657",
+  "query_id": "46287c19-b13a-4416-a21e-24ae7bc3db66",
+  "client": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FrozenBuilds/Mac33/DevGameS1.app/Contents/MacOS/DevGameS3",
+  "source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json",
+    "sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14"
+  },
+  "client_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+    "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+  },
+  "compile_witness": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/compile-witness.json",
+    "sha256": "e1a2fa38aa8f24370995a917df40553896c990a31f7109ecd743fce21d316e1c"
+  },
+  "server_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-shape-query-staged/linux20-build/server-bundle.json",
+    "sha256": "267a4189f963397ae91afd2572d7554d16b41bae5d75691d9f517fff1de7ea4b"
+  },
+  "observer_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-shape-query-staged/manifest.json",
+    "sha256": "d5417ca4d7f539dc232c4eb382c3e520c6e3788c60a0c197de197d3d6d34e95d"
+  },
+  "controller_plan": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-shape-query-staged/controller-no-fire-ready.json",
+    "sha256": "8a09d3dc75ffdf37973c950dba11748f9d9a46cf16742cf538245f771ae022df"
+  },
+  "runtime": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-visual-corpse-s3b-r1/runtime-20261102-061852-2898a1aa-2.json",
+    "sha256": "8a9a90bd74e66ea23a9f875743d71e1209f52c1192f8877c1d2dfe0e1b408a32"
+  },
+  "preflight": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-shape-query-staged/before-no-fire-viewers-shape20.json",
+    "sha256": "8b3c14a6d522a2a03f1ee58c9370cfd365c64d7435bbce03fb57456ff894de1f"
+  },
+  "checkpoints": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-visual-corpse-s3b-r1/evidence/949dd73b-82e1-4536-8f5b-67bdc719d6fd-inspect-after-physics-second-miss-shooter2.json",
+      "sha256": "7f2abe3e3e66f17c25bc0bf738b69b2cdf7880fb7b23391edf06cefd9502842a"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-visual-corpse-s3b-r1/evidence/7665a210-3c36-4140-ad6e-be016e198541-inspect-after-physics-second-miss-victim3.json",
+      "sha256": "309b0dc0d7b126b0e66a3f5202f093678256c63e4019f9580977e8304a8ec3ac"
+    }
+  ],
+  "routes": {
+    "2": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-shape-query-staged/viewer/actor2-readonly.json",
+      "sha256": "51d3cc9ac76fa9e6d2b0e65eb00ccd6bb89189d1a70d5a6d859637f3920a3a4b"
+    },
+    "3": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-shape-query-staged/viewer/actor3-readonly.json",
+      "sha256": "bb87380943b93f9554973029cd62b7d99b9763046e9e74a7bcc0c4715d3cddaa"
+    }
+  },
+  "source_inputs": {
+    "tools/s3/economic-route.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/economic-route.py",
+      "sha256": "0d1935982f31da8feedc51db1a57b9676012b7778f57274f9ca2ed7a0956ff0b"
+    },
+    "tools/s3/gameplay-probe.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/gameplay-probe.py",
+      "sha256": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd"
+    },
+    "tools/s3/isolated-world.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/isolated-world.py",
+      "sha256": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3"
+    }
+  },
+  "new_fire_intents": 0,
+  "canonical_default_or_perf_image": false,
+  "required_root_step": "Create new ready binding only after source review and freshness confirmation; do not overwrite this pending file."
+}

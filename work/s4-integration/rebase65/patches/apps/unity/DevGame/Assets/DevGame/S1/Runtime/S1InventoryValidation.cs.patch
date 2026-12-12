@@ -1,0 +1,33 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs
+@@ -24,13 +24,15 @@
+                 if(string.IsNullOrEmpty(item.Origin)||item.Origin.Length>64)throw new InvalidDataException("S1_ITEM_ORIGIN");
+                 try {if(originUtf8.GetByteCount(item.Origin)>64)throw new InvalidDataException("S1_ITEM_ORIGIN");}
+                 catch(EncoderFallbackException error){throw new InvalidDataException("S1_ITEM_ORIGIN",error);}
+-                float capacity=item.Template==S1ItemTemplate.Battery?S1InventoryCatalog.BatteryCapacitySeconds:item.Template==S1ItemTemplate.Artifact?S1InventoryCatalog.ArtifactCapacitySeconds:0;
++                float capacity=item.Template==S4ZoneItems.EmissionProtection||item.Template==S4ZoneItems.PsiProtection?180:item.Template==S1ItemTemplate.Battery?S1InventoryCatalog.BatteryCapacitySeconds:item.Template==S1ItemTemplate.Artifact?S1InventoryCatalog.ArtifactCapacitySeconds:0;
+                 if(!Finite(item.ChargeSeconds)||item.ChargeSeconds<0||item.ChargeSeconds>capacity)throw new InvalidDataException("S1_ITEM_CHARGE");
+                 if(item.Slot!=S1ItemSlot.Storage&&item.Slot!=S1ItemSlot.Attachment&&item.Slot!=S1ItemSlot.Chamber&&!slots.Add(item.Slot))throw new InvalidDataException("S1_SLOT_OCCUPIED");
+             }
+             foreach(var item in items)
+             {
+-                if(item.Slot==S1ItemSlot.Chamber)
++                if(S4ZoneItems.ActiveSlot(item.Slot))
++                {if(item.Template!=S1ItemTemplate.Artifact||!ids.TryGetValue(item.ParentId,out var beltParent)||beltParent.Template!=S4ZoneItems.Belt)throw new InvalidDataException("S4_ARTIFACT_BELT_PARENT");}
++                else if(item.Slot==S1ItemSlot.Chamber)
+                 {if(!ids.TryGetValue(item.ParentId,out var chamberParent)||chamberParent.Template!=S1ItemTemplate.M700||item.Template!=S1ItemTemplate.Ammo308)throw new InvalidDataException("S3_CHAMBER_PARENT");}
+                 else if(item.Slot==S1ItemSlot.Attachment)
+                 {
+@@ -62,9 +64,10 @@
+             =>child==S1ItemTemplate.M700FixedMagazine&&parent==S1ItemTemplate.M700||child==S1ItemTemplate.Ammo308&&parent==S1ItemTemplate.M700FixedMagazine||child==S1ItemTemplate.Magazine&&parent==S1ItemTemplate.Rifle||child==S1ItemTemplate.Ammo&&parent==S1ItemTemplate.Magazine||child==S1ItemTemplate.Battery&&(parent==S1ItemTemplate.Detector||parent==S1ItemTemplate.Radio)||child==S1ItemTemplate.Artifact&&parent==S1ItemTemplate.ArtifactCase;
+         private static bool SlotAllowed(S1ItemTemplate type,S1ItemSlot slot)
+         {
+-            if(type==S1ItemTemplate.Battery||type==S1ItemTemplate.Artifact||type==S1ItemTemplate.M700FixedMagazine)return false;
++            if(type==S1ItemTemplate.Battery||type==S1ItemTemplate.M700FixedMagazine)return false;
++            if(type==S1ItemTemplate.Artifact)return slot==S1ItemSlot.Storage;
+             if(slot==S1ItemSlot.Storage||slot==S1ItemSlot.Hands)return true;
+-            return type==S1ItemTemplate.ArmorVest&&slot==S1ItemSlot.Armor||type==S1ItemTemplate.Helmet&&slot==S1ItemSlot.Headgear||S3WeaponCatalog.IsFirearm(type)&&slot==S1ItemSlot.Weapon||type==S1ItemTemplate.Torso&&slot==S1ItemSlot.Torso||type==S1ItemTemplate.Pants&&slot==S1ItemSlot.Pants||type==S1ItemTemplate.Boots&&slot==S1ItemSlot.Boots||type==S1ItemTemplate.Backpack&&slot==S1ItemSlot.Backpack||type==S1ItemTemplate.Knife&&slot==S1ItemSlot.Sheath||type==S1ItemTemplate.ArtifactCase&&slot==S1ItemSlot.CaseMount;
++            return type==S4ZoneItems.Belt&&slot==S4ZoneItems.BeltSlot||type==S4ZoneItems.EmissionProtection&&slot==S1ItemSlot.Armor||type==S4ZoneItems.PsiProtection&&slot==S1ItemSlot.Headgear||type==S1ItemTemplate.ArmorVest&&slot==S1ItemSlot.Armor||type==S1ItemTemplate.Helmet&&slot==S1ItemSlot.Headgear||S3WeaponCatalog.IsFirearm(type)&&slot==S1ItemSlot.Weapon||type==S1ItemTemplate.Torso&&slot==S1ItemSlot.Torso||type==S1ItemTemplate.Pants&&slot==S1ItemSlot.Pants||type==S1ItemTemplate.Boots&&slot==S1ItemSlot.Boots||type==S1ItemTemplate.Backpack&&slot==S1ItemSlot.Backpack||type==S1ItemTemplate.Knife&&slot==S1ItemSlot.Sheath||type==S1ItemTemplate.ArtifactCase&&slot==S1ItemSlot.CaseMount;
+         }
+     }
+ }

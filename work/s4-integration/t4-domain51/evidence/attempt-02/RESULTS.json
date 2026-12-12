@@ -1,0 +1,250 @@
+{
+  "schema": "devgame-t4-domain51-results-v1",
+  "synthetic": true,
+  "existingSaveRead": false,
+  "resourceSignature": "e1af3b9ed972ae14c8358e08a827d1aa59d04e863d109aa9919d5cbc1cede2c0",
+  "manifestSha256": "a9c17faf057db826f3fb40bd29a9b1e419fee16c177999e3b6aa24d634e141ab",
+  "scenarios": [
+    {
+      "id": "R01",
+      "name": "actual51 measured manifest binding + deterministic source/item UIDs",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "R02",
+      "name": "partial stock preserves remaining UID; one refill per working period",
+      "status": "PASS",
+      "assertions": 5
+    },
+    {
+      "id": "R03",
+      "name": "large working-clock jump gives one bounded refill, no backlog batches",
+      "status": "PASS",
+      "assertions": 2
+    },
+    {
+      "id": "R04",
+      "name": "two actors same revision/UID: one winner, stale/replay no second credit",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "R05",
+      "name": "weight and 64-item refusal preserve stock/actor",
+      "status": "PASS",
+      "assertions": 5
+    },
+    {
+      "id": "R06",
+      "name": "content/clock mismatch rejected; JSON residual quantities preserved",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "V01",
+      "name": "factory complete exact slots and installed custody UIDs",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "V02",
+      "name": "personal/group leader/rank/character rights do not bleed",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "V03",
+      "name": "driver/engine needs exact operational installed nodes",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "V04",
+      "name": "garage blocked by combat and live passengers",
+      "status": "PASS",
+      "assertions": 5
+    },
+    {
+      "id": "V05",
+      "name": "garage issue uses current reservation; preserves same vehicle/parts",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "V06",
+      "name": "repair quote matches charged completion; no new installed UID",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "V07",
+      "name": "work stale part/body/continuity and engine field service refuse",
+      "status": "FAIL",
+      "assertions": 0,
+      "error": "System.InvalidOperationException: S4_VEHICLE_RESOURCES: Не хватает свободных материалов\n   at DevGame.S1.S4VehicleRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 281\n   at DevGame.S1.S4VehicleRules.RequireMaterials(ExpeditionState actor, MaterialCost cost, S4VehicleContext context) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs:line 192\n   at DevGame.S1.S4VehicleRules.ValidateWork(S4VehicleState state, S3SocietyState society, ExpeditionState actor, S4Vehicle vehicle, S4VehicleWork work, S4VehicleContext context, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs:line 81\n   at DevGame.S1.S4VehicleRules.BeginWork(S4VehicleState state, S3SocietyState society, ExpeditionState actor, S4Vehicle vehicle, Guid operation, S4VehicleCommand command, S4VehicleContext context, S4VehicleSettings settings, S4VehicleReceipt result) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs:line 44\n   at DevGame.S1.S4VehicleRules.ApplyIntent(S4VehicleState state, S3SocietyState society, IDictionary`2 characters, Guid operation, S4VehicleCommand command, S4VehicleContext context, S4VehicleSettings settings, S3SocietySettings societySettings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 74\n   at Program.VF.Act(S4VehicleCommand command, S4VehicleContext c, Guid operation) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 52\n   at Program.<>c.<VehicleCases>b__23_6() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 64\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 27"
+    },
+    {
+      "id": "V08",
+      "name": "operation replay/fingerprint conflict and restart ownership/custody",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "T01",
+      "name": "admin/attack permissions, declaration replay and private progress",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "T02",
+      "name": "25min live preparation; restart JSON suspends without offline timer drain",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "T03",
+      "name": "living/connected/foot participants alone earn progress and timer",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "T04",
+      "name": "membership boundary changes side without rewriting earlier contribution",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "T05",
+      "name": "running owner override refused; capture owns territory and survives JSON",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "J01",
+      "name": "explicit territory/settings window arrays roundtrip once without overlap",
+      "status": "PASS",
+      "assertions": 2
+    },
+    {
+      "id": "J02",
+      "name": "missing territory/settings Windows fields keep legacy default compatibility",
+      "status": "PASS",
+      "assertions": 2
+    }
+  ],
+  "rejections": [
+    {
+      "scenario": "R04",
+      "message": "stale revision",
+      "expected": "Запас изменился. Обновите окно",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "Запас изменился. Обновите окно"
+    },
+    {
+      "scenario": "R04",
+      "message": "replay same UID",
+      "expected": "Предмет уже забрали",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "Предмет уже забрали"
+    },
+    {
+      "scenario": "R05",
+      "message": "weight",
+      "expected": "Превышен допустимый вес",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "Превышен допустимый вес"
+    },
+    {
+      "scenario": "R05",
+      "message": "capacity",
+      "expected": "S1_ITEM_COUNT",
+      "actualType": "InvalidDataException",
+      "actualMessage": "S1_ITEM_COUNT"
+    },
+    {
+      "scenario": "R06",
+      "message": "clock regression",
+      "expected": "S4_RESOURCE_CLOCK_REGRESSION",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_RESOURCE_CLOCK_REGRESSION"
+    },
+    {
+      "scenario": "R06",
+      "message": "content migration",
+      "expected": "S4_RESOURCE_STATE_OR_CONTENT_MIGRATION_REQUIRED",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_RESOURCE_STATE_OR_CONTENT_MIGRATION_REQUIRED"
+    },
+    {
+      "scenario": "V01",
+      "message": "incomplete initial parts",
+      "expected": "S4_VEHICLE_REGISTER:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_REGISTER: Нужен полный набор пригодных узлов модели"
+    },
+    {
+      "scenario": "V01",
+      "message": "part/item duplicate UID",
+      "expected": "S4_VEHICLE_GLOBAL_UID:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_GLOBAL_UID: Повтор UID в мировом владении"
+    },
+    {
+      "scenario": "V03",
+      "message": "missing installed engine",
+      "expected": "S4_VEHICLE_NODES:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_NODES: Отсутствует/разрушен обязательный узел или расходник"
+    },
+    {
+      "scenario": "V04",
+      "message": "combat",
+      "expected": "S4_VEHICLE_COMBAT:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_COMBAT: Гаражная сдача запрещена в боевой период"
+    },
+    {
+      "scenario": "V04",
+      "message": "passenger",
+      "expected": "S4_VEHICLE_GARAGE:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_GARAGE: В гараж сдаётся свободный исправный транспорт"
+    },
+    {
+      "scenario": "V05",
+      "message": "wrong operation reservation",
+      "expected": "S4_VEHICLE_RESERVATION:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_RESERVATION: Не подтверждено свободное место под этот UID/OperationId"
+    },
+    {
+      "scenario": "V08",
+      "message": "operation intent changed",
+      "expected": "S4_VEHICLE_REPLAY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_REPLAY: OperationId принадлежит другому намерению"
+    },
+    {
+      "scenario": "T01",
+      "message": "nonadmin owner edit",
+      "expected": "S4_TERRITORY_ADMIN_ONLY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_TERRITORY_ADMIN_ONLY: Требуется серверное административное право"
+    },
+    {
+      "scenario": "T05",
+      "message": "owner during running battle",
+      "expected": "S4_TERRITORY_OWNER_BUSY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_TERRITORY_OWNER_BUSY: Во время начатого боя владелец меняется только результатом боя"
+    }
+  ],
+  "assertions": 71,
+  "notVerified": [
+    "Unity physics/nav/actual observations",
+    "server quote-token confirmation/admission/deadline wrapper",
+    "durable WorldTransaction/DB atomicity/crash recovery",
+    "real gameplay/native multi-client/visual art"
+  ]
+}

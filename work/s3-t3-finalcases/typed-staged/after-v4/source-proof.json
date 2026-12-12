@@ -1,0 +1,17 @@
+{
+  "source": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs",
+  "sha256": "a8a9146f9d34b5766edf6789e552ac363fde7b039d20061587a4b78b1a2120df",
+  "lines": {
+    "79": "var page=await store.ReadEntitiesPageByKindAsync(worldId,new[]{\"harvest\",\"npc-stock\",\"corpse\"},entityCursor,128,lifetime.Token);if(page.Count==0)break;",
+    "80": "foreach(var record in page){if(record.Kind==\"harvest\"||record.Kind==\"npc-stock\")stockAnchors[record.EntityId]=Time.realtimeSinceStartupAsDouble;if(record.Kind==\"corpse\"&&!record.Tombstone){var body=S2Corpse.Decode(record.Payload);if(body.Id!=record.EntityId)throw new InvalidOperationException(\"S2_CORPSE_ID\");corpses.Add(record.EntityId,record);}entityCursor=record.EntityId;}",
+    "174": "int capacity=record.Kind==\"npc-stock\"?S2StockRules.NpcTarget:S2StockRules.HarvestCapacity;var stock=ReadStock(id,record,capacity);",
+    "175": "pending.Add(new EntityWrite(id,record.Kind,record.Version,2,StockPayload(stock.Count,stock.Elapsed)));ids.Add(id);",
+    "180": "var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,actor.Character,Guid.NewGuid(),new[]{new CharacterWrite(actor.Character,actor.Version,ExpeditionState.Format,after.Encode())},pending,Encoding.UTF8.GetBytes(\"S2_STOCK_CLOCK_SAVED\")),lifetime.Token);"
+  },
+  "allowed_stock_kinds": [
+    "harvest",
+    "npc-stock"
+  ],
+  "corpse_allowed": false,
+  "product_or_guards_other_than_correct_kind_changed": false
+}

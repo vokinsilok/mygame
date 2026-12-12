@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-09",
+  "status": "bounded-plan-only-stop-before-patch",
+  "patch_created": false,
+  "active_edits": false,
+  "required_file_count": 7,
+  "stop_limit": 6,
+  "input_sources": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+      "effective_baseline": "work/s5-completion/ammo-state/proposed/S1Inventory.cs",
+      "sha256": "ff2a09caad068616aaf6df866157bcf69b17f9529d3a62cba957bb07c447ec1f",
+      "role": "required-edit"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs",
+      "sha256": "579f3c7e7152ae5f7fbdab0e0458b5958d930ba210bc97725e03a819f2bfdf98",
+      "role": "required-edit"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "sha256": "4a46cac3c4e889cdd30f94f619a9172f782eb22c775a1fa92d629831fa86146c",
+      "role": "required-edit"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs",
+      "sha256": "4f22d51844e84486f0c08eb0e35ae4e4ccc6d985425304ce13277a581af8057f",
+      "role": "required-edit"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "sha256": "285ad13961615be2237af9b750122b4a3fa437c4c418a6832024d6dba0b808ad",
+      "role": "required-edit"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs",
+      "sha256": "685519b6a3fbffe13e2a5755dc25fae6497c41a6c23b2bd974fcb446d20ae89f",
+      "role": "required-edit"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "sha256": "1e06e41d86d8211ab39c0c58ba815b23a2ab0be21b275f90aa70195be2b5c953",
+      "role": "required-edit"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs",
+      "sha256": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+      "role": "reuse-or-conditional"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "sha256": "8a31cc279485730d0ea96ed9d30f19c9ea52e0f3bb21644368c6ddd4ea6e1d58",
+      "role": "reuse-or-conditional"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs",
+      "sha256": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+      "role": "reuse-or-conditional"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+      "sha256": "97f021128b7ec0d4df68d3c2ba0d380a52e5560ead653ad13a2f16badf5b7f0d",
+      "role": "reuse-or-conditional"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "sha256": "8792b16dd94e8b2b6d587c19f4c34e5a9c281833dc759055a02edf637e158036",
+      "role": "reuse-or-conditional"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "effective_baseline": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "sha256": "1807ddb731b80a3729c1cb49175ca73b514f1baabe9cf88e3a32666a26b612c1",
+      "role": "reuse-or-conditional"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "migration-design.json",
+      "sha256": "3dcfb6c55ec3ca86033c3d8bd01a09cc08a54259cb0edabb290701d20dd6b425"
+    }
+  ],
+  "input_base": "WG-01 proposed copy, не активный S1Inventory.cs",
+  "reason": "Безопасный вариант с явной durable миграцией, сохранением входящего corpse ReceiveTree и согласованным активным UI требует минимум 7 source files; заданный предел — 6."
+}

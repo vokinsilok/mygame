@@ -1,0 +1,80 @@
+{
+  "id": "MESHY-MEDKIT-MAC-R3-HANDOFF-v1",
+  "dateMoscow": "2026-11-01",
+  "status": "C#compilation+реальныйUnityimport+macOSbuildexit0; nativeMedkitнепроверен",
+  "scope": "По дополнительному поручению root выполнена запись/Unitybatch только в PreviewProject и отдельный MacMeshy-r3. Active Unity, CURRENT, frozenR2app, сервер/сохранения не изменялись этим исполнителем. НовыеREADYпослемедкита не импортируются; batchfreeze.",
+  "build": "work/meshy-integration/Builds/MacMeshy-r3/DevGameS3.app",
+  "entrypoint": "work/meshy-integration/Builds/MacMeshy-r3/DevGameS3.app/Contents/MacOS/DevGameS3",
+  "fullManifest": "work/meshy-integration/Builds/MacMeshy-r3/BUILD_HASHES.json",
+  "buildSummary": {
+    "r3Files": 312,
+    "r3Bytes": 2394697772,
+    "r3BuildManifestSHA256": "0204bcb4a9d74fba6ffab3dac71c6bd67ad71f8414c77bc480c218efbfe1de24",
+    "r3ExecutableSHA256": "01136f7b0e9b8c42be7012faa79e74c16c63f728fbc9c1b048964f6875d50b7e",
+    "r2FullFilesCompared": 312,
+    "r2Mismatches": [],
+    "derivativeSceneMetaUnchanged": true,
+    "sourceSceneSHA256": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "r3ActualInputManifestSHA256": "e87e162f1b9a5ee5daced9ce08cbbdef673140401ef9479193595e3b67369cd6",
+    "futureManifestSHA256": "d83a62082b0aa0f8294d857c9fcec6a11c96ee39a4acbf8f784af61143bc70be",
+    "r3InGameVerified": false
+  },
+  "pipeline": "Unity6000.3.27f1 -batchmode -quit, без-nographics; S3MeshyMedkitHeldBuilder.PrepareAndBuildR3: финальный Prepare→финальный S3MeshyPoseFit(-90/IK/recoilcarrier)→Medkithelper→SCENE_CONTRACT→BuildMac. MESHY_REBUILD_DERIVATIVE=1 сохраняет authorScene и существующий derivative.meta; не удаляет сцену/meta.",
+  "log": "work/meshy-integration/medkit-staged/UNITY-R3-IMPORT-BUILD.log",
+  "changes": [
+    "Импорт Medkit_StaticLODs.fbx с настоящими PBRкартами и точным Medkit_M0; 8000/2500/800tri, FBXroot conversion100 сохранён под GeometryPose. Фактический heldLOD0 размер22.0×16.46×10.95см.",
+    "Clone прежнего presentation.Medkit→medical_pouch-v1/Generated/Prefabs/HeldMedkitGameplay.prefab. Старый ItemRootMedkit(.09,-.19,.42), обе LeftArm_LOD0/RightArm_LOD0 и S2UsePresentation.PoseTreat сохранены. Новая закрытая сумка под прежним ItemRoot, старый renderer выключен. Existing actiontimers/usephase не менялись.",
+    "В S3_Meshy один HeldPrefabOverrides.TemplateMedkit. Прежний presentation.Medkit и другие overrides сохранены; Saline/Sedative/Splint/Painkiller/Antiseptic/Enterosorbent/Antibiotic новую сумку не получили.",
+    "Настоящая512Medkiticon снята из3D, вручную просмотрена и записана в Resources/DevGameItems/Medkit.png с сохранением прежнейmeta. В кадре сумка целиком; projectedbounds453×384px.",
+    "AK и crate пересобраны прежним финальным R2путём: PoseFit -90/IK/единыйcarrier сохранены; FP_EDITOR_POSE просмотрен. Исходные авторские сцены/сокеты/физика не правились."
+  ],
+  "actualEvidence": {
+    "UNITY_IMPORT_INPUT-r3.json": {
+      "path": "work/meshy-integration/PreviewProject/MeshyPreviewEvidence/UNITY_IMPORT_INPUT-r3.json",
+      "sha256": "e87e162f1b9a5ee5daced9ce08cbbdef673140401ef9479193595e3b67369cd6"
+    },
+    "UNITY_IMPORT_RESULT-r3.json": {
+      "path": "work/meshy-integration/PreviewProject/MeshyPreviewEvidence/UNITY_IMPORT_RESULT-r3.json",
+      "sha256": "51d35d86a2708c1dc6fb207e11de009946484b75ee678a5d35e1698a6b8a67eb"
+    },
+    "MEDKIT_HELD_RESULT-r3.json": {
+      "path": "work/meshy-integration/PreviewProject/MeshyPreviewEvidence/MEDKIT_HELD_RESULT-r3.json",
+      "sha256": "608d3c6529cd6f753cc58c5c9115db9c3e5beda35a3f79610f7c6134a3e418b3"
+    },
+    "SCENE_CONTRACT-r3.json": {
+      "path": "work/meshy-integration/PreviewProject/MeshyPreviewEvidence/SCENE_CONTRACT-r3.json",
+      "sha256": "7e334c52bf2751c7c2b810fb2138143f3e97f5f6b5a74e9c8888aaea18052d32"
+    },
+    "MAC_BUILD-r3.json": {
+      "path": "work/meshy-integration/PreviewProject/MeshyPreviewEvidence/MAC_BUILD-r3.json",
+      "sha256": "660baca0674ea957cd3e4a6f6891a18aafeb268a2e12db7076006c29202d12e2"
+    }
+  },
+  "contract": {
+    "passed": true,
+    "colliders": [
+      340,
+      340
+    ],
+    "anchorsUnchanged": true,
+    "playerPrefabUnchanged": true,
+    "networkObjectsUnchanged": true,
+    "m700Unchanged": true,
+    "authorSceneUnchanged": true
+  },
+  "preservedR2": "R2app все312файлов повторно сверены по прежнемуBUILD_HASHES:0расхождений. Scene/meta/manifest/финальныйbuilder/FPpose доступны в frozen-r2-inputs/. MAC_BUILD-r2.json, SCENE_CONTRACT-r2.json, UNITY_IMPORT_RESULT-r2.json и прежнийnativeevidence сохраняются.",
+  "knownReportLoss": "Один промежуточный UNITY_IMPORT_RESULT-r2-prePose.json был ошибочно перезаписан первымr3Prepare из-за унаследованного evidencePath. Отдельной копии прежнего нет; не восстановлен и не выдан за original. Новыйreport перемещён в UNITY_IMPORT_RESULT-r3.json. Эта потеря не затрагивает frozenR2app/nativePNG/fullhashes/сохранившиесяbuild+contractreports.",
+  "manifestNow": "Фактический inputSHA для уже выполненногоPrepare сохранён в UNITY_IMPORT_INPUT-r3.json. Текущий будущий UNITY_IMPORT.json теперь evidencePath=-r3 и heldOverridePrefab=.../HeldMedkitGameplay.prefab; егоSHA отличается из-за этих двух routingполей, содержимоеruntimeprefabs/app не менялось.",
+  "cleanup": "После полного завершенияEditor удалена только случайная копиянеиспользуемых textures/original/bin из новогоmedical_pouchasset; авторскийraw/stagingoriginal и4нужныеPNG сохранены. Это не меняет app.",
+  "limitations": [
+    "NativeMedkit/usephase/inventory/motion/camera-fit ещё не проверены; inGameVerified=false, ownerAccepted=false. Root/main выполняет игровойпросмотрr3.",
+    "Новая сумка закрытая; opening/retrieving-анимации нет. Сохраняется прежнийTreat motion, а не новыеproceduralactions.",
+    "РукиMedkit остались прежними условнымиstaticOBJ, не S3skin. Для замены нужен отдельныйfit новыхрук с сохранением независимогоleft/right usemotion.",
+    "На реально просмотреннойMedkiticon видны выраженные треугольныефасетки/щели послеdecimation513810→8000; художественнуюготовность икачествоLOD не заявляю.",
+    "Историческийr2prePosereport утрачен, как описано выше; не генерировать его заново какoriginal.",
+    "Внешняя публикация/платежи/новыеgameplaytypes не выполнялись."
+  ],
+  "processesAfter": "Unity/Blender/nativeDevGameпроцессов после завершения по ps не обнаружено; дополнительных автоматизаций/тестов/сервисов не запускалось.",
+  "helper": "S3MeshyMedkitHeldBuilder.cs установлен только в копии S1/Editor. READ_ONLY_BEFORE_SHA256.json относится к начальномуstagedшагу; дальнейшиеизмененияcopyproject явно порученыroot.",
+  "next": "Передать root r3app/fullmanifest/actualreports. Не импортировать boots/другиеREADY; последующиесемейства — отдельныйпакетпослеT3."
+}

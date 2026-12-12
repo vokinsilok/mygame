@@ -1,0 +1,170 @@
+--- a/work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py
++++ b/work/s3-t3-load/capture-clock-v10-staged/load-clients-capture-clock-v10.py
+@@ -31,7 +31,8 @@
+ native = module('s3_load_native', ROOT / 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v10-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock'
++HOST_CLOCK_MAX_SKEW_SECONDS = 5  # Прежний порог wall/monotonic audit collectors.
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment'
+ PARTICIPANT_BUSY_ERROR = 'Участник занят другим действием. Повторите позже'
+ REQUEST_ATTEMPT_LIMIT = 4
+ REQUEST_RETRY_DELAY_SECONDS = .25
+@@ -144,6 +145,11 @@
+         self.client = native.NativeClient(args, values, self.directory, credential, row['account_id'])
+         self.sequence, self.owner, self.latest, self.latest_full, self.last_step = -1, '', None, None, None
+         self.history = deque(maxlen=128)
++        self.clock_wall_anchor, self.clock_mono_anchor = time.time(), time.monotonic()
++        self.clock_last_mono = self.clock_mono_anchor
++        self.host_clock_skew_max_seconds = 0
++        self.network_clock_backsteps = self.network_clock_backstep_max_seconds = 0
++        self.network_clock_backstep_first = self.network_clock_backstep_last = None
+         self.last_activity = None
+         self.steps = deque(maxlen=8)
+         self.counts = Counter()
+@@ -190,16 +196,29 @@
+             return None
+         return self.ingest(native.read_private(path))
+ 
++    def host_clock_sample(self):
++        wall, mono = time.time(), time.monotonic()
++        if (not metrics.finite(wall) or not metrics.finite(mono)
++                or mono < self.clock_mono_anchor or mono < self.clock_last_mono):
++            raise ValueError('HOST_CAPTURE_CLOCK_INVALID')
++        skew = abs((wall - self.clock_wall_anchor) - (mono - self.clock_mono_anchor))
++        self.host_clock_skew_max_seconds = max(self.host_clock_skew_max_seconds, skew)
++        if skew > HOST_CLOCK_MAX_SKEW_SECONDS:
++            raise ValueError('HOST_WALL_MONOTONIC_DIVERGENCE')
++        self.clock_last_mono = mono
++        return wall, mono
++
+     def ingest(self, row):
++        # Actual status/step: NGO clock — диагностика, прогресс измеряет host receipt time.
++        wall, receipt_mono = self.host_clock_sample()
+-        # Единственный путь валидированных actual status/step в монотонную историю.
+         if (row.get('purpose') != PURPOSE or row.get('run_id') != self.values['run_id']
+                 or row.get('server_id') != self.values['server'] or row.get('version') != native.PROFILE
+                 or row.get('protocol') != 204 or not metrics.finite(row.get('unix_seconds'))
++                or not -.5 <= wall - row['unix_seconds'] <= self.args.status_interval + 3):
+-                or not -.5 <= time.time() - row['unix_seconds'] <= self.args.status_interval + 3):
+             raise ValueError('NATIVE_STATUS_IDENTITY_OR_FRESHNESS')
+         if row.get('failure'):
+             raise ValueError('NATIVE_PROBE_FAILED')
++        # Старый periodic status не заменяет более свежее состояние/прогресс команды.
+-        # Полный/compact step может быть свежее periodic status: не откатить уже наблюдённый Sleep/Wake/owner.
+         if self.latest and row['unix_seconds'] < self.latest['unix_seconds']:
+             return self.latest
+         if self.owner and row.get('owner_public_id') != self.owner:
+@@ -213,28 +232,51 @@
+             if not 0 <= fatigue <= 100:
+                 raise ValueError('REST_FATIGUE_INVALID')
+         inp, position = row.get('network_input', {}), row.get('current_position', {})
++        server_clock = number(inp.get('server_time'), 'NATIVE_SERVER_CLOCK_INVALID')
++        if server_clock < 0:
++            raise ValueError('NATIVE_SERVER_CLOCK_INVALID')
++        current = (row['unix_seconds'], number(inp.get('accepted')), server_clock,
++                   number(position.get('x')), number(position.get('z')), number(row.get('frame')), receipt_mono)
++        if self.latest:
++            previous = self.latest
++            old_accepted = number(previous['network_input'].get('accepted'))
++            old_frame = number(previous.get('frame'))
++            if current[1] < old_accepted or current[5] < old_frame:
++                raise ValueError('NATIVE_COUNTER_REGRESSION')
++            old_clock = number(previous['network_input'].get('server_time'))
++            if current[2] < old_clock:
++                step = old_clock - current[2]
++                proof = {'before_unix': previous['unix_seconds'], 'after_unix': current[0],
++                         'before_accepted': old_accepted, 'after_accepted': current[1],
++                         'before_frame': old_frame, 'after_frame': current[5],
++                         'before_server_time': old_clock, 'after_server_time': current[2],
++                         'backstep_seconds': step, 'receipt_monotonic': receipt_mono}
++                self.network_clock_backsteps += 1
++                self.network_clock_backstep_max_seconds = max(self.network_clock_backstep_max_seconds, step)
++                if self.network_clock_backstep_first is None:
++                    self.network_clock_backstep_first = proof
++                self.network_clock_backstep_last = proof
++        new_frame = (not self.history or current[5] > self.history[-1][5])
++        new_capture = (not self.history or current[0] > self.history[-1][0])
++        if self.history and new_frame and new_capture:
+-        current = (row['unix_seconds'], number(inp.get('accepted')), number(inp.get('server_time')),
+-                   number(position.get('x')), number(position.get('z')), number(row.get('frame')))
+-        if self.history and current[0] > self.history[-1][0]:
+             old = self.history[-1]
+-            if any(current[i] < old[i] for i in (1, 2, 5)):
+-                raise ValueError('NATIVE_COUNTER_REGRESSION')
+             distance = math.hypot(current[3] - old[3], current[4] - old[4])
+             if distance > max(4, (current[0] - old[0]) * 7):
+                 raise ValueError('AUTHORITATIVE_POSITION_JUMP')
+             self.movement_metres += distance
++        if new_frame and new_capture:
+-        if not self.history or current[0] > self.history[-1][0]:
+             self.history.append(current)
+         self.latest = row
+         return row
+ 
+     def active(self, now):
+         row = self.latest or {}
++        wall, receipt_now = self.host_clock_sample()
+-        wall = time.time()
+         age = wall - row['unix_seconds'] if row else None
++        points = [point for point in self.history if point[6] >= receipt_now - 60]
+-        points = [point for point in self.history if point[0] >= time.time() - 60]
+         accepted = points[-1][1] - points[0][1] if len(points) > 1 else 0
++        server = points[-1][2] - points[0][2] if len(points) > 1 else 0  # Диагностика исходного NGO clock.
++        receipt = points[-1][6] - points[0][6] if len(points) > 1 else 0
+-        server = points[-1][2] - points[0][2] if len(points) > 1 else 0
+         frames = points[-1][5] - points[0][5] if len(points) > 1 else 0
+         motion = sum(math.hypot(b[3] - a[3], b[4] - a[4]) for a, b in zip(points, points[1:]))
+         hz = self.input_hz()
+@@ -243,7 +285,7 @@
+                 'control_clear': row.get('s3_control_blocked') is not True,
+                 'fresh': age is not None and age <= self.args.status_interval + 3,
+                 'points': len(points) > 1, 'input_hz': hz >= self.args.min_input_hz,
++                'accepted': accepted > 0, 'host_receipt_time': receipt > 0, 'frame': frames > 0,
+-                'accepted': accepted > 0, 'server_time': server > 0, 'frame': frames > 0,
+                 'motion': motion >= .15, 'view': self.counts['view'] > 0}
+         result = all(bits.values())
+         position = row.get('current_position')
+@@ -253,15 +295,17 @@
+             'window_points': len(points), 'window_first_unix': points[0][0] if points else None,
+             'window_last_unix': points[-1][0] if points else None, 'motion_metres': motion,
+             'accepted_delta': accepted, 'server_time_delta': server, 'frame_delta': frames,
++            'host_receipt_span_seconds': receipt, 'input_hz_clock': 'host_monotonic_receipt_new_frames',
+             'input_hz': hz, 'view_count': self.counts['view'], 'near_cluster': near,
+             'state': {key: row.get(key) for key in ('ready', 'life', 'sleeping', 'arrival_selection_allowed', 's3_control_blocked')}}
+         return result
+ 
+     def input_hz(self):
++        _, receipt_now = self.host_clock_sample()
++        points = [point for point in self.history if point[6] >= receipt_now - 60]
++        if len(points) < 2 or points[-1][6] <= points[0][6]:
+-        points = [point for point in self.history if point[0] >= time.time() - 60]
+-        if len(points) < 2 or points[-1][2] <= points[0][2]:
+             return 0
++        return (points[-1][1] - points[0][1]) / (points[-1][6] - points[0][6])
+-        return (points[-1][1] - points[0][1]) / (points[-1][2] - points[0][2])
+ 
+     def near_cluster(self):
+         if not self.latest:
+@@ -277,7 +321,8 @@
+                 or self.rest_phase not in {'sleep_requested', 'sleeping', 'wake_requested'}):
+             return False
+         points = list(self.history)
++        return (len(points) > 1 and points[-1][6] > points[-2][6]
++                and points[-1][1] > points[-2][1] and points[-1][5] > points[-2][5])
+-        return len(points) > 1 and points[-1][2] > points[-2][2] and points[-1][5] > points[-2][5]
+ 
+     def rest_transition(self, now):
+         if not self.latest or self.latest.get('life') != 0 or self.latest.get('ready') is not True:
+@@ -711,6 +756,11 @@
+         return {'ordinal': self.ordinal, 'owner_public_id': self.owner, 'native_directory': str(self.directory),
+                 'commands': self.completed_commands, 'movement_metres': round(self.movement_metres, 3),
+                 'actions': dict(self.counts), 'fees': self.fees, 'purchases': self.expenses,
++                'input_hz_clock': 'host_monotonic_receipt_new_frames',
++                'host_clock_max_abs_skew_seconds': self.host_clock_skew_max_seconds,
++                'network_clock_adjustments': {'backsteps': self.network_clock_backsteps,
++                    'max_backstep_seconds': self.network_clock_backstep_max_seconds,
++                    'first': self.network_clock_backstep_first, 'last': self.network_clock_backstep_last},
+                 'request_busy_retry': {key: self.request_busy_counts[key]
+                     for key in ('rejections', 'retry_attempts', 'successful_requests')} | {
+                     'actions': {key: dict(value) for key, value in self.request_busy_actions.items()},

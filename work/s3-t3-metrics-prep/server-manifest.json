@@ -1,0 +1,40 @@
+{
+  "kind": "S3_T3_SERVER_METRICS_STAGED",
+  "status": "SOURCE_READY_NOT_COMPILED_NOT_RUNTIME_VERIFIED",
+  "targets": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs",
+      "before_sha256": "0478f994dc61acb99df9fffc734f6c28452d4b24b15f6bd2f0d7f94baada279a",
+      "after_sha256": "3f646ac56e18b23921e56a86207c4b037089cab95d0795d1455267e822af5283",
+      "added_lines": 24
+    },
+    {
+      "path": "tools/s3/load-metrics.py",
+      "before_sha256": "c2d7eac046432fd1db6270dac3346a7a1c65bcb0f8fcdeb569e621acd06b27bd",
+      "after_sha256": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+      "added_lines": 7
+    }
+  ],
+  "checks": [
+    "Python AST only",
+    "C# all 24 added lines UNITY_SERVER-only; client preprocessor projection byte-exact",
+    "No forced GC; no threshold/driver changes",
+    "GC count exported by reader only after readable=true and strict observed progress=true"
+  ],
+  "gc_contract": {
+    "counter": "System.GC.CollectionCount(0)",
+    "meaning": "Non-generational Unity/Boehm API counter; no sum of generations",
+    "readable": "API read succeeded, nonnegative and no regression/exception; sticky failure",
+    "progress_observed": "Strict monotonic increase between real periodic samples observed; sticky false after failure",
+    "unverified": "Readability or persistent zero alone does not prove zero collections or backend support; actual Linux13 observation required"
+  },
+  "trace_required": "Auction trace disabled for performance sampling",
+  "active_writes": false,
+  "compile_executed": false,
+  "runtime_executed": false,
+  "observer_status": "PENDING_SEPARATE_FILE",
+  "artifacts": {
+    "server-metrics.patch": "82489db7ef50b563bbe2eba407cd57babd451f5f1ea973492d90e060d88aa56d",
+    "client-exclusion-proof.json": "f9e16bb2f6e452f3e167185cea4582e0cf26146e8a8a9e9fb900a07b891331b1"
+  }
+}

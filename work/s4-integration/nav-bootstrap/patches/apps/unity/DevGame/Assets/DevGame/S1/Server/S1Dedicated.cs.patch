@@ -1,0 +1,12 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -124,6 +124,9 @@
+                 if(!S4WorldEnabled)await RestoreCombatWorld();
+                 await RestoreS3World();
+                 if (field == null) field = await store.EnsureResourceAsync(worldId, FieldKey, lifetime.Token);
++                if(S4WorldEnabled)
++                    await (game.GetComponent<S4PopulationContent>()??throw new InvalidDataException("S4_POPULATION_CONTENT_REQUIRED"))
++                        .PrepareNavigationAsync(S4Content,DevGame.S1.Zone.ZonePopulationProfiles.Create(),lifetime.Token);
+                 PrepareS4PopulationContent();
+                 await RestoreS4WorldHost();
+                 await RestoreS4PopulationHost();

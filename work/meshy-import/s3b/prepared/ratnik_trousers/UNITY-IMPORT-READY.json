@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "status": "static-preview-reviewed-awaiting-unity-review",
+  "assetId": "ratnik_trousers",
+  "source": {
+    "path": "assets-source/meshy/ratnik_trousers/v1/raw/ratnik_trousers-original.glb",
+    "sha256": "b51ed40d541bcd66396ab88554d5bf2dbf26aac1fa18efe99eefa1027041aafc"
+  },
+  "itemMapping": [
+    {
+      "itemType": "Pants",
+      "templateId": 5
+    }
+  ],
+  "fbx": "work/meshy-import/s3b/prepared/ratnik_trousers/Pants_StaticLODs.fbx",
+  "fbxSHA256": "f046860aa77c61095f0bc7d0895aa202bc39b1aa100bb93f1dd8d3f6455176c6",
+  "authoringBlend": "work/meshy-import/s3b/prepared/ratnik_trousers/Pants_StaticLODs.blend",
+  "blendSHA256": "e4f3550eecc968d97beb5772ccfd3a73bb8fd32fff46169eff7541c43208b308",
+  "fbxExportAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Полная длина взрослых брюк от пояса до низа; rig/посадка отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 1.05,
+    "uniformScaleToTarget": 0.5521393032362099,
+    "physicalDimensionsVerified": false
+  },
+  "uniformScaleApplied": 0.5521393032362099,
+  "pivot": "Центр основания bounds до LOD; фактический min каждого LOD указан отдельно.",
+  "maxLodBelowAuthoredBottomMeters": 0.00017976760864257812,
+  "lods": [
+    {
+      "name": "Pants_LOD0",
+      "budget": 30000,
+      "topology": {
+        "vertices": 14961,
+        "edges": 44995,
+        "faces": 29999,
+        "boundaryEdges": 10,
+        "nonManifoldEdgesIncludingBoundary": 26,
+        "sharpEdges": 0,
+        "connectedComponents": 1,
+        "triangles": 29999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.2502126693725586,
+          -0.15599188208580017,
+          -0.00017976760864257812
+        ],
+        "max": [
+          0.24988962709903717,
+          0.15573590993881226,
+          1.0499403476715088
+        ],
+        "size": [
+          0.5001022964715958,
+          0.3117277920246124,
+          1.0501201152801514
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.5001022964715958,
+        1.0501201152801514,
+        0.3117277920246124
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "Pants_LOD1",
+      "budget": 10000,
+      "topology": {
+        "vertices": 4961,
+        "edges": 14995,
+        "faces": 9999,
+        "boundaryEdges": 10,
+        "nonManifoldEdgesIncludingBoundary": 26,
+        "sharpEdges": 0,
+        "connectedComponents": 1,
+        "triangles": 9999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.2504104673862457,
+          -0.15648792684078217,
+          -1.3649463653564453e-05
+        ],
+        "max": [
+          0.25062131881713867,
+          0.154430091381073,
+          1.0496826171875
+        ],
+        "size": [
+          0.5010317862033844,
+          0.31091801822185516,
+          1.0496962666511536
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.5010317862033844,
+        1.0496962666511536,
+        0.31091801822185516
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "Pants_LOD2",
+      "budget": 3000,
+      "topology": {
+        "vertices": 1461,
+        "edges": 4495,
+        "faces": 2999,
+        "boundaryEdges": 10,
+        "nonManifoldEdgesIncludingBoundary": 26,
+        "sharpEdges": 0,
+        "connectedComponents": 1,
+        "triangles": 2999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.24839800596237183,
+          -0.15700501203536987,
+          0.0004259943962097168
+        ],
+        "max": [
+          0.2503984570503235,
+          0.15476323664188385,
+          1.0499920845031738
+        ],
+        "size": [
+          0.4987964630126953,
+          0.3117682486772537,
+          1.0495660901069641
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.4987964630126953,
+        1.0495660901069641,
+        0.3117682486772537
+      ],
+      "unityAxisMappingVerified": false
+    }
+  ],
+  "materialRemap": [
+    {
+      "fbxMaterialName": "Pants_M0",
+      "gltfMaterialIndex": 0,
+      "pbrSource": {
+        "name": "material-0",
+        "stagedName": "m000_material-0",
+        "gltfMaterialIndex": 0,
+        "maps": {
+          "BaseColor": "textures/m000_material-0_BaseColor.png",
+          "Normal": "textures/m000_material-0_Normal.png",
+          "MetallicSmoothness": "textures/m000_material-0_MetallicSmoothness.png",
+          "AO": "textures/m000_material-0_AO.png"
+        },
+        "alphaMode": "Opaque",
+        "cutoff": 0.5,
+        "normalStrength": 1.0,
+        "normalConvention": "glTF/OpenGL+Y",
+        "occlusionStrength": 1.0,
+        "doubleSided": true,
+        "textureSlots": {
+          "BaseColor": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "MetallicRoughness": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "Normal": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          }
+        },
+        "factorsBaked": {
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 1.0,
+          "roughness": 1.0
+        },
+        "unityTextureImport": {
+          "BaseColor": {
+            "sRGBTexture": true,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "Normal": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "NormalMap",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "MetallicSmoothness": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "smoothness-data"
+          },
+          "AO": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          }
+        }
+      },
+      "maps": {
+        "BaseColor": "work/meshy-import/s3b/staged/ratnik_trousers-v1/textures/m000_material-0_BaseColor.png",
+        "Normal": "work/meshy-import/s3b/staged/ratnik_trousers-v1/textures/m000_material-0_Normal.png",
+        "MetallicSmoothness": "work/meshy-import/s3b/staged/ratnik_trousers-v1/textures/m000_material-0_MetallicSmoothness.png",
+        "AO": "work/meshy-import/s3b/staged/ratnik_trousers-v1/textures/m000_material-0_AO.png"
+      }
+    }
+  ],
+  "modelImporterSettingsSuggested": {
+    "globalScale": 1,
+    "useFileScale": true,
+    "importAnimation": false,
+    "addCollider": false
+  },
+  "rawAndPbrHashesUnchanged": true,
+  "wearableRigFitVerified": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "limitations": [
+    "Только static icon/held/world; rig/носимость не произведены.",
+    "UV сохранены оператором BMesh; для large source лишь ограниченная summary, не full multiset proof.",
+    "Mixed source пока использует общий angle60, не семантическое разделение материалов/панелей.",
+    "LOD0 из welded source, LOD1/2 последовательно из предыдущего LOD для ограничения RAM.",
+    "Размеры рабочие; точной метрической калибровки/fit в исходном reference не было.",
+    "Double-sided/alpha/normal/occlusion policy в PBR source требует точной настройки Unity материала."
+  ],
+  "visualReview": {
+    "disposition": "static-preview-reviewed",
+    "findings": "Полный силуэт брюк и раздельные штанины сохранены; крупных треугольных разрывов в front/back не видно. Посадка/веса не произведены.",
+    "source": "Blender LOD0 contacts plus addressed full-size previews",
+    "ownerAccepted": false
+  },
+  "lodBudgetMet": [
+    true,
+    true,
+    true
+  ]
+}

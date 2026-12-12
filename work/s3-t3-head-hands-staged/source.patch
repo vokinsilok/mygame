@@ -1,0 +1,432 @@
+--- work/s3-t3-visual-armor-staged/existing-gear/gear-two-warm-v2.py
++++ work/s3-t3-head-hands-staged/head-hands-two.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Guarded existing gear47/observer48 only; no item acquisition, medical, weapon or corpse intents."""
++"""Addressed head and owned idle held visuals47/48; no Use, Save, purchase, fire or new actors."""
+ import argparse
+ import asyncio
+ import fcntl
+@@ -18,7 +18,7 @@
+ 
+ sys.dont_write_bytecode=True
+ HERE=Path(__file__).resolve().parent
+-ROOT=HERE.parents[2]
++ROOT=HERE.parents[1]
+ TEMPLATES=('','Rifle','Magazine','Ammo','Torso','Pants','Boots','Backpack','Knife','Food','Water','Bandage','Medkit','Detector','Battery','ArtifactCase','Artifact','Cloth','RepairKit','Metal','Saline','Sedative','Splint','Painkiller','Antiseptic','Enterosorbent','Antibiotic','Radio','ArmorVest','Helmet','M700','M700FixedMagazine','Ammo308')
+ SLOTS=('Storage','Weapon','Torso','Pants','Boots','Backpack','Sheath','CaseMount','Attachment','Hands','Armor','Headgear','Chamber')
+ 
+@@ -58,15 +58,16 @@
+ 
+ 
+ async def run(args,started):
+-    need(args.execute_owned_qa and args.run=='t3-r1','EXPLICIT_OWNED_VISUAL_ONLY')
+-    need(args.binding_manifest.absolute().parent==HERE and re.fullmatch(r'[0-9a-f]{64}',args.binding_manifest_sha256)
+-         and sha(args.binding_manifest)==args.binding_manifest_sha256,'EXPLICIT_REVIEWED_BINDING')
++    need(args.execute_owned_qa and args.run=='t3-r1','EXPLICIT_OWNED_HEAD_HANDS_ONLY')
++    need(args.binding_manifest.absolute().parent==HERE and re.fullmatch(r'[0-9a-f]{64}',args.binding_manifest_sha256) and sha(args.binding_manifest)==args.binding_manifest_sha256,'EXPLICIT_REVIEWED_BINDING')
+     own=json.loads(args.binding_manifest.read_text())
+     need(sha(Path(__file__))==args.driver_sha256==own['driver_sha256'],'EXPLICIT_REVIEWED_DRIVER')
+-    need(own.get('execution_ready') is True and own.get('canonical_rebind_pending') is False and own.get('runtime_rebind_pending') is False,'STAGED_NOT_EXECUTABLE_NEW_CANONICAL_PENDING')
+-    need(own.get('post_purchase_boundary_accepted') is True and own.get('authorized_new_purchases')==0,'REVIEWED_POST_PURCHASE_EXISTING_GEAR_ONLY')
+-    counts=own['expected_counts'];need(all(type(counts.get(k)) is int and counts[k]>0 for k in ('source_files','full_bundle_files','server_full_bundle_files')),'EXACT_REVIEWED_COUNTS')
+-    need(type(own['build_key']) is str and args.build_key==own['build_key'],'EXACT_NEW_BUILD_KEY')
++    need(own.get('execution_ready') is True and own.get('canonical_rebind_pending') is False and own.get('runtime_rebind_pending') is False,'PENDING_NEW_CANDIDATE_RUNTIME_CHECKPOINTS')
++    need(own.get('source_package_accepted') is True and own.get('authorized_new_purchases')==0 and own.get('RepairKit_owner_ref') is None,'SOURCE_ACCEPTED_TWO_ACTORS_FOUR_HELD_REPAIRKIT_SEPARATE')
++    need(set(own['checkpoints'])==set(own['identity_anchors'])=={'47','48'} and set(own['closeup_routes'])=={'subject','observer_relative_offsets','visual_front_offset_degrees'} and own['closeup_routes']['subject'] and own['closeup_routes']['observer_relative_offsets']==[3,1.5] and type(own['closeup_routes']['visual_front_offset_degrees']) is int and own['closeup_routes']['visual_front_offset_degrees'] in (0,180),'FIXED_ROLES_AND_EXPLICIT_CLOSEUP_ROUTES')
++    need(type(own['manual_focus_seconds']) in (int,float) and math.isfinite(own['manual_focus_seconds']) and 0<=own['manual_focus_seconds']<=10,'REVIEWED_MANUAL_FOCUS_MAX10')
++    counts=own['expected_counts'];need(all(type(counts.get(k)) is int and counts[k]>0 for k in ('source_files','full_bundle_files','server_full_bundle_files')),'ACTUAL_REVIEWED_COUNTS')
++    need(type(own['build_key']) is str and args.build_key==own['build_key'],'EXACT_ACTUAL_BUILD_KEY')
+     pins={}
+     for p,h in own['input_sha256'].items():
+         need(not Path(p).is_absolute() and '..' not in Path(p).parts and re.fullmatch(r'[0-9a-f]{64}',h),'RELATIVE_PINNED_INPUT');pins[ROOT/p]=h
+@@ -75,61 +76,39 @@
+         p=getattr(args,field).absolute();h=getattr(args,field+'_sha256')
+         need(re.fullmatch(r'[0-9a-f]{64}',h) and str(p)==own['actual_binding'][field]['path'] and h==own['actual_binding'][field]['sha256'],'EXACT_ROOT_ACTUAL_BINDING')
+         need(p not in pins or pins[p]==h,'INPUT_PIN_CONFLICT');pins[p]=h
+-    sources=json.loads(args.source_manifest.read_text())
+-    need(type(sources) is dict and len(sources)==counts['source_files'],'FULL_FLAT_SOURCE_COUNT')
++    sources=json.loads(args.source_manifest.read_text());need(type(sources) is dict and len(sources)==counts['source_files'],'FULL_FLAT_SOURCE_COUNT')
+     for p,h in sources.items():
+         need(not Path(p).is_absolute() and '..' not in Path(p).parts and re.fullmatch(r'[0-9a-f]{64}',h),'SOURCE_SCOPE')
+         p=ROOT/p;need(p not in pins or pins[p]==h,'SOURCE_PIN_CONFLICT');pins[p]=h
+-    need(args.helper_sha256==own['required_helper_sha256']==sources.get(own['helper_target']),'ACTUAL_COMPILED_FULLSNAP_HELPER')
++    need(args.helper_sha256==own['required_helper_sha256']==sources.get(own['helper_target']),'ACTUAL_COMPILED_UNCHANGED_FULLSNAP_HELPER')
+     builds=json.loads(args.client_build_manifest.read_text());build=builds['builds'][args.build_key]
+-    need(builds['profile']=='s3.0.0-dev' and builds['ngo']==204 and builds['character_format']==6 and builds['corpse_format']==3
+-         and builds['source_flat_pins_sha256']==args.source_manifest_sha256,'CANONICAL_BUILD_SOURCE_PROTOCOL')
++    need(builds['profile']=='s3.0.0-dev' and builds['ngo']==204 and builds['character_format']==6 and builds['corpse_format']==3 and builds['source_flat_pins_sha256']==args.source_manifest_sha256,'COHERENT_BUILD_SOURCE_PROTOCOL')
+     tree=Path(build['path']);files=build['files'];need(tree.is_absolute() and len(files)==counts['full_bundle_files'],'EXACT_FULL_APP_COUNT')
+     need(args.client.absolute()==tree/build['executable'] and args.client_sha256==build['executable_sha256'],'EXACT_CLIENT_EXECUTABLE')
+     pins[args.client.absolute()]=args.client_sha256;pins[tree.parent/'s3-build.json']=build['marker_sha256']
+-    witness=own['compile_witness'];outer=own['server_preflight'];need(witness in own['input_sha256'] and outer in own['input_sha256'],'PINNED_COMPILE_AND_SERVER_OUTER_GUARDS')
++    witness=own['compile_witness'];outer=own['server_preflight'];need(witness in own['input_sha256'] and outer in own['input_sha256'],'PINNED_COMPILE_AND_DEFAULT_SERVER_OUTER_GUARD')
++    server=own['server_reference'];server_build=builds['builds'][server['build_key']];server_tree=Path(server_build['path'])
++    need(len(server_build['files'])==counts['server_full_bundle_files'] and server_build['files'].get(server['game_assembly_relative_path'])==server['game_assembly_sha256'],'EXACT_COHERENT_SERVER_GA_REFERENCE')
++    pins[server_tree/'s3-build.json']=server_build['marker_sha256']
+     def verify():
+         need(all(sha(p)==h for p,h in pins.items()),'SOURCE_INPUT_RUNTIME_DRIFT')
+-        entries=list(tree.rglob('*'));need(not any(p.is_symlink() for p in entries),'APP_SYMLINK_REJECTED')
+-        need({str(p.relative_to(tree)):sha(p) for p in entries if p.is_file()}==files,'FULL_CLIENT_INVENTORY_DRIFT')
++        for root,expected in ((tree,files),(server_tree,server_build['files'])):
++            entries=list(root.rglob('*'));need(not any(p.is_symlink() for p in entries),'BUNDLE_SYMLINK_REJECTED')
++            need({str(p.relative_to(root)):sha(p) for p in entries if p.is_file()}==expected,'FULL_CLIENT_SERVER_INVENTORY_DRIFT')
+     verify();compiled=json.loads((ROOT/witness).read_text())
+-    need(compiled['build_exit_code']==0 and compiled['sources_unchanged'] is True and compiled['source_files']==counts['source_files']
+-         and compiled['full_bundle_files']==counts['full_bundle_files'] and compiled['source_flat_pins_sha256']==args.source_manifest_sha256
+-         and compiled['build_manifest_sha256']==args.client_build_manifest_sha256,'ACTUAL_COHERENT_COMPILE_WITNESS')
+-    server=own['server_reference'];server_build=builds['builds'][server['build_key']]
+-    need(len(server_build['files'])==counts['server_full_bundle_files'] and server_build['files'].get(server['game_assembly_relative_path'])==server['game_assembly_sha256'],'EXPLICIT_SERVER_FULL_BUNDLE_REFERENCE')
+-    prior=own['prior_durable_proof'];need(own['input_sha256'].get(prior)=='ae3a9ceadc2924de360f3f486e998a129421fbff5330e119a750f75c303152c1','EXACT_PRIOR_PURCHASE_DURABLE_PROOF')
+-    saved=json.loads((ROOT/prior).read_text());need(saved['status']=='SCOPED_ARMOR_TYPED_RECEIPTS_PASS_REVIEW_PENDING' and saved['full_progress_normalized_exact'] is True and saved['spent']==280 and saved['new_UIDs']==own['owned_gear_UIDs'] and len(saved['receipts'])==8,'PRIOR_DURABLE_TWO_GEAR_OWNERSHIP')
+-    cold=own['prior_first_cold'];need(all(type(cold.get(k)) is str and cold[k] in own['input_sha256'] for k in ('summary','session_check','typed_link')),'PINNED_ZERO_STEP_COLD_FAILURE_AND_TYPED_LINK')
+-    need(own['input_sha256'][cold['summary']]=='40821f7e35885f8a505f7a546409bc8725109f3d31f7a0f2087d33319c7ed2b1' and own['input_sha256'][cold['session_check']]=='8d3bed16d2c96f36e46a39bda513acde603b3da1db083a722ef34b5593cf682e','EXACT_FIRST_COLD_AND_OWN_STOPPED_CHECK')
+-    failed=json.loads((ROOT/cold['summary']).read_text());stopped=json.loads((ROOT/cold['session_check']).read_text());typed=json.loads((ROOT/cold['typed_link']).read_text())
+-    need(failed['status']=='FAILED' and failed['failure']=='NATIVE_HEARTBEAT_TIMEOUT' and failed['proof']==[] and failed['cleanup_errors']==['OWN_NATIVE_CLEANUP_NOT_CONFIRMED_47'] and all(failed[k]==0 for k in ('new_purchases','new_shots','medical_actions','new_corpses')),'PRIOR_COLD_FAIL_NOT_CLEAN_NO_ACTIONS')
+-    need(failed['actors']==[{'ordinal':47,'native':{'pongs':0,'lease_cleanup_confirmed':False,'native_exit_code':-15}},{'ordinal':48,'native':None}],'PRIOR47_ZERO_PONG_TERMINATED_48_NOT_BOOTED')
+-    prior_case=(ROOT/cold['summary']).parent;need(prior_case==HERE/'runs/gear-two-e1bf9906f55c4b41a3a55894caa4cba8' and all(not (prior_case/name).exists() and not (prior_case/name).is_symlink() for name in ('private-steps.json','gear-evidence.json','gear-progress.json')),'EXACT_ABSENT_COMPLETED_INDEX_AND_PHASE_EVIDENCE')
+-    need(stopped==dict(purpose='devgame-s3-existinggear33-cold-own-session-check',ordinal=47,run_id='a41a03de27c14e63abf94e4d750808a8',server_id='157bec0d-ed45-49be-9d32-196f3fa8b555',readOnlySessionCheck=True,sessionPresent=True,state='stopped',loggedOut=True,lease_issue_or_revoke_performed=False,native_started_by_this_check=False),'FRESH_OWN_STOPPED_LOGOUT_SEPARATE_NOT_RELABELED_NATIVE_CLEAN')
+-    cp47=own['checkpoints']['47'];anchor47=own['identity_anchors']['47'];need(cp47 in own['input_sha256'] and anchor47 in own['input_sha256'],'PINNED_CURRENT_AND_POSTBUY_CP47')
+-    current_cp=json.loads((ROOT/cp47).read_text());anchor_cp=json.loads((ROOT/anchor47).read_text());x=current_cp['result']['snapshot'];y=anchor_cp['result']['snapshot']
+-    need(current_cp['run_id']==anchor_cp['run_id']=='a41a03de27c14e63abf94e4d750808a8' and current_cp['server_id']==anchor_cp['server_id']=='157bec0d-ed45-49be-9d32-196f3fa8b555' and current_cp['result']['readonly_inspection'] is True and set(x)==set(y) and all(x[k]==y[k] for k in x if k not in ('position','hunger','thirst','fatigue')),'BEFORE_IMPORT_CURRENT47_SAME_FULL_BODY_ITEMS_ORIGIN_WALLET_XP_AMMO')
+-    need(typed.get('purpose')=='devgame-s3-existinggear33-cold-no-actions-typed-link-v1' and typed.get('run_id')==current_cp['run_id'] and typed.get('server_id')==current_cp['server_id'] and typed.get('prior_summary_sha256')==own['input_sha256'][cold['summary']] and typed.get('current_checkpoint_sha256')==own['input_sha256'][cp47] and typed.get('same_body_full_items_wallet_health_ammo_xp_skills') is True,'ROOT_TYPED_ZERO_ACTION_LINK')
+-    e=module('visual_economy',ROOT/'tools/s3/economic-route.py');n=e.native
+-    metrics=module('visual_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('visual_phase',ROOT/'work/s3-t3-visual-two-client-staged/clothing-phases.py')
+-    armor=module('armor_phase',HERE/'phase.py')
++    need(compiled['build_exit_code']==compiled['windows_build_exit_code']==compiled['linux_build_exit_code']==0 and compiled['sources_unchanged'] is True and compiled['source_files']==counts['source_files'] and compiled['full_bundle_files']==counts['full_bundle_files'] and compiled['source_flat_pins_sha256']==args.source_manifest_sha256 and compiled['build_manifest_sha256']==args.client_build_manifest_sha256,'ACTUAL_THREE_TARGET_COMPILE_WITNESS')
++    e=module('head_hands_economy',ROOT/'tools/s3/economic-route.py');n=e.native
++    metrics=module('head_hands_metrics',ROOT/'tools/s3/load-metrics.py');base=module('head_hands_existing_visual',ROOT/'work/s3-t3-visual-two-client-staged/clothing-phases.py')
++    phase=module('head_hands_phase',HERE/'head-hands-phase.py')
+     values=n.isolated.load('t3-r1');population=n.read_private(n.isolated.run_path('t3-r1')/'private/population.json');runtime=n.read_private(args.runtime)
+-    need(values['ready'] is True and population['seeded'] is True and values['run_id']==population['run_id']==runtime['run_id']
+-         and values['server']==population['server_id']==runtime['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204
+-         and not any(k.startswith('qa_') and v for k,v in runtime.items()),'OWNED_DEFAULT_EXISTING_NAMESPACE')
++    need(values['ready'] is True and population['seeded'] is True and values['run_id']==population['run_id']==runtime['run_id'] and values['server']==population['server_id']==runtime['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(k.startswith('qa_') and v for k,v in runtime.items()),'OWNED_DEFAULT_EXISTING_NAMESPACE')
+     pre=json.loads((ROOT/outer).read_text())
+-    need(pre['runtime_path']==str(args.runtime.absolute()) and pre['runtime_sha256']==args.runtime_sha256 and pre['source_manifest_sha256']==args.source_manifest_sha256
+-         and pre['build_manifest_sha256']==args.client_build_manifest_sha256 and pre['server_game_assembly_sha256']==server['game_assembly_sha256']
+-         and pre['run_id']==values['run_id'] and pre['server_id']==values['server'] and pre['world_pid']==runtime['world_pid'] and pre['common_pid']==runtime['common_pid']
+-         and pre['world_log']==runtime['world_log'] and pre['default_fault_trace_off'] is True and pre['source'+str(counts['source_files'])+'_exact'] is True
+-         and pre['server'+str(counts['server_full_bundle_files'])+'_exact'] is True and pre['authoritative_online_before_native']==0,'ROOT_ACTUAL_SERVER_SOURCE_RUNTIME_OUTER_GUARD')
++    need(pre['runtime_path']==str(args.runtime.absolute()) and pre['runtime_sha256']==args.runtime_sha256 and pre['source_manifest_sha256']==args.source_manifest_sha256 and pre['build_manifest_sha256']==args.client_build_manifest_sha256 and pre['server_game_assembly_sha256']==server['game_assembly_sha256'] and pre['run_id']==values['run_id'] and pre['server_id']==values['server'] and pre['world_pid']==runtime['world_pid'] and pre['common_pid']==runtime['common_pid'] and pre['world_log']==runtime['world_log'] and pre['default_fault_trace_off'] is True and pre['source'+str(counts['source_files'])+'_exact'] is True and pre['server'+str(counts['server_full_bundle_files'])+'_exact'] is True and pre['authoritative_online_before_native']==0,'ROOT_ACTUAL_DEFAULT_SERVER_SOURCE_RUNTIME_GUARD')
+     await asyncio.to_thread(n.owned_common_preflight,values)
+-    output=HERE/'runs'/('gear-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
++    output=HERE/'runs'/('head-hands-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
+     def save(name,data):
+         raw=json.dumps(data,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'PRIVATE_SUMMARY64K');n.isolated.private_write(output/name,raw)
+-    args.client=args.client.absolute();args.headless=False;args.probe_metrics_only=False;args.probe_command_limit=600;args.probe_status_interval=.2
+-    args.route_id='gear-two-'+uuid.uuid4().hex;args.seconds=600
++    args.client=args.client.absolute();args.headless=False;args.probe_metrics_only=False;args.probe_command_limit=600;args.probe_status_interval=.2;args.route_id='head-hands-two-'+uuid.uuid4().hex;args.seconds=600
+     telemetry=metrics.WorldLogMetrics(Path(runtime['world_log']),values)
+     class Visual(e.Route):
+         def __init__(self):
+@@ -137,46 +116,35 @@
+         def live(self):
+             super().live()
+             if time.monotonic()-self.observed_at>=1:
+-                need(sha(args.runtime)==args.runtime_sha256,'RUNTIME_CHANGED')
+-                need(telemetry.sample(time.monotonic())['authoritative_online']<=self.max_online,'OTHER_NATIVE_SESSION')
++                need(sha(args.runtime)==args.runtime_sha256,'RUNTIME_CHANGED');need(telemetry.sample(time.monotonic())['authoritative_online']<=self.max_online,'OTHER_NATIVE_SESSION')
+                 index=output/'private-steps.json';need(not index.exists() or index.stat().st_size<=65536,'PRIVATE_INDEX64K');self.observed_at=time.monotonic()
+-    route=Visual();checkpoints={};baseline={};proof=[];failure=None;cleanup=[];phase_result=None
++    route=Visual();checkpoints={};proof=[];failure=None;cleanup=[];phase_result=None
++    expected={47:(20,9720,60,10,{'Trading':10}),48:(17,9985,53,40,{'Weapons':10,'Medicine':25,'Trading':5})}
+     for i in (47,48):
+-        cp_path=own['checkpoints'][str(i)];need(cp_path in own['input_sha256'],'EXPLICIT_PINNED_CHECKPOINT_NO_LATEST')
+-        cp=n.read_private(ROOT/cp_path);s=cp['result']['snapshot'];row=e.find(population['accounts'],lambda r:r.get('ordinal')==i,'FIXED_ROLE')
+-        need(cp['run_id']==values['run_id'] and cp['server_id']==values['server'] and cp['result']['readonly_inspection'] is True
+-             and row['world_owner'] is False and row['account_id']!=values['owner_account'] and row['account_id']==s['character_id']
+-             and s['health']==100 and s['blood_ml']==5000 and s['life']=='Conscious','SEALED_ORDINARY_HEALTHY_BASELINE')
+-        anchor_path=own['identity_anchors'][str(i)];anchor_hash={47: 'ecf6f5d72c3207aaf7b69c2e591dfde66e6c98a84927d5268bd80eea926840f4', 48: 'cccf253600e164a16376bcf971f2916262957c9e170892be14e1bd135c200b67'}[i]
+-        need(own['input_sha256'].get(anchor_path)==anchor_hash,'SEALED_ORDINARY_IDENTITY_ANCHOR')
+-        anchor=n.read_private(ROOT/anchor_path)['result']['snapshot']
+-        need(all(s[k]==anchor[k] for k in ('character_id','body_id','public_id','money','health','life','blood_ml','ammunition','general_xp','skills'))
+-             and sorted(s['items'],key=lambda x:x['uid'])==sorted(anchor['items'],key=lambda x:x['uid']),'EXPLICIT_NEW_CHECKPOINT_SAME_BODY_ALL_TYPED_ITEMS_WALLET')
+-        checkpoints[i]=s;credential=n.read_private(n.isolated.run_path('t3-r1')/f'private/client-{i:02}.json',2048)
+-        route.actors[i]=e.Actor(route,i,row,credential)
++        cp_path=own['checkpoints'][str(i)];anchor_path=own['identity_anchors'][str(i)];need(cp_path in own['input_sha256'] and anchor_path in own['input_sha256'],'PINNED_CURRENT_AND_IDENTITY_CHECKPOINTS_NO_LATEST')
++        cp=n.read_private(ROOT/cp_path);anchor=n.read_private(ROOT/anchor_path)['result']['snapshot'];s=cp['result']['snapshot'];row=e.find(population['accounts'],lambda r:r.get('ordinal')==i,'FIXED_ORDINARY_ROLE')
++        need(cp['run_id']==values['run_id'] and cp['server_id']==values['server'] and cp['result']['readonly_inspection'] is True and row['world_owner'] is False and row['account_id']!=values['owner_account'] and row['account_id']==s['character_id'],'SEALED_CURRENT_OWN_NONOWNER_CHARACTER')
++        need(set(s)==set(anchor) and all(s[k]==anchor[k] for k in s if k not in ('position','hunger','thirst','fatigue')),'SAME_FULL_BODY_IDENTITY_ORIGIN_ITEMS_MONEY_XP_EXCEPT_NATURAL_POSE_NUTRITION')
++        count,money,ammo,xp,skills=expected[i]
++        need(len(s['items'])==count and s['money']==money and s['ammunition']==ammo and s['general_xp']==xp and all(v==skills.get(k,0) for k,v in s['skills'].items()) and s['health']==100 and s['blood_ml']==5000 and s['life']=='Conscious','EXACT_POST_GEAR_CLINICAL_OWNED_BASELINE')
++        checkpoints[i]=s;credential=n.read_private(n.isolated.run_path('t3-r1')/f'private/client-{i:02}.json',2048);route.actors[i]=e.Actor(route,i,row,credential)
+     lock=os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     try:
+-        route.live();need(telemetry.sample(time.monotonic())['authoritative_online']==0,'FRESH_ZERO_BEFORE_BOTH_NATIVE')
+-        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/armor-existing-gear-47-48-warm-v2-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
++        route.live();need(telemetry.sample(time.monotonic())['authoritative_online']==0,'FRESH_ZERO_BEFORE_TWO_NATIVE')
++        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/head-hands47-48-v1-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
+         loop=asyncio.get_running_loop()
+         for sig in (signal.SIGINT,signal.SIGTERM):loop.add_signal_handler(sig,route.interrupted.set)
+         heartbeat=asyncio.create_task(route.heartbeat())
+         try:
+             for i in (47,48):
+-                a=route.actors[i];route.max_online+=1;await a.boot();s=await a.command({'kind':'snapshot'},'initial-owner-healthy-pose');phase.health(s)
+-                need(s['blood']==5000 and s['owner_public_id']==checkpoints[i]['public_id'] and distance(s['current_position'],checkpoints[i]['position'])<=.5,'COLD_CONTINUE_OWN_SAVED_POSE_POINT5_NO_FALLBACK')
+-                cam=s.get('owner_aim_projection',{});need(all(type(cam.get(k)) is dict and all(type(cam[k].get(x)) in (int,float) and math.isfinite(cam[k][x]) for x in ('x','y','z')) for k in ('camera_position','camera_forward')),'ACTUAL_OWNER_CAMERA_PROJECTION')
+-                await a.refresh('sealed-initial-inventory');need(item_core(e.inventory(a.view))==item_core(checkpoints[i]['items'],True) and e.money(a.view)==checkpoints[i]['money'],'INITIAL_ALL_NATIVE_VISIBLE_UID_FIELDS_MONEY')
+-                baseline[i]=phase.fields(e,a)
+-            phase_result=await armor.run_phase(e,route,phase,checkpoints,own)
++                a=route.actors[i];route.max_online+=1;await a.boot();s=await a.command({'kind':'snapshot'},'initial-owner-healthy-pose');base.health(s)
++                need(s['owner_public_id']==checkpoints[i]['public_id'] and distance(s['current_position'],checkpoints[i]['position'])<=.5,'COLD_CONTINUE_OWN_SAVED_POSE_POINT5_NO_FALLBACK')
++                await a.refresh('sealed-initial-inventory');need(item_core(e.inventory(a.view))==item_core(checkpoints[i]['items'],True) and e.money(a.view)==checkpoints[i]['money'],'INITIAL_SINGLE_BITS_ALL_NATIVE_FIELDS_AND_MONEY')
++            phase_result=await phase.run_phase(e,route,base,checkpoints,own,item_core)
+             for i in (47,48):
+-                a=route.actors[i];await a.refresh('final-exact-UID-state');sample=await a.command({'kind':'snapshot'},'final-owner-no-injury');phase.health(sample)
+-                actual=item_core(e.inventory(a.view));old=item_core(checkpoints[i]['items'],True)
+-                need({u:actual[u] for u in old}==old and sum(x['quantity'] for x in e.inventory(a.view) if x['template'] in (3,32))==checkpoints[i]['ammunition']
+-                     and sample['clothing_projection']['owner_equipment_flags']==28,'FINAL_OLD_UID_FIELDS_SLOTS_AMMO_FLAGS28_EXACT')
+-                need(e.money(a.view)==checkpoints[i]['money'],'FINAL_EXACT_PERSONAL_WALLET')
+-                need(set(actual)==set(old),'ALL_EXISTING_UIDS_NO_ADDITIONS_LOSS')
+-                proof.append({'actor':i,'old_native_visible_fields_ammo_flags28_exact':True,'final_position':sample['current_position'],'Body_Origin_XP_receipts':'ROOT_TYPED_REQUIRED'})
++                a=route.actors[i];await a.refresh('final-exact-UID-state');s=await a.command({'kind':'snapshot'},'final-owner-no-injury');base.health(s)
++                need(item_core(e.inventory(a.view))==item_core(checkpoints[i]['items'],True) and e.money(a.view)==checkpoints[i]['money'] and sum(x['quantity'] for x in e.inventory(a.view) if x['template'] in (3,32))==checkpoints[i]['ammunition'] and s['shots']==0 and s['clothing_projection']['owner_equipment_flags']==28,'FINAL_ALL_NATIVE_SINGLE_BITS_UIDS_SLOTS_AMMO_FLAGS28_WALLET')
++                proof.append({'actor':i,'all_native_visible_fields_ammo_flags28_exact':True,'Body_Origin_XP_fulltyped_after':'ROOT_REQUIRED'})
+         except Exception as error:failure=e.code(error)
+         finally:
+             route.interrupted.set();heartbeat.cancel();await asyncio.gather(heartbeat,return_exceptions=True)
+@@ -187,11 +155,10 @@
+             except Exception:failure=failure or 'FINAL_SOURCE_FULLAPP_INPUT_DRIFT'
+             if time.monotonic()-started>600:failure=failure or 'TOTAL600_WITH_CLEANUP'
+             save('binding.json',{'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'inputs':own['input_sha256'],'source_manifest_sha256':args.source_manifest_sha256,'full_source_count':len(sources),'full_app_count':len(files),'runtime_sha256':args.runtime_sha256,'full_build_manifest_sha256':args.client_build_manifest_sha256,'helper_sha256':args.helper_sha256})
+-            if phase_result is not None:save('gear-evidence.json',phase_result)
+-            save('summary.json',{'status':'NATIVE_EXISTING_GEAR_TYPED_ART_REVIEW_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,
+-                 'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()], 'new_purchases':0,'new_shots':0,'medical_actions':0,'new_corpses':0,'corpse':'SEPARATE_PENDING_GATE','typed_XP':'ZERO_XP_DELTA_ROOT_TYPED_REQUIRED','all_art_or_T3_PASS':False})
++            if phase_result is not None:save('head-hands-evidence.json',phase_result)
++            save('summary.json',{'status':'NATIVE_HEAD_FOUR_HELD_RESTORED_TYPED_HUMAN_AND_REPAIRKIT_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()],'new_purchases':0,'new_shots':0,'Use_or_Save':False,'all_five_held_verified':False,'RepairKit':'PENDING_SEPARATE_CONFIRMED_OWNER','full_Origin_XP_after':'ROOT_TYPED_REQUIRED','all_art_or_T3_PASS':False})
+     finally:fcntl.flock(lock,fcntl.LOCK_UN);os.close(lock)
+-    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_EXISTING_GEAR_TYPED_ART_REVIEW_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
++    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_HEAD_FOUR_HELD_TYPED_ART_REPAIRKIT_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
+ 
+ 
+ def main():
+@@ -204,4 +171,4 @@
+ 
+ if __name__=='__main__':
+     try:raise SystemExit(main())
+-    except Exception as error:print('VISUAL_TWO_REFUSED_'+(str(error) if isinstance(error,ValueError) else type(error).__name__),file=sys.stderr);raise SystemExit(1)
++    except Exception as error:print('HEAD_HANDS_REFUSED_'+(str(error) if isinstance(error,ValueError) else type(error).__name__),file=sys.stderr);raise SystemExit(1)
+--- work/s3-t3-visual-armor-staged/existing-gear/phase.py
++++ work/s3-t3-head-hands-staged/head-hands-phase.py
+@@ -1,5 +1,4 @@
+-"""Only existing owned gear equip/restore and frames; no item acquisition or session policy."""
+-import asyncio
++"""Two admitted owners, existing helmet and four owned held items; never Use/Save/fire."""
+ import hashlib
+ import json
+ import math
+@@ -7,113 +6,116 @@
+ import time
+ import uuid
+ 
+-ITEMS=(('ArmorVest',28,10,1,'Бронежилет'),('Helmet',29,11,2,'Шлем'))
+-GEAR={'ArmorVest': 'a6126a88-f1e7-aa89-b173-d45e8e95cd26', 'Helmet': '80c9fea6-7a55-26cb-9558-9600924b66af'}
+-ROUTES={'side': [[12, 3.655], [14, 0.71], [13, 0.71]], 'rear': [[12, -3.55], [11.4, -3.55], [10.7, -2.3]]}
++HELD=((9,'Food','Еда'),(10,'Water','Вода'),(11,'Bandage','Бинт'),(12,'Medkit','Малый меднабор'))
+ 
+ 
+-async def run_phase(e,route,base,checkpoints,reviewed):
+-    need=e.require;buyer,observer=route.actors[47],route.actors[48];until=min(time.monotonic()+180,route.work_deadline)
+-    state={'status':'IN_PROGRESS','proof':[],'existing_UIDs':dict(GEAR),'new_purchases':0,'spent':0,'frames':[],'PNG_bytes':0,'pending_views':[],
+-           'uncertain_stage':None,'restoration_pending':False,'profile_is_appearance_context_not_armor_proof':True,'typed_XP_delta':None,'source_expected_XP_delta':0}
+-    original={i:base.fields(e,a) for i,a in route.actors.items()};wallet={i:e.money(a.view) for i,a in route.actors.items()};clients={};equipped=[]
+-    need(wallet=={47:9720,48:9985} and len(original[47])==20 and len(original[48])==17 and reviewed['owned_gear_UIDs']==GEAR,'EXACT_POST_PURCHASE_OWNED_BASELINE')
+-    for catalog,template,slot,*_ in ITEMS:
+-        rows=[r for r in e.inventory(buyer.view) if r['template']==template];need(len(rows)==1 and rows[0]['id']==GEAR[catalog] and rows[0]['slot']==0 and rows[0]['quantity']==1,'ONE_ALREADY_OWNED_STORAGE_GEAR')
+-    def live():route.live();need(time.monotonic()<=until,'ARMOR_PHASE180')
++async def run_phase(e,route,base,checkpoints,reviewed,item_core):
++    need=e.require;subject,observer=route.actors[47],route.actors[48]
++    need(reviewed.get('execution_ready') is True and set(route.actors)=={47,48} and not route.args.headless,'ONLY_REVIEWED_TWO_RENDERED_OWNERS')
++    state={'status':'IN_PROGRESS','proof':[],'frames':[],'PNG_bytes':0,'uncertain_stage':None,'restoration_pending':False,
++           'new_purchases':0,'new_shots':0,'Use_or_Save':False,'all_five_held_verified':False,
++           'RepairKit':{'status':'PENDING_SEPARATE_CONFIRMED_OWNER','owner_ref':None},'human_art_review_pending':True,'typed_Origin_XP_after':'ROOT_REQUIRED'}
++    clients={};profiles={};original={i:item_core(e.inventory(a.view)) for i,a in route.actors.items()}
++    wallet={i:e.money(a.view) for i,a in route.actors.items()};uids={}
++    for template,name,label in (*HELD,(29,'Helmet','Шлем'),(1,'Rifle','Карабин К-1')):
++        rows=[r for r in e.inventory(subject.view) if r['template']==template and r['parent']=='00000000-0000-0000-0000-000000000000']
++        need(len(rows)==1 and rows[0]['quantity']>=1,'ONE_EXISTING_ROOT_ITEM_'+name.upper());uids[name]=rows[0]['id']
++    need(wallet=={47:9720,48:9985} and len(original[47])==20 and len(original[48])==17,'SEALED_20_17_OWNED_BASELINE')
++    need(original[47][uids['Rifle']][1]==9 and all(original[47][uids[n]][1]==0 for n in ('Helmet',*(n for _,n,_ in HELD))),'INITIAL_RIFLE_HANDS_OTHER_ITEMS_STORAGE')
++    def live():route.live();need(time.monotonic()<=route.work_deadline,'HEAD_HANDS_WORK480')
+     def persist():
+-        raw=json.dumps(state,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'ARMOR_PROGRESS64K');e.native.write_private(route.evidence/'gear-progress.json',state)
++        raw=json.dumps(state,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'PROGRESS64K')
++        e.native.write_private(route.evidence/'head-hands-progress.json',state)
+     async def snap(a,label):
+         live();s=await a.command({'kind':'snapshot'},label);live();base.health(s)
+-        need(s['owner_public_id']==checkpoints[a.ordinal]['public_id']==a.owner and type(s.get('owner_client_id')) is int
+-             and s['owner_client_id']>=0 and clients.get(a.ordinal,s['owner_client_id'])==s['owner_client_id'],'ACTUAL_OWN_PUBLIC_CLIENT_BINDING')
+-        clients[a.ordinal]=s['owner_client_id'];return s
++        need(s['owner_public_id']==a.owner==checkpoints[a.ordinal]['public_id'] and s['shots']==0,'OWN_HEALTHY_NO_NEW_SHOT')
++        cid=s.get('owner_client_id');need(type(cid) is int and cid>=0 and clients.get(a.ordinal,cid)==cid,'ACTUAL_OWNER_CLIENT_BINDING');clients[a.ordinal]=cid
++        p=s.get('owner_profile',{});need(p.get('loaded') is True and p.get('publicId')==a.owner and p.get('scope') and isinstance(p.get('data'),dict),'VALIDATED_OWN_PROFILE_LOADED')
++        need(profiles.get(a.ordinal,p['data'])==p['data'],'NO_PROFILE_SAVE_OR_CHANGE');profiles[a.ordinal]=p['data'];return s
++    def exact(transient=True):
++        for i,a in route.actors.items():
++            current=item_core(e.inventory(a.view));need(set(current)==set(original[i]) and e.money(a.view)==wallet[i],'NO_UID_WALLET_CHANGE')
++            for uid,row in current.items():
++                old=original[i][uid];allowed={old[1]}
++                if transient and i==47:
++                    if uid==uids['Helmet']:allowed={0,11}
++                    elif uid==uids['Rifle']:allowed={1,9}
++                    elif uid in [uids[n] for _,n,_ in HELD]:allowed={0,9}
++                need(row[1] in allowed and row[:1]+row[2:]==old[:1]+old[2:],'EXACT_FLOAT_BITS_ALL_FIELDS_ONLY_DECLARED_SLOT_TRANSITIONS')
++    async def pair(expected,label):
++        await subject.refresh(label+'-view');live();exact();need(base.flags(e,subject)==expected,'FLAGS_DERIVED_CURRENT_INVENTORY')
++        until=min(time.monotonic()+5,route.work_deadline)
++        while True:
++            need(time.monotonic()<=until,'PUBLIC_PEER_FLAGS5S');own=await snap(subject,label+'-own');other=await snap(observer,label+'-peer')
++            need(time.monotonic()<=until,'PUBLIC_PEER_FLAGS5S_AFTER_AWAIT')
++            need(clients[47]!=clients[48],'TWO_DISTINCT_ACTUAL_CLIENTS')
++            distance=math.dist([own['current_position'][k] for k in ('x','y','z')],[other['current_position'][k] for k in ('x','y','z')])
++            need(1<=distance<=1.5,'ACTUAL_CLOSE_HEAD_DISTANCE_1_TO_1_POINT5')
++            c=other.get('clothing_projection',{});peers=[p for p in c.get('remote_players',[]) if p.get('public_id')==subject.owner and p.get('owner_client_id')==clients[47]]
++            if own['clothing_projection'].get('owner_equipment_flags')==expected and len(peers)==1 and peers[0].get('equipment_flags')==expected:
++                need(not c.get('error') and not c.get('truncated') and not c.get('remote_players_truncated') and not peers[0].get('error') and peers[0].get('visual_created') is True,'CURRENT_PUBLIC_PEER_NOT_STALE')
++                return own,other
++            await subject.command({'kind':'wait','seconds':.1},label+'-bounded-flags-wait')
+     async def walk(a,points,label):
+-        for j,(x,z) in enumerate(points):live();await a.move(x,z,label+'-'+str(j));live()
+-    def old_exact():
+-        actual=base.fields(e,buyer);need(set(actual)==set(original[47]),'ALL20_UIDS_NO_ADDITIONS_LOSS')
+-        need({u:r for u,r in actual.items() if u not in GEAR.values()}=={u:r for u,r in original[47].items() if u not in GEAR.values()},'ORIGINAL18_FULL_NATIVE_FIELDS_HANDS_EXACT')
+-        for catalog,_,slot,*_ in ITEMS:
+-            uid=GEAR[catalog];need({k:v for k,v in actual[uid].items() if k!='slot'}=={k:v for k,v in original[47][uid].items() if k!='slot'} and actual[uid]['slot'] in (0,slot),'OWNED_GEAR_ONLY_EXPECTED_TRANSIENT_SLOT')
+-        need(base.fields(e,observer)==original[48] and e.money(buyer.view)==wallet[47] and e.money(observer.view)==wallet[48],'BOTH_WALLETS_OBSERVER17_UNCHANGED')
+-    async def pair(expected,label):
+-        await buyer.refresh(label+'-fresh-owner');live();need(base.flags(e,buyer)==expected,'FLAGS_DERIVED_ACTUAL_OWNED_SLOTS')
+-        end=min(time.monotonic()+5,until)
+-        while True:
+-            need(time.monotonic()<=end,'ARMOR_PUBLIC_FLAGS5S');own=await snap(buyer,label+'-owner');other=await snap(observer,label+'-observer')
+-            need(time.monotonic()<=end,'ARMOR_PUBLIC_FLAGS5S_AFTER_AWAIT')
+-            need(2.5<=math.dist([own['current_position'][k] for k in ('x','y','z')],[other['current_position'][k] for k in ('x','y','z')])<=5,'ACTUAL_DISTINCT_PEER_DISTANCE')
+-            c=other.get('clothing_projection',{});peers=[p for p in c.get('remote_players',[]) if p.get('public_id')==buyer.owner and p.get('owner_client_id')==clients[47]]
+-            if own['clothing_projection'].get('owner_equipment_flags')==expected and len(peers)==1 and peers[0].get('equipment_flags')==expected:
+-                p=peers[0];need(not c.get('error') and not c.get('truncated') and not c.get('remote_players_truncated') and not p.get('error') and p.get('visual_created') is True and not p.get('renderers_truncated'),'ACTUAL_REMOTE_PUBLIC_PROJECTION_COMPLETE')
+-                for _,_,bit,_,mesh,bare in base.CLOTHES:
+-                    for name,on in ((mesh,True),(bare,False)):
+-                        rows=[r for r in p['renderers'] if r['name']==name];need(rows and all(r['enabled'] is on for r in rows),'ORIGINAL_CLOTHING_NO_BASE_DUPLICATE')
+-                state['proof'].append({'state':label,'flags':expected,'owner_client_id':clients[47],'observer_client_id':clients[48],'armor_mesh_structured_observed':False});persist();return own,other
+-            await asyncio.sleep(.1)
+-    async def capture(a,label,expected,remote_view=None):
+-        own,obs=await pair(expected,label+'-binding')
+-        framing=None
+-        if remote_view:
+-            c=obs['owner_aim_projection'];p=own['current_position'];delta=[p[k]+(1.2 if k=='y' else 0)-c['camera_position'][k] for k in ('x','y','z')]
+-            length=math.sqrt(sum(x*x for x in delta));dot=sum(delta[j]*c['camera_forward'][k] for j,k in enumerate(('x','y','z')))/length
+-            yaw=math.radians(own['owner_aim_projection']['yaw_degrees']);v=[obs['current_position']['x']-p['x'],obs['current_position']['z']-p['z']];n=math.hypot(*v)
+-            facing=(v[0]*math.sin(yaw)+v[1]*math.cos(yaw))/n
+-            classification={'front':facing>=.65,'side':abs(facing)<=.35,'rear':facing<=-.65}[remote_view]
+-            framing={'camera_peer_dot':dot,'subject_facing_observer_dot':facing,'requested_view':remote_view,'geometric_framing_met':math.isfinite(dot) and dot>=.85 and classification}
+-            if not framing['geometric_framing_met']:state['pending_views'].append(label)
+-        s=await a.command({'kind':'capture'},label);live();c=s.get('capture',{});name=c.get('file','');need(s['status']=='capture_written' and c.get('actual_screen_readback') is True
+-             and c.get('owner_ready_at_capture') is True and c.get('avatar_camera_present') is True and c.get('graphics_device')=='Metal' and Path(name).name==name and name.endswith('.png'),'ACTUAL_OWNER_METAL_READPIXELS')
+-        p=a.directory/name;size=p.stat().st_size;state['PNG_bytes']+=size;need(0<size<=32*1024*1024 and state['PNG_bytes']<=128*1024*1024,'PNG128M_CAP')
+-        with p.open('rb') as f:need(hashlib.file_digest(f,'sha256').hexdigest()==c['sha256'],'PNG_ACTUAL_SHA')
+-        state['frames'].append({'actor':a.ordinal,'label':label,'expected_flags':expected,'capture':c,'file':str(p),'framing':framing,'human_review_pending':True});persist()
+-    async def equip(item,on,label):
+-        catalog,template,slot,bit,name,*_=item;uid=state['existing_UIDs'][catalog]
+-        await buyer.command({'kind':'menu','menu':'inventory'},label+'-inventory')
+-        await buyer.command({'kind':'ui-button','button_name':'item:'+uid,'label':name},label+'-select-actual-UID')
+-        before=await snap(buyer,label+'-before');kind='Equip' if on else 'Unequip';state['uncertain_stage']=label;persist()
+-        s=await buyer.command({'kind':'ui-button','button_name':'action:'+kind,'label':'Надеть / закрепить' if on else 'Снять','expect_ack':True},label+'-ordinary-ui')
+-        r=s.get('response',{});op=r.get('operation');need(s['status']=='ui_action_confirmed' and r.get('owner_action_ack') is True and op!=before['last_action_operation']
+-             and str(uuid.UUID(op))==op and s['last_action_operation']==op and s['last_action_result']==1,'FRESH_OWNER_EQUIP_UI_ACK')
+-        await buyer.refresh(label+'-slot-readback');need(next(x for x in e.inventory(buyer.view) if x['id']==uid)['slot']==(slot if on else 0),'ACTUAL_NEW_UID_EQUIP_SLOT')
+-        state['uncertain_stage']=None
+-        if on:equipped.append(item)
+-        else:equipped.remove(item)
+-        old_exact();state['proof'].append({'catalog':catalog,'UID':uid,'ui_action':kind,'target':1 if on else 0,'actual_owner_ACK_operation':op});persist()
++        need(isinstance(points,list) and 1<=len(points)<=6 and all(isinstance(p,list) and len(p)==2 and all(type(v) in (int,float) and math.isfinite(v) and abs(v)<=50 for v in p) for p in points),'EXPLICIT_REVIEWED_BOUNDED_ORDINARY_ROUTE')
++        for j,(x,z) in enumerate(points):live();await a.move(x,z,label+'-'+str(j),tolerance=.35);live();await snap(a,label+'-healthy-'+str(j))
++        await a.command({'kind':'wait','seconds':1},label+'-neutral-settle');live()
++    async def capture(a,label,expected,remote=False):
++        seconds=reviewed['manual_focus_seconds'];need(type(seconds) in (int,float) and 0<=seconds<=10,'MANUAL_FOCUS_MAX10')
++        if seconds:await a.command({'kind':'manual','seconds':seconds},label+'-optional-focus')
++        own,other=await pair(expected,label+'-fresh-binding');framing=None
++        if remote:
++            c=other['owner_aim_projection'];head=own['owner_aim_projection']['server_eye_position'];v=[head[k]-c['camera_position'][k] for k in ('x','y','z')];length=math.sqrt(sum(x*x for x in v))
++            dot=sum(v[j]*c['camera_forward'][k] for j,k in enumerate(('x','y','z')))/length
++            yaw=math.radians(own['owner_aim_projection']['yaw_degrees']+reviewed['closeup_routes']['visual_front_offset_degrees']);dx=other['current_position']['x']-own['current_position']['x'];dz=other['current_position']['z']-own['current_position']['z'];facing=(dx*math.sin(yaw)+dz*math.cos(yaw))/math.hypot(dx,dz)
++            need(math.isfinite(dot) and dot>=.85 and facing>=.65,'ACTUAL_CLOSE_HEAD_FRONT_GEOMETRY')
++            framing={'client_derived_head_camera_dot':dot,'subject_front_dot':facing,'head_renderer_structured_observed':False,'readable_face_requires_human':True}
++        s=await a.command({'kind':'capture'},label);live();base.health(s);c=s.get('capture',{});name=c.get('file','')
++        need(s['status']=='capture_written' and c.get('actual_screen_readback') is True and c.get('owner_ready_at_capture') is True and c.get('avatar_camera_present') is True and c.get('focused_at_capture') is True and c.get('graphics_device')=='Metal' and Path(name).name==name and name.endswith('.png'),'ACTUAL_FOCUSED_OWNER_METAL_FRAME')
++        p=a.directory/name;size=p.stat().st_size;state['PNG_bytes']+=size;need(len(state['frames'])<12 and 0<size<=32*1024*1024 and state['PNG_bytes']<=128*1024*1024,'PNG12_32M_EACH_128M_TOTAL')
++        with p.open('rb') as f:need(hashlib.file_digest(f,'sha256').hexdigest()==c['sha256'],'ACTUAL_PNG_SHA')
++        state['frames'].append({'actor':a.ordinal,'label':label,'capture':c,'file':str(p),'framing':framing,'human_review_pending':True});persist()
++    async def ui(name,action,label):
++        uid=uids[name];opened=await subject.command({'kind':'menu','menu':'inventory'},label+'-inventory');need(opened.get('status')=='presentation_hook_invoked','ACTUAL_INVENTORY_MENU')
++        text=dict((n,t) for _,n,t in HELD)|{'Helmet':'Шлем','Rifle':'Карабин К-1'}
++        selected=await subject.command({'kind':'ui-button','button_name':'item:'+uid,'label':text[name]},label+'-select-existing-UID');need(selected.get('status')=='ui_button_invoked','ACTUAL_EXACT_OWN_ITEM_CARD')
++        before=await snap(subject,label+'-before');state['uncertain_stage']=label;persist()
++        words={'Equip':'Надеть / закрепить','Unequip':'Снять','TakeInHands':'Взять в руки'}
++        need(action in words,'ONLY_ORDINARY_EQUIP_OR_HANDS_NO_USE')
++        s=await subject.command({'kind':'ui-button','button_name':'action:'+action,'label':words[action],'expect_ack':True},label+'-ordinary-ui');live()
++        r=s.get('response',{});op=r.get('operation');need(s['status']=='ui_action_confirmed' and r.get('owner_action_ack') is True and op!=before['last_action_operation'] and str(uuid.UUID(op))==op and s['last_action_operation']==op and s['last_action_result']==1,'FRESH_ACTUAL_OWNER_ACTION_ACK')
++        await subject.refresh(label+'-slot-readback');live();slot=11 if action=='Equip' else 0 if action=='Unequip' else 9
++        need(next(x for x in e.inventory(subject.view) if x['id']==uid)['slot']==slot,'ACTUAL_SELECTED_OWN_UID_SLOT');exact()
++        state['uncertain_stage']=None;state['proof'].append({'item':name,'selected_UID':uid,'action':action,'operation':op,'slot':slot});persist()
+     persist()
+     try:
+-        before=await snap(buyer,'existing-gear-before');await snap(observer,'existing-gear-observer-before');need(clients[47]!=clients[48],'TWO_DISTINCT_REAL_CLIENTS');old_exact()
+-        await walk(observer,((9,5.5),(9,4)),'ordinary-front-orientation')
+-        await asyncio.sleep(.75);live();await capture(observer,'remote-front-before-equip',28,'front')
+-        await equip(ITEMS[0],True,'armor-equip');await capture(observer,'remote-front-armor-only',29,'front')
+-        await equip(ITEMS[1],True,'helmet-equip');await buyer.command({'kind':'menu','menu':'inventory'},'both-inventory')
+-        await capture(buyer,'owner-inventory-armor-helmet',31)
+-        await buyer.command({'kind':'menu','menu':'profile'},'appearance-context-profile')
+-        await capture(buyer,'owner-bare-profile-appearance-context-not-armor-proof',31)
+-        await buyer.command({'kind':'menu','menu':'close'},'owner-world-FP');await capture(buyer,'owner-FP-original-hands-no-armor-intrusion',31)
+-        await capture(observer,'remote-front-both-equipped',31,'front')
+-        routes=reviewed['observer_routes'];need(routes==ROUTES,'EXACT_ACCEPTED_FBA4_ROUTES')
+-        for view in ('side','rear'):
+-            points=routes.get(view)
+-            if points:
+-                need(type(points) is list and 1<=len(points)<=6 and all(type(p) is list and len(p)==2 and all(type(x) in (int,float) and math.isfinite(x) for x in p) for p in points),'EXPLICIT_BOUNDED_REVIEWED_OBSERVER_ROUTE')
+-                await walk(observer,points,'ordinary-observer-'+view);await asyncio.sleep(.75);await capture(observer,'remote-'+view+'-both-equipped',31,view)
+-            else:state['pending_views'].append('remote-'+view+'-not-attempted-no-reviewed-clear-route')
+-        if any(routes.get(v) for v in ('side','rear')):await walk(observer,((9,5.5),(9,4)),'ordinary-restored-front');await asyncio.sleep(.75)
+-        await equip(ITEMS[1],False,'helmet-restore-storage');await pair(29,'helmet-off-armor-remains')
+-        await equip(ITEMS[0],False,'armor-restore-storage');await buyer.command({'kind':'menu','menu':'inventory'},'restored-inventory')
+-        await capture(buyer,'owner-inventory-restored-new-items-storage',28);await buyer.command({'kind':'menu','menu':'close'},'owner-restored-world')
+-        await capture(observer,'remote-front-restored-original-clothes',28,'front')
+-        await buyer.refresh('armor-final');await observer.refresh('observer-final');after=await snap(buyer,'armor-final-healthy');await snap(observer,'observer-final-healthy');old_exact()
+-        actual=base.fields(e,buyer);need(actual==original[47] and base.fields(e,observer)==original[48] and e.money(buyer.view)==wallet[47] and len(state['frames'])==10,'ALL20_AND17_FULL_FIELDS_WALLETS_TEN_FRAMES')
+-        need(not state['pending_views'],'ACTUAL_FRAME_GEOMETRY_PENDING_FAIL')
+-        state['status']='NATIVE_EXISTING_GEAR_FRAMES_TYPED_HUMAN_REVIEW_PENDING';persist();return state
++        await snap(subject,'head-initial-subject');await snap(observer,'head-initial-observer');exact(False)
++        routes=reviewed['closeup_routes'];await walk(subject,routes['subject'],'subject-ordinary-park')
++        current=await snap(subject,'subject-actual-settled-pose');offset=routes['visual_front_offset_degrees'];need(type(offset) is int and offset in (0,180) and routes['observer_relative_offsets']==[3,1.5],'EXPLICIT_REVIEWED_VISUAL_FRONT_AND_RELATIVE_APPROACH')
++        yaw=math.radians(current['owner_aim_projection']['yaw_degrees']+offset);p=current['current_position'];points=[[p['x']+d*math.sin(yaw),p['z']+d*math.cos(yaw)] for d in routes['observer_relative_offsets']]
++        state['ordinary_observer_targets']={'points':points,'from_replicated_position_yaw':True,'visual_front_offset_degrees':offset,'camera_or_pose_set':False};persist();await walk(observer,points,'observer-ordinary-close')
++        await pair(28,'head-bare');await capture(observer,'world-head-bare-front',28,True)
++        await subject.command({'kind':'menu','menu':'inventory'},'head-inventory');await capture(subject,'owner-inventory-head-bare',28)
++        await subject.command({'kind':'menu','menu':'profile'},'head-profile-no-save');await subject.command({'kind':'wait','seconds':.25},'profile-hydrate-natural-frame')
++        p=await snap(subject,'profile-readonly');need(p.get('profile_editor',{}).get('loaded') is True and p['profile_editor'].get('confirm') is False,'READONLY_PROFILE_EDITOR_NOT_CONFIRMED');await capture(subject,'owner-profile-head-no-save',28)
++        await ui('Helmet','Equip','helmet-equip');await subject.command({'kind':'menu','menu':'close'},'helmet-world');await capture(observer,'world-head-helmet-front',30,True)
++        await subject.command({'kind':'menu','menu':'inventory'},'helmet-preview');await capture(subject,'owner-inventory-helmet',30)
++        await ui('Helmet','Unequip','helmet-restore-storage');await subject.command({'kind':'menu','menu':'close'},'helmet-off-world');await capture(observer,'world-head-restored-bare',28,True)
++        for _,name,_ in HELD:
++            await ui(name,'TakeInHands','held-'+name);await subject.command({'kind':'menu','menu':'close'},'held-'+name+'-world-no-use');await capture(subject,'new-hands-'+name+'-idle-no-use',28)
++        await ui('Rifle','TakeInHands','restore-original-Rifle');await subject.command({'kind':'menu','menu':'close'},'restored-original-world')
++        await subject.refresh('subject-final');await observer.refresh('observer-final');await snap(subject,'subject-final-healthy');await snap(observer,'observer-final-healthy');exact(False)
++        need(base.flags(e,subject)==base.flags(e,observer)==28 and len(state['frames'])==10,'RESTORED_FLAGS28_TEN_ACTUAL_FRAMES')
++        state['status']='NATIVE_HEAD_FOUR_HELD_RESTORED_TYPED_HUMAN_AND_REPAIRKIT_PENDING';persist();return state
+     except Exception as error:state['failure']=e.code(error);persist();raise
+     finally:
+-        if equipped and state['uncertain_stage'] is None and route.remaining()>=30 and time.monotonic()<until:
++        if state.get('failure') and state['uncertain_stage'] is None and route.remaining()>=30:
+             try:
+-                s=e.native.read_private(buyer.directory/'status.json');need(s.get('complete') is True and s.get('sequence')==buyer.sequence and s.get('owner_public_id')==buyer.owner,'NO_RESTORE_OVER_PENDING_COMMAND')
+-                for item in list(reversed(equipped)):await equip(item,False,'failure-restore-'+item[0])
++                s=e.native.read_private(subject.directory/'status.json');need(s.get('complete') is True and s.get('sequence')==subject.sequence and s.get('owner_public_id')==subject.owner,'NO_RESTORE_OVER_PENDING_COMMAND')
++                await subject.refresh('cleanup-current-owned-slots')
++                if next(r for r in e.inventory(subject.view) if r['id']==uids['Helmet'])['slot']==11:await ui('Helmet','Unequip','failure-helmet-restore')
++                if next(r for r in e.inventory(subject.view) if r['id']==uids['Rifle'])['slot']!=9:await ui('Rifle','TakeInHands','failure-Rifle-restore')
++                await subject.refresh('cleanup-final-owned-slots');exact(False)
+             except Exception:state['restoration_pending']=True
+-        if equipped or state['uncertain_stage'] is not None:state['restoration_pending']=True
++        elif state.get('failure'):state['restoration_pending']=True
+         persist()

@@ -1,0 +1,55 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs
+@@ -24,6 +24,10 @@
+     {
+         public bool Sprinting,HeavyLoad,Sleeping,Raining,Swimming,Submerged;
+         public float AmbientTemperature;
++        // Только server exposure sample, включённый в тот же единственный physiology tick.
++        public bool PsiSource;
++        public float RadiationPerSecond,PsiPerSecond,RadiationReliefPerSecond,PsiReliefPerSecond;
++        public float ArtifactStaminaRecovery,ArtifactTemperatureResistance,ArtifactBleedingReduction;
+     }
+     public static partial class S2Rules
+     {
+@@ -75,22 +79,27 @@
+         // Pure simulation: root supplies elapsed only for a body currently simulated in this world.
+         public static ExpeditionState ProposeTick(ExpeditionState current,float seconds,S2Environment env)
+         {
+-            S2Vitals.Range(seconds,0,10);if(env.Submerged&&!env.Swimming)throw new ArgumentException("Погружённая голова требует водного объёма");S2Vitals.Range(env.AmbientTemperature,-60,60);var n=Edit(current,false);var v=n.Vitals;
++            S2Vitals.Range(seconds,0,10);if(env.Submerged&&!env.Swimming)throw new ArgumentException("Погружённая голова требует водного объёма");S2Vitals.Range(env.AmbientTemperature,-60,60);foreach(float rate in new[]{env.RadiationPerSecond,env.PsiPerSecond})S2Vitals.Range(rate,0,500);foreach(float rate in new[]{env.RadiationReliefPerSecond,env.PsiReliefPerSecond})S2Vitals.Range(rate,0,25f/60);foreach(float benefit in new[]{env.ArtifactStaminaRecovery,env.ArtifactTemperatureResistance,env.ArtifactBleedingReduction})S2Vitals.Range(benefit,0,.5f);var n=Edit(current,false);var v=n.Vitals;
+             // Шаг <=1с ограничивает ошибку пересечения порогов; не зависит от renderer FPS.
+             float left=seconds;while(left>0){float dt=Math.Min(1,left);left-=dt;float load=env.HeavyLoad?2:1;
+                 float drowning=0;if(env.Submerged){drowning=Math.Max(0,dt-v.OxygenSeconds);v.OxygenSeconds=Math.Max(0,v.OxygenSeconds-dt);}else v.OxygenSeconds=Math.Min(S2Catalog.OxygenCapacitySeconds,v.OxygenSeconds+dt*10);
+                 v.Parts[(int)S2BodyPart.Chest]=Math.Max(0,v.Parts[(int)S2BodyPart.Chest]-drowning*S2Catalog.DrowningChestHpPerSecond);
+                 v.Hunger=Math.Max(0,v.Hunger-dt*load/60);v.Thirst=Math.Max(0,v.Thirst-dt*load*(v.Diseases.HasFlag(S2Disease.FoodPoisoning)?3:1.5f)/60);v.Fatigue=Math.Max(0,Math.Min(100,v.Fatigue+dt*(v.Sleeping?-15:1)/60));
+-                if(env.Sprinting&&v.Life==S2LifeState.Conscious){v.Stamina=Math.Max(0,v.Stamina-15*dt);v.RestSeconds=0;}else{float eligible=Math.Max(0,dt-Math.Max(0,2-v.RestSeconds));v.RestSeconds=Math.Min(2,v.RestSeconds+dt);v.Stamina=Math.Min(n.StaminaMaximum,v.Stamina+12*eligible);}
+-                float bleed=v.Bleeding.Sum(b=>b==2?60:b==1?20:0);v.BloodMl=Math.Max(0,v.BloodMl-bleed*dt/60);
++                if(env.Sprinting&&v.Life==S2LifeState.Conscious){v.Stamina=Math.Max(0,v.Stamina-15*dt);v.RestSeconds=0;}else{float eligible=Math.Max(0,dt-Math.Max(0,2-v.RestSeconds));v.RestSeconds=Math.Min(2,v.RestSeconds+dt);v.Stamina=Math.Min(n.StaminaMaximum,v.Stamina+12*eligible*(1+env.ArtifactStaminaRecovery));}
++                float bleed=v.Bleeding.Sum(b=>b==2?60:b==1?20:0);v.BloodMl=Math.Max(0,v.BloodMl-bleed*dt/60*(1-env.ArtifactBleedingReduction));
+                 // Стартовый климатический профиль: внешний холод/жара тянут температуру постепенно.
+                 v.Wetness=Math.Max(0,Math.Min(100,v.Wetness+dt*(env.Swimming?10:env.Raining?1:-.1f)));
+                 float target=env.AmbientTemperature<10?35-v.Wetness/100f:env.AmbientTemperature>35?39:37;
+-                v.Temperature=Math.Max(20,Math.Min(45,v.Temperature+(target-v.Temperature)*dt/600));
++                v.Temperature=Math.Max(20,Math.Min(45,v.Temperature+(target-v.Temperature)*dt/600*(1-env.ArtifactTemperatureResistance)));
+                 if(v.Temperature<35)v.Diseases|=S2Disease.Hypothermia;
+-                float damage=(v.Diseases.HasFlag(S2Disease.WoundInfection)?.01f:0)+(v.Hunger==0?.02f:0)+(v.Thirst==0?.03f:0)+(v.Temperature<33||v.Temperature>41?.1f:0)+(v.Radiation>=100?.2f:0)+(v.Psi>=100?.2f:0);
++                v.Radiation=Math.Max(0,Math.Min(100,v.Radiation+(env.RadiationPerSecond-env.RadiationReliefPerSecond)*dt));
++                v.Psi=Math.Max(0,Math.Min(100,v.Psi+(env.PsiPerSecond-env.PsiReliefPerSecond-(env.PsiSource?0:2f/60))*dt));
++                // Health=sum(parts)/5: 1 part-HP/s распределённо = 1 displayed HP/5s на критическую шкалу.
++                float hazardCriticalDamage=(v.Radiation>=100?1f:0)+(v.Psi>=100?1f:0);
++                if(hazardCriticalDamage>0){v.Shock=Math.Min(100,v.Shock+hazardCriticalDamage*.2f*dt);v.Sleeping=false;}
++                float damage=(v.Diseases.HasFlag(S2Disease.WoundInfection)?.01f:0)+(v.Hunger==0?.02f:0)+(v.Thirst==0?.03f:0)+(v.Temperature<33||v.Temperature>41?.1f:0)+hazardCriticalDamage;
+                 for(int i=0;i<7;i++)v.Parts[i]=Math.Max(0,v.Parts[i]-damage*dt*S2Vitals.Maximum((S2BodyPart)i)/500);
+-                TickWounds(n,dt);v.Psi=Math.Max(0,v.Psi-dt*2/60);v.Evaluate();if(v.Life==S2LifeState.Unconscious)v.UnconsciousSeconds=Math.Min(31536000,v.UnconsciousSeconds+dt);if(v.Life==S2LifeState.Dead)break;
++                TickWounds(n,dt);v.Evaluate();if(v.Life==S2LifeState.Unconscious)v.UnconsciousSeconds=Math.Min(31536000,v.UnconsciousSeconds+dt);if(v.Life==S2LifeState.Dead)break;
+             }
+             if(v.Life!=S2LifeState.Conscious)n.Craft=null;return Done(n);
+         }
+@@ -178,6 +187,6 @@
+     {
+         internal void DrinkS2(Guid id){var item=items.Single(i=>i.Id==id);item.WaterMl=Math.Max(0,item.WaterMl-S2Catalog.WaterPortionMl);item.Quantity=(item.WaterMl+999)/1000;if(item.Quantity==0)items.Remove(item);}
+         internal void ConsumeS2(Guid id,int count){var item=items.Single(i=>i.Id==id);if(count<=0||item.Quantity<count)throw new InvalidOperationException("Недостаточно материала");item.Quantity-=count;if(item.Quantity==0)items.Remove(item);}
+-        internal void AddS2(S1ItemTemplate type,Guid id,int count,string origin){if(id==Guid.Empty||items.Any(i=>i.Id==id)||count<=0||count>S1InventoryCatalog.StackLimit(type))throw new InvalidOperationException("Неверный результат");items.Add(new S1InventoryItem{Id=id,Template=type,Quantity=count,Origin=origin,Slot=S1ItemSlot.Storage});}
++        internal void AddS2(S1ItemTemplate type,Guid id,int count,string origin){if(id==Guid.Empty||items.Any(i=>i.Id==id)||count<=0||count>S1InventoryCatalog.StackLimit(type))throw new InvalidOperationException("Неверный результат");items.Add(new S1InventoryItem{Id=id,Template=type,Quantity=count,Origin=origin,Slot=S1ItemSlot.Storage,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(type)});}
+     }
+ }

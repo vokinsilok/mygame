@@ -1,0 +1,145 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s4_v77_found_ui_activate_a",
+  "steps": [
+    {
+      "kind": "arrival",
+      "id": "continue",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "entrySettle",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 4
+    },
+    {
+      "kind": "request",
+      "id": "owner_barrier",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "viewSettle",
+      "kind": "wait",
+      "seconds": 0.4,
+      "timeout": 4
+    },
+    {
+      "kind": "menu",
+      "id": "close",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "kind": "request",
+      "id": "market_before",
+      "action": "vehicle-market",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.type": "vehicle-market",
+        "response.detail.contract": "VAC1",
+        "response.detail.found.count": 9,
+        "response.detail.found.contentRevision": "original-002",
+        "response.detail.found.applied": false,
+        "response.detail.found.revision": 2
+      }
+    },
+    {
+      "kind": "snapshot",
+      "id": "before",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0
+      }
+    },
+    {
+      "kind": "menu",
+      "id": "inventory_navigation",
+      "menu": "inventory",
+      "timeout": 5
+    },
+    {
+      "kind": "ui-button",
+      "id": "open_transport",
+      "label": "Транспорт",
+      "button_name": "Транспорт",
+      "expect_ack": false,
+      "timeout": 15
+    },
+    {
+      "kind": "ui-button",
+      "id": "select_authored_found",
+      "label": "Активировать найденный транспорт",
+      "expect_ack": false,
+      "timeout": 30
+    },
+    {
+      "kind": "capture",
+      "id": "found_confirmation",
+      "timeout": 15
+    },
+    {
+      "kind": "ui-button",
+      "id": "confirm_authored_found",
+      "label": "Подтверждаю действие",
+      "expect_ack": false,
+      "timeout": 10
+    },
+    {
+      "kind": "wait",
+      "id": "preload_wait_a",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "kind": "wait",
+      "id": "preload_wait_b",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "kind": "wait",
+      "id": "preload_wait_c",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "kind": "capture",
+      "id": "activation_outcome_ui",
+      "timeout": 15
+    },
+    {
+      "kind": "menu",
+      "id": "close_after_result",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "kind": "request",
+      "id": "market_after",
+      "action": "vehicle-market",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.type": "vehicle-market",
+        "response.detail.contract": "VAC1",
+        "response.detail.found.count": 9,
+        "response.detail.found.contentRevision": "original-002"
+      }
+    },
+    {
+      "kind": "snapshot",
+      "id": "after",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0
+      }
+    }
+  ]
+}

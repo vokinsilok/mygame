@@ -1,0 +1,205 @@
+{
+  "purpose": "devgame-s3-rescue49-source-aim-diagnostic-v7",
+  "status": "PLAN_ONLY_NO_SHOTS_NO_V8",
+  "old_six_shot_cap_exhausted": true,
+  "old_route_status": "FAILED",
+  "old_summary_sha256": "b0a40e388293d3a86abea333c61eebc09294d75be849e832285079620425002e",
+  "old_private_index_sha256": "40ab16beb44013ff903f639a56109c68248dfce0c3ba5e9581d30eaf1b7db8f0",
+  "source_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs": "4c5691732377a5bf10143f3d304328096e7d5f0c71e1aae934444ecfc22a752d",
+    "apps/unity/DevGame/Assets/DevGame/S1/Prefabs/S1Player.prefab": "daff863e35f50940dea3585af9c02d4fb9b86db70c25dc3eed9b240c4a299c78",
+    "work/s3-t3-rescue49/runner-staged/rescue49-v7.py": "74df0885b0163000290964909003fe54a58167faab8a62c7d1d22b9ec820f5ec"
+  },
+  "source_findings": {
+    "rifle_muzzle": "B=ServerEyePosition-up*.205+Right(Yaw)*.22; muzzle=B+normalized(requestAim)*1.37",
+    "projectile_sphere_radius_m": 0.65,
+    "projectile_step": "dt=min(Time.deltaTime,.05); ray segment from current origin, gravity term, drag, worldhit wins if before mutant sphere",
+    "eye_getter": "FootPosition+up*EyeHeight(Stance)+Right(Yaw)*Lean; FootPosition=TransformPoint(controller.center)-up*controller.height/2",
+    "prefab": {
+      "height": 1.8,
+      "center_y": 0.9,
+      "radius": 0.35,
+      "skin": 0.03
+    },
+    "eye_only_muzzle_perpendicular_offset_upper_bound_m": 0.30070749907509786,
+    "root_cause_confirmed": false,
+    "reason": "Offset alone is inside .65 sphere when derived eye is correct and ray clear; unobserved actual eye/stance/lean/scale or obstruction/trajectory must be resolved."
+  },
+  "reconstructed_payloads": [
+    {
+      "stationary_sequence": 11,
+      "sample_path": "work/s3-t3-stand/stands/t3-r1/private/native-187e7314ed7242a4b9c8637ceaaad422/step-0011.json",
+      "sample_sha256": "16834a6bef67fdcde488590c659525dd8c656531f404acbbb23ad89b44d508ca",
+      "public_position": {
+        "x": 0.209183291,
+        "y": 0.029999733,
+        "z": -0.508737
+      },
+      "public_mutant_position": {
+        "x": 2.0,
+        "y": 0.02,
+        "z": -32.0
+      },
+      "derived_eye_assumption": {
+        "x": 0.209183291,
+        "y": 1.629999733,
+        "z": -0.508737
+      },
+      "source_reconstructed_aim_not_raw_payload": {
+        "x": 0.0567490913975641,
+        "y": -0.030421378310723664,
+        "z": -0.9979248871369162
+      },
+      "counterfactual_models": [
+        {
+          "assumed_yaw_degrees_not_observed": 0,
+          "straight_line_sphere_center_miss_distance_m": 0.3001241698358124,
+          "sphere_radius_m": 0.65,
+          "includes_gravity_spread_world_occlusion": false
+        },
+        {
+          "assumed_yaw_degrees_not_observed": 180,
+          "straight_line_sphere_center_miss_distance_m": 0.3006425739610594,
+          "sphere_radius_m": 0.65,
+          "includes_gravity_spread_world_occlusion": false
+        }
+      ]
+    },
+    {
+      "stationary_sequence": 25,
+      "sample_path": "work/s3-t3-stand/stands/t3-r1/private/native-187e7314ed7242a4b9c8637ceaaad422/step-0025.json",
+      "sample_sha256": "9dc7d2f37966d41d56c15ee47e4f23e357ec4bd892f1c685b8f3134435030218",
+      "public_position": {
+        "x": 0.209183291,
+        "y": 0.029999733,
+        "z": -0.508737
+      },
+      "public_mutant_position": {
+        "x": 2.0,
+        "y": 0.02,
+        "z": -32.0
+      },
+      "derived_eye_assumption": {
+        "x": 0.209183291,
+        "y": 1.629999733,
+        "z": -0.508737
+      },
+      "source_reconstructed_aim_not_raw_payload": {
+        "x": 0.0567490913975641,
+        "y": -0.030421378310723664,
+        "z": -0.9979248871369162
+      },
+      "counterfactual_models": [
+        {
+          "assumed_yaw_degrees_not_observed": 0,
+          "straight_line_sphere_center_miss_distance_m": 0.3001241698358124,
+          "sphere_radius_m": 0.65,
+          "includes_gravity_spread_world_occlusion": false
+        },
+        {
+          "assumed_yaw_degrees_not_observed": 180,
+          "straight_line_sphere_center_miss_distance_m": 0.3006425739610594,
+          "sphere_radius_m": 0.65,
+          "includes_gravity_spread_world_occlusion": false
+        }
+      ]
+    },
+    {
+      "stationary_sequence": 39,
+      "sample_path": "work/s3-t3-stand/stands/t3-r1/private/native-187e7314ed7242a4b9c8637ceaaad422/step-0039.json",
+      "sample_sha256": "9978d4df73083fee552caa39222339a1935a0821a2e661d66da84df285345aba",
+      "public_position": {
+        "x": 0.209183291,
+        "y": 0.029999733,
+        "z": -0.508737
+      },
+      "public_mutant_position": {
+        "x": 2.0,
+        "y": 0.02,
+        "z": -32.0
+      },
+      "derived_eye_assumption": {
+        "x": 0.209183291,
+        "y": 1.629999733,
+        "z": -0.508737
+      },
+      "source_reconstructed_aim_not_raw_payload": {
+        "x": 0.0567490913975641,
+        "y": -0.030421378310723664,
+        "z": -0.9979248871369162
+      },
+      "counterfactual_models": [
+        {
+          "assumed_yaw_degrees_not_observed": 0,
+          "straight_line_sphere_center_miss_distance_m": 0.3001241698358124,
+          "sphere_radius_m": 0.65,
+          "includes_gravity_spread_world_occlusion": false
+        },
+        {
+          "assumed_yaw_degrees_not_observed": 180,
+          "straight_line_sphere_center_miss_distance_m": 0.3006425739610594,
+          "sphere_radius_m": 0.65,
+          "includes_gravity_spread_world_occlusion": false
+        }
+      ]
+    },
+    {
+      "stationary_sequence": 53,
+      "sample_path": "work/s3-t3-stand/stands/t3-r1/private/native-187e7314ed7242a4b9c8637ceaaad422/step-0053.json",
+      "sample_sha256": "39ddea53b603346ab01a864dcabdfbafe7c240276f9e57b022ded2cad49f58e3",
+      "public_position": {
+        "x": 0.209183291,
+        "y": 0.029999733,
+        "z": -0.508737
+      },
+      "public_mutant_position": {
+        "x": 2.0,
+        "y": 0.02,
+        "z": -32.0
+      },
+      "derived_eye_assumption": {
+        "x": 0.209183291,
+        "y": 1.629999733,
+        "z": -0.508737
+      },
+      "source_reconstructed_aim_not_raw_payload": {
+        "x": 0.0567490913975641,
+        "y": -0.030421378310723664,
+        "z": -0.9979248871369162
+      },
+      "counterfactual_models": [
+        {
+          "assumed_yaw_degrees_not_observed": 0,
+          "straight_line_sphere_center_miss_distance_m": 0.3001241698358124,
+          "sphere_radius_m": 0.65,
+          "includes_gravity_spread_world_occlusion": false
+        },
+        {
+          "assumed_yaw_degrees_not_observed": 180,
+          "straight_line_sphere_center_miss_distance_m": 0.3006425739610594,
+          "sphere_radius_m": 0.65,
+          "includes_gravity_spread_world_occlusion": false
+        }
+      ]
+    }
+  ],
+  "raw_outbound_payloads_retained_or_claimed": false,
+  "new_observations_required": [
+    "Mac28 reviewed helper source/fullbuild/executable pins",
+    "No-shot full owner_aim_projection and public NPC stable samples",
+    "Actual own getterEye vs NetworkPosition+1.6; yaw/stance/lean/camera/transform scale/controller geometry",
+    "3D clear-line evidence including map blockers and scope local/client/static vs actualserver"
+  ],
+  "proposed_aim": "normalize(publicMutantPose+up*.65-(observedEye-up*.205+Right(observedYaw)*.22)); 1.37 ahead term cancels only on unperturbed line",
+  "new_two_shot_diagnostic": {
+    "authorized_to_execute_here": false,
+    "requires_observed_correction_and_explicit_new_root_scope": true,
+    "old_fail_or_old_cap_not_reopened": true,
+    "max_shots": 2,
+    "not_started": true
+  },
+  "v8_code_written": false,
+  "native_HTTP_SQL_services_compile_executed_here": false,
+  "plan_sha256": "65ba9061253e7b4500acfffcf68aea62be378642052d6739b30efa8120976dd2"
+}

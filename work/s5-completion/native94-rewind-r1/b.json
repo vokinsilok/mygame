@@ -1,0 +1,128 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v94_actor4_lag_b_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "exitThroughDoor",
+      "kind": "move",
+      "x": 0,
+      "z": -25,
+      "timeout": 30,
+      "tolerance": 0.12
+    },
+    {
+      "id": "road0",
+      "kind": "move",
+      "x": 35,
+      "z": -25,
+      "timeout": 30,
+      "tolerance": 0.12
+    },
+    {
+      "id": "road1",
+      "kind": "move",
+      "x": 70,
+      "z": -25,
+      "timeout": 30,
+      "tolerance": 0.12
+    },
+    {
+      "id": "road2",
+      "kind": "move",
+      "x": 99,
+      "z": -25,
+      "timeout": 30,
+      "tolerance": 0.12
+    },
+    {
+      "id": "readyPosition",
+      "kind": "move",
+      "x": 120,
+      "z": -25,
+      "timeout": 10,
+      "tolerance": 0.08
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "medical.body_health.0": {
+          "$gte": 1
+        },
+        "s4_content.collision_ready_at_owner": true
+      }
+    },
+    {
+      "id": "moveGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-ready",
+        "seconds": 240
+      }
+    },
+    {
+      "id": "advance",
+      "kind": "move",
+      "x": 110,
+      "z": -25,
+      "timeout": 12,
+      "tolerance": 0.1
+    },
+    {
+      "id": "afterHit",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "hit-done",
+        "seconds": 240
+      },
+      "expect": {
+        "life": 0,
+        "money": 100000
+      }
+    },
+    {
+      "id": "afterReplay",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "replay-done",
+        "seconds": 240
+      },
+      "expect": {
+        "life": 0,
+        "money": 100000
+      }
+    },
+    {
+      "id": "targetViewGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-view-done",
+        "seconds": 240
+      }
+    },
+    {
+      "id": "view",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

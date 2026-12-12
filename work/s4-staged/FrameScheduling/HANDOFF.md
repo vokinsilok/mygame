@@ -1,0 +1,11 @@
+# Ограниченный приоритет сохранения мира
+
+Main,07.11.2026. Только исходники на composition20; active/Unity/компилятор/тесты не запускались.
+
+При наступлении world tick Requested закрывает новые игровые изменения и запуск фоновых задач. Уже начатые commits и очередь попаданий завершаются; новые rounds не симулируются на время запроса. Readonly меню остаются в прежнем lane, а heartbeat/renew/stop acknowledgement продолжаются. Pending intent сохраняется до возобновления. FIFO acquisition s3Lane ограничен остатком исходных10с; watchdog начинается при Request, без перезапуска срока на каждой попытке. Не повышены queue/caps/deadline и не исключены busy bodies.
+
+После получения lane capture получает один S4PhysicsSpaces physics owner. Default Physics временно переводится из FixedUpdate в Script без вызова Simulate; местные room PhysicsScene не шагают. Это не замена Rigidbody на kinematic: velocity, pose и contact cache не пересоздаются. Avatar FixedUpdate получает отдельный scoped hold с восстановлением прежнего флага; vehicle motor и prop FixedUpdate пропускают шаг. Летящие bullets остаются теми же объектами с age/velocity/position/pins; им не нужно исчезать, проверка rounds.Count==0 удалена. Попадания, находящиеся в очереди, по-прежнему должны быть подтверждены до capture. Существующий immutable seal/batches32/cursor/early recovery/body512/plan192MiB/4MiB/128entities не менялся.
+
+После полного ACK или отмены до отправки hold снимается, временный владелец освобождается. UNKNOWN после seal сохраняет lane/Busy/physics hold и ведёт к прежнему quarantine/restart recovery. На уничтожении своего physics owner возвращается только принадлежащий ему исходный global mode. Сторонний Script simulation owner отклоняется, не перезаписывается.
+
+Ограничения: это source implementation, не доказательство непрерывного боя/плавности/latency/500. Actual pause и прогрев, lease expiry/close, UI retry, живые тела/пули/машины/props в комнатах и на поверхности, lost ACK/restart и сохранение контактов требуют проверки в единомТ4. Реальные clocks во время краткого hold продолжаются; прежние deadman/lease deadlines не удлинены. Другие пользовательские producers должны использовать этот же requested/hold seam при добавлении в С5. Не создавать второй physics owner.

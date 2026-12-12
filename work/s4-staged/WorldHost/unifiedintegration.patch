@@ -1,0 +1,312 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -28,10 +28,14 @@
+             public S3SpawnState Spawn;
+             public S4TerritoryState Territories;
+             public S4VehicleState Vehicles;
++            public S4ZoneState Zone;
++            public S4ClimateState Climate;
+             public S3Realm Copy()=>JsonConvert.DeserializeObject<S3Realm>(JsonConvert.SerializeObject(this));
+-            public object[] Documents()=>new object[]{Economy,Auction,Society,Storage,Progress,Administration,Spawn,Territories,Vehicles};
+-        }
+-        static readonly string[] S3DocumentNames={"economy","auction","society","storage","progress","administration","spawn","territories","vehicles"};
++            public object[] Documents()=>Zone==null?new object[]{Economy,Auction,Society,Storage,Progress,Administration,Spawn,Territories,Vehicles}:new object[]{Economy,Auction,Society,Storage,Progress,Administration,Spawn,Territories,Vehicles,Zone,Climate};
++        }
++        static readonly string[] S3BaseDocumentNames={"economy","auction","society","storage","progress","administration","spawn","territories","vehicles"};
++        static readonly string[] S4WorldDocumentNames={"economy","auction","society","storage","progress","administration","spawn","territories","vehicles","zone","climate"};
++        string[] S3DocumentNames=>S4WorldEnabled?S4WorldDocumentNames:S3BaseDocumentNames;
+         readonly Dictionary<string,long> s3Versions=new Dictionary<string,long>();
+         readonly SemaphoreSlim s3Lane=new SemaphoreSlim(1,1);
+         S3Realm s3Realm;
+@@ -196,7 +200,9 @@
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+                     ObserveS3AuctionRace(session,operation,request,"enqueue");
+ #endif
+-                    s3Queued++;_ = RunS3Request(session,operation,request);
++                    s3Queued++;
++                    if(IsS4ZoneCommand((string)request["action"]))_ = RunS4ZoneRequest(session,operation,request);
++                    else _ = RunS3Request(session,operation,request);
+                 }catch(Exception){
+                     if(operation!=Guid.Empty&&IsS4MenuCommand((string)request?["action"]))
+                     {try{SendS3(session,S4MenuQueueReply(session,operation,request,"Операция не подтверждена. Повторите с тем же идентификатором"));}catch(Exception){}}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
+@@ -25,6 +25,7 @@
+                 Society=S3Decode<S3SocietyState>(records[2])??S3SocietyRules.CreateState(worldId),Storage=S3Decode<S3StorageState>(records[3])??S3StorageRules.CreateState(worldId),
+                 Progress=S3Decode<S3ProgressState>(records[4])??new S3ProgressState{ServerId=worldId},Administration=S3Decode<S3AdministrationState>(records[5])??S3Administration.Create(worldId,owner),Spawn=S3Decode<S3SpawnState>(records[6])??S3SpawnRules.CreateState(worldId),
+                 Territories=S3Decode<S4TerritoryState>(records[7])??S4TerritoryRules.CreateState(worldId),Vehicles=S3Decode<S4VehicleState>(records[8])??S4VehicleRules.Create(worldId,s4TerritoryRun)};
++            if(S4WorldEnabled){realm.Climate=RestoreS4ClimateDocument(records[10]);realm.Zone=RestoreS4ZoneDocument(records[9],realm.Climate);}
+             if(realm.Economy.ServerId!=serverId||realm.Auction.ServerId!=serverId||realm.Society.ServerId!=worldId||realm.Storage.ServerId!=worldId||realm.Progress.ServerId!=worldId||realm.Administration.ServerId!=worldId||realm.Spawn.ServerId!=worldId||realm.Territories.ServerId!=worldId||realm.Vehicles.ServerId!=worldId)throw new InvalidOperationException("S3_WORLD_NAMESPACE");
+             ApplyS3Settings(realm);economy.Validate();realm.Auction.Validate();S3SocietyRules.Validate(realm.Society);S3StorageRules.Validate(realm.Storage);S3SpawnRules.Validate(realm.Spawn,SpawnSettings(realm,Guid.Empty,null));ValidateS3LiveConfiguration(realm);S4TerritoryRules.Validate(realm.Territories,realm.Society);return realm;
+         }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -122,6 +122,7 @@
+                 await RestoreCombatWorld();
+                 await RestoreS3World();
+                 if (field == null) field = await store.EnsureResourceAsync(worldId, FieldKey, lifetime.Token);
++                await RestoreS4WorldHost();
+                 if (stopping) return;
+                 if (!game.Network.StartServer()) throw new InvalidOperationException("S1_SERVER_START_FAILED");
+                 ActivateS4Vehicles();
+@@ -306,7 +307,7 @@
+         void SimulateWorldFrame()
+         {
+             if (game == null || !game.Network.IsServer || stopping) return;
+-            SampleS4TerritoryBoundary();StepS4VehicleRuntime();
++            SampleS4TerritoryBoundary();SetS4HostStreamingTargets();StepS4VehicleRuntime();
+             double now = Time.realtimeSinceStartupAsDouble;
+             foreach (Session closed in new List<Session>(pendingStopAcknowledgements))
+                 if (!closed.StopAckSending && now >= closed.NextStopAck) _ = AcknowledgeStopped(closed);
+@@ -335,9 +336,10 @@
+             }
+             if (File.Exists(Path.Combine(Path.GetTempPath(), "devgame-s1.stop"))) { _ = Shutdown(); return; }
+             StepSurvival();
++            StepS4WorldHost();
+             StepS3();
+             StepProjectiles();
+-            StepMutant();
++            if(!S4WorldEnabled)StepMutant(); // S4 population имеет отдельный следующий cut; legacy actor не выдаётся за неё.
+         }
+         async Task Renew(ulong client, Session s)
+         {
+@@ -356,7 +358,7 @@
+                 // Здоровье — проекция сохранённой физиологии; avatar не меняет агрегат.
+             }
+             s.CapturedAt = Time.realtimeSinceStartupAsDouble;
+-            if (s.Detector) state.ConsumeDetectorCharge((float)Math.Max(0, s.CapturedAt - s.DetectorChargedAt));
++            if (s.Detector&&!S4WorldEnabled) state.ConsumeDetectorCharge((float)Math.Max(0, s.CapturedAt - s.DetectorChargedAt));
+         }
+         async Task<bool> SavePose(ulong client, Session s)
+         {
+@@ -388,6 +390,7 @@
+             if(pendingAtEntry!=null&&pendingAtEntry.Operation==id){
+                 if(!SamePendingIntent(pendingAtEntry,kind,aim)){Say(s,"S1_OPERATION_PAYLOAD_CHANGED");AckWeapon(s,id,true);}return;
+             }
++            if(S4WorldEnabled&&kind==ExpeditionAction.ToggleDetector){Say(s,"Воспользуйтесь действиями Зоны");AckWeapon(s,id,true);return;}
+             // Поза и переключение S2 не являются этим durable Expedition intent.
+             if(kind==ExpeditionAction.AimWeapon||kind==ExpeditionAction.LowerWeapon||kind==ExpeditionAction.ToggleDetector){
+                 if(s.State.Vitals.Life!=S2LifeState.Conscious||s.State.Vitals.Sleeping||player.ArrivalSelectionAllowed.Value||player.S3ControlBlocked.Value){AckWeapon(s,id,true);return;}
+@@ -481,6 +484,8 @@
+                         requestPlayer.Project(s.State,prior);AckWeapon(s,operation,false);return;
+                     }
+                 }
++                if(S4WorldEnabled&&(action==ExpeditionAction.RecoverArtifact||action==ExpeditionAction.CompleteQuest||action==ExpeditionAction.ToggleDetector))
++                    throw new InvalidOperationException("Используйте действия Зоны: добытый UID продаётся/сдаётся обычным путём без перезапуска поля");
+                 ExpeditionState current = s.State.Copy(); Capture(s, current);
+                 WorldResourceMutation resourceChange = null;
+                 Guid sourceItem = Guid.Empty;
+@@ -629,7 +634,7 @@
+         }
+         void BroadcastField()
+         {
+-            if (field == null || !game.Network.IsServer || game.Network.ConnectedClients.Count == 0) return;
++            if (S4WorldEnabled || field == null || !game.Network.IsServer || game.Network.ConnectedClients.Count == 0) return;
+             using (var writer = new FastBufferWriter(16, Unity.Collections.Allocator.Temp)) {
+                 writer.WriteValueSafe(field.State == WorldResourceState.Unclaimed); writer.WriteValueSafe(field.Generation);
+                 game.Network.CustomMessagingManager.SendNamedMessageToAll("s1-field", writer, NetworkDelivery.ReliableSequenced);
+@@ -695,6 +700,7 @@
+         {
+             PrepareS4VehicleShutdown();
+             stopping = true;SampleS4TerritoryBoundary();s4SamplingStopped=true;
++            if(!await DrainS4WorldHost())return;
+             if(!await FlushS4VehiclesForShutdown())return;
+             foreach (Session s in sessions.Values) { s.Authority?.Revoke(); if (s.Player != null) s.Player.Avatar.StopServerSimulation(); }
+             try{await DrainS4TerritoriesForShutdown();}catch(Exception e){Debug.LogError("S4_STOP_TERRITORIES_UNSAVED "+e.GetType().Name);return;}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -50,6 +50,7 @@
+                     else if (now >= job.Due) { s.SurvivalJob = null; s.Player.ActionEnds.Value = 0; _ = FinishSurvival(s, job); continue; }
+                 }
+                 if (now - s.LastSimulation < 1 || s.State.Vitals.Life == S2LifeState.Dead) continue;
++                if(S4WorldEnabled)continue; // Единственный физиологический tick принадлежит S4 world/body commit.
+                 float dt = (float)Math.Min(10, now - s.LastSimulation); s.LastSimulation = now;
+                 try {
+                     var next = S2Rules.ProposeTick(s.State, dt, new S2Environment { AmbientTemperature = s.Player.Avatar.ServerSwimming ? 6 : 15, Sprinting = s.Player.Avatar.ServerIsSprinting, Swimming = s.Player.Avatar.ServerSwimming, Submerged = s.Player.Avatar.ServerHeadSubmerged, HeavyLoad = s.State.Overweight });
+@@ -290,6 +291,7 @@
+         {
+             SampleS4TerritoryBoundary();s.State=state;SampleS4TerritoryBoundary();s.Version=version;s.SimulationDirty=false;s.NextSnapshot=0;s.DetectorChargedAt=s.CapturedAt;
+             s.Detector=state.HandsId!=Guid.Empty&&state.HandsId==state.DetectorId&&state.DetectorChargeSeconds>0;
++            if(S4WorldEnabled)s.Detector=s.Detector&&s3Realm.Zone.Bodies.TryGetValue(state.BodyId,out var zoneBody)&&zoneBody.DetectorActive;
+             if(s.Player!=null){s.Player.DetectorActive.Value=s.Detector;s.Player.Project(state,message);}
+         }
+         async Task<ExpeditionState> WriteSurvivor(Session s, ExpeditionState state, Guid operation, string message, S2ActionJob job=null,S3AuthoritativeEvent extraEvent=null)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs
+@@ -19,7 +19,7 @@
+             public S4ZoneActor Capture(Guid characterId)
+             {
+                 var s=root.sessions.Values.SingleOrDefault(x=>x.Character==characterId&&(root.CurrentS3Admission(x)||x.Detached&&Time.realtimeSinceStartupAsDouble<x.VulnerableUntil));
+-                if(s==null||s.Player==null||s.Player.Avatar==null||s.Busy||s.Freezing||root.HasQueuedCombat(s))throw new InvalidOperationException("S4_SESSION_NOT_CURRENT");
++                if(s==null||s.Player==null||s.Player.Avatar==null||s.Busy&&!root.s4WorldCaptureOwners.Contains(s)||s.Freezing||root.HasQueuedCombat(s))throw new InvalidOperationException("S4_SESSION_NOT_CURRENT");
+                 if(!Guid.TryParseExact(root.S3NavigationContextFor(s,out _).Scope,"N",out var admission)||admission==Guid.Empty)throw new InvalidOperationException("S4_ADMISSION_CONTEXT_MISSING");
+                 var avatar=s.Player.Avatar;var env=climate(characterId,new S2Environment{AmbientTemperature=avatar.ServerSwimming?6:15,Sprinting=avatar.ServerIsSprinting,Swimming=avatar.ServerSwimming,Submerged=avatar.ServerHeadSubmerged,HeavyLoad=s.State.Overweight});
+                 var position=s.Player.transform.position;var exposure=localExposure(position)??throw new InvalidOperationException("S4_LOCAL_EXPOSURE_UNAVAILABLE");
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
+@@ -33,6 +33,7 @@
+                 var prior=await store.LoadWorldOperationAsync(worldId,raw.OperationId,lifetime.Token);
+                 if(prior!=null){if(prior.ActorCharacterId!=raw.ActorCharacterId||!prior.Result.SequenceEqual(raw.Result))throw new InvalidOperationException("S3_EVENT_OPERATION_BINDING");return await ReloadS3EventCommit(poststates.Keys);}
+                 work=new S3Work{Actor=raw.ActorCharacterId,Operation=raw.OperationId,Now=DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=s3Realm.Copy(),Characters=poststates.ToDictionary(p=>p.Key,p=>p.Value.Copy())};
++                StageS4WorldRaw(work,raw);
+                 StageS4TerritoryBoundary(work);
+                 edit?.Invoke(work.Realm);
+                 if(consumedBefore!=null){
+@@ -58,7 +59,7 @@
+                 var writes=raw.Characters.Select(c=>new CharacterWrite(c.CharacterId,c.ExpectedVersion,ExpeditionState.Format,work.Characters[c.CharacterId].Encode())).ToArray();
+                 var entities=raw.Entities.ToList();var before=s3Realm.Documents();var after=work.Realm.Documents();
+                 for(int i=0;i<S3DocumentNames.Length;i++)if((i==0&&s3WeaponCatalogPending)||s3Versions[S3DocumentNames[i]]==0||S3Json(before[i])!=S3Json(after[i]))
+-                    entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],s3Versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
++                    if(!entities.Any(e=>e.EntityId==S3Entity(S3DocumentNames[i])))entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],s3Versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
+                 entities.AddRange(work.AdditionalEntities);
+                 // Один неизменяемый request на все неопределённые повторы durable helper.
+                 var request=new WorldTransaction(raw.ServerId,raw.ActorCharacterId,raw.OperationId,writes,entities,raw.Result,raw.OptionalResourceMutation,raw.OptionalIdentityWrite);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
+@@ -127,7 +127,7 @@
+             };
+             Application.targetFrameRate = 60;
+             preview = Camera.main;
+-            if (!IsDedicated) { gameObject.AddComponent<S2Hud>().Game = this; gameObject.AddComponent<S3Hud>().Game=this; gameObject.AddComponent<S3SpawnPanel>().Game=this; var presentation = GetComponent<S2PresentationController>(); if(presentation!=null)presentation.Game=this; }
++            if (!IsDedicated) { gameObject.AddComponent<S2Hud>().Game = this; gameObject.AddComponent<S3Hud>().Game=this;if(S4WorldProfile)gameObject.AddComponent<S4ZoneClient>().Game=this; gameObject.AddComponent<S3SpawnPanel>().Game=this; var presentation = GetComponent<S2PresentationController>(); if(presentation!=null)presentation.Game=this; }
+             SetArtifactVisible(false);
+             if (detectorFeedback != null) detectorFeedback.gameObject.SetActive(false);
+             if (IsDedicated)
+@@ -199,7 +199,7 @@
+                 }
+                 Detector = local.DetectorActive.Value;
+                 // Инвентарь S2 владеет отдельным окном и блокировкой ввода.
+-                if (Input.GetKeyDown(S2Controls.Current.Detector)) local.Request(ExpeditionAction.ToggleDetector, Vector3.zero);
++                if (Input.GetKeyDown(S2Controls.Current.Detector)){if(S4WorldProfile)GetComponent<S4ZoneClient>()?.ToggleDetector();else local.Request(ExpeditionAction.ToggleDetector, Vector3.zero);}
+                 if (Input.GetKeyDown(S2Controls.Current.Reload)){if(local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)RequestWeapon(ExpeditionAction.LoadFixedRound,Vector3.zero);else local.Request(ExpeditionAction.ReloadMagazine,Vector3.zero);}
+                 if(Input.GetKeyDown(S2Controls.Current.OperateBolt)&&local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)RequestWeapon((S3BoltState)local.WeaponBolt.Value==S3BoltState.Open?ExpeditionAction.CloseBolt:ExpeditionAction.OpenBolt,Vector3.zero);
+                 if(Input.GetKeyDown(S2Controls.Current.Aim)&&local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)local.Request(ExpeditionAction.AimWeapon,Vector3.zero);
+@@ -384,10 +384,12 @@
+             if (paused && GUI.Button(new Rect(20, 310, 220, 42), "Покинуть мир")) { BeginShutdown(); if (!Application.isEditor) Application.Quit(); }
+             if (local != null) GUI.Label(new Rect(Screen.width / 2f - 5, Screen.height / 2f - 12, 20, 24), "+");
+         }
+-        public void SetTargets(IReadOnlyList<Transform> targets) { }
++        public bool S4WorldProfile=>Array.IndexOf(Environment.GetCommandLineArgs(),"--s4-world")>=0;
++        public void SetTargets(IReadOnlyList<Transform> targets) { if(S4WorldProfile)GetComponent<S4SurfaceStreaming>()?.SetTargets(targets); }
+         public bool IsCollisionReady(Vector3 position, float radius)
+         {
+             if(IsShutdownComplete)return false;
++            if(S4WorldProfile){var rooms=GetComponent<S3WorldPresentation>();if(rooms!=null&&rooms.TryRoomGeometryReady(position,out bool roomReady))return roomReady&&rooms.IsRoomCollisionReady(position,radius);return GetComponent<S4SurfaceStreaming>()?.IsCollisionReady(position,radius)??false;}
+             if(Mathf.Abs(position.x)+radius<45&&position.z-radius> -70&&position.z+radius<440)return true;
+             return GetComponent<S3WorldPresentation>()?.IsRoomCollisionReady(position,radius)??false;
+         }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+@@ -199,6 +199,7 @@
+                 // Unsolicited delivery не завершает чужой pending и не меняет mandatory warnings.
+                 if(S(incoming,"type")=="documents-offer"){ReceiveS3OwnDocuments(incoming);return;}
+                 if(S(incoming,"type")=="navigation-update"){ReceiveS3Navigation(incoming);return;}
++                if(S(incoming,"type")=="zone-state"){if(privateOwner!=null&&S(incoming,"clientContext")==clientProjectionContext)ResponseReceived?.Invoke((JObject)incoming.DeepClone());return;}
+                 ReceiveS3OwnerProfile(incoming);
+                 FilterS3Navigation(incoming);
+                 Guid.TryParse(S(incoming,"operation"),out var op);Pending completed=null;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
+@@ -159,6 +159,7 @@
+             WeaponInstability.Value = state.Vitals.ArmStabilityMultiplier();
+             WeaponSwayMultiplier.Value=state.WeaponInstabilityMultiplier;
+             float injury = state.Vitals.LegMovementMultiplier();
++            if(Game!=null&&Game.S4WorldProfile&&Math.Max(state.Vitals.Radiation,state.Vitals.Psi)>=50)injury*=.85f;
+             float excess = Mathf.Max(0, state.WeightGrams - state.CarryLimitGrams);
+             float load = Mathf.Max(.2f, 1f / (1f + 2f * excess / state.CarryLimitGrams));
+             Avatar.ServerRunSpeed = 3.2f * load * injury; Avatar.ServerSprintSpeed = 5.5f * injury; Avatar.ServerSprintAllowed = !state.Overweight && state.Vitals.Stamina > 0 && (state.Vitals.Fractures & ((1<<(int)S2BodyPart.LeftLeg)|(1<<(int)S2BodyPart.RightLeg))) == 0;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs
+@@ -67,7 +67,7 @@
+         // Admission фиксируется в одной realm-транзакции с уже проверенным body; reconnect не обновляет WarnedEvent.
+         public S4ZoneState Admit(S4ZoneState current,Guid actorId)
+         {
+-            current.Validate();var actor=Capture(current,actorId);var z=current.Copy();var b=S4ZoneArtifactRules.Body(z,actor.Character);b.LastTickMilliseconds=z.RunningMilliseconds;
++            current.Validate();var actor=Capture(current,actorId,false);var z=current.Copy();var b=S4ZoneArtifactRules.Body(z,actor.Character);b.LastTickMilliseconds=z.RunningMilliseconds;
+             if(z.Active!=null&&b.WarnedEvent!=z.Active.EventId){b.WarnedEvent=z.Active.EventId;b.EventAdmissionWarningEnds=checked(z.RunningMilliseconds+300000);}z.Validate();return z;
+         }
+         public S4ZoneIntentProposal Intent(S4ZoneState current,Guid actorId,S4ZoneIntent request)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3WorldPresentation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3WorldPresentation.cs
+@@ -1,5 +1,6 @@
+ using System;
+ using System.Collections.Generic;
++using System.Linq;
+ using UnityEngine;
+ 
+ namespace DevGame.S1
+@@ -13,6 +14,8 @@
+             public Transform Root, EndWall;
+             public Vector3 Origin;
+             public int Level;
++            public Guid Id;
++            public Collider[] RequiredColliders=Array.Empty<Collider>();
+         }
+         sealed class EquipmentView
+         {
+@@ -26,6 +29,36 @@
+         Material concrete, steel, timber, cloth, paper, amber, skin;
+         Font font;
+ 
++        Guid s4RoomWorld;
++        string s4RoomGeneration;
++        public void ConfigureS4RoomScope(Guid worldId,string generation)
++        {
++            if(worldId==Guid.Empty||string.IsNullOrWhiteSpace(generation))throw new ArgumentException("S4_ROOM_SCOPE");
++            if(s4RoomWorld!=Guid.Empty&&(s4RoomWorld!=worldId||s4RoomGeneration!=generation))throw new InvalidOperationException("S4_ROOM_SCOPE_CHANGED");
++            s4RoomWorld=worldId;s4RoomGeneration=generation;
++            foreach(var view in rooms.Values)BindS4RoomStructure(view);
++        }
++        void BindS4RoomStructure(RoomView room)
++        {
++            if(s4RoomWorld==Guid.Empty||room.Root==null)return;
++            var marker=room.Root.GetComponent<S4ShelterStructure>()??room.Root.gameObject.AddComponent<S4ShelterStructure>();
++            marker.StructureId=room.Id.ToString("N");marker.BindScope(s4RoomWorld,"bunker:"+room.Id.ToString("N"),s4RoomGeneration);
++        }
++        public bool IsRoomGeometryReady(Vector3 position)=>TryRoomGeometryReady(position,out bool ready)&&ready;
++        public bool TryRoomGeometryReady(Vector3 position,out bool ready)
++        {
++            ready=false;
++            if(!Finite(position.x)||!Finite(position.y)||!Finite(position.z))return false;
++            foreach(var room in rooms.Values)
++            {
++                Vector3 local=position-room.Origin;
++                if(room.Level<1||Mathf.Abs(local.x)>=9||local.z<=-2||local.z>=8+3*(room.Level-1)||local.y<-.1f||local.y>=3.4f)continue;
++                ready=s4RoomWorld!=Guid.Empty&&room.Root!=null&&room.Root.gameObject.activeInHierarchy&&room.RequiredColliders.Length>=2+4*room.Level&&
++                    room.RequiredColliders.All(c=>c!=null&&c.enabled&&!c.isTrigger&&c.gameObject.activeInHierarchy);
++                return true;
++            }
++            return false;
++        }
+         public bool IsRoomCollisionReady(Vector3 position,float radius)
+         {
+             if(!Finite(position.x)||!Finite(position.y)||!Finite(position.z)||!Finite(radius)||radius<0)return false;
+@@ -68,7 +101,9 @@
+                     view.Level = next;
+                     // Торцевая граница перемещается только после появления нового пола.
+                     view.EndWall.localPosition = new Vector3(0, 1.7f, to + .1f);
++                    view.RequiredColliders=view.Root.GetComponentsInChildren<Collider>(true).Where(c=>c.enabled&&!c.isTrigger).ToArray();
+                 }
++                BindS4RoomStructure(view);
+             }
+         }
+ 
+@@ -122,7 +157,7 @@
+                 warehouse.localPosition = new Vector3(-6, 0, 3);
+                 Cabinet(warehouse, "ОБЩИЙ СКЛАД", true);
+             }
+-            return new RoomView { Root = root, EndWall = end, Origin = origin };
++            return new RoomView { Id=bunker.Id, Root = root, EndWall = end, Origin = origin };
+         }
+ 
+         void AddSection(Transform parent, int level, float from, float to)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
+@@ -20,6 +20,7 @@
+         void PresentS3Geometry(S3Realm realm)
+         {
+             if(s3Presentation==null)s3Presentation=game.GetComponent<S3WorldPresentation>()??game.gameObject.AddComponent<S3WorldPresentation>();
++            if(S4WorldEnabled)s3Presentation.ConfigureS4RoomScope(worldId,s4WorldBoot.ToString("N"));
+             s3Presentation.ApplyRooms(realm.Storage.Bunkers);s3Presentation.ApplyEquipment(realm.Storage.Equipment);
+         }
+         S3StoragePoint ReserveS3Point(S3Work work,Guid characterId,S3StoragePoint around,bool searchNearby=true)

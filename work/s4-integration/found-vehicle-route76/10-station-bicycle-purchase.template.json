@@ -1,0 +1,13 @@
+{"purpose":"devgame-s3-qa-v1","route_id":"s4_v76_station_bicycle_a","steps":[
+  {"kind":"arrival","id":"continue","choice":0,"timeout":30},
+  {"kind":"request","id":"owner_barrier","action":"view","args":{},"timeout":30},
+  {"kind":"menu","id":"close","menu":"close","timeout":5},
+  {"kind":"snapshot","id":"current_station_baseline","timeout":10},
+  {"kind":"move","id":"garage_approach_a","x":-2820,"z":6170,"tolerance":0.5,"sprint":false,"timeout":30},
+  {"kind":"move","id":"garage_approach_b","x":-2828,"z":6170,"tolerance":0.5,"sprint":false,"timeout":30},
+  {"kind":"request","id":"market","action":"vehicle-market","args":{},"timeout":30,"expect":{"response.type":"vehicle-market"}},
+  {"kind":"request","id":"quote","action":"vehicle-buy-quote","args":{"model":"bicycle","station":"s4/station/garage","ownerKind":"Character"},"timeout":30,"expect":{"response.type":"vehicle-buy-quote","response.detail.costMoney":5000,"response.detail.parts.2":{"$exists":true}}},
+  {"kind":"request","id":"confirm","action":"vehicle-buy-confirm","args":{"token":{"$ref":"quote.response.detail.token"}},"timeout":30,"expect":{"response.worldEdit.outcome":"Accepted","response.detail.vehicleAcquisition.model":"bicycle","response.detail.vehicleAcquisition.charged":5000,"response.detail.vehicleAcquisition.vehicle":{"$exists":true}}},
+  {"kind":"snapshot","id":"purchase_saved","timeout":10},
+  {"kind":"capture","id":"bicycle_issued","timeout":15}
+]}

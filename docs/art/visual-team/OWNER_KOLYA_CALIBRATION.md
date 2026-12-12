@@ -1,0 +1,15 @@
+# CHAR-RIG-CALIBRATION-001 — незакрытая калибровка
+
+23.10.2026, Unity visual content, backend/server_id N/A, implement без делегирования. **Критерий не пройден. RIG-OWNER-001 открыт; новый Avatar не готов к производству клипов.** Независимый review-pending. Старое статичное approval сохраняется, новую анимацию владелец не принимал.
+
+Отдельные OwnerKolyaCalibrationV1/scene/helper, оригиналы/rig-v1/mesh/weights/skeleton/materials/settings immutable. Native reference directions после corrected mapping действительно невалидны: GetPoseError680.0018→0,IsPoseValidfalse→true после штатного MakePoseValid. Однако фактический A-pose roundtrip ухудшился: max50.111→51.648мм,RMS9.314→9.557мм. Twist trial1 ухудшил maxдо74.032мм, отклонён; финальные twist.5/defaultmuscles не выключены. Валидация T-позы не равна корректной деформации.
+
+Важное уточнение: исходный максимум50мм находится у левого колена, не у кисти. Roundtrip меняет unmapped meta-предки пальцев и twist/auxiliary transforms конечностей. Reference correction восьми distal03 (~84–95°) не устраняет это и ухудшает кисти. Полная причинная модель ещё не установлена; необходимость source edits не доказана. Собственная ошибка Clone/root parentName исправлена отдельно и не выдана за причину исходного дефекта.
+
+Минимальный HumanPose rig-v1 Avatar→Calibration Avatar smoke трёх fixture-поз выполнен:95musclesfinite,maxreadback≤1.83e−6. Это та же исходная модель, не внешняя motion clip/другое тело. Кисть/нейтральное положение визуально fail, fixture приседа неестественен/безIK/опоры.10actualSkinnedMeshRenderer Camera.Render PNG послеEditorupdate, sourceCamera/sync/MSAA4/sRGBresolve; CPU BakeMesh использован только для метрик/grounding, GPU8/runtime не заявлены. [Сравнение кистей](../../../work/model-porting/owner-kolya-calibration-v1/contact-hand.png), [полные позы](../../../work/model-porting/owner-kolya-calibration-v1/contact-full.png).
+
+Куратору: отдельный ограниченный rig-разбор reference axes03/03_end, metacarpal intermediate chains и Humanoid twist/auxiliary reconstruction. Сначала доказать сохранение neutral и естественные кисти/ноги; source-compatible rig/drivers либо Generic authoring — варианты для оценки и отдельного назначения. Не расширять эту неудачную копию до клипов, не править frozen source.
+
+Product13 manifest SHA `25067b5696c7ed3aa278538ab06aa1497c82444059e9f51944cf5d4cd5206e28`. Mesh vertices/indices/normals/bindposes/weights и skeleton/localposes равны rig-v1, FBXbyteequal.45021protected files0changes,unexpected[]. Unity6000.3.27f1/M5/Metal,05:25:13–05:33:29МСК≈8мин17с. Play/builds/runtime/performance/другие тела not-verified; backend/full builds неприменимы кEditorдиагностике. **PID18180 штатно закрыт, Editor/MCP/GUI освобождены, product frozen.**
+
+[Передача, точные проверки и ограничения](../../../work/model-porting/owner-kolya-calibration-v1/HANDOFF.md) · [manifest](../../../work/model-porting/owner-kolya-calibration-v1/product-manifest.json) · [roundtrip](../../../work/model-porting/owner-kolya-calibration-v1/roundtrip.json).

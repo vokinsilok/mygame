@@ -1,0 +1,18 @@
+{
+  "status": "STAGED_PRODUCT_R9_FIX_PENDING_REVIEW",
+  "finding": "R9/P1 mandatory warning overlapped by arrival UI on first focused repaint",
+  "files": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs": {
+      "before": "b6ab2b4c0c1d48acb320b912f87532144b1976027495f19c65a06616b13d0291",
+      "after": "c70068557cef90e0c49e52e25712a5fbacc9d24f0f692ce5e6f8b2d937b369cf"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs": {
+      "before": "302873815e7f812dcdf663b1eb41d744135cbb99699ee1671611931c91675ae3",
+      "after": "381fea17dac8f5e8460b8c5e80542f61c1ed38ff34ec1991406072f79e8182e6"
+    }
+  },
+  "preserved": "S2 profile tracking, S3Hud painted/delivery/timeout/ACK/blocks; server authority and saved first-warning remain unchanged",
+  "evidence_png_sha256": "94967fdfe6bf57f249aa4cffd6963057bdf61a1a564dff117eaeabbe84953fbe",
+  "patch_sha256": "f4b36b6f8564574e5e97f98ac482e7aa3d8879dd28e1316fb7e22a299d165bdf",
+  "requires": "new client build; untouched warning in new explicitly guarded namespace, no reset old receipt"
+}

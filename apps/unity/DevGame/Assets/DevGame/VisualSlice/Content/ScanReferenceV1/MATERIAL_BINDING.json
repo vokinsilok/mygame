@@ -1,0 +1,42 @@
+{
+  "task": "SCAN-REFERENCE-001",
+  "renderer": "Unity Built-in",
+  "verified_in_unity": false,
+  "bindings": [
+    {
+      "material": "ScanReference_Skin",
+      "shader": "Standard",
+      "mode": "Opaque",
+      "albedo": "upstream/Textures/lambertian.jpg",
+      "albedo_sRGB": true,
+      "color_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "alpha_from_albedo": false,
+      "metallic_smoothness": "maps/ScanReference_MetallicSmoothness.png",
+      "metallic_smoothness_sRGB": false,
+      "metallic_channel": "R=0",
+      "smoothness_channel": "A=0.38",
+      "smoothness_scale": 1,
+      "normal": "maps/ScanReference_Normal_OpenGL.png",
+      "normal_import_type": "NormalMap",
+      "normal_sRGB": false,
+      "normal_space": "tangent OpenGL +Y",
+      "create_from_grayscale": false,
+      "flip_green_channel": false,
+      "normal_scale": 1,
+      "occlusion": null,
+      "displacement": false,
+      "SSS": false,
+      "specular": "Standard dielectric default; no colored specular map",
+      "note": "Исходный bump-lowRes — height, не подавать как normal. Глаза закрыты, Fade/корнеа отсутствуют."
+    }
+  ],
+  "metric_input": "SCAN-REFERENCE-001-head.fbx",
+  "source_units": "meters",
+  "pivot": "bounds XY center at lower bust cut",
+  "author_render": "Cycles CPU64/no denoise, approximate Standard only; not a Unity rendering proof"
+}

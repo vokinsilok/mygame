@@ -1,0 +1,10 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs
+@@ -187,6 +187,6 @@
+     {
+         internal void DrinkS2(Guid id){var item=items.Single(i=>i.Id==id);item.WaterMl=Math.Max(0,item.WaterMl-S2Catalog.WaterPortionMl);item.Quantity=(item.WaterMl+999)/1000;if(item.Quantity==0)items.Remove(item);}
+         internal void ConsumeS2(Guid id,int count){var item=items.Single(i=>i.Id==id);if(count<=0||item.Quantity<count)throw new InvalidOperationException("Недостаточно материала");item.Quantity-=count;if(item.Quantity==0)items.Remove(item);}
+-        internal void AddS2(S1ItemTemplate type,Guid id,int count,string origin){if(id==Guid.Empty||items.Any(i=>i.Id==id)||count<=0||count>S1InventoryCatalog.StackLimit(type))throw new InvalidOperationException("Неверный результат");items.Add(new S1InventoryItem{Id=id,Template=type,Quantity=count,Origin=origin,Slot=S1ItemSlot.Storage});}
++        internal void AddS2(S1ItemTemplate type,Guid id,int count,string origin){if(id==Guid.Empty||items.Any(i=>i.Id==id)||count<=0||count>S1InventoryCatalog.StackLimit(type))throw new InvalidOperationException("Неверный результат");items.Add(new S1InventoryItem{Id=id,Template=type,Quantity=count,Origin=origin,Slot=S1ItemSlot.Storage,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(type)});}
+     }
+ }

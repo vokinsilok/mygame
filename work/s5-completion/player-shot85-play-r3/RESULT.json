@@ -1,0 +1,109 @@
+{
+  "status": "ACTUAL_ISOLATED_PLAY_MODE_COLLIDER_DIAGNOSTIC_NOT_NATIVE_HIT_PROOF",
+  "isPlaying": true,
+  "sceneIsolated": true,
+  "prefab": "Assets/DevGame/S1/Prefabs/S1Player.prefab",
+  "height": 1.8,
+  "radius": 0.35,
+  "layer": 0,
+  "priorDetectCollisions": true,
+  "directColliderRay": false,
+  "defaultSceneHitController": false,
+  "controllerBoundsCenter": {
+    "x": 75.72732,
+    "y": 2.77821541,
+    "z": -13.0000067
+  },
+  "controllerBoundsSize": {
+    "x": 0.7,
+    "y": 1.8,
+    "z": 0.7
+  },
+  "playerQueryControlsPass": true,
+  "crossRoomHit": false,
+  "queries": [
+    {
+      "case": "play CharacterController direct aim",
+      "count": 0,
+      "hitExpected": false,
+      "distance": 0.0,
+      "hitFraction": 0.0,
+      "hasS1PlayerParent": false
+    },
+    {
+      "case": "play CharacterController scattered",
+      "count": 0,
+      "hitExpected": false,
+      "distance": 0.0,
+      "hitFraction": 0.0,
+      "hasS1PlayerParent": false
+    },
+    {
+      "case": "play first segment 0.05",
+      "count": 0,
+      "hitExpected": false,
+      "distance": 0.0,
+      "hitFraction": 0.0,
+      "hasS1PlayerParent": false
+    },
+    {
+      "case": "play first segment 0.01666667",
+      "count": 0,
+      "hitExpected": false,
+      "distance": 0.0,
+      "hitFraction": 0.0,
+      "hasS1PlayerParent": false
+    },
+    {
+      "case": "controller detectCollisions explicitly true",
+      "count": 0,
+      "hitExpected": false,
+      "distance": 0.0,
+      "hitFraction": 0.0,
+      "hasS1PlayerParent": false
+    },
+    {
+      "case": "ordinary capsule control",
+      "count": 1,
+      "hitExpected": true,
+      "distance": 8.362927,
+      "hitFraction": 0.928586,
+      "hasS1PlayerParent": true
+    },
+    {
+      "case": "query-only head",
+      "count": 1,
+      "hitExpected": true,
+      "distance": 8.362927,
+      "hitFraction": 0.928586,
+      "hasS1PlayerParent": true
+    },
+    {
+      "case": "world ray ignores query body",
+      "count": 0,
+      "hitExpected": true,
+      "distance": 0.0,
+      "hitFraction": 0.0,
+      "hasS1PlayerParent": false
+    },
+    {
+      "case": "query-only torso",
+      "count": 1,
+      "hitExpected": true,
+      "distance": 8.282157,
+      "hitFraction": 0.671350241,
+      "hasS1PlayerParent": true
+    },
+    {
+      "case": "query-only near miss",
+      "count": 0,
+      "hitExpected": true,
+      "distance": 0.0,
+      "hitFraction": 0.0,
+      "hasS1PlayerParent": false
+    }
+  ],
+  "authoredAssetsChanged": false,
+  "savedDataAccessed": false,
+  "networkStarted": false
+}

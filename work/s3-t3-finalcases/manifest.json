@@ -1,0 +1,137 @@
+{
+  "purpose": "devgame-s3-finalcases-staged-v1",
+  "state": "SOURCE_READY_STATIC_CHECKED_NO_ACTUAL_RUN",
+  "scope": "staged only; no active/SQL/HTTP/native/Unity/services",
+  "targets": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "before_sha256": "e154eddce6a823169c5e5441fd53446b0f60d386b96fd3520b7c93537e8f25c4",
+      "after_sha256": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+      "added_lines": 58,
+      "removed_lines": 1
+    },
+    {
+      "path": "tools/s3/run-isolated.py",
+      "before_sha256": "636af33bda59c20dc85a2571ba6fd8d36648c42a3c46ec29709edffed7a001f3",
+      "after_sha256": "6ee6ccdb29e9029697348b95a4ed7af9f922226b261a21a03ac5159575069735",
+      "added_lines": 42,
+      "removed_lines": 2
+    }
+  ],
+  "active_source_after_apply_sha256": {
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "tools/s3/isolated-world.py": "f629a5d364ea541c2ae59c71397b20a7500fb51f1962d134f004dbcacaad18ab",
+    "apps/common-server/Program.cs": "a469d28d3680c6584912a0865d0d6e195daa805d8f26ead7b5b7fafdcdf37b0a",
+    "tests/s3/ScenarioFixture/Program.cs": "669a9953daf224bfd71c68399872d86e55e130db35f07f111be0473644192c10",
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "57174c3e25d0e422f1199af7036d874b3cd4503543ad09c34f9ac6c5b60730db",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs": "82111810f73bbde1ef823d5b32b0b8a7eeee02270260288bcf13ebde0b8b9f4a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs": "579f3c7e7152ae5f7fbdab0e0458b5958d930ba210bc97725e03a819f2bfdf98",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs": "cc6d6381730ecd93395533150e27b095e9df671ac5dc3e431755fd28fba940af",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Auction.cs": "ba1be07f3a0f5d553f992c0b387ade032164787d0c1005e9bc37edda2e19d7c0",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs": "39587381bd47aa600d2c2cbb0f96040686e726898b955a5c7cffc618ec46e30e",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs": "c0c2e606867259d7957763b7e7b58dec5082139aeb67f549af8ba3de7db8a61e",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ServiceOffersServer.cs": "655dae9bb508465b3fc3639737c8b0be4a1adb8d7ccd7cdbc66d8b15790bb7b4",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs": "27dbc002d288372e32f7987c442163b633a9ff70c46499975a65a63bb5239cbf",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs": "3f4c09f4eb3106ea3a6a6ed1d4a8d3fc800ce133b54d21e5744044c3bf2fafa4",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs": "bd4d642e3d26440e0a0dc044731a0e108d3a1ecbfa721b7dda0e96db16aca808",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3LiveConfigurationServer.cs": "e1242ff7dfe5d75747f20c3f7a55b096096dc4cd9a89b72acaead7eb498d5ceb",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LiveConfiguration.cs": "8ec0e20902d6a8d73f89e93495d01c89348ca0b0e7881a7ef3ea309598162236",
+    "tools/s3/economic-route.py": "0d1935982f31da8feedc51db1a57b9676012b7778f57274f9ca2ed7a0956ff0b",
+    "tools/s3/run-isolated.py": "6ee6ccdb29e9029697348b95a4ed7af9f922226b261a21a03ac5159575069735"
+  },
+  "immutable_input_sha256": {
+    "work/s3-t3-stand/stands/t3-r1/evidence/dabe7187-5baa-4e15-91eb-123a16e4c056-inspect-final-cases-beforeprep-11.json": "9a82a6c269ed61983153c957e335cd887b2c389405202c1b5725840421238c9d",
+    "work/s3-t3-stand/stands/t3-r1/evidence/98d570ff-e1c6-487a-a80b-ad5de4b0c9a9-inspect-final-cases-beforeprep-3.json": "a2a0939d40e3773e7ed7a37d1d6219b3d65a9755391e34f1bb5aaa829a594789",
+    "work/s3-t3-stand/stands/t3-r1/evidence/6a08dc9a-a465-4fc7-b744-8f27e909b429-inspect-final-cases-beforeprep-1.json": "66d9b156d047b56ecaee0843fa556a63c073c2c80c17871d386d80955737633a",
+    "work/s3-t3-stand/stands/t3-r1/evidence/04141f7a-feb3-4bfe-bfcb-222429bfcadd-inspect-final-cases-beforeprep-12.json": "6f1ef8d2ef2c1a91317a8a8dcf2aef6b38400ec027aa81e0c04e1942ac272856",
+    "work/s3-t3-stand/stands/t3-r1/evidence/1f108037-e6e6-41f2-92bc-cc8a0e0d6784-inspect-final-cases-beforeprep-10.json": "955d352d087ee05022d367d9d21d4edbe298e689fe00ecf73f3c2b172c97840a",
+    "work/s3-t3-stand/stands/t3-r1/evidence/inspect-world-final-cases-beforeprep.json": "549ddc35c3fc750ce619c99de07227a50ff6cdf67ddc24cc2233750d30e7b119",
+    "work/s3-t3-stand/stands/t3-r1/evidence/9a0a3f0b-4baf-44df-b11b-f5a61914be69-inspect-final-cases-beforeprep-2.json": "9740e3d309ea4cee2b067130de7700d8a075a5e41d80495f48497a175bcc4a55",
+    "work/s3-t3-finalcases/finalcases.py": "7a1231e79d47869da324e27a9f46df860830f623423ffb0fd1d65e383ed51644",
+    "work/s3-t3-finalcases/CASE_CONTRACT.md": "22ae225cd94e71b50120801ee53f5edca5fbbc4e6aeb1b695b8772a8370cca18",
+    "work/s3-t3-finalcases/TYPED_AFTER_PLAN.md": "2fc4251e9560c80e90f09be54672548de6bb89b5dec998e1f7e306894b567b87",
+    "work/s3-t3-finalcases/README.md": "a15a827e6bd7566a7b180806376bace13df0e558685c03cdab510a5700eeabf4",
+    "work/s3-t3-finalcases/private/bindings.json": "a908e30c6a83b4839df96803c02e60f036994d7bfc24117c35267afd29be837d",
+    "work/s3-t3-finalcases/private/race-plan.json": "12dc46b1d037e4782a887ad3ee18faaed5c6e7320bf077a7684f247a29481181",
+    "work/s3-t3-finalcases/trace-contract.json": "83935633c65d5b625e8341b8d55d34418021423777eeda0919ea2623bd3c74b0",
+    "work/s3-t3-finalcases/client-exclusion-proof.json": "e66b12bedcfdbadd609be0f7e7584fdf77d7d7983613e4db097ad7e4192bda8f",
+    "work/s3-t3-finalcases/trace.patch": "4a80df469d873d9ebb25eb427fca107303d841df67729671071982743ab9b630",
+    "work/s3-t3-integration/candidate-25/BUILD_HASHES.json": "49bc554648637dc6898c54f9fdd0192162a5f178ba75761b84fa9ca9af052840",
+    "tests/s3/ScenarioFixture/bin/Release/net10.0/ScenarioFixture.dll": "debaf6f2753f4bd1b9ef03e52be45219b17182ea551624b88badc27e7cf32507",
+    "work/s3-t3-navigation/scene-colliders-south.json": "ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9",
+    "work/s3-t3-finalcases/before/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "e154eddce6a823169c5e5441fd53446b0f60d386b96fd3520b7c93537e8f25c4",
+    "work/s3-t3-finalcases/before/tools/s3/run-isolated.py": "636af33bda59c20dc85a2571ba6fd8d36648c42a3c46ec29709edffed7a001f3",
+    "work/s3-t3-finalcases/after/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+    "work/s3-t3-finalcases/after/tools/s3/run-isolated.py": "6ee6ccdb29e9029697348b95a4ed7af9f922226b261a21a03ac5159575069735"
+  },
+  "client_sha256": "f6c1cdb61d2451068e24cdd0400fedfbce52cd09adb209046a32378182e4b052",
+  "candidate25_sha256": "49bc554648637dc6898c54f9fdd0192162a5f178ba75761b84fa9ca9af052840",
+  "member_before": {
+    "path": "work/s3-t3-stand/stands/t3-r1/evidence/9a0a3f0b-4baf-44df-b11b-f5a61914be69-inspect-final-cases-beforeprep-2.json",
+    "sha256": "9740e3d309ea4cee2b067130de7700d8a075a5e41d80495f48497a175bcc4a55"
+  },
+  "preserve_binaries": {
+    "Mac25": {
+      "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Builds/S1/macOS/DevGameS1.app",
+      "files": 311,
+      "inventory_sha256": "d05f612c7dda6f676903024aac6d00df6eac114c29eb417fcd2c60ce856f846c"
+    },
+    "launcher25": {
+      "path": "/Users/vokinsilok/DevGame/apps/launcher/Builds/S3/DevGameLauncher.app",
+      "files": 76,
+      "inventory_sha256": "11d95f741c6f8580dcf9d0c0f6f4302122407e413ef417ca2a2a197687127712"
+    }
+  },
+  "limits": {
+    "native_harness_lines": 329,
+    "native_seconds": 600,
+    "command_seconds": 25,
+    "cleanup_reserved_seconds": 120,
+    "trace_flush_seconds": 2,
+    "trace_bytes": 524288,
+    "native_commands_per_actor": 180,
+    "peak_clients": 3,
+    "own_leases_total": 4
+  },
+  "pending": [
+    "same independent review",
+    "root all-preimage apply after current R2 stop/readback",
+    "separate Linux13 build/hash+runtime13 opt-in; Mac25/launcher preserve",
+    "actual native execution/real queue overlap",
+    "scoped typed reader implementation/root readonly before-after/receipts/custody verdict"
+  ],
+  "not_claimed": [
+    "actual source C# compile",
+    "actual gameplay cases",
+    "durable typed PASS",
+    "native network reordering",
+    "full historical WorldTransaction rehash",
+    "load50/soak/performance",
+    "Windows runtime",
+    "T3 GO"
+  ],
+  "preparation": {
+    "credentials_read": false,
+    "private_keys_read": false,
+    "sql_http_native_apps_services_executed": false,
+    "active_source_changed": false
+  },
+  "verification": {
+    "ast": "PASS",
+    "harness_help": "PASS",
+    "missing_execute_refused_before_lock_config_http": "PASS",
+    "staged_controller_help": "PASS",
+    "staged_controller_foreign_run_and_prepare_reject_before_services": "PASS",
+    "client_exclusion_token_projection": "PASS",
+    "all_before_captures_and_active_preimages_unchanged": "PASS",
+    "new_csharp_compiled": false,
+    "native_sql_http_apps_services_run": false
+  }
+}

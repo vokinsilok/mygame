@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -256,7 +256,7 @@
+             session.Player.InteractionClient.Value=client;
+             session.Player.S3ControlBlocked.Value=S3Auction.RequiresStorageWarningBeforeControl(s3Realm.Auction,session.Character,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+             session.Player.ArrivalSelectionAllowed.Value=session.State.Vitals.Life!=S2LifeState.Dead&&!arrivalChosenThisRun.Contains(session.Character);
+-            session.Player.Project(session.State, session.State.Quest == 2 ? "Вылазка завершена. Результат восстановлен." :
++            session.Player.Project(session.State, S4WorldEnabled ? "Осмотритесь. Услуги доступны в поселениях." : session.State.Quest == 2 ? "Вылазка завершена. Результат восстановлен." :
+                 session.State.ArtifactId != Guid.Empty ? "Артефакт в контейнере. Возвращайтесь к торговцу." :
+                 session.State.Quest == 1 ? "Продолжите поиск у насосной." : "Застава. Подойдите к торговцу и нажмите E.");
+             _ = PublishSnapshot(session); _ = DeliverOffline(session); BroadcastField();

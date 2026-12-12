@@ -1,0 +1,406 @@
+{
+  "status": "Source/FBX готовы; Blender round-trip пройден; Unity/runtime не проверены",
+  "baselineNative": "work/art-sample/native-r4/02-workshop.png",
+  "diagnosis": "v3 wrist-elbow lengths ~.606/.422m produced overstretched flat forearm stripe; source glossy cloth channels also require material correction",
+  "pose": {
+    "r": {
+      "wrist_unity": [
+        0.1940000057220459,
+        -0.16499999165534973,
+        0.30000001192092896
+      ],
+      "elbow_unity": [
+        0.3400000035762787,
+        -0.4099999964237213,
+        0.1899999976158142
+      ],
+      "oldWristElbowDistanceMetres": 0.4194055310277203,
+      "wristElbowDistanceMetres": 0.30568121444549307,
+      "handScale": 1,
+      "handRotationChanged": false,
+      "supportGripMovedBackMetres": 0,
+      "method": "correct forearm longitudinal stretch; preserve radial section and existing anatomical hand"
+    },
+    "l": {
+      "wrist_unity": [
+        0.06000000238418579,
+        -0.23000000417232513,
+        0.6150000095367432
+      ],
+      "elbow_unity": [
+        -0.07999999821186066,
+        -0.4300000071525574,
+        0.4099999964237213
+      ],
+      "oldWristElbowDistanceMetres": 0.6060528276017245,
+      "wristElbowDistanceMetres": 0.31878677300966846,
+      "handScale": 1,
+      "handRotationChanged": false,
+      "supportGripMovedBackMetres": 0.105,
+      "method": "correct forearm longitudinal stretch; preserve radial section and existing anatomical hand"
+    }
+  },
+  "contactRetouch": {
+    "FP_L_Sleeve_Glove_LOD0": {
+      "vertices": 171,
+      "maximumShiftMetres": 0.0053855627724686,
+      "clearanceMetres": 0.0008
+    }
+  },
+  "weaponSignaturePreserved": true,
+  "armUvPreserved": {
+    "FP_R_Sleeve_Glove_LOD0": true,
+    "FP_L_Sleeve_Glove_LOD0": true
+  },
+  "armWeightsPreserved": {
+    "FP_R_Sleeve_Glove_LOD0": true,
+    "FP_L_Sleeve_Glove_LOD0": true
+  },
+  "armBones": 48,
+  "armVertices": {
+    "FP_R_Sleeve_Glove_LOD0": 5032,
+    "FP_L_Sleeve_Glove_LOD0": 5009
+  },
+  "render": "Cycles40 CPU2threads 1600x900; matched daylight setup before/after; actual vertical angle_y70",
+  "fullHandReload": false,
+  "weaponScaleChanged": false,
+  "exports": {
+    "source/realism-fp-v4.blend": {
+      "bytes": 1054344,
+      "sha256": "f87fb2c279dd1f6f4c7b4db77ac0c8d06147f8416d047395a6290e2940602fe9"
+    },
+    "export/realism-fp-v4.fbx": {
+      "bytes": 2626476,
+      "sha256": "acb7d78a7b23f508d18df66ba7546d932d3f465fa02a973c36cb1941a244eb3d"
+    }
+  },
+  "sourceMeshStats": {
+    "FP_R_Sleeve_Glove_LOD0": {
+      "vertices": 5032,
+      "triangles": 7370,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materials": [
+        "MI_glo_gen_01_a_01",
+        "MI_han_01_a_01",
+        "MI_thr_01_a",
+        "MI_tor_ban_01_a_01"
+      ],
+      "materialSlots": [
+        "MI_tor_ban_01_a_01",
+        "MI_thr_01_a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "MI_han_01_a_01",
+        "MI_glo_gen_01_a_01"
+      ],
+      "maxInfluences": 8,
+      "skinRig": "FP_ArmsRig"
+    },
+    "FP_L_Sleeve_Glove_LOD0": {
+      "vertices": 5009,
+      "triangles": 7068,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materials": [
+        "MI_glo_gen_01_a_01",
+        "MI_han_01_a_01",
+        "MI_thr_01_a",
+        "MI_tor_ban_01_a_01"
+      ],
+      "materialSlots": [
+        "MI_tor_ban_01_a_01",
+        "MI_thr_01_a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "MI_han_01_a_01",
+        "MI_glo_gen_01_a_01"
+      ],
+      "maxInfluences": 8,
+      "skinRig": "FP_ArmsRig"
+    },
+    "M700_Rifle_LOD0": {
+      "vertices": 7526,
+      "triangles": 9170,
+      "uvLayers": [
+        "UV_0",
+        "UV_1"
+      ],
+      "materials": [
+        "FP_M700"
+      ],
+      "materialSlots": [
+        "FP_M700"
+      ],
+      "maxInfluences": 1,
+      "skinRig": "M700_WeaponRig"
+    },
+    "M700_ReceiverRail": {
+      "vertices": 3248,
+      "triangles": 3424,
+      "uvLayers": [
+        "UV_0",
+        "UV_1"
+      ],
+      "materials": [
+        "FP_M700"
+      ],
+      "materialSlots": [
+        "FP_M700"
+      ],
+      "maxInfluences": 0,
+      "skinRig": "M700_WeaponRig"
+    }
+  },
+  "sourceBoneCounts": {
+    "FP_ArmsRig": 48,
+    "M700_WeaponRig": 18
+  },
+  "boltSourceMotion": {
+    "weightedVertices": 1203,
+    "maxDisplacementMetres": 0.11156301987025002
+  },
+  "fbxRoundtrip": {
+    "application": "4.5.15 LTS",
+    "meshes": {
+      "FP_R_Sleeve_Glove_LOD0": {
+        "vertices": 5032,
+        "triangles": 7370,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "MI_glo_gen_01_a_01",
+          "MI_han_01_a_01",
+          "MI_thr_01_a",
+          "MI_tor_ban_01_a_01"
+        ],
+        "materialSlots": [
+          "MI_tor_ban_01_a_01",
+          "MI_thr_01_a",
+          "MI_han_01_a_01",
+          "MI_glo_gen_01_a_01"
+        ],
+        "maxInfluences": 8,
+        "skinRig": "FP_ArmsRig",
+        "maxWorldVertexErrorMetres": 1.163817913152343e-07,
+        "maxIndexedVertexErrorMetres": 1.1638178938488147e-07,
+        "maxUvError": 0.0
+      },
+      "FP_L_Sleeve_Glove_LOD0": {
+        "vertices": 5009,
+        "triangles": 7068,
+        "uvLayers": [
+          "UVMap"
+        ],
+        "materials": [
+          "MI_glo_gen_01_a_01",
+          "MI_han_01_a_01",
+          "MI_thr_01_a",
+          "MI_tor_ban_01_a_01"
+        ],
+        "materialSlots": [
+          "MI_tor_ban_01_a_01",
+          "MI_thr_01_a",
+          "MI_han_01_a_01",
+          "MI_glo_gen_01_a_01"
+        ],
+        "maxInfluences": 8,
+        "skinRig": "FP_ArmsRig",
+        "maxWorldVertexErrorMetres": 1.8189184913808276e-07,
+        "maxIndexedVertexErrorMetres": 1.8189185285171422e-07,
+        "maxUvError": 0.0
+      },
+      "M700_Rifle_LOD0": {
+        "vertices": 7526,
+        "triangles": 9170,
+        "uvLayers": [
+          "UV_0",
+          "UV_1"
+        ],
+        "materials": [
+          "FP_M700"
+        ],
+        "materialSlots": [
+          "FP_M700"
+        ],
+        "maxInfluences": 1,
+        "skinRig": "M700_WeaponRig",
+        "maxWorldVertexErrorMetres": 1.8491854802960006e-07,
+        "maxIndexedVertexErrorMetres": 1.8491854736195292e-07,
+        "maxUvError": 0.0
+      },
+      "M700_ReceiverRail": {
+        "vertices": 3248,
+        "triangles": 3424,
+        "uvLayers": [
+          "UV_0",
+          "UV_1"
+        ],
+        "materials": [
+          "FP_M700"
+        ],
+        "materialSlots": [
+          "FP_M700"
+        ],
+        "maxInfluences": 0,
+        "skinRig": "M700_WeaponRig",
+        "maxWorldVertexErrorMetres": 7.598131190889035e-08,
+        "maxIndexedVertexErrorMetres": 7.598131170262075e-08,
+        "maxUvError": 0.0
+      }
+    },
+    "bonesPreserved": true,
+    "socketPositionErrorsMetres": {
+      "WeaponRoot": 0.0,
+      "Muzzle": 1.1920928955078125e-07,
+      "Eject": 2.9802322387695312e-08,
+      "ADS": 2.2351741790771484e-08,
+      "RightHandGrip": 1.4901161193847656e-08,
+      "LeftHandGrip": 2.9802322387695312e-08,
+      "RearIron": 7.450580596923828e-09,
+      "FrontIron": 1.1920928955078125e-07,
+      "BoltPivot": 2.9802322387695312e-08
+    },
+    "weightedBoltMotion": {
+      "weightedVertices": 1203,
+      "maxDisplacementMetres": 0.11156306995794216
+    },
+    "unityVerified": false
+  },
+  "actualDaylight": {
+    "type": "SUN",
+    "energy": 2,
+    "reviewAreaOverride": false
+  },
+  "authoredHandReload": false,
+  "authoredAnimationClips": false,
+  "skinRoundtrip": {
+    "meshes": {
+      "FP_R_Sleeve_Glove_LOD0": {
+        "vertexWeightSetsPreserved": true,
+        "maxWeightError": 0,
+        "maxArticulatedProbeErrorMetres": 3.911377414586153e-07
+      },
+      "FP_L_Sleeve_Glove_LOD0": {
+        "vertexWeightSetsPreserved": true,
+        "maxWeightError": 0,
+        "maxArticulatedProbeErrorMetres": 3.82817762454305e-07
+      },
+      "M700_Rifle_LOD0": {
+        "vertexWeightSetsPreserved": true,
+        "maxWeightError": 0
+      },
+      "M700_ReceiverRail": {
+        "vertexWeightSetsPreserved": true,
+        "maxWeightError": 0
+      }
+    },
+    "probe": "Right forearm +12deg and left hand -9deg about worldZ at actual bind heads; real evaluated vertices compared after equivalent world-space deformation",
+    "sourceTextureLinks": [
+      {
+        "material": "FP_M700",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../vendor/stein-m700/extracted/Assets/T_SniperR700_C.png",
+        "colorSpace": "sRGB"
+      },
+      {
+        "material": "FP_M700",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../vendor/stein-m700/extracted/Assets/T_SniperR700_N.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "FP_M700",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person-v3/textures/T_M700_MetallicSmoothness.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "FP_M700",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person-v3/textures/T_M700_AO.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "MI_glo_gen_01_a_01",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person/textures/T_glo_gen_01_a_01_D.png",
+        "colorSpace": "sRGB"
+      },
+      {
+        "material": "MI_glo_gen_01_a_01",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person/textures/T_glo_gen_01_a_01_N.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "MI_glo_gen_01_a_01",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../textures/FPv4_Gloves_MetallicSmoothness.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "MI_han_01_a_01",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person/textures/T_han_01_a_01_D.png",
+        "colorSpace": "sRGB"
+      },
+      {
+        "material": "MI_han_01_a_01",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person/textures/T_han_01_a_01_N.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "MI_han_01_a_01",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../textures/FPv4_Skin_MetallicSmoothness.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "MI_thr_01_a",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person/textures/T_thr_01_D.png",
+        "colorSpace": "sRGB"
+      },
+      {
+        "material": "MI_thr_01_a",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person/textures/T_tor_ban_01_a_N.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "MI_thr_01_a",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../textures/FPv4_Fabric_MetallicSmoothness.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "MI_tor_ban_01_a_01",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person/textures/T_tor_ban_01_a_D.png",
+        "colorSpace": "sRGB"
+      },
+      {
+        "material": "MI_tor_ban_01_a_01",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../../first-person/textures/T_tor_ban_01_a_N.png",
+        "colorSpace": "Non-Color"
+      },
+      {
+        "material": "MI_tor_ban_01_a_01",
+        "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/../textures/FPv4_Fabric_MetallicSmoothness.png",
+        "colorSpace": "Non-Color"
+      }
+    ],
+    "unityVerified": false
+  },
+  "producerReview": {
+    "viewedApprovalBase": "assets-source/design-approval/VIS-2026-10-30-v1/real-assets/renders/fp_hip_existing_v4.png",
+    "viewedProposedModule": [
+      "preview/v4-optic-proposed-closeup.png",
+      "preview/v4-optic-proposed-ads-window.png"
+    ],
+    "sourceBlendPreservesSunEnergy": 2,
+    "sourceAreaOverride": false,
+    "nativeUnityVerified": false
+  },
+  "materialChannelValidation": "source/material-verification.json",
+  "optionalOpticContract": "OPTIC_PROPOSED.json"
+}

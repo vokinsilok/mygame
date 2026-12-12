@@ -1,0 +1,11 @@
+--- a/independent-business.py
++++ b/independent-business.py
+@@ -67,7 +67,7 @@
+             if step['id'] == 'before':
+                 reply = sample['response']; items = reply['inventory']['items']
+                 need(reply['self']['publicId'] == expected['public_id'] and reply['self']['money'] == expected['money'], 'NATIVE_PREFLIGHT_WALLET_OWNER')
+-                typed = [(i['uid'], i['parent_uid'], templates.index(i['template'])+1, slots.index(i['slot']), i['quantity'], i['h'], i['m'], i['charge_seconds'], i['water_ml'], i['contaminated'], i['bolt'], i['chamber']) for i in expected['items']]
++                typed = [(i['uid'], i['parent_uid'], templates.index(i['template'])+1, slots.index(i['slot']), i['quantity'], i['h'], i['m'], (i['water_ml'] if i['template'] == 'Water' else i['charge_seconds']), i['water_ml'], i['contaminated'], i['bolt'], i['chamber']) for i in expected['items']]
+                 actual = [tuple(i[k] for k in ('id','parent','template','slot','quantity','condition','maximum','charge','waterMl','contaminated','boltState','chamberState')) for i in items]
+                 need(len(actual) == len({i[0] for i in actual}) and sorted(actual) == sorted(typed), 'NATIVE_PREFLIGHT_EXACT_UID_CORE')
+                 checked.append(True)

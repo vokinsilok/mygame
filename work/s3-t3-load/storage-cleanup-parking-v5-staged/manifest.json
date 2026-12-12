@@ -1,0 +1,120 @@
+{
+  "schema": "devgame-s3-storage-cleanup-parking-v5-source-packet-v1",
+  "status": "SOURCE_PREPARED_REVIEW_PENDING",
+  "execution_ready": false,
+  "actual_execution": false,
+  "write_scope": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-cleanup-parking-v5-staged",
+  "profile": "perimeter14-fifo-storage-v5-head-wake-wait-refresh-cleanup-parking",
+  "files": {
+    "load-clients-storage-cleanup-parking-v5.py": {
+      "sha256": "096ee91abfeca6ab19f229602f13e405a0f52b815bf65bdc533fe69683d007a0",
+      "bytes": 70690
+    },
+    "before/load-clients-storage-wait-refresh-v4.py": {
+      "sha256": "4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc",
+      "bytes": 67778
+    },
+    "cleanup-parking-v5.patch": {
+      "sha256": "81cf925c03dad81f453ea63eed71461a18371fada32f186c8861d00decb054aa",
+      "bytes": 6256
+    },
+    "source-checks.json": {
+      "sha256": "c96d7a5ae6627e07bfdde508c34c2ad2a4aedfa840c3d5ec8b14e949afa7570a",
+      "bytes": 3646
+    },
+    "README.md": {
+      "sha256": "2432fae2ffe8fd2baf43a60c436f570bc4f8dcd08c463878c0be8e453e795a58",
+      "bytes": 4077
+    }
+  },
+  "inputs": {
+    "frozen_v4_driver": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-wait-refresh-v4-staged/load-clients-storage-wait-refresh-v4.py",
+      "sha256": "4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc"
+    },
+    "frozen_v4_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-wait-refresh-v4-staged/manifest.json",
+      "sha256": "b8726a1780c651723174d8c55feab2974514ff18768ab66708842bbc5bac9ef6"
+    },
+    "canonical38_source_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/source-pins.json",
+      "sha256": "f1ed11f7e58ef50227d9ba7a535d85994c27a0bf16637affe726781ceec07632",
+      "source_count": 587
+    },
+    "existing_helper": {
+      "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "sha256": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639"
+    },
+    "actual_v4_failed_summary_root_reference": {
+      "path": null,
+      "sha256": "9fe800d8692bb3b222196c1331ea80b14d1ba5749bf329f5acbfba257cc70892",
+      "source": "Root supplied exact hash and observations; path pending, not read here"
+    }
+  },
+  "source_contract": {
+    "normal_cutoff_only_parking": true,
+    "one_stop_check_before_storage_enqueue_claim": true,
+    "already_owned_service_actual_return_not_cancelled": true,
+    "parking_normal_moves": 2,
+    "parking_stances": [
+      2,
+      0
+    ],
+    "parking_tolerance": 0.05,
+    "final_snapshots": 2,
+    "final_xyz_tolerance_each_axis": 0.08,
+    "genuine_layout_row_y": true,
+    "ordinary_hold_wait15_timeout20_unchanged": true,
+    "pinned_validated_step_paths_per_actor": 2,
+    "remaining_deque_maxlen8_unchanged": true,
+    "source38_SDK_Unity_unchanged": true
+  },
+  "invariants": {
+    "measured_seconds": [
+      240,
+      600,
+      28800
+    ],
+    "concurrent_service_limit": 1,
+    "storage_roles": 14,
+    "smoke_storage_roles": 5,
+    "late_credit": 0,
+    "cleanup_drain_seconds": 120,
+    "probe_command_limit": 4096,
+    "ordinary_cycle_seconds": 15,
+    "resource_and_evidence_caps_unchanged": true
+  },
+  "static_proof": {
+    "inverse_equal_before": true,
+    "inverse_sha256": "4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc",
+    "allowed_blocks": [
+      "profile",
+      "parking_state",
+      "cutoff_before_new_enqueue_or_claim",
+      "parking_method",
+      "parking_summary",
+      "normal_cutoff_only_worker",
+      "normal_cutoff_state",
+      "normal_cutoff_marker"
+    ],
+    "tests_or_imports_executed": false,
+    "AST_executed": false
+  },
+  "future_binding": {
+    "runtime": null,
+    "phase": null,
+    "outer_bridge": null,
+    "outer_driver_sha256": null,
+    "once_marker": null,
+    "RO50": null,
+    "resources": null,
+    "source_review_accepted": false
+  },
+  "claims": {
+    "runtime_PASS": false,
+    "smoke_PASS": false,
+    "T3_PASS": false,
+    "prior_v4_measured_scope_does_not_equal_whole_PASS": true,
+    "old_failures_preserved": true
+  }
+}

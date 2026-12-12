@@ -1,0 +1,95 @@
+{
+  "status": "ACTUAL_EXTRACTED_CANCEL_TERMINAL_BARRIER_SCOPED_PASS_NOT_RUNTIME_OR_COVERAGE_PASS",
+  "sources": [
+    {
+      "source": "/Users/vokinsilok/DevGame/work/s3-t3-load/native-first-response30-staged/load-clients-first-response30-v13.py",
+      "sha256": "13c7d65c95fdc2111ae0f7edbcf164121ce1c1c2e7aeb1f17abcf3f4e5334876",
+      "members": [
+        "command",
+        "check_inventory",
+        "storage_roundtrip"
+      ],
+      "complete_ast_method_bodies_unmodified": true
+    },
+    {
+      "source": "/Users/vokinsilok/DevGame/work/s3-t3-load/terminal-control-v14-staged/load-clients-terminal-drain-v14.py",
+      "sha256": "a71f81d5c7ab942907aa86e814d04e4ce70e757049ad2a35a582364b12a0f3d7",
+      "members": [
+        "command",
+        "_bounded_control_terminal",
+        "_await_control_terminal",
+        "check_inventory",
+        "storage_roundtrip"
+      ],
+      "complete_ast_method_bodies_unmodified": true
+    },
+    {
+      "source": "/Users/vokinsilok/DevGame/work/s3-t3-load/terminal-control-v14-staged/load-clients-terminal-drain-v14.py",
+      "sha256": "a71f81d5c7ab942907aa86e814d04e4ce70e757049ad2a35a582364b12a0f3d7",
+      "members": [
+        "command",
+        "_bounded_control_terminal",
+        "_await_control_terminal",
+        "check_inventory",
+        "storage_roundtrip"
+      ],
+      "complete_ast_method_bodies_unmodified": true
+    },
+    {
+      "source": "/Users/vokinsilok/DevGame/work/s3-t3-load/terminal-control-v14-staged/load-clients-terminal-drain-v14.py",
+      "sha256": "a71f81d5c7ab942907aa86e814d04e4ce70e757049ad2a35a582364b12a0f3d7",
+      "members": [
+        "command",
+        "_bounded_control_terminal",
+        "_await_control_terminal",
+        "check_inventory",
+        "storage_roundtrip"
+      ],
+      "complete_ast_method_bodies_unmodified": true
+    }
+  ],
+  "cases": {
+    "old_cancel_before_terminal_negative": {
+      "writes": [
+        0,
+        1
+      ],
+      "overlaps": [
+        [
+          0,
+          1
+        ]
+      ],
+      "releases": [
+        true
+      ]
+    },
+    "new_cancel_before_terminal": {
+      "writes": [
+        0,
+        1
+      ],
+      "overlaps": [],
+      "releases": [
+        true
+      ]
+    },
+    "new_fatal_terminal": {
+      "writes": [
+        0
+      ],
+      "failed_closed": true
+    },
+    "new_missing_terminal_and_actual_finally_stop": {
+      "writes": [
+        0
+      ],
+      "failed_closed": true,
+      "stop_count": 1,
+      "failure": "STORAGE_ROLE_CYCLE_NOT_OBSERVED"
+    }
+  },
+  "all_actual_method_bodies_unmodified": true,
+  "test_native_is_controlled_barrier_not_game_or_SQL": true,
+  "no_deadline_or_coverage_relaxation": true
+}

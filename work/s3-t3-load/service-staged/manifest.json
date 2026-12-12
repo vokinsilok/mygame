@@ -1,0 +1,69 @@
+{
+  "status": "SOURCE_READY_FOR_INDEPENDENT_REVIEW",
+  "revision": "P2_FIXED_DEADLINE_V2",
+  "runtime_verified": false,
+  "active_changed": false,
+  "target": "tools/s3/load-clients.py",
+  "before_sha256": "0f864c17447c48a123c2272baa7971ea0aa70c6380ca41816950bc70bbfdc076",
+  "after_sha256": "32f60236f8ab1f3ea2c9a84b9a665770e9ebcb7416320c27e9aff39a26377711",
+  "frozen_previous_revision": {
+    "path": "frozen-433466db/manifest.json",
+    "sha256": "433466db2d4e6b14bcaac37b69167e6514bac3442e625cabb3025a36990a0142"
+  },
+  "traffic_profile": "perimeter14-fifo-storage-v1",
+  "storage_ordinals": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    21,
+    32,
+    42
+  ],
+  "planned_coverage": {
+    "requested50_storage_roles": 14,
+    "smoke5_storage_roles": 5,
+    "all50_storage_claimed": false
+  },
+  "deadline_gate": "monotonic first_completed_at recorded after actual return/localmove <= fixed measured_at+args.seconds; rawlate/drain separate; no extension",
+  "validation": {
+    "AST_and_pure_control_flow_checks": 60,
+    "targeted_P2_timing_checks": 25,
+    "help_exit": 0,
+    "frozen_previous_files_sha_verified": true,
+    "static_expanded_AABB_overlaps": 0,
+    "dynamic_transit_or_ground_native_verified": false
+  },
+  "not_verified": [
+    "actual5smoke",
+    "actual50active/30designated≥600sec",
+    "actual14role transactions in fixed600sec",
+    "new transit ground and dynamic bodies",
+    "strict auto-shop route",
+    "Windows",
+    "8h soak",
+    "durability/recovery"
+  ],
+  "files": {
+    "README.md": "6e567068ef2e9de2cf4edd7a8a05be6958495606878232b79f21163adb09b61b",
+    "after/tools/s3/load-clients.py": "32f60236f8ab1f3ea2c9a84b9a665770e9ebcb7416320c27e9aff39a26377711",
+    "before/tools/s3/load-clients.py": "0f864c17447c48a123c2272baa7971ea0aa70c6380ca41816950bc70bbfdc076",
+    "changes.patch": "2cccdca9c608cce677b0521a0cabb790e09171e8bb4b52a8a0b5a036bba74338",
+    "check-geometry.py": "69c7f2931faf455b6286bb2110489e898525bf95295be222d4ece7c469ddd0d5",
+    "check-timing.py": "233e21b37154e208fee463008af611361b90c8a14f3f71d6c8f466a713fc3747",
+    "check.py": "c1fa4b4234717b69fd093ba8abdf0346edc32ac46c4baf24b95950c0b504573b",
+    "help.txt": "90f518c39046cbe2cb9e6842a1763a428ff66079cfa3cff03190bd7af79d18ec",
+    "prepare.py": "5f62e05ad58fae6a272da9804fd3897b84b2e7981c5ead5d004e22adb95c1bb8",
+    "source-checks.json": "5277f2cce1df9c68c50766b7e974884c6bd9e5c266518df6894ea3ebf14724db",
+    "timing-checks.json": "570d1c8a64e5d7f6018255570a18cec9702353d60c366af8781986fded1ac995",
+    "timing-only.patch": "46b1be01bcb06e00b7c92ed11218f988a9b72643898142571a6b65dbdba23585",
+    "traffic-policy.json": "45cb6519f432369b1ca708893956de2fa2c09344998da67906f5d82bde4e5395"
+  }
+}

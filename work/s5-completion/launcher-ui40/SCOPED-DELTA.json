@@ -1,0 +1,13 @@
+{
+  "status": "ISOLATED_INSTALL_PROGRESS_GENERATION_GUARD_NOT_ACTIVE_OR_GUI_TESTED",
+  "changedCSharpFiles": [
+    "apps/launcher/DevGame.Launcher/S1Window.cs"
+  ],
+  "beforeSha256": "0e34283a06ff4559974a774f571e57654dfed84fc9c1976cc82992a50fb44f45",
+  "afterSha256": "b650ab88d80e0f3c3699c8a82eca21696ec8d8eb7a13d4b32984eb51a99e27f7",
+  "allOtherLauncherCSharpSourcesExact": true,
+  "publicCompatibilityContractsUnchanged": true,
+  "change": "Drop queued install progress after its Run completes or a new operation starts; game bridge updates remain unchanged. No download/signature/token/IPC logic changes.",
+  "observedFailureEvidence": "launcher-gui96-r1/RESULT.json final queued activation progress displaced final status.",
+  "activeSourceUnchanged": true
+}

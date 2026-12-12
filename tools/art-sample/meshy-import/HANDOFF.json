@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-01",
+  "status": "real-ak74m-staged-not-unity-verified",
+  "tool": "tools/art-sample/meshy-import/stage.py",
+  "instructions": "tools/art-sample/meshy-import/README.md",
+  "writeScope": [
+    "tools/art-sample/meshy-import",
+    "work/meshy-import/staged"
+  ],
+  "input": {
+    "sourceRoot": "assets-source/meshy/<assetId>/<version>",
+    "required": [
+      "Реальный GLB/FBX/ZIP с SHA256",
+      "READY.json с SHA256",
+      "PASSPORT.json с SHA256",
+      "Явный контракт transform"
+    ],
+    "readySchemaAssumed": false,
+    "requestManifest": "schemaVersion=1; описание в README"
+  },
+  "commands": {
+    "help": "python3 tools/art-sample/meshy-import/stage.py --help",
+    "inspectPattern": "python3 tools/art-sample/meshy-import/stage.py --inspect assets-source/meshy/ASSET/VERSION/delivery/model.glb",
+    "stagePattern": "python3 tools/art-sample/meshy-import/stage.py --manifest tools/art-sample/meshy-import/requests/ASSET-VERSION.json"
+  },
+  "outputRoot": "work/meshy-import/staged/<assetId>/<version>",
+  "outputFiles": [
+    "REQUEST.json",
+    "STAGING.json",
+    "MATERIALS.json",
+    "INSPECTION.json",
+    "FILES.json",
+    "source/",
+    "provenance/",
+    "textures/"
+  ],
+  "verified": {
+    "pythonSyntax": true,
+    "cliHelp": true,
+    "pillowAvailable": true,
+    "realDeliveryStaged": true,
+    "unity": false,
+    "inGame": false
+  },
+  "constraints": [
+    "Meshy/API не вызывались; Unity/Blender/сборки/сервисы не запускались",
+    "Изменения только в writeScope; raw и активный gameplay сохранены",
+    "Существующий каталог результата не перезаписывается; ошибочная попытка сохраняется",
+    "Исходная геометрия GLB сохранена без конвертации FBX или нормализации осей",
+    "Производные карты PBR сохраняют alpha data; неподдержанные возможности материала отмечаются блокерами",
+    "S3ApprovedItemImporter привязан к frozen ItemsV2; нужна отдельная reviewed адаптация",
+    "Искусственная модель не создавалась и не подменяла проверку реального импорта"
+  ],
+  "next": "Root использует отдельный verified export/Unity importer в согласованное окно, проверяет физический размер/pivot/оси/сокеты и doubleSided shader. Лицензия/taskId остаются false/unknown до подтверждения Meshy. Активный Unity и игровые ссылки не менялись.",
+  "actualRequest": "tools/art-sample/meshy-import/requests/ak74m-v1.json",
+  "actualStaging": "work/meshy-import/staged/ak74m/v1",
+  "actualFilesManifest": "work/meshy-import/staged/ak74m/v1/FILES.json",
+  "actualReport": "work/meshy-import/staged/ak74m/v1/STAGING.json",
+  "actualInspection": "work/meshy-import/staged/ak74m/v1/INSPECTION.json",
+  "actualMaterialManifest": "work/meshy-import/staged/ak74m/v1/MATERIALS.json",
+  "actualSourceHashes": {
+    "source": {
+      "path": "assets-source/meshy/ak74m/v1/raw/ak74m-original.glb",
+      "sha256": "92bde7b59add21058ee1e060efd16facb56e2cba1ae2a4c7378df309435c3042"
+    },
+    "ready": {
+      "path": "assets-source/meshy/ak74m/v1/READY.json",
+      "sha256": "2a919f80ac4981b2b01b97bd772ead126ae04618b4943b76a469a93006024b62"
+    },
+    "passport": {
+      "path": "assets-source/meshy/ak74m/v1/PASSPORT.json",
+      "sha256": "7614fb8038b96c4d19699986f0772b2b70cffdc10ce58958eb0a953211e53985"
+    }
+  },
+  "actualReadback": {
+    "status": "staged-not-unity-verified",
+    "sourceHashesUnchanged": {
+      "source": true,
+      "ready": true,
+      "passport": true
+    },
+    "outputFilesHashed": 14,
+    "totalStagedBytes": 148917801,
+    "textures": {
+      "BaseColor": {
+        "size": [
+          8192,
+          8192
+        ],
+        "mode": "RGBA"
+      },
+      "Normal": {
+        "size": [
+          4096,
+          4096
+        ],
+        "mode": "RGBA"
+      },
+      "MetallicSmoothness": {
+        "size": [
+          4096,
+          4096
+        ],
+        "mode": "RGBA"
+      },
+      "AO": {
+        "size": [
+          1,
+          1
+        ],
+        "mode": "RGBA"
+      }
+    },
+    "metallicRMatchesSourceB": true,
+    "smoothnessAMatchesOneMinusSourceG": true,
+    "smoothnessRange": [
+      16,
+      103
+    ],
+    "unityTexturePolicyReadback": true,
+    "itemMapping": [
+      {
+        "itemType": "Rifle",
+        "templateId": 1
+      }
+    ],
+    "blockers": [
+      "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+      "Материал 0: doubleSided требует shader/culling настройки"
+    ],
+    "provenanceStatus": {
+      "licenseConfirmed": false,
+      "taskId": "unknown",
+      "taskIdConfirmed": false
+    },
+    "checkedAtUtc": "2026-11-01T12:10:30.511187+00:00",
+    "AO": "Исходный glTF occlusion slot отсутствует; создана нейтральная белая AO, R металлической карты не использован как AO без source slot"
+  },
+  "stageInvocationsOnRealDelivery": 1
+}

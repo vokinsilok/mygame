@@ -1,0 +1,362 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs
+@@ -29,17 +29,15 @@
+         readonly Dictionary<Guid,(Guid Agent,double End)> s4PopulationPendingPublication=new Dictionary<Guid,(Guid Agent,double End)>();
+         Func<Guid,GameObject,bool,bool> s4PopulationPublication;
+         public event Action<Guid,GameObject,bool> PopulationReplicaChanged;
+-        public IEnumerable<Transform> PopulationCollisionTargets=>s4PopulationReplicas.Values.Where(o=>o!=null&&o.GetComponent<NetworkObject>().IsSpawned).Select(o=>o.transform);
++        public IEnumerable<Transform> PopulationCollisionTargets=>s4PopulationReplicas.Values.Where(o=>o!=null&&o.GetComponent<NetworkObject>().IsSpawned).Select(o=>o.transform).Concat(s4PropReplicas.Values.Where(o=>o!=null&&o.IsSpawned).Select(o=>o.transform));
+         public void SetPopulationPublication(Func<Guid,GameObject,bool,bool> publication)
+         {if(s4PopulationActive)throw new InvalidOperationException("S4_POPULATION_PUBLICATION_ALREADY_ACTIVE");s4PopulationPublication=publication??throw new ArgumentNullException(nameof(publication));}
+         public void StopPopulationReplicaPhysics(Guid uid)
+-        {if(s4PopulationReplicas.TryGetValue(uid,out var root)&&root!=null)root.GetComponent<S4PopulationReplica>().StopPhysics();}
++        {StopS4WorldPropPhysics(uid);if(s4PopulationReplicas.TryGetValue(uid,out var root)&&root!=null)root.GetComponent<S4PopulationReplica>().StopPhysics();}
+         bool s4PopulationRunning,s4PopulationActive,s4PopulationFailed;
+         double s4PopulationAnchor,s4PopulationSavedAt;
+         string s4PopulationContentSignature;
+-        // Пока world-owned durable prop pose/reservation не подключён, throw не разрешён.
+-        // Это явный blocker двух ролей, не замена Rigidbody декоративной траекторией.
+-        public string PopulationContentBlocker=>"S4_POPULATION_PROP_DURABILITY_REQUIRED";
++        public string PopulationContentBlocker=>s4PropContent==null?"S4_WORLD_PROP_AUTHORED_CONTENT_REQUIRED":"";
+         Guid PopulationOperation(string purpose)=>PopulationIds.Derive(worldId,"population:"+s4WorldBoot.ToString("N")+":"+purpose);
+ 
+         void PrepareS4PopulationContent()
+@@ -49,7 +47,8 @@
+             s4PopulationProfiles=ZonePopulationProfiles.Create();s4PopulationSimulation=new PopulationSimulation(s4PopulationProfiles);
+             var dens=s4PopulationContent.ReadDens(s4PopulationProfiles);s4PopulationContentSignature=S4PopulationContent.Signature(dens);
+             s4PopulationPrefabs=s4PopulationContent.ReadRoles(s4PopulationProfiles,game.Network);
+-            s4PopulationScene=new ZonePopulationWorldAdapter(s4PopulationContent.OpaqueLayers.value,s4PopulationContent.NavMeshAreaMask,ReadS4PopulationCarver);
++            PrepareS4WorldPropContent();
++            s4PopulationScene=new ZonePopulationWorldAdapter(s4PopulationContent.OpaqueLayers.value,s4PopulationContent.NavMeshAreaMask,ReadS4PopulationCarver,S4PhysicsScene(S4InterestIndex.Surface));
+             s4PopulationWorld=new S4PopulationSceneFence(this,s4PopulationScene);
+         }
+         async Task RestoreS4PopulationHost()
+@@ -57,6 +56,8 @@
+             if(!S4WorldEnabled)return;PrepareS4PopulationContent();
+             var dens=s4PopulationContent.ReadDens(s4PopulationProfiles);
+             await ReloadS4Population();
++            if(s4WorldCoordinator==Guid.Empty)
++            {if(s4Population!=null||s4WorldProps!=null)throw new InvalidDataException("S4_POPULATION_ORPHAN_FIRST_WORLD");s4PopulationDeferred=true;return;}
+             if(s4Population==null)
+             {
+                 if(!s4PopulationContent.ConfirmedSeed(worldId,out var confirmed))throw new InvalidDataException("S4_POPULATION_EXPLICIT_CONTENT_SEED_REQUIRED");
+@@ -76,6 +77,7 @@
+             Guid? cursor=null;
+             for(;;){var page=await store.ReadCharactersPageAsync(worldId,cursor,256,lifetime.Token);if(page.Count==0)break;
+                 foreach(var row in page){var state=ExpeditionState.Decode(row.Snapshot.State);if(state.CharacterId!=row.CharacterId)throw new InvalidDataException("S4_POPULATION_BODY_OWNER_ID");if(state.BodyId!=Guid.Empty){if(s4PopulationBodyOwners.TryGetValue(state.BodyId,out var old)&&old!=row.CharacterId)throw new InvalidDataException("S4_POPULATION_DUPLICATE_BODY");s4PopulationBodyOwners[state.BodyId]=row.CharacterId;}}cursor=page[page.Count-1].CharacterId;}
++            await RestoreS4WorldProps();
+             s4PopulationSavedAt=s4Population.WorkingSeconds;
+         }
+         async Task ReloadS4Population()
+@@ -93,20 +95,21 @@
+                 if(s4Population.Dens.Count!=authored.Count||s4Population.Dens.Any(d=>!authored.TryGetValue(d.Id,out var definition)||d.Profile!=definition.Profile||d.Capacity!=definition.Capacity||!d.Migration.SequenceEqual(definition.Migration)||!d.Position.Equals(definition.Position)&&!definition.Migration.Contains(d.Position)))throw new InvalidDataException("S4_POPULATION_LEGACY_CONTENT_MIGRATION_REQUIRED");
+             }
+             if(s4Population!=null){PopulationPersistence.Validate(s4Population,s4PopulationProfiles);foreach(var a in s4Population.Agents)a.Materialized=s4PopulationReplicas.ContainsKey(a.Id);s4PopulationSavedAt=s4Population.WorkingSeconds;}
++            await ReloadS4WorldProps();
+         }
+         void ActivateS4PopulationHost()
+         {
+-            if(!S4WorldEnabled)return;
+-            if(s4Population==null||s4PopulationPublication==null||!game.Network.IsServer)throw new InvalidOperationException("S4_POPULATION_LIFECYCLE_REQUIRED");
++            if(!S4WorldEnabled||s4PopulationDeferred)return;
++            if(s4Population==null||s4WorldProps==null||s4PopulationPublication==null||!game.Network.IsServer)throw new InvalidOperationException("S4_POPULATION_LIFECYCLE_REQUIRED");
+             s4PopulationAnchor=Time.realtimeSinceStartupAsDouble;s4PopulationActive=true;
+-            Debug.LogWarning(PopulationContentBlocker); // Не выдаётся Ready полного контента/бестиария.
++            if(!string.IsNullOrEmpty(PopulationContentBlocker))throw new InvalidOperationException(PopulationContentBlocker);
+         }
+         void RefreshS4PopulationScene()
+         {
+             double now=Time.realtimeSinceStartupAsDouble;
+             foreach(var old in s4PopulationHolds.Keys.Where(s=>!sessions.Values.Contains(s)||s.Closing||s.Detached||s.Authority==null||!s.Authority.IsActive(now)||s4PopulationHolds[s].Until<now).ToArray())s4PopulationHolds.Remove(old);
+             var targets=new List<PopulationTarget>();var observers=new List<PopulationObserver>();var bodies=new List<PopulationSceneBody>();
+-            foreach(var session in sessions.Values.Where(S4SimulatedBody))
++            foreach(var session in sessions.Values.Where(S4PopulationSurfaceSession))
+             {
+                 var player=session.Player;var point=player.transform.position;var body=session.State.BodyId;s4PopulationBodyOwners[body]=session.Character;
+                 bool damageable=Vulnerable(session)&&session.State.Vitals.Life!=S2LifeState.Dead&&!S4PopulationProtected(point);
+@@ -116,8 +119,7 @@
+             }
+             foreach(var a in s4Population.Agents.Where(a=>a.Materialized))if(s4PopulationReplicas.TryGetValue(a.Id,out var root)&&root!=null)
+                 bodies.Add(new PopulationSceneBody{Body=a.Id,Root=root.transform,Damageable=a.Health>0});
+-            // Не передаём authored props без устойчивого world-owned pose/reservation.
+-            s4PopulationScene.RefreshFrame(targets,observers,bodies,Array.Empty<PopulationSceneProp>());
++            s4PopulationScene.RefreshFrame(targets,observers,bodies,S4WorldPropScene());
+         }
+         bool S4PopulationProtected(Vector3 point)=>S2WorldLayout.TraderDistance(point)<=12;
+         void StepS4PopulationHost()
+@@ -132,6 +134,9 @@
+             {
+                 double now=Time.realtimeSinceStartupAsDouble,elapsed=now-s4PopulationAnchor;
+                 if(elapsed>10)throw new InvalidOperationException("S4_POPULATION_MONOTONIC_BACKLOG");
++                RefreshS4PopulationScene();
++                ProjectS4WorldProps();
++                if(!await DrainS4WorldPropContacts())return;
+                 RefreshS4PopulationScene();
+                 // Сначала доставляем durable outbox; пока victim занят — он остаётся в snapshot.
+                 if(s4Population.PendingImpacts.Count>0){await DeliverS4PopulationImpact(s4Population.PendingImpacts[0]);RefreshS4PopulationScene();}
+@@ -148,31 +153,33 @@
+                     s4PopulationAnchor+=dt;elapsed-=dt;ProjectS4Population();
+                 }
+             }
+-            catch(Exception e){s4PopulationFailed=true;Debug.LogError("S4_POPULATION_HOLD "+e.GetType().Name+" "+e.Message);_ = Shutdown();}
++            catch(Exception e){s4PopulationFailed=true;FreezeS4WorldPropsForShutdown();Debug.LogError("S4_POPULATION_HOLD "+e.GetType().Name+" "+e.Message);_ = Shutdown();}
+             finally{s4PopulationRunning=false;s4WorldGate.Release();}
+         }
+         async Task<S3EventCommitResult> CommitS4PopulationState(PopulationState next,Guid actor,long version,ExpeditionState character,Guid operation,byte[] receipt,
+-            IList<S3AuthoritativeEvent> events=null,IEnumerable<EntityWrite> extra=null,Action<S3Realm> edit=null,Func<bool> guard=null,ExpeditionState consumedBefore=null)
++            IList<S3AuthoritativeEvent> events=null,IEnumerable<EntityWrite> extra=null,Action<S3Realm> edit=null,Func<bool> guard=null,ExpeditionState consumedBefore=null,S4WorldPropState props=null)
+         {
+             PopulationPersistence.Validate(next,s4PopulationProfiles);
+             var entities=S4PopulationSnapshot.Writes(next,s4PopulationProfiles,s4PopulationContentSignature,s4PopulationVersions,s4PopulationBodyOwners);if(extra!=null)entities.AddRange(extra);
++            var nextProps=PrepareS4WorldPropTransition(next,props);
++            if(nextProps!=null){S4WorldPropSnapshot.Validate(nextProps,worldId,s4PropSignature,s4PropDefinitions,s4PopulationProfiles,next);entities.Add(S4WorldPropSnapshot.Write(nextProps,s4WorldPropsVersion));}
+             // Резерв остаётся у existing progress/history; нет truncation writes при переполнении.
+             if(entities.Count>WorldTransaction.MaximumEntities-48)throw new InvalidOperationException("S4_POPULATION_ENTITY_BUDGET");
+             var raw=new WorldTransaction(worldId,actor,operation,new[]{new CharacterWrite(actor,version,ExpeditionState.Format,character.Encode())},entities,receipt);
+             var result=await CommitS3EventsAsync(raw,new Dictionary<Guid,ExpeditionState>{{actor,character}},events??Array.Empty<S3AuthoritativeEvent>(),
+                 consumedBefore==null?null:new Dictionary<Guid,ExpeditionState>{{actor,consumedBefore}},edit,guard);
+             if(result.CommitAttempted)
+-            {foreach(var row in entities)s4PopulationVersions[row.EntityId]=result.EntityVersions[row.EntityId];s4Population=next;s4PopulationSavedAt=next.WorkingSeconds;}
++            {foreach(var row in entities)s4PopulationVersions[row.EntityId]=result.EntityVersions[row.EntityId];s4Population=next;s4PopulationSavedAt=next.WorkingSeconds;if(nextProps!=null){s4WorldProps=nextProps;s4WorldPropsVersion=result.EntityVersions[S4WorldPropSnapshot.Root(worldId)];}}
+             else await ReloadS4Population();
+             return result;
+         }
+-        async Task<bool> CommitS4PopulationCheckpoint(PopulationState next,Guid operation,byte[] receipt)
++        async Task<bool> CommitS4PopulationCheckpoint(PopulationState next,Guid operation,byte[] receipt,S4WorldPropState props=null)
+         {
+             var live=sessions.Values.FirstOrDefault(s=>s.Character==s4WorldCoordinator);
+-            bool offline=live==null;
++            bool offline=live==null;bool bootstrap=live!=null&&ReferenceEquals(live,s4PopulationBootstrapSession);
+             if(offline){if(heldAccounts.Contains(s4WorldCoordinator)||!stockActorLocks.Add(s4WorldCoordinator))return false;}
+-            else if(live.Busy||HasQueuedCombat(live)||live.State==null)return false;
+-            else live.Busy=true;
++            else if((live.Busy&&!bootstrap)||HasQueuedCombat(live)||live.State==null)return false;
++            else if(!bootstrap)live.Busy=true;
+             try
+             {
+                 var snapshot=offline?await store.LoadAsync(worldId,s4WorldCoordinator,lifetime.Token):null;
+@@ -181,14 +188,15 @@
+                 var player=live?.Player;var authority=live?.Authority;
+                 if(!offline)Capture(live,character);
+                 var result=await CommitS4PopulationState(next,s4WorldCoordinator,version,character,operation,receipt,
+-                    guard:()=>offline?!sessions.Values.Any(s=>s.Character==s4WorldCoordinator):ReferenceEquals(live.Player,player)&&ReferenceEquals(live.Authority,authority)&&live.Version==version&&live.State.BodyId==character.BodyId);
++                    guard:()=>offline?!sessions.Values.Any(s=>s.Character==s4WorldCoordinator):ReferenceEquals(live.Player,player)&&ReferenceEquals(live.Authority,authority)&&live.Version==version&&live.State.BodyId==character.BodyId,props:props);
+                 if(!offline)AcceptSurvivor(live,result.Characters[live.Character],result.Versions[live.Character],live.Player?.Message.Value.ToString()??"");
+                 return true;
+             }
+-            finally{if(offline)stockActorLocks.Remove(s4WorldCoordinator);else live.Busy=false;}
++            finally{if(offline)stockActorLocks.Remove(s4WorldCoordinator);else if(!bootstrap)live.Busy=false;}
+         }
+         void ProjectS4Population()
+         {
++            ProjectS4WorldProps();
+             var frames=ZonePopulationProjection.Read(s4Population,s4PopulationProfiles).ToDictionary(f=>f.Id);var agents=s4Population.Agents.ToDictionary(a=>a.Id);
+             foreach(var pending in s4PopulationPendingPublication.ToArray())
+                 if(!agents.TryGetValue(pending.Value.Agent,out var pendingSource)||pending.Value.End<=s4Population.WorkingSeconds||!s4PopulationWorld.NearObserver(pendingSource.Position,PopulationSimulation.DematerializeDistance)||pendingSource.Health<=0&&pendingSource.Carcass?.Remaining==0)
+@@ -215,16 +223,17 @@
+             if(!S4WorldEnabled||s4Population==null)return true;s4PopulationActive=false;
+             if(!await s4WorldGate.WaitAsync(TimeSpan.FromSeconds(10),lifetime.Token)){Debug.LogError("S4_STOP_POPULATION_PENDING");return false;}
+             try
+-            {foreach(var pending in s4PopulationPendingPublication.Keys.ToArray()){if(!s4PopulationPublication(pending,null,false))return false;s4PopulationPendingPublication.Remove(pending);}
++            {FreezeS4WorldPropsForShutdown();if(!await DrainS4WorldPropContacts())return false;
++                foreach(var pending in s4PopulationPendingPublication.Keys.ToArray()){if(!s4PopulationPublication(pending,null,false))return false;s4PopulationPendingPublication.Remove(pending);}
+                 foreach(var uid in s4PopulationReplicas.Keys)StopPopulationReplicaPhysics(uid);
+                 if(!await CommitS4PopulationCheckpoint(s4Population.Copy(),PopulationOperation("shutdown:"+s4Population.Revision),Encoding.UTF8.GetBytes("S4_POPULATION_SHUTDOWN_1")))return false;
+-                return true;
++                ReleaseS4WorldPropsForShutdown();return true;
+             }
+             catch(Exception e){Debug.LogError("S4_STOP_POPULATION_UNSAVED "+e.GetType().Name);return false;}
+             finally{s4WorldGate.Release();}
+         }
+         static Vector3 V(PopulationPoint p)=>new Vector3(p.X,p.Y,p.Z);
+-        sealed class S4PopulationSceneFence : IPopulationWorld,IPopulationMaterialization
++        sealed class S4PopulationSceneFence : IPopulationWorld,IPopulationMaterialization,IPopulationPhysicalProps
+         {
+             readonly S1Dedicated owner;readonly IPopulationWorld scene;
+             public S4PopulationSceneFence(S1Dedicated owner,IPopulationWorld scene){this.owner=owner;this.scene=scene;}
+@@ -238,8 +247,11 @@
+             public bool NearObserver(PopulationPoint p,float d)=>scene.NearObserver(p,d);
+             public bool TryCover(Guid id,PopulationPoint from,PopulationPoint threat,float r,float h,out PopulationPoint point)
+             {point=from;return Ready(from,8)&&scene.TryCover(id,from,threat,r,h,out point)&&Ready(point,r+1);}
+-            public bool TryProp(Guid id,PopulationPoint p,out PopulationProp prop){prop=null;return false;}
+-            public bool PropStillAvailable(Guid prop)=>false;
++            public bool TryProp(Guid id,PopulationPoint p,out PopulationProp prop)
++            {prop=null;return Ready(p,12)&&scene.TryProp(id,p,out prop)&&Ready(prop.Position,prop.Radius+2);}
++            public bool PropStillAvailable(Guid prop)=>owner.s4WorldProps!=null&&owner.s4WorldProps.Props.Any(p=>p.Id==prop&&p.Stage==S4WorldPropStage.Held);
++            public bool PropGranted(Guid prop,Guid agent,Guid attack)=>owner.S4WorldPropGrant(prop,agent,attack);
++            public bool PropInUseBy(Guid agent)=>owner.S4WorldPropInUse(agent);
+             public bool TryCarver(Guid character,out PopulationCarver carver)=>scene.TryCarver(character,out carver);
+         }
+     }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -208,6 +208,7 @@
+                     await PrepareCharacter(session, false);
+                 }
+                 await EnsureS4FirstWorldForAdmission(session);
++                await EnsureS4PopulationForAdmission(session);
+                 if (session.Closing || !session.Authority.IsActive(Time.realtimeSinceStartupAsDouble) || stopping) throw new InvalidOperationException("ADMISSION_EXPIRED");
+                 session.LastSimulation = Time.realtimeSinceStartupAsDouble;
+                 session.S3PlayedAnchor=Time.realtimeSinceStartupAsDouble;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
+@@ -272,7 +272,7 @@
+                 envelope[name] = value[name]?.DeepClone();
+             s3ServerId=(string)envelope["server_id"];
+             s3AdmissionScope=DevGame.S2.Communication.S2Communication.AdmissionScope((string)envelope["session_id"],(string)envelope["generation"]);
+-            if(S4WorldProfile){if(!Guid.TryParse(s3ServerId,out var world)){Status="S4_WORLD_ID_REQUIRED";return;}(GetComponent<S4WorldBootstrap>()??throw new InvalidOperationException("S4_AUTHORED_BOOTSTRAP_REQUIRED")).Initialize(world,false);(GetComponent<S4PopulationContent>()??throw new InvalidOperationException("S4_POPULATION_CONTENT_REQUIRED")).ReadRoles(DevGame.S1.Zone.ZonePopulationProfiles.Create(),Network);}
++            if(S4WorldProfile){if(!Guid.TryParse(s3ServerId,out var world)){Status="S4_WORLD_ID_REQUIRED";return;}(GetComponent<S4WorldBootstrap>()??throw new InvalidOperationException("S4_AUTHORED_BOOTSTRAP_REQUIRED")).Initialize(world,false);(GetComponent<S4PopulationContent>()??throw new InvalidOperationException("S4_POPULATION_CONTENT_REQUIRED")).ReadRoles(DevGame.S1.Zone.ZonePopulationProfiles.Create(),Network);(GetComponent<S4WorldPropContent>()??throw new InvalidOperationException("S4_WORLD_PROP_AUTHORED_CONTENT_REQUIRED")).Read(Network);}
+             Network.NetworkConfig.ConnectionData = System.Text.Encoding.UTF8.GetBytes(envelope.ToString(Newtonsoft.Json.Formatting.None));
+             // Первый локальный пакет ограничен loopback до подключения DTLS/release trust.
+             string host = (string)value["host"];
+--- a/packages/com.devgame.world/Runtime/Population/PopulationState.cs
++++ b/packages/com.devgame.world/Runtime/Population/PopulationState.cs
+@@ -199,6 +199,12 @@
+ 
+     // Единственная граница сцены: perception/LOS/navigation/sweep/камера/доступные props.
+     public interface IPopulationMaterialization { bool IsPublished(Guid agent); }
++    // Grant проверяет конкретную пару, не просто чужой reserved prop. Только world owner реализует seam.
++    public interface IPopulationPhysicalProps
++    {
++        bool PropGranted(Guid prop,Guid agent,Guid attack);
++        bool PropInUseBy(Guid agent);
++    }
+     public interface IPopulationWorld
+     {
+         IReadOnlyList<PopulationTarget> Targets { get; }
+--- a/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs
++++ b/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs
+@@ -43,7 +43,7 @@
+             if(n.WorkingSeconds>=n.NextCoarseAt) { n.NextCoarseAt=n.WorkingSeconds+CoarseInterval;StepFar(n,world); }
+             // BirthSequence сохраняется независимо от удаления старого пустого остова: старый UID не возрождается.
+             n.Agents.RemoveAll(a=>a.Health<=0&&a.Carcass!=null&&a.Carcass.Remaining==0&&n.WorkingSeconds>=a.Carcass.ExpireAt&&
+-                !n.PendingImpacts.Any(i=>i.Attacker==a.Id));
++                !n.PendingImpacts.Any(i=>i.Attacker==a.Id)&&(!(world is IPopulationPhysicalProps props)||!props.PropInUseBy(a.Id)));
+             return n;
+         }
+ 
+@@ -163,7 +163,7 @@
+                 // Стайные укусы имеют разные фазы; большая стая не наносит общий мгновенный hit.
+                 if(p.Has(PopulationTraits.SmallSwarm)&&n.WorkingSeconds<a.NextDecisionAt)continue;
+                 PopulationProp prop=null;
+-                if(attack.Kind==PopulationAttackKind.Throw&&(!world.TryProp(a.Id,a.Position,out prop)||n.Agents.Any(x=>x.Attack!=null&&x.Attack.Prop==prop.Id)))continue;
++                if(attack.Kind==PopulationAttackKind.Throw&&(!(world is IPopulationPhysicalProps)||!world.TryProp(a.Id,a.Position,out prop)||n.Agents.Any(x=>x.Attack!=null&&x.Attack.Prop==prop.Id)))continue;
+                 if(!world.ClearLine(a.Id,a.Position+new PopulationPoint(0,p.Height*.65f,0),target.Position+new PopulationPoint(0,.5f,0),target.Body))continue;
+                 var heading=(target.Position-a.Position).Flat.Normal;var held=a.Position+heading*1.3f+new PopulationPoint(0,1.2f,0);
+                 if(prop!=null&&!world.TryMove(prop.Id,prop.Position,held,prop.Radius,prop.Radius*2,true,out held))continue;
+@@ -182,7 +182,7 @@
+                 if(now<s.Due)return;
+                 s.Stage=PopulationAttackStage.Commit;s.Due=now+attack.CommitSeconds;
+                 if(attack.Kind==PopulationAttackKind.Shot) { if(a.Ammo<=0){Recover(n,a,attack);return;}a.Ammo--; }
+-                if(attack.Kind==PopulationAttackKind.Throw&&!world.PropStillAvailable(s.Prop)){Recover(n,a,attack);return;}
++                if(attack.Kind==PopulationAttackKind.Throw&&(!(world is IPopulationPhysicalProps physical)||!physical.PropGranted(s.Prop,a.Id,s.Id))){Recover(n,a,attack);return;}
+             }
+             if(s.Stage==PopulationAttackStage.Commit) {
+                 var from=a.Position;var to=from;bool travelled=false,blocked=false;
+@@ -196,11 +196,11 @@
+                     if(!ReserveMovement(a,accepted)){Recover(n,a,attack);return;}a.Position=accepted;to=accepted;s.Travelled=Math.Min(attack.Reach,(accepted-s.Origin).Flat.Length);travelled=true;
+                 }
+                 else if(attack.Kind==PopulationAttackKind.Throw) {
+-                    from=s.PropOrigin+(s.Aim-s.PropOrigin+new PopulationPoint(0,.65f,0)).Normal*s.Travelled;
+-                    float step=Math.Min(attack.Speed*dt,Math.Max(0,attack.Reach-s.Travelled));s.Travelled+=step;
+-                    to=s.PropOrigin+(s.Aim-s.PropOrigin+new PopulationPoint(0,.65f,0)).Normal*s.Travelled;
+-                    blocked=!world.TryMove(s.Prop,from,to,attack.Radius,attack.Radius*2,true,out to,true);
+-                    if(blocked)s.Travelled=Math.Min(attack.Reach,PopulationPoint.Distance(s.PropOrigin,to));travelled=true;
++                    // Launch — отдельный durable world-prop переход. Hit получает только actual Physics contact.
++                    // Здесь нет аналитического prop sweep/урона и нет вызова Rigidbody до commit.
++                    s.Released=true;
++                    if(now>=s.Due)Recover(n,a,attack);
++                    return;
+                 }
+                 if(!s.Released||travelled) {
+                     foreach(var target in Targets(n,world,a).Where(t=>Hostile(a,t)).ToArray()) {
+@@ -330,7 +330,12 @@
+             var oldDens=before.Dens.ToDictionary(d=>d.Id);
+             if(after.Dens.Any(d=>!oldDens.TryGetValue(d.Id,out var old)||old.BirthSequence!=d.BirthSequence))return true;
+             var oldAgents=before.Agents.ToDictionary(a=>a.Id);
+-            return after.Agents.Any(a=>!oldAgents.TryGetValue(a.Id,out var old)||a.Health!=old.Health||a.Ammo!=old.Ammo||a.Carcass?.Remaining!=old.Carcass?.Remaining);
++            return after.Agents.Any(a=>!oldAgents.TryGetValue(a.Id,out var old)||a.Health!=old.Health||a.Ammo!=old.Ammo||a.Carcass?.Remaining!=old.Carcass?.Remaining||ThrowTransition(old.Attack,a.Attack));
++        }
++        static bool ThrowTransition(PopulationAttack before,PopulationAttack after)
++        {
++            if((before?.Prop??Guid.Empty)==Guid.Empty&&(after?.Prop??Guid.Empty)==Guid.Empty)return false;
++            return before?.Id!=after?.Id||before?.Stage!=after?.Stage||before?.Released!=after?.Released;
+         }
+     }
+ }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/ZonePopulationWorldAdapter.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/ZonePopulationWorldAdapter.cs
+@@ -33,6 +33,9 @@
+     public sealed class ZonePopulationWorldAdapter : IPopulationWorld
+     {
+         readonly int blockerMask, navAreaMask;
++        readonly PhysicsScene physics;
++        readonly RaycastHit[] hits=new RaycastHit[512];
++        readonly Collider[] overlaps=new Collider[512];
+         readonly Func<Guid,PopulationCarver> readCarver;
+         List<PopulationTarget> targets=new List<PopulationTarget>();
+         List<PopulationObserver> observers=new List<PopulationObserver>();
+@@ -40,9 +43,10 @@
+         List<Transform> damageableRoots=new List<Transform>();
+         List<PopulationSceneProp> props=new List<PopulationSceneProp>();
+         public IReadOnlyList<PopulationTarget> Targets => targets;
+-        public ZonePopulationWorldAdapter(int blockerMask,int navAreaMask,Func<Guid,PopulationCarver> readCarver)
++        public ZonePopulationWorldAdapter(int blockerMask,int navAreaMask,Func<Guid,PopulationCarver> readCarver,PhysicsScene surfacePhysics)
+         {
+             if(blockerMask==0||navAreaMask==0)throw new ArgumentException("POPULATION_SCENE_MASK");
++            if(!surfacePhysics.IsValid())throw new ArgumentException("POPULATION_SURFACE_PHYSICS_REQUIRED");physics=surfacePhysics;
+             this.blockerMask=blockerMask;this.navAreaMask=navAreaMask;this.readCarver=readCarver??throw new ArgumentNullException(nameof(readCarver));
+         }
+         public void RefreshFrame(IEnumerable<PopulationTarget> trustedTargets,IEnumerable<PopulationObserver> trustedObservers,
+@@ -59,7 +63,9 @@
+         public bool ClearLine(Guid ignoreAgent,PopulationPoint from,PopulationPoint to,Guid targetBody)
+         {
+             Vector3 delta=V(to)-V(from);float distance=delta.magnitude;if(distance<.01f)return true;
+-            foreach(var hit in Physics.RaycastAll(V(from),delta/distance,distance,blockerMask,QueryTriggerInteraction.Ignore))
++            int count=physics.Raycast(V(from),delta/distance,hits,distance,blockerMask,QueryTriggerInteraction.Ignore);
++            if(count==hits.Length)return false;
++            foreach(var hit in hits.Take(count))
+                 if(!Belongs(hit.collider,ignoreAgent)&&!Belongs(hit.collider,targetBody)&&hit.distance<distance-.01f)return false;
+             return true;
+         }
+@@ -79,7 +85,9 @@
+             bool isProp=props.Any(p=>p.Id==agent);
+             Vector3 low=isProp?start:start+Vector3.up*(radius+.03f),high=isProp?start:start+Vector3.up*Math.Max(radius+.03f,height-radius+.03f);
+             float obstruction=distance;
+-            foreach(var hit in Physics.CapsuleCastAll(low,high,radius,delta/distance,distance,blockerMask,QueryTriggerInteraction.Ignore)) {
++            int count=physics.CapsuleCast(low,high,radius,delta/distance,hits,distance,blockerMask,QueryTriggerInteraction.Ignore);
++            if(count==hits.Length)return false;
++            foreach(var hit in hits.Take(count)) {
+                 if(Belongs(hit.collider,agent))continue;
+                 // Во время attack sweep контакт с телом решает серверный hit sweep; стена всё ещё блокирует.
+                 if(attackSweep&&damageableRoots.Any(root=>root!=null&&(hit.collider.transform==root||hit.collider.transform.IsChildOf(root))))continue;
+@@ -106,7 +114,7 @@
+             if(!NavMesh.SamplePosition(V(point),out var nav,.5f,navAreaMask)||Vector3.Distance(nav.position,V(point))>.5f)return false;
+             Vector3 low=V(point)+Vector3.up*(radius+.03f),high=V(point)+Vector3.up*Math.Max(radius+.03f,height-radius);
+             // Нельзя создать тело внутри существующей физики; триггеры авторских POI не препятствуют.
+-            return Physics.OverlapCapsule(low,high,radius,blockerMask,QueryTriggerInteraction.Ignore).Length==0;
++            return physics.OverlapCapsule(low,high,radius,overlaps,blockerMask,QueryTriggerInteraction.Ignore)==0;
+         }
+         public bool TryCover(Guid agent,PopulationPoint from,PopulationPoint threat,float radius,float height,out PopulationPoint point)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZonePopulationProjection.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZonePopulationProjection.cs
+@@ -26,7 +26,7 @@
+             foreach(var a in state.Agents.Where(a=>a.Materialized)) {
+                 var p=profiles[a.Profile];var s=a.Attack;var attack=s==null?null:p.Attacks[s.Slot];
+                 var prop=default(PopulationPoint);
+-                if(s!=null&&s.Prop!=Guid.Empty)prop=s.PropOrigin+(s.Aim-s.PropOrigin+new PopulationPoint(0,.65f,0)).Normal*s.Travelled;
++                // Физический prop публикуется собственной world-owned replica. NPC projection не рисует вторую траекторию.
+                 yield return new ZonePopulationProjection { Id=a.Id,RealAgent=a.Id,Profile=a.Profile,Position=a.Position,Direction=a.Direction,Behaviour=a.Behaviour,
+                     AttackStage=s?.Stage??PopulationAttackStage.None,AttackKind=attack?.Kind??PopulationAttackKind.Bite,Attack=s?.Id??Guid.Empty,Prop=s?.Prop??Guid.Empty,
+                     LockedAim=s?.Aim??a.Position,PropPosition=prop,StageEndsAt=s?.Due??0,Opacity=a.CamouflageUntil>state.WorkingSeconds ? .12f : 1,Carcass=a.Health<=0 };
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs
+@@ -234,6 +234,7 @@
+             var roots = part.Scene.GetRootGameObjects(); int markers = 0, colliders = 0;
+             foreach (var root in roots)
+             {
++                if (!S4WorldPropContent.StaticTileIsValid(root)) { Fail(part, "S4_WORLD_PROP_STATIC_COLLISION_DUPLICATE"); return; }
+                 if (root.GetComponentsInChildren<NetworkObject>(true).Length != 0) { Fail(part, "S4_SURFACE_STATIC_CONTENT_REQUIRED"); return; }
+                 if (role == S4SurfaceTileRole.Collision)
+                     foreach (var structure in root.GetComponentsInChildren<S4ShelterStructure>(true))

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "prefabName": "TreePrefab",
+  "sourceAsset": "fir_sapling_medium",
+  "sourceVariant": "a",
+  "heightMeters": 8.861017,
+  "widthMeters": 5.062529,
+  "depthMeters": 5.321973,
+  "units": "meters",
+  "rootAtGround": true,
+  "unityAxes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "exportAxes": {
+    "up": "Y",
+    "forward": "-Z"
+  },
+  "fbx": "exports/TreePrefab.fbx",
+  "optionalLodFbx": "exports/TreePrefab_LOD1.fbx",
+  "materials": "MATERIALS.json",
+  "lods": [
+    {
+      "name": "Tree_LOD0",
+      "source": "fir_sapling_medium_a_LOD1",
+      "vertices": 33690,
+      "polygons": 13956,
+      "triangles": 27732,
+      "leafBackfacesAdded": 4368,
+      "uv0": true,
+      "fbx": "exports/TreePrefab.fbx",
+      "screenRelativeTransitionHeight": 0.2
+    },
+    {
+      "name": "Tree_LOD1",
+      "source": "fir_sapling_medium_a_LOD2",
+      "vertices": 23282,
+      "polygons": 11370,
+      "triangles": 19204,
+      "leafBackfacesAdded": 3075,
+      "uv0": true,
+      "fbx": "exports/TreePrefab_LOD1.fbx",
+      "screenRelativeTransitionHeight": 0.025
+    }
+  ],
+  "collider": {
+    "type": "Capsule",
+    "direction": 1,
+    "center": [
+      0,
+      2.55,
+      0
+    ],
+    "radius": 0.18,
+    "height": 5.1,
+    "isTrigger": false,
+    "notes": "Trunk only; crown is visual. Collider extends from ground to 5.1m."
+  },
+  "foliage": {
+    "alphaCutoff": 0.38,
+    "explicitBackfaces": true,
+    "materialCull": "Back",
+    "shadowCasting": "On"
+  },
+  "preview": {
+    "file": "production.png",
+    "engine": "Blender Cycles CPU",
+    "status": "source visual inspection only; Unity runtime unverified"
+  }
+}

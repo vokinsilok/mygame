@@ -1,0 +1,206 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v98_actor4_visibility_r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    },
+    {
+      "id": "moveGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-ready",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "stepAwayForFacing",
+      "kind": "move",
+      "x": 110.5,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "faceShooter",
+      "kind": "move",
+      "x": 109.8,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "k1Seen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "owner_aim_projection.camera_forward.x": {
+          "$lte": -0.98
+        },
+        "clothing_projection.remote_players.0.held_weapon.public_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "k1View",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "m700Gate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-m700",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "m700Settle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "m700Seen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 540,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "owner_aim_projection.camera_forward.x": {
+          "$lte": -0.98
+        },
+        "clothing_projection.remote_players.0.held_weapon.public_template": 30,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 30,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "m700View",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "restoreGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-restored",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "restoreSettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "restoredSeen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "owner_aim_projection.camera_forward.x": {
+          "$lte": -0.98
+        },
+        "clothing_projection.remote_players.0.held_weapon.public_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "restoredView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "exitGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-exited",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "detachSettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "detachedSeen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "owner_aim_projection.camera_forward.x": {
+          "$lte": -0.98
+        },
+        "clothing_projection.remote_players.0.held_weapon.public_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "detachedView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
+@@ -2,6 +2,7 @@
+ using System.Collections.Generic;
+ using System.IO;
+ using System.Linq;
++using System.Threading;
+ using System.Threading.Tasks;
+ using DevGame.World.Server;
+ using UnityEngine;
+@@ -18,6 +19,7 @@
+             public bool CommitAttempted;
+             public Dictionary<Guid,ExpeditionState> Characters=new Dictionary<Guid,ExpeditionState>();
+             public Dictionary<Guid,long> Versions=new Dictionary<Guid,long>();
++            public Dictionary<Guid,long> EntityVersions=new Dictionary<Guid,long>();
+         }
+ 
+         // Вызывающий владеет Busy всех online участников. Предложение и результат передаются явно:
+@@ -28,11 +30,48 @@
+         {
+             long timingWait=S3TimingBegin();var timingLaneWait=s3Lane.WaitAsync(lifetime.Token);S3TimingWaiting(timingLaneWait);await timingLaneWait;S3TimingEnd(S3TimingPart.EventsWait,timingWait);
+             long timingHold=S3TimingBegin();S3TimingOwn(S3TimingPart.EventsHold,timingHold);
++            S3Work work=null;
+             try{
+                 if(!s3Ready||s3Realm==null)throw new InvalidOperationException("S3_EVENT_WORLD_NOT_READY");
+                 var prior=await store.LoadWorldOperationAsync(worldId,raw.OperationId,lifetime.Token);
+                 if(prior!=null){if(prior.ActorCharacterId!=raw.ActorCharacterId||!prior.Result.SequenceEqual(raw.Result))throw new InvalidOperationException("S3_EVENT_OPERATION_BINDING");return await ReloadS3EventCommit(poststates.Keys);}
+-                var work=new S3Work{Actor=raw.ActorCharacterId,Operation=raw.OperationId,Now=DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=s3Realm.Copy(),Characters=poststates.ToDictionary(p=>p.Key,p=>p.Value.Copy())};
++                var prepared=await PrepareS3EventCommit(raw,poststates,events,consumedBefore,edit);
++                work=prepared.Work;var request=prepared.Request;
++                // Последняя проверка только перед первой отправкой. После неё immutable request
++                // принадлежит durable retry: revoke/disconnect не отменяет неизвестный/принятый исход.
++                if(preDispatchGuard!=null&&!preDispatchGuard())throw new InvalidOperationException("Сессия завершена до принятия действия");
++                var committed=await CommitWorldDurableAsync(request,lifetime.Token);
++                // prior==null, Busy и s3Lane удерживаются. Store проверил точный fingerprint;
++                // receipt содержит все written character/entity versions и при replay. Наш work
++                // поэтому уже является подтверждённым poststate; дополнительного read/await здесь нет.
++                s3Realm=work.Realm;s3WeaponCatalogPending=false;
++                foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
++                CompleteS4VehicleCommit(work);
++                CompleteS4TerritoryCommit(work);
++                return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version),EntityVersions=committed.Entities.ToDictionary(x=>x.Id,x=>x.Version)};
++            }finally{AbortS4VehicleWork(work);S3TimingRelease(S3TimingPart.EventsHold,timingHold);s3Lane.Release();}
++        }
++
++        sealed class S3PreparedEventCommit
++        {
++            public S3Work Work;
++            public WorldTransaction Request;
++        }
++        // Только под s3Lane. Отделение подготовки позволяет сохранить ТОЧНЫЙ request до первой
++        // отправки; baseline/versions — частная виртуальная цепочка, никогда не публикуемая в s3Realm.
++        async Task<S3PreparedEventCommit> PrepareS3EventCommit(WorldTransaction raw,
++            IDictionary<Guid,ExpeditionState> poststates,IList<S3AuthoritativeEvent> events,
++            IDictionary<Guid,ExpeditionState> consumedBefore=null,Action<S3Realm> edit=null,
++            S3Realm baseline=null,IDictionary<string,long> versions=null,long? fixedUnix=null,
++            CancellationToken? preparationToken=null,ISet<Guid> stagedEventClaims=null)
++        {
++            baseline=baseline??s3Realm;versions=versions??s3Versions;
++            S3Work work=null;
++            try
++            {
++                work=new S3Work{Actor=raw.ActorCharacterId,Operation=raw.OperationId,Now=fixedUnix??DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=baseline.Copy(),Characters=poststates.ToDictionary(p=>p.Key,p=>p.Value.Copy())};
++                StageS4WorldRaw(work,raw);
++                StageS4TerritoryBoundary(work);
+                 edit?.Invoke(work.Realm);
+                 if(consumedBefore!=null){
+                     foreach(var pair in consumedBefore){
+@@ -47,29 +86,29 @@
+                 }
+                 foreach(var e in events??Array.Empty<S3AuthoritativeEvent>()){
+                     if(e.Unix==0)e.Unix=work.Now;
+-                    await VerifyS3EventUnclaimedAsync(e.Id);AddS3EventReceipt(work,e);
++                    await VerifyS3EventUnclaimedAsync(e.Id,baseline,preparationToken);AddS3EventReceipt(work,e);
++                    StageS4TerritoryEvents(work,new[]{e});
+                     ApplyProgress(work,S3ProgressRules.ApplyEvent(work.Realm.Progress,work.Characters,e.Actor,
+                         S1InventoryCatalog.DeterministicId(raw.OperationId,"event:"+e.Id),work.Now,e,ProgressAccess(work.Realm,e.Actor,work.Characters),ProgressSettings(work.Realm)));
+                 }
+-                await PrepareS3History(work,raw.Entities.Count);
++                raw=PrepareS4VehicleEventCommit(work,raw);
++                await PrepareS3History(work,raw.Entities.Count,baseline,preparationToken,stagedEventClaims);
+                 var writes=raw.Characters.Select(c=>new CharacterWrite(c.CharacterId,c.ExpectedVersion,ExpeditionState.Format,work.Characters[c.CharacterId].Encode())).ToArray();
+-                var entities=raw.Entities.ToList();var before=s3Realm.Documents();var after=work.Realm.Documents();
+-                for(int i=0;i<S3DocumentNames.Length;i++)if((i==0&&s3WeaponCatalogPending)||s3Versions[S3DocumentNames[i]]==0||S3Json(before[i])!=S3Json(after[i]))
+-                    entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],s3Versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
++                var entities=raw.Entities.ToList();var before=baseline.Documents();var after=work.Realm.Documents();
++                for(int i=0;i<S3DocumentNames.Length;i++)if((i==0&&s3WeaponCatalogPending)||versions[S3DocumentNames[i]]==0||S3Json(before[i])!=S3Json(after[i]))
++                    if(!entities.Any(e=>e.EntityId==S3Entity(S3DocumentNames[i])))entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
+                 entities.AddRange(work.AdditionalEntities);
+                 // Один неизменяемый request на все неопределённые повторы durable helper.
+-                var request=new WorldTransaction(raw.ServerId,raw.ActorCharacterId,raw.OperationId,writes,entities,raw.Result,raw.OptionalResourceMutation,raw.OptionalIdentityWrite);
+-                // Последняя проверка только перед первой отправкой. После неё immutable request
+-                // принадлежит durable retry: revoke/disconnect не отменяет неизвестный/принятый исход.
+-                if(preDispatchGuard!=null&&!preDispatchGuard())throw new InvalidOperationException("Сессия завершена до принятия действия");
+-                var committed=await CommitWorldDurableAsync(request,lifetime.Token);
+-                // prior==null, Busy и s3Lane удерживаются. Store проверил точный fingerprint;
+-                // receipt содержит все written character/entity versions и при replay. Наш work
+-                // поэтому уже является подтверждённым poststate; дополнительного read/await здесь нет.
+-                s3Realm=work.Realm;s3WeaponCatalogPending=false;
+-                foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
+-                return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
+-            }finally{S3TimingRelease(S3TimingPart.EventsHold,timingHold);s3Lane.Release();}
++                var request=PrepareCorpseScopes(new WorldTransaction(raw.ServerId,raw.ActorCharacterId,raw.OperationId,writes,entities,raw.Result,raw.OptionalResourceMutation,raw.OptionalIdentityWrite),baseline.Storage,work.Characters);
++                return new S3PreparedEventCommit{Work=work,Request=request};
++            }
++            catch
++            {
++                AbortS4VehicleWork(work);
++                if(work!=null)foreach(var reservation in work.Reservations)if(reservation!=null)
++                {foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}
++                throw;
++            }
+         }
+ 
+         async Task<S3EventCommitResult> ReloadS3EventCommit(IEnumerable<Guid> characters)
+@@ -80,7 +119,7 @@
+             var result=new S3EventCommitResult{Replayed=true};
+             foreach(var id in characters){var saved=await store.LoadAsync(worldId,id,lifetime.Token);if(saved==null)throw new InvalidDataException("S3_EVENT_REPLAY_CHARACTER_MISSING");result.Characters[id]=ExpeditionState.Decode(saved.State);result.Versions[id]=saved.Version;}
+             s3Realm=realm;for(int i=0;i<S3DocumentNames.Length;i++)s3Versions[S3DocumentNames[i]]=records[i]?.Version??0;
+-            return result;
++            CompleteS4VehicleReload(result.Characters);return result;
+         }
+ 
+         static void MarkS3Combat(ExpeditionState state,long now)
+@@ -109,7 +148,7 @@
+                 bool rescue=old.Vitals.Life==S2LifeState.Unconscious&&next.Vitals.Life==S2LifeState.Conscious;
+                 bool useful=bleeding||rescue||next.Health>old.Health||next.Vitals.BloodMl>old.Vitals.BloodMl||next.Vitals.Shock<old.Vitals.Shock||next.Vitals.Pain<old.Vitals.Pain||
+                     next.Vitals.Fractures!=old.Vitals.Fractures||next.Vitals.StabilizedFractures!=old.Vitals.StabilizedFractures||next.Vitals.OpenWounds!=old.Vitals.OpenWounds||next.Vitals.Diseases!=old.Vitals.Diseases;
+-                if(useful){e=ResultEvent(job.Operation,after,rescue?S3ProgressEventKind.Rescue:bleeding?S3ProgressEventKind.StopBleeding:S3ProgressEventKind.Heal,S3Skill.Medicine,Math.Max(1,(int)Math.Ceiling(Math.Max(0,next.Health-old.Health))),rescue?"rescue":bleeding?"stop-bleeding":"heal");e.TargetCharacter=next.CharacterId;var group=S3SocietyRules.Membership(s3Realm.Society,next.CharacterId);if(group!=null)e.ReputationGroupIds.Add(group.Id);}
++                if(useful){e=ResultEvent(job.Operation,after,rescue?S3ProgressEventKind.Rescue:bleeding?S3ProgressEventKind.StopBleeding:S3ProgressEventKind.Heal,S3Skill.Medicine,Math.Max(1,(int)Math.Ceiling(Math.Max(0,next.Health-old.Health))),rescue?"rescue":bleeding?"stop-bleeding":"heal");e.HealedMilliHp=(long)Math.Round(Math.Max(0,next.Vitals.Parts.Sum()-old.Vitals.Parts.Sum())*1000d,MidpointRounding.AwayFromZero);e.TargetCharacter=next.CharacterId;var group=S3SocietyRules.Membership(s3Realm.Society,next.CharacterId);if(group!=null)e.ReputationGroupIds.Add(group.Id);}
+             }
+             return e;
+         }

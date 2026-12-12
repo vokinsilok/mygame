@@ -1,0 +1,91 @@
+{
+  "schema": "devgame-isolated-source-packet-v1",
+  "packet": "bootstrap-play70",
+  "status": "RELEASED_SOURCE_ONLY_WRITER_RELEASED",
+  "activeWritten": false,
+  "executed": false,
+  "scope": "2 NEW Editor source/meta files only; no runtime fix delta",
+  "targets": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BootstrapRuntimeProbe70.cs",
+      "beforeSHA256": null,
+      "guard": "MUST_NOT_EXIST",
+      "afterSHA256": "407b786db8808a197a610b392fb5b71ca88711af5db330ac5c2270a16b2a078b",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BootstrapRuntimeProbe70.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BootstrapRuntimeProbe70.cs.meta",
+      "beforeSHA256": null,
+      "guard": "MUST_NOT_EXIST",
+      "afterSHA256": "47a6646822bfd2b4830881b66bfdb1383ca26811bb7871e5a74683a8b4214805",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BootstrapRuntimeProbe70.cs.meta"
+    }
+  ],
+  "inputPins": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "sha256": "1807ddb731b80a3729c1cb49175ca73b514f1baabe9cf88e3a32666a26b612c1"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldBootstrap.cs",
+      "sha256": "e70cbd6658ba14f66d7e26b4a46a6a3ca090556563a22b22163ee55481a30452"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PhysicsSpaces.cs",
+      "sha256": "6b272c599a3f9978f551c5db1bcce1904bd16535c8051d9d479c975169d91dfb"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs",
+      "sha256": "7bb309045a8ae103d5d83733d48073bdd78b9166ecf3da57580a668725d29305"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/Scenes/ZoneWorld_S4.unity",
+      "sha256": "534681408cb89bc79bc536d4a79637646d117ee990fefef3270ec72963710dfa"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Repairs/territory-height-070/manifest-runtime.json",
+      "sha256": "c81e949b990822a98f232df67305647d3ac93f44737579e8626e6c4fae73bc6a"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/Editor/DevGame.S4.Editor.asmdef",
+      "sha256": "d941b3b171650c0714940fefb93aa3840490ad8d6c8ac06389ee192c4fe38a3c"
+    },
+    {
+      "path": "apps/unity/DevGame/Packages/manifest.json",
+      "sha256": "c32b3d03e189784db3a3827d1cbd86d6745dc047e506d2680d6162534cc5ba2a"
+    },
+    {
+      "path": "apps/unity/DevGame/Packages/packages-lock.json",
+      "sha256": "ed094ca22fc9f59f19c668bfd570c7066a2490dfd0463a27f0789e2fd699b68a"
+    }
+  ],
+  "targetSetSHA256": "f240c6a9730902c8cce20153aed1614d7e9f3ae7893adbe0ccaef80d39ddfcb5",
+  "artifacts": [
+    {
+      "path": "BASELINE.json",
+      "sha256": "bf71810860abe31f3dc3c102e1853369e1f5273122c13b0b0df581aa67de448b"
+    },
+    {
+      "path": "run_probe.py",
+      "sha256": "ba294f9352c69ac2f160e5fe50d7d5e347dc780fed10f781dd92aaf260a92103"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "6d4f7bb86e849ca3e0dc1b4fc07dc717299615aa9f71c34171f03563365373c6"
+    },
+    {
+      "path": "preimages/ABSENT.json",
+      "sha256": "9de41e4fd3d65c433ecd92c270f294ae0fd6e210f2087f98b06e105021f51b37"
+    },
+    {
+      "path": "patches/S4BootstrapRuntimeProbe70.cs.meta.patch",
+      "sha256": "5cb74d99fc0943ab380d1ba9d442cb71e265a2da1f048ac24c488e901b9896cd"
+    },
+    {
+      "path": "patches/S4BootstrapRuntimeProbe70.cs.patch",
+      "sha256": "5bcf451691c1233c4342f83c527a13749ac25d932dc547a85da9e1902b117ddc"
+    }
+  ],
+  "runtimeSceneSHA256": "534681408cb89bc79bc536d4a79637646d117ee990fefef3270ec72963710dfa",
+  "runtimeManifestSHA256": "c81e949b990822a98f232df67305647d3ac93f44737579e8626e6c4fae73bc6a"
+}

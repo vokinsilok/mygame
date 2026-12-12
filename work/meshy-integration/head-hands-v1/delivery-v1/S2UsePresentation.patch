@@ -1,0 +1,45 @@
+--- a/Assets/DevGame/S2/Content/Runtime/S2UsePresentation.cs
++++ b/Assets/DevGame/S2/Content/Runtime/S2UsePresentation.cs
+@@ -11,8 +11,11 @@
+         public Transform LeftArm;
+         public Transform RightArm;
+         public UsePose Pose;
++        public bool LeftArmFollowsItem, RightArmFollowsItem;
+         Vector3 itemPosition, leftPosition, rightPosition;
+         Quaternion itemRotation, leftRotation, rightRotation;
++        Vector3 leftItemPosition, rightItemPosition;
++        Quaternion leftItemRotation, rightItemRotation;
+         bool captured;
+ 
+         void Awake() { Capture(); }
+@@ -22,6 +25,11 @@
+             if (ItemRoot != null) { itemPosition = ItemRoot.localPosition; itemRotation = ItemRoot.localRotation; }
+             if (LeftArm != null) { leftPosition = LeftArm.localPosition; leftRotation = LeftArm.localRotation; }
+             if (RightArm != null) { rightPosition = RightArm.localPosition; rightRotation = RightArm.localRotation; }
++            if (ItemRoot != null)
++            {
++                if (LeftArm != null) { leftItemPosition = ItemRoot.InverseTransformPoint(LeftArm.position); leftItemRotation = Quaternion.Inverse(ItemRoot.rotation) * LeftArm.rotation; }
++                if (RightArm != null) { rightItemPosition = ItemRoot.InverseTransformPoint(RightArm.position); rightItemRotation = Quaternion.Inverse(ItemRoot.rotation) * RightArm.rotation; }
++            }
+             captured = true;
+         }
+         public void SetProgress(float normalized)
+@@ -36,8 +44,16 @@
+                 ItemRoot.localPosition = itemPosition + new Vector3(wrap ? work * .018f : 0, lift * (wrap ? .035f : .115f), -lift * .075f);
+                 ItemRoot.localRotation = itemRotation * Quaternion.Euler(Pose == UsePose.Drink ? -lift * 55 : wrap ? work * 12 : -lift * 18, 0, wrap ? work * 8 : 0);
+             }
+-            if (LeftArm != null) { LeftArm.localPosition = leftPosition + new Vector3(lift * .035f, lift * .025f, 0); LeftArm.localRotation = leftRotation * Quaternion.Euler(work * 4, 0, lift * -12); }
+-            if (RightArm != null) { RightArm.localPosition = rightPosition + new Vector3(-lift * .025f, lift * .055f, -lift * .025f); RightArm.localRotation = rightRotation * Quaternion.Euler(-lift * 12, work * 3, lift * 12); }
++            if (LeftArm != null)
++            {
++                if (LeftArmFollowsItem && ItemRoot != null) { LeftArm.position = ItemRoot.TransformPoint(leftItemPosition); LeftArm.rotation = ItemRoot.rotation * leftItemRotation; }
++                else { LeftArm.localPosition = leftPosition + new Vector3(lift * .035f, lift * .025f, 0); LeftArm.localRotation = leftRotation * Quaternion.Euler(work * 4, 0, lift * -12); }
++            }
++            if (RightArm != null)
++            {
++                if (RightArmFollowsItem && ItemRoot != null) { RightArm.position = ItemRoot.TransformPoint(rightItemPosition); RightArm.rotation = ItemRoot.rotation * rightItemRotation; }
++                else { RightArm.localPosition = rightPosition + new Vector3(-lift * .025f, lift * .055f, -lift * .025f); RightArm.localRotation = rightRotation * Quaternion.Euler(-lift * 12, work * 3, lift * 12); }
++            }
+         }
+         public void ResetPose() { SetProgress(0); }
+         void OnDisable() { if (captured) ResetPose(); }

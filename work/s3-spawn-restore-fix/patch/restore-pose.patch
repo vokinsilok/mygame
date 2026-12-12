@@ -1,0 +1,43 @@
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
+@@ -305,7 +305,7 @@
+             {
+                 RestoreDiagnostics.beforeEnable = transform.position;
+                 if (!HasLeaseAuthority()) return;
+-                if (!CapsulePoseRestore.TryEnable(controller, out CapsuleRestoreSupport support))
++                if (!TryEnableRestoredPose(out CapsuleRestoreSupport support))
+                 {
+                     RestoreDiagnostics.phase = support.Failure;
+                     restorePending = false;
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs
+@@ -80,6 +80,29 @@
+             int count=scene.OverlapCapsule(bottom,top,Mathf.Max(.05f,radius-controller.skinWidth),locomotionOverlaps,~0,QueryTriggerInteraction.Ignore);
+             if(count==locomotionOverlaps.Length)return false;for(int i=0;i<count;i++)if(!Own(locomotionOverlaps[i]))return false;return true;
+         }
++        private bool TryEnableRestoredPose(out CapsuleRestoreSupport support)
++        {
++            if(CapsulePoseRestore.TryEnable(controller,out support))return true;
++            if(support.Failure!="PROTO_RESTORE_UNSUPPORTED"&&support.Failure!="PROTO_RESTORE_COLLISION")return false;
++            // Геометрия могла подняться после сохранения. Допустим только локальный подъём в пределах обычной ступени.
++            Vector3 original=transform.position,foot=FootPosition;
++            float maximumRise=controller.stepOffset;
++            if(maximumRise<=0)return false;
++            float probeHeight=maximumRise+controller.radius+controller.skinWidth;
++            var physics=gameObject.scene.GetPhysicsScene();
++            if(!physics.Raycast(foot+Vector3.up*probeHeight,Vector3.down,out var hit,probeHeight,~0,QueryTriggerInteraction.Ignore)||
++                Own(hit.collider)||hit.rigidbody!=null||hit.collider is CharacterController||hit.collider.GetComponentInParent<PrototypeAvatar>()!=null||
++                Vector3.Dot(hit.normal,Vector3.up)<Mathf.Cos(controller.slopeLimit*Mathf.Deg2Rad))return false;
++            float rise=hit.point.y+controller.skinWidth-foot.y;
++            if(!float.IsFinite(rise)||rise<=0||rise>maximumRise)return false;
++            Vector3 candidate=original+Vector3.up*rise;
++            if(!StreamingReadyFor(candidate,controller.radius+.1f)||!ClearCapsule(foot+Vector3.up*rise,controller.height,controller.radius)||!HasLeaseAuthority())return false;
++            // До проверки свободной капсулы поза не меняется; исходная проверка support остаётся обязательной.
++            transform.position=candidate;Physics.SyncTransforms();
++            if(CapsulePoseRestore.TryEnable(controller,out support))return true;
++            transform.position=original;Physics.SyncTransforms();
++            return false;
++        }
+         private bool ClearPath(Vector3 startFoot,Vector3 endFoot)
+         {
+             Vector3 delta=endFoot-startFoot;if(delta.sqrMagnitude<.000001f)return true;float radius=Mathf.Max(.05f,controller.radius-controller.skinWidth);

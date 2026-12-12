@@ -1,0 +1,108 @@
+{
+  "assetId": "pmk4",
+  "status": "phase-a-staged-waiting-blender-ack",
+  "itemMapping": [],
+  "request": "work/meshy-import/s3b/requests/pmk4-v1.json",
+  "staging": "work/meshy-import/s3b/staged/pmk4-v1",
+  "source": {
+    "path": "assets-source/meshy/pmk4/v1/raw/pmk4-original.glb",
+    "sha256": "6a64d1aff37b6e50fb1ecb0ee26732c368faed457002ea4ea27710c8073c8fee"
+  },
+  "meshCount": 1,
+  "primitiveCount": 1,
+  "materialCount": 1,
+  "skins": 0,
+  "animations": 0,
+  "nodeTransformsIdentity": true,
+  "boundsGLTFSource": {
+    "min": [
+      -0.7466620206832886,
+      -0.7978219985961914,
+      -0.9519169926643372
+    ],
+    "max": [
+      0.7427210211753845,
+      0.7962129712104797,
+      0.9502159953117371
+    ],
+    "size": [
+      1.489383041858673,
+      1.5940349698066711,
+      1.9021329879760742
+    ]
+  },
+  "topology": {
+    "vertices": 825152,
+    "triangles": 1509280,
+    "edges": 2332006,
+    "connectedComponentsIncludingUVSplits": 2426,
+    "boundaryEdgesIncludingUVSplits": 136172,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 753820,
+    "exactDuplicatePositions": 71332,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "textureSources": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "86a3a210090cf5e5676e1f9567a181c59d5b5ebb4cea5aa0befc4775f0ab24da"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "b47e82ea7c9f8b610f3840d26f9491ac9d0389c213dbae8baf89aa4cc2248536"
+    },
+    {
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "2a9ff35122d37b7a6b9fca002871cf2bbd37f027c220c748e5887034dc545c49"
+    }
+  ],
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Полная маска с боковым фильтром; прозрачность визора и fit отдельно.",
+    "targetDimensionAxis": "longest",
+    "targetDimensionMeters": 0.32,
+    "uniformScaleToTarget": 0.16823219092608738,
+    "physicalDimensionsVerified": false
+  },
+  "scaledSourceXYZMetersIfApplied": [
+    0.25056217226004507,
+    0.2681679953833758,
+    0.32
+  ],
+  "futureLodBudgets": [
+    18000,
+    6000,
+    1800
+  ],
+  "futureNormalMode": "mixed",
+  "wearableRigFitVerified": false,
+  "staticUseOnlyUntilRigFit": true,
+  "notInCurrentCatalog": true,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "materialDoubleSided": [
+    true
+  ],
+  "limitations": [
+    "Только static icon/held/world подготовка; носимость/скининг/анимация не подтверждены.",
+    "Точные topology после metric weld и качество LOD проверяются только после отдельного ACK Blender.",
+    "ПМК-4: прозрачный визор не гарантирован материалом generated opaque.",
+    "Нет нового ItemTemplate/ID; пустой mapping означает будущую семью/реквизит."
+  ]
+}

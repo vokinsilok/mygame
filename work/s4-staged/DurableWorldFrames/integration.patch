@@ -1,0 +1,328 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -118,6 +118,7 @@
+         {
+             try {
+                 field = await store.LoadResourceAsync(worldId, FieldKey, lifetime.Token);
++                await RecoverS4DurableWorldFrameBeforeRestore();
+                 await RestoreSurvivalWorld();
+                 await RestoreCombatWorld();
+                 await RestoreS3World();
+@@ -146,7 +147,7 @@
+         void Approve(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
+         {
+             response.Approved = false; response.CreatePlayerObject = false; response.Reason = "S1_ADMISSION_REJECTED";
+-            if(s4VehicleBooting||!s4VehiclesActivated)return;
++            if(s4VehicleBooting||!s4VehiclesActivated||s4FramePending||s4FrameQuarantined)return;
+             if (pendingStopAcknowledgements.Count >= MaximumPendingStopAcknowledgements)
+             {
+                 response.Reason = "Сервер временно занят. Повторите вход позже.";
+@@ -205,6 +206,7 @@
+                     if (session.State.CharacterId != session.Character || session.State.SourceFormat != saved.FormatVersion) throw new InvalidOperationException("SAVE_OWNER_FORMAT");
+                     await PrepareCharacter(session, false);
+                 }
++                await WaitS4DurableFrameAdmission();
+                 if (session.Closing || !session.Authority.IsActive(Time.realtimeSinceStartupAsDouble) || stopping) throw new InvalidOperationException("ADMISSION_EXPIRED");
+                 session.LastSimulation = Time.realtimeSinceStartupAsDouble;
+                 session.S3PlayedAnchor=Time.realtimeSinceStartupAsDouble;
+@@ -217,6 +219,7 @@
+         }
+         void Connected(ulong client)
+         {
++            if(s4FramePending){_ = ConnectAfterS4DurableFrame(client);return;}
+             if (!sessions.TryGetValue(client, out Session session) || session.Closing || session.State == null) return;
+             var obj = session.Player!=null?session.Player.gameObject:Instantiate(game.playerPrefab);
+             var networkObject=obj.GetComponent<NetworkObject>();
+@@ -299,6 +302,7 @@
+         }
+         void Update()
+         {
++            WatchS4DurableWorldFrame();
+             if(game==null||!game.Network.IsServer||stopping)return;
+             long began=System.Diagnostics.Stopwatch.GetTimestamp();
+             try{SimulateWorldFrame();}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
+@@ -2,6 +2,7 @@
+ using System.Collections.Generic;
+ using System.IO;
+ using System.Linq;
++using System.Threading;
+ using System.Threading.Tasks;
+ using DevGame.World.Server;
+ using UnityEngine;
+@@ -32,7 +33,41 @@
+                 if(!s3Ready||s3Realm==null)throw new InvalidOperationException("S3_EVENT_WORLD_NOT_READY");
+                 var prior=await store.LoadWorldOperationAsync(worldId,raw.OperationId,lifetime.Token);
+                 if(prior!=null){if(prior.ActorCharacterId!=raw.ActorCharacterId||!prior.Result.SequenceEqual(raw.Result))throw new InvalidOperationException("S3_EVENT_OPERATION_BINDING");return await ReloadS3EventCommit(poststates.Keys);}
+-                work=new S3Work{Actor=raw.ActorCharacterId,Operation=raw.OperationId,Now=DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=s3Realm.Copy(),Characters=poststates.ToDictionary(p=>p.Key,p=>p.Value.Copy())};
++                var prepared=await PrepareS3EventCommit(raw,poststates,events,consumedBefore,edit);
++                work=prepared.Work;var request=prepared.Request;
++                // Последняя проверка только перед первой отправкой. После неё immutable request
++                // принадлежит durable retry: revoke/disconnect не отменяет неизвестный/принятый исход.
++                if(preDispatchGuard!=null&&!preDispatchGuard())throw new InvalidOperationException("Сессия завершена до принятия действия");
++                var committed=await CommitWorldDurableAsync(request,lifetime.Token);
++                // prior==null, Busy и s3Lane удерживаются. Store проверил точный fingerprint;
++                // receipt содержит все written character/entity versions и при replay. Наш work
++                // поэтому уже является подтверждённым poststate; дополнительного read/await здесь нет.
++                s3Realm=work.Realm;s3WeaponCatalogPending=false;
++                foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
++                CompleteS4VehicleCommit(work);
++                CompleteS4TerritoryCommit(work);
++                return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
++            }finally{AbortS4VehicleWork(work);s3Lane.Release();}
++        }
++
++        sealed class S3PreparedEventCommit
++        {
++            public S3Work Work;
++            public WorldTransaction Request;
++        }
++        // Только под s3Lane. Отделение подготовки позволяет сохранить ТОЧНЫЙ request до первой
++        // отправки; baseline/versions — частная виртуальная цепочка, никогда не публикуемая в s3Realm.
++        async Task<S3PreparedEventCommit> PrepareS3EventCommit(WorldTransaction raw,
++            IDictionary<Guid,ExpeditionState> poststates,IList<S3AuthoritativeEvent> events,
++            IDictionary<Guid,ExpeditionState> consumedBefore=null,Action<S3Realm> edit=null,
++            S3Realm baseline=null,IDictionary<string,long> versions=null,long? fixedUnix=null,
++            CancellationToken? preparationToken=null,ISet<Guid> stagedEventClaims=null)
++        {
++            baseline=baseline??s3Realm;versions=versions??s3Versions;
++            S3Work work=null;
++            try
++            {
++                work=new S3Work{Actor=raw.ActorCharacterId,Operation=raw.OperationId,Now=fixedUnix??DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=baseline.Copy(),Characters=poststates.ToDictionary(p=>p.Key,p=>p.Value.Copy())};
+                 StageS4WorldRaw(work,raw);
+                 StageS4TerritoryBoundary(work);
+                 edit?.Invoke(work.Realm);
+@@ -49,33 +84,29 @@
+                 }
+                 foreach(var e in events??Array.Empty<S3AuthoritativeEvent>()){
+                     if(e.Unix==0)e.Unix=work.Now;
+-                    await VerifyS3EventUnclaimedAsync(e.Id);AddS3EventReceipt(work,e);
++                    await VerifyS3EventUnclaimedAsync(e.Id,baseline,preparationToken);AddS3EventReceipt(work,e);
+                     StageS4TerritoryEvents(work,new[]{e});
+                     ApplyProgress(work,S3ProgressRules.ApplyEvent(work.Realm.Progress,work.Characters,e.Actor,
+                         S1InventoryCatalog.DeterministicId(raw.OperationId,"event:"+e.Id),work.Now,e,ProgressAccess(work.Realm,e.Actor,work.Characters),ProgressSettings(work.Realm)));
+                 }
+                 raw=PrepareS4VehicleEventCommit(work,raw);
+-                await PrepareS3History(work,raw.Entities.Count);
++                await PrepareS3History(work,raw.Entities.Count,baseline,preparationToken,stagedEventClaims);
+                 var writes=raw.Characters.Select(c=>new CharacterWrite(c.CharacterId,c.ExpectedVersion,ExpeditionState.Format,work.Characters[c.CharacterId].Encode())).ToArray();
+-                var entities=raw.Entities.ToList();var before=s3Realm.Documents();var after=work.Realm.Documents();
+-                for(int i=0;i<S3DocumentNames.Length;i++)if((i==0&&s3WeaponCatalogPending)||s3Versions[S3DocumentNames[i]]==0||S3Json(before[i])!=S3Json(after[i]))
+-                    if(!entities.Any(e=>e.EntityId==S3Entity(S3DocumentNames[i])))entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],s3Versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
++                var entities=raw.Entities.ToList();var before=baseline.Documents();var after=work.Realm.Documents();
++                for(int i=0;i<S3DocumentNames.Length;i++)if((i==0&&s3WeaponCatalogPending)||versions[S3DocumentNames[i]]==0||S3Json(before[i])!=S3Json(after[i]))
++                    if(!entities.Any(e=>e.EntityId==S3Entity(S3DocumentNames[i])))entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
+                 entities.AddRange(work.AdditionalEntities);
+                 // Один неизменяемый request на все неопределённые повторы durable helper.
+                 var request=new WorldTransaction(raw.ServerId,raw.ActorCharacterId,raw.OperationId,writes,entities,raw.Result,raw.OptionalResourceMutation,raw.OptionalIdentityWrite);
+-                // Последняя проверка только перед первой отправкой. После неё immutable request
+-                // принадлежит durable retry: revoke/disconnect не отменяет неизвестный/принятый исход.
+-                if(preDispatchGuard!=null&&!preDispatchGuard())throw new InvalidOperationException("Сессия завершена до принятия действия");
+-                var committed=await CommitWorldDurableAsync(request,lifetime.Token);
+-                // prior==null, Busy и s3Lane удерживаются. Store проверил точный fingerprint;
+-                // receipt содержит все written character/entity versions и при replay. Наш work
+-                // поэтому уже является подтверждённым poststate; дополнительного read/await здесь нет.
+-                s3Realm=work.Realm;s3WeaponCatalogPending=false;
+-                foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
+-                CompleteS4VehicleCommit(work);
+-                CompleteS4TerritoryCommit(work);
+-                return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
+-            }finally{AbortS4VehicleWork(work);s3Lane.Release();}
++                return new S3PreparedEventCommit{Work=work,Request=request};
++            }
++            catch
++            {
++                AbortS4VehicleWork(work);
++                if(work!=null)foreach(var reservation in work.Reservations)if(reservation!=null)
++                {foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}
++                throw;
++            }
+         }
+ 
+         async Task<S3EventCommitResult> ReloadS3EventCommit(IEnumerable<Guid> characters)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
+@@ -159,70 +159,12 @@
+             await s4WorldGate.WaitAsync(lifetime.Token);
+             try
+             {
+-                // Один атомарный cut: shared clock, все затронутые тела/дозы/charge и corpses.
+-                // World frame никогда не ACK отдельно от body effects: restart не теряет pending секунды.
+-                var simulated=sessions.Values.Where(S4SimulatedBody).Where(s=>s.State.Vitals.Life!=S2LifeState.Dead).Distinct().ToArray();
+-                if(simulated.Length==0){await AdvanceS4EmptyWorld(sampledNow);return;}
+-                if(simulated.Length>WorldTransaction.MaximumCharacters)throw new InvalidOperationException("S4_WORLD_ATOMIC_BODY_BUDGET");
+-                if(simulated.Any(s=>s.Busy||HasQueuedCombat(s))){if(sampledNow-s4ClockAnchor>10)throw new InvalidOperationException("S4_WORLD_BODY_BUSY_BACKLOG");return;}
+-                double elapsed=sampledNow-s4ClockAnchor;
+-                if(elapsed<=0)return;if(elapsed>10)throw new InvalidOperationException("S4_WORLD_MONOTONIC_BACKLOG");
+-                long milliseconds=(long)Math.Floor(elapsed*1000);if(milliseconds<1)return;
+-                var zone=s3Realm.Zone;
+-                foreach(var session in simulated)
+-                {
+-                    if(!zone.Bodies.TryGetValue(session.State.BodyId,out var known)||!s4ActiveWorldBodies.Contains(session.State.BodyId))zone=s4ZoneBridge.Admit(zone,session.Character);
+-                    else if(known.LastTickMilliseconds!=zone.RunningMilliseconds)throw new InvalidDataException("S4_ATOMIC_BODY_CLOCK");
+-                }
+-                var climate=S4ClimateRules.Advance(s3Realm.Climate,milliseconds,s4ClimateSettings);s4SamplingClimate=climate;
+-                var frame=s4ZoneBridge.AdvanceWorld(zone,climate.RunningMilliseconds,DateTimeOffset.UtcNow.ToUnixTimeSeconds(),checked(zone.TickSequence+1),simulated.Select(s=>s.Character).ToArray());
+-                var characters=new Dictionary<Guid,ExpeditionState>();var before=new Dictionary<Guid,ExpeditionState>();
+-                var proposals=new Dictionary<Session,S4ZoneBodyProposal>();var fences=new List<Func<bool>>();var events=new List<S3AuthoritativeEvent>();
+-                var entities=new List<EntityWrite>();var interrupted=new List<S2ActionJob>();zone=frame.Zone;
+-                foreach(var session in simulated)
+-                {
+-                    var proposal=s4ZoneBridge.Body(zone,frame,session.Character);zone=proposal.Zone;
+-                    var original=session.State.Copy();before.Add(session.Character,original);
+-                    if(proposal.Character.RadioActive){float dt=milliseconds/1000f,tx=Math.Min(dt,session.RadioTxPending);proposal.Character.ConsumeRadioCharge(dt-tx);proposal.Character.ConsumeRadioCharge(tx,true);}
+-                    float damage=Math.Max(0,original.Vitals.Parts.Sum()-proposal.Character.Vitals.Parts.Sum());
+-                    if(HasExternalInjury(original,proposal.Character)&&damage>0)events.Add(ResultEvent(proposal.OperationId,proposal.Character,S3ProgressEventKind.WorldAction,S3Skill.None,Math.Max(1,(int)Math.Ceiling(damage)),"zone-damage-taken"));
+-                    if(proposal.Character.Vitals.Life==S2LifeState.Dead)
+-                    {
+-                        var death=S2LifeRules.ProposeDeath(proposal.Character,proposal.OperationId,S1InventoryCatalog.DeterministicId(proposal.OperationId,"corpse"),DateTimeOffset.UtcNow);
+-                        proposal.Character=death.Character;entities.Add(new EntityWrite(death.Corpse.Id,"corpse",0,S2Corpse.Format,death.Corpse.Encode(),false,DateTimeOffset.FromUnixTimeSeconds(death.Corpse.ExpiresUnixSeconds)));
+-                        if(session.SurvivalJob!=null&&session.SurvivalJob.BunkerId!=Guid.Empty)interrupted.Add(session.SurvivalJob);
+-                    }
+-                    var player=session.Player;var authority=session.Authority;Guid body=session.State.BodyId;long version=session.Version;
+-                    fences.Add(()=>S4WorldBodyFence(session,player,authority,body,version));proposals.Add(session,proposal);characters.Add(session.Character,proposal.Character);
+-                }
+-                entities.Add(new EntityWrite(S3Entity("zone"),"s3-zone",s3Versions["zone"],1,S3Bytes(zone)));
+-                entities.Add(new EntityWrite(S3Entity("climate"),"s3-climate",s3Versions["climate"],1,S3Bytes(climate)));
+-                if(entities.Count+events.Count>=WorldTransaction.MaximumEntities-16)throw new InvalidOperationException("S4_WORLD_ATOMIC_ENTITY_BUDGET");
+-                var coordinator=simulated[0];
+-                var raw=new WorldTransaction(worldId,coordinator.Character,S1InventoryCatalog.DeterministicId(worldId,"s4-world-step:"+s4WorldBoot.ToString("N")+":"+frame.TickSequence),
+-                    simulated.Select(session=>new CharacterWrite(session.Character,session.Version,ExpeditionState.Format,characters[session.Character].Encode())),entities,Encoding.UTF8.GetBytes("S4_WORLD_STEP_1:"+frame.TickSequence));
+-                foreach(var session in simulated){session.Busy=true;s4WorldCaptureOwners.Add(session);}
+-                try
+-                {
+-                    var result=await CommitS3EventsAsync(raw,characters,events,null,r=>{foreach(var job in interrupted)EditS3JobReservation(r,job,false);},()=>fences.All(check=>check()));
+-                    s4ClockAnchor+=milliseconds/1000d;
+-                    s4ActiveWorldBodies.Clear();foreach(var session in simulated)s4ActiveWorldBodies.Add(session.State.BodyId);
+-                    foreach(var session in simulated)
+-                    {
+-                        var accepted=result.Characters[session.Character];var proposal=proposals[session];
+-                        AcceptSurvivor(session,accepted,result.Versions[session.Character],accepted.Vitals.Life==S2LifeState.Dead?"Персонаж погиб; вещи сохранены на теле":session.Player.Message.Value.ToString());
+-                        if(result.CommitAttempted){session.RadioTxPending=accepted.RadioActive?Math.Max(0,session.RadioTxPending-milliseconds/1000f):0;if(HasExternalInjury(before[session.Character],accepted))session.ExternalDamageRevision++;}
+-                        session.LastSimulation=Time.realtimeSinceStartupAsDouble;s4LastBodySteps[accepted.BodyId]=proposal.Presentation;
+-                        if(accepted.Vitals.Life==S2LifeState.Dead){session.SurvivalJob=null;session.Pending=null;session.Player.ActionEnds.Value=0;var corpse=await store.ReadEntityAsync(worldId,accepted.Death.CorpseId,lifetime.Token);if(corpse==null)throw new InvalidDataException("S4_ZONE_COMMITTED_CORPSE_MISSING");corpses[corpse.EntityId]=corpse;}
+-                    }
+-                }
+-                finally{foreach(var session in simulated){s4WorldCaptureOwners.Remove(session);session.Busy=false;}s4SamplingClimate=null;}
+-                foreach(var session in simulated.Where(CurrentS3Admission))SendS4WorldProjection(session);
+-            }
+-            catch(DBConcurrencyException){await ReloadS4WorldDocuments();}
++                await RunS4DurableWorldFrame(sampledNow);
++            }
++            catch(DBConcurrencyException){if(!s4FrameQuarantined)await ReloadS4WorldDocuments();}
+             catch(InvalidOperationException error) when(error.Message=="Сессия завершена до принятия действия"){}
+             catch(OperationCanceledException){}
+-            catch(Exception error){s4WorldFailed=true;Debug.LogError("S4_WORLD_HOST_HOLD "+error.GetType().Name);_ = Shutdown();}
++            catch(Exception error){s4WorldFailed=true;Debug.LogError("S4_WORLD_HOST_HOLD "+error.GetType().Name);if(!s4FrameQuarantined)_ = Shutdown();}
+             finally{s4SamplingClimate=null;s4WorldGate.Release();s4WorldRunning=false;}
+         }
+         async Task AdvanceS4EmptyWorld(double sampledNow)
+@@ -257,7 +199,8 @@
+         async Task<bool> DrainS4WorldHost()
+         {
+             if(!S4WorldEnabled||s4ZoneBridge==null)return true;
+-            if(!await s4WorldGate.WaitAsync(TimeSpan.FromSeconds(10),lifetime.Token)){Debug.LogError("S4_STOP_WORLD_COMMIT_PENDING");return false;}
++            if(s4FrameQuarantined){Debug.LogError("S4_STOP_DURABLE_FRAME_RECOVERY_REQUIRED");return false;}
++            if(!await s4WorldGate.WaitAsync(TimeSpan.FromSeconds(10),lifetime.Token)){if(s4FramePending)QuarantineS4DurableWorldFrame();Debug.LogError("S4_STOP_WORLD_COMMIT_PENDING");return false;}
+             try
+             {
+                 foreach(var session in sessions.Values.Where(S4SimulatedBody).ToArray())
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs
+@@ -2,6 +2,7 @@
+ using System.Collections.Generic;
+ using System.Linq;
+ using System.Text;
++using System.Threading;
+ using System.Threading.Tasks;
+ using DevGame.World.Server;
+ using Newtonsoft.Json;
+@@ -34,12 +35,12 @@
+         Guid S3EventReceiptId(Guid eventId) => S1InventoryCatalog.DeterministicId(eventId,"s3-event-receipt");
+ 
+         // Вызывать под s3Lane ДО ApplyEvent. ExpectedVersion0 дополнительно защищает от другого writer.
+-        async Task VerifyS3EventUnclaimedAsync(Guid eventId)
++        async Task VerifyS3EventUnclaimedAsync(Guid eventId,S3Realm baseline=null,CancellationToken? preparationToken=null)
+         {
+             if(eventId==Guid.Empty)throw new InvalidOperationException("S3_EVENT_ID_REQUIRED");
+-            var claim=await store.ReadEntityAsync(worldId,S3EventReceiptId(eventId),lifetime.Token);
++            var claim=await store.ReadEntityAsync(worldId,S3EventReceiptId(eventId),preparationToken??lifetime.Token);
+             if(claim!=null){ValidateS3EventClaim(claim);throw new InvalidOperationException("S3_EVENT_ALREADY_COMMITTED");}
+-            if(s3Realm.Progress.ProcessedEvents.Contains(eventId))throw new InvalidOperationException("S3_EVENT_ALREADY_PROCESSED");
++            if((baseline??s3Realm).Progress.ProcessedEvents.Contains(eventId))throw new InvalidOperationException("S3_EVENT_ALREADY_PROCESSED");
+         }
+         static void ValidateS3EventClaim(WorldEntityRecord claim)
+         {
+@@ -54,10 +55,12 @@
+ 
+         // Только внутри того же WorldTransaction, прежде сравнения/сериализации Realm.Documents.
+         // reservedEntitySlots — исходные entity writes, ещё не включённые в AdditionalEntities.
+-        async Task PrepareS3History(S3Work work,int reservedEntitySlots=0)
++        async Task PrepareS3History(S3Work work,int reservedEntitySlots=0,S3Realm baseline=null,
++            CancellationToken? preparationToken=null,ISet<Guid> stagedEventClaims=null)
+         {
+             if(work==null||work.Realm==null||work.Operation==Guid.Empty||work.Now<=0||reservedEntitySlots<0)throw new InvalidOperationException("S3_HISTORY_INPUT");
+-            foreach(var id in work.Realm.Progress.ProcessedEvents.Except(s3Realm.Progress.ProcessedEvents))
++            baseline=baseline??s3Realm;
++            foreach(var id in work.Realm.Progress.ProcessedEvents.Except(baseline.Progress.ProcessedEvents))
+                 if(!work.AdditionalEntities.Any(x=>x.EntityId==S3EventReceiptId(id)&&x.Kind=="s3-event-receipt"))throw new InvalidOperationException("S3_EVENT_RECEIPT_REQUIRED");
+             var budget=new S3HistoryBudget{Remaining=Math.Max(0,Math.Min(S3HistoryMaximumWrites,WorldTransaction.MaximumEntities-S3DocumentNames.Length-reservedEntitySlots-work.AdditionalEntities.Count))};
+             var progress=work.Realm.Progress;
+@@ -65,10 +68,10 @@
+             // При выдаче/удалении lot.Item обнуляется. Сохраняем UID-дерево ДО потери его runtime-копии,
+             // независимо от того, остаётся ли terminal lot в последних 200 записях интерфейса.
+             var custody=work.Realm.Auction.Lots.Where(l=>(l.Status==S3AuctionStatus.Issued||l.Status==S3AuctionStatus.Deleted)&&
+-                s3Realm.Auction.Lots.Any(old=>old.Id==l.Id&&old.Item!=null)).OrderBy(l=>l.Id).ToArray();
+-            var savedCustody=StageS3History(work,"auction-custody",custody,l=>new { Lot=l,Item=s3Realm.Auction.Lots.Single(old=>old.Id==l.Id).Item },budget);
++                baseline.Auction.Lots.Any(old=>old.Id==l.Id&&old.Item!=null)).OrderBy(l=>l.Id).ToArray();
++            var savedCustody=StageS3History(work,"auction-custody",custody,l=>new { Lot=l,Item=baseline.Auction.Lots.Single(old=>old.Id==l.Id).Item },budget);
+             if(savedCustody.Count!=custody.Length)throw new InvalidOperationException("S3_HISTORY_CUSTODY_BUDGET");
+-            ArchiveS3DestroyedProvenance(work,budget);
++            ArchiveS3DestroyedProvenance(work,budget,baseline);
+ 
+             var oldLots=work.Realm.Auction.Lots.Where(l=>l.Status==S3AuctionStatus.Issued||l.Status==S3AuctionStatus.Deleted)
+                 .OrderBy(l=>l.SettledUnixSeconds).ThenBy(l=>l.Id).ToArray();
+@@ -92,19 +95,19 @@
+ 
+             // Операции дополнительно защищены корневым durable operation ledger. Их cache ID тоже архивируем.
+             int removeOperations=Math.Max(0,progress.ProcessedOperations.Count-S3HistoryCacheIds);
+-            var oldOperations=progress.ProcessedOperations.OrderBy(id=>s3Realm.Progress.ProcessedOperations.Contains(id)?0:1).ThenBy(id=>id).Take(removeOperations);
++            var oldOperations=progress.ProcessedOperations.OrderBy(id=>baseline.Progress.ProcessedOperations.Contains(id)?0:1).ThenBy(id=>id).Take(removeOperations);
+             foreach(var id in StageS3History(work,"operations",oldOperations,id=>id,budget))progress.ProcessedOperations.Remove(id);
+ 
+             var pins=S3ProgressRules.PinnedProcessedEvents(progress);
+             int removeEvents=Math.Max(0,progress.ProcessedEvents.Count-Math.Max(S3HistoryCacheIds,pins.Count));
+-            var evictable=progress.ProcessedEvents.Where(id=>!pins.Contains(id)).OrderBy(id=>s3Realm.Progress.ProcessedEvents.Contains(id)?0:1).ThenBy(id=>id).Take(removeEvents).ToArray();
++            var evictable=progress.ProcessedEvents.Where(id=>!pins.Contains(id)).OrderBy(id=>baseline.Progress.ProcessedEvents.Contains(id)?0:1).ThenBy(id=>id).Take(removeEvents).ToArray();
+             var proved=new List<Guid>();
+             // Ограниченный bootstrap прежних cache-only событий: не выкидываем ID без durable claim.
+             foreach(var id in evictable.Take(128)){
+                 if(budget.Remaining<1)break;
+                 var receiptId=S3EventReceiptId(id);
+-                if(!work.AdditionalEntities.Any(x=>x.EntityId==receiptId)){
+-                    var claim=await store.ReadEntityAsync(worldId,receiptId,lifetime.Token);
++                if(!work.AdditionalEntities.Any(x=>x.EntityId==receiptId)&&!(stagedEventClaims?.Contains(receiptId)??false)){
++                    var claim=await store.ReadEntityAsync(worldId,receiptId,preparationToken??lifetime.Token);
+                     if(claim!=null)ValidateS3EventClaim(claim);
+                     else{
+                         if(budget.Remaining<2)break; // Один слот оставляем записи самого списка архивированных ID.
+@@ -124,7 +127,7 @@
+         // Отсутствие UID среди загруженных characters само по себе ничего не доказывает.
+         // Источники ограничены успешной NPC-продажей и уничтожением истёкшего custody лота.
+         // Перенос владельцу/storage/auction и Issued сохраняют исходное доказательство.
+-        void ArchiveS3DestroyedProvenance(S3Work work,S3HistoryBudget budget)
++        void ArchiveS3DestroyedProvenance(S3Work work,S3HistoryBudget budget,S3Realm baseline)
+         {
+             var sources=new List<S3DestroyedProvenanceSource>();
+             if((string)(work.Request?["action"])=="shop-sell"){
+@@ -136,7 +139,7 @@
+                     sources.Add(new S3DestroyedProvenanceSource{SourceId=root,Reason="npc-sale",Item=item});
+             }
+             foreach(var lot in work.Realm.Auction.Lots.Where(l=>l.Status==S3AuctionStatus.Deleted)){
+-                var before=s3Realm.Auction.Lots.SingleOrDefault(old=>old.Id==lot.Id);
++                var before=baseline.Auction.Lots.SingleOrDefault(old=>old.Id==lot.Id);
+                 if(before?.Item==null)continue;
+                 if(lot.Item!=null||before.Status!=S3AuctionStatus.Active&&before.Status!=S3AuctionStatus.Pending)
+                     throw new InvalidOperationException("S3_HISTORY_DELETED_CUSTODY_STATE");

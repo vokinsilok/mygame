@@ -1,0 +1,31 @@
+Usage: meshy-cli make [options] <input>
+
+Generate a 3D model in one command. A prompt runs the two-stage text flow
+(preview then refine); an image runs the single textured image-to-3d task. Use
+-o to download the result. Compose anything else from the resource commands
+
+Arguments:
+  input                a text prompt, a local image path, or an http(s) image
+                       URL
+
+Options:
+  --dry-run            print the planned steps and the estimate, then exit
+                       without calling the API (default: false)
+  --max-credits <n>    refuse to start when the estimate exceeds this budget
+  --async              submit the first step and return its task id immediately
+                       (no polling); later steps are reported as pending
+                       (default: false)
+  --stop-after-first   run the first step to completion, then return the resume
+                       plan instead of continuing (default: false)
+  --timeout <seconds>  max seconds to poll each step; the task keeps running
+                       after it (resume with the printed command) (default:
+                       "600")
+  -o, --output <path>  save the finished task's files: a directory gets the
+                       model / images / thumbnail + meta.json, a file path
+                       (car.glb) the one file of that format; stdout keeps the
+                       envelope and adds result.downloads
+  --all-assets         with -o <dir>: also save texture maps, the rig's bundled
+                       walking/running clips, FBX copies and the pre-remesh
+                       model (skipped by default, listed in
+                       result.downloads.skipped)
+  -h, --help           display help for command

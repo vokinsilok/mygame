@@ -1,0 +1,96 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "r8-gui-nonempty-tab-r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "open-profile",
+      "kind": "menu",
+      "menu": "profile"
+    },
+    {
+      "id": "allow-profile-load",
+      "kind": "wait",
+      "seconds": 2,
+      "timeout": 5
+    },
+    {
+      "id": "loaded-profile",
+      "kind": "snapshot"
+    },
+    {
+      "id": "gui-window-0",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-1",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-2",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-3",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-4",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-5",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-6",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-7",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-8",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-9",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "after-ui",
+      "kind": "snapshot"
+    },
+    {
+      "id": "profile-frame",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

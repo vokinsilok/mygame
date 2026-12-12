@@ -1,0 +1,78 @@
+using System;
+using System.IO;
+using System.Linq;
+using DevGame.World.Population;
+using DevGame.S1.Zone;
+using Unity.Collections;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace DevGame.S1
+{
+    // Единственная replica позы/стадий. Observer filtering/Spawn принадлежит WorldLifecycle.
+    public sealed class S4PopulationReplica : NetworkBehaviour
+    {
+        public Animator Animation;
+        public Transform AimPivot;
+        public string BehaviourParameter="PopulationState",StageParameter="AttackStage",AttackKindParameter="AttackKind",HealthParameter="Health",CarcassParameter="Carcass";
+        public string OpacityProperty="_PopulationOpacity";
+        public NetworkVariable<FixedString64Bytes> Agent=new NetworkVariable<FixedString64Bytes>();
+        public NetworkVariable<FixedString64Bytes> Profile=new NetworkVariable<FixedString64Bytes>();
+        public NetworkVariable<Vector3> Position=new NetworkVariable<Vector3>();
+        public NetworkVariable<Vector3> Heading=new NetworkVariable<Vector3>();
+        public NetworkVariable<Vector3> LockedAim=new NetworkVariable<Vector3>();
+        public NetworkVariable<float> Health=new NetworkVariable<float>();
+        public NetworkVariable<float> Opacity=new NetworkVariable<float>(1);
+        public NetworkVariable<byte> Behaviour=new NetworkVariable<byte>();
+        public NetworkVariable<byte> Stage=new NetworkVariable<byte>();
+        public NetworkVariable<byte> AttackKind=new NetworkVariable<byte>();
+        public NetworkVariable<bool> Decoy=new NetworkVariable<bool>();
+        public NetworkVariable<bool> Carcass=new NetworkVariable<bool>();
+        public NetworkVariable<double> StageEndsAt=new NetworkVariable<double>();
+        Renderer[] renderers;Collider[] colliders;bool[] authoredColliderEnabled;MaterialPropertyBlock properties;
+        void Awake(){renderers=GetComponentsInChildren<Renderer>(true);colliders=GetComponentsInChildren<Collider>(true);authoredColliderEnabled=colliders.Select(c=>c.enabled).ToArray();properties=new MaterialPropertyBlock();}
+        public void ValidateContent(PopulationProfile profile)
+        {
+            if(Animation==null||Animation.runtimeAnimatorController==null||Animation.applyRootMotion)throw new InvalidDataException("S4_POPULATION_ANIMATION_REQUIRED:"+profile.Key);
+            RequireParameter(BehaviourParameter,AnimatorControllerParameterType.Int);RequireParameter(StageParameter,AnimatorControllerParameterType.Int);
+            RequireParameter(AttackKindParameter,AnimatorControllerParameterType.Int);RequireParameter(HealthParameter,AnimatorControllerParameterType.Float);RequireParameter(CarcassParameter,AnimatorControllerParameterType.Bool);
+            if(profile.Attacks.Any(a=>a.Kind==PopulationAttackKind.Shot||a.Kind==PopulationAttackKind.Disorient)&&(AimPivot==null||AimPivot==transform||!AimPivot.IsChildOf(transform)))throw new InvalidDataException("S4_POPULATION_AIM_RIG_REQUIRED:"+profile.Key);
+            if(profile.Has(PopulationTraits.Camouflage)||profile.Has(PopulationTraits.Decoys))
+                foreach(var renderer in GetComponentsInChildren<Renderer>(true))foreach(var material in renderer.sharedMaterials)
+                    if(material==null||!material.HasProperty(OpacityProperty))throw new InvalidDataException("S4_POPULATION_MASK_MATERIAL_REQUIRED:"+profile.Key);
+        }
+        void RequireParameter(string name,AnimatorControllerParameterType kind)
+        {if(string.IsNullOrEmpty(name)||!Animation.parameters.Any(p=>p.name==name&&p.type==kind))throw new InvalidDataException("S4_POPULATION_ANIMATION_PARAMETER:"+name);}
+        public void StopPhysics(){foreach(var c in colliders??GetComponentsInChildren<Collider>(true))c.enabled=false;}
+        public void PrepareDecoy(){StopPhysics();}
+        public void PrepareServer(NetworkManager server,ZonePopulationProjection frame,PopulationAgent source)
+        {
+            if(server==null||!server.IsServer||IsSpawned)throw new InvalidOperationException("S4_POPULATION_PRESPAWN_SERVER_REQUIRED");
+            Assign(frame,source);transform.position=V(frame.Position);StopPhysics();
+        }
+        public override void OnNetworkSpawn(){if(IsServer&&!Decoy.Value)for(int i=0;i<colliders.Length;i++)colliders[i].enabled=authoredColliderEnabled[i];Apply();}
+        public void Write(ZonePopulationProjection frame,PopulationAgent source)
+        {
+            if(!IsServer||!IsSpawned)throw new InvalidOperationException("S4_POPULATION_REPLICA_NOT_PUBLISHED");
+            Assign(frame,source);Apply();
+        }
+        void Assign(ZonePopulationProjection frame,PopulationAgent source)
+        {
+            Agent.Value=new FixedString64Bytes(frame.Id.ToString("D"));Profile.Value=new FixedString64Bytes(source.Profile);
+            Position.Value=V(frame.Position);Heading.Value=V(frame.Direction);LockedAim.Value=V(frame.LockedAim);Health.Value=source.Health;
+            Opacity.Value=frame.Opacity;Behaviour.Value=(byte)frame.Behaviour;Stage.Value=(byte)frame.AttackStage;AttackKind.Value=(byte)frame.AttackKind;
+            Decoy.Value=frame.Decoy;Carcass.Value=frame.Carcass;StageEndsAt.Value=frame.StageEndsAt;
+        }
+        void LateUpdate(){if(IsSpawned)Apply();}
+        void Apply()
+        {
+            transform.position=Position.Value;if(Heading.Value.sqrMagnitude>.0001f)transform.rotation=Quaternion.LookRotation(Heading.Value.normalized,Vector3.up);
+            if(Animation!=null){Animation.SetInteger(BehaviourParameter,Behaviour.Value);Animation.SetInteger(StageParameter,Stage.Value);Animation.SetInteger(AttackKindParameter,AttackKind.Value);Animation.SetFloat(HealthParameter,Health.Value);Animation.SetBool(CarcassParameter,Carcass.Value);}
+            if(AimPivot!=null&&Stage.Value!=(byte)PopulationAttackStage.None){var aim=LockedAim.Value+Vector3.up*.5f-AimPivot.position;if(aim.sqrMagnitude>.0001f)AimPivot.rotation=Quaternion.LookRotation(aim.normalized,Vector3.up);}
+            if(Decoy.Value||!IsServer)StopPhysics();
+            if(renderers==null)return;
+            foreach(var renderer in renderers){renderer.GetPropertyBlock(properties);properties.SetFloat(OpacityProperty,Opacity.Value);renderer.SetPropertyBlock(properties);}
+        }
+        static Vector3 V(PopulationPoint p)=>new Vector3(p.X,p.Y,p.Z);
+    }
+}

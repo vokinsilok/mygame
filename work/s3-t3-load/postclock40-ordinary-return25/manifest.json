@@ -1,0 +1,67 @@
+{
+  "schema": "root-ordinary-return25-postclock-source",
+  "status": "SOURCE_ONLY_REVIEW_PENDING",
+  "execution_ready": false,
+  "donor": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/postcommon40-ordinary-return24/execute-once-sealed-before-arrival.py",
+    "sha256": "6168761a7bab62c88216f48bb6c117353d9d52a205f2da9e46f228d3d8f32e85"
+  },
+  "literal_changes": [
+    {
+      "before": "before-ordinary-return24-after-commonrate2-live.json",
+      "after": "before-ordinary-return25-after-clockfix-live.json"
+    },
+    {
+      "before": "retake-capture-da65155d0ff44d669bbf266ad2571078",
+      "after": "retake-capture-8b4b0ce26c6c494cb34b585cfc6d9939"
+    },
+    {
+      "before": "f3ade6007241b9b4d04a0935f704f70914183310ceda57f1157c8478d5b7afa8",
+      "after": "899bf3c353c5ba4b1c09abb0c214c135580b1037fcf8e7439c144dc51a64eef8"
+    },
+    {
+      "before": "ordinary-return24-aftercommonrate2",
+      "after": "ordinary-return25-afterclockfix"
+    },
+    {
+      "before": "range(24)",
+      "after": "range(25)"
+    },
+    {
+      "before": "aftercommonrate2-normal-return",
+      "after": "afterclockfix-normal-return"
+    },
+    {
+      "before": "ALL24_ORDINARY_RETURN",
+      "after": "ALL25_ORDINARY_RETURN"
+    },
+    {
+      "before": "pos=actor['position'];owner",
+      "after": "ty=row['y'];pos=actor['position'];owner"
+    },
+    {
+      "before": "'current_position.y':{'$gte':.04-.08,'$lte':.04+.08}",
+      "after": "'current_position.y':{'$gte':ty-.08,'$lte':ty+.08}"
+    },
+    {
+      "before": "results=[]\nfor ordinal",
+      "after": "results=[];start_mono=time.monotonic();start_wall=time.time()\nfor ordinal"
+    },
+    {
+      "before": "for ordinal in range(25):\n actor",
+      "after": "for ordinal in range(25):\n assert time.monotonic()-start_mono<1800 and time.time()-start_wall<1800 and abs((time.time()-start_wall)-(time.monotonic()-start_mono))<=5,'ROOT_RETURN25_CLOCK_OR_DEADLINE'\n actor"
+    }
+  ],
+  "inverse_byte_exact": true,
+  "files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/postclock40-ordinary-return25/execute-once-sealed-before-arrival.py",
+      "sha256": "6305554bc94aa2b8f85ca7bedcbe718593a02366d43d7c2c557a3b56605fd8dc"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/postclock40-ordinary-return25/README.md",
+      "sha256": "02e6b65c182ca731acd643c435696170166429bb64c7d721966627c6d04aebc2"
+    }
+  ],
+  "actual_execution": false
+}

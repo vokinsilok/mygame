@@ -1,0 +1,40 @@
+{
+  "status": "STAGED_NOT_ACTIVE_NOT_COMPILED_NOT_COMPLETE_WEAPON_CLASS",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs",
+      "beforeSha256": "e8ae7ed311f98b771ddae015867db4c54008aa125d751d068e3ff197ab4775bc",
+      "proposedSha256": "42aec33d9953c1e575b2a27a11064dc80d8c7ffd5013c0a033111bcec113efae"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "beforeSha256": "eb543d2fb7016f8f68a10d6bc68c3e306e9177742ac412b57421c1f2ccf6622b",
+      "proposedSha256": "2e138b4a02c5b811c9aca9d5dabaae236444cbbca872444582562730954d404b"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "beforeSha256": "6f853b4f708477f06abd7a3ba61fe82705f150c1992a929132b182d4c9a20c75",
+      "proposedSha256": "5e4bcbaaa7f944b4b421e44b7f319f8a2411b7b03a99355b7298ebe3d77bbd72"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs",
+      "beforeSha256": "f55a773d74877eff31d9579cad914e9b30fc66d14a972aba86f15f41293a4508",
+      "proposedSha256": "d6afcec11c7bca04c2610e468bd62ecd44cf8c2934e83e654d7fb7e55056bdad"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "beforeSha256": "a0a42fe63d9a5b46b93877d66526a3f6fe56f415d6294d8028a2d702263b560b",
+      "proposedSha256": "4003fc9a045ca8fe532e8ffd60476b77816a768abeae605ddfadc31ec09cdf6c"
+    }
+  ],
+  "scope": "unarmed server-authoritative PvP/population melee with range/facing/LOS/space/protection/cooldown/body/admission guards; atomic stamina+damage+corpse/events; blunt damage preserves old wounds, no new wound. Knife receipt bytes unchanged; new fist marker binds accepted request style.",
+  "stillRequired": [
+    "pure invariants and exact legacy receipt check",
+    "scoped compile",
+    "confirmed animation/counter + protocol rollout",
+    "first-person hands and remote animation using licensed existing rig",
+    "actual two-client damage/armor/LOS/no-item-loss/replay game route"
+  ],
+  "newTemplateSaveSchemaFields": false,
+  "fistOperationBinding": "same legacy knife-impact namespace across fist PvP/NPC so target changes cannot create a second damage receipt; existing knife namespace/receipt bytes preserved"
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "devgame-source-only-inverse-v1",
+  "purpose": "Обратные буквальные замены только в новых staged-копиях; исходные файлы не применять и не перезаписывать.",
+  "execution_performed": false,
+  "files": [
+    {
+      "staged_path": "work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py",
+      "staged_sha256": "d1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f",
+      "original_path": "tools/s3/gameplay-probe.py",
+      "restored_sha256": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+      "restored_byte_exact": true,
+      "replacements": [
+        {
+          "find": "            command += ['-batchmode', '-nographics', '-job-worker-count', '1']",
+          "replace": "            command += ['-batchmode', '-nographics']",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "ROOT = Path(__file__).resolve().parents[3]",
+          "replace": "ROOT = Path(__file__).resolve().parents[2]",
+          "expected_occurrences": 1
+        }
+      ]
+    },
+    {
+      "staged_path": "work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py",
+      "staged_sha256": "515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb",
+      "original_path": "tools/s3/run-isolated.py",
+      "restored_sha256": "e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b",
+      "restored_byte_exact": true,
+      "replacements": [
+        {
+          "find": "                            '--mount', 'type=bind,src=' + str(BUILD) + ',dst=/game,readonly', self.image, '--s1-server', '-job-worker-count', '2']",
+          "replace": "                            '--mount', 'type=bind,src=' + str(BUILD) + ',dst=/game,readonly', self.image, '--s1-server']",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "ROOT = Path(__file__).resolve().parents[3]",
+          "replace": "ROOT = Path(__file__).resolve().parents[2]",
+          "expected_occurrences": 1
+        }
+      ]
+    },
+    {
+      "staged_path": "work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py",
+      "staged_sha256": "d481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73",
+      "original_path": "work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py",
+      "restored_sha256": "db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0",
+      "restored_byte_exact": true,
+      "replacements": [
+        {
+          "find": "TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment'",
+          "replace": "TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v8-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock'",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "native = module('s3_load_native', ROOT / 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py')",
+          "replace": "native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')",
+          "expected_occurrences": 1
+        }
+      ]
+    }
+  ]
+}

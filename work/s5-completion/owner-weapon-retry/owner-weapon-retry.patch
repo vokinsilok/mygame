@@ -1,0 +1,93 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
+@@ -39,6 +39,7 @@
+         // Art v4 не содержит законченных ручных bolt/reload clips.
+         public bool M700ManualAnimationReady=>mountedGun!=null&&mountedGun.GetComponent<S3M700Animation>()?.Ready==true;
+         Guid pendingWeaponOperation;
++        string pendingWeaponHand,pendingWeaponBody;
+         ExpeditionAction pendingWeaponAction;
+         Vector3 pendingWeaponAim;
+         double nextWeaponRetry;
+@@ -183,7 +184,9 @@
+                 local.Avatar.Streaming = S4WorldProfile ? GetComponent<S4WorldClientLifecycle>()?.Streaming : this;
+                 UpdateMountedWeapon();
+                 if(pendingWeaponOperation!=Guid.Empty){
+-                    if(local.LastWeaponOperation.Value.ToString()==pendingWeaponOperation.ToString("D"))pendingWeaponOperation=Guid.Empty;
++                    if(local.LastWeaponOperation.Value.ToString()==pendingWeaponOperation.ToString("D")||
++                        local.Life.Value!=(int)S2LifeState.Conscious||local.Sleeping.Value||local.ArrivalSelectionAllowed.Value||
++                        local.Hands.Value.ToString()!=pendingWeaponHand||local.PopulationOwner.Value.Body.ToString()!=pendingWeaponBody)pendingWeaponOperation=Guid.Empty;
+                     else if(Time.realtimeSinceStartupAsDouble>=nextWeaponRetry){local.Request(pendingWeaponAction,pendingWeaponAim,pendingWeaponOperation);nextWeaponRetry=Time.realtimeSinceStartupAsDouble+.8;}
+                 }
+                 if (!detectorMounted && detectorFeedback != null) {
+@@ -212,11 +215,11 @@
+                 Detector = local.DetectorActive.Value;
+                 // Инвентарь S2 владеет отдельным окном и блокировкой ввода.
+                 if (Input.GetKeyDown(S2Controls.Current.Detector)){if(S4WorldProfile)GetComponent<S4ZoneClient>()?.ToggleDetector();else local.Request(ExpeditionAction.ToggleDetector, Vector3.zero);}
+-                if (Input.GetKeyDown(S2Controls.Current.Reload)){if(local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)RequestWeapon(ExpeditionAction.LoadFixedRound,Vector3.zero);else local.Request(ExpeditionAction.ReloadMagazine,Vector3.zero);}
++                if (Input.GetKeyDown(S2Controls.Current.Reload)){if(local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)RequestWeapon(ExpeditionAction.LoadFixedRound,Vector3.zero);else RequestWeapon(ExpeditionAction.ReloadMagazine,Vector3.zero);}
+                 if(Input.GetKeyDown(S2Controls.Current.OperateBolt)&&S3WeaponCatalog.IsFirearm((S1ItemTemplate)local.WeaponTemplate.Value))RequestWeapon((S3BoltState)local.WeaponBolt.Value==S3BoltState.Open?ExpeditionAction.CloseBolt:ExpeditionAction.OpenBolt,Vector3.zero);
+                 if(Input.GetKeyDown(S2Controls.Current.Aim)&&local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)local.Request(ExpeditionAction.AimWeapon,Vector3.zero);
+                 if(Input.GetKeyUp(S2Controls.Current.Aim))local.Request(ExpeditionAction.LowerWeapon,Vector3.zero);
+-                if (Input.GetKeyDown(S2Controls.Current.LoadRound)) local.Request(ExpeditionAction.LoadSpareRound, Vector3.zero);
++                if (Input.GetKeyDown(S2Controls.Current.LoadRound)) RequestWeapon(ExpeditionAction.LoadSpareRound, Vector3.zero);
+                 SetArtifactVisible(Detector && fieldAvailable && local.Quest.Value == 1);
+                 if (Detector && fieldAvailable && local.Quest.Value == 1 && detectorFeedback != null && Time.realtimeSinceStartupAsDouble >= nextDetectorPing) {
+                     float distance = Vector3.Distance(local.transform.position, artifact.position);
+@@ -234,13 +237,13 @@
+                     Camera camera = local.GetComponentInChildren<Camera>();
+                     var handItem=local.ItemViews.FirstOrDefault(x=>x.Id.ToString()==local.Hands.Value.ToString());
+                     if((S1ItemTemplate)handItem.Template==S1ItemTemplate.Knife)local.Request(S2Action.Melee);
+-                    else if (camera != null){if(local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)RequestWeapon(ExpeditionAction.Fire,camera.transform.forward);else local.Request(ExpeditionAction.Fire,camera.transform.forward);}
++                    else if (camera != null){RequestWeapon(ExpeditionAction.Fire,camera.transform.forward);}
+                 }
+             }
+         }
+ 
+         void RequestWeapon(ExpeditionAction action,Vector3 aim)
+-        {if(pendingWeaponOperation!=Guid.Empty)return;pendingWeaponOperation=Guid.NewGuid();pendingWeaponAction=action;pendingWeaponAim=aim;nextWeaponRetry=Time.realtimeSinceStartupAsDouble+.8;local.Request(action,aim,pendingWeaponOperation);}
++        {if(pendingWeaponOperation!=Guid.Empty)return;pendingWeaponOperation=Guid.NewGuid();pendingWeaponHand=local.Hands.Value.ToString();pendingWeaponBody=local.PopulationOwner.Value.Body.ToString();pendingWeaponAction=action;pendingWeaponAim=aim;nextWeaponRetry=Time.realtimeSinceStartupAsDouble+.8;local.Request(action,aim,pendingWeaponOperation);}
+         void UpdateMountedWeapon()
+         {
+             var type=(S1ItemTemplate)local.WeaponTemplate.Value;
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -30,7 +30,7 @@
+         const int AutomaticWarningFrameLimit=4;
+         Guid operation;int sequence=-1,commands;
+         int weaponTraceBase,weaponTraceScan;string weaponTraceInstance="";Vector3 weaponSentAim;JObject weaponAckProof;bool weaponPendingObserved;float weaponMaximumActionEnd;
+-        string weaponBeforeOwnerOperation="";byte weaponBeforeOwnerResult;bool weaponOwnerNvChanged;
++        string weaponBeforeOwnerOperation="";byte weaponBeforeOwnerResult;bool weaponOwnerNvChanged;double weaponOwnerNextRetry;int weaponOwnerSendCount;
+         bool complete,submitted,selected,stopped,writingFrame,metricsOnly,wakeWasSleeping;
+         int commandLimit=256;float statusInterval=.2f;
+         double deadline,started,bootDeadline,sessionDeadline;
+@@ -363,14 +363,19 @@
+                     if(!float.IsFinite(weaponSentAim.sqrMagnitude)||weaponAction==ExpeditionAction.Fire&&(weaponSentAim.sqrMagnitude<.9f||weaponSentAim.sqrMagnitude>1.1f)||weaponAction!=ExpeditionAction.Fire&&weaponSentAim!=Vector3.zero)throw new IOException("WEAPON_PAYLOAD_INVALID");
+                     beforeShots=player.Shots.Value;weaponPendingObserved=false;weaponMaximumActionEnd=0;
+                     weaponBeforeOwnerOperation=player.LastWeaponOperation.Value.ToString();weaponBeforeOwnerResult=player.LastWeaponResult.Value;weaponOwnerNvChanged=false;
+-                    submitted=true;player.Request(weaponAction,weaponSentAim,operation);status="weapon_action_submitted";
++                    submitted=true;weaponOwnerSendCount=1;weaponOwnerNextRetry=Time.realtimeSinceStartupAsDouble+.8;player.Request(weaponAction,weaponSentAim,operation);status="weapon_action_submitted";
+                 }
+                 string ownerOperation=player.LastWeaponOperation.Value.ToString();byte ownerResult=player.LastWeaponResult.Value;
+                 bool ownerChanged=ownerOperation!=weaponBeforeOwnerOperation||ownerResult!=weaponBeforeOwnerResult;weaponOwnerNvChanged|=ownerChanged;
+                 if(player.ActionEnds.Value>0||player.WeaponAction.Value>=0){weaponPendingObserved=true;weaponMaximumActionEnd=Math.Max(weaponMaximumActionEnd,player.ActionEnds.Value);}
+                 if(ownerNvOnly)
+                 {
+-                    if(ownerOperation!=operation.ToString("D")||!ownerChanged)return;
++                    if(ownerOperation!=operation.ToString("D")||!ownerChanged)
++                    {
++                        if(ownerOperation!=operation.ToString("D")&&Time.realtimeSinceStartupAsDouble>=weaponOwnerNextRetry)
++                        {player.Request(weaponAction,weaponSentAim,operation);weaponOwnerSendCount++;weaponOwnerNextRetry=Time.realtimeSinceStartupAsDouble+.8;}
++                        return;
++                    }
+                     if(ownerResult!=1&&ownerResult!=2)return;
+                     if(ownerResult!=expected)throw new IOException("WEAPON_OWNER_RESULT_UNEXPECTED");
+                     if(player.Shots.Value<beforeShots)throw new IOException("WEAPON_SHOT_COUNTER_REGRESSED");
+@@ -378,7 +383,7 @@
+                     if(observedShots>expectedShots)throw new IOException("WEAPON_UNEXPECTED_EXTRA_SHOTS");
+                     if(observedShots!=expectedShots)return;
+                     response=new JObject{["operation"]=operation.ToString("D"),["result"]=(int)ownerResult,["expected_result"]=expected,
+-                        ["fresh_owner_nv"]=true,["fresh_server_ack_trace"]=false,["owner_nv_changed"]=true,
++                        ["fresh_owner_nv"]=true,["fresh_server_ack_trace"]=false,["owner_nv_changed"]=true,["request_attempts"]=weaponOwnerSendCount,
+                         ["owner_nv_before"]=new JObject{["operation"]=weaponBeforeOwnerOperation,["result"]=(int)weaponBeforeOwnerResult},
+                         ["owner_nv_after"]=new JObject{["operation"]=ownerOperation,["result"]=(int)ownerResult},
+                         ["new_timer_observed"]=weaponPendingObserved,["maximum_action_end"]=weaponMaximumActionEnd,["shots_delta"]=observedShots,

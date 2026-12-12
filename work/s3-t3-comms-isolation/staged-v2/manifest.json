@@ -1,0 +1,66 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "package": "s3-t3-comms-isolation-v2-delta",
+  "state": "STAGED_ONLY_NOT_COMPILED_NOT_RUN",
+  "frozen_v1_manifest_sha256": "e675a19d5264cf10eb6a495e0470c1c7e25d97b3448cf4b13d35c6905b0e2d72",
+  "frozen_v1_package_checksums_sha256": "e6babbbcfc7078e0423637d1839b2a1e016ef22b8b2e698bf82fe869d8b7f4c0",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before_sha256": "e464c0ba06caf1fc0de6cb08455e6adc1b4bfd3bee149af0a978f83f1fd80b8b",
+      "after_sha256": "e1b0cfcb92f897942337ea18901973990a1051d3b980bb970a13500d399502d0"
+    },
+    {
+      "path": "tools/s3/comms-isolation-route.py",
+      "before_sha256": "19244d0ca714532a5f85f846b8329cb6445035068ad667aa2a33f1796934481e",
+      "after_sha256": "8068abfad2550e4e16b101d8ac6eeffb4fa2b7b6ced1ee72691b5dac5bb309b6"
+    }
+  ],
+  "runtime_sources": {
+    "tools/s3/economic-route.py": "6aabbb08673ef93f762d6ee7d3841890132d85ded7eb94f96ea96ce1a50c1d4f",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "tools/s3/isolated-world.py": "406c4d50f8e67d8313424abd1575db03618442e228f97b3b552863130fddb078",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs": "d514c09b9f9bb117c0b8607881efe2eaccc6d105d4a4246a79d4be2cfc84830c",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "e154eddce6a823169c5e5441fd53446b0f60d386b96fd3520b7c93537e8f25c4",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs": "da52b7fe241681d88e749549aa5374d89facd2d09a0090ce048a370fb0fda134",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs": "1f34b0281ce52394d8dc23f99b4a3bedf50392a1cebe29a61aa09dd1b33cf3e3",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs": "aa455c3ab47bf183950e3a3bedfddb35189f88c363c4fa50c07e4b480ef424f9",
+    "apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Microphone.cs": "70d1f6f2bdc5a2e2c22ce8bdbf11ff452cdab4a455c400cf74b07f1adb8c250b",
+    "apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Communication.cs": "d2720f6d3d68099e2d1fa1571ed7a05941ef15c96971e79c2147b369ba4d536e",
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "e1b0cfcb92f897942337ea18901973990a1051d3b980bb970a13500d399502d0",
+    "tools/s3/comms-isolation-route.py": "8068abfad2550e4e16b101d8ac6eeffb4fa2b7b6ced1ee72691b5dac5bb309b6",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs": "dc7e32b21fcf90dcafb93a0d639045be80ff6f1826933fe5a9916cb73f861f30",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs": "4c5691732377a5bf10143f3d304328096e7d5f0c71e1aae934444ecfc22a752d",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs": "afac408c133dcea2ca1000c0d801f2b43bc6b05a9863f24ddb0a1b5ea3e03972"
+  },
+  "inherited_s2_communication_sha256": "d2720f6d3d68099e2d1fa1571ed7a05941ef15c96971e79c2147b369ba4d536e",
+  "product_dependency": {
+    "manifest_path": "work/s3-documents-nav-fix/v2/manifest.json",
+    "manifest_sha256": "d7d4f83d121d94eaa23f6a7882b1aa44eb7cd93ee817b16882390dc5e687d1bc",
+    "trace_contract_sha256": "be928098905ec8c9e7f913d57976e9658119b9dd428f50562819489b310811b6"
+  },
+  "spawn_dependency": {
+    "manifest_path": "work/s3-spawn-restore-fix/manifest.json",
+    "manifest_sha256": "6d117ece735abe59bc4e8d88794899f1604a195d0c5d9e4fa0a5e3deac9103e6",
+    "review_compile_runtime": "root gates, not asserted by QA author"
+  },
+  "controller_startup_dependency": {
+    "changed_by_this_packet": false,
+    "explicit_qa_only_env_required": {
+      "DEVGAME_SYNTHETIC_TEST": "1",
+      "DEVGAME_S3_QA_WRONG_WORLD_TRACE": "1"
+    },
+    "host_environment_not_implicitly_forwarded": true,
+    "fresh_private_world_runtime_artifact_required": true,
+    "normal_default_off": true
+  },
+  "comms_route_protocol": 2,
+  "maximum_cache_seconds": 2,
+  "build_attestation": false,
+  "tests_compilation_runtime_network_database_services": "NOT_RUN"
+}

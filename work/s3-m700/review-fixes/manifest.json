@@ -1,0 +1,41 @@
+{
+  "mode": "staged-only-not-applied",
+  "findings": [
+    "R5/P1",
+    "R6/P2"
+  ],
+  "files": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": {
+      "before": "aef3ad0f480b0d43fff5dbddbbc5fa3739e9c26c0728296cb525edfeb8d4e0cb",
+      "after": "b75b6fb044939444f74d00a46868fd948bfb173d798c6c79e6cc4bd125abbd33"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs": {
+      "before": "6c429a0b553ed9133147dc52ae8736d038d8c5d5b9d4688655f367b8d93696f0",
+      "after": "3f4c09f4eb3106ea3a6a6ed1d4a8d3fc800ce133b54d21e5744044c3bf2fafa4"
+    }
+  },
+  "patchSha256": "44a42776d5d8bd4988c31ecfac0a8c32c1c8761251fcf8540a26d569a08ca929",
+  "verification": "Не применено, не скомпилировано, QA/runtime не запускались; только чтение и подготовка patch.",
+  "revision": 2,
+  "previousProposal": "failed-v1/known-only.json",
+  "guardApi": {
+    "method": "CommitS3EventsAsync",
+    "argument": "Func<bool> preDispatchGuard=null",
+    "callsite": "Execute only",
+    "timing": "once after immutable request preparation, immediately before first CommitWorldDurableAsync call; never inside retries"
+  },
+  "sourceChecks": "staged-checks.json",
+  "receiptCompletenessEvidence": {
+    "file": "packages/com.devgame.world/Runtime/Server/PostgreSqlWorldTransactions.cs",
+    "sha256": "dc0ed2dac2421adcc7a27171ebfd3afcd0c9b2b289cf05941a6861de2a89b2fa",
+    "encodeReceiptLines": [
+      220,
+      229
+    ],
+    "decodeReceiptLines": [
+      231,
+      238
+    ],
+    "result": "All written character/entity IDs and versions returned on both success and exact-fingerprint replay."
+  }
+}

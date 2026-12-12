@@ -1,0 +1,278 @@
+{
+  "status": "SOURCE_STATIC_FINITE_INVERSE_CHECKED_NOT_EXECUTED",
+  "before_sha256": "ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b",
+  "after_sha256": "9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276",
+  "inverse_sha256": "ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b",
+  "inverse_equal_before": true,
+  "allowed_blocks": [
+    {
+      "label": "honest_profile_and_finite_retry_constants",
+      "old_sha256": "a03219f4a064cb69f2f418ca194cbe5335e546547298c0ca341db637b64d14b6",
+      "new_sha256": "fb54f1f771b2e9f3904455b2fe3cec8e7aba1d1a153fe82bc20a700da1638e88"
+    },
+    {
+      "label": "bounded_actor_retry_state",
+      "old_sha256": "158f81b09b90f817bd111694ee1c94ec60e8cbaf6adeee2bbf176d3734c6cfd6",
+      "new_sha256": "72dcac320c1abed7e48fce8c9ad1d317229f2ca669bac548c7074269ecf263f9"
+    },
+    {
+      "label": "internal_request_flag_and_canonical_explicit_operation",
+      "old_sha256": "3543277181576a97690df7b7d67b1d536b2f2facdfce064fac30d383257f0aef",
+      "new_sha256": "6cfad8084bd6da9dd559fed5e1e74ef5f1ca11498dc3f7faba3c539845f52923"
+    },
+    {
+      "label": "internal_only_response_error_and_operation_identity",
+      "old_sha256": "45e60a2ae97462d18e3a1c13421f294c5ffc897897ad63fc507b30897ca03ddd",
+      "new_sha256": "9f3f3ce39b704eb1b9df33de46bd9140a77467e2b6d940e4d0a9011b9880affe"
+    },
+    {
+      "label": "all_validated_replies_count_only_successful_actions",
+      "old_sha256": "9dc3903d84ff4635c61bcf746399f6b3d95ef62de439b8207b828b59f66582e7",
+      "new_sha256": "4476b13e506293be89d1942bb2ac0165d8aa11e488bc64b71f7d9245bcb980f7"
+    },
+    {
+      "label": "single_logical_request_budget_and_two_pinned_busy_proofs",
+      "old_sha256": "3e88a80247440388d0f8b8a0d2a3bafb1c9a4402a9b35e853b1c34d38bd570cf",
+      "new_sha256": "7665efda90c1320029ea78b5997abc0a129d20594b7c35d78099031da4d61839"
+    },
+    {
+      "label": "summary_retry_totals_actions_and_minimal_proofs",
+      "old_sha256": "f245b1ded7d64c130293efdaaf57710b71fcb14511cec1ad19abf9d79f044711",
+      "new_sha256": "eb15afbd856b86f151b5da5e968f6749751ac4e49a7f08abb5a72c40615c6323"
+    }
+  ],
+  "allowed_block_count": 7,
+  "ROOT_parents3_unchanged": true,
+  "internal_retry_flag_not_in_outgoing_wire": true,
+  "explicit_request_operation_canonical_nonzero_validation": true,
+  "first_operation_uses_old_next_sequence_uuid5_formula": true,
+  "implicit_request_and_item_action_generation_old_formula_unchanged": true,
+  "same_action_args_reference_across_attempts": true,
+  "maximum_attempts_total": 4,
+  "retry_delay_seconds": 0.25,
+  "logical_request_timeout_seconds": 25,
+  "old_command_read_slack_bytes_preserved": true,
+  "exact_busy_error_only_retry": true,
+  "other_response_error_failure": "NATIVE_ACTION_FAILED",
+  "only_successful_status_increments_action_counter": true,
+  "validated_response_error_increments_completed_commands": true,
+  "per_actor_extra_pins_maximum": 2,
+  "first_busy_and_matching_operation_success_only": true,
+  "failed_retry_has_no_success_proof": true,
+  "new_unbounded_event_lists": 0,
+  "addressed_resend_only_after_actual_busy_reply": true,
+  "new_wait_command_calls": 0,
+  "runtime_actual": false,
+  "AST_executed": false,
+  "candidate_or_project_imports_executed": false,
+  "CLI_tests_compile_build_SQL_services_GUI_executed": false,
+  "ServiceQueue_byte_equal": true,
+  "ingest_activity_rest_transition_byte_equal": true,
+  "inventory_check_byte_equal": true,
+  "start_cycle_storage_park_byte_equal": true,
+  "population_preflight_summary_worker_metrics_caps_cli_byte_equal": true,
+  "all_existing_business_await_command_request_payloads_order_equal": true,
+  "supply_Use_aggregate_RSS_guard_FIFO_moves_routes_rest_caps_deadlines_4096_24060028800_unchanged": true,
+  "new_unconditional_RPC_snapshot_wait_poll_calls": 0,
+  "additional_actual_request_RPC_permitted_only_after_exact_busy_reply": true,
+  "retry_attempt_counter_is_attempt_not_server_commit_proof": true,
+  "inverse_method": "Reverse finite saved-file diff opcodes, each candidate range byte-equal before replacement; no candidate execution.",
+  "finite_diff_opcodes": [
+    {
+      "tag": "replace",
+      "before_start_line": 34,
+      "before_line_count": 1,
+      "after_start_line": 34,
+      "after_line_count": 5,
+      "old_sha256": "a03219f4a064cb69f2f418ca194cbe5335e546547298c0ca341db637b64d14b6",
+      "new_sha256": "fb54f1f771b2e9f3904455b2fe3cec8e7aba1d1a153fe82bc20a700da1638e88"
+    },
+    {
+      "tag": "insert",
+      "before_start_line": 146,
+      "before_line_count": 0,
+      "after_start_line": 150,
+      "after_line_count": 4,
+      "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new_sha256": "0510b880a3c5c011b2ad2f33ef1afbe32e7550dea685415667535afed0f8c8e0"
+    },
+    {
+      "tag": "replace",
+      "before_start_line": 281,
+      "before_line_count": 1,
+      "after_start_line": 289,
+      "after_line_count": 3,
+      "old_sha256": "6b9847e78837ed32057b89cdb77afda25321f8e9415232d15d33965b98f0702f",
+      "new_sha256": "a861524af1c0350e5668f5cf7ed8e1aff3b10ff075aa0b86502023d39ce3cb56"
+    },
+    {
+      "tag": "replace",
+      "before_start_line": 285,
+      "before_line_count": 1,
+      "after_start_line": 295,
+      "after_line_count": 9,
+      "old_sha256": "6b2c320591c9da8fed6372654b7050ddb1fdb866f7a93f7409368392dd09edb2",
+      "new_sha256": "f5d4fa51c5c2ed9d414a907af96f0d5e15b4f3715f77941ad134a997ec743f85"
+    },
+    {
+      "tag": "insert",
+      "before_start_line": 310,
+      "before_line_count": 0,
+      "after_start_line": 328,
+      "after_line_count": 2,
+      "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new_sha256": "596567568af0c548ed57402835d09dd5b8e88e9d73dd9775acf0fe2792048009"
+    },
+    {
+      "tag": "insert",
+      "before_start_line": 312,
+      "before_line_count": 0,
+      "after_start_line": 332,
+      "after_line_count": 4,
+      "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new_sha256": "2929293b55adbd64967b3f0d76d1b1781b1f67e3bfcbb5e46ed29297b7ccb8c7"
+    },
+    {
+      "tag": "replace",
+      "before_start_line": 325,
+      "before_line_count": 1,
+      "after_start_line": 349,
+      "after_line_count": 2,
+      "old_sha256": "77b29f23365e73ea3586a657d6cc8c9c9c81f477b6b547fde15a16e9e3c26950",
+      "new_sha256": "844837ec3053e6eade3ed5e7241f801d57a2bc2379c57aac8c6733dae21c510c"
+    },
+    {
+      "tag": "replace",
+      "before_start_line": 327,
+      "before_line_count": 1,
+      "after_start_line": 352,
+      "after_line_count": 1,
+      "old_sha256": "dbe2bdfea5296caffd653c650e6dc60d778e434e4a07c40624c624efa38725b0",
+      "new_sha256": "2f559798d26be48e438ecaa0c6a376a89ef85a015e673857ffa2fe4f9730a279"
+    },
+    {
+      "tag": "insert",
+      "before_start_line": 347,
+      "before_line_count": 0,
+      "after_start_line": 372,
+      "after_line_count": 8,
+      "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new_sha256": "1dec9fe2954f52091149f6509a011421266d802ad0fd4d5f50a8f5315ab0996c"
+    },
+    {
+      "tag": "replace",
+      "before_start_line": 348,
+      "before_line_count": 1,
+      "after_start_line": 381,
+      "after_line_count": 48,
+      "old_sha256": "8cc20315bb19821be2ac630071135ab69802386c87eb9f6ba745603722463d5e",
+      "new_sha256": "5ec1bd7df60365b6ba1353441d5b007545f4d7c7b2f560749ce8ca29037dac5c"
+    },
+    {
+      "tag": "insert",
+      "before_start_line": 630,
+      "before_line_count": 0,
+      "after_start_line": 710,
+      "after_line_count": 6,
+      "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new_sha256": "5fa99c2140d22dda5764316fd762d971e9e76dfe865c8e9cac4034a38ca74074"
+    }
+  ],
+  "finite_diff_opcode_count": 11,
+  "before_clone_sha256": "ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b",
+  "before_clone_byte_equal_base": true,
+  "patch_sha256": "def55c3f1d33fa885ec1f8909f37a9eabce475f305761badecaeb954547e2693",
+  "revision": 2,
+  "immutable_v1": {
+    "path": "before-v1/load-clients-storage-busy-retry-v7.py",
+    "sha256": "1febbc6e6601511ea0ee0d30c4ee123a4da1d98efb7db032d61923d7b860b0cb",
+    "mode": "0444",
+    "manifest_path": "before-v1/manifest.json",
+    "manifest_sha256": "27a16bce805b3480932d3d950273175ad7f9a5fe702d05df00c5d114fe65679b",
+    "not_adopted": true,
+    "actual_execution": false
+  },
+  "P2_terminal_error_retention": {
+    "v1_delta_allowed_blocks": [
+      {
+        "label": "single_terminal_error_slot",
+        "old_sha256": "36aa4502f9f361fc2b7450bbb2702622a45aba7c71a5693d138838fa152b6410",
+        "new_sha256": "98f75c4ffe5f9131d239a13cc6b4e5930f2e6d77aeb1b21481b84fedc150985a"
+      },
+      {
+        "label": "retain_last_valid_matching_error_on_every_unsuccessful_exit",
+        "old_sha256": "fd1d25c79eed3d3a98defb6637c79dec0abb0b1e1017b3e0533554d73f8f20f5",
+        "new_sha256": "8ae50524bd6842fc377fd850e439308256d9c6de1053d3a2591766e212c29074"
+      },
+      {
+        "label": "terminal_error_proof_summary_separate_from_two_busy_slots",
+        "old_sha256": "d2a1d645b7a358f9d2bb9c95be45df57e14ab82745f3ed04dd4cd7c34c29c53d",
+        "new_sha256": "500138a4ce8d6c025704dba666cde8d91754d36e6bacea14989c9c30b6252ed0"
+      }
+    ],
+    "v1_inverse_sha256": "1febbc6e6601511ea0ee0d30c4ee123a4da1d98efb7db032d61923d7b860b0cb",
+    "v1_inverse_equal": true,
+    "last_error_source": "last returned command response_error; command validated all identity and exact matching operation",
+    "success_flag_set_immediately_after_valid_response_received": true,
+    "finally_on_nonbusy_fourth_busy_deadline_exception_cancel": true,
+    "finally_has_no_await": true,
+    "already_unpinned_first_busy_membership_guard": true,
+    "terminal_proof_fields": [
+      "path",
+      "sha256",
+      "sequence",
+      "operation",
+      "status"
+    ],
+    "terminal_proof_slots_per_actor": 1,
+    "separate_from_two_busy_proof_slots": true,
+    "success_leaves_nonfirst_transient_errors_prunable": true,
+    "additional_RPC_sleep_retry_budget_caps_changes": 0,
+    "command_byte_equal_v1": true,
+    "start_nourish_cycle_storage_parking_byte_equal_v1": true,
+    "v1_finite_diff_opcodes": [
+      {
+        "tag": "insert",
+        "before_start_line": 153,
+        "before_line_count": 0,
+        "after_start_line": 153,
+        "after_line_count": 1,
+        "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "new_sha256": "68784d119dc80555a88ac1b17394b7ad9b7d9fcb62ff35034cc2f6faa93131f5"
+      },
+      {
+        "tag": "replace",
+        "before_start_line": 383,
+        "before_line_count": 12,
+        "after_start_line": 384,
+        "after_line_count": 6,
+        "old_sha256": "f51847b3859fdeb2a425292553283ca3e79d88c504ac0be94a1863b357da388c",
+        "new_sha256": "bda65bea1953ad4d5834c484fc34b335f9462ac90d50b78d09b5aa5dbb52ba99"
+      },
+      {
+        "tag": "replace",
+        "before_start_line": 396,
+        "before_line_count": 18,
+        "after_start_line": 391,
+        "after_line_count": 38,
+        "old_sha256": "e9966e1122d05c9f7377efd58cfcea0aca5046b3786b55e9152f277f80d5d888",
+        "new_sha256": "6389270ed455298e55263b6e04f5ddb0c7c57e6082f0e607376d57b414ca1293"
+      },
+      {
+        "tag": "insert",
+        "before_start_line": 700,
+        "before_line_count": 0,
+        "after_start_line": 715,
+        "after_line_count": 1,
+        "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "new_sha256": "718f767d47944ea01e1ef078af196887e24aebdabb7aeb014668a2ff13134f22"
+      }
+    ],
+    "v1_finite_diff_opcode_count": 4,
+    "delta_patch_sha256": "ddf441579437a798a3490bce1b44cc35ba8a005ada6aec3ceffd2ce60364fd2a",
+    "last_error_is_explicit_response_error_only": true,
+    "request_try_finally_insertion_reindent_inverse_equal_v1": true,
+    "three_allowed_insertions_full_inverse_equal_v1": true,
+    "immutable_v1_copy_mode_actual": "0o444"
+  }
+}

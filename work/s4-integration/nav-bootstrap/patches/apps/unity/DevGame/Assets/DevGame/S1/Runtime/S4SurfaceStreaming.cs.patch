@@ -1,0 +1,97 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs
+@@ -34,12 +34,14 @@
+         public string Failure { get; private set; }
+         public bool IsShutdownComplete => stopping && operations == 0 && ResidentScenes == 0;
+         public int ResidentScenes { get; private set; }
++        public float NavigationTileMeters=>initialized&&!stopping?manifest.TileMeters:0;
+ 
+         sealed class Part
+         {
+             public string Path;
+             public Scene Scene;
+             public AsyncOperation Operation;
++            public S4SurfaceTileContent Content;
+             public bool Owned, Ready, Failed, Unloading;
+         }
+         sealed class Tile
+@@ -161,9 +163,45 @@
+             // Проверяем все плитки пересекаемого footprint, включая стык. Дыра manifest никогда не считается землёй.
+             for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++)
+                 if (!grid.TryGetValue(Key(x, z), out var tile) || !tile.Collision.Ready ||
+-                    tile.Collision.Unloading || !tile.Collision.Scene.IsValid() || !tile.Collision.Scene.isLoaded ||
++                    tile.Collision.Unloading || tile.Collision.Content==null || !tile.Collision.Content.NavigationReady ||
++                    !tile.Collision.Scene.IsValid() || !tile.Collision.Scene.isLoaded ||
+                     position.y - radius < tile.Definition.MinimumY || position.y + radius > tile.Definition.MaximumY) return false;
+             return true;
++        }
++
++        // Горизонтальный corridor footprint: большой preload radius не означает сферу под землёй.
++        public bool IsNavigationReady(Vector3 position,float radius)
++        {
++            if(!initialized||stopping||!Finite(position)||!Finite(radius)||radius<0||radius>4096)return false;
++            int x0=Cell(position.x-radius,manifest.Origin.x),x1=Cell(position.x+radius,manifest.Origin.x);
++            int z0=Cell(position.z-radius,manifest.Origin.y),z1=Cell(position.z+radius,manifest.Origin.y);
++            if(x0<0||z0<0||x1>=manifest.Columns||z1>=manifest.Rows)return false;
++            for(int x=x0;x<=x1;x++)for(int z=z0;z<=z1;z++)
++                if(!grid.TryGetValue(Key(x,z),out var tile)||!tile.Collision.Ready||tile.Collision.Unloading||
++                    tile.Collision.Content==null||!tile.Collision.Content.NavigationReady||
++                    !tile.Collision.Scene.IsValid()||!tile.Collision.Scene.isLoaded||
++                    position.y<tile.Definition.MinimumY||position.y>tile.Definition.MaximumY)return false;
++            return true;
++        }
++        // Считает также соседей, которые штатный Schedule загрузит из-за PreloadMeters.
++        // Отверстие/out-of-world внутри обязательного footprint не маскируется clamp-ом preload.
++        public void CollectNavigationTileIds(Vector3 position,float radius,ISet<string> destination)
++        {
++            if(!initialized||stopping||destination==null||!Finite(position)||!Finite(radius)||radius<0||radius>4096)
++                throw new InvalidOperationException("S4_NAVIGATION_FOOTPRINT");
++            ValidateSettings();
++            int x0=Cell(position.x-radius,manifest.Origin.x),x1=Cell(position.x+radius,manifest.Origin.x);
++            int z0=Cell(position.z-radius,manifest.Origin.y),z1=Cell(position.z+radius,manifest.Origin.y);
++            if(x0<0||z0<0||x1>=manifest.Columns||z1>=manifest.Rows)
++                throw new InvalidOperationException("S4_NAVIGATION_CORRIDOR_OUTSIDE_WORLD");
++            for(int x=x0;x<=x1;x++)for(int z=z0;z<=z1;z++)
++                if(!grid.ContainsKey(Key(x,z)))throw new InvalidOperationException("S4_NAVIGATION_CORRIDOR_TILE_MISSING");
++            float preload=radius+PreloadMeters;
++            x0=Mathf.Max(0,Cell(position.x-preload,manifest.Origin.x));x1=Mathf.Min(manifest.Columns-1,Cell(position.x+preload,manifest.Origin.x));
++            z0=Mathf.Max(0,Cell(position.z-preload,manifest.Origin.y));z1=Mathf.Min(manifest.Rows-1,Cell(position.z+preload,manifest.Origin.y));
++            for(int x=x0;x<=x1;x++)for(int z=z0;z<=z1;z++)
++                if(grid.TryGetValue(Key(x,z),out var tile)&&tile.Bounds.SqrDistance(position)<=preload*preload)
++                    destination.Add(tile.Definition.Id);
+         }
+ 
+         public void BeginShutdown()
+@@ -252,10 +290,10 @@
+             if (part.Operation == null || !part.Operation.isDone) return;
+             part.Operation = null; operations--;
+             if (part.Unloading)
+-            { part.Unloading = part.Owned = part.Ready = false; part.Scene = default; ResidentScenes--; return; }
++            { part.Unloading = part.Owned = part.Ready = false; part.Scene = default; part.Content=null; ResidentScenes--; return; }
+             part.Scene = SceneManager.GetSceneByPath(part.Path);
+             if (!part.Scene.IsValid() || !part.Scene.isLoaded) { Fail(part, "S4_SURFACE_SCENE_MISSING"); return; }
+-            var roots = part.Scene.GetRootGameObjects(); int markers = 0, colliders = 0;
++            var roots = part.Scene.GetRootGameObjects(); int markers = 0, colliders = 0;S4SurfaceTileContent content=null;
+             foreach (var root in roots)
+             {
+                 if (!S4WorldPropContent.StaticTileIsValid(root)) { Fail(part, "S4_WORLD_PROP_STATIC_COLLISION_DUPLICATE"); return; }
+@@ -265,7 +303,7 @@
+                         structure.BindScope(worldScope, S4InterestIndex.Surface, geometryGeneration);
+                 foreach (var marker in root.GetComponentsInChildren<S4SurfaceTileContent>(true))
+                 {
+-                    markers++;
++                    markers++;content=marker;
+                     if (!marker.isActiveAndEnabled || marker.TileId != tile.Definition.Id ||
+                         marker.ContentRevision != tile.Definition.ContentRevision || marker.Role != role)
+                     { Fail(part, "S4_SURFACE_CONTENT_MISMATCH"); return; }
+@@ -275,7 +313,9 @@
+             }
+             if (markers != 1 || role == S4SurfaceTileRole.Collision && colliders == 0)
+             { Fail(part, "S4_SURFACE_COLLISION_NOT_PREPARED"); return; }
+-            part.Ready = true;ApplyVisualVisibility(part);
++            if(role==S4SurfaceTileRole.Collision&&!content.BindNavigation())
++            {Fail(part,"S4_SURFACE_NAVIGATION_NOT_PREPARED");return;}
++            part.Content=content;part.Ready = true;ApplyVisualVisibility(part);
+         }
+ 
+         void Fail(Part part, string code) { part.Failed = true; part.Ready = false; Failure = code; }

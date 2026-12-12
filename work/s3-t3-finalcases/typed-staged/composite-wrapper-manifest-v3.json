@@ -1,0 +1,493 @@
+{
+  "kind": "S3_FINALCASES_LINKED_COMPOSITE_READONLY_WRAPPER",
+  "state": "SOURCE_READY_NOT_COMPILED_NOT_EXECUTED",
+  "wrapper_sha256": "35a4964f9ce29f8303df9f7a8d7c85b990f73b6ea784471f2c6ac168d72f085b",
+  "wrapper_lines": 185,
+  "fixed_input_sha256": {
+    "work/s3-t3-finalcases/typed-staged/readback-v4.py": "cd8ba950d153dfd2d12622d63fa3b560f8759aae357a645d3eb840fb42331b51",
+    "work/s3-t3-finalcases/typed-staged/runs/before-4667db4c2b9a4d708973eea622a64e8b/capture.json": "aee25371b46ca7b3f34b2f7e100c7ad2b4c6205c2dcc087f8670df2de80fd12d",
+    "work/s3-t3-finalcases/typed-staged/runs/before-4667db4c2b9a4d708973eea622a64e8b/binding.json": "fcbcd8983517708278b40bbc98f56c4cf9e1f80191fed86ffa9e06fc728cfcfe",
+    "work/s3-t3-finalcases/runs/native-91ca2a29d1304717a4af345abf7446eb/summary.json": "fad5e5aa17e3cf3b40e6e34d8a3ac19f2406324e733c352604ca6afe976b174e",
+    "work/s3-t3-finalcases/runs/native-91ca2a29d1304717a4af345abf7446eb/private-steps.json": "2bd8e4a0b220bf713b715e14aea0e929ac265af3399de8163ee42f5824dd3d52",
+    "work/s3-t3-stand/stands/t3-r1/runtime-20261101-151801-6e5a36d7-2.json": "14de29fb2f56350aabe794388b08a9df2d1607859d7852a0011dd8aa22c279f4",
+    "work/s3-t3-integration/candidate-25-server13/BUILD_HASHES.json": "bc6047b5b066fee49a9a8bf8ec80bf5bd71ed814f99aa889b7532982308dc784",
+    "work/s3-t3-finalcases/private/bindings.json": "a908e30c6a83b4839df96803c02e60f036994d7bfc24117c35267afd29be837d",
+    "work/s3-t3-finalcases/finalcases-raceonly.py": "fe8062b33963713525855426833855a948d30392aa8ef54ac7fbd098d53bda7d",
+    "work/s3-t3-finalcases/manifest-raceonly.json": "65574270480f66f243dcc959912514c43c9d2bd9663b8e3dc9777dfeb4134250",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0000.json": "c5a2350642fbad990b1da92ce2fca3f7e231d3dbc212e0a0b321b206bc47e221",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0001.json": "42502671f6018cb40e7f83ed7e75f506e77d31091f31af8576a6842ae1341026",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0002.json": "ff0e68efdcdfb2f562a65eb7490b0d305a4d7b63b7901b1e0a0ff3e1d2bd65c9",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0003.json": "782a92335cd08090c88c35009365b28715f16f37c71ce9b5167e86c79b3423ca",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0004.json": "099990acbaef4ffa8d5b11dc79a05a157749944f22f05bbb173cba396139c337",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0005.json": "e5dbdb9fcf2c935fcfed5e590f698222afaadf8009fb45f24ed984c22c9cdc8c",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0006.json": "61e85c24a4ede5aa541c74fc54242da689af00502996c63b25f54957785658cb",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0007.json": "d66780dad41d6bfa1d0054443ed5e43063471f43f45a68f21e3a600a2b5fda35",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0008.json": "e41bb737f0219f9f7e16450a4395e1cb80dd56a330c71d9d75da2f3f6bb127b5",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0009.json": "f6296242319742891bbe5cef89a13bed64c34ef767ce3a18fb2118cb6119fbe4",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0010.json": "517882f0b01fef761dbb0dbc365cb685805650e45fd958c96d009e21d38bb4e9",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0011.json": "95c5a53f1ec8e5ff707d14f804e21f8fc07d876a0b43bcb00e97f5f6faca2dd4",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0012.json": "81a803fe6e8497b26d35e814d45611a4e6bb628a2b9c119a2bbf5a910153ca8c",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0013.json": "8bb3d55c5d1d60eb50c24c28b4a636a07cb3412a8f8b4b0a0293b0ca57597c07",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0014.json": "720fa13c00be483ae32ae3a4d572fd795e2ca640290a157bebd08353b817700e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0015.json": "7060b6989a4d872b9054636ba597f308562a498e4477c9197c3d6efc8e46f352",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0016.json": "a13ebae48ea29b85c8f2ee37517ded3e2ec15d26b0d1525a647eb14b2eb39d7f",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0017.json": "6e7048a60ba2be1ea584055576e155749d0e5382b3ea9ad6bf167980f0aec881",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0018.json": "3cefa24d87a71e75bd6ccd6596b551f97dc8bd3eff517290cf5e593151e5c7e7",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0019.json": "a474022e4904fbd4fcab9d479cea75ff512c527cb73c4036b0d3394ad5060681",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0020.json": "bea9fc646a932e9fe2ee92031d6d008467e2f270bac019c66882bbd923b84f15",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0021.json": "b5f07c00da041d4dd299558082f18ac859b49dec98b91fdad00116303c46b536",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0022.json": "39204cb4f61f11dd3d697404c71d4e379fd95bdc0c15be59091bdd3874384a35",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0023.json": "0652e52a1523b162e3da29ddd32237f066fa0240f11968f1ed14210b18189000",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0024.json": "5dad898fcfec925d2b028dc8616b5414ad0b4316511a11448fdfa5ae378cb1ad",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0025.json": "eb03d9f4e658e4fb81ff5cce5e2474360ca5ec2e22edd21f4b468a09823d62b3",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0026.json": "fd0cd917d209708084bf80b25c4cc5f8988a378d13234dcc7ddfa1a82076ee10",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0027.json": "db52419c803f0387b28f3c275aa157c8358907cfde2180f0465b414777b57f75",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0028.json": "60baf74705f66de3cb60454e5103dd9f09ccde422daec7ace5162ff2b8709148",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0029.json": "487460de4c2ccddd713b1307b68be18ec1b77fd5a5018a9ea52be27bc9bb7a52",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0030.json": "217666993b8bd0cdc652145ef7430ce40caf287e6d8797cfc9181fefc280f105",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0031.json": "c315dba3bde8682167a6a6b83d0af88acdf02141e992d137ccf798f0703bd164",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0032.json": "3d2a9e0e2d0ae759f9a324acb9bbf2f09e4fa9a969ff6bb4d61dd4ca68546416",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0033.json": "ba73a0ae2ca9f9990c9f23c17c9736a57d6cd6844eddd649384e53ff093ac6f1",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0034.json": "006a65949513234de381f33307aad3109eca7d7d62fe37651bc3ec3501f5af95",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0035.json": "013eb36e2cd6c8c4a171b3771343b944b3a0bec79fb5ff74ad4f05fa9a29b34c",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0036.json": "65d7182da7067c9946bcdcfd3bc61454725b4bf03fad719c5033ed9cceada4ad",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0037.json": "9aecba37ff129bf777ed2f7ffaf40577e4894892bb34c7d75647a39531c9188d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0038.json": "1e79523c81a50239786d2d7b72c42c84a0203031e9845f5b1a6353af7f809f22",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0039.json": "c9be8ffb72a6fdbb2cb0d06c63b286693184f3ef9ce6d2b5609027e64bd53082",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0040.json": "7658b206c1b30f57d6622e8f019abd8ebb95c42633b435ffdd52c5e6ba18bcfc",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0041.json": "a4194cf284bac028246e442a00a11f061099a375200c1840649a2d33b578abc0",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0042.json": "1e9a234a3edebf7adc3fec06e8406b52d6e881fbb73c0c50b4a19d05ca8c6db7",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0043.json": "e001a5a39661dd6cd5c884c7eee6763c644183ce16f03766d731887dccf990fa",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0044.json": "cf34f7ff640f3e637bc13d9206a4888341980c1443b5c4ada550e23b3d97f0cd",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0045.json": "3296aebe87032b52b05fb392a3b461ba08e21d7864504347c89320f4ab271385",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0046.json": "b1e9575a1bc6283ccce86de42404568862f85a4bc63ea093922d2e50ea3f2358",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0047.json": "b982b4b9bbd198df12de3a73b99a11ef32046201a7f9bf13539730eda362d9a1",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0048.json": "c4730c8a82fcf9fc25e9354c9f16689f06966394730e05b1060594603dd0898a",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0049.json": "3f5ba8a08344f12c0fda1be4b8ac7de201aad7d3f0f0e31f22592eb6fd1eb12b",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0050.json": "6fc510c1a5cc009e45b13d061da2d1bb7a6877e0340f7f4ad41fcbce73ccf35e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0051.json": "1fa6af07085d4e8236bbef39a0a03dfad2796158a9e8175b53251dbe348b4550",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0052.json": "0bf7a6e213ea2f9c53b5b553138a1effd93f8e4003f590f0d1953bd3e21f4be0",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0053.json": "2fb041f338fa6abca71742f576ccec80d63f343ec60be21443e9ffbdd76d884c",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0054.json": "dc2b177b992a51681ca96051cd2fd2338a0c481e0537f0928f40e23fc5e1c4dd",
+    "work/s3-t3-stand/stands/t3-r1/private/native-88312c3ffb5047ffa55985f89dd4b77f/step-0055.json": "ae3b514e0bc59c25ce7c302c2d47ab55b5799affa6985d8194a6abaef13e6085",
+    "work/s3-t3-stand/stands/t3-r1/private/native-f573a2ce268a436c98a04a854436d334/step-0000.json": "9e32652c96294f5c05c8edb6b0c5914aa9bf9384fe8b9729f5ad85f2e06e2a38",
+    "work/s3-t3-stand/stands/t3-r1/private/native-f573a2ce268a436c98a04a854436d334/step-0001.json": "f452ff4e7bcfa4b4c4fd3c0ced6dfbfa22f7129b10343e4196d603bcbe342173",
+    "work/s3-t3-stand/stands/t3-r1/private/native-f573a2ce268a436c98a04a854436d334/step-0002.json": "d461c80924e02af12e04be7962fde1a6a89e78a2e22b19341eaa04b8392ee1bb",
+    "work/s3-t3-stand/stands/t3-r1/private/native-f573a2ce268a436c98a04a854436d334/step-0003.json": "ac561998cceedcf8ae93f03af2ee2aec1bc52a2185d90af96308ff52e29cbcf4",
+    "work/s3-t3-stand/stands/t3-r1/private/native-f573a2ce268a436c98a04a854436d334/step-0004.json": "170bd5f42a4ec0e75c9aee24ad36f44a58d696fd33d96c8e2a6b912faa674914",
+    "work/s3-t3-stand/stands/t3-r1/private/native-f573a2ce268a436c98a04a854436d334/step-0005.json": "d55dd352505e519976e68457fa7c6e2457b316251afd5eb1bdbe212ced857c3a",
+    "work/s3-t3-finalcases/runs/native-9679e4cb363d41b98f69c7eafcbae31c/summary.json": "c1fd5424432cd802cf943a96b2613db3cdec238a735552e21940e09edec94877",
+    "work/s3-t3-finalcases/runs/native-9679e4cb363d41b98f69c7eafcbae31c/private-steps.json": "fc36b134c62aefd5537a47f49cde57f6b9d224ae468ae6abe8ad7cc39e97c38d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0000.json": "97be611fb3b131b2f67643a500e602d809f340da2632658f9b1023fcfee4be8b",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0001.json": "e6ab0c3f4ed4e8cdafa09dab2ae997538950e3ec4f5d8bef1703dde4e140bd1c",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0002.json": "d4ad332c0d12f96ed3bd015dc996f452b5a5622c9d9799e42e6fdf9722d47ab7",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0003.json": "d131df8ad796ea8296294ea5968d6eda23bd66f799347f62f84017ece35d4f56",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0004.json": "710378ef285c53e1375dfb08770b816af164881a57dbdcbde04a378a64ebce8c",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0005.json": "003968317f0262d8b309fb76f8e37315d3b4112c1eac3db4ec6de5d8f6f0e700",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0006.json": "d16161a6f60046f8f485e552613f81a400f4c89a6d431ec0b373743f77173149",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0007.json": "11a3997301633f96b3318d3429e8348a1080b035c3d6d555201d50a6975ab875",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0008.json": "2efacdbe548c469fb07028b3da46bceaa00719de66c32d913ce330b549002317",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0009.json": "4a0c49ccee7579eb350f4a8024cad9f2d2c18f9061283a211f4585a6b38bc63e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0010.json": "0d10e42e417c0c22bf349b3031aaa1e823d036a69310170bfa50fdcf5c756c83",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0011.json": "9408080b8207e4a74d5d378a4fd188d9aa3332c19ecfb0f991a55f5ec4053e3e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0012.json": "b6b613c10b49ed3211c254874327c563289e87ef9d186debef716e7ce6c4d7bf",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0013.json": "2a1574a8c09884789c0a532e0ba10ccd14d38a736bf6a5444b805d882b9634e9",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0014.json": "bcef4b26c35c164446d67cf2e5e21465f2b0063e269c993e6b6325d58f36b217",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0015.json": "c2ee05e1eefc0271332319ad0aed55a61449fc148a5097c795aca549a152f41e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0016.json": "ab1991b1bcd17db9fa22fbda0891f329cc783b8bd1a26f0fd038bcd98af313f4",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0017.json": "43fa0e607f691c295170ad4ba6a07ff5065c668d220376597656c2081f5c4018",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0018.json": "febef43ccc3a0b9a614d3027eaff81c78be7ae392c52ced447938a79c93c334a",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0019.json": "ce7406552fb4ed00699b48d09d1fd210e57cf00e22229619dd704438e314227b",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0020.json": "42707f64ca836979dd73fc99cb007e790503bd9c7cfd5969f7fddc9ea182afd6",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0021.json": "4a72ba1438e3ec815207b9f600052c3cf34b0374c2258807c5530956b1c766e9",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0022.json": "3b9d1495fa4791af6ea5c0674f395063396d56a58e3b2ba1ca1b933df124b4b3",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0023.json": "d52b3f2afc63d082611869e672e6ce5fcc02bc550bad462b70a89689341da510",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0024.json": "623e2f6c77ca0bc1c9395fcf9393935c9cbea8c94f5b64de257ab929d7ccf0e0",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0025.json": "13353dfd7ad0a831d31b41b38c569c32923ec979e05318ce8a6c496ba6c6bb55",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0026.json": "fc381426d3bdef6379335aba3d2e11c845f63c763074392b148defb246e20851",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0027.json": "8e2eb62dbbbffaa1fc95e50d3fc7b4f0a6c6b120a6d554c95784dc05a4a2ca18",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0028.json": "34ddaefaa8224197fd929065ba12bda0f0c15dc95708c35652de92756f948749",
+    "work/s3-t3-stand/stands/t3-r1/private/native-28354d9c217845098b4f533d05541180/step-0029.json": "b21a96006a5cdfa6a8a667009401446a6da343ff58d9037125718e79a7fa4559",
+    "work/s3-t3-stand/stands/t3-r1/private/native-12c897f99a4f4371a883aa4457174d83/step-0000.json": "8c79164b94852142b68553efcb689ecc65d93000492ee80228674138863d8507",
+    "work/s3-t3-stand/stands/t3-r1/private/native-12c897f99a4f4371a883aa4457174d83/step-0001.json": "7c9b6264b49a50845cfa78f9df0c43c28fdf89b4327ca73c05f470177a998288",
+    "work/s3-t3-stand/stands/t3-r1/private/native-12c897f99a4f4371a883aa4457174d83/step-0002.json": "b2fea6676bf323af38a451a7f9a7c1746fb5646147dbe53d399cf138a7fc4ca3",
+    "work/s3-t3-stand/stands/t3-r1/private/native-12c897f99a4f4371a883aa4457174d83/step-0003.json": "0e74044cf5fbb6e7dc457e556a09a2b5720a1f7ff7b122b47cd66e176192674d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-12c897f99a4f4371a883aa4457174d83/step-0004.json": "231f4709bae8b8c4a225093ee95594554a340f95184bbdb0c9f6ac41c2b3836f",
+    "work/s3-t3-stand/stands/t3-r1/private/native-12c897f99a4f4371a883aa4457174d83/step-0005.json": "5c9810136bcf7a5649c073b53b2bf0922b77664ef8bb32c640c1a14e428f323d",
+    "work/s3-t3-finalcases/manifest-a1-addressed.json": "154a25592c6fedf78ec20c6031dc9111e03fd04a657558bdc6c93fc6c40b45fd",
+    "work/s3-t3-finalcases/finalcases-a1-addressed.py": "13f67676fcb0748e8587180a423f9e4933523f6ec4d69f97a397490a8a05308f",
+    "work/s3-t3-finalcases/typed-staged/readback-final-composite.py": "41f6eec5f29c7990a33acf48a432c9f63889a5a7bb0d4f3dbc46e4a8084be8a6",
+    "work/s3-t3-finalcases/typed-staged/composite-wrapper-manifest.json": "a27d09b73d85b150e4c05a55909463db5753ecb6c5990a91b2dfb76c84dd1eac",
+    "work/s3-t3-finalcases/typed-staged/README-composite.md": "b2244073fa35ade8308e34eca3d9b5ee82279f600002b8ac19f3aef31dd81ecb",
+    "work/s3-t3-finalcases/typed-staged/runs/after-composite-bd259afa1d6744598bc789bf28731bde/helper-output.json": "9d65524169b0410078a8e9f6f4bbdd6d9689080de02950874b2e8c72e0e13dfb",
+    "work/s3-t3-finalcases/typed-staged/runs/after-composite-bd259afa1d6744598bc789bf28731bde/typed-after-observed.json": "d20b35ac3b24d317ae9cc226e318f9a9f409653aff36a16cc29baa7b5351f2b3",
+    "work/s3-t3-finalcases/typed-staged/runs/after-composite-bd259afa1d6744598bc789bf28731bde/input.json": "540aa6f7841f25cdbc816eda9e37368d7d6d6acbbc78cfc74acb16f4489829c4",
+    "work/s3-t3-finalcases/typed-staged/runs/after-composite-bd259afa1d6744598bc789bf28731bde/failure.json": "e1d8510742c83ee8ead5206fff8ac270502870f216ecf4b399864daaa5ae68fb",
+    "work/s3-t3-finalcases/runs/native-18cdd06187ce42fc8a70691e49056acc/summary.json": "96541bd61195f7c7c608a43a1d6cd1a197449131d11dd1012a595599b856c546",
+    "work/s3-t3-finalcases/runs/native-18cdd06187ce42fc8a70691e49056acc/private-steps.json": "5744dca4a8bea60d1d9506c55593db1fcc171da096e93a34263663bca76be269",
+    "work/s3-t3-finalcases/runs/native-18cdd06187ce42fc8a70691e49056acc/server-race-trace.json": "d18c52292085cc8c71d5ab39eab18c6a2e510a2621820e708959715ee7153e97",
+    "work/s3-t3-finalcases/runs/native-18cdd06187ce42fc8a70691e49056acc/server-buy-replay-trace.json": "d93d7acb8ca160a63e4f5796d62d0837946fc2ff9b32abd66d846188b640f2b1",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0000.json": "7309822377fedbc353d4f8b0f405c653521a604314a47535bfd423920d80a61e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0001.json": "4d020d6f9d8eb6b7ced821c89f986be7039f2c5e49ca00e847f4a84472ee2a64",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0002.json": "86f7ea943e36e86aa726bddd10bab46f8bb78aa85738234f0a88ac7e61d8dd46",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0003.json": "d4191e59b5b4443c9a95678915145b1065f02923cf37d1a83495d25ad46aba9d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0004.json": "8d91ed51fddbf85b5b0d9790e67fe159a741f88a37bec82a73451b3c10ee9735",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0005.json": "3b379a14e2f2d4666d02957c87a9a93e448663ddccedde83554f51261395135d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0006.json": "c2bf6a16456b87c8b2943a35fd6d6fdfc947567f585accff1a80e818dea412b7",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0007.json": "48b2146bc8668234304667afcb1bcf0ccc9831e73b7649c84bf794638f0b5cb7",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0008.json": "3dd2572a66ebaf469f2f5c59d885385e5cbb4c79fe2c08ab7fcdfc1c74100fe0",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0009.json": "febde29f99226286911a6ce5c5c5b41349321c5550984fcae8d05b7fdca0ad7e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0000.json": "caac2fe0ec3d6edf34ef3d01f9afb2ee281309995bba775e9cb152281ea257f3",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0001.json": "5f92bd8652ebb7c95d22fa593b2e95effbdfc87ee9fe981ca9e229e31f363e33",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0002.json": "ed327398e90d539d292dfd2455c6c60f93b5af66277704246106739b45a6a4da",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0003.json": "3faa4207b7dc388fdebff634be97c29ca6bbaaf56bcc042a9302558916987d60",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0004.json": "7e05b0609917ae175dc63843618ba589b2a15b06179be6ad5e53c7f57ae5e801",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0005.json": "a2efadd86919de684711a93b45c67965f81c2611012d015fc5e9dd07d0d34afb",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0006.json": "eca9f530920bb62b6ea78a36518f40089594908082503c91cceb74468086f177",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0007.json": "74d6d22aecc9f2f4d13652801231682831655caa0d31b3c46d9f9b9f9152c2df",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0008.json": "f2dbd58e248debd1f6779047eaf140b4690c5dcbb3172a048204313b43c665b8",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0009.json": "e9cac809264eb7b61cc14a064bc814d716b5f5104b1a4976473f4fc848f16727",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0010.json": "0939f4760f4d040d7ea578cdf2ee9eafacd7d6ae0d7651e933b32cb95d89b2da",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0011.json": "60e39cb260e375045bc97993f3c090c3cc3a2255ef326edde8e945b2700e8a94",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0012.json": "4e3bc0df83911c0001888971f586299404031053eeb6872d7e77dbe646decdff",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0013.json": "7645aecbe8b3da4870b4fd8d0b7e1502909bf6fc7c9a4f4e7f449f68fd6c2309",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0014.json": "f8fe0ca6d511491367c6b1f695c66b169a159ac7f7c4ce42cd81999763c2d284",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0015.json": "0c641d3c4a6ba3c8ec0154c446fb1c1555a4d5085d48335845167fcf42fdd11f",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0016.json": "69e12577d24d43e70cee8cf3893d362b3a4d2d440d5faaa9929fbe98d333f154",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0017.json": "34d0e038296d99500904848e60d37fc075edfac9af46b8c46843954751e938bd",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0018.json": "f771e4377382ff3af481106b562a25fda893b9388bad5c9e427be611f532fe6f",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0019.json": "3db48dd22aa1ab31385e9c1e31341462329b990cf92a1325a2715c80fbcd1594",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0020.json": "0654d9b0c3e2bb9dbea1f1b55cdb8aa89cfcecc9aa443a639b2d664d48a8b4ff",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0021.json": "6d9f6ded35f49c0d37575facfe238dc66431321e8871eb13aa2be35dd6ecfc41",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0022.json": "4dd1933481faa39394823e232fc9c8a933e9eda23094b4d4f9b2518fc8130930",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0023.json": "40cbe29d6506984ccdb06eb0daca4b90fdcdf513ab3351599165314f3772c73d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0024.json": "bd6e8270bd3c8c2f9056925a735ade76919623cafd09b5f7c38058ed6aaf82d3",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0025.json": "962cfb12185f5899c053224dfd35a2bffe104c7a89b32656a01214d43daf1537",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0010.json": "1896aa6288c5124e03e2b433be088846729ae22fdbd0e1cde4f0e7f69651930b",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0000.json": "5070f8f3543ea3cc360c35d2b70a3e19d4b4f588cf602c017db5b299110236c0",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0001.json": "5ba164c898c9e1e850a3d4cc586fedae5ce4dfd01d364118f08c59c3b761abb2",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0002.json": "39d910894df2a9ea81d6f8ed0d93f69c4187ecdb6a29aeeb42360e66a0b888de",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0003.json": "188f5b37782c2ae95651a7dea20bd46de4d86f7b3782ea3d335509378bf97494",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0004.json": "693c325067a6a688cd39b114cb352d93754eeb6db8c35a49fd91fe3f8c63b999",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0005.json": "280fa7e04d48d558ca0ef9203e5ba88586f9b87dda1ea1c29a7dd7e57abf8929",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0006.json": "c092ab9602a1cab56f3411c339f97fdd73cccc2ad1e5ecd10a0af9afc411e4ae",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0007.json": "760132bbbee7d097ab9ccf77db03f4653bc04aa895353da47ff6cbd9c2c29b05",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0008.json": "f30aa69867f799f59cfb33d0d102da6572700f747a3b523b3fb425efe34250b0",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0009.json": "c5637924f7175f97e40efbc0da1e78cee760abaaddaa67229807362f5895446e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0010.json": "3f6c8389d29a56c019c8bca6d345471d8cc3e1613e02e335458d886de623bfef",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0011.json": "a173a92c9421fe4c4bdc6f730ed354770542dd457656fa4cc841f1d8e812387f",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0012.json": "7811cb2ee4cdaeeacc853c801b19804d6e41628dc7d0786d1f6f3aee7e8f950f",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0013.json": "cca0b96dd49c95dab8cd1ab1a812077ca985ff4eadadc692c907d74bb5c7ed86",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0014.json": "1ed44818c518793808e7f59080b9452911f52b0d6099a65c2e3f4c7a1029451e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0015.json": "7cc8ad864bacffda0c812d39d6d3872b8b6d333c07be8ea05105b87005846d94",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0016.json": "e90374e3740439e8f064791ab925b71aaa85014a80d1dcb8bb36acbbcc3a41c8",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0017.json": "d5c33a536c14c9adb409d0cb41303cbd7c8b2d9d6be342280f732a83a4f56f79",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0018.json": "c91da1b2acbce41005a7489ee551cae985a07985d1b03dd868b3bcba6b4366f3",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0019.json": "18006c41ca9fd61c7626a2df47f2a81ea82ff133c30244fffc47f8cf616f6945",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0020.json": "afb4712a612e176c0d86a976e80eb316137460d1dd1357ee1ee66179be4d9386",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0021.json": "787faf49886f5d1d41a34ef71e322a010f3e95ccc353054238fb8e41270edc80",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0022.json": "413a2843e3cf59a83f111fdd0e08261b366ab6d98386997897b8345876bbf0e3",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0023.json": "f825e5b4a6fcb853a28944321cc2c8488c3f4485159e6848d731b7c7e6a1809a",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0024.json": "144641146c2a0ba9ab6a74e86af509461707c34de2a690d375516a1ffa4c5a7e",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0025.json": "50fa96819d63f46c4121941579f4e28ed5328b42a1cfdae0ea5a1dedd7ffcdb8",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0011.json": "0e4df97a1fd42b16f46e715b6813225bbf5b1d75d3c3123d7fa082c6acf65b8d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0012.json": "19ba12cb1db591e13c62a72957dca16e3fed556f1d1c983d229a12cfe7b70ca4",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0026.json": "a31ea550ea2d91f40e14d11f56ddd45d382acccd816926653f4ea7d65b9b8f8d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0026.json": "95b4b821403b3b17b981de5976adade96d0d91df72cd8e06a5597f6ecf0a5c5d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0027.json": "c0b0bceabe4f70f813f9b01d4b2236229ea049a1607a36bb4bc40e7488cb2f79",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0027.json": "c5fa14b4d445713a747d6291a21553d6c29b8b54b9a473c62c13f48927dca265",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0013.json": "b4dd15861cd045dac2e9e0688b73c90c7fa0675e8e568a09676fae0801d687da",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0028.json": "0ed513304520e14c97bb1cca7ede917688969fce60e60eefe8903b4ecb8f1270",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0028.json": "e088fa4a5642a9391c33ff69a86a7731309d8498971c76029ddd5dd4b3e33bdf",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0029.json": "05ab5029c2abfc813228ef08242a7dd48be9ec75f45205c870b0f9639b74736d",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0029.json": "e3435a326de9745f5c996dc74ea32a7c9c88e73b8cd97ef07f28d13ffb1c8820",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0030.json": "6de896c9c5df8ee782bda5577717803a78bcf6d4ba5f07d2464d190a07234236",
+    "work/s3-t3-stand/stands/t3-r1/private/native-cb8c2a7b7bcf4e3aa7c4a1d2a5a206a2/step-0031.json": "e76cace4459041440e4fd9922622fe26bffe7e3a3776d41612fdeadd082a2006",
+    "work/s3-t3-stand/stands/t3-r1/private/native-d4b934a3b10348a8aa03d1822f9b3588/step-0014.json": "400667b8373cf89ae1a8b201d6b27969d30b84b03ef0122ac8fba650e584cb93",
+    "work/s3-t3-stand/stands/t3-r1/private/native-205a3760162a43cdb315e8bc99ce75e1/step-0030.json": "279837653e3262261db8ccce6e88bd52149aac8a5390a9636420fb6c79af403f"
+  },
+  "fixed_roles": {
+    "before": {
+      "path": "work/s3-t3-finalcases/typed-staged/runs/before-4667db4c2b9a4d708973eea622a64e8b/capture.json",
+      "sha256": "aee25371b46ca7b3f34b2f7e100c7ad2b4c6205c2dcc087f8670df2de80fd12d"
+    },
+    "dissolve_native": {
+      "path": "work/s3-t3-finalcases/runs/native-91ca2a29d1304717a4af345abf7446eb/summary.json",
+      "sha256": "fad5e5aa17e3cf3b40e6e34d8a3ac19f2406324e733c352604ca6afe976b174e"
+    },
+    "server_build_artifact": {
+      "path": "work/s3-t3-integration/candidate-25-server13/BUILD_HASHES.json",
+      "sha256": "bc6047b5b066fee49a9a8bf8ec80bf5bd71ed814f99aa889b7532982308dc784"
+    },
+    "pre_race_native": {
+      "path": "work/s3-t3-finalcases/runs/native-9679e4cb363d41b98f69c7eafcbae31c/summary.json",
+      "sha256": "c1fd5424432cd802cf943a96b2613db3cdec238a735552e21940e09edec94877"
+    }
+  },
+  "runtime_sha256": "14de29fb2f56350aabe794388b08a9df2d1607859d7852a0011dd8aa22c279f4",
+  "linux13_bootstrap_sha256": "5c86f2fd8126291ff10bd8efe108de1647578cc2a833996100f75a12e807a1a7",
+  "partial_seller_labels": [
+    "boot",
+    "arrival-continue",
+    "arrival-avatar-ready-2",
+    "close-initial-menu",
+    "initial-view-4",
+    "surface-anchor"
+  ],
+  "a1_linked_d1_contract": {
+    "summary": "work/s3-t3-finalcases/runs/native-91ca2a29d1304717a4af345abf7446eb/summary.json",
+    "sha256": "fad5e5aa17e3cf3b40e6e34d8a3ac19f2406324e733c352604ca6afe976b174e",
+    "overall_original_status": "FAILED",
+    "failure": "UNREVIEWED_ARRIVAL_ANCHOR",
+    "dissolve_native": "passed",
+    "native_leases_clean": [
+      1,
+      10
+    ],
+    "seller_business_started": false,
+    "seller_readonly_labels": [
+      "boot",
+      "arrival-continue",
+      "arrival-avatar-ready-2",
+      "close-initial-menu",
+      "initial-view-4",
+      "surface-anchor"
+    ],
+    "buyers_previously_booted": false,
+    "root_reported_trace_sequence_before_race": 0,
+    "combined_uninterrupted_native_pass": false
+  },
+  "input_contract": {
+    "native": "Actual A1-only summary, explicit path/SHA; no dissolve field synthesized",
+    "dissolve_native": "Authentic D1 whole FAILED partial; native dissolve passed only",
+    "native_steps": "Selected actor1 D1 + actor10/11/12 A1, dictionary metadata/sample/SHA",
+    "pre_race_boot_steps": "All42 extra authentic steps (D1seller6 + prelist10/11 all36); keys summary-directory:ordinal:label; values metadata/sample/SHA",
+    "operations": "Original UUID5 plus real actor1 Enter/Exit and already-executed actor10 list-quote; no new mutation or replacement op",
+    "elapsed_bounds": "D1 for1; D1+prelist+A1 for10; prelist+A1 for11; A1 for12, C# verifies",
+    "continues": "Seven leases; expected1/3/2/1 for actors1/10/11/12, C# verifies",
+    "pre_race_native": "Authentic failed prelist c1fd5424 with cases empty, no auction quote/list/buy; actors10/11 clean,12 not booted"
+  },
+  "limits": {
+    "ordinary_roles": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+    ],
+    "helper_internal_seconds": 120,
+    "helper_process_seconds": 150,
+    "per_output_private_mode": "0700/0600",
+    "helper_stdout_stderr_tail_bytes_each": 65536
+  },
+  "checks": [
+    "Python AST only, no imports/CLI/helper/SQL/apps/services/compile execution",
+    "Wrapper185lines within220",
+    "All98 historical D1+prelist actualstep hashes frozen; A1 allindex/actualsteps/traces hashed and rechecked at final binding",
+    "Actual source/compiledhelper/decoder localpins plus loadeddecoderhash checks retained",
+    "Explicit root stopped-world declaration; no claimed process-state observation by this wrapper",
+    "v3 copy stage/ownmanifest filenames plus already executed list-quote UUID5; old185line wrapper/source manifest exact",
+    "Actual A1 and old failed typed capture input/observed/failure/log files SHA frozen; no SQL/readback executed",
+    "Exact reverse normalization equals frozen185line wrapper; only stage/ownmanifest filename/already-executed list-quote operation differ"
+  ],
+  "not_claimed": [
+    "One uninterrupted native run or whole originalD1 PASS",
+    "T3 globalGO",
+    "Raw native outbound envelope retention",
+    "Fresh readback before actual A1 completion and root stop",
+    "Whole original prelist PASS"
+  ],
+  "active_writes": false,
+  "executed": false,
+  "readme_sha256": "7f54277f42e315860618804fd6e17be8e7f477b8328eccf2c10bb8cdf8341804",
+  "prelist_index_labels": [
+    [
+      10,
+      "boot"
+    ],
+    [
+      10,
+      "arrival-continue"
+    ],
+    [
+      10,
+      "arrival-avatar-ready-2"
+    ],
+    [
+      10,
+      "close-initial-menu"
+    ],
+    [
+      10,
+      "initial-view-4"
+    ],
+    [
+      10,
+      "surface-anchor"
+    ],
+    [
+      10,
+      "inside-real-door-waypoint-0-close"
+    ],
+    [
+      10,
+      "inside-real-door-waypoint-0"
+    ],
+    [
+      10,
+      "inside-real-door-waypoint-1-close"
+    ],
+    [
+      10,
+      "inside-real-door-waypoint-1"
+    ],
+    [
+      10,
+      "inside-real-door-waypoint-2-close"
+    ],
+    [
+      10,
+      "inside-real-door-waypoint-2"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-0-close"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-0"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-1-close"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-1"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-2-close"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-2"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-3-close"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-3"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-4-close"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-4"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-5-close"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-5"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-6-close"
+    ],
+    [
+      10,
+      "auction-known-front-waypoint-6"
+    ],
+    [
+      10,
+      "distinct-stance-close"
+    ],
+    [
+      10,
+      "distinct-stance"
+    ],
+    [
+      10,
+      "stance-actual"
+    ],
+    [
+      10,
+      "distinct-body-readback"
+    ],
+    [
+      11,
+      "boot"
+    ],
+    [
+      11,
+      "arrival-continue"
+    ],
+    [
+      11,
+      "arrival-avatar-ready-2"
+    ],
+    [
+      11,
+      "close-initial-menu"
+    ],
+    [
+      11,
+      "initial-view-4"
+    ],
+    [
+      11,
+      "surface-anchor"
+    ]
+  ],
+  "a1_pre_race_contract": {
+    "summary": "work/s3-t3-finalcases/runs/native-9679e4cb363d41b98f69c7eafcbae31c/summary.json",
+    "sha256": "c1fd5424432cd802cf943a96b2613db3cdec238a735552e21940e09edec94877",
+    "original_status": "FAILED",
+    "failure": "UNREVIEWED_ARRIVAL_ANCHOR",
+    "elapsed_seconds": 26.735,
+    "leases_clean": [
+      10,
+      11
+    ],
+    "business_started": false,
+    "steps": 36,
+    "seller_steps": 30,
+    "buyer11_readonly_boot_steps": 6,
+    "buyer12_booted": false,
+    "root_reported_current_trace_sequence": 0
+  },
+  "after_manifest_binding": "Required explicit --after-manifest-sha256, fixed after-v3 path, source/decoder/copied/actually-loaded pins; pre/post SHA and binding; no own constant or auto-rebind",
+  "freeze": "No further writes to wrapper/manifest/README after handoff without addressed review finding",
+  "revision": {
+    "kind": "AFTER_V3_WRAPPER_STAGE_COPY",
+    "original_wrapper_sha256": "41f6eec5f29c7990a33acf48a432c9f63889a5a7bb0d4f3dbc46e4a8084be8a6",
+    "original_manifest_sha256": "a27d09b73d85b150e4c05a55909463db5753ecb6c5990a91b2dfb76c84dd1eac",
+    "changes": [
+      "Fixed after stage after-v2 -> after-v3",
+      "Own manifest filename -> composite-wrapper-manifest-v3.json",
+      "Add already executed stable operations[10:list-quote], requested by C# owner; native_steps list-quote unchanged"
+    ],
+    "original_files_modified": false,
+    "old_failed_after_preserved": true,
+    "quote_operation": {
+      "uuid5": "b0d02aed-e8ef-523f-854e-f2e8d455c66e",
+      "metadata_operation_exact": true,
+      "authentic_response_operation_exact": true,
+      "step_sha256": "0e4df97a1fd42b16f46e715b6813225bbf5b1d75d3c3123d7fa082c6acf65b8d"
+    }
+  },
+  "actual_a1": {
+    "path": "work/s3-t3-finalcases/runs/native-18cdd06187ce42fc8a70691e49056acc/summary.json",
+    "sha256": "96541bd61195f7c7c608a43a1d6cd1a197449131d11dd1012a595599b856c546",
+    "status": "NATIVE_A1_ONLY_TYPED_PENDING",
+    "no_new_game_actions": true
+  }
+}

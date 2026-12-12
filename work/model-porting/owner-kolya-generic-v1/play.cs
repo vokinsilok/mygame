@@ -1,0 +1,1 @@
+if(UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty)throw new System.Exception("GENERIC_DIRTY_BEFORE_PLAY");UnityEditor.EditorApplication.isPlaying=true;return true;

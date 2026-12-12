@@ -1,0 +1,36 @@
+{
+  "kind": "CONTROLLER_HASHLIB_IMPORT_EXACT_REBIND_STAGED",
+  "status": "SOURCE_READY_NOT_EXECUTED",
+  "reason": "Reviewed one-import run-isolated NameError fix; Unity/C# and build source unchanged",
+  "controller": {
+    "path": "/Users/vokinsilok/DevGame/tools/s3/run-isolated.py",
+    "before_sha256": "6ee6ccdb29e9029697348b95a4ed7af9f922226b261a21a03ac5159575069735",
+    "after_sha256": "e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b"
+  },
+  "frozen_originals": {
+    "work/s3-t3-metrics-prep/dockerstats-observer.py": "d6ac0fc8cab1811f6ba3ebd0d9113a1cbdebbe436cf50b31868e733805108e0f",
+    "work/s3-t3-metrics-prep/manifest.json": "eacbfcd66ba8a58dab5a73cca86b27fbac1a9e121b79e193e75306c4cbcf0c1c",
+    "work/s3-t3-launcher/prep-25/manifest-after-reviewed-trace.json": "6d9edbba71b745d3eb31ee09afd331fbda7b47ec51247f5931df0924d69d73de"
+  },
+  "new_files": {
+    "work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py": "cf919d8bb604c21f2d0af94467c558e3cb8d662c57e4f5036b87f26c8c4a6ba1",
+    "work/s3-t3-launcher/prep-25/manifest-after-controller-importfix.json": "1ed2fdc9858194d1381f6f409e845d9cb59eb246305a991f7eaf46341f65fc63",
+    "work/s3-t3-metrics-prep/README-controllerfix.md": "6bcb9510b0bb074fa1e5109be370347f00f5e862dd51619aab5e3e61564c3ad7",
+    "work/s3-t3-launcher/prep-25/README-gui-post-package-controllerfix.md": "d15ba7239e7a92c568da64a3642e0d97bd0f6492df13511755484f118db96c53"
+  },
+  "checks": [
+    "Observer AST only, unchanged179 lines",
+    "Exactly one SHA literal replaced in observer; reverse replace byte-exact",
+    "Exactly one absolute controller pin replaced in launcher manifest; all other JSON fields and bytes exact",
+    "Current controller public SHA matches new pin",
+    "GUI post-package README41lines; embedded readonly Python AST only; guard not executed"
+  ],
+  "not_executed": [
+    "Observer CLI/Docker",
+    "SQL/apps/services/native",
+    "Publisher/signing/private-key/credentials",
+    "GUI install/admission"
+  ],
+  "originals_modified": false,
+  "thresholds_changed": false
+}

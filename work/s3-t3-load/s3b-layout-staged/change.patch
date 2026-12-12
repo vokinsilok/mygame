@@ -1,0 +1,22 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs
+@@ -84,7 +84,7 @@
+             if(EditorApplication.isPlayingOrWillChangePlaymode||Path.GetFullPath(Application.dataPath)!=Project+"/Assets")
+                 throw new InvalidOperationException("S3_NAV_EXACT_EDITOR_PROJECT_REQUIRED");
+             for(int i=0;i<SceneManager.sceneCount;i++)if(SceneManager.GetSceneAt(i).isDirty)throw new InvalidOperationException("S3_NAV_DIRTY_SCENE");
+-            string output=Path.Combine(Repository,"work/s3-t3-load/load-sites-meshy-r1.json");
++            string output=Path.Combine(Repository,"work/s3-t3-load/load-sites-s3b-r1.json");
+             if(File.Exists(output)||Directory.Exists(output))throw new IOException("S3_NAV_OUTPUT_EXISTS");
+             var before=Hashes();var passed=new List<object>();var failed=new List<object>();
+             try
+--- a/tools/s3/isolated-world.py
++++ b/tools/s3/isolated-world.py
+@@ -288,7 +288,7 @@
+     if expected_sha256 is not None and sha256 != expected_sha256:
+         raise RuntimeError('S3_QA_LOAD_SITES_SHA')
+     report = json.loads(raw)
+-    scene = 'Assets/DevGame/S3/Scenes/S3_Meshy.unity'
++    scene = 'Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity'
+     scenes = ('Assets/DevGame/S2/Scenes/ZastavaSurvival.unity', 'Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity',
+               'Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity', scene)
+     current = {name: hashlib.sha256((ROOT / 'apps/unity/DevGame' / name).read_bytes()).hexdigest() for name in scenes}

@@ -1,0 +1,8 @@
+{"purpose":"devgame-s3-qa-v1","route_id":"s4_v76_found_market_a","steps":[
+  {"kind":"arrival","id":"continue","choice":0,"timeout":30},
+  {"kind":"request","id":"owner_barrier","action":"view","args":{},"timeout":30},
+  {"kind":"menu","id":"close","menu":"close","timeout":5},
+  {"kind":"request","id":"found_market","action":"vehicle-market","args":{},"timeout":30,"expect":{"response.type":"vehicle-market","response.detail.contract":"VAC1","response.detail.found.count":9,"response.detail.found.contentRevision":"original-002"}},
+  {"kind":"snapshot","id":"baseline","timeout":10},
+  {"kind":"capture","id":"market_frame","timeout":15}
+]}

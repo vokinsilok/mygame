@@ -1,0 +1,66 @@
+{
+  "state": "STAGED_ONLY",
+  "run": "t3-calendar-r1",
+  "initial_profile": "calendar-offline-v1",
+  "protocol": 204,
+  "character_format": 6,
+  "corpse_format": 3,
+  "new_run_created": false,
+  "runtime_pass": false,
+  "csharp_compiled": false,
+  "artifacts": [
+    {
+      "path": "tests/s3/ScenarioFixture/CalendarFixture.cs",
+      "status": "new",
+      "after_sha256": "a9be0b6587a8126d51566eb90877cb4d9fb4f8cebd5dc089ca50b787fcc975ab",
+      "before_sha256": null
+    },
+    {
+      "path": "tests/s3/ScenarioFixture/Program.cs",
+      "status": "changed",
+      "after_sha256": "e17f0ef12a7986c57284157ed53929a5a545582efc60cc0a11a95a581bcc590e",
+      "before_sha256": "1f8d49bfe06bee1d5a6bf2b2342e797f147519e16c0259bd3712d7070d0bcd11"
+    },
+    {
+      "path": "tools/s3/calendar-materialize.py",
+      "status": "new",
+      "after_sha256": "0f9401b2590f848fd50c6f57930f05151ad21614cf3e00d3bb9cdf150493735a",
+      "before_sha256": null
+    },
+    {
+      "path": "tools/s3/calendar-native.py",
+      "status": "new",
+      "after_sha256": "6eb2a8ce5beb08fdbb26fe509b51ee2dcfb21bc82540a6ff9cc26f5dbfc20a83",
+      "before_sha256": null
+    },
+    {
+      "path": "tools/s3/isolated-world.py",
+      "status": "changed",
+      "after_sha256": "406c4d50f8e67d8313424abd1575db03618442e228f97b3b552863130fddb078",
+      "before_sha256": "78b3ef0dddd1bdb006a07f51141ba2f5d6989147a7175fa81dee50cc7cbdfb1c"
+    },
+    {
+      "path": "tools/s3/run-isolated.py",
+      "status": "changed",
+      "after_sha256": "1cc3a8eadd97f3d51a233357e219d75dbb02970279bed31030c9f9ffc21ef152",
+      "before_sha256": "8f35d91b96edc558718ccce6b04bd8e64118e87b53668f581b4d2966289a8cb8"
+    }
+  ],
+  "dependencies_sha256": {
+    "tests/s3/ScenarioFixture/ScenarioFixture.csproj": "8ff3a3cd88cfb2b9f921930bbe1bac027e517cdb9846626bdeeb5c4d02de14bc",
+    "tools/s3/gameplay-probe.py": "ab3f82f88cbc078f19ded3e783fc67d8fc0795cb2728f9e7ffca60dc837f76c3",
+    "tools/s3/economic-route.py": "6fd301e810a770527f4e1e9372e84765f7ae2b20c47b071ed1d88a685a469dbf",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Auction.cs": "ba1be07f3a0f5d553f992c0b387ade032164787d0c1005e9bc37edda2e19d7c0",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "322a6d37ae1201bf905c7f05e90bb47cd3d0011ee5f6a6e3e0fdbbe421100153",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs": "b085c7fd3b865d65865a83cdf33973bbf4f99d72946007bf4263c251d1c417b2",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs": "27dbc002d288372e32f7987c442163b633a9ff70c46499975a65a63bb5239cbf"
+  },
+  "merge_conflicts_to_coordinate": [
+    "tools/s3/run-isolated.py intersects work/s3-t3-economy/fault-probe-staged"
+  ],
+  "patch_sha256": "94ea5ed33be9593f90f1d3a53d0c017ea77b2076881e3721d720c9375b6cea68"
+}

@@ -1,0 +1,186 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v88_nlr_b_r1",
+  "capture_warning_first_repaint": true,
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "walk1",
+      "kind": "move",
+      "x": 275.0325916666667,
+      "z": 79.16577000000001,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk2",
+      "kind": "move",
+      "x": 300.02607333333333,
+      "z": 58.332616,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk3",
+      "kind": "move",
+      "x": 325.01955499999997,
+      "z": 37.499462,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk4",
+      "kind": "move",
+      "x": 350.01303666666666,
+      "z": 16.666308,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk5",
+      "kind": "move",
+      "x": 375.00651833333336,
+      "z": -4.166846000000007,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk6",
+      "kind": "move",
+      "x": 400.0,
+      "z": -25.0,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "stationary",
+      "kind": "snapshot",
+      "timeout": 8,
+      "expect": {
+        "life": 0,
+        "money": 94800
+      }
+    },
+    {
+      "id": "ordinaryDeath",
+      "kind": "snapshot",
+      "timeout": 8,
+      "wait_signal": {
+        "name": "shot-done",
+        "seconds": 300
+      },
+      "expect": {
+        "life": 2,
+        "money": 90060
+      }
+    },
+    {
+      "id": "deathView",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "respawnCamp",
+      "kind": "request",
+      "action": "spawn-select",
+      "args": {
+        "point": "camp",
+        "kit": "base"
+      },
+      "delay_after": {
+        "step": "ordinaryDeath",
+        "seconds": 181
+      },
+      "retry_busy": true,
+      "timeout": 30
+    },
+    {
+      "id": "newBodySettle",
+      "kind": "wait",
+      "seconds": 3,
+      "timeout": 6
+    },
+    {
+      "id": "newBody",
+      "kind": "snapshot",
+      "timeout": 8,
+      "expect": {
+        "life": 0,
+        "money": 90060
+      }
+    },
+    {
+      "id": "ownerMap",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "outside1",
+      "kind": "move",
+      "x": 35,
+      "z": -25,
+      "tolerance": 0.3,
+      "timeout": 20
+    },
+    {
+      "id": "outside2",
+      "kind": "move",
+      "x": 70,
+      "z": -25,
+      "tolerance": 0.3,
+      "timeout": 20
+    },
+    {
+      "id": "outsideBoundary",
+      "kind": "move",
+      "x": 94,
+      "z": -25,
+      "tolerance": 0.15,
+      "timeout": 15
+    },
+    {
+      "id": "beforeNlr",
+      "kind": "snapshot",
+      "timeout": 8,
+      "expect": {
+        "life": 0,
+        "money": 90060
+      }
+    },
+    {
+      "id": "enterOwnNlr",
+      "kind": "move",
+      "x": 103,
+      "z": -25,
+      "tolerance": 0.15,
+      "timeout": 10
+    },
+    {
+      "id": "warningState",
+      "kind": "snapshot",
+      "timeout": 8,
+      "expect": {
+        "life": 0,
+        "money": 90060
+      }
+    },
+    {
+      "id": "warningView",
+      "kind": "capture",
+      "timeout": 8
+    }
+  ]
+}

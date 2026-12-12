@@ -1,0 +1,45 @@
+[
+  {
+    "old": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py",
+    "old_sha256": "d1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f",
+    "new": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py",
+    "new_sha256": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b",
+    "literal_replacements": [
+      {
+        "before": "                current = await self.http('sessions/current')\n                self.metrics['lease_cleanup_confirmed'] = not current or current.get('state') == 'stopped'",
+        "after": "                # Revocation is asynchronous: confirm only this lease, with bounded reads.\n                deadline = time.monotonic() + 5\n                self.metrics['lease_cleanup_checks'] = 0\n                while time.monotonic() < deadline and self.metrics['lease_cleanup_checks'] < 5:\n                    remaining = deadline - time.monotonic()\n                    current = await asyncio.wait_for(self.http('sessions/current'), remaining)\n                    self.metrics['lease_cleanup_checks'] += 1\n                    if current is None:\n                        self.metrics['lease_cleanup_confirmed'] = True\n                        break\n                    if any(current.get(key) != self.lease[key]\n                           for key in ('account_id', 'server_id', 'session_id', 'generation')):\n                        self.metrics['lease_cleanup_identity_mismatch'] = True\n                        break\n                    if current.get('state') == 'stopped':\n                        self.metrics['lease_cleanup_confirmed'] = True\n                        break\n                    remaining = deadline - time.monotonic()\n                    if remaining > 0:\n                        await asyncio.sleep(min(1, remaining))\n                if not self.metrics['lease_cleanup_confirmed']:\n                    self.metrics['lease_cleanup_unconfirmed'] = True"
+      }
+    ],
+    "inverse_byte_exact": true
+  },
+  {
+    "old": "/Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/load-clients-world-view-busy-v11.py",
+    "old_sha256": "52a5f898fbd6c4ff05c64d2a3d736c7a88596062f5b6ddc5777f5b07b1f03846",
+    "new": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/load-clients-lease-confirmation-v12.py",
+    "new_sha256": "744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b",
+    "literal_replacements": [
+      {
+        "before": "work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py",
+        "after": "work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py"
+      },
+      {
+        "before": "TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v11-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock-exact-world-view-retry'",
+        "after": "TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v12-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock-exact-world-view-retry-lease-confirmation'"
+      }
+    ],
+    "inverse_byte_exact": true
+  },
+  {
+    "old": "/Users/vokinsilok/DevGame/work/s3-t3-load/precision-posture-staged/Root-native-bootstrap30-both-bounds.py",
+    "old_sha256": "596629a6e3d8768b769d5725b78b9404ee687963a35db992b93bcf8f18d98a5f",
+    "new": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/Root-native-bootstrap30-bounds-lease-confirmation.py",
+    "new_sha256": "f1a2c08684dadcd59e3a65d15ca432b319b63a4f20d255236546dd3d2ec6c802",
+    "literal_replacements": [
+      {
+        "before": "e=module('return0_existing_economy',ROOT/'tools/s3/economic-route.py');n=e.native",
+        "after": "e=module('return0_existing_economy',ROOT/'tools/s3/economic-route.py');n=e.native\ncleanup=module('bounded_lease_confirmation',ROOT/'work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py')\nneed(sha(ROOT/'work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py')=='9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b','PINNED_BOUNDED_LEASE_CONFIRMATION')\nn.NativeClient.stop=cleanup.NativeClient.stop"
+      }
+    ],
+    "inverse_byte_exact": true
+  }
+]

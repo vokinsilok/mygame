@@ -1,0 +1,45 @@
+--- a/mini42-r2.py
++++ b/mini42-r3.py
+@@ -17,7 +17,7 @@
+ async def run(a):
+     assert sha(DRIVER)=='744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b' and sha(SDK)=='9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b'
+     assert a.execute_owned_mini and a.binding.is_absolute() and a.binding.parent==P and sha(a.binding)==a.binding_sha256
+-    b=json.loads(a.binding.read_text());assert b['purpose']=='ROOT_TRANSPORT_IDLE_THEN_VIEW30_MINI42' and b['source_review_accepted'] is True
++    b=json.loads(a.binding.read_text());assert b['purpose']=='ROOT_TRANSPORT_IDLE_THEN_VIEW30_MINI42_STARTUP30' and b['source_review_accepted'] is True
+     for x in b['refs'].values():assert sha(Path(x['path']))==x['sha256']
+     rt=json.loads(Path(b['refs']['runtime']['path']).read_text());pre=json.loads(Path(b['refs']['preflight']['path']).read_text());base=json.loads(Path(b['refs']['baseline']['path']).read_text())
+     assert rt['run']=='t3-load-meshy-r1' and pre['runtime_sha256']==b['refs']['runtime']['sha256'] and pre['authoritative_online_before_native']==0 and base['status']=='CORE_DATA_PRESERVED_ORDINARY_MINI_NO_PARKING_CREDIT'
+@@ -28,11 +28,23 @@
+     assert b['client']==str(Path(client['path'])/client['executable']) and sha(Path(b['client']))==client['executable_sha256']
+     lock=(P.parent/'.load.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     out=P/('transport-mini-'+uuid.uuid4().hex);out.mkdir(mode=0o700)
+-    save(P/'transport-idle-view-mini42-r2.once.json',{'binding':ref(a.binding),'source':ref(Path(__file__).resolve()),'output':str(out),'no_capacity_credit':True})
++    save(P/'transport-idle-view-mini42-r3-startup30.once.json',{'binding':ref(a.binding),'source':ref(Path(__file__).resolve()),'output':str(out),'no_capacity_credit':True})
+     d=module('transport_mini_original_v12',DRIVER);n=d.native;values=n.isolated.load('t3-load-meshy-r1');assert values['run_id']==rt['run_id'] and values['server']==rt['server_id']
+     pop=n.read_private(P/'population.json');assert sha(P/'population.json')=='5df0469ebb082a39f64c68c8d31c1809fa9a175a7746d1b9181390b874f9ae5f'
+     args=SimpleNamespace(run='t3-load-meshy-r1',client=Path(b['client']),headless=True,probe_metrics_only=True,probe_command_limit=4096,probe_status_interval=5,status_interval=5,rest_profile=False)
+     namespace=uuid.uuid4();rq=d.RestQueue(30);sq=d.ServiceQueue(30);actors=[];connected=[];tasks=[];stage='setup';failure=None;stop=asyncio.Event();t0=time.monotonic();w0=time.time();samples=[];last_log=0;keepers={};locks={}
++    factory_path=R/'work/s3-t3-load/native-first-response30-staged/bind-startup30.py'
++    assert sha(factory_path)=='b758431c5175e355c6a707302405424717dde38e5c7236f2941a12e4d53f6b57'
++    policy=module('mini_existing_accepted_startup30',factory_path)
++    startup_events={};startup_flushed={};account_ordinals={row['account_id']:row['ordinal'] for row in pop['accounts']}
++    def startup_note(client,kind,**fields):
++        ordinal=account_ordinals[client.account];events=startup_events.setdefault(ordinal,[])
++        assert len(events)<2048
++        now=time.monotonic();events.append(dict(elapsed_seconds=now-t0,kind=kind,**fields))
++        if kind in {'first-valid-response','tick-failure','stop-end'} or kind.startswith('http-') or now-startup_flushed.get(ordinal,0)>=5:
++            n.write_private(out/f'startup-{ordinal:02}.json',{'ordinal':ordinal,'events':events,'packet_bodies_or_credentials_recorded':False})
++            startup_flushed[ordinal]=now
++    n.NativeClient=policy.bind(n,startup_note)
+     world_log=Path(rt['world_log']);cid=pre['live_container_id']
+     def check():
+         elapsed=time.monotonic()-t0
+@@ -124,7 +136,7 @@
+         for x,c in zip(actors,cleanup):
+             terminal=x.directory/'status.json';v=n.read_private(terminal) if terminal.exists() else {}
+             status.append({'ordinal':x.ordinal,'native_directory':str(x.directory),'commands':x.completed_commands,'owner_confirmed':bool(x.owner),'cleanup':x.client.metrics,'cleanup_exception':type(c).__name__ if isinstance(c,BaseException) else None,'terminal':{k:v.get(k) for k in ('status','sequence','ready','game_found','network_connected','player_found','avatar_ready','body_count')}})
+-        result={'purpose':'TRANSPORT_IDLE_VIEW_MINI_NOT_CAPACITY','failure':failure,'binding':ref(a.binding),'source':ref(Path(__file__).resolve()),'elapsed_seconds':time.monotonic()-t0,'stage_reached':stage,'started':len(actors),'owner_confirmed':sum(bool(x.owner) for x in actors),'normal_arrival_complete':len(connected),'actors':status,'local_neutral_wait5_per_actor_serial_control':True,'sample_count':len(samples),'packet_queue_full_lines':sum(x['packet_queue_full_lines'] for x in samples),'pipeline_minus5_lines':sum(x['pipeline_minus5_lines'] for x in samples),'no_gameplay_business_move_supply_or_forced_state':True,'capacity_50_or_T3_PASS':False}
++        result={'purpose':'TRANSPORT_IDLE_VIEW_MINI_NOT_CAPACITY','failure':failure,'binding':ref(a.binding),'source':ref(Path(__file__).resolve()),'elapsed_seconds':time.monotonic()-t0,'stage_reached':stage,'started':len(actors),'owner_confirmed':sum(bool(x.owner) for x in actors),'normal_arrival_complete':len(connected),'actors':status,'startup30_runtime12_policy':ref(factory_path),'local_neutral_wait5_per_actor_serial_control':True,'sample_count':len(samples),'packet_queue_full_lines':sum(x['packet_queue_full_lines'] for x in samples),'pipeline_minus5_lines':sum(x['pipeline_minus5_lines'] for x in samples),'no_gameplay_business_move_supply_or_forced_state':True,'capacity_50_or_T3_PASS':False}
+         save(out/'summary.json',result);print(json.dumps({'output':str(out),'failure':failure,'started':len(actors),'owners':len(connected),'summary_sha256':sha(out/'summary.json')}))
+     return 1 if failure else 0
+ def main():

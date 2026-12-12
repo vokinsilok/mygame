@@ -1,0 +1,55 @@
+{
+  "purpose": "devgame-s3-fresh-common-ready-source-checks-v1",
+  "status": "SOURCE_TEXT_CHECKED_RUNTIME_NOT_EXECUTED",
+  "review_kind": "author_source_text_inspection_only",
+  "helper": "Root-common-ready.py",
+  "helper_sha256": "e386f1ba030b39771d74987bd060e0ee7eef88ae9b0232ec80f493e31b1bb356",
+  "readme_sha256": "9314933b5da461522153dafe1735ba72dc1875a99b49e20b03c920853b2874ec",
+  "allowed_runs": ["t3-load-meshy-r1", "t3-soak-meshy-r1"],
+  "inputs": {
+    "isolation_source_sha256": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "readonly_capture_example_sha256": "9087e429e454758667b9ae908c447fb893a5a7166099d3358e4aa2ee551be2d7",
+    "candidate39_consumer_sha256": "565165b13bea8225787f47a097eafbad80c0d81d05aac1301d6da20d7738b4c7"
+  },
+  "verification": {
+    "source_and_text_only": true,
+    "helper_executed": false,
+    "project_modules_imported": false,
+    "ast_or_compile_executed": false,
+    "tests_sql_or_services_executed": false,
+    "fresh_namespaces_created": false,
+    "runtime_ready_claimed": false
+  },
+  "text_check_evidence": {
+    "full_helper_read_with_line_numbers": true,
+    "invariant_and_sql_statement_search": true,
+    "mutation_entrypoint_search": "Only Popen for fixed readonly argv and kill of that own readonly subprocess on timeout; no create/population/sql/fixture service entrypoint, mkdir/unlink/replace or mutating SQL",
+    "source_pins_rechecked_with_sha256": true,
+    "candidate39_raw_ps_argv_and_required_proof_fields_compared": true,
+    "python_syntax_not_claimed_validated": true
+  },
+  "source_review_checks": {
+    "strict_explicit_cli_and_exact_two_namespaces": true,
+    "isolation_import_only_inside_future_main_after_pin": true,
+    "fresh_namespace_and_absent_population_layout_credentials_once_before_sql": true,
+    "one_listener_own_uid_start_command_exact_raw_sha": true,
+    "authenticated_invalid400_common_ownership": true,
+    "no_owned_world_container_native_editor_known_heavy_or_udp7977": true,
+    "startup_ro_and_two_ro_rr_select_setlocal_rollback_captures": true,
+    "exact_database_role_single_marker_and_all_eight_counts_zero": true,
+    "repeat_config_clear_window_and_common_process_identity_before_proof": true,
+    "new_private600_proof_only_under_exact_existing_private": true,
+    "streamed_combined_command_output64k_process15_work57_whole60": true,
+    "stdout_path_sha_counts_or_safe_error_code_type_only": true,
+    "no_stand_database_service_seed_creation_or_sdk_changes": true
+  },
+  "known_limits": [
+    "Source/text inspection only; Python syntax/import/runtime not executed",
+    "Point-in-time readiness without a persistent cross-process lock",
+    "Separate common/world RO/RR snapshots, not a cross-database transaction",
+    "Finite known-heavy executable names; no claim about all possible background/cloud work",
+    "Any stopped QA world container also refuses readiness and is preserved",
+    "Software timeout/output bounds, not hard OS resource limits",
+    "Partial new private proof is preserved on a write failure and is not readiness"
+  ]
+}

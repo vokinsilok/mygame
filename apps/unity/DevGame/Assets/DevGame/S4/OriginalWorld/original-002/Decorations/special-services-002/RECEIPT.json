@@ -1,0 +1,136 @@
+{
+  "schema": "devgame-s4-special-services-v1",
+  "sourceManifestSha256": "0d6c21e472e377b73afc2bfd1be623890f010647b40ad2d94b9aaf474aff5f75",
+  "waterRegions": {
+    "count": 1024,
+    "wet": 43,
+    "ownership": "half-open XZ; full-height disjoint tile cells",
+    "wetCoverage": "actual world transformed water triangles",
+    "flow": "explicit zero until measured flow authoring"
+  },
+  "dockMeasurementSurvey": [
+    {
+      "tile": "surface-21-26",
+      "surfaceY": 72.4086456,
+      "trianglesChecked": 2,
+      "wetEnvelopePassed": 2,
+      "bedClearancePassed": 1,
+      "dryShoreHits": 5,
+      "minimumShoreAboveWater": -1.98646545,
+      "maximumShoreAboveWater": 2.01504517,
+      "lastMeasuredShore": {
+        "x": 3618.97046,
+        "y": 72.94056,
+        "z": 6805.637
+      },
+      "selectedDeckTop": 73.066185,
+      "selectedPileBeds": [
+        {
+          "x": 3618.54761,
+          "y": 72.6548843,
+          "z": 6803.63,
+          "height": 0.161300659
+        },
+        {
+          "x": 3606.37549,
+          "y": 70.23425,
+          "z": 6791.458,
+          "height": 2.581932
+        },
+        {
+          "x": 3616.96387,
+          "y": 72.68619,
+          "z": 6805.214,
+          "height": 0.129997253
+        },
+        {
+          "x": 3604.79175,
+          "y": 70.234,
+          "z": 6793.042,
+          "height": 2.58218384
+        }
+      ]
+    }
+  ],
+  "tiles": [
+    {
+      "tile": "surface-21-26",
+      "collisionBefore": "76a17c5503c59edfa367e6695882644fe63807728a41ffadf3830ac2b63e03b4",
+      "collisionAfter": "8f7655668ce5dfdd1087f07a9595de508dd9433ea525c2b5d36ff730842d3b31",
+      "visualBefore": "92bfb11a1d0ad08bdc26de348eb5804dd8a2adf1cb0ff4680b3d0794f5652477",
+      "visualAfter": "c87d4b47bd31b5f04bf7e6a114df32f3e34cd08a35e2afad7e7b1f39fd6a8ab9",
+      "newNavigationSources": 10
+    },
+    {
+      "tile": "surface-07-29",
+      "collisionBefore": "0f9472e1edbc0f9be32e2e95c25b9e420725203ec4f92daf15d3a19d5ee90514",
+      "collisionAfter": "8bca067bc3d2f98cc5c6c37707fc00c8aa56aba82ccc40a2d76aa61421aa95d0",
+      "visualBefore": "e09b60189a949537a1609bf350810d7b8900cd89f0de6d46f98e7cf34f99636b",
+      "visualAfter": "bf80884ce5fc36795828d208140f8bfc75404f9bdb9b5a0e97f1733671599e86",
+      "newNavigationSources": 9
+    }
+  ],
+  "services": [
+    {
+      "id": "s4-boat-dock",
+      "place": "canal",
+      "category": "Boat",
+      "station": {
+        "X": 3604.369,
+        "Y": 73.066185,
+        "Z": 6791.035,
+        "Yaw": 225.0,
+        "Pitch": 0.0,
+        "Roll": 0.0
+      },
+      "issue": {
+        "X": 3602.0,
+        "Y": 72.05865,
+        "Z": 6788.6665,
+        "Yaw": 135.0,
+        "Pitch": 0.0,
+        "Roll": 0.0
+      },
+      "shore": {
+        "x": 3621.0918,
+        "y": 73.10585,
+        "z": 6807.7583
+      },
+      "waterMesh": "Assets/DevGame/S4/OriginalWorld/original-002/Meshes/surface-21-26/water.asset",
+      "waterTriangle": 1,
+      "measuredSupport": "GlobalObjectId_V1-2-347a289de05a740c3b3d01a1c83d93da-939395725-0",
+      "clearanceAfter": true
+    },
+    {
+      "id": "s4-flight-service",
+      "place": "helipad",
+      "category": "Helicopter",
+      "station": {
+        "X": -5591.0,
+        "Y": 113.086044,
+        "Z": 8400.0,
+        "Yaw": 0.0,
+        "Pitch": 0.0,
+        "Roll": 0.0
+      },
+      "issue": {
+        "X": -5600.0,
+        "Y": 113.106041,
+        "Z": 8400.0,
+        "Yaw": 0.0,
+        "Pitch": 0.0,
+        "Roll": 0.0
+      },
+      "shore": {
+        "x": -5600.0,
+        "y": 112.788948,
+        "z": 8387.0
+      },
+      "waterMesh": null,
+      "waterTriangle": -1,
+      "measuredSupport": "GlobalObjectId_V1-2-b78a2d43e85dd47ed9d92889288b99e4-1198351829-0",
+      "clearanceAfter": true
+    }
+  ],
+  "status": "authored; navigation/access/game proof still required"
+}

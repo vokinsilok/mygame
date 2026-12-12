@@ -1,0 +1,30 @@
+--- guard-final-pins-v2.py
++++ guard-final-pins-v3.py
+@@ -13,12 +13,12 @@
+ ROOT = Path('/Users/vokinsilok/DevGame')
+ PHASES = {'t3-load-meshy-smoke1', 't3-load-meshy-r1', 't3-soak-meshy-r1'}
+ PINS = {
+-    'tools/s3/load-clients.py': '281e6a43f574f86c1858b0d34aa244953df403d71f17b140a7d5926076851592',
++    'tools/s3/load-clients.py': '3cc9907aba4d081d4b2d7b8c8126c0b663d0c95025a33ca72683ae67b095556b',
+     'tools/s3/isolated-world.py': '308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3',
+     'tools/s3/run-isolated.py': 'e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b',
+     'tools/s3/load-metrics.py': '8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271',
+     'apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs': '3f646ac56e18b23921e56a86207c4b037089cab95d0795d1455267e822af5283',
+-    'work/s3-t3-load/load-sites-s3b-r1.json': 'cbac2c1debabfa27c87c72cb8f687f463111e75f8f9766f9f8acce4b8bd59cf4',
++    'work/s3-t3-load/load-sites-s3b-r2.json': '5b753485d222e749e5b7db32b6cc5989ed3271c0a84ebc9cc355741026605017',
+     'work/s3-t3-navigation/scene-colliders-south.json': 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9',
+     'work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py': 'cf919d8bb604c21f2d0af94467c558e3cb8d662c57e4f5036b87f26c8c4a6ba1',
+ }
+@@ -60,9 +60,9 @@
+     need(all(digest(ROOT / name) == sha for name, sha in sources.items()), 'FULL_SOURCE_DRIFT')
+     cm, sm = read_ref(b['client_manifest']), read_ref(b['server_manifest'])
+     need(all(m['profile'] == 's3.0.0-dev' and m['ngo'] == 204 and m['character_format'] == 6 and m['corpse_format'] == 3 for m in (cm, sm)), 'PROFILE')
+-    need(cm['source_flat_pins_sha256'] == sm['source_flat_pins_sha256'] == b['source_manifest']['sha256'] and b['client_build_key'] in ('Mac29', 'Mac30')
+-         and b['server_build_key'] in ('LinuxARM64r14', 'LinuxARM64r15'), 'EXPLICIT_FINAL_BUILD_SELECTION')
+-    layout = json.loads((ROOT / 'work/s3-t3-load/load-sites-s3b-r1.json').read_text())
++    need(cm['source_flat_pins_sha256'] == sm['source_flat_pins_sha256'] == b['source_manifest']['sha256'] and b['client_build_key'] == 'Mac31'
++         and b['server_build_key'] == 'LinuxARM64r16', 'EXPLICIT_FINAL_BUILD_SELECTION')
++    layout = json.loads((ROOT / 'work/s3-t3-load/load-sites-s3b-r2.json').read_text())
+     scene = 'Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity'
+     names = ('Assets/DevGame/S2/Scenes/ZastavaSurvival.unity', 'Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity',
+              'Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity', scene)

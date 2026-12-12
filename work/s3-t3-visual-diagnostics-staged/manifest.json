@@ -1,0 +1,52 @@
+{
+  "purpose": "devgame-s3-public-clothing-local-visual-diagnostics-staged-v1",
+  "state": "SOURCE_READY_SAME_REVIEW_CANONICAL_BUILD_TWO_CLIENT_NATIVE_PENDING",
+  "target": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+  "before_sha256": "31845f2e0a704de14e489ba443c37013bbf8eaa3f368ceb2054306c79a68e58d",
+  "after_sha256": "c4f07090c1b8d3424520b24646c1826ce6cedb9e4a7a84143677c93403274693",
+  "input_sha256": {
+    "work/s3-t3-visual-diagnostics-staged/before/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "31845f2e0a704de14e489ba443c37013bbf8eaa3f368ceb2054306c79a68e58d",
+    "work/s3-t3-visual-diagnostics-staged/after/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "c4f07090c1b8d3424520b24646c1826ce6cedb9e4a7a84143677c93403274693",
+    "work/s3-t3-visual-diagnostics-staged/README.md": "24f42738731572d5b39dcc98a8d16786eb2dc3844aa6a164dacece1c153cf5fd",
+    "work/s3-t3-visual-diagnostics-staged/combined.patch": "224a982c5faf403aedad4a1788e269e320684d3b30ad52e48fb919f0c8684de9",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0",
+    "apps/unity/DevGame/Assets/DevGame/V01/Runtime/Presentation/RemoteCharacterPresentation.cs": "3dc5347d0f03e190efcb9bd1c0bfe36d76137b23461e99eab4d218e95d47f07e",
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3PrivateFiles.cs": "88f8bd277588228f13fe47ed893bdbba409d176c9bcae232fe772d1a4d3e7588",
+    "work/meshy-integration/s3b-routing/staged/MANIFEST.json": "e4ab35eb95126f1b0982f6f99c0a21e5ec9967e21e36ca69c6c6bbb7d2cec2d4",
+    "work/meshy-integration/s3b-routing/staged/files/packages/com.devgame.prototype/Runtime/Core/EquippedClothingVisibility.cs": "21bdd23182e6827f1e5625ec6cd97a139b20a9c71666b3b21a2a74126c4b8d55",
+    "work/meshy-integration/s3b-routing/staged/files/apps/unity/DevGame/Assets/DevGame/V01/Runtime/Presentation/RemoteCharacterPresentation.cs": "78be3a0fa57827497cc2632d9896675cb42fc7115a5a8036ec364fe3a6533585",
+    "work/s3-t3-visual-diagnostics-staged/source-checks.json": "b5d7a3a38dd7db6c5c997249d271bab70d4f3b520a2c613fcc093acbbc77232a"
+  },
+  "diff_lines": {
+    "added": 18,
+    "removed": 0
+  },
+  "checks": {
+    "new_block_removal_restores_entire_active_source_byte_exact": true,
+    "metrics_only_returns_before_new_block_no_renderer_enumeration": true,
+    "existing_medical_fire_strict_control_fullfields_writer_byte_exact": true,
+    "new_commands_RPC_NetworkVar_renderer_or_transform_writes": false,
+    "scene_wide_Renderer_search": false,
+    "remote_filter_actual_NetworkManager_spawned_client_notOwner": true,
+    "six_names_exact_to_staged_product_helper": true,
+    "camera_ancestry_excluded": true,
+    "stable_publicId_ownerId_rendererName_relativePath_sibling_order": true,
+    "max_remote_players": 2,
+    "max_renderer_records_global": 24,
+    "name_path_chars": 128,
+    "new_block_utf8_max_bytes": 12288,
+    "overrun_small_truncated_error_only_no_throw_or_lifecycle_change": true,
+    "new_general_64KiB_guard": false,
+    "existing_IPC_writer_max_bytes": 614400,
+    "compile_apps_tests_Unity_SQL_native_services_executed": false
+  },
+  "new_client_manifest_or_binary_sha256": null,
+  "raw_ACK_new_server_data_or_visual_runtime_PASS_claimed": false,
+  "active_write": false,
+  "limitations": [
+    "Renderer enabled/active is local model state, not rendered-frame or human-read proof",
+    "headless PresentationCoverage can have no visual; explicit empty error remains",
+    "more than2peers/24rendererrecords are marked truncated",
+    "product seven-file clothing/source integration and actual two-client intent+bits+visual+frames still root gates"
+  ]
+}

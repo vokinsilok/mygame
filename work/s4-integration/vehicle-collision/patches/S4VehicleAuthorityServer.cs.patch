@@ -1,0 +1,284 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
+@@ -1,6 +1,8 @@
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
++using DevGame.S2.Communication;
++using System.Globalization;
+ using DevGame.Prototype.Core;
+ using Unity.Netcode;
+ using UnityEngine;
+@@ -25,8 +27,100 @@
+             public int CommittedFuelMl=-1,CommittedFluidMl=-1;
+             public bool Frozen, ProjectionPending;
+             public Guid GrantedGeneration;
+-            public readonly List<S4VehicleCollisionSample> Collisions=new List<S4VehicleCollisionSample>();
+-        }
++            public S4MotionCause Cause=S4MotionCause.Environment;
++            public long CausePoseRevision=1,RestSince=-1;
++            public double LastActiveIntent=-1;
++            public bool LastIntentActive;
++            public readonly List<S4CollisionContact> Collisions=new List<S4CollisionContact>();
++        }
++        // Только скалярные immutable значения: ни Unity object, ни mutable session/seat/Vector3 в receipt.
++        readonly struct S4ContactPoint
++        {
++            public readonly float X,Y,Z;
++            public S4ContactPoint(Vector3 p){X=p.x;Y=p.y;Z=p.z;}
++            public Vector3 Vector()=>new Vector3(X,Y,Z);
++        }
++        enum S4MotionKind { Unknown, Environment, Player }
++        sealed class S4MotionCause
++        {
++            public static readonly S4MotionCause Unknown=new S4MotionCause(S4MotionKind.Unknown);
++            public static readonly S4MotionCause Environment=new S4MotionCause(S4MotionKind.Environment);
++            public readonly S4MotionKind Kind;
++            public readonly Guid Vehicle,Epoch,Character,Body,Session,Generation;
++            public readonly ulong Sequence,Avatar;
++            public readonly string Admission,Space;
++            public readonly long SimulationMilliseconds;
++            public readonly S4ContactPoint Position;
++            public readonly bool ProtectedAtAttack;
++            S4MotionCause(S4MotionKind kind){Kind=kind;}
++            public S4MotionCause(S4LiveVehicle live,S4VehicleDriverIdentity driver,S4VehicleControlIntent input,long at,bool protectedAtAttack,ulong avatar,Vector3 driverPosition)
++            {Kind=S4MotionKind.Player;Vehicle=live.Id;Epoch=input.RuntimeEpoch;Character=driver.CharacterId;Body=driver.BodyId;Session=driver.SessionId;
++                Generation=input.ControlGeneration;Sequence=input.Sequence;Avatar=avatar;Admission=driver.Admission;Space=S4InterestIndex.Surface;
++                SimulationMilliseconds=at;Position=new S4ContactPoint(driverPosition);ProtectedAtAttack=protectedAtAttack;}
++        }
++        sealed class S4ContactCharacter
++        {
++            public readonly Guid Character,Body,SeatVehicle,SeatBinding;
++            public readonly int SeatIndex;
++            public readonly ulong Avatar;
++            public readonly string Admission,Space;
++            public readonly S4ContactPoint Position;
++            public readonly bool ProtectedAtImpact;
++            public readonly S2BodyPart Part;
++            public S4ContactCharacter(Session session,Vector3 position,bool protect,S2BodyPart part,Guid seatVehicle,int seatIndex)
++            {Character=session.Character;Body=session.State.BodyId;Avatar=session.Player.Avatar.NetworkObjectId;Admission=S2Communication.AdmissionScope((string)session.Ticket?["session_id"],(string)session.Ticket?["generation"]);
++                Space=S4InterestIndex.Surface;Position=new S4ContactPoint(position);ProtectedAtImpact=protect;Part=part;SeatVehicle=seatVehicle;SeatIndex=seatIndex;SeatBinding=seatVehicle==Guid.Empty?Guid.Empty:session.Player.Avatar.ServerVehicleSeatBindingId;}
++        }
++        sealed class S4ContactVehicle
++        {
++            public readonly Guid Vehicle,Epoch,Hull,Owner;
++            public readonly long PoseRevision;
++            public readonly S4VehicleOwnerKind OwnerKind;
++            public readonly S4ContactPoint Position;
++            public readonly bool ProtectedAtImpact;
++            public readonly S4MotionCause InputCause,Cause;
++            public readonly bool ActiveAtImpact,DynamicAtImpact;
++            public readonly double FreeJoules,BodyJoules,OccupantJoules;
++            public readonly IReadOnlyList<S4ContactCharacter> Occupants;
++            public S4ContactVehicle(S4LiveVehicle live,S4Vehicle vehicle,Guid epoch,Guid hull,bool protect,IEnumerable<S4ContactCharacter> occupants)
++            {Vehicle=vehicle.Id;Epoch=epoch;Hull=hull;Owner=vehicle.OwnerId;OwnerKind=vehicle.OwnerKind;PoseRevision=live.PoseRevision;
++                Position=new S4ContactPoint(live.Body.position);ProtectedAtImpact=protect;InputCause=live.CausePoseRevision==live.PoseRevision?live.Cause:S4MotionCause.Unknown;
++                DynamicAtImpact=!live.Body.isKinematic;Cause=DynamicAtImpact?InputCause:S4MotionCause.Environment;
++                ActiveAtImpact=DynamicAtImpact&&live.LastIntentActive&&live.Motor.ControlGeneration==Cause.Generation&&Time.realtimeSinceStartupAsDouble-live.LastActiveIntent<=live.Motor.ControlDeadmanSeconds;
++                FreeJoules=live.Content.CollisionFreeJoules;BodyJoules=live.Content.JoulesPerBodyHp;OccupantJoules=live.Content.JoulesPerOccupantHp;
++                Occupants=Array.AsReadOnly(occupants.ToArray());}
++            public S4ContactVehicle(S4ContactVehicle source,S4MotionCause cause)
++            {Vehicle=source.Vehicle;Epoch=source.Epoch;Hull=source.Hull;Owner=source.Owner;OwnerKind=source.OwnerKind;PoseRevision=source.PoseRevision;
++                Position=source.Position;ProtectedAtImpact=source.ProtectedAtImpact;InputCause=source.InputCause;Cause=cause;
++                ActiveAtImpact=source.ActiveAtImpact;DynamicAtImpact=source.DynamicAtImpact;FreeJoules=source.FreeJoules;BodyJoules=source.BodyJoules;OccupantJoules=source.OccupantJoules;Occupants=source.Occupants;}
++        }
++        sealed class S4CollisionContact
++        {
++            public readonly Guid Id,World,Boot,Epoch,Coordinator;
++            public readonly long SimulationMilliseconds,UnixSeconds;
++            public readonly double FixedTime,Joules;
++            public readonly string Space;
++            public readonly S4ContactPoint Impulse,RelativeVelocity,Point,Normal;
++            public readonly S4ContactVehicle First,Second;
++            public readonly S4ContactCharacter Pedestrian;
++            // Внешний неидентифицированный dynamic body не объявляется AI/окружением по догадке.
++            public readonly bool KnownEnvironment,NonPlayerActor,Sealed;
++            public readonly IReadOnlyList<Guid> ResolutionContacts;
++            public S4CollisionContact(Guid id,Guid world,Guid boot,Guid coordinator,S4VehicleCollisionSample raw,S4ContactVehicle first,S4ContactVehicle second,S4ContactCharacter pedestrian,bool environment,bool nonPlayerActor)
++            {Id=id;World=world;Boot=boot;Epoch=raw.RuntimeEpoch;Coordinator=coordinator;SimulationMilliseconds=raw.SimulationMilliseconds;
++                UnixSeconds=DateTimeOffset.UtcNow.ToUnixTimeSeconds();FixedTime=raw.FixedTime;Joules=.5d*Math.Abs(Vector3.Dot(raw.ImpulseNewtonSeconds,raw.RelativeVelocityMetresPerSecond));
++                Space=S4InterestIndex.Surface;Impulse=new S4ContactPoint(raw.ImpulseNewtonSeconds);RelativeVelocity=new S4ContactPoint(raw.RelativeVelocityMetresPerSecond);
++                Point=new S4ContactPoint(raw.ContactPoint);Normal=new S4ContactPoint(raw.ContactNormal);First=first;Second=second;Pedestrian=pedestrian;KnownEnvironment=environment;NonPlayerActor=nonPlayerActor;ResolutionContacts=Array.AsReadOnly(Array.Empty<Guid>());}
++            public S4CollisionContact(S4CollisionContact source,S4MotionCause first,S4MotionCause second,IEnumerable<Guid> resolution)
++            {Id=source.Id;World=source.World;Boot=source.Boot;Epoch=source.Epoch;Coordinator=source.Coordinator;SimulationMilliseconds=source.SimulationMilliseconds;
++                UnixSeconds=source.UnixSeconds;FixedTime=source.FixedTime;Joules=source.Joules;Space=source.Space;Impulse=source.Impulse;RelativeVelocity=source.RelativeVelocity;Point=source.Point;Normal=source.Normal;
++                First=new S4ContactVehicle(source.First,first);Second=source.Second==null?null:new S4ContactVehicle(source.Second,second);Pedestrian=source.Pedestrian;
++                KnownEnvironment=source.KnownEnvironment;NonPlayerActor=source.NonPlayerActor;Sealed=true;ResolutionContacts=Array.AsReadOnly(resolution.OrderBy(id=>id).ToArray());}
++            public IEnumerable<S4ContactVehicle> Vehicles(){yield return First;if(Second!=null)yield return Second;}
++            public IEnumerable<S4ContactCharacter> Characters()=>Vehicles().SelectMany(v=>v.Occupants).Concat(Pedestrian==null?Array.Empty<S4ContactCharacter>():new[]{Pedestrian});
++        }
++        readonly Dictionary<Guid,S4CollisionContact> s4PendingVehicleContacts=new Dictionary<Guid,S4CollisionContact>();
++        bool HasS4VehicleContact(Guid vehicle)=>s4PendingVehicleContacts.Values.Any(c=>c.First.Vehicle==vehicle||c.Second?.Vehicle==vehicle);
+         readonly Dictionary<Guid,S4LiveVehicle> s4LiveVehicles=new Dictionary<Guid,S4LiveVehicle>();
+         readonly Dictionary<Guid,S4Vehicle> s4VehicleIndex=new Dictionary<Guid,S4Vehicle>();
+         readonly Dictionary<Guid,Session> s4VehicleSessions=new Dictionary<Guid,Session>();
+@@ -67,7 +161,7 @@
+                 !Guid.TryParse((string)live.Ticket?["session_id"],out var sessionId)||sessionId==Guid.Empty||
+                 (string)live.Ticket?["server_id"]!=serverId||(long?)live.Ticket?["generation"]<=0)return false;
+             identity=new S4VehicleDriverIdentity{CharacterId=live.Character,BodyId=live.State.BodyId,SessionId=sessionId,
+-                SenderClientId=sender,LeaseExpiresMonotonicSeconds=live.Authority.Deadline};session=live;return true;
++                Admission=S4VehicleAdmission(live),SenderClientId=sender,LeaseExpiresMonotonicSeconds=live.Authority.Deadline};session=live;return true;
+         }
+         bool IS4VehiclePhysicsAuthority.TryResolveInputSender(ulong sender,out S4VehicleDriverIdentity identity)
+             =>TryS4LiveIdentity(sender,out identity,out _);
+@@ -110,17 +204,154 @@
+                     live.FluidMl+=elapsed/1000d*live.Content.FluidMlPerSecond;
+                 }
+             }
++            bool continuousRest=live.LastAccounting>=0&&at>=live.LastAccounting&&at-live.LastAccounting<=1000&&live.Latest!=null&&live.Latest.PhysicsContinuity==sample.PhysicsContinuity;
+             live.LastAccounting=at;live.Latest=sample;
++            if(live.CausePoseRevision!=live.PoseRevision){live.Cause=S4MotionCause.Unknown;live.CausePoseRevision=live.PoseRevision;live.RestSince=-1;}
++            bool rest=continuousRest&&sample.MotorStatus==S4VehicleMotorStatus.Simulating&&!live.Body.isKinematic&&!sample.ActiveControl&&
++                sample.LinearVelocityMetresPerSecond.sqrMagnitude<.0025f&&sample.AngularVelocityRadiansPerSecond.sqrMagnitude<.0025f;
++            if(!rest)live.RestSince=-1;
++            else if(live.RestSince<0)live.RestSince=at;
++            else if(at-live.RestSince>=1000){live.Cause=S4MotionCause.Environment;live.LastActiveIntent=-1;}
+             if(s4VehicleIndex.TryGetValue(live.Id,out var vehicle))live.Replica.ServerPublishMotion(sample,vehicle,live.PoseRevision);
+             if(S4SupplyBoundaryPending(live))live.Frozen=true;
+         }
+-        void IS4VehiclePhysicsAuthority.PublishCollision(S4VehicleCollisionSample sample)
+-        {
+-            if(sample.ServerId!=worldId||sample.RuntimeEpoch!=s4VehicleEpoch||sample.ContactCount<=0||
+-                !s4LiveVehicles.TryGetValue(sample.VehicleId,out var live)||live.Frozen)return;
+-            if(live.Collisions.Count>=64){live.Frozen=true;Debug.LogError("S4_VEHICLE_COLLISION_BACKLOG");return;}
++        bool IS4VehiclePhysicsAuthority.TryAcceptControlCause(Guid vehicleId,S4VehicleControlIntent input,S4VehicleDriverIdentity sender)
++        {
++            if(sender==null||!s4LiveVehicles.TryGetValue(vehicleId,out var live)||live.Frozen||live.Body==null||
++                input.RuntimeEpoch!=s4VehicleEpoch||!TryS4LiveIdentity(sender.SenderClientId,out var actual,out var session)||
++                actual.CharacterId!=sender.CharacterId||actual.BodyId!=sender.BodyId||actual.SessionId!=sender.SessionId||actual.Admission!=sender.Admission||
++                !live.Motor.TryReadCurrentControl(input.RuntimeEpoch,actual,out var generation,out var sequence)||
++                generation!=input.ControlGeneration||sequence>=input.Sequence||!s4VehicleIndex.TryGetValue(vehicleId,out var vehicle)||
++                !vehicle.Seats.Any(s=>s.Index==0&&s.CharacterId==actual.CharacterId&&s.BodyId==actual.BodyId)||
++                !session.Player.Avatar.ServerHasVehicleSeat(live.Network.NetworkObjectId,0)||!live.Motor.TryCaptureDriverPosition(out var driverPosition))return false;
++            bool active=Math.Abs(input.Throttle)>.01f||Math.Abs(input.Steer)>.01f||Math.Abs(input.Pitch)>.01f||Math.Abs(input.Roll)>.01f||input.Collective>.01f;
++            live.LastIntentActive=active;
++            if(active)
++            {
++                live.Cause=new S4MotionCause(live,actual,input,S4VehicleNow,S4PlayerProtected(driverPosition,S4InterestIndex.Surface),session.Player.Avatar.NetworkObjectId,driverPosition);
++                live.CausePoseRevision=live.PoseRevision;live.LastActiveIntent=Time.realtimeSinceStartupAsDouble;live.RestSince=-1;
++            }
++            // Neutral/seat loss/revoke не стирают уже продолжающийся coasting источник.
++            return true;
++        }
++        S4ContactCharacter CaptureS4ContactCharacter(Session session,Vector3 position,S2BodyPart part,Guid vehicle,int seatIndex=-1)
++        {
++            if(session?.State==null||session.Player?.Avatar==null||!Vulnerable(session)||!session.Player.Avatar.IsSpawned||
++                session.State.BodyId==Guid.Empty||session.State.Vitals.Life==S2LifeState.Dead||S4WorldEnabled&&S4CharacterSpace(session.Character)!=S4InterestIndex.Surface)return null;
++            return new S4ContactCharacter(session,position,S4PlayerProtected(position,S4InterestIndex.Surface),part,vehicle,seatIndex);
++        }
++        S4ContactVehicle CaptureS4ContactVehicle(S4LiveVehicle live)
++        {
++            if(!s4VehicleIndex.TryGetValue(live.Id,out var vehicle)||vehicle.Location!=S4VehicleLocation.World||live.Network==null||!live.Network.IsSpawned||
++                live.Motor.VehicleId!=live.Id||!live.Motor.TryCaptureCollisionFence(out var sample)||sample.Observation.RuntimeEpoch!=s4VehicleEpoch)
++                throw new InvalidOperationException("S4_COLLISION_VEHICLE_FENCE");
++            var occupants=new List<S4ContactCharacter>();
++            foreach(var pose in sample.Seats)
++            {
++                var session=sessions.Values.FirstOrDefault(s=>s.Character==pose.CharacterId&&s.State?.BodyId==pose.BodyId);
++                if(session?.Player?.Avatar==null||!session.Player.Avatar.ServerHasVehicleSeat(live.Network.NetworkObjectId,pose.SeatIndex))continue;
++                var target=CaptureS4ContactCharacter(session,new Vector3(pose.Pose.X,pose.Pose.Y,pose.Pose.Z),live.Content.ImpactBodyPart,live.Id,pose.SeatIndex);
++                if(target!=null)occupants.Add(target);
++            }
++            var hull=s3Realm.Vehicles.Parts.Single(p=>p.HolderId==live.Id&&p.Location==S4VehiclePartLocation.Installed&&p.Kind==S4VehiclePartKind.Body);
++            return new S4ContactVehicle(live,vehicle,s4VehicleEpoch,hull.Id,S4PlayerProtected(live.Body.position,S4InterestIndex.Surface),occupants);
++        }
++        static bool SameS4MotionCause(S4MotionCause a,S4MotionCause b)=>a.Kind==b.Kind&&(a.Kind!=S4MotionKind.Player||
++            a.Vehicle==b.Vehicle&&a.Epoch==b.Epoch&&a.Character==b.Character&&a.Body==b.Body&&a.Generation==b.Generation&&a.Sequence==b.Sequence);
++        static S4MotionCause MergeS4PassiveCause(S4MotionCause previous,S4MotionCause incoming)
++        {
++            if(SameS4MotionCause(previous,incoming)||incoming.Kind==S4MotionKind.Environment)return previous;
++            if(previous.Kind==S4MotionKind.Environment)return incoming;
++            return S4MotionCause.Unknown;
++        }
++        S4CollisionContact SealS4ContactStep(S4CollisionContact selected)
++        {
++            if(selected.Sealed)return selected;
++            // Physics dispatch уже завершён до Update pump. Только frozen values, не поздний driver lookup.
++            var group=s4PendingVehicleContacts.Values.Where(c=>!c.Sealed&&c.FixedTime==selected.FixedTime&&c.Epoch==selected.Epoch).ToArray();
++            var nodes=group.SelectMany(c=>c.Vehicles()).GroupBy(v=>v.Vehicle).ToDictionary(g=>g.Key,g=>g.First());
++            var causes=nodes.ToDictionary(p=>p.Key,p=>p.Value.Cause);
++            var edges=nodes.Keys.ToDictionary(id=>id,id=>new HashSet<Guid>());
++            foreach(var c in group.Where(c=>c.Second!=null&&c.Impulse.Vector().sqrMagnitude>0))
++            {edges[c.First.Vehicle].Add(c.Second.Vehicle);edges[c.Second.Vehicle].Add(c.First.Vehicle);}
++            // Env -> один доказанный Player -> Unknown. Монотонный bounded обход, порядок callbacks не влияет.
++            var queue=new Queue<Guid>(nodes.Keys.Where(id=>causes[id].Kind!=S4MotionKind.Environment));int steps=0;
++            while(queue.Count>0)
++            {
++                if(++steps>nodes.Count*3)throw new InvalidOperationException("S4_COLLISION_CAUSALITY_BUDGET");
++                var source=queue.Dequeue();
++                foreach(var id in edges[source])
++                {
++                    if(nodes[id].ActiveAtImpact||!nodes[id].DynamicAtImpact)continue;
++                    var merged=MergeS4PassiveCause(causes[id],causes[source]);
++                    if(SameS4MotionCause(merged,causes[id]))continue;
++                    causes[id]=merged;queue.Enqueue(id);
++                }
++            }
++            var evidence=group.Select(c=>c.Id).ToArray();
++            foreach(var c in group)
++            {
++                var sealedContact=new S4CollisionContact(c,causes[c.First.Vehicle],c.Second==null?null:causes[c.Second.Vehicle],evidence);
++                s4PendingVehicleContacts[c.Id]=sealedContact;
++                var carrier=s4LiveVehicles[c.First.Vehicle];int index=carrier.Collisions.FindIndex(old=>old.Id==c.Id);
++                if(index<0)throw new InvalidOperationException("S4_COLLISION_QUEUE_BINDING");carrier.Collisions[index]=sealedContact;
++            }
++            foreach(var node in nodes.Values)
++                if(s4LiveVehicles.TryGetValue(node.Vehicle,out var live)&&live.PoseRevision==node.PoseRevision&&node.DynamicAtImpact&&!node.ActiveAtImpact)
++                {live.Cause=causes[node.Vehicle];live.CausePoseRevision=node.PoseRevision;live.RestSince=-1;}
++            return s4PendingVehicleContacts[selected.Id];
++        }
++        void IS4VehiclePhysicsAuthority.PublishCollision(S4VehicleCollisionSample sample,Collider actualOtherCollider)
++        {
++            if(sample.ServerId!=worldId||sample.RuntimeEpoch!=s4VehicleEpoch||sample.ContactCount<=0||sample.ContactSequence==0||
++                !double.IsFinite(sample.FixedTime)||sample.FixedTime<0||s4WorldCoordinator==Guid.Empty||stopping||
++                !s4LiveVehicles.TryGetValue(sample.VehicleId,out var live)||sample.RestoreRevision!=live.PoseRevision)return;
++            // После первого freeze в том же physics step ещё приходят другие callbacks. Не терять их.
++            var otherMotor=actualOtherCollider==null?null:actualOtherCollider.GetComponentInParent<S4VehicleServerMotor>();
++            S4LiveVehicle other=null;S4ContactCharacter pedestrian=null;bool environment=false,nonPlayerActor=false;
++            if(otherMotor!=null)
++            {
++                if(otherMotor==live.Motor)return;
++                if(!s4LiveVehicles.TryGetValue(otherMotor.VehicleId,out other)||other.Motor!=otherMotor||other.Object!=otherMotor.gameObject)
++                    throw new InvalidOperationException("S4_COLLISION_OTHER_GENERATION");
++            }
++            else if(actualOtherCollider!=null)
++            {
++                var player=actualOtherCollider.GetComponentInParent<S1Player>();
++                if(player!=null)
++                {
++                    var session=sessions.Values.FirstOrDefault(s=>s.Player==player);
++                    // Пассажир не становится вторым pedestrian-contact собственной машины.
++                    if(player.Avatar.VehicleSeated.Value)return;
++                    pedestrian=CaptureS4ContactCharacter(session,player.transform.position,HitPart(player,sample.ContactPoint,player.GetComponent<CharacterController>()?.height??1.8f),Guid.Empty);
++                }
++                if(player==null)
++                {
++                    var agent=actualOtherCollider.GetComponentInParent<S4PopulationReplica>();var prop=actualOtherCollider.GetComponentInParent<S4WorldPropReplica>();
++                    var propId=prop==null?Guid.Empty:s4PropReplicas.Where(p=>p.Value==prop).Select(p=>p.Key).FirstOrDefault();
++                    bool aiProp=prop!=null&&prop.IsSpawned&&s4WorldProps!=null&&s4WorldProps.Props.Any(p=>p.Id==propId&&p.OwnerAgent!=Guid.Empty&&p.Attack!=Guid.Empty&&
++                        (p.Stage==S4WorldPropStage.Flight||p.Stage==S4WorldPropStage.Settling)&&(byte)p.Stage==prop.Stage.Value);
++                    nonPlayerActor=agent!=null&&s4PopulationReplicas.Values.Any(o=>o==agent.gameObject)&&agent.IsSpawned||aiProp;
++                    bool staticProp=prop!=null&&prop.IsSpawned&&prop.Body.isKinematic&&!prop.AwaitingCommit&&s4WorldProps!=null&&
++                        s4WorldProps.Props.Any(p=>p.Id==propId&&p.Stage==S4WorldPropStage.Idle);
++                    environment=actualOtherCollider.attachedRigidbody==null||nonPlayerActor||staticProp;
++                }
++            }
++            string pair=other!=null?string.Join(":",new[]{live.Id,other.Id}.OrderBy(id=>id).Select(id=>id.ToString("N"))):
++                pedestrian!=null?live.Id.ToString("N")+":body:"+pedestrian.Body.ToString("N")+":"+pedestrian.Avatar.ToString(CultureInfo.InvariantCulture):
++                live.Id.ToString("N")+":contact:"+sample.ContactSequence.ToString(CultureInfo.InvariantCulture);
++            Guid id=S1InventoryCatalog.DeterministicId(s4VehicleEpoch,"s4-contact:"+sample.FixedTime.ToString("R",CultureInfo.InvariantCulture)+":"+pair);
++            if(s4PendingVehicleContacts.ContainsKey(id))return; // Оба hull callbacks одной пары — один event.
++            if(s4PendingVehicleContacts.Count>=1024||s4PendingVehicleContacts.Values.Count(c=>c.First.Vehicle==live.Id||c.Second?.Vehicle==live.Id)>=64||
++                other!=null&&s4PendingVehicleContacts.Values.Count(c=>c.First.Vehicle==other.Id||c.Second?.Vehicle==other.Id)>=64)
++            {QuarantineS4VehicleCollision();throw new InvalidOperationException("S4_COLLISION_BACKLOG");}
++            var first=CaptureS4ContactVehicle(live);var second=other==null?null:CaptureS4ContactVehicle(other);
++            if(other!=null&&other.Id.CompareTo(live.Id)<0){var swap=first;first=second;second=swap;}
++            var contact=new S4CollisionContact(id,worldId,s4WorldBoot,s4WorldCoordinator,sample,first,second,pedestrian,environment,nonPlayerActor);
++            if(!double.IsFinite(contact.Joules))throw new InvalidOperationException("S4_COLLISION_ENERGY");
+             if(live.Motor.TryCaptureTrustedSample(out var fresh))((IS4VehiclePhysicsAuthority)this).PublishPhysics(fresh);
+-            live.Collisions.Add(sample);live.Frozen=true; // Critical lane обработает точный server event.
++            if(other!=null&&other.Motor.TryCaptureTrustedSample(out var otherFresh))((IS4VehiclePhysicsAuthority)this).PublishPhysics(otherFresh);
++            s4PendingVehicleContacts.Add(id,contact);s4LiveVehicles[first.Vehicle].Collisions.Add(contact);live.Frozen=true;if(other!=null)other.Frozen=true;
+         }
+         void EnqueueS4VehicleSeatLoss(S4VehicleSeatLoss loss)
+         {

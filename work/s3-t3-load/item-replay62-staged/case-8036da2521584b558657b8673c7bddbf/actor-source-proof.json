@@ -1,0 +1,14 @@
+{
+  "driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/terminal-error-retention-v16-staged/load-clients-terminal-error-v16.py",
+    "sha256": "d2e80afc7bf1b82de5885df88ab33dabaf856c404b9cb474ccf0ce469e34b8c6"
+  },
+  "actual_class_source_sha256": "9a6b375b1273f14d2559748c5a29e60ef5bdd9b86960ff82bfb8c32486bff7d8",
+  "replay_class_source_sha256": "0898083ba5b59ff452d9563f2fce4244cf28c1a41af8d637231aa7994a8fe189",
+  "one_replacement": [
+    "if kind == 'request' and 'operation' in payload:",
+    "if kind in {'request', 'item-action'} and 'operation' in payload:"
+  ],
+  "full_inverse_exact": true,
+  "same25second_deadline_status_interval_R5drain": true
+}

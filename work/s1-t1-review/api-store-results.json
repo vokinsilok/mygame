@@ -1,0 +1,116 @@
+{
+  "database": "s1qa_a52fe8afa6c1",
+  "port": 5081,
+  "results": [
+    {
+      "check": "registration 0",
+      "passed": true
+    },
+    {
+      "check": "login 0",
+      "passed": true
+    },
+    {
+      "check": "registration 1",
+      "passed": true
+    },
+    {
+      "check": "login 1",
+      "passed": true
+    },
+    {
+      "check": "8 concurrent issue: one lease",
+      "passed": true
+    },
+    {
+      "check": "validate true tuple",
+      "passed": true
+    },
+    {
+      "check": "reject wrong ticket",
+      "passed": true
+    },
+    {
+      "check": "reject client on private endpoint",
+      "passed": true
+    },
+    {
+      "check": "login does not replace lease",
+      "passed": true
+    },
+    {
+      "check": "foreign revoke fenced",
+      "passed": true
+    },
+    {
+      "check": "revoke",
+      "passed": true
+    },
+    {
+      "check": "issue waits ACK/expiry",
+      "passed": true
+    },
+    {
+      "check": "renew denied revoked",
+      "passed": true
+    },
+    {
+      "check": "stopped ACK",
+      "passed": true
+    },
+    {
+      "check": "generation increases",
+      "passed": true
+    },
+    {
+      "check": "old stopped cannot stop new",
+      "passed": true
+    },
+    {
+      "check": "snapshot first",
+      "passed": true
+    },
+    {
+      "check": "snapshot repeat",
+      "passed": true
+    },
+    {
+      "check": "snapshot equal revision different bytes",
+      "passed": true
+    },
+    {
+      "check": "snapshot newer",
+      "passed": true
+    },
+    {
+      "check": "snapshot stale",
+      "passed": true
+    },
+    {
+      "check": "snapshot unknown field rejected",
+      "passed": true
+    },
+    {
+      "check": "malformed binding JSON error contract",
+      "passed": true
+    },
+    {
+      "check": "snapshot ownership",
+      "passed": true
+    },
+    {
+      "check": "snapshot unauthenticated",
+      "passed": true
+    },
+    {
+      "check": "world store/rules integration",
+      "passed": true
+    },
+    {
+      "check": "signed release install/tamper/repair integration",
+      "passed": false
+    }
+  ],
+  "common_stopped": true,
+  "harness_note": "\u0412\u0441\u0435 API/store assertions passed; \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 installer assertion failed \u0438\u0437-\u0437\u0430 fixture .txt \u043e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0438\u044f. Product install retest \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e api-results.json/install.log."
+}

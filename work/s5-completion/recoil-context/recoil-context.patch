@@ -1,0 +1,55 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs
+@@ -41,6 +41,20 @@
+         public static S3WeaponProfile Profile(S1ItemTemplate type)=>type==S1ItemTemplate.M700?M700:type==S1ItemTemplate.Rifle?K1:throw new InvalidOperationException("В руках нет огнестрельного оружия");
+         public static string ChamberLabel(S3ChamberState state)=>state==S3ChamberState.Live?"патрон":state==S3ChamberState.Spent?"гильза":state==S3ChamberState.Empty?"пусто":"—";
+         public static string Name(S1ItemTemplate type)=>type==S1ItemTemplate.M700?"Винтовка M700":type==S1ItemTemplate.M700FixedMagazine?"Несъёмный магазин M700":type==S1ItemTemplate.Ammo308?"Патроны .308":"";
++    }
++    // BAL: игровые углы, не паспорт реального оружия. Камера не возвращается сама.
++    public static class S5WeaponRecoil
++    {
++        public static float Degrees(S1ItemTemplate weapon, byte stance, int grams, int capacityGrams, float h, float m, float armInstability)
++        {
++            if(!S3WeaponCatalog.IsFirearm(weapon)||stance>2||grams<0||capacityGrams<=0||
++                !float.IsFinite(h)||!float.IsFinite(m)||!float.IsFinite(armInstability)||h<=0||m<=0)return 0;
++            float baseline=weapon==S1ItemTemplate.M700?2.1f:1.1f;
++            float posture=stance==2?.55f:stance==1?.78f:1;
++            float load=1+.25f*Math.Clamp((float)grams/capacityGrams,0,2);
++            float condition=1+.3f*(1-Math.Clamp(h/m,0,1));
++            return Math.Clamp(baseline*posture*load*condition*Math.Clamp(armInstability,1,4),0,8);
++        }
+     }
+     public sealed partial class ExpeditionState
+     {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
+@@ -84,13 +84,26 @@
+         void Awake() { Avatar = GetComponent<PrototypeAvatar>(); Items = new NetworkList<S2ItemView>(null, NetworkVariableReadPermission.Owner, NetworkVariableWritePermission.Server); BodyHealth = new NetworkList<float>(null, NetworkVariableReadPermission.Owner, NetworkVariableWritePermission.Server); BodyBleeding = new NetworkList<byte>(null, NetworkVariableReadPermission.Owner, NetworkVariableWritePermission.Server); }
+         bool visualAppearanceAttempted;
+         readonly System.Collections.Generic.List<Renderer> hiddenDead = new System.Collections.Generic.List<Renderer>();
+-        void ShotsChanged(uint before,uint after){if(IsOwner&&after>before)Avatar.ApplyWeaponKick(1.1f*WeaponInstability.Value);}
++        uint pendingRecoilShots;
++        void ShotsChanged(uint before,uint after)
++        {
++            if(IsOwner&&after>before)pendingRecoilShots=(uint)Math.Min(64UL,(ulong)pendingRecoilShots+after-before);
++        }
++        void ApplyConfirmedRecoil()
++        {
++            uint count=pendingRecoilShots;pendingRecoilShots=0;
++            if(count==0)return;
++            var held=ItemViews.FirstOrDefault(x=>x.Id.ToString()==Hands.Value.ToString());
++            float kick=S5WeaponRecoil.Degrees((S1ItemTemplate)held.Template,(byte)Avatar.Stance.Value,
++                Weight.Value,CarryLimit.Value,held.Condition,held.Maximum,WeaponInstability.Value);
++            Avatar.ApplyWeaponKick(Mathf.Min(8,kick*count));
++        }
+         void LifeChanged(int before,int after){if(after==(int)S2LifeState.Dead){foreach(var renderer in GetComponentsInChildren<Renderer>(true))if(renderer.enabled&&renderer.GetComponentInParent<Camera>()==null){hiddenDead.Add(renderer);renderer.enabled=false;}}else{foreach(var renderer in hiddenDead)if(renderer!=null)renderer.enabled=true;hiddenDead.Clear();}}
+         public override void OnNetworkSpawn(){visualAppearanceAttempted=false;if(IsClient){Shots.OnValueChanged+=ShotsChanged;EquipmentFlags.OnValueChanged+=CosmeticChanged;Appearance.OnValueChanged+=CosmeticChanged;SkinTone.OnValueChanged+=CosmeticChanged;Hair.OnValueChanged+=CosmeticChanged;Life.OnValueChanged+=LifeChanged;ApplyCosmetics();LifeChanged(0,Life.Value);}}
+-        public override void OnNetworkDespawn(){visualAppearanceAttempted=false;Shots.OnValueChanged-=ShotsChanged;EquipmentFlags.OnValueChanged-=CosmeticChanged;Appearance.OnValueChanged-=CosmeticChanged;SkinTone.OnValueChanged-=CosmeticChanged;Hair.OnValueChanged-=CosmeticChanged;Life.OnValueChanged-=LifeChanged;}
++        public override void OnNetworkDespawn(){pendingRecoilShots=0;visualAppearanceAttempted=false;Shots.OnValueChanged-=ShotsChanged;EquipmentFlags.OnValueChanged-=CosmeticChanged;Appearance.OnValueChanged-=CosmeticChanged;SkinTone.OnValueChanged-=CosmeticChanged;Hair.OnValueChanged-=CosmeticChanged;Life.OnValueChanged-=LifeChanged;}
+         void LateUpdate()
+         {
+-            if(IsClient&&IsOwner){Avatar.WeaponInstability=WeaponInstability.Value;Avatar.WeaponSwayMultiplier=WeaponSwayMultiplier.Value;return;}
++            if(IsClient&&IsOwner){Avatar.WeaponInstability=WeaponInstability.Value;Avatar.WeaponSwayMultiplier=WeaponSwayMultiplier.Value;ApplyConfirmedRecoil();return;}
+             if(!IsClient||visualAppearanceAttempted)return;
+             var visual=GetComponent<DevGame.V01.Presentation.RemoteCharacterPresentation>();
+             if(visual==null||!visual.VisualCreated)return;

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "assetId": "ak74m",
+  "version": "v1",
+  "status": "staged-not-unity-verified",
+  "model": "source/raw/ak74m-original.glb",
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "pivot": "Исходный origin сохранён; pivot, опора и хват не проверены",
+    "evidence": "glTF 2.0 meters convention; локальный габарит по X 1.90311 — значение поставки, не подтверждение физических размеров АК-74М. Нормализация не применяется.",
+    "axisConversion": "pending-isolated-verification",
+    "sourceExtentX": 1.90311,
+    "physicalDimensionsVerified": false
+  },
+  "targetAxes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "left"
+  },
+  "itemMapping": [
+    {
+      "itemType": "Rifle",
+      "templateId": 1
+    }
+  ],
+  "materials": "MATERIALS.json",
+  "inspection": "INSPECTION.json",
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "taskId": "unknown",
+    "taskIdConfirmed": false
+  },
+  "sourceFiles": [
+    {
+      "source": "assets-source/meshy/ak74m/v1/READY.json",
+      "staged": "provenance/READY.json",
+      "sha256": "2a919f80ac4981b2b01b97bd772ead126ae04618b4943b76a469a93006024b62"
+    },
+    {
+      "source": "assets-source/meshy/ak74m/v1/PASSPORT.json",
+      "staged": "provenance/PASSPORT.json",
+      "sha256": "7614fb8038b96c4d19699986f0772b2b70cffdc10ce58958eb0a953211e53985"
+    },
+    {
+      "source": "assets-source/meshy/ak74m/v1/raw/ak74m-original.glb",
+      "staged": "source/raw/ak74m-original.glb",
+      "sha256": "92bde7b59add21058ee1e060efd16facb56e2cba1ae2a4c7378df309435c3042"
+    }
+  ],
+  "textureSources": [
+    {
+      "original": "textures/original/glb-image-0.bin",
+      "sha256": "efa0fa94dec15e236ec75e879a3d47edffcdb0b63546e7d789c7374c319f37e1",
+      "role": "glTF-image",
+      "size": [
+        8192,
+        8192
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-2.bin",
+      "sha256": "09788b7c17b9749d109ffc3ac1d6cb1066fa922cfd453a54ad5b73ed46cb1c0c",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-1.bin",
+      "sha256": "b4d81d137246c9e4f2dc74201e4d7bdd5a0cdaa3ab89c1465fd7298073d72db5",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    }
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "blockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "limitations": [
+    "Геометрия, масштаб, pivot, UV/LOD/коллизии и скрытые поверхности не проверены",
+    "S3ApprovedItemImporter frozen ItemsV2 не читает этот staging manifest без отдельной адаптации",
+    "Alpha metallic-smoothness — данные; не включать alphaIsTransparency для этой карты",
+    "Исходники сохранены; преобразованы только производные PNG, координаты модели не менялись"
+  ]
+}

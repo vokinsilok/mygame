@@ -1,0 +1,26 @@
+--- canonical33-ready/guard-final-pins-v5.py
++++ canonical33-preliminary/guard-preliminary-v1.py
+@@ -26,6 +26,9 @@
+ EXPECTED_REFS = {'source_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json', 'sha256': '41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14'}, 'client_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json', 'sha256': '9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e'}, 'server_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json', 'sha256': '9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e'}, 'compile_witness': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/compile-witness.json', 'sha256': 'e1a2fa38aa8f24370995a917df40553896c990a31f7109ecd743fce21d316e1c'}}
+ COUNTS = {'source_files':459,'client_full_bundle_files':311,'server_full_bundle_files':956}
+ GAME_ASSEMBLY_SHA = 'bc24911dcae8cea36fc4d3085d94fbb9709a21fad00bc832a3fde39349adebb1'
++
++PENDING_FINAL_GATES = ['corpse_visual_runtime', 'ordinary_launcher_install_login_installed_child_cleanup', 'installed_child_metal20s']
++ACCEPTED_SCOPED_PROOFS = {'main_Mac32_scoped_carry33': {'path': '/Users/vokinsilok/DevGame/work/meshy-integration/evidence/Mac32-S3B-final/RESULT.json', 'sha256': '1964eedf54155758f76191dc335301648abb5177ebf66351b2d33192d1082303'}, 'clothing_Mac31_scoped_carry33': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-visual-two-client-staged/runner/v2-typed-and-receipts-link.json', 'sha256': '80e52e8b29d89496a40622b27789dd83f5dd84954353e5bc93048e28750fe3ec'}, 'gear_Mac33_actual_angle_classification': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-visual-armor-staged/evidence/Mac33-existing-gear-v2/CLASSIFICATION.json', 'sha256': 'c464c07ede05b8ad98f00340a9a42191fc163abf1bf7d5c07cd3e3bcbc378017'}, 'gear_Mac33_actual_durable': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/gear-durable-d981abfdf86749f6ab35c9d6df5a283e/summary.json', 'sha256': '3ef369647369f8aa87f974779e0a08e6abda9753db8a5c9d55de33aaf98c1a12'}}
+ 
+ 
+ def need(ok, code):
+@@ -56,8 +59,11 @@
+     p.add_argument('binding', type=Path); p.add_argument('sha256'); p.add_argument('phase', choices=sorted(PHASES))
+     p.add_argument('--runtime', type=Path); p.add_argument('--runtime-sha256')
+     a = p.parse_args(); b = read_ref({'path': str(a.binding.absolute()), 'sha256': a.sha256})
+-    need(b.get('execution_ready') is True and b.get('final_candidate_accepted') is True
+-         and b.get('client_server_pair_reviewed') is True and b.get('guard_sha256') == digest(__file__), 'FINAL_PINS_PENDING')
++    need(b.get('root_reviewed_preliminary_measurement') is True and b.get('measurement_mode') == 'headless-measurement-only-not-final-candidate-acceptance'
++         and b.get('execution_ready') is False and b.get('final_candidate_accepted') is False and b.get('client_server_pair_reviewed') is False
++         and b.get('pending_final_gates') == PENDING_FINAL_GATES and b.get('guard_sha256') == digest(__file__), 'PRELIMINARY_MEASUREMENT_AUTHORIZATION_PENDING')
++    need(b.get('accepted_scoped_visual_proofs') == ACCEPTED_SCOPED_PROOFS, 'EXACT_ROOT_ACCEPTED_MAIN_CLOTHING_GEAR_SCOPE_REFERENCES')
++    for ref in ACCEPTED_SCOPED_PROOFS.values():read_ref(ref)
+     need(all(digest(ROOT / name) == sha for name, sha in PINS.items()), 'TOOL_LAYOUT_OBSERVER_DRIFT')
+     need(all(b.get(name) == ref for name,ref in EXPECTED_REFS.items()) and b.get('expected_counts') == COUNTS and b.get('game_assembly_sha256') == GAME_ASSEMBLY_SHA, 'EXACT_ROOT_CANONICAL33_REFS_COUNTS_NEW_GAMEASSEMBLY')
+     sources = read_ref(b['source_manifest'])

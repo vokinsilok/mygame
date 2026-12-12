@@ -1,0 +1,75 @@
+{
+  "purpose": "s3-arrival-restore-editor-physics-only",
+  "before_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "apps/unity/DevGame/Assets/DevGame/S2/Scenes/ZastavaSurvival.unity.meta": "d6564fd7e04a80a56207c98bba3e494fbe2e9e78b8964f5f84f3b316c0d6a322",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity.meta": "e56694a3db5c9bb620dcb9971d6aaccadb6907417f1bd97656f3132a7f5adc2b",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity.meta": "34c7dcec0f21b4d34e1effe15e1f7924ca9a4b422305f2fb83c8aa685f895ead",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity": "11e28c88999b6272eb2cac69f2163624e2137d1366798c3608acfe61bc9cd773",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity.meta": "a995196935e57cc0507a25095fbc9cd5fec4bc2ff3bcba81885776df18d42a77",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs": "10b87e796204dc5f2283f6384a9151e7019c4929f2d38eb5a44320125c9bfdbb",
+    "packages/com.devgame.prototype/Runtime/Core/CapsulePoseRestore.cs": "9a824db61f6d02b3955fe26cf2bfff828d19ec55c81213eb1870c73361f434f5",
+    "work/s3-t3-load/arrival-restore-fix-staged/S3ArrivalRestorePhysicsRegression.cs": "f98e922307c372d84f95e084b2408a5f08b97635b3cc14bb420eecd39f78634d"
+  },
+  "scope": "actual TryEnableRestoredPose failure/removal/retry and CharacterController.Move; not CommitS3Work/Ready/native input",
+  "boot_called": false,
+  "network_spawn_invoked": false,
+  "store_or_saved_state_opened": false,
+  "production_commit_branch_tested": false,
+  "avatar_ready_transition_tested": false,
+  "native_input_ack_tested": false,
+  "manual_ready_write": false,
+  "failure_code": "PROTO_RESTORE_COLLISION",
+  "pose_before": {
+    "x": 0.0,
+    "y": 0.03,
+    "z": 0.0
+  },
+  "no_retry_control_disabled": true,
+  "restored_pose": {
+    "x": 0.0,
+    "y": 0.03,
+    "z": 0.0
+  },
+  "support": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+  },
+  "controller_move_after_retry": {
+    "x": 0.2,
+    "y": 0.07999995,
+    "z": 0.0
+  },
+  "checks": [
+    "actual production restore rejects temporary blocker",
+    "failed restore does not move input pose",
+    "removal without retry leaves controller disabled",
+    "actual production retry enables capsule at same pose",
+    "real CharacterController.Move succeeds"
+  ],
+  "status": "SCOPED_PHYSICS_ONLY_PASS_FULL_COMMIT_READY_NATIVE_UNVERIFIED",
+  "temporary_scene_closed": true,
+  "after_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "apps/unity/DevGame/Assets/DevGame/S2/Scenes/ZastavaSurvival.unity.meta": "d6564fd7e04a80a56207c98bba3e494fbe2e9e78b8964f5f84f3b316c0d6a322",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity.meta": "e56694a3db5c9bb620dcb9971d6aaccadb6907417f1bd97656f3132a7f5adc2b",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity.meta": "34c7dcec0f21b4d34e1effe15e1f7924ca9a4b422305f2fb83c8aa685f895ead",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity": "11e28c88999b6272eb2cac69f2163624e2137d1366798c3608acfe61bc9cd773",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity.meta": "a995196935e57cc0507a25095fbc9cd5fec4bc2ff3bcba81885776df18d42a77",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs": "10b87e796204dc5f2283f6384a9151e7019c4929f2d38eb5a44320125c9bfdbb",
+    "packages/com.devgame.prototype/Runtime/Core/CapsulePoseRestore.cs": "9a824db61f6d02b3955fe26cf2bfff828d19ec55c81213eb1870c73361f434f5",
+    "work/s3-t3-load/arrival-restore-fix-staged/S3ArrivalRestorePhysicsRegression.cs": "f98e922307c372d84f95e084b2408a5f08b97635b3cc14bb420eecd39f78634d"
+  },
+  "unexpected_editor_errors": [],
+  "editor_error_overflow": false,
+  "elapsed_seconds": 0.03544
+}

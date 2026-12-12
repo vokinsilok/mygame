@@ -1,0 +1,44 @@
+{
+  "status": "B0_BUDGET32_SHARED_FRAME_SOFT_BOUND_PROPERTIES_PASS",
+  "checks": 10168,
+  "cases": {
+    "fifo_budget_no_barge": {
+      "owners": 102,
+      "frames": 3,
+      "maxActive": 1
+    },
+    "shared_budget_multiple_pumps": {
+      "thresholdMs": 32,
+      "completedWorkBeforeYieldMs": 36,
+      "singleOwnerOvershootAllowed": true
+    },
+    "ten_thousand_sync_release": {
+      "owners": 10000,
+      "depths": [
+        15,
+        15,
+        15,
+        15,
+        13
+      ]
+    },
+    "cancel_before_queued_grant_race_after_grant": true,
+    "deferred_empty_and_reentrant_yield": true,
+    "event_publication_unsafe_control_vs_deferred": {
+      "unsafeObservedMixed": true,
+      "deferredObservedMixed": false
+    },
+    "lifetime_close_reserved_tick_and_thread_guards": true,
+    "actual_complete_production_bridge_member_event_or_reserve": {
+      "cases": 3,
+      "exactTaskIdentity": true,
+      "mixedObserved": false,
+      "realUnityRuntime": false
+    },
+    "actual_member_direct_commit_and_replayed_reload": true
+  },
+  "limitations": [
+    "Verbatim algorithm under deterministic frame/clock and copyable snapshot-task synchronization context; notUnity runtime",
+    "Does not prove actualUnityinline execution, throughput, 500ms framecap,50active,physics,data persistence orT3"
+  ]
+}

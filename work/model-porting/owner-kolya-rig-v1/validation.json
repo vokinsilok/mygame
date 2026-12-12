@@ -1,0 +1,386 @@
+{
+  "version": "6000.3.27f1",
+  "avatarValid": true,
+  "avatarHuman": true,
+  "bones": 52,
+  "fingerEntries": 24,
+  "mapping": [
+    {
+      "humanName": "Hips",
+      "boneName": "jnt_hips",
+      "parent": "jnt_root",
+      "sourceParent": "jnt_root",
+      "position": "(-0.000134, 0.915186, -0.029533)"
+    },
+    {
+      "humanName": "LeftUpperLeg",
+      "boneName": "jnt_l_up_leg",
+      "parent": "jnt_hips",
+      "sourceParent": "jnt_hips",
+      "position": "(-0.099313, 0.904423, -0.028531)"
+    },
+    {
+      "humanName": "RightUpperLeg",
+      "boneName": "jnt_r_up_leg",
+      "parent": "jnt_hips",
+      "sourceParent": "jnt_hips",
+      "position": "(0.099047, 0.904423, -0.028807)"
+    },
+    {
+      "humanName": "LeftLowerLeg",
+      "boneName": "jnt_l_leg",
+      "parent": "jnt_l_up_leg",
+      "sourceParent": "jnt_l_up_leg",
+      "position": "(-0.145608, 0.553627, -0.022596)"
+    },
+    {
+      "humanName": "RightLowerLeg",
+      "boneName": "jnt_r_leg",
+      "parent": "jnt_r_up_leg",
+      "sourceParent": "jnt_r_up_leg",
+      "position": "(0.145403, 0.553636, -0.022867)"
+    },
+    {
+      "humanName": "LeftFoot",
+      "boneName": "jnt_l_foot",
+      "parent": "jnt_l_leg",
+      "sourceParent": "jnt_l_leg",
+      "position": "(-0.205063, 0.104608, -0.071687)"
+    },
+    {
+      "humanName": "RightFoot",
+      "boneName": "jnt_r_foot",
+      "parent": "jnt_r_leg",
+      "sourceParent": "jnt_r_leg",
+      "position": "(0.204666, 0.104608, -0.072116)"
+    },
+    {
+      "humanName": "Spine",
+      "boneName": "jnt_spine_01",
+      "parent": "jnt_hips",
+      "sourceParent": "jnt_hips",
+      "position": "(-0.000135, 1.030954, -0.030090)"
+    },
+    {
+      "humanName": "Chest",
+      "boneName": "jnt_spine_02",
+      "parent": "jnt_spine_01",
+      "sourceParent": "jnt_spine_01",
+      "position": "(-0.000134, 1.170753, -0.029358)"
+    },
+    {
+      "humanName": "Neck",
+      "boneName": "jnt_neck",
+      "parent": "jnt_spine_03",
+      "sourceParent": "jnt_spine_03",
+      "position": "(-0.000179, 1.571052, -0.061467)"
+    },
+    {
+      "humanName": "Head",
+      "boneName": "jnt_head",
+      "parent": "jnt_neck",
+      "sourceParent": "jnt_neck",
+      "position": "(-0.000148, 1.631155, -0.039837)"
+    },
+    {
+      "humanName": "LeftShoulder",
+      "boneName": "jnt_l_shoulder",
+      "parent": "jnt_spine_03",
+      "sourceParent": "jnt_spine_03",
+      "position": "(-0.064737, 1.473215, -0.085513)"
+    },
+    {
+      "humanName": "RightShoulder",
+      "boneName": "jnt_r_shoulder",
+      "parent": "jnt_spine_03",
+      "sourceParent": "jnt_spine_03",
+      "position": "(0.064313, 1.473219, -0.085693)"
+    },
+    {
+      "humanName": "LeftUpperArm",
+      "boneName": "jnt_l_arm",
+      "parent": "jnt_l_shoulder",
+      "sourceParent": "jnt_l_shoulder",
+      "position": "(-0.190484, 1.461973, -0.094413)"
+    },
+    {
+      "humanName": "RightUpperArm",
+      "boneName": "jnt_r_arm",
+      "parent": "jnt_r_shoulder",
+      "sourceParent": "jnt_r_shoulder",
+      "position": "(0.190034, 1.461975, -0.094944)"
+    },
+    {
+      "humanName": "LeftLowerArm",
+      "boneName": "jnt_l_fore_arm",
+      "parent": "jnt_l_arm",
+      "sourceParent": "jnt_l_arm",
+      "position": "(-0.343982, 1.267202, -0.083963)"
+    },
+    {
+      "humanName": "RightLowerArm",
+      "boneName": "jnt_r_fore_arm",
+      "parent": "jnt_r_arm",
+      "sourceParent": "jnt_r_arm",
+      "position": "(0.343408, 1.267081, -0.085022)"
+    },
+    {
+      "humanName": "LeftHand",
+      "boneName": "jnt_l_hand",
+      "parent": "jnt_l_fore_arm",
+      "sourceParent": "jnt_l_fore_arm",
+      "position": "(-0.511968, 1.121516, 0.078504)"
+    },
+    {
+      "humanName": "RightHand",
+      "boneName": "jnt_r_hand",
+      "parent": "jnt_r_fore_arm",
+      "sourceParent": "jnt_r_fore_arm",
+      "position": "(0.511926, 1.120301, 0.075894)"
+    },
+    {
+      "humanName": "LeftToes",
+      "boneName": "jnt_l_toe_base",
+      "parent": "jnt_l_foot",
+      "sourceParent": "jnt_l_foot",
+      "position": "(-0.246071, 0.033829, 0.070703)"
+    },
+    {
+      "humanName": "RightToes",
+      "boneName": "jnt_r_toe_base",
+      "parent": "jnt_r_foot",
+      "sourceParent": "jnt_r_foot",
+      "position": "(0.245674, 0.033829, 0.070274)"
+    },
+    {
+      "humanName": "Left Thumb Proximal",
+      "boneName": "jnt_l_hand_thumb_01",
+      "parent": "jnt_l_hand",
+      "sourceParent": "jnt_l_hand",
+      "position": "(-0.517135, 1.128562, 0.110090)"
+    },
+    {
+      "humanName": "Left Thumb Intermediate",
+      "boneName": "jnt_l_hand_thumb_02",
+      "parent": "jnt_l_hand_thumb_01",
+      "sourceParent": "jnt_l_hand_thumb_01",
+      "position": "(-0.536779, 1.134869, 0.150883)"
+    },
+    {
+      "humanName": "Left Thumb Distal",
+      "boneName": "jnt_l_hand_thumb_03",
+      "parent": "jnt_l_hand_thumb_02",
+      "sourceParent": "jnt_l_hand_thumb_02",
+      "position": "(-0.550890, 1.132509, 0.182361)"
+    },
+    {
+      "humanName": "Left Index Proximal",
+      "boneName": "jnt_l_hand_index_01",
+      "parent": "jnt_l_hand_index_meta",
+      "sourceParent": "jnt_l_hand_index_meta",
+      "position": "(-0.584705, 1.107542, 0.140387)"
+    },
+    {
+      "humanName": "Left Index Intermediate",
+      "boneName": "jnt_l_hand_index_02",
+      "parent": "jnt_l_hand_index_01",
+      "sourceParent": "jnt_l_hand_index_01",
+      "position": "(-0.619550, 1.096932, 0.156921)"
+    },
+    {
+      "humanName": "Left Index Distal",
+      "boneName": "jnt_l_hand_index_03",
+      "parent": "jnt_l_hand_index_02",
+      "sourceParent": "jnt_l_hand_index_02",
+      "position": "(-0.637488, 1.088124, 0.169078)"
+    },
+    {
+      "humanName": "Left Middle Proximal",
+      "boneName": "jnt_l_hand_middle_01",
+      "parent": "jnt_l_hand_middle_meta",
+      "sourceParent": "jnt_l_hand_middle_meta",
+      "position": "(-0.583722, 1.089756, 0.126539)"
+    },
+    {
+      "humanName": "Left Middle Intermediate",
+      "boneName": "jnt_l_hand_middle_02",
+      "parent": "jnt_l_hand_middle_01",
+      "sourceParent": "jnt_l_hand_middle_01",
+      "position": "(-0.618589, 1.069958, 0.143919)"
+    },
+    {
+      "humanName": "Left Middle Distal",
+      "boneName": "jnt_l_hand_middle_03",
+      "parent": "jnt_l_hand_middle_02",
+      "sourceParent": "jnt_l_hand_middle_02",
+      "position": "(-0.638466, 1.055658, 0.157549)"
+    },
+    {
+      "humanName": "Left Ring Proximal",
+      "boneName": "jnt_l_hand_ring_01",
+      "parent": "jnt_l_hand_ring_meta",
+      "sourceParent": "jnt_l_hand_ring_meta",
+      "position": "(-0.576529, 1.072682, 0.115068)"
+    },
+    {
+      "humanName": "Left Ring Intermediate",
+      "boneName": "jnt_l_hand_ring_02",
+      "parent": "jnt_l_hand_ring_01",
+      "sourceParent": "jnt_l_hand_ring_01",
+      "position": "(-0.605591, 1.049592, 0.129289)"
+    },
+    {
+      "humanName": "Left Ring Distal",
+      "boneName": "jnt_l_hand_ring_03",
+      "parent": "jnt_l_hand_ring_02",
+      "sourceParent": "jnt_l_hand_ring_02",
+      "position": "(-0.622780, 1.033657, 0.140337)"
+    },
+    {
+      "humanName": "Left Little Proximal",
+      "boneName": "jnt_l_hand_pinky_01",
+      "parent": "jnt_l_hand_pinky_meta",
+      "sourceParent": "jnt_l_hand_pinky_meta",
+      "position": "(-0.565685, 1.053272, 0.102634)"
+    },
+    {
+      "humanName": "Left Little Intermediate",
+      "boneName": "jnt_l_hand_pinky_02",
+      "parent": "jnt_l_hand_pinky_01",
+      "sourceParent": "jnt_l_hand_pinky_01",
+      "position": "(-0.585371, 1.031601, 0.114778)"
+    },
+    {
+      "humanName": "Left Little Distal",
+      "boneName": "jnt_l_hand_pinky_03",
+      "parent": "jnt_l_hand_pinky_02",
+      "sourceParent": "jnt_l_hand_pinky_02",
+      "position": "(-0.596828, 1.020173, 0.120215)"
+    },
+    {
+      "humanName": "Right Thumb Proximal",
+      "boneName": "jnt_r_hand_thumb_01",
+      "parent": "jnt_r_hand",
+      "sourceParent": "jnt_r_hand",
+      "position": "(0.517182, 1.127341, 0.107466)"
+    },
+    {
+      "humanName": "Right Thumb Intermediate",
+      "boneName": "jnt_r_hand_thumb_02",
+      "parent": "jnt_r_hand_thumb_01",
+      "sourceParent": "jnt_r_hand_thumb_01",
+      "position": "(0.536939, 1.133653, 0.148203)"
+    },
+    {
+      "humanName": "Right Thumb Distal",
+      "boneName": "jnt_r_hand_thumb_03",
+      "parent": "jnt_r_hand_thumb_02",
+      "sourceParent": "jnt_r_hand_thumb_02",
+      "position": "(0.547004, 1.132158, 0.181250)"
+    },
+    {
+      "humanName": "Right Index Proximal",
+      "boneName": "jnt_r_hand_index_01",
+      "parent": "jnt_r_hand_index_meta",
+      "sourceParent": "jnt_r_hand_index_meta",
+      "position": "(0.584439, 1.107272, 0.138868)"
+    },
+    {
+      "humanName": "Right Index Intermediate",
+      "boneName": "jnt_r_hand_index_02",
+      "parent": "jnt_r_hand_index_01",
+      "sourceParent": "jnt_r_hand_index_01",
+      "position": "(0.618152, 1.095664, 0.156998)"
+    },
+    {
+      "humanName": "Right Index Distal",
+      "boneName": "jnt_r_hand_index_03",
+      "parent": "jnt_r_hand_index_02",
+      "sourceParent": "jnt_r_hand_index_02",
+      "position": "(0.637416, 1.088371, 0.168086)"
+    },
+    {
+      "humanName": "Right Middle Proximal",
+      "boneName": "jnt_r_hand_middle_01",
+      "parent": "jnt_r_hand_middle_meta",
+      "sourceParent": "jnt_r_hand_middle_meta",
+      "position": "(0.583935, 1.089480, 0.124455)"
+    },
+    {
+      "humanName": "Right Middle Intermediate",
+      "boneName": "jnt_r_hand_middle_02",
+      "parent": "jnt_r_hand_middle_01",
+      "sourceParent": "jnt_r_hand_middle_01",
+      "position": "(0.618921, 1.070123, 0.142093)"
+    },
+    {
+      "humanName": "Right Middle Distal",
+      "boneName": "jnt_r_hand_middle_03",
+      "parent": "jnt_r_hand_middle_02",
+      "sourceParent": "jnt_r_hand_middle_02",
+      "position": "(0.638880, 1.056107, 0.155893)"
+    },
+    {
+      "humanName": "Right Ring Proximal",
+      "boneName": "jnt_r_hand_ring_01",
+      "parent": "jnt_r_hand_ring_meta",
+      "sourceParent": "jnt_r_hand_ring_meta",
+      "position": "(0.577056, 1.073023, 0.113517)"
+    },
+    {
+      "humanName": "Right Ring Intermediate",
+      "boneName": "jnt_r_hand_ring_02",
+      "parent": "jnt_r_hand_ring_01",
+      "sourceParent": "jnt_r_hand_ring_01",
+      "position": "(0.606047, 1.049642, 0.127399)"
+    },
+    {
+      "humanName": "Right Ring Distal",
+      "boneName": "jnt_r_hand_ring_03",
+      "parent": "jnt_r_hand_ring_02",
+      "sourceParent": "jnt_r_hand_ring_02",
+      "position": "(0.623188, 1.033511, 0.138223)"
+    },
+    {
+      "humanName": "Right Little Proximal",
+      "boneName": "jnt_r_hand_pinky_01",
+      "parent": "jnt_r_hand_pinky_meta",
+      "sourceParent": "jnt_r_hand_pinky_meta",
+      "position": "(0.566227, 1.052863, 0.100452)"
+    },
+    {
+      "humanName": "Right Little Intermediate",
+      "boneName": "jnt_r_hand_pinky_02",
+      "parent": "jnt_r_hand_pinky_01",
+      "sourceParent": "jnt_r_hand_pinky_01",
+      "position": "(0.585709, 1.031213, 0.112953)"
+    },
+    {
+      "humanName": "Right Little Distal",
+      "boneName": "jnt_r_hand_pinky_03",
+      "parent": "jnt_r_hand_pinky_02",
+      "sourceParent": "jnt_r_hand_pinky_02",
+      "position": "(0.597067, 1.019783, 0.118588)"
+    },
+    {
+      "humanName": "UpperChest",
+      "boneName": "jnt_spine_03",
+      "parent": "jnt_spine_02",
+      "sourceParent": "jnt_spine_02",
+      "position": "(-0.000149, 1.316779, -0.040594)"
+    }
+  ],
+  "height": 1.84881783,
+  "soleY": -3.562309E-08,
+  "skinBones": 130,
+  "vertices": 64456,
+  "triangles": 92302,
+  "skinWeights": "Custom",
+  "maxBonesPerVertex": 8,
+  "minBoneWeight": 0.001,
+  "quality": "FourBones",
+  "animatorEnabled": false,
+  "clipAssets": 0,
+  "play": false,
+  "dirty": false
+}

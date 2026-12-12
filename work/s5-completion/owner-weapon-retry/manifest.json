@@ -1,0 +1,19 @@
+{
+  "status": "STAGED_NOT_ACTIVE_NOT_COMPILED",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "beforeSha256": "d644034267db587529bf04f5f5da47278fcdc9a775294a03fd737c65410efc42",
+      "proposedSha256": "a0a42fe63d9a5b46b93877d66526a3f6fe56f415d6294d8028a2d702263b560b",
+      "dependsOnLongWeaponLayer": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "beforeSha256": "37a2e48932a9a8faf832071a73af623ff62eacd4f8200b88353fd655e3391f0f",
+      "proposedSha256": "11f8c1b5c356b09221e8369233102ebb20587fb5f5137ed39f57de6272508099",
+      "dependsOnLongWeaponLayer": false
+    }
+  ],
+  "scope": "ownerNV-only QA same-op same-payload retry .8sec until fresh result; default faulttrace mode unchanged. Regular K1 Fire/Reload/LoadSpare now share existing stable request retry with M700/bolt; stop retries on hand/body/life/arrival change. No server guards weakened",
+  "cause": "83 missing ACK observed; specific server early-return guard not traced, source permits Busy/frame/authority rejection. Do not claim exact runtime cause proven"
+}

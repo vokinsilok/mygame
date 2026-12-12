@@ -1,0 +1,139 @@
+{
+  "task": "VIS-002",
+  "package": "CHAR3D-001-v1",
+  "status": "frozen-technical-import-candidate",
+  "frozen": true,
+  "component": "neutral-core/client-character-presentation",
+  "backend": "N/A",
+  "server_id": "N/A",
+  "units": "meters",
+  "origin": "ground-center-between-feet",
+  "source_axes": {
+    "up": "+Z",
+    "forward": "-Y"
+  },
+  "fbx_axes": {
+    "axis_forward": "-Z",
+    "axis_up": "Y",
+    "global_scale": 1
+  },
+  "unity_required_axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "verified": false
+  },
+  "rig": {
+    "name": "DevGameRig_v1",
+    "type": "Generic",
+    "bones": 22,
+    "bind_pose": "A-pose",
+    "max_vertex_influences": 2,
+    "common_names": true,
+    "same_rest_dimensions": false,
+    "root_motion": false,
+    "clips": [
+      {
+        "name": "Idle",
+        "frames": [
+          1,
+          49
+        ],
+        "fps": 24
+      },
+      {
+        "name": "WalkProbe",
+        "frames": [
+          1,
+          25
+        ],
+        "fps": 24,
+        "purpose": "только проба деформации, не игровая походка"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "variant": "male",
+      "source": "assets-source/visual-slice/characters/v1/male/male.blend",
+      "fbx": "assets-source/visual-slice/characters/v1/male/male.fbx",
+      "render": "assets-source/visual-slice/characters/v1/male/male_render.png",
+      "views": [
+        "assets-source/visual-slice/characters/v1/male/male_front.png",
+        "assets-source/visual-slice/characters/v1/male/male_side.png",
+        "assets-source/visual-slice/characters/v1/male/male_back.png"
+      ],
+      "deformation_preview": "assets-source/visual-slice/characters/v1/male/male_deformation_probe.gif",
+      "textures": [
+        "assets-source/visual-slice/characters/v1/male/brown_leather_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/dark_hair_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/eye_white_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/hardware_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/iris_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/lips_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/olive_twill_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/rubber_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/skin_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/slate_canvas_albedo.png",
+        "assets-source/visual-slice/characters/v1/male/stitch_albedo.png"
+      ],
+      "nominal_height_m": 1.8,
+      "vertices": 10180,
+      "triangles": 19004,
+      "skinned_meshes": 1,
+      "material_slots": 11
+    },
+    {
+      "variant": "female",
+      "source": "assets-source/visual-slice/characters/v1/female/female.blend",
+      "fbx": "assets-source/visual-slice/characters/v1/female/female.fbx",
+      "render": "assets-source/visual-slice/characters/v1/female/female_render.png",
+      "views": [
+        "assets-source/visual-slice/characters/v1/female/female_front.png",
+        "assets-source/visual-slice/characters/v1/female/female_side.png",
+        "assets-source/visual-slice/characters/v1/female/female_back.png"
+      ],
+      "deformation_preview": "assets-source/visual-slice/characters/v1/female/female_deformation_probe.gif",
+      "textures": [
+        "assets-source/visual-slice/characters/v1/female/brown_leather_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/dark_hair_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/eye_white_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/hardware_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/iris_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/lips_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/olive_twill_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/rubber_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/skin_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/slate_canvas_albedo.png",
+        "assets-source/visual-slice/characters/v1/female/stitch_albedo.png"
+      ],
+      "nominal_height_m": 1.7,
+      "vertices": 10556,
+      "triangles": 19720,
+      "skinned_meshes": 1,
+      "material_slots": 11
+    }
+  ],
+  "source_generator": "assets-source/visual-slice/characters/v1/source/build_characters.py",
+  "collision": null,
+  "lod": null,
+  "checks": [
+    "assets-source/visual-slice/characters/v1/fbx-roundtrip-check.json",
+    "assets-source/visual-slice/characters/v1/source-check.json"
+  ],
+  "limitations": [
+    "Художественный уровень ниже одобренного реалистичного концепта; лица/волосы/крой требуют доработки",
+    "Не выполнены Unity import, Humanoid mapping, игровой QA и performance review",
+    "Нет IK/стабильного контакта стоп, пальцевого/лицевого rig, сокетов оружия, LOD",
+    "11 material slots; бюджет не утверждён",
+    "UV базовая, текстуры 128×128, нет готовых normal/roughness maps; procedural bump только Blender",
+    "Нет полноценного тела под одеждой/смены гардероба; внутреннюю толщину и плечевые стыки нужно довести"
+  ],
+  "integration_notes": [
+    "Импортировать только FBX и назначенные PNG; .blend хранить вне product Assets, чтобы не запускать автоматический Blender importer",
+    "Сначала проверить scale=1, подошвы Y=0 и лицо +Z; не менять gameplay capsule/hitboxes",
+    "Извлечь Generic clips, не считать WalkProbe принятым движением; сначала статичный показ",
+    "Не перезаписывать v1 во время импорта; изменения выпускать в новой версии"
+  ],
+  "review": "pending",
+  "owner_final_acceptance": "pending"
+}

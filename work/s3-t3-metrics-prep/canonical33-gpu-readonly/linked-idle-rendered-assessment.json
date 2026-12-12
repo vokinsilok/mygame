@@ -1,0 +1,67 @@
+{
+  "status": "OBSERVED_GLOBAL_HOST_GPU_RESOURCE_PROFILE_REVIEW_PENDING",
+  "observer": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-gpu-readonly/observe.py",
+    "sha256": "d33a5adfb2c3e853740465e18122e1770f8fe5c28baddd76b41d046f9ec50ac9"
+  },
+  "phase_observations": {
+    "idle": {
+      "binding": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-gpu-readonly/private/idle-8375357a757d4fd1a59d0fd48f37b54b/binding.json",
+        "sha256": "856a9893d6be86615a790f88b66f28eccc41671ae50d77cd6ced785e0ac4337a"
+      },
+      "summary": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-gpu-readonly/private/idle-8375357a757d4fd1a59d0fd48f37b54b/summary.json",
+        "sha256": "339620763e59ef78c0b10c14c311b35183e6424ecdf471bb752726a164afb914"
+      },
+      "samples": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-gpu-readonly/private/idle-8375357a757d4fd1a59d0fd48f37b54b/samples.json",
+        "sha256": "44e9609693c807d7167936f1835aa02be556cdcf35868f2fefd985690427a602"
+      },
+      "selected_rows": 12,
+      "span_seconds": 22.751487970352173,
+      "GPU_device_utilization_percent": {
+        "min": 0,
+        "max": 37,
+        "mean": 17.916666666666668
+      },
+      "exact_client_pids": [],
+      "max_client_RSS_KiB": 0
+    },
+    "rendered": {
+      "binding": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-gpu-readonly/private/rendered-552db2177ed2495cad676fc13d729544/binding.json",
+        "sha256": "e0ad0ccd7e3d2184407d81ec7979b6a316a3bfbb32b026461fbd9e115e6e58db"
+      },
+      "summary": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-gpu-readonly/private/rendered-552db2177ed2495cad676fc13d729544/summary.json",
+        "sha256": "8c55cee48a9be64034850f360ce6f032a14a86a8a77601af65c4a3d8d4520f3b"
+      },
+      "samples": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-gpu-readonly/private/rendered-552db2177ed2495cad676fc13d729544/samples.json",
+        "sha256": "77d71d12786411c1fa98caccec54a0e195a5ce5e395ba7b25a1a480147d88ce2"
+      },
+      "selected_rows": 18,
+      "span_seconds": 35.05998396873474,
+      "GPU_device_utilization_percent": {
+        "min": 60,
+        "max": 65,
+        "mean": 62.111111111111114
+      },
+      "exact_client_pids": [
+        95828
+      ],
+      "max_client_RSS_KiB": 1818544
+    }
+  },
+  "native_neutral_summary": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-visual-corpse-s3b-r1/private/native-6c3145faf8274b55bb8c3ed434639fcf/summary.json",
+    "sha256": "c8dc158bd027e4813fdc34efa46c872338b0046dcb36ef30318454a5df91b65e"
+  },
+  "scope": "whole-host AGX counters; other desktop apps may contribute; correlated exact canonical Mac33 PID/start, not perPID GPU time or GPU frame time",
+  "short_or_no_client_phase_artifacts_retained": [
+    "rendered-1599a1214c52453da3621ce399b50946",
+    "rendered-85015320c0bb4c2a8abc0c0aa4dfa61a"
+  ],
+  "gate_PASS_claimed": false
+}

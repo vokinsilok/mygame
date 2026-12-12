@@ -1,0 +1,20 @@
+{
+  "package": "WorldLifecycle",
+  "status": "written-source-only-not-integrated-not-compiled-not-tested-not-game",
+  "parent": "S4_WORLD_HOST_1",
+  "parent_manifest_sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968",
+  "new_csharp_files": 3,
+  "proposed_csharp_targets": 16,
+  "checks_executed": [],
+  "active_changes": false,
+  "next": "Main explicit composition with DurableWorldFrames/WorldBootstrap/PopulationHost/VehicleClientServer, durable corpse-space blocker; authored production and coherent identity then unified T4 after resource GO",
+  "requires": [
+    "WorldStreaming latest surface/index/tile source + BindScope/SameStructure from ZoneEvents; S4NetworkInterest target uses latest WorldStreaming baseline explicitly",
+    "DurableWorldFrames S4DurableWorldMaximumBodies=512 and pending/recovery S1Dedicated fences; combine same target hunks explicitly",
+    "WorldBootstrap EnsureS4FirstWorldForAdmission(Session) after durable PrepareCharacter, no fake coordinator",
+    "PopulationInstall + PopulationHost SetPopulationPublication(Func<Guid,GameObject,bool,bool>), PopulationCollisionTargets, StopPopulationReplicaPhysics(Guid)",
+    "VehicleClientServer pins ReserveS4VehicleIssue through RequireS4Destination; combine shared S3World/Authority hunks explicitly",
+    "Existing unknown corpse room scope is an explicit S4 privacy/gameplay blocker; no inventory broadcast is authorized",
+    "S4 coherent world/content/save/catalog/protocol/build identity bump before integration; current ABI/profile unchanged in this source proposal"
+  ]
+}

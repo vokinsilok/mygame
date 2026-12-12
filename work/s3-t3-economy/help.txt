@@ -1,0 +1,25 @@
+usage: economic-route.py [-h] --run RUN --client CLIENT
+                         --client-sha256 CLIENT_SHA256 --route-id ROUTE_ID
+                         [--seconds SECONDS]
+                         [--stop-after {npc,bank,quests,group,group-quests,storage,r1,r2,r4}]
+                         [--require-r4]
+
+Настоящий native хозяйственный маршрут S3 QA; подготовка не запускает
+игру/сервисы.
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN             Имя готового S3 QA stand
+  --client CLIENT       Coherent native DevGameS3 executable
+  --client-sha256 CLIENT_SHA256
+                        Проверенный SHA-256 согласованного native executable
+  --route-id ROUTE_ID   Стабильное имя маршрута для UUID5 operation/replay;
+                        1..48 ASCII
+  --seconds SECONDS     Общий бюджет включая резерв cleanup, максимум1200с
+  --stop-after {npc,bank,quests,group,group-quests,storage,r1,r2,r4}
+                        Выполнить только связный префикс маршрута
+  --require-r4          Не допускать префикс, обрывающийся до R4
+
+Только уже подготовленный isolated stand; никакого seed/reset/DB доступа.
+Запуск требует отдельного разрешённого native окна. Требует coherent
+NGO204/Format6 с kind=fire. Gather/Craft отсутствуют в helper.

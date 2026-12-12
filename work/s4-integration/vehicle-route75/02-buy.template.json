@@ -1,0 +1,11 @@
+{"purpose":"devgame-s3-qa-v1","route_id":"s4_v75_buy_motorcycle_a","steps":[
+  {"kind":"arrival","id":"continue","choice":0,"timeout":30},
+  {"kind":"request","id":"owner_barrier","action":"view","args":{},"timeout":30},
+  {"kind":"menu","id":"close","menu":"close","timeout":5},
+  {"kind":"snapshot","id":"purchase_baseline","timeout":10},
+  {"kind":"request","id":"market","action":"vehicle-market","args":{},"timeout":30,"expect":{"response.type":"vehicle-market","response.detail.contract":"VAC1"}},
+  {"kind":"request","id":"purchase_quote","action":"vehicle-buy-quote","args":{"model":"motorcycle","station":"s4/zastava/garage","ownerKind":"Character"},"timeout":30,"expect":{"response.type":"vehicle-buy-quote","response.detail.kind":"purchase","response.detail.costMoney":40000,"response.detail.token":{"$exists":true},"response.detail.parts.6":{"$exists":true}}},
+  {"kind":"request","id":"purchase_confirm","action":"vehicle-buy-confirm","args":{"token":{"$ref":"purchase_quote.response.detail.token"}},"timeout":30,"expect":{"response.worldEdit.outcome":"Accepted","response.detail.vehicleAcquisition.kind":"purchase","response.detail.vehicleAcquisition.model":"motorcycle","response.detail.vehicleAcquisition.ownerKind":"Character","response.detail.vehicleAcquisition.charged":40000,"response.detail.vehicleAcquisition.vehicle":{"$exists":true}}},
+  {"kind":"snapshot","id":"purchase_saved","timeout":10},
+  {"kind":"capture","id":"issued_frame","timeout":15}
+]}

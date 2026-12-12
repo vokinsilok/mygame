@@ -1,0 +1,25 @@
+# S3 — readonly projection
+
+30.10.2026. Готов новый `Server/S3ProjectionServer.cs` и `.meta`. Другие файлы не менялись. Writer завершён, файл свободен координатору. Компиляция, тесты, сервисы и Unity не запускались; выполнен адресный статический просмотр.
+
+`JObject ProjectS3(Session actor,Guid operation)` реализован в partial S1Dedicated. Синхронно читает typed s3Realm, sessions и s3Identities. Нет I/O, сохранений, RefreshCalendar/Maintain/доставки warning и изменений persistent/session state. Для physical near используется копия своего ExpeditionState с текущим actual Player.transform.position. Namespace всех шести world documents перепроверяется.
+
+Поля ui-contract сохранены. По уточнению координатора `traders.rows.sell/buy` — bool разрешённых направлений, точная цена только через quote. Дополнительные catalogSellMin/Max и catalogBuyMin/Max — исходные границы каталога без вычислений котировки. При отсутствии текущего физического доступа rows пусты, near=false. Для bunker trader дополнительно требуются текущее членство, текущий visit и действующее оснащение.
+
+Auction kind/status отображены в UI как enum-1 (домен начинается1, UI начинается0). Отдаются только опубликованные summaries активных лотов и своих pending; никакие Escrows/WinnerId/RecipientId/internal sender GUID или ItemTree не сериализуются. self.reserved включает только собственные активные escrow. Warnings получены readonly `S3Auction.StorageWarnings`, обязательные первыми, поля **lot/kind/token/blocks/message**; kind сохраняет численную нумерацию warning enum1/2/3 для обратной команды, blocks соответствует BlocksControl.
+
+Группа — только текущая. Members/ranks без внутренних character GUID; используются публичные ID и callsign из кеша. Invitations доступны Members, Applications — Applications. Available groups содержат общедоступные имя/тег/режим и только собственные флаги consent. Контакты — свои пары и входящие неистёкшие запросы. Если identity отсутствует в startup/admit cache, сырой GUID fallback не выдаётся: identity row пропускается, seller/audit отображаются «Участник мира».
+
+Содержимое containers видно только по физической близости, точному visit/room и актуальным правам. Personal — своё у подготовленной точки; warehouse — текущая faction и Warehouse; cupboard — действующий доступ к текущему room и близость к шкафу, включая изъятие из истёкшего шкафа. Только root UID/name/quantity, без чужих полных деревьев/скрытых полей. containers содержат equipment и bunker transport IDs. Own equipment metadata доступна для renewal и после снятия; чужая — только в доступном посещаемом помещении. equipment.kind — строковое имя enum.
+
+rooms/roomEquipment содержат **только текущий visit** с действующим доступом либо ещё идущей 30-секундной эвакуационной отсрочкой. Pascal-поля соответствуют десериализации существующей presentation, но это allowlist, не raw FromObject: нет OwnerId, ProductionOperations, RepairOperations и других внутренних данных. Геометрия имеет отдельный резерв10KB, чтобы массовые mandatory warnings не вытеснили floor текущего помещения. Equipment geometry — максимум12 мест исходного профиля.
+
+Карта строится по actual Player.transform текущих активных sessions: только живые текущие члены, включая unconscious, без closing/detached/freezing/offline. Позы не берутся из старого сохранения. updated=now; частоту1с задаёт caller refresh. Заметки только actor, метки только текущей группы, открытая география — три anchors. Никаких мутантов/артефактов/тайников.
+
+Quest definitions фильтруются личными prerequisite/level/reputation и правом Quests для групповых; runs только личные и текущей группы, rewards только actor, включая сохранённые права после выхода. Чужие Contributions/RewardRightIds/профили/репутационные истории не отправляются.
+
+Settings.entries фильтруются Has(permission); выводится только собственная битовая rights. Для обычного игрока revision=0, entries пусты. Audit выводится только с Audit, инициатор — cached callsign, без внутреннего GUID или таблицы ролей.
+
+Все списки максимум256, вложенные списки также ограничены; `pages.<name>{count,limit,hasMore}` и вложенные `*HasMore` явно отмечают неполную страницу. Общий budget180KB UTF8 плюс резерв геометрии10KB и небольшой фиксированный envelope; заключительный guard240KB учитывает существующий SendS3 с резервом x2 и пределом512KB. Это ограничение payload, а не полная pagination: запроса следующей страницы пока нет, >256 требует отдельного шага T3. Ошибки минимальные `{server,operation,error}` с ограниченной русской строкой; raw exception/world JSON не отправляются, валидный клиентский cache не затирается пустым состоянием.
+
+За рамками файла: server caller обеспечивает serial lane, актуальность identity cache/прав, delivery ACK/receipt, 1с polling и actual geometry recheck перед commit. Координатор уведомлён о существующих внешних рисках: auction-list UI0/1 требует маппинга в доменный enum1/2; detail.transfer/detail.trade нужно сериализовать по разрешённым ui-contract полям, а не FromObject внутренних quote DTO с ActorId/SenderId/RecipientId. Runtime/нагрузка/границы256 и native показ ещё не проверены.

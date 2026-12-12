@@ -1,0 +1,10 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -563,6 +563,7 @@
+             }
+             if(!Ready())return result;
+             var avatar=player.Avatar;var diagnostic=avatar.NativeDiagnostics;
++            result["owner_network_object_id"]=player.NetworkObjectId;result["avatar_network_object_id"]=avatar.NetworkObjectId;result["detector_active"]=player.DetectorActive.Value;
+             result["life"]=player.Life.Value;result["arrival_selection_allowed"]=player.ArrivalSelectionAllowed.Value;result["s3_control_blocked"]=player.S3ControlBlocked.Value;
+             result["actor_message"]=player.Message.Value.ToString(); // Получение NV не означает показ на экране.
+             result["money"]=player.Money.Value;result["shots"]=player.Shots.Value;result["level"]=player.Level.Value;result["skills"]=new JObject{["medicine"]=player.MedicineSkill.Value,["repair"]=player.RepairSkill.Value,["crafting"]=player.CraftingSkill.Value};

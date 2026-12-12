@@ -1,0 +1,24 @@
+{
+  "schema": "devgame-s4-final-content-checkpoint-v1",
+  "status": "writer release; frozen proposed package",
+  "manifestSha256": "deaa1401df6f5e3649d1fd95b36ce12cc4356d256722f67c0afae4ef427899ff",
+  "handoffSha256": "79c24c88f4df09d84be9b8bc3e73b1e40690eb8df72c49882e3fd236dc9cb110",
+  "targets": 14,
+  "readOnlyApplyPreconditions": "14/14 matched; no active writes",
+  "currentRuntimeInputSha256": {
+    "S4Vehicles.cs": "ac7b128804d3a6f5c63ff548d176680ede12510b4bfad846e917b12897ab3dd7",
+    "S4WorldServicesContent.cs": "a2065e9134a6e839cdf20d5454d475abebd160138c946299f0d08017b828cfe3",
+    "S4VehicleBallisticRig.cs": "eb207aadf5b77b8850bd9563c69cd59d68f6c9d2d10a47e87de3a3980e038938",
+    "S4ZoneClient.cs": "9566faa2f90d0b37304f80ce236cae0d376f4c630b6b45f3df5dcf2bcac6bd8b",
+    "S4ZonePublicFrame.cs": "f0b543c7cce69f11af75837c09d8a7b16ecd1fde8e4d8d7e2825817575c8538c"
+  },
+  "commands": [
+    "DevGame.S4.SceneAuthoring.S4SceneBindingsCreateNew.CreateSpecialServicesNew",
+    "DevGame.S4.Editor.S4BakeNavigation.Run (Root-owned; manifest-services.json)",
+    "DevGame.S4.SceneAuthoring.S4SceneBindingsCreateNew.CreateNew (explicit runtime SHA env)",
+    "DevGame.S4.SceneAuthoring.S4VehicleBallisticsFinalizeNew.FinalizeNew"
+  ],
+  "proof": "source inspected only; no Unity/Blender/build/tests/services/DB run by writer",
+  "next": "Root apply+compile → special services → resources → navigation → scene → independent vehicle finalizer",
+  "scopeClosed": true
+}

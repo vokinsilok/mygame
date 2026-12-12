@@ -1,0 +1,205 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
+@@ -9,8 +9,9 @@
+ {
+     public enum S1ItemTemplate : byte { Rifle=1, Magazine, Ammo, Torso, Pants, Boots, Backpack, Knife, Food, Water, Bandage, Medkit, Detector, Battery, ArtifactCase, Artifact, Cloth, RepairKit, Metal, Saline, Sedative, Splint, Painkiller, Antiseptic, Enterosorbent, Antibiotic, Radio, ArmorVest, Helmet, M700, M700FixedMagazine, Ammo308,
+         ZoneDogTail=64, ZoneFleshEye=65, ZoneBoarTusk=66, ZoneTushkanoHide=67, ZoneRatGland=68, ZoneSnorkFoot=69, ZoneBloodsuckerGland=70, ZonePsyDogFang=71,
+-        ZoneBayunEar=72, ZoneElkAntler=73, ZoneZombifiedTissue=74, ZoneBurerHand=75, ZoneControllerCortex=76, ZonePoltergeistCore=77, ZoneChimeraClaw=78, ZoneGiantTissue=79 }
+-    public enum S1ItemSlot : byte { Storage, Weapon, Torso, Pants, Boots, Backpack, Sheath, CaseMount, Attachment, Hands, Armor, Headgear, Chamber }
++        ZoneBayunEar=72, ZoneElkAntler=73, ZoneZombifiedTissue=74, ZoneBurerHand=75, ZoneControllerCortex=76, ZonePoltergeistCore=77, ZoneChimeraClaw=78, ZoneGiantTissue=79,
++        ArtifactBelt=80, RadiationMedicine=81, PsiMedicine=82, EmissionProtection=83, PsiProtection=84 }
++    public enum S1ItemSlot : byte { Storage, Weapon, Torso, Pants, Boots, Backpack, Sheath, CaseMount, Attachment, Hands, Armor, Headgear, Chamber, ArtifactBelt=13, Artifact1=14, Artifact2=15, Artifact3=16, Artifact4=17, Artifact5=18, Artifact6=19 }
+     public sealed class S1InventoryItem
+     {
+         public Guid Id { get; internal set; }
+@@ -33,12 +34,30 @@
+     public static class S1InventoryCatalog
+     {
+         public const int BaseCapacityGrams=25000, BackpackBonusGrams=20000, MagazineCapacity=30;
+-        public const float BatteryCapacitySeconds=3600, ArtifactCapacitySeconds=36000;
++        public const float BatteryCapacitySeconds=3600, ArtifactCapacitySeconds=36000, ZoneProtectionCapacitySeconds=180;
++        // Только создание новой authored вещи; restore/transfer берут фактический ChargeSeconds.
++        public static float InitialChargeSeconds(S1ItemTemplate type)=>type==S1ItemTemplate.EmissionProtection||type==S1ItemTemplate.PsiProtection?ZoneProtectionCapacitySeconds:type==S1ItemTemplate.Battery?BatteryCapacitySeconds:type==S1ItemTemplate.Artifact?ArtifactCapacitySeconds:0;
++        public static bool IsZoneEquipment(S1ItemTemplate type)=>type==S1ItemTemplate.ArtifactBelt||type==S1ItemTemplate.RadiationMedicine||type==S1ItemTemplate.PsiMedicine||type==S1ItemTemplate.EmissionProtection||type==S1ItemTemplate.PsiProtection;
++        public static string ZoneEquipmentName(S1ItemTemplate type)
++        {
++            switch(type)
++            {
++                case S1ItemTemplate.ArtifactBelt:return "Пояс артефактов";
++                case S1ItemTemplate.RadiationMedicine:return "Противорадиационный препарат";
++                case S1ItemTemplate.PsiMedicine:return "Пси-препарат";
++                case S1ItemTemplate.EmissionProtection:return "Защитный костюм выброса";
++                case S1ItemTemplate.PsiProtection:return "Пси-защитный шлем";
++                default:throw new InvalidDataException("S4_ZONE_EQUIPMENT_TEMPLATE");
++            }
++        }
+         public static int UnitGrams(S1ItemTemplate type)
+         {
+             if(Zone.ZonePartCatalog.TryGet(type,out var zonePart))return zonePart.UnitGrams;
+             switch(type)
+             {
++                case S1ItemTemplate.ArtifactBelt:return 450;
++                case S1ItemTemplate.RadiationMedicine:case S1ItemTemplate.PsiMedicine:return 50;
++                case S1ItemTemplate.EmissionProtection:return 6500;case S1ItemTemplate.PsiProtection:return 1500;
+                 case S1ItemTemplate.ArmorVest:return 6000;case S1ItemTemplate.Helmet:return 1200;case S1ItemTemplate.Radio:return 800;case S1ItemTemplate.Saline:return 600;case S1ItemTemplate.Splint:return 250;case S1ItemTemplate.Sedative:case S1ItemTemplate.Painkiller:case S1ItemTemplate.Antiseptic:case S1ItemTemplate.Enterosorbent:case S1ItemTemplate.Antibiotic:return 50;
+                 case S1ItemTemplate.Cloth:return 100;case S1ItemTemplate.RepairKit:return 500;case S1ItemTemplate.Metal:return 200;
+                 case S1ItemTemplate.M700:return S3WeaponCatalog.M700Grams; case S1ItemTemplate.M700FixedMagazine:return 0; case S1ItemTemplate.Ammo308:return S3WeaponCatalog.Ammo308Grams;
+@@ -54,7 +73,7 @@
+             }
+         }
+         public static int StackLimit(S1ItemTemplate type) => Zone.ZonePartCatalog.TryGet(type,out var zonePart) ? zonePart.StackLimit : type==S1ItemTemplate.Radio ? 1 : type==S1ItemTemplate.Cloth||type==S1ItemTemplate.Metal ? 20 : S3WeaponCatalog.IsAmmo(type) ? 60 :
+-            type==S1ItemTemplate.Saline||type==S1ItemTemplate.Sedative||type==S1ItemTemplate.Splint||type==S1ItemTemplate.Painkiller||type==S1ItemTemplate.Antiseptic||type==S1ItemTemplate.Enterosorbent||type==S1ItemTemplate.Antibiotic|| type==S1ItemTemplate.Food || type==S1ItemTemplate.Water || type==S1ItemTemplate.Bandage || type==S1ItemTemplate.Medkit ? 5 : 1;
++            type==S1ItemTemplate.RadiationMedicine||type==S1ItemTemplate.PsiMedicine||type==S1ItemTemplate.Saline||type==S1ItemTemplate.Sedative||type==S1ItemTemplate.Splint||type==S1ItemTemplate.Painkiller||type==S1ItemTemplate.Antiseptic||type==S1ItemTemplate.Enterosorbent||type==S1ItemTemplate.Antibiotic|| type==S1ItemTemplate.Food || type==S1ItemTemplate.Water || type==S1ItemTemplate.Bandage || type==S1ItemTemplate.Medkit ? 5 : 1;
+         public static Guid DeterministicId(Guid characterId,string role)
+         {
+             using(var hash=SHA256.Create())
+@@ -78,14 +97,14 @@
+         public int LooseAmmo => items.Where(i=>i.Template==S1ItemTemplate.Ammo && i.ParentId==Guid.Empty).Sum(i=>i.Quantity);
+         public float DetectorChargeSeconds => items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Battery&&i.ParentId==DetectorId)?.ChargeSeconds??0;
+         public int WeightGrams => items.Sum(i=>checked(i.Template==S1ItemTemplate.Water?100*i.Quantity+i.WaterMl:S1InventoryCatalog.UnitGrams(i.Template)*i.Quantity));
+-        public int CarryLimitGrams => checked(S1InventoryCatalog.BaseCapacityGrams+(items.Any(i=>i.Template==S1ItemTemplate.Backpack && i.Slot==S1ItemSlot.Backpack)?S1InventoryCatalog.BackpackBonusGrams:0)+StrengthCarryBonusGrams);
++        public int CarryLimitGrams => checked((int)Math.Floor((S1InventoryCatalog.BaseCapacityGrams+(items.Any(i=>i.Template==S1ItemTemplate.Backpack && i.Slot==S1ItemSlot.Backpack)?S1InventoryCatalog.BackpackBonusGrams:0)+StrengthCarryBonusGrams)*(1+S4ArtifactCarryFraction)));
+         public bool Overweight => WeightGrams>CarryLimitGrams;
+         private S1InventoryItem One(S1ItemTemplate type) => items.First(i=>i.Template==type);
+         private S1InventoryItem LoadedMagazine() => RifleId==Guid.Empty?null:items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Magazine && i.ParentId==RifleId);
+         private S1InventoryItem AmmoFor(S1InventoryItem magazine) => items.Single(i=>i.Template==S1ItemTemplate.Ammo && i.ParentId==magazine.Id);
+         private S1InventoryItem Make(S1ItemTemplate template,string role,int count=1,S1ItemSlot slot=S1ItemSlot.Storage,Guid parent=default,Guid id=default)
+         {
+-            var item=new S1InventoryItem {Id=id==Guid.Empty?S1InventoryCatalog.DeterministicId(BodyId==Guid.Empty?CharacterId:BodyId,role):id,Template=template,Quantity=count,Slot=slot,ParentId=parent,Origin="ordinary",WaterMl=template==S1ItemTemplate.Water?count*1000:0,ChargeSeconds=template==S1ItemTemplate.Battery?S1InventoryCatalog.BatteryCapacitySeconds:template==S1ItemTemplate.Artifact?S1InventoryCatalog.ArtifactCapacitySeconds:0};
++            var item=new S1InventoryItem {Id=id==Guid.Empty?S1InventoryCatalog.DeterministicId(BodyId==Guid.Empty?CharacterId:BodyId,role):id,Template=template,Quantity=count,Slot=slot,ParentId=parent,Origin="ordinary",WaterMl=template==S1ItemTemplate.Water?count*1000:0,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(template)};
+             items.Add(item); return item;
+         }
+         private void Populate(Guid rifle,Guid detector,Guid artifact,int rounds)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs
+@@ -226,6 +226,7 @@
+         }
+         public static string Name(S1ItemTemplate type)
+         {
++            if(S1InventoryCatalog.IsZoneEquipment(type))return S1InventoryCatalog.ZoneEquipmentName(type);
+             if(Zone.ZonePartCatalog.TryGet(type,out var zonePart))return zonePart.Name;
+             switch(type){
+                 case S1ItemTemplate.M700:case S1ItemTemplate.M700FixedMagazine:case S1ItemTemplate.Ammo308:return S3WeaponCatalog.Name(type);case S1ItemTemplate.Rifle:return "Карабин К-1";case S1ItemTemplate.Magazine:return "Магазин";case S1ItemTemplate.Ammo:return "Патроны5,45×39";
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
+@@ -317,6 +317,7 @@
+         }
+         static string S3ItemName(S1ItemTemplate template)
+         {
++            if(S1InventoryCatalog.IsZoneEquipment(template))return S1InventoryCatalog.ZoneEquipmentName(template);
+             if(DevGame.S1.Zone.ZonePartCatalog.TryGet(template,out var zonePart))return zonePart.Name;
+             switch(template)
+             {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
+@@ -190,7 +190,7 @@
+                     case S1ItemTemplate.Detector: name = "Детектор"; break;
+                     case S1ItemTemplate.Battery: name = "Батарея"; break;
+                     case S1ItemTemplate.ArtifactCase: name = "Защитный футляр"; break;
+-                    default: name = Zone.ZonePartCatalog.TryGet(item.Template,out var zonePart) ? zonePart.Name : "Артефакт"; break;
++                    default: name = S1InventoryCatalog.IsZoneEquipment(item.Template) ? S1InventoryCatalog.ZoneEquipmentName(item.Template) : Zone.ZonePartCatalog.TryGet(item.Template,out var zonePart) ? zonePart.Name : "Артефакт"; break;
+                 }
+                 text.Append(name).Append(" ×").Append(item.Quantity).Append(" · ").Append(item.Id.ToString("N").Substring(0, 8));
+                 if (item.ParentId != Guid.Empty) text.Append(" ↳ ").Append(item.ParentId.ToString("N").Substring(0, 8));
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs
+@@ -218,7 +218,7 @@
+         internal static S3ItemTree Template(S1ItemTemplate template,int quantity,Guid operation,string role)
+         {
+             Guid id=S1InventoryCatalog.DeterministicId(operation,"s3-npc:"+role);
+-            var root=new S3StoredItem{Id=id,Template=template,Quantity=quantity,Slot=S1ItemSlot.Storage,Origin="npc",H=100,M=100,WaterMl=template==S1ItemTemplate.Water?quantity*1000:0};
++            var root=new S3StoredItem{Id=id,Template=template,Quantity=quantity,Slot=S1ItemSlot.Storage,Origin="npc",H=100,M=100,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(template),WaterMl=template==S1ItemTemplate.Water?quantity*1000:0};
+             var tree=new S3ItemTree{RootId=id,Items=new List<S3StoredItem>{root}};
+             if(template==S1ItemTemplate.M700)
+             {
+@@ -264,12 +264,12 @@
+             // BAL-041: выкуп стартового набора значительно ниже100, в том числе патронов.
+             foreach(S1ItemTemplate template in Enum.GetValues(typeof(S1ItemTemplate)))
+             {
+-                if(Zone.ZonePartCatalog.IsPart(template))continue; // Части S4 не получают дефолтную цену/stock.
++                if(Zone.ZonePartCatalog.IsPart(template)||S1InventoryCatalog.IsZoneEquipment(template))continue; // Специализированные S4 не получают дефолтную цену/stock.
+                 if(template==S1ItemTemplate.M700||template==S1ItemTemplate.M700FixedMagazine||template==S1ItemTemplate.Ammo308)continue;
+                 decimal value=template==S1ItemTemplate.Rifle?60:template==S1ItemTemplate.Magazine?8:template==S1ItemTemplate.Ammo?.2m:template==S1ItemTemplate.Backpack?15:template==S1ItemTemplate.Detector?20:template==S1ItemTemplate.Medkit?10:template==S1ItemTemplate.ArmorVest?200:template==S1ItemTemplate.Helmet?80:template==S1ItemTemplate.Artifact?500:5;
+                 state.Catalog.Add(new S3NpcCatalogRow{Id=template.ToString(),Order=(int)template,Template=template,SellToPlayer=template!=S1ItemTemplate.Battery&&template!=S1ItemTemplate.Artifact,SellMinimum=value*.75m,SellMaximum=value*1.25m,BuyMinimum=value*.2m,BuyMaximum=value*.4m});
+             }
+-            EnsureWeaponContent(state,serverNow);state.Validate();return state;
++            EnsureWeaponContent(state,serverNow);EnsureZoneContent(state,serverNow);state.Validate();return state;
+         }
+         // Additive revision: не пересоздаёт прежние строки, запасы или spawn kits.
+         public static bool EnsureWeaponContent(S3EconomyState state,long now)
+@@ -286,6 +286,25 @@
+                 foreach(var owner in state.Traders.Where(t=>t.StockOwnerId==Guid.Empty))owner.Stocks.Add(new S3NpcStock{CatalogId=row.Id,Quantity=row.Target,NextMaintenanceUnixSeconds=checked(now+state.Settings.MaintenanceSeconds)});
+             }
+             state.WeaponContentRevision=S3WeaponCatalog.ContentRevision;state.Validate();return true;
++        }
++        // Additive S4 content: цены — authored начальный профиль, не новый BAL-1.
++        // При restore Root сохраняет возвращённое changed тем же CAS economy; старые строки/stock не сбрасываются.
++        public static bool EnsureZoneContent(S3EconomyState state,long now)
++        {
++            state.Validate();S3Money.Now(now);bool changed=false;
++            foreach(var type in new[]{S1ItemTemplate.ArtifactBelt,S1ItemTemplate.RadiationMedicine,S1ItemTemplate.PsiMedicine,S1ItemTemplate.EmissionProtection,S1ItemTemplate.PsiProtection})
++            {
++                string id=type.ToString();var existing=state.Catalog.SingleOrDefault(r=>r.Template==type||r.Id==id);
++                if(existing!=null){if(existing.Template!=type||existing.Id!=id)throw new InvalidOperationException("S4_ZONE_CATALOG_CONFLICT");continue;}
++                decimal price=type==S1ItemTemplate.ArtifactBelt?600:type==S1ItemTemplate.EmissionProtection?5000:type==S1ItemTemplate.PsiProtection?2500:120;
++                var row=new S3NpcCatalogRow{Id=id,Order=(int)type,Template=type,DynamicPricing=false,SellMinimum=price,SellMaximum=price,BuyMinimum=price*.2m,BuyMaximum=price*.4m};
++                state.Catalog.Add(row);changed=true;
++                foreach(var owner in state.Traders.Where(t=>t.StockOwnerId==Guid.Empty))owner.Stocks.Add(new S3NpcStock{CatalogId=row.Id,Quantity=row.Target,NextMaintenanceUnixSeconds=checked(now+state.Settings.MaintenanceSeconds)});
++            }
++            var artifact=state.Catalog.SingleOrDefault(r=>r.Template==S1ItemTemplate.Artifact);
++            if(artifact!=null&&(!artifact.BuyFromPlayer||artifact.SellToPlayer||!artifact.AcceptDestroyed))
++            {artifact.BuyFromPlayer=true;artifact.SellToPlayer=false;artifact.AcceptDestroyed=true;artifact.Revision=checked(artifact.Revision+1);changed=true;}
++            state.Validate();return changed;
+         }
+         public static void AddTrader(S3EconomyState state,Guid traderId,string name,long serverNow,Guid stockOwner=default)
+         {
+@@ -478,6 +497,7 @@
+         private static int BuyUnit(S3NpcTrader trader,S3NpcCatalogRow row,int quantity,decimal bonus,S3StoredItem item)
+         {
+             var condition=S3Exact.From(.2m)+S3Exact.From(.8m)*S3Exact.From((decimal)item.H)/100;
++            if(item.Template==S1ItemTemplate.Artifact)condition=condition*S3Exact.From(S4ZoneArtifactRules.PriceFactor(item.ChargeSeconds));
+             var offered=(BasePrice(trader,row,quantity,false)*(S3Exact.From(1)+S3Exact.From(bonus)/100)*condition).Nonnegative();
+             var reverse=S3Exact.From(SellUnit(trader,row,quantity,bonus))*condition;
+             return offered.Min(reverse).Round();
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs
+@@ -9,13 +9,16 @@
+         public static int Price(S1ItemTemplate type){switch(type){case S1ItemTemplate.ArmorVest:return 250;case S1ItemTemplate.Helmet:return 120;default:throw new InvalidOperationException("Нет такого снаряжения");}}
+         public static S1ItemSlot EquipmentSlot(S1ItemTemplate type)
+         {
+-            switch(type){case S1ItemTemplate.ArmorVest:return S1ItemSlot.Armor;case S1ItemTemplate.Helmet:return S1ItemSlot.Headgear;case S1ItemTemplate.Backpack:return S1ItemSlot.Backpack;case S1ItemTemplate.Torso:return S1ItemSlot.Torso;case S1ItemTemplate.Pants:return S1ItemSlot.Pants;case S1ItemTemplate.Boots:return S1ItemSlot.Boots;case S1ItemTemplate.M700:case S1ItemTemplate.Rifle:return S1ItemSlot.Weapon;case S1ItemTemplate.Knife:return S1ItemSlot.Sheath;case S1ItemTemplate.ArtifactCase:return S1ItemSlot.CaseMount;default:throw new InvalidOperationException("Для этой вещи нет слота экипировки");}
++            switch(type){case S1ItemTemplate.ArtifactBelt:return S1ItemSlot.ArtifactBelt;case S1ItemTemplate.EmissionProtection:return S1ItemSlot.Armor;case S1ItemTemplate.PsiProtection:return S1ItemSlot.Headgear;case S1ItemTemplate.ArmorVest:return S1ItemSlot.Armor;case S1ItemTemplate.Helmet:return S1ItemSlot.Headgear;case S1ItemTemplate.Backpack:return S1ItemSlot.Backpack;case S1ItemTemplate.Torso:return S1ItemSlot.Torso;case S1ItemTemplate.Pants:return S1ItemSlot.Pants;case S1ItemTemplate.Boots:return S1ItemSlot.Boots;case S1ItemTemplate.M700:case S1ItemTemplate.Rifle:return S1ItemSlot.Weapon;case S1ItemTemplate.Knife:return S1ItemSlot.Sheath;case S1ItemTemplate.ArtifactCase:return S1ItemSlot.CaseMount;default:throw new InvalidOperationException("Для этой вещи нет слота экипировки");}
+         }
+     }
+     public static partial class S2Rules
+     {
+         public static ExpeditionState ProposeEquip(ExpeditionState current,Guid uid,bool equip)
+         {
++            current.Validate();var zoneItem=current.Items.SingleOrDefault(i=>i.Id==uid);
++            if(zoneItem?.Template==S1ItemTemplate.ArtifactBelt)return S4ZoneArtifactRules.EquipBelt(current,uid,equip);
++            if(zoneItem?.Template==S1ItemTemplate.EmissionProtection||zoneItem?.Template==S1ItemTemplate.PsiProtection)return S4ZoneArtifactRules.EquipProtection(current,uid,equip);
+             var n=Edit(current);var item=Item(n,uid);Free(n,uid);if(item.ParentId!=Guid.Empty)throw new InvalidOperationException("Нельзя экипировать вложенную вещь");var slot=S2CombatCatalog.EquipmentSlot(item.Template);
+             if(equip)
+             {if(item.Slot==slot)throw new InvalidOperationException("Вещь уже экипирована");if(item.H<=0)throw new InvalidOperationException("Разрушенное снаряжение недоступно");if(n.Items.Any(i=>i.Id!=uid&&i.Slot==slot))throw new InvalidOperationException("Слот занят; сначала снимите прежнюю вещь");item.Slot=slot;}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs
+@@ -362,7 +362,7 @@
+         static S3SpawnOption Option(S3SpawnState state,string id,string name,S3SpawnKind kind,bool basic,Guid actor,Guid group,long now)
+             =>new S3SpawnOption{Id=id,Name=name,Base=basic,GroupRight=HasGroupRight(state,group,kind,id),PersonalExpiresUnixSeconds=PersonalEnd(state,actor,kind,id,now)};
+         static S3SpawnKitItem Item(string key,S1ItemTemplate template,S1ItemSlot slot=S1ItemSlot.Storage,string parent="",int quantity=1)
+-            =>new S3SpawnKitItem{Key=key,Template=template,Slot=slot,ParentKey=parent,Quantity=quantity,WaterMl=template==S1ItemTemplate.Water?quantity*1000:0,ChargeSeconds=template==S1ItemTemplate.Battery?S1InventoryCatalog.BatteryCapacitySeconds:template==S1ItemTemplate.Artifact?S1InventoryCatalog.ArtifactCapacitySeconds:0};
++            =>new S3SpawnKitItem{Key=key,Template=template,Slot=slot,ParentKey=parent,Quantity=quantity,WaterMl=template==S1ItemTemplate.Water?quantity*1000:0,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(template)};
+         static List<S3SpawnKitItem> BaseKitItems()=>new List<S3SpawnKitItem>
+         {
+             Item("rifle",S1ItemTemplate.Rifle,S1ItemSlot.Hands),Item("magazine-1",S1ItemTemplate.Magazine,S1ItemSlot.Attachment,"rifle"),Item("magazine-2",S1ItemTemplate.Magazine),
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs
+@@ -593,7 +593,7 @@
+                 {
+                     int count=Math.Min(left,S1InventoryCatalog.StackLimit(reward.Template));
+                     var item=new S1InventoryItem{Id=S1InventoryCatalog.DeterministicId(right.Id,reward.Id+":"+index),Template=reward.Template,Quantity=count,Slot=S1ItemSlot.Storage,Origin="quest",
+-                        WaterMl=reward.Template==S1ItemTemplate.Water?checked(count*1000):0};
++                        WaterMl=reward.Template==S1ItemTemplate.Water?checked(count*1000):0,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(reward.Template)};
+                     c.ReplaceInventory(c.Items.Concat(new[]{item}));left-=count;index+=count;
+                 }
+                 right.ItemsClaimed[reward.Id]=checked(already+choice.Quantity);RequireRewardCapacity(p.State,c);

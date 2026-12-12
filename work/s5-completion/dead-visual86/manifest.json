@@ -1,0 +1,19 @@
+{
+  "status": "STAGED_NOT_ACTIVE_OR_COMPILED",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/V01/Runtime/Presentation/RemoteCharacterPresentation.cs",
+      "beforeSha256": "78be3a0fa57827497cc2632d9896675cb42fc7115a5a8036ec364fe3a6533585",
+      "proposedSha256": "c1982f20d46d07551d30f3eb79d1a4ef26a37eb1c4100668f23f0c1eabf62ad5"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "beforeSha256": "b50abab417dfea77860a8a325451f5a39464487da553da28cf9cef34d7f9209b",
+      "proposedSha256": "2da5759a2e3c14353c4767d69811bc7f7c03d156161a5d63c3cf8866aab65c08"
+    }
+  ],
+  "scope": "remote lifecycle visibility follows existing replicated Life state; visual component cannot re-enable a dead living model; live character rebuilds after respawn; no RPC/save/UID/economy change",
+  "nativeEvidence": "native-a20e3f52cfd64ceb844456e1203b3869/step-0008.png",
+  "required": "review equipment/cosmetics and actual native death/respawn before completion",
+  "respawnCosmetics": "existing visual-creation cosmetics check is rearmed on life transition, so rebuilt living rig receives appearance"
+}

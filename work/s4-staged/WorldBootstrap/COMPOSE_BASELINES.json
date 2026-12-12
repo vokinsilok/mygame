@@ -1,0 +1,23 @@
+{
+  "parents": [
+    "S4_DURABLE_FRAMES_1",
+    "S4_WORLD_LIFECYCLE_1"
+  ],
+  "patch": "integration.patch",
+  "targets": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "parent": "S4_DURABLE_FRAMES_1",
+      "baseline_source": "work/s4-staged/DurableWorldFrames/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "baseline_sha256": "2e76b00fed5369a50fa8b4fd8a32dcab675ca25e4ab77f5430ab8c050208766c",
+      "proposed_sha256": "4c739bb79537131c28a04a506686163e3bfbfb2eac9b3e438da94e5b86d53853"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "parent": "S4_WORLD_LIFECYCLE_1",
+      "baseline_source": "work/s4-staged/WorldLifecycle/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "baseline_sha256": "1582fe1bcc39eef826f739d82c5923e099f2194b28b3dc8027d5d7fcf4c21817",
+      "proposed_sha256": "a032044c7bfb890df4f16298d462ae54094d05658de4414e3ce9dc038f015b2f"
+    }
+  ]
+}

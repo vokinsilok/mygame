@@ -1,0 +1,164 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "t4-station-zastava75-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "pause",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 3
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20
+    },
+    {
+      "id": "guideApproach",
+      "kind": "move",
+      "x": -2807.0,
+      "z": 6179.0,
+      "tolerance": 1.5,
+      "timeout": 25
+    },
+    {
+      "id": "afterMove",
+      "kind": "wait",
+      "seconds": 2,
+      "timeout": 5
+    },
+    {
+      "id": "stationFrame",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "originalTravelReplay",
+      "kind": "request",
+      "action": "storage",
+      "operation": "b7b63d2e-30c9-5378-abb8-4d4bc34055bc",
+      "args": {
+        "command": "Travel",
+        "point": "guide-depot",
+        "route": "hub-depot-station",
+        "destination": "station",
+        "token": "7f1f1dac613a4184c0b527fbd1e6c9c5ce98d5566b83dc2a7af155e4ac0ec080"
+      },
+      "timeout": 25,
+      "expect": {
+        "response.replayed": true
+      }
+    },
+    {
+      "id": "stillAtGuide",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "money": 99593,
+        "current_position.x": {
+          "$lte": -2804
+        }
+      }
+    },
+    {
+      "id": "coldQuote",
+      "kind": "request",
+      "action": "service-quote",
+      "args": {
+        "action": "storage",
+        "params": {
+          "command": "Travel",
+          "point": "guide-station",
+          "route": "hub-station-zastava",
+          "destination": "zastava"
+        }
+      },
+      "allow_error": true,
+      "timeout": 25
+    },
+    {
+      "id": "preloadWait",
+      "kind": "wait",
+      "seconds": 2,
+      "timeout": 5
+    },
+    {
+      "id": "quote",
+      "kind": "request",
+      "action": "service-quote",
+      "args": {
+        "action": "storage",
+        "params": {
+          "command": "Travel",
+          "point": "guide-station",
+          "route": "hub-station-zastava",
+          "destination": "zastava"
+        }
+      },
+      "timeout": 25,
+      "expect": {
+        "response.detail.service.Token": {
+          "$exists": true
+        },
+        "response.detail.service.Total": 200
+      }
+    },
+    {
+      "id": "travel",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "Travel",
+        "point": "guide-station",
+        "route": "hub-station-zastava",
+        "destination": "zastava",
+        "token": {
+          "$ref": "quote.response.detail.service.Token"
+        }
+      },
+      "timeout": 25
+    },
+    {
+      "id": "arrivalLoad",
+      "kind": "wait",
+      "seconds": 3,
+      "timeout": 6
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "money": 99393,
+        "current_position.x": {
+          "$lte": 20
+        },
+        "current_position.z": {
+          "$lte": -15
+        },
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    },
+    {
+      "id": "zastavaView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20
+    },
+    {
+      "id": "zastavaFrame",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

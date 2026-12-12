@@ -1,0 +1,303 @@
+{
+  "phase": "A code prepared, Unity not authorized/executed",
+  "sourceBody": "Assets/DevGame/VisualSlice/Content/ModelPorting/OwnerKolyaRunV1/RunSample.prefab",
+  "sourceProfile": "Assets/DevGame/V01/CharacterNetworkSlice/FirstServerMaleR3.asset",
+  "playerPrefab": "Assets/DevGame/S1/Prefabs/S1Player.prefab",
+  "sourceScene": "Assets/DevGame/S3/Scenes/S3_Meshy.unity",
+  "outputScene": "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity",
+  "bodyPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/Characters/DerivedRunSampleMeshyS3B.prefab",
+  "profileAsset": "Assets/DevGame/S3/Content/Meshy/S3B/Characters/FirstServerMaleMeshyS3B.asset",
+  "garments": [
+    {
+      "name": "MeshyJacket",
+      "fallbackName": "BaseTorso",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_jacket/Visual.prefab",
+      "basePrefixes": [
+        "MI_tor_ban_01_a_01"
+      ],
+      "fit": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "bodyMaterialPrefixes": [
+          "MI_tor_ban_01_a_01"
+        ],
+        "allowedBonePrefixes": [
+          "jnt_hips",
+          "jnt_spine_",
+          "jnt_neck",
+          "jnt_l_shoulder",
+          "jnt_r_shoulder",
+          "jnt_l_arm",
+          "jnt_r_arm",
+          "jnt_l_fore_arm",
+          "jnt_r_fore_arm"
+        ],
+        "cages": [],
+        "maximumSurfaceDistance": 0.08
+      },
+      "calibrationStatus": "pending actual body bind/source inspection; source shoulder/elbow/wrist or hip/knee/ankle AABB/anchors not fabricated"
+    },
+    {
+      "name": "MeshyTrousers",
+      "fallbackName": "BasePants",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_trousers/Visual.prefab",
+      "basePrefixes": [
+        "MI_leg_sel_01_a_01"
+      ],
+      "fit": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "bodyMaterialPrefixes": [
+          "MI_leg_sel_01_a_01"
+        ],
+        "allowedBonePrefixes": [
+          "jnt_hips",
+          "jnt_l_up_leg",
+          "jnt_r_up_leg",
+          "jnt_l_leg",
+          "jnt_r_leg"
+        ],
+        "cages": [],
+        "maximumSurfaceDistance": 0.06
+      },
+      "calibrationStatus": "pending actual body bind/source inspection; source shoulder/elbow/wrist or hip/knee/ankle AABB/anchors not fabricated"
+    },
+    {
+      "name": "MeshyBoots",
+      "fallbackName": "BaseBoots",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/combat_boots/Visual.prefab",
+      "basePrefixes": [
+        "MI_sho_sel_02_a"
+      ],
+      "fit": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "bodyMaterialPrefixes": [
+          "MI_sho_sel_02_a"
+        ],
+        "allowedBonePrefixes": [
+          "jnt_l_leg",
+          "jnt_r_leg",
+          "jnt_l_foot",
+          "jnt_r_foot",
+          "jnt_l_toe",
+          "jnt_r_toe"
+        ],
+        "cages": [],
+        "maximumSurfaceDistance": 0.06
+      },
+      "calibrationStatus": "pending actual body bind/source inspection; source shoulder/elbow/wrist or hip/knee/ankle AABB/anchors not fabricated"
+    }
+  ],
+  "removeBakedPrefixes": [
+    "MI_tor_sta_17_a_05"
+  ],
+  "equipment": [
+    {
+      "templateName": "ArmorVest",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_6b45/Visual.prefab",
+      "equippedPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/Equipment/Meshy6b45Equipped.prefab",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 180,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "fitStatus": "initial only; calibrate child GeometryPose to existing spine offset-.28/-Zfront"
+    },
+    {
+      "templateName": "Helmet",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_6b47/Visual.prefab",
+      "equippedPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/Equipment/Meshy6b47Equipped.prefab",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 180,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "fitStatus": "initial only; calibrate child GeometryPose to head offset+.065/-Zfront"
+    }
+  ],
+  "icons": [
+    {
+      "templateName": "Torso",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_jacket/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    },
+    {
+      "templateName": "Pants",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_trousers/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    },
+    {
+      "templateName": "Boots",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/combat_boots/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    },
+    {
+      "templateName": "ArmorVest",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_6b45/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    },
+    {
+      "templateName": "Helmet",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_6b47/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    }
+  ],
+  "props": [
+    {
+      "name": "Противогаз ПМК-4",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/pmk4/Visual.prefab",
+      "position": {
+        "x": 0.7,
+        "y": 0.86,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "name": "Канистра",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/canister/Visual.prefab",
+      "position": {
+        "x": 1.35,
+        "y": 0.86,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "name": "Перчатки",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/full_gloves/Visual.prefab",
+      "position": {
+        "x": 1.9,
+        "y": 0.86,
+        "z": 0.05
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "name": "Шапка",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/wool_hat/Visual.prefab",
+      "position": {
+        "x": 2.5,
+        "y": 0.86,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    }
+  ]
+}

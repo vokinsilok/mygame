@@ -1,0 +1,126 @@
+{
+  "task": "REALISM-CHAR-001",
+  "macro": {
+    "gender": 1.0,
+    "age": 0.55,
+    "muscle": 0.52,
+    "weight": 0.49,
+    "proportions": 0.5,
+    "height": 0.52,
+    "cupsize": 0.5,
+    "firmness": 0.5,
+    "race": {
+      "caucasian": 0.85,
+      "asian": 0.1,
+      "african": 0.05
+    }
+  },
+  "detail_targets": {
+    "head-age-incr": 0.08,
+    "chin-bones-incr": 0.08,
+    "chin-width-incr": 0.05
+  },
+  "base_height_before_scale": 1.747733496107685,
+  "scale_to_1_8m": 1.0299053053618965,
+  "source_mesh_vertices": 19158,
+  "source_assets": [
+    {
+      "path": "eyes/high-poly/high-poly.mhclo",
+      "type": "Eyes",
+      "vertices": 1064
+    },
+    {
+      "path": "eyebrows/eyebrow009/eyebrow009.mhclo",
+      "type": "Eyebrows",
+      "vertices": 124
+    },
+    {
+      "path": "hair/short01/short01.mhclo",
+      "type": "Hair",
+      "vertices": 2984
+    },
+    {
+      "path": "clothes/male_casualsuit05/male_casualsuit05.mhclo",
+      "type": "Clothes",
+      "vertices": 3195
+    }
+  ],
+  "textures": [
+    {
+      "path": "eyes/materials/brown_eye.png",
+      "export_texture": "textures/brown_eye.png",
+      "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+    },
+    {
+      "path": "eyebrows/eyebrow009/eyebrow009.png",
+      "export_texture": "textures/eyebrow009.png",
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    {
+      "path": "clothes/male_casualsuit05/male_casualsuit05_ao.png",
+      "export_texture": "textures/male_casualsuit05_ao.png",
+      "sha256": "cf22b778ce3d2c92cf0c5e7eef2bcc2a0d9812e578d4c08a4bb428eb33eacc66"
+    },
+    {
+      "path": "clothes/male_casualsuit05/male_casualsuit05_diffuse.png",
+      "export_texture": "textures/male_casualsuit05_diffuse.png",
+      "sha256": "d4345efe9332c23e9302f5a3bca8c895004be841b5ebea593c96189870e3852a"
+    },
+    {
+      "path": "clothes/male_casualsuit05/male_casualsuit05_normal.png",
+      "export_texture": "textures/male_casualsuit05_normal.png",
+      "sha256": "aec19a8fa1988aa178e7ead9f9c0b290fc441ed62ce47d5c4dd611a0037a796c"
+    },
+    {
+      "path": "skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png",
+      "export_texture": "textures/middleage_lightskinned_male_diffuse.png",
+      "sha256": "3f94f3f6a5cab92dedf5cce392a87332312fc435f1cb44c6e7b897daef9a5fbb"
+    },
+    {
+      "path": "hair/short01/short01_diffuse.png",
+      "export_texture": "textures/short01_diffuse.png",
+      "sha256": "f34a0957184e3d1e911ed59245f874f8d4843f61ee44ff49f43edb4be0196949"
+    }
+  ],
+  "export_meshes": [
+    {
+      "name": "RealismMale_Source_Export",
+      "vertices": 40815,
+      "triangles": 81376
+    },
+    {
+      "name": "RealismMale_Source.high-poly_Export",
+      "vertices": 1064,
+      "triangles": 2040
+    },
+    {
+      "name": "RealismMale_Source.eyebrow009_Export",
+      "vertices": 124,
+      "triangles": 192
+    },
+    {
+      "name": "RealismMale_Source.short01_Export",
+      "vertices": 2984,
+      "triangles": 3678
+    },
+    {
+      "name": "RealismMale_Source.male_casualsuit05_Export",
+      "vertices": 6390,
+      "triangles": 12780
+    },
+    {
+      "name": "RealismMale_Cornea_Export",
+      "vertices": 1064,
+      "triangles": 2040
+    }
+  ],
+  "rig": null,
+  "animation": null,
+  "unity_verified": false,
+  "limitations": [
+    "Статичная проверка головы/верхнего тела, не готовая замена игрового персонажа",
+    "Нет rig/анимаций/LOD/полного wardrobe QA",
+    "Cornea — тонкая Fresnel/tear-film аппроксимация без объёмной рефракции; Standard binding требует Unity проверки",
+    "Core одежда/волосы CC0 переиспользованы с документированным происхождением; не собственная исходная сетка этих ассетов"
+  ]
+}

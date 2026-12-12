@@ -1,0 +1,9 @@
+{
+  "evidence": "work/s4-integration/skin-basis-survey.json",
+  "result": "native BakeMesh(true)+renderer full matrix matches independently weighted bones*bindposes world bounds under reflected ancestor; BakeMesh(false)+full matrix wrongly double-removes inherited sign on renderer rotated270deg",
+  "maximumObservedBoundsDeltaMeters": 3e-07,
+  "correction": "bounds helper selects BakeMesh(useScale=true) only for negative determinant renderer ancestry; keep 1percent/2mm guard, frozen source/curves/Avatar unchanged",
+  "failedOutputPreserved": "ActorsVehicles/v3",
+  "nextOutput": "ActorsVehicles/v4",
+  "notGameProof": true
+}

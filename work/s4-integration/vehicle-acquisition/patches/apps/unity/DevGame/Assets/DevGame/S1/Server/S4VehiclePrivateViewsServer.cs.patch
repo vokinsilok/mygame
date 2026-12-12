@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePrivateViewsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePrivateViewsServer.cs
+@@ -18,7 +18,7 @@
+             public string Admission;
+             public ulong Avatar;
+         }
+-        static bool IsS4VehicleRequestAction(string action)=>action=="vehicle"||(action??"").StartsWith("vehicle-",StringComparison.Ordinal);
++        static bool IsS4VehicleRequestAction(string action)=>action=="vehicle"||action=="admin-vehicle-content-activate"||(action??"").StartsWith("vehicle-",StringComparison.Ordinal);
+         S4VehicleRequestFence CaptureS4VehicleRequestFence(Session actor,JObject request)
+         {
+             string action=(string)request["action"]??"";

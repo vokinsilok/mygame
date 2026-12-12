@@ -1,0 +1,30 @@
+--- read-armor-v2.py
++++ read-armor-v3.py
+@@ -80,7 +80,8 @@
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute-owned-readonly',action='store_true')
+     for name in ('inputs','inputs-sha256','manifest-sha256','output'):p.add_argument('--'+name,required=True)
+     a=p.parse_args();need(a.execute_owned_readonly,'ROOT_READONLY_FLAG')
+-    m=read({'path':str(HERE/'manifest-v2.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
++    m=read({'path':str(HERE/'manifest-v3.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
++    need(m.get('runner_source_pins_bound') is True and all(type(m['source_sha256'].get(n)) is str and re.fullmatch('[0-9a-f]{64}',m['source_sha256'][n]) for n in m['required_runner_source_paths']),'REVIEWED_V2_RUNNER_SOURCE_PINS_PENDING')
+     b=read({'path':a.inputs,'sha256':a.inputs_sha256});need(b.get('execution_ready') is True and b['run_id']==RUN and b['server_id']==SERVER,'REVIEWED_INPUTS_PENDING')
+     signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('READONLY60')));signal.alarm(60)
+     need(all(digest(ROOT/n)==h for n,h in m['source_sha256'].items()),'SOURCE_PINS')
+@@ -90,7 +91,7 @@
+     need(runtime['run']=='t3-r1' and runtime['run_id']==RUN and runtime['server_id']==SERVER and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(k.startswith('qa_') and v for k,v in runtime.items()),'DEFAULT_OWN_RUNTIME')
+     summary=read(b['native_summary']);phase=read(b['armor_evidence']);index=read(b['native_index'])
+     case=Path(b['native_summary']['path']).parent;bound=read(b['case_binding'])
+-    need(case.parent==ROOT/'work/s3-t3-visual-armor-staged/runner/runs' and re.fullmatch('armor-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('armor_evidence','native_index','case_binding')) and bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['source_sha256']['work/s3-t3-visual-armor-staged/runner/armor-two.py'],'ACTUAL_CASE_SOURCE_RUNTIME_LINK')
++    need(case.parent==ROOT/'work/s3-t3-visual-armor-staged/runner/runs' and re.fullmatch('armor-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('armor_evidence','native_index','case_binding')) and bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['source_sha256']['work/s3-t3-visual-armor-staged/runner/armor-two-v2.py'],'ACTUAL_CASE_SOURCE_RUNTIME_LINK')
+     need(summary['status']=='NATIVE_ARMOR_TYPED_ART_REVIEW_PENDING' and summary['failure'] is None and not summary['cleanup_errors'] and summary['elapsed_seconds']<=600,'NATIVE_COMPLETE_CLEAN')
+     need(summary['new_shots']==summary['medical_actions']==summary['new_corpses']==0,'NO_FIRE_MEDICAL_CORPSE')
+     need({r['ordinal'] for r in summary['actors']}=={47,48} and all(r['native']['native_exit_code']==0 and r['native']['lease_cleanup_confirmed'] is True for r in summary['actors']),'BOTH_OWN_LEASES_CLOSED')
+@@ -113,7 +114,7 @@
+             ref={'path':selected[0]['evidence'],'sha256':b['step_files'][selected[0]['evidence']]};step=read(ref);reply=step['response'];need(step['owner_public_id']==before[47]['snapshot']['public_id'] and reply['operation']==op and reply['server']==SERVER and not reply.get('error'),'ACTUAL_OWNER_REPLY')
+             steps.append(ref);args={'trader':None,'catalog':catalog,'quantity':1}
+             if action=='shop-quote':
+-                q=reply['detail']['trade'];need(q['ActorId']==BUYER and q['TraderId']==derived(SERVER,'s3-main-trader') and q['Total']==total and q['UsesTreasury'] is False and len(q['Lines'])==1 and q['Lines'][0]['Template']==row['template'] and q['Lines'][0]['Quantity']==1 and q['Lines'][0]['CatalogId']==catalog and q['Lines'][0]['Total']==total and q['Lines'][0]['Sold'] is True,'ACTUAL_QUOTE')
++                q=reply['detail']['trade'];need('ActorId' not in q and reply.get('self',{}).get('publicId')==before[47]['snapshot']['public_id'] and q['TraderId']==derived(SERVER,'s3-main-trader') and q['Total']==total and q['UsesTreasury'] is False and len(q['Lines'])==1 and q['Lines'][0]['Template']==row['template'] and q['Lines'][0]['Quantity']==1 and q['Lines'][0]['CatalogId']==catalog and q['Lines'][0]['Total']==total and q['Lines'][0]['Sold'] is True,'ACTUAL_QUOTE')
+                 tokens[catalog]=q;need(hashlib.sha256(q['Token'].encode()).hexdigest()==row['Token_sha256'],'ACTUAL_TOKEN_HASH')
+             q=tokens[catalog];args['trader']=guid(q['TraderId'])
+             if action=='shop-buy':args['token']=q['Token']

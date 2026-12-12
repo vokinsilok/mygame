@@ -1,0 +1,56 @@
+{
+  "schema": "devgame-arrival-restore-production-fix-source-v1",
+  "status": "WRITTEN_SOURCE_ONLY_REVIEW_PENDING",
+  "source39_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/source-pins.json",
+    "sha256": "316ecbf6b0475f977cae111a5b210aae8ce5e054fd2837343c5029da7466b3b8"
+  },
+  "active_change": {
+    "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+    "before_sha256": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+    "after_sha256": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+    "literal_replacements": 2,
+    "inverse_byte_exact": true
+  },
+  "files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/arrival-restore-fix-staged/before-S3WorldServer.cs",
+      "sha256": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+      "bytes": 24186
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/arrival-restore-fix-staged/arrival-restore.patch",
+      "sha256": "715b0192180235e0f855d8c9e7a458ac3de19aaf60002b7bd29f5d8e3fa786ee",
+      "bytes": 1887
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/arrival-restore-fix-staged/inverse-manifest.json",
+      "sha256": "92ff23261089ce1c5dd0ee8c719303c0d38bef8940c27c3c4fb5cc54849683af",
+      "bytes": 1335
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/arrival-restore-fix-staged/SOURCE-ANALYSIS.md",
+      "sha256": "f11cc1b7614daa1c7b75400cc654a8f057de7d2e5268d53874b93752b572fe3c",
+      "bytes": 3432
+    }
+  ],
+  "checks": {
+    "before_matches_canonical39": true,
+    "only_requested_active_file_changed_by_this_packet": true,
+    "post_successful_commit_only": true,
+    "actor_spawn_select_only_for_new_rearm": true,
+    "original_moved_threshold_preserved": true,
+    "validated_next_xyz_no_manual_y": true,
+    "no_reserve_nlr_or_atomic_commit_bypass": true,
+    "no_qa_forcepose_timer_physics_fps_or_traffic_changes": true,
+    "no_saved_data_changes": true
+  },
+  "fixture_source_packet_pending": true,
+  "source_review_accepted": false,
+  "compilation_performed": false,
+  "tests_performed": false,
+  "services_started": false,
+  "runtime_verified": false,
+  "actual7_pass": false,
+  "actual50_pass": false
+}

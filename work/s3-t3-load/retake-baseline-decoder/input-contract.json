@@ -1,0 +1,40 @@
+{
+  "purpose": "devgame-s3-load-retake-decoder-input-v1",
+  "state": "SCHEMA_ONLY_NO_CAPTURED_SAMPLE",
+  "actual_input_path_sha256": null,
+  "run_id": "af7112888c5d475180f010240963802a",
+  "server_id": "b70abf8f-b532-4226-a60b-ed3d4200edce",
+  "population_base64": "EXACT_RAW_BYTES_OF_SEALED_PRIVATE_POPULATION_SHA2335698b...",
+  "world_capture": {
+    "default_transaction_read_only": "on",
+    "transaction_read_only": "on",
+    "isolation": "repeatable read",
+    "database": "s3qa_af7112888c5d475180f010240963802a_world",
+    "role": "s3qa_af7112888c5d475180f010240963802a_world",
+    "marker": {
+      "purpose": "devgame-s3-qa-v1",
+      "run_id": "af711288-8c5d-4751-80f0-10240963802a",
+      "server_id": "b70abf8f-b532-4226-a60b-ed3d4200edce",
+      "database_kind": "world"
+    },
+    "characters": "EXACT50_ROWS {server_id,character_id,version>0,format_version:6,state_hex} ANY_CURRENT_VERSION_NOT_SEED1",
+    "progress": "EXACT_CURRENT_ROW {server_id,entity_id,kind:s3-progress,version>0,format_version:1,tombstone:false,payload_hex}"
+  },
+  "not_a_valid_sample_input": true,
+  "output_items_public_fields": [
+    "Id",
+    "Template",
+    "Quantity",
+    "Slot",
+    "ParentId",
+    "Origin",
+    "ChargeSeconds",
+    "Contaminated",
+    "BoltState",
+    "ChamberState",
+    "WaterMl",
+    "H",
+    "M"
+  ],
+  "common_generation_and_stopped_or_expired_leases": "Root separate actual startupRO/RR/marker SELECT capture; no generation0 assumption"
+}

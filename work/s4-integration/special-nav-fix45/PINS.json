@@ -1,0 +1,101 @@
+{
+  "schema": "devgame-isolated-source-packet-v1",
+  "packet": "S4-special-nav-fix45-readonly-diagnostic",
+  "status": "RELEASE_SOURCE_ONLY_NOT_COMPILED_OR_RUN",
+  "targetCount": 2,
+  "sourceSetSha256": "cfec1d53a78ddd1390954ed4d418f8bff3e80be1a65835a8fa69fa6b5c840077",
+  "sourceSetDefinition": "SHA256(sorted target + TAB + afterSha256 + LF UTF-8)",
+  "targets": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SpecialNavigationSurvey.cs",
+      "before": "ABSENT",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SpecialNavigationSurvey.cs",
+      "afterSha256": "7c4ec14a061c9ce5ec9365659d03fb2b68cea580b4e894beb683f91cf8c73687",
+      "patch": "patches/S4SpecialNavigationSurvey.cs.patch",
+      "patchSha256": "9176f33976a870a35790bf35a28a0d708addbb38c4ff05e93d397caf07c935eb"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SpecialNavigationSurvey.cs.meta",
+      "before": "ABSENT",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SpecialNavigationSurvey.cs.meta",
+      "afterSha256": "56c2909c87180b040bec6da50bf3fb86b8217c9770de00242ad55a1cf0a99932",
+      "patch": "patches/S4SpecialNavigationSurvey.cs.meta.patch",
+      "patchSha256": "669aab232245fb78b042675c4726a36a4028d187f0e68fa677dfa5a3c9b7fb57"
+    }
+  ],
+  "readonlyDependencies": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SpecialVehicleServicesCreateNew.cs",
+      "sha256": "fe1cec523f8c01498ebcf3151c7a6ae39d1669fc617fccc6bbe5bd3c43099f83",
+      "role": "readonly code dependency; do not apply"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SpecialVehicleServicesCreateNew.cs.meta",
+      "sha256": "4fc53200037ec23360bcf83091403d7623aa828c1b8cb29e19963bc15f863f2a",
+      "role": "readonly code dependency; do not apply"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs",
+      "sha256": "52f6603de6a4c3f6b918f908f5f5559720b06e94a70e6d2dd617c154d0bc9833",
+      "role": "readonly code dependency; do not apply"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs.meta",
+      "sha256": "5ca6fc1e9a21669703bfbb9417c5123c98fbce0314708ddbe638394b87a9eff9",
+      "role": "readonly code dependency; do not apply"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs",
+      "sha256": "14d12f8d3005be6aff9eebe9349d9f1ba1d068346de547cf18e95c8139fb7e2f",
+      "role": "readonly code dependency; do not apply"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs.meta",
+      "sha256": "f19307fcb74f657241dd4c2bd33d4d5fb14d2ad5508e1de70295a3dece3a884e",
+      "role": "readonly code dependency; do not apply"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/DevGame.S4.SceneBinding.Editor.asmdef",
+      "sha256": "ec7fd0afbb80f7f933ea9a4d2b9153aa76fe108bf1b38e06b57e0c5ecee8ad55",
+      "role": "readonly code dependency; do not apply"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/DevGame.S4.SceneBinding.Editor.asmdef.meta",
+      "sha256": "4aa062d194bf396f803efc1e8ec35718e8ef2b423f4d78672f4d9df0927150a1",
+      "role": "readonly code dependency; do not apply"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/manifest-runtime.json",
+      "sha256": "a9c17faf057db826f3fb40bd29a9b1e419fee16c177999e3b6aa24d634e141ab"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/manifest-navigable.json",
+      "sha256": "7627228898124c0d6978d1b68f3d9d15db0ed2aeff347e284392a2910c681626"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Decorations/special-services-002/service-bindings.json",
+      "sha256": "2868456aae81ace297617d65be019915570258f2d40c56b7f06f9f8761552ebb"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Decorations/special-services-002/RECEIPT.json",
+      "sha256": "0a54adf53490ad969439328248b7a21a27a11a7937e9a56a2975353068d0c450"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Decorations/special-services-002/navigation-source-catalog.json",
+      "sha256": "a5a2643687ac4ca66c483a58f6a709c90ce4dbdefc65f2c4ac17e12cbdd8781d"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Decorations/special-services-002/NavigationSources/surface-21-26.json",
+      "sha256": "55895a568c883ec1727c87984514c0c8e2d0919f4c313e2c84c2f9ec0c8138a2"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/Decorations/special-services-002/NavigationSources/surface-07-29.json",
+      "sha256": "ab2a7aadc4a08ebbdc266f2cf9115ea9ffbe3be9def76ebc92d94748a11a9368"
+    }
+  ],
+  "entryMethod": "DevGame.S4.SceneAuthoring.S4SceneBindingsCreateNew.SurveySpecialNavigation45",
+  "report": "work/s4-integration/special-nav-fix45/diagnostic-45.json (future Root-run output, CreateNew only)",
+  "handoffSha256": "376cc92519189106724a57d061bbe14256a099b7382ec7c2ce2661c2c403e2d3"
+}

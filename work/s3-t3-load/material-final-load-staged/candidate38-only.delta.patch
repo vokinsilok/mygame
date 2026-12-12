@@ -1,0 +1,11 @@
+--- load-material-r4-v3-candidate37.py
++++ load-material-r4-v3-candidate38.py
+@@ -89,7 +89,7 @@
+     a = parser.parse_args(); need(a.execute_owned_qa and Path(a.manifest).parent==HERE,'EXPLICIT_ROOT_REVIEWED_MANIFEST')
+     mr = {'path':a.manifest,'sha256':a.manifest_sha256}; br = {'path':a.binding,'sha256':a.binding_sha256}; m,b = read(mr),private(br)
+     need(m.get('execution_ready') is True and b.get('execution_ready') is True and b.get('root_current_candidate_baseline_and_live_preflight_reviewed') is True and m['wrapper_sha256']==sha(Path(__file__)),'ROOT_CURRENT_BINDINGS_PENDING_BEFORE_IMPORT')
+-    need(b['run'] in RUNS and m['build_keys']['client']=='Mac37' and all(type(m['expected_counts'][k]) is int for k in ('source_files','client_full_bundle_files','server_full_bundle_files')),'EXACT_FUTURE_BUILD_COUNTS_PENDING')
++    need(b['run'] in RUNS and m['build_keys']['client']=='Mac38' and all(type(m['expected_counts'][k]) is int for k in ('source_files','client_full_bundle_files','server_full_bundle_files')),'EXACT_FUTURE_BUILD_COUNTS_PENDING')
+     build = candidate(m); runtime = private(b['runtime']); outer = read(b['live_outer_preflight']); read(b['current_baseline']); private(b['reserved_once_marker'])
+     run = b['run']; stand = ROOT/'work/s3-t3-stand/stands'/run
+     need(Path(b['runtime']['path']).parent==stand and runtime['run']==run and runtime['run_id']==b['run_id'] and runtime['server_id']==b['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(v for k,v in runtime.items() if k.startswith('qa_')) and not runtime.get('world_bundle_manifest') and not runtime.get('world_bundle_path'),'EXACT_DEFAULT_CURRENT_PHASE_RUNTIME')

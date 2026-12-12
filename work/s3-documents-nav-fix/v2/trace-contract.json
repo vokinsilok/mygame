@@ -1,0 +1,57 @@
+{
+  "stdout_prefix": "S3_QA_NAMESPACE_TRACE ",
+  "code": "namespace_rejected",
+  "request": {
+    "top_fields": ["server", "operation", "action", "args"],
+    "action": "view",
+    "server": "canonical isolated config.foreign_server UUID D",
+    "operation": "canonical nonzero lowercase UUID D",
+    "args": {"qaNamespaceProbe": "s3-wrong-world-view-v1", "qaRunId": "canonical isolated config.run_id, 32 lowercase hex"}
+  },
+  "row_fields": ["purpose", "run_id", "profile", "protocol", "sequence", "unix_ms", "operation", "actor_hash", "expected_world_hash", "supplied_world_hash", "code"],
+  "row_constants": {"purpose": "devgame-s3-qa-v1", "protocol": 204, "code": "namespace_rejected"},
+  "row_types": {
+    "run_id": "nonzero 32 lowercase hex",
+    "profile": "S1Game.Version",
+    "sequence": "integer 1..32, process-wide",
+    "unix_ms": "integer UTC Unix milliseconds",
+    "operation": "request UUID D",
+    "actor_hash": "64 lowercase hex",
+    "expected_world_hash": "64 lowercase hex",
+    "supplied_world_hash": "64 lowercase hex"
+  },
+  "hashes": {
+    "algorithm": "SHA-256, UTF-8 input, lowercase hex",
+    "world": "s3-qa-world-v1:<canonicalUUID-D>",
+    "actor": "s3-qa-wrong-world-actor-v1:<run32>:<expectedWorldUUID-D>:<session.CharacterUUID-D>"
+  },
+  "compile_guard": "DEVELOPMENT_BUILD || UNITY_EDITOR",
+  "runtime_guards": [
+    "Debug.isDebugBuild",
+    "current authenticated admission; world/server IDs equal actual nonzero world, not normal default",
+    "actual NGO NetworkConfig.ProtocolVersion == 204",
+    "--s1-server",
+    "DOTNET_ENVIRONMENT=Development",
+    "DEVGAME_SYNTHETIC_TEST=1",
+    "DEVGAME_S3_QA_WRONG_WORLD_TRACE=1",
+    "DEVGAME_S3_QA_PURPOSE=devgame-s3-qa-v1",
+    "DEVGAME_S3_QA_RUN_NAME=t3-r1",
+    "DEVGAME_S3_QA_RUN_ID=nonzero 32 lowercase hex",
+    "DEVGAME_S3_QA_SERVER_ID=DEVGAME_WORLD_ID=DEVGAME_SERVER_ID=actual world canonical UUID D",
+    "DEVGAME_S3_QA_FOREIGN_SERVER_ID=exact supplied foreign canonical UUID D; distinct actual/normal default",
+    "DEVGAME_COMMON_URL=http://host.docker.internal:5280 or http://127.0.0.1:5280",
+    "exact readonly view marker/request shape"
+  ],
+  "bounds": {"process_rows": 32, "per_actor_minimum_seconds": 1, "memory_actor_entries_maximum": 32},
+  "startup_dependency": {
+    "current_controller_sets_namespace_guards": true,
+    "current_controller_sets_two_explicit_trace_flags_by_default": false,
+    "required_explicit_qa_only_start_world_env_update": {"DEVGAME_SYNTHETIC_TEST": "1", "DEVGAME_S3_QA_WRONG_WORLD_TRACE": "1"},
+    "host_environment_alone_is_not_forwarded": true,
+    "controller_changed_in_this_packet": false
+  },
+  "network_ack": false,
+  "database_writes": false,
+  "gameplay_state_writes": false,
+  "runtime_executed": false
+}

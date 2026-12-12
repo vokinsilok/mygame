@@ -1,0 +1,56 @@
+--- /Users/vokinsilok/DevGame/work/s3-t3-load/canonical33-preliminary/capture-retake-baseline.py
++++ /Users/vokinsilok/DevGame/work/s3-t3-load/fresh-ro50-staged/capture-fresh-ro50.py
+@@ -1,11 +1,13 @@
+ #!/usr/bin/env python3
+-"""Root: только bounded RO/RR capture сохранённого smoke, без изменения данных."""
++"""Root: bounded RO/RR capture только двух fresh load/soak стендов; без изменений данных."""
+ from pathlib import Path
++import argparse
+ import base64
+ import hashlib
+ import importlib.util
+ import json
+ import os
++import re
+ import signal
+ import subprocess
+ import sys
+@@ -14,9 +16,6 @@
+ 
+ ROOT = Path('/Users/vokinsilok/DevGame')
+ sys.dont_write_bytecode = True
+-RUN = 't3-load-meshy-smoke1'
+-RUN_ID = 'af7112888c5d475180f010240963802a'
+-SERVER = 'b70abf8f-b532-4226-a60b-ed3d4200edce'
+ 
+ def need(ok, code):
+     if not ok:
+@@ -34,7 +33,18 @@
+         stream.write(data)
+ 
+ def main():
+-    need(sys.argv[1:] == ['--execute-owned-readonly'], 'EXPLICIT_ROOT_RO')
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--execute-owned-readonly', action='store_true', required=True)
++    parser.add_argument('--run', choices=('t3-load-meshy-r1', 't3-soak-meshy-r1'), required=True)
++    parser.add_argument('--expected-run-id', metavar='32LOWERHEX', required=True)
++    parser.add_argument('--expected-server', metavar='UUID-D', required=True)
++    parser.add_argument('--population-sha256', metavar='64LOWERHEX', required=True)
++    args = parser.parse_args()
++    RUN, RUN_ID, SERVER = args.run, args.expected_run_id, args.expected_server
++    need(args.execute_owned_readonly, 'EXPLICIT_ROOT_RO')
++    need(re.fullmatch(r'[0-9a-f]{32}', RUN_ID) is not None and RUN_ID != '0' * 32, 'EXPECTED_RUN_ID32')
++    need(re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', SERVER) is not None and uuid.UUID(SERVER).int != 0, 'EXPECTED_SERVER_UUID')
++    need(re.fullmatch(r'[0-9a-f]{64}', args.population_sha256) is not None, 'EXPECTED_POPULATION_SHA256')
+     signal.signal(signal.SIGALRM, lambda *_: (_ for _ in ()).throw(TimeoutError()))
+     signal.alarm(60)
+     tool = ROOT / 'tools/s3/isolated-world.py'
+@@ -46,7 +56,7 @@
+     need(values['run_id'] == RUN_ID and values['server'] == SERVER, 'FIXED_NAMESPACE')
+     base = iso.run_path(RUN)
+     population = base / 'private/population.json'
+-    need(sha(population) == '2335698b6e6cd89044d89b147207fdab8b9aa6ab4641742a33eb846aeab5f9e2', 'SEALED_SAVED_POPULATION')
++    need(sha(population) == args.population_sha256, 'SEALED_SAVED_POPULATION')
+     plan = iso.read_json(population, private=True)
+     ids = {row['account_id'] for row in plan['accounts']}
+     need(plan['seeded'] is True and len(ids) == 50, 'SAVED50_NOT_RESEEDED')

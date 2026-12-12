@@ -1,0 +1,40 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v86_dead_remote_observer_r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "faceSavedDeath",
+      "kind": "move",
+      "x": 67.5,
+      "z": -13,
+      "tolerance": 0.12,
+      "timeout": 10
+    },
+    {
+      "id": "deadRemote",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 99393
+      }
+    },
+    {
+      "id": "deadRemoteView",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

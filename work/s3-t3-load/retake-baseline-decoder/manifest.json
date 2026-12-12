@@ -1,0 +1,68 @@
+{
+  "purpose": "devgame-s3-current-load-retake-baseline-offline-decoder-source-v1",
+  "state": "SOURCE_READY_UNCOMPILED_NO_CAPTURE_OR_SAMPLES_EXECUTED",
+  "execution_ready": false,
+  "files_sha256": {
+    "Program.cs": "99a873873bbf5a4cfadc52a436195a1fbcce4ae3a81dcd1597446a12786e2f9b",
+    "RetakeBaselineDecoder.csproj": "c8df9b4eb687bee51e420e5f6de091d0c24f35bcc51184abb61dcc0916c16fe3",
+    "NuGet.Config": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+    "input-contract.json": "34ba0ee4c42a447bf1ad91babb90914df49e45075b7b668eb2cd99f98647d422",
+    "README.md": "d521c68274337800ab428f970c598e3ae3ac36cc37116c72ad52678db617fb3c"
+  },
+  "old_active_decoder": {
+    "path": "/Users/vokinsilok/DevGame/tests/s3/ScenarioFixture/bin/Release/net10.0/ScenarioFixture.dll",
+    "sha256": "debaf6f2753f4bd1b9ef03e52be45219b17182ea551624b88badc27e7cf32507"
+  },
+  "Newtonsoft": {
+    "path": "/Users/vokinsilok/DevGame/tests/s3/ScenarioFixture/bin/Release/net10.0/Newtonsoft.Json.dll",
+    "sha256": "7292d3eb508652d14726749dd27094f2d481aeccf2db6427b62f68a71460897e"
+  },
+  "sealed_population": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/population.json",
+    "sha256": "2335698b6e6cd89044d89b147207fdab8b9aa6ab4641742a33eb846aeab5f9e2"
+  },
+  "old_immutable_ROsummary": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/retake-baseline-4b46a77410be4dd9bc458184975e0f15/summary.json",
+    "sha256": "70dd314a9781307e47c7c8966b1db17ebf92d262c6a78459cd77872c5790815e"
+  },
+  "decoder_source_pins": {
+    "tests/s3/ScenarioFixture/Program.cs": "669a9953daf224bfd71c68399872d86e55e130db35f07f111be0473644192c10",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs": "15af2f02e23af4970d434c008e28cb5e1093ea85175fba72fbc377872a62a439",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs": "c89f800ec65b0046b924f5af41578640d71634daabcb84855d5cfff07bdda860",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Character.cs": "a444f46265041102e53625d28652129d31c464983bf89ed6df01b952d73cdd52"
+  },
+  "runtime_namespace_fixed": {
+    "run": "t3-load-meshy-smoke1",
+    "run_id": "af7112888c5d475180f010240963802a",
+    "server_id": "b70abf8f-b532-4226-a60b-ed3d4200edce"
+  },
+  "actual_input_ref": null,
+  "actual_compiled_helper_sha256": null,
+  "actual_decoded_output": null,
+  "SQL_in_helper": false,
+  "generation0_or_seed1_assumption": false,
+  "source_or_active_binary_mutated": false,
+  "caps": {
+    "input_bytes": 2097152,
+    "output_bytes": 2097152,
+    "deadline_seconds": 30,
+    "json_depth": 64,
+    "character_rows": 50,
+    "items_per_character_max": 64,
+    "state_bytes_each_max": 16384
+  },
+  "checks": [
+    "XML parse/source inspection",
+    "SHA only"
+  ],
+  "not_performed": [
+    "restore/build/compile",
+    "helper invocation/sample tests",
+    "SQL/HTTP/services/apps/native",
+    "reset/seed/retake"
+  ]
+}

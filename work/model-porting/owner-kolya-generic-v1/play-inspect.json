@@ -1,0 +1,48 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var a=UnityEngine.Object.FindFirstObjectByType<UnityEngine.Animator>();var p=UnityEngine.Object.FindFirstObjectByType<DevGame.VisualSlice.GenericPreview.GenericSamplePreview>();return new{play=UnityEditor.EditorApplication.isPlaying,elapsed=p.Elapsed,p.Walking,a.isInitialized,a.isHuman,a.applyRootMotion,state=a.GetCurrentAnimatorStateInfo(0).fullPathHash,clips=a.GetCurrentAnimatorClipInfo(0).Select(c=>new{c.clip.name,c.weight,c.clip.length}),hands=a.GetComponentsInChildren<UnityEngine.Transform>().Where(t=>t.name==\"jnt_l_hand\"||t.name==\"jnt_r_hand\").Select(t=>new{t.name,position=t.position.ToString(\"F4\")}).ToArray()};\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "play": true,
+        "elapsed": 24.5435638,
+        "Walking": false,
+        "isInitialized": true,
+        "isHuman": false,
+        "applyRootMotion": false,
+        "state": 1432961145,
+        "clips": [
+          {
+            "name": "Idle",
+            "weight": 1,
+            "length": 4
+          }
+        ],
+        "hands": [
+          {
+            "name": "jnt_l_hand",
+            "position": "(-0.3000, 0.9687, 3.9060)"
+          },
+          {
+            "name": "jnt_r_hand",
+            "position": "(0.3000, 0.9687, 3.9060)"
+          }
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

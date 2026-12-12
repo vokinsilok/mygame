@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "package": "REALISM-ENV-001",
+  "version": "1.0.0-r6",
+  "status": "stable-author-bucket-correction / independent-retest-pending / awaiting-owner / Unity-not-verified",
+  "component": "Zone-art / статический эталон качества",
+  "backend": "N/A",
+  "server_id": "N/A",
+  "requirement": "ART-003-05 / REALISM_ART_REVIEW_003",
+  "scope": "Одна адресная доработка ведра. Фасад/контекст/окно r5 не изменены; остальные замечания ART-003 и skinny tangent фасада остаются вне этой правки.",
+  "source": "source/REALISM-ENV-001_r6.blend",
+  "source_recipes": [
+    "source/build_bucket_r6.py"
+  ],
+  "source_notes": "Авторский source содержит прежнюю сборку r5 и новое ведро. Recipe читает immutable r5 и пишет только новый draft r6; frozen-пакет повторно не генерировать.",
+  "exports": [
+    "export/r6/Bucket_32cm.obj"
+  ],
+  "unchanged_reference_exports": [
+    "export/r6/Facade_Window_3m.obj",
+    "export/r6/Facade_Window_3m.mtl",
+    "export/r6/Context_Ground.obj",
+    "export/r6/Context_Ground.mtl"
+  ],
+  "geometry_index": "geometry-r6.json",
+  "units": "metres",
+  "source_up_axis": "+Z",
+  "export_up_axis": "+Y",
+  "source_front": "-Y",
+  "export_front": "+Z",
+  "import_scale": 1,
+  "pivot": {
+    "shared_assembly_origin": [
+      0,
+      0,
+      0
+    ],
+    "bucket_base_centre_in_export_m": [
+      -0.99,
+      0.012,
+      0.49
+    ],
+    "description": "Bucket vertices уже содержат положение в общей r5 assembly. Заменить прежний Bucket_32cm при той же нулевой локальной трансформации; не добавлять offset центра повторно. Самостоятельный центрированный prefab не подготовлен."
+  },
+  "dimensions_m": [
+    0.3441700000000001,
+    0.5504,
+    0.32608600000000004
+  ],
+  "triangles": 11220,
+  "mesh_parts": 13,
+  "materials_used": [
+    "Bucket_BareZinc_r6",
+    "Bucket_GalvanizedPaint_r6",
+    "Weathered_WindowTimber"
+  ],
+  "construction_dimensions_m": {
+    "wall_gauge": 0.00075,
+    "floor_gauge": 0.00075,
+    "rim_rolled_diameter": 0.007,
+    "base_fold_diameter": 0.0042,
+    "wire_diameter": 0.0045,
+    "ear_gauge": 0.0013,
+    "ear_hole_diameter": 0.0066,
+    "body_height_approx": 0.31
+  },
+  "material_registry": "materials-r6.json",
+  "material_binding_schema": "Точная схема r5, расширенная двумя bucket material slots. maps.BaseColor/Normal/Roughness/AO/MetallicSmoothness; metallic R/smoothness A; canonical standard_alpha стекла0.0 сохранена.",
+  "standard_binding_guide": "source/BUCKET_BINDING_R6.md",
+  "standard_channels": {
+    "BaseColor": "sRGB on; у корпуса tint1,1,1",
+    "Normal": "OpenGL+Y, TextureType NormalMap, tangent; scale0.6 у корпуса, дерево0.45",
+    "MetallicSmoothness": "linear/sRGB off; пространственный metallic R, smoothness A=1−roughness, G/B0; GlossMapScale1",
+    "AO": "linear/G, новый корпус AO1; контактные тени не запечены в albedo",
+    "tiling": "Атлас уже в UV0, оставить1,1; tile_m1 не является повторным масштабом",
+    "glass": "Прежний r5: Standard Transparent _Color.a=standard_alpha0.0, packed A224/255≈0.88; Cycles transmission/IOR отдельны, окно не менялось"
+  },
+  "provenance": "BUCKET_PROVENANCE_R6.json",
+  "inherited_provenance": "vendor/resource-provenance.json",
+  "passport": "PASSPORT.md",
+  "proof_views": {
+    "close": "previews/REALISM-ENV-001_bucket_r6_close.png",
+    "side": "previews/REALISM-ENV-001_bucket_r6_side.png",
+    "top": "previews/REALISM-ENV-001_bucket_r6_top.png"
+  },
+  "render_proof": "Три фактических Cycles-кадра импортированного OBJ с явным PBR binding; прежние HDRI/fill/AgX/exposure0,1600×1400/32samples, без DOF/тумана/compositor. Close camera/lens соответствует r5 prop; side/top показывают новую конструкцию. Это не Unity-proof.",
+  "author_evidence": [
+    "evidence/bucket-validation-r6.json",
+    "evidence/blender-reimport-r6.json",
+    "evidence/reopened-bindings-r6.json",
+    "evidence/material-diff-r6.json",
+    "evidence/material-mask-statistics.json",
+    "evidence/resolved-source-images.json"
+  ],
+  "author_checks": {
+    "new_bucket_UV_and_triangle_checks": "passed",
+    "new_bucket_min_abs_det_uv": 9.31762799999989e-06,
+    "new_bucket_min_triangle_area_m2": 2.0217049999997716e-07,
+    "zero_or_microscopic_uv_triangles": 0,
+    "manifold_per_mesh_part": true,
+    "unit_normals": true,
+    "actual_saved_source_reopened": true,
+    "actual_exported_OBJ_reimport": true,
+    "missing_material_bindings": 0,
+    "actual_normal_binding": "TANGENT strength0.6 у корпуса,0.45 у деревянной рукояти",
+    "main_packed_pixels_checked": 4194304,
+    "main_normal_pixels_sampled": 13068,
+    "all_old_r5_material_fields_unchanged": true,
+    "facade_context_OBJ_MTL_bytes_equal_r5": true,
+    "source_facade_context_geometry_signature_equal": true,
+    "independent_QA": "pending",
+    "unity_r6": "not-verified",
+    "owner_acceptance": "awaiting-owner"
+  },
+  "collision": "Не подготовлены; новая форма требует назначенного решения/проверки коллизий.",
+  "lod": "Только исходный детализированный статический mesh, LOD/игровой бюджет не подготовлены.",
+  "rig": "Не подготовлен; ручка в фиксированном положении, физическое взаимодействие не реализовано.",
+  "baseline": {
+    "path": "../realism-v1-r5",
+    "manifest_sha256": "c7302309d3044426286ed1c458f599b9ec05f5326fe0505d81f73aa323297e46",
+    "unchanged_inherited_files": 175,
+    "old_bucket_triangles": 5484,
+    "new_bucket_triangles": 11220,
+    "description": "Рост связан с замкнутой тонкой стенкой/днищем, ободом/фальцем, ушами с отверстиями и ручкой, а не subdivision всего prop. Количество triangles само по себе не доказывает качество. Все старые49PNG/13packed maps и13 registry slots прежние."
+  },
+  "history": "Промежуточный missingtexture-кадр/лог сохранены в work/.../history-binding-fail; чистые кадры до одной адресной материальной коррекции — history-before-material-correction. Они не подменяют final previews. После материальной коррекции OBJ побайтно прежний.",
+  "limitations": [
+    "Новая геометрия не наследует прежний UV-pass r4; выполнен новый авторский проход, независимый retest ожидается.",
+    "Коллизии/LOD/UV2/performance budget/игровая проходимость/реальный масштаб рядом с телом не проверены.",
+    "Статическое ведро без предметной логики/hinge/rig. Manifold проверен отдельно по13деталям; сборка имеет локальные конструктивные нахлёсты.",
+    "Фасад/контекст/окно/их прежние недостатки не исправлены. Два skinny tangent corner фасада остаются открытым наблюдением.",
+    "Контекстный грунт — фотофактура, не новая игровая растительность.",
+    "Cycles-рендеры не гарантируют тот же вид Unity Standard. Нужен назначенный импорт и сопоставимые Unity-кадры.",
+    "Куратор отметил улучшение конструкции, это не независимая проверка или owner approval. Массовое оформление остановлено."
+  ]
+}

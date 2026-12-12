@@ -1,0 +1,60 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_APPLIED_OR_EXECUTED",
+  "sampler_old": {
+    "path": "/Users/vokinsilok/DevGame/tools/s3/load-metrics.py",
+    "sha256": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271"
+  },
+  "sampler_new": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/paired-callback-rate-v15-staged/load-metrics.py",
+    "sha256": "9b87d287ecdd4fd73832d35f78a46c167fc89481f18332d7bc4f6e8f2bb48ab7"
+  },
+  "sampler_replacements": [
+    [
+      "    def __init__(self, path, values):\n        self.path, self.values",
+      "    def __init__(self, path, values, *, require_paired=False, max_tick_age_ms=None):\n        if type(require_paired) is not bool or (max_tick_age_ms is not None and (not finite(max_tick_age_ms) or max_tick_age_ms <= 0)) or (require_paired and max_tick_age_ms is None):\n            raise ValueError('WORLD_TICK_TIMING_POLICY_INVALID')\n        self.require_paired, self.max_tick_age_ms = require_paired, max_tick_age_ms\n        self.timing_clock = None\n        self.path, self.values"
+    ],
+    [
+      "    def sample(self, now):\n        if any(path.is_symlink() for path in (self.path, *self.path.parents)):",
+      "    def sample(self, now):\n        fresh_publication = False\n        if any(path.is_symlink() for path in (self.path, *self.path.parents)):"
+    ],
+    [
+      "            if self.previous:\n                if any(row[key] < self.previous[key] for key in ('elapsed_seconds', 'updates', 'network_ticks')):",
+      "            self._timing_schema(row)\n            if self.previous:\n                if any(row[key] < self.previous[key] for key in ('elapsed_seconds', 'updates', 'network_ticks')):"
+    ],
+    [
+      "                    self.last_progress = now\n            self.previous = row",
+      "                    self.last_progress = now\n                if self.timing_clock == 'observed_tick_callback_realtime':\n                    self._paired_rate(row, self.previous)\n            elif self.timing_clock == 'observed_tick_callback_realtime':\n                row['network_hz'] = row['network_hz_observed_callback'] = row['network_hz_legacy_late'] = 0.0\n                row['network_tick_progress_observed'] = False\n            fresh_publication = True\n            self.previous = row"
+    ],
+    [
+      "        safe = {key: row[key] for key in keys if finite(row.get(key))}\n        for key in ('gc_counter_readable', 'gc_progress_observed'):",
+      "        safe = {key: row[key] for key in keys if finite(row.get(key))}\n        safe['network_hz_clock'] = self.timing_clock\n        safe['network_rate_sample_fresh'] = fresh_publication\n        if self.timing_clock == 'observed_tick_callback_realtime':\n            for key in (*self._paired_fields, 'network_hz_observed_callback', 'network_hz_legacy_late', 'network_tick_age_calculated_ms'):\n                if finite(row.get(key)):\n                    safe[key] = row[key]\n            safe['network_tick_timing_age_valid'] = row['network_tick_timing_age_valid']\n            safe['network_tick_progress_observed'] = row.get('network_tick_progress_observed', False)\n            if self.require_paired and not fresh_publication:\n                # \u041f\u043e\u0432\u0442\u043e\u0440\u043d\u044b\u0439 poll \u043d\u0435 \u0432\u044b\u0434\u0430\u0451\u0442 \u043f\u0440\u0435\u0436\u043d\u044e\u044e \u0447\u0430\u0441\u0442\u043e\u0442\u0443 \u043a\u0430\u043a \u043d\u043e\u0432\u043e\u0435 \u043d\u0430\u0431\u043b\u044e\u0434\u0435\u043d\u0438\u0435.\n                safe['network_hz'] = 0.0\n                safe['network_tick_progress_observed'] = False\n        for key in ('gc_counter_readable', 'gc_progress_observed'):"
+    ],
+    [
+      "    def sample(self, now):\n        fresh_publication = False\n",
+      "    _paired_fields = ('frame_unscaled_seconds', 'network_tick_last_realtime_seconds',\n                      'network_tick_last_unscaled_seconds', 'network_tick_last_local_seconds',\n                      'network_tick_gap_max_ms', 'network_tick_age_ms', 'network_tick_batch_max')\n\n    def _timing_schema(self, row):\n        present = set(self._paired_fields).intersection(row)\n        if present and len(present) != len(self._paired_fields):\n            raise ValueError('WORLD_TICK_TIMING_INCOMPLETE')\n        paired = bool(present)\n        if self.require_paired and not paired:\n            raise ValueError('WORLD_TICK_TIMING_REQUIRED')\n        clock = 'observed_tick_callback_realtime' if paired else 'legacy_publication_realtime'\n        if self.timing_clock is not None and self.timing_clock != clock:\n            raise ValueError('WORLD_TICK_TIMING_SCHEMA_CHANGED')\n        self.timing_clock = clock\n        if not paired:\n            return\n        for key in self._paired_fields:\n            if not finite(row[key]) or row[key] < 0:\n                raise ValueError('WORLD_TICK_TIMING_INVALID')\n        if type(row['network_tick_batch_max']) is not int:\n            raise ValueError('WORLD_TICK_TIMING_BATCH_INVALID')\n        last = row['network_tick_last_realtime_seconds']\n        if last > row['elapsed_seconds'] or row['network_tick_last_unscaled_seconds'] > row['frame_unscaled_seconds']:\n            raise ValueError('WORLD_TICK_TIMING_FUTURE')\n        if row['network_ticks'] == 0:\n            if any(row[k] != 0 for k in ('network_tick_last_realtime_seconds', 'network_tick_last_unscaled_seconds',\n                                         'network_tick_last_local_seconds', 'network_tick_gap_max_ms', 'network_tick_batch_max')):\n                raise ValueError('WORLD_TICK_TIMING_COUNTER_MISMATCH')\n            age = 0.0\n        else:\n            if last <= 0:\n                raise ValueError('WORLD_TICK_TIMING_NOT_OBSERVED')\n            age = (row['elapsed_seconds'] - last) * 1000\n        if abs(age - row['network_tick_age_ms']) > .01:\n            raise ValueError('WORLD_TICK_TIMING_AGE_MISMATCH')\n        row['network_tick_age_calculated_ms'] = age\n        row['network_tick_timing_age_valid'] = (row['network_ticks'] > 0\n            and (self.max_tick_age_ms is None or age <= self.max_tick_age_ms))\n\n    def _paired_rate(self, row, previous):\n        # \u0422\u043e\u0442 \u0436\u0435 adjacent counter; \u0442\u043e\u043b\u044c\u043a\u043e \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u044b\u0435 REAL \u043e\u0442\u043c\u0435\u0442\u043a\u0438 \u0435\u0433\u043e callback \u0432\u043c\u0435\u0441\u0442\u043e \u043f\u043e\u0437\u0434\u043d\u0435\u0433\u043e \u043a\u043e\u043d\u0446\u0430 \u043a\u0430\u0434\u0440\u0430.\n        for key in ('frame_unscaled_seconds', 'network_tick_last_realtime_seconds', 'network_tick_last_unscaled_seconds'):\n            if row[key] < previous[key]:\n                raise ValueError('WORLD_TICK_TIMING_REGRESSION')\n        count = row['network_ticks'] - previous['network_ticks']\n        elapsed = row['elapsed_seconds'] - previous['elapsed_seconds']\n        row['network_hz_legacy_late'] = count / elapsed if elapsed > 0 else 0.0\n        callback_elapsed = row['network_tick_last_realtime_seconds'] - previous['network_tick_last_realtime_seconds']\n        if count == 0:\n            if callback_elapsed != 0 or row['network_tick_last_unscaled_seconds'] != previous['network_tick_last_unscaled_seconds']:\n                raise ValueError('WORLD_TICK_TIMING_COUNTER_MISMATCH')\n            rate = 0.0\n        elif callback_elapsed <= 0:\n            raise ValueError('WORLD_TICK_TIMING_COUNTER_MISMATCH')\n        elif previous['network_ticks'] == 0:\n            rate = 0.0  # \u041d\u0435\u0442 \u043f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0435\u0433\u043e \u043d\u0430\u0431\u043b\u044e\u0434\u0451\u043d\u043d\u043e\u0433\u043e callback \u0434\u043b\u044f \u0447\u0435\u0441\u0442\u043d\u043e\u0439 \u043f\u0430\u0440\u044b.\n        else:\n            rate = count / callback_elapsed\n        row['network_hz_observed_callback'] = rate\n        row['network_tick_progress_observed'] = count > 0 and previous['network_ticks'] > 0\n        row['network_hz'] = rate if row['network_tick_timing_age_valid'] else 0.0\n\n    def sample(self, now):\n        fresh_publication = False\n"
+    ]
+  ],
+  "sampler_full_inverse_exact": true,
+  "driver_old": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/terminal-control-v14-staged/load-clients-terminal-drain-v14.py",
+    "sha256": "c1458e038bf6cc064fb3bff1b73f083c90c19b117714028f2291d25fdb7dcd7c"
+  },
+  "driver_new": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/paired-callback-rate-v15-staged/load-clients-paired-callback-v15.py",
+    "sha256": "0dbd3b22d83ccbd2b038d7b08597cbf37bba3bbae67a6d91899228d25a5fb7b8"
+  },
+  "driver_one_replacement": [
+    "return metrics.WorldLogMetrics(path, values)",
+    "return metrics.WorldLogMetrics(path, values, require_paired=True, max_tick_age_ms=args.max_frame_ms)"
+  ],
+  "driver_inverse_exact": true,
+  "Actor_R5_entire_source_byteexact": true,
+  "current_requires_complete_paired_schema_no_allmissing_fallback": true,
+  "same_adjacent_counter_real_callback_denominator_no_smoothing": true,
+  "same27Hz_and_framep99_cap500_and_all_FPS_physics_TTL_FIFO_traffic_cadences": true,
+  "tick_age_bound_uses_existing_args_max_frame_ms_no_new_gap_p100_gate": true,
+  "latelegacy_rate_gap_batch_age_remain_in_output": true,
+  "fulllegacy_compatibility_clock_explicitly_labeled": true,
+  "meaningful_actual_sampler_offline_cases_required_before_ready": true,
+  "capacity_or_runtime_PASS": false
+}

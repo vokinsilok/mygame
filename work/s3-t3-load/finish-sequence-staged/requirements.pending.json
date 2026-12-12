@@ -1,0 +1,454 @@
+{
+  "purpose": "devgame-s3-load-finish-sequence-source-v1",
+  "execution_ready": false,
+  "actual_execution": false,
+  "source_qualification": "protected active f6a/source459 unchanged; external7498 exact separately reviewed and bound; guard does not qualify external driver by itself",
+  "canonical": {
+    "client_build": "Mac33",
+    "server_build": "LinuxARM64r18",
+    "source_count": 459,
+    "client_files": 311,
+    "server_files": 956,
+    "source_sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14",
+    "build_sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e",
+    "game_assembly_sha256": "bc24911dcae8cea36fc4d3085d94fbb9709a21fad00bc832a3fde39349adebb1"
+  },
+  "phases": {
+    "t3-load-meshy-smoke1": {
+      "existing_saved_namespace": true,
+      "run_id": "af7112888c5d475180f010240963802a",
+      "server_id": "b70abf8f-b532-4226-a60b-ed3d4200edce",
+      "runtime": null,
+      "world_log": null,
+      "live_outer_preflight": null,
+      "reviewed_preliminary_binding": null,
+      "external_driver_carry": null,
+      "reserved_once_marker": null,
+      "started_once_marker": null,
+      "full50_baseline": null,
+      "driver_argv_template": [
+        "python3",
+        "/Users/vokinsilok/DevGame/work/s3-t3-load/load-clients-activity-storage-v2.py",
+        "--run",
+        "t3-load-meshy-smoke1",
+        "--client",
+        "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FrozenBuilds/Mac33/DevGameS1.app/Contents/MacOS/DevGameS3",
+        "--world-log",
+        null,
+        "--count",
+        "5",
+        "--cluster",
+        "5",
+        "--seconds",
+        "240",
+        "--status-interval",
+        "5",
+        "--ramp-seconds",
+        "420",
+        "--stage-seconds",
+        "20",
+        "--summary-interval",
+        "30",
+        "--activity-grace",
+        "30",
+        "--max-rss-mb",
+        "12288",
+        "--max-world-rss-mb",
+        "4096",
+        "--min-memory-free-percent",
+        "10",
+        "--min-disk-gb",
+        "5",
+        "--max-evidence-mb",
+        "64",
+        "--max-private-mb",
+        "256",
+        "--max-logs-mb",
+        "512",
+        "--max-frame-ms",
+        "500",
+        "--min-network-hz",
+        "27",
+        "--min-input-hz",
+        "5"
+      ],
+      "driver_measured_seconds": 240,
+      "count": 5,
+      "designated_cluster": 5,
+      "rest_profile": false,
+      "Docker_main_seconds": 900,
+      "host_main_seconds": 900,
+      "Docker_tail_seconds": null,
+      "host_tail_seconds": null,
+      "tail_start_main_elapsed_seconds": null,
+      "observer_binding": null,
+      "host_binding": null,
+      "observer_tail_binding": null,
+      "host_tail_binding": null,
+      "measurement_execution_authorized": false
+    },
+    "t3-load-meshy-r1": {
+      "existing_saved_namespace": false,
+      "run_id": null,
+      "server_id": null,
+      "runtime": null,
+      "world_log": null,
+      "live_outer_preflight": null,
+      "reviewed_preliminary_binding": null,
+      "external_driver_carry": null,
+      "reserved_once_marker": null,
+      "started_once_marker": null,
+      "full50_baseline": null,
+      "driver_argv_template": [
+        "python3",
+        "/Users/vokinsilok/DevGame/work/s3-t3-load/load-clients-activity-storage-v2.py",
+        "--run",
+        "t3-load-meshy-r1",
+        "--client",
+        "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FrozenBuilds/Mac33/DevGameS1.app/Contents/MacOS/DevGameS3",
+        "--world-log",
+        null,
+        "--count",
+        "50",
+        "--cluster",
+        "30",
+        "--seconds",
+        "600",
+        "--status-interval",
+        "5",
+        "--ramp-seconds",
+        "420",
+        "--stage-seconds",
+        "20",
+        "--summary-interval",
+        "30",
+        "--activity-grace",
+        "30",
+        "--max-rss-mb",
+        "12288",
+        "--max-world-rss-mb",
+        "4096",
+        "--min-memory-free-percent",
+        "10",
+        "--min-disk-gb",
+        "5",
+        "--max-evidence-mb",
+        "64",
+        "--max-private-mb",
+        "256",
+        "--max-logs-mb",
+        "512",
+        "--max-frame-ms",
+        "500",
+        "--min-network-hz",
+        "27",
+        "--min-input-hz",
+        "5"
+      ],
+      "driver_measured_seconds": 600,
+      "count": 50,
+      "designated_cluster": 30,
+      "rest_profile": false,
+      "Docker_main_seconds": 1320,
+      "host_main_seconds": 1320,
+      "Docker_tail_seconds": null,
+      "host_tail_seconds": null,
+      "tail_start_main_elapsed_seconds": null,
+      "observer_binding": null,
+      "host_binding": null,
+      "observer_tail_binding": null,
+      "host_tail_binding": null,
+      "measurement_execution_authorized": false
+    },
+    "t3-soak-meshy-r1": {
+      "existing_saved_namespace": false,
+      "run_id": null,
+      "server_id": null,
+      "runtime": null,
+      "world_log": null,
+      "live_outer_preflight": null,
+      "reviewed_preliminary_binding": null,
+      "external_driver_carry": null,
+      "reserved_once_marker": null,
+      "started_once_marker": null,
+      "full50_baseline": null,
+      "driver_argv_template": [
+        "python3",
+        "/Users/vokinsilok/DevGame/work/s3-t3-load/load-clients-activity-storage-v2.py",
+        "--run",
+        "t3-soak-meshy-r1",
+        "--client",
+        "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FrozenBuilds/Mac33/DevGameS1.app/Contents/MacOS/DevGameS3",
+        "--world-log",
+        null,
+        "--count",
+        "50",
+        "--cluster",
+        "30",
+        "--seconds",
+        "28800",
+        "--status-interval",
+        "2",
+        "--rest-profile",
+        "--ramp-seconds",
+        "420",
+        "--stage-seconds",
+        "20",
+        "--summary-interval",
+        "30",
+        "--activity-grace",
+        "30",
+        "--max-rss-mb",
+        "12288",
+        "--max-world-rss-mb",
+        "4096",
+        "--min-memory-free-percent",
+        "10",
+        "--min-disk-gb",
+        "5",
+        "--max-evidence-mb",
+        "64",
+        "--max-private-mb",
+        "256",
+        "--max-logs-mb",
+        "512",
+        "--max-frame-ms",
+        "500",
+        "--min-network-hz",
+        "27",
+        "--min-input-hz",
+        "5"
+      ],
+      "driver_measured_seconds": 28800,
+      "count": 50,
+      "designated_cluster": 30,
+      "rest_profile": true,
+      "Docker_main_seconds": 28800,
+      "host_main_seconds": 28800,
+      "Docker_tail_seconds": 1800,
+      "host_tail_seconds": 1800,
+      "tail_start_main_elapsed_seconds": 28500,
+      "observer_binding": null,
+      "host_binding": null,
+      "observer_tail_binding": null,
+      "host_tail_binding": null,
+      "measurement_execution_authorized": false
+    }
+  },
+  "return0": {
+    "runtime": null,
+    "guard_binding": null,
+    "live_outer_preflight": null,
+    "actual_before_CP": null,
+    "first_only_marker": null,
+    "source_route": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake2-current-start/route-proposed.json",
+      "sha256": "e06d0bbf466ef3493b73f33866ed1ce06ae2b0252ba4c911bbb43c38d95f8086"
+    },
+    "private_copy": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/load-handoff/retake2-return0.route.json",
+    "max_seconds": 180,
+    "max_command_seconds": 25,
+    "tolerance": 0.08,
+    "expected_owner": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+    "waypoints_xz": [
+      [
+        7.75,
+        5.5
+      ],
+      [
+        7.75,
+        3.25
+      ],
+      [
+        9,
+        3.25
+      ],
+      [
+        9,
+        -4
+      ],
+      [
+        -7.8,
+        -4
+      ],
+      [
+        -7.8,
+        -3
+      ]
+    ]
+  },
+  "fresh_phase_setup": {
+    "wrapper": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/fresh-phases/prepare-fresh-population.py",
+      "sha256": "31dc177df140c88428c55d784cfff41692bb34c6111ea6924475a1a802c7c0dd"
+    },
+    "manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/fresh-phases/manifest.json",
+      "sha256": "9b64f78de9a962c36ee6096e9f2a997c140d5c1094cf11901702c6870a598554"
+    },
+    "fresh_only": [
+      "t3-load-meshy-r1",
+      "t3-soak-meshy-r1"
+    ],
+    "common_only_ready_proof": null,
+    "actual_population_binding": null,
+    "actual_single_seed_report_and_RO_post50_doc7": null,
+    "never_for_saved_smoke": true
+  },
+  "required_existing_bindings": {
+    "preliminary_template": "/Users/vokinsilok/DevGame/work/s3-t3-load/canonical33-preliminary/bindings-preliminary.pending.json",
+    "host_template": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-host-resource/binding.pending.json",
+    "fresh_population_template": "/Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/fresh-phases/binding.pending.json",
+    "new_siblings_only": true,
+    "final_qualification_flags_remain_false": true
+  },
+  "resource_scope": {
+    "machine_GiB": 24,
+    "FIFO_service_roles": 14,
+    "FIFO_capacity": 1,
+    "actual_return_before_fixed_deadline_required": true,
+    "main_max_seconds": 28800,
+    "overlap_tail_seconds": 1800,
+    "tail_delay": 28500,
+    "iostat_first_since_boot_excluded_from_rate": true,
+    "host_disk": null,
+    "PG_dirs_shared_cluster_scope_only": true,
+    "per_PG_physical_IO_new_gate": false,
+    "headless_GPU_proof": false,
+    "managed_bytes_are_GC_rate": false,
+    "GPU_actual_installed_Metal20s": "separate pending evidence; no headless substitution",
+    "early_late_memory_leak_observations_required": true
+  },
+  "no_parallel_measurement": [
+    "Corpse/native/GUI/renderedMetal",
+    "Editor/import/build",
+    "Blender/export",
+    "pack/sign/install"
+  ],
+  "preserved_FAILs": [
+    "203d74dfca9f28a8dc6dac633d33ce9ad189fdf1c4b61cadd4230f2412bddecd",
+    "1ecd1a846f1bc0e4c26932dea2456225bd415078bdd1fa0c4d21187cb78df98c"
+  ],
+  "preserved_baseline_sha256": "8ed5207f17d5f2ed8eab076d7c44737156a32f54c54e79deb8cfd1177205ef1b",
+  "source_refs": {
+    "work/s3-t3-load/retake2-current-start/manifest.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake2-current-start/manifest.json",
+      "sha256": "c207a2dbb3c632f73a00306b9d06dc9162a4bf0406e28fd34132dff0ad099256"
+    },
+    "work/s3-t3-load/retake2-current-start/route-proposed.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake2-current-start/route-proposed.json",
+      "sha256": "e06d0bbf466ef3493b73f33866ed1ce06ae2b0252ba4c911bbb43c38d95f8086"
+    },
+    "work/s3-t3-load/activity-storage-v2/manifest.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/activity-storage-v2/manifest.json",
+      "sha256": "13f59e947019604ac4f7148d9f36687f3e96df66859d14db1df6959a9e36353e"
+    },
+    "work/s3-t3-load/load-clients-activity-storage-v2.py": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-clients-activity-storage-v2.py",
+      "sha256": "7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68"
+    },
+    "work/s3-t3-load/canonical33-preliminary/manifest.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/canonical33-preliminary/manifest.json",
+      "sha256": "6cb6749a5e30bb021c48b9d6e20fb634e91cd47ab84c803d0086b0327168af4c"
+    },
+    "work/s3-t3-load/canonical33-preliminary/guard-preliminary-v1.py": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/canonical33-preliminary/guard-preliminary-v1.py",
+      "sha256": "6dd72a2b4e4f60031ccef06b68ea63bd7ebe7f7632f904b8bdaed72a258f9f12"
+    },
+    "work/s3-t3-load/canonical33-preliminary/preflight-smoke33.py": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/canonical33-preliminary/preflight-smoke33.py",
+      "sha256": "638b7fbc9dd88feb79598110671e78f3ed52b7384af6e27a92c1427e080fe448"
+    },
+    "work/s3-t3-load/canonical33-preliminary/capture-retake-baseline.py": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/canonical33-preliminary/capture-retake-baseline.py",
+      "sha256": "8f97ab513b51116bf05f04892648518940a6612ef4e6342c1a6707b1c7db40f6"
+    },
+    "work/s3-t3-load/retake-baseline-decoder/manifest.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake-baseline-decoder/manifest.json",
+      "sha256": "fca3b8f2516888ede7dfb8988b769c771a6bb4c6b1cc62049fcc431934061648"
+    },
+    "work/s3-t3-load/retake-baseline-decoder/root-compile-proof.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake-baseline-decoder/root-compile-proof.json",
+      "sha256": "c026c5f44423a3579b9bf0b4d18b1da2650e21ea8dfddbe8e49f307bc7d5c378"
+    },
+    "work/s3-t3-load/fixture-scene-fix-staged/fresh-phases/manifest.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/fresh-phases/manifest.json",
+      "sha256": "9b64f78de9a962c36ee6096e9f2a997c140d5c1094cf11901702c6870a598554"
+    },
+    "work/s3-t3-load/fixture-scene-fix-staged/fresh-phases/prepare-fresh-population.py": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/fresh-phases/prepare-fresh-population.py",
+      "sha256": "31dc177df140c88428c55d784cfff41692bb34c6111ea6924475a1a802c7c0dd"
+    },
+    "work/s3-t3-metrics-prep/canonical33-host-resource/manifest.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-host-resource/manifest.json",
+      "sha256": "386615f392b1b86ec94fa1ba040700c803b2baf40bd85f19d6c63dec4d77f795"
+    },
+    "work/s3-t3-metrics-prep/canonical33-host-resource/host-resource.py": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-host-resource/host-resource.py",
+      "sha256": "424e28b4ca2d2b90f6be3a82a6349b026bc75a89276e8538f9d32f91730f915d"
+    },
+    "work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py",
+      "sha256": "cf919d8bb604c21f2d0af94467c558e3cb8d662c57e4f5036b87f26c8c4a6ba1"
+    },
+    "tools/s3/load-clients.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/load-clients.py",
+      "sha256": "f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c"
+    },
+    "tools/s3/load-metrics.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/load-metrics.py",
+      "sha256": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271"
+    },
+    "tools/s3/run-isolated.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/run-isolated.py",
+      "sha256": "e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b"
+    },
+    "tools/s3/isolated-world.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/isolated-world.py",
+      "sha256": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3"
+    },
+    "tools/s3/gameplay-probe.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/gameplay-probe.py",
+      "sha256": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd"
+    },
+    "tests/s3/ScenarioFixture/Program.cs": {
+      "path": "/Users/vokinsilok/DevGame/tests/s3/ScenarioFixture/Program.cs",
+      "sha256": "669a9953daf224bfd71c68399872d86e55e130db35f07f111be0473644192c10"
+    },
+    "work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+      "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+    },
+    "work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json",
+      "sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14"
+    },
+    "work/s3-t3-integration/candidate-33-remote-equipment/compile-witness.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/compile-witness.json",
+      "sha256": "e1a2fa38aa8f24370995a917df40553896c990a31f7109ecd743fce21d316e1c"
+    },
+    "work/s3-t3-load/load-sites-s3b-r3.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-sites-s3b-r3.json",
+      "sha256": "44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64"
+    },
+    "work/s3-t3-load/t3-load-meshy-smoke1-20261102-021434-b13b2577/summary.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261102-021434-b13b2577/summary.json",
+      "sha256": "203d74dfca9f28a8dc6dac633d33ce9ad189fdf1c4b61cadd4230f2412bddecd"
+    },
+    "work/s3-t3-load/t3-load-meshy-smoke1-20261102-025226-48a03cc9/summary.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261102-025226-48a03cc9/summary.json",
+      "sha256": "1ecd1a846f1bc0e4c26932dea2456225bd415078bdd1fa0c4d21187cb78df98c"
+    },
+    "work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/retake-capture-419c2f03382d4a4596a597b492703721/baseline-assessment.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/retake-capture-419c2f03382d4a4596a597b492703721/baseline-assessment.json",
+      "sha256": "8ed5207f17d5f2ed8eab076d7c44737156a32f54c54e79deb8cfd1177205ef1b"
+    },
+    "work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/retake-capture-419c2f03382d4a4596a597b492703721/decoded-current-baseline.json": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/retake-capture-419c2f03382d4a4596a597b492703721/decoded-current-baseline.json",
+      "sha256": "5ec8a35f7a1e740baf3cd798400b515f975c4f933542c167cfc31eea2c84b4d1"
+    }
+  },
+  "limits_changed": false,
+  "new_helpers": false,
+  "future_execution_requires_same_review": true
+}

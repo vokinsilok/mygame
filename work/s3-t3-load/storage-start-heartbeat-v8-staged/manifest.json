@@ -1,0 +1,38 @@
+{
+  "status": "SOURCE_PREPARED_REVIEW_PENDING",
+  "execution_ready": false,
+  "actual_execution": false,
+  "driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py",
+    "sha256": "db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0"
+  },
+  "patch": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-start-heartbeat-v8-staged/start-heartbeat-v8.patch",
+    "sha256": "bc92724d98ed1b4c3935780bc04588f8e8823aa0dc56fc401ece241697eda2f0"
+  },
+  "before_V7": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-busy-retry-v7-staged/load-clients-storage-busy-retry-v7.py",
+    "sha256": "9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276"
+  },
+  "inverse_byte_exact_V7": true,
+  "root_AST_parse_only": true,
+  "source_finding": "All NativeClient objects are constructed before staged ramp20s; SDK ctor last_pong expires12s before later batches spawn. Reset only at Actor.start entry, fail second start.",
+  "clock_anchor": "before first per-actor login/spawn, same behavior as initial5; no steady heartbeat renewal",
+  "unchanged": {
+    "steady_heartbeat_seconds": 12,
+    "initial_control_seconds": 29,
+    "client_start_seconds": 25,
+    "ramp_seconds": 420,
+    "stage_seconds": 20,
+    "measured_seconds": [
+      240,
+      600,
+      28800
+    ],
+    "all_V7_request_FIFO_routes_parking_rest_and_caps": true,
+    "SDK_d616_unchanged": true,
+    "source587_build39_unchanged": true
+  },
+  "scoped_carry": "V7 whole smoke9409bbf1/profile00dbaace/durable50aa8ba3; no broad replay. Future50 staged entry is addressed runtime retest.",
+  "runtime_or_ids_or_once_pins": null
+}

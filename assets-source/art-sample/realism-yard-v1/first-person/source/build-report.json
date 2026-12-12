@@ -1,0 +1,53 @@
+{
+  "status": "source exported, Blender production previews rendered; not tested in Unity",
+  "arm_vertices": {
+    "FP_R_Sleeve_Glove_LOD0": 5032,
+    "FP_L_Sleeve_Glove_LOD0": 5009
+  },
+  "carbine_parts": 213,
+  "carbine_triangles": 52656,
+  "rig_bones": 48,
+  "source_owner_original_unchanged": true,
+  "render": "Cycles32samples CPU2threads 1440x900",
+  "actions": [
+    "FP_Hold_Breath_Source"
+  ],
+  "full_gameplay_hand_animation": false,
+  "producer_review": {
+    "images": [
+      "preview/fp-hold.png",
+      "preview/production-closeup.png",
+      "preview/right-side-inspection.png"
+    ],
+    "viewed_with": "view_image",
+    "corrected": [
+      "right-screen camera placement/handedness",
+      "MagazinePivot/BoltPivot parenting",
+      "grip contact and support-hand lateral placement",
+      "camera-relative distance"
+    ],
+    "limitations": [
+      "Full articulated gameplay animations absent",
+      "Unity/runtime not checked by producer",
+      "Final tangent normal convention/influence limit needs engine check"
+    ]
+  },
+  "final_exports": {
+    "source/realism-fp-v1.blend": {
+      "bytes": 1340814,
+      "sha256": "d9081d20c2661a9bb70c0d9dff94795bc0ec22d6dc4c2deb54a90610d104b8dc"
+    },
+    "export/realism-fp-v1.fbx": {
+      "bytes": 2379132,
+      "sha256": "66332f75e9080ebd8a2f8f4971384ecb20c553017daa21c7e71d94db74dbc141"
+    },
+    "export/carbine-lod0.obj": {
+      "bytes": 10080334,
+      "sha256": "7e88f466d2b572d04106b83c9067c73da553669dd80a5ddba45a46a77edc83bd"
+    },
+    "export/carbine-lod1.obj": {
+      "bytes": 5587790,
+      "sha256": "9fd78bede07c8cac3a5ee9820ae6dcc8bc12bc5f07bc840ab096a3f24530b57d"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-09",
+  "mode": "inspect-only; no product writes/tests/services/SQL",
+  "source_hashes": {
+    "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4VehicleClientBridge.cs": "d22f317032d79bf67cba3bdea40cd19acc61e0fbc5b89da8bfa5933de178ce5b",
+    "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4VehicleClientView.cs": "a367a0112731691529a1e41bb5857fe418544aa50f86704e61a5f62e271e62e5",
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "f48761a2df60b32515ebf5e188e91531143ff707ef0208afa59fa2a717bcbbfb"
+  },
+  "found_activation_uses_quote": false,
+  "path": [
+    "ShowMarket",
+    "vehicle-market request",
+    "VAC1 market data",
+    "SelectFoundContent local confirmation",
+    "Confirm sends stable authored admin intent"
+  ],
+  "confirmed_source_window": {
+    "bridge_lines": [
+      151,
+      153,
+      222,
+      231,
+      688
+    ],
+    "description": "Auto Refresh starts request; pending/interactable repaint may wait until next .25s Render. A previously enabled button can pass probe IsInteractable while SelectFoundContent rejects request!=null."
+  },
+  "observed_native77": {
+    "case": "55c1b457d14a4b018ee3cb5d2d1628fb",
+    "step10": "button_binding_invoked only; probe already checks IsInteractable but does not check callback postcondition",
+    "capture0011": "pending true, confirmation null"
+  },
+  "runtime_causality": "UNPROVEN: missing request.Action/Operation and exact SelectFoundContent guard result at invocation",
+  "recommendation": "Synchronize pending/interactable Render immediately when a new UI request starts, while retaining ownership/session/server guards and same-operation retry. This is a bounded visual state synchronization change, not authorization relaxation. Root sole product writer; integrate only after its inspection.",
+  "do_not_repeat_or_undo_committed_operation": "e7600f31-531e-8429-5ba6-ac1e5bbc701d",
+  "gate": "Existing T4; no new test gate or full suite suggested"
+}

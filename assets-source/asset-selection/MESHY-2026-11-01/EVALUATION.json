@@ -1,0 +1,148 @@
+{
+  "id": "MESHY-2026-11-01",
+  "dateMoscow": "2026-11-01",
+  "status": "research-only-not-purchase-authorized",
+  "question": "Сколько моделей можно получить для DevGame по подписке Meshy и для каких категорий это разумно.",
+  "authorization": {
+    "purchase": false,
+    "paidGeneration": false,
+    "assetImport": false,
+    "previousFreeCandidatesApproved": false
+  },
+  "pricing": {
+    "currencyObserved": "EUR",
+    "billing": "monthly, before first-month promotion",
+    "plans": [
+      {
+        "name": "Pro",
+        "price": 19,
+        "credits": 1000,
+        "webFreeRetriesPerTask": 4
+      },
+      {
+        "name": "Premium",
+        "price": 38,
+        "credits": 3000,
+        "webFreeRetriesPerTask": 12
+      },
+      {
+        "name": "Ultra",
+        "price": 95,
+        "credits": 8000,
+        "webFreeRetriesPerTask": 40
+      }
+    ],
+    "source": "https://www.meshy.ai/pricing",
+    "monthlyCreditsDoNotRollOver": true
+  },
+  "calculation": {
+    "basis": "Web workspace Meshy 7/7.1 default detailed generation, not Lite; actual pre-run charge takes priority.",
+    "geometryCredits": 25,
+    "texture2K4KCredits": 10,
+    "fullTexturedAttemptCredits": 35,
+    "allFirstAttemptsSuccessfulTexturedResults": {
+      "Pro": 28,
+      "Premium": 85,
+      "Ultra": 228
+    },
+    "planningAssumptions": [
+      "Не измеренная доля пригодности, а предварительный бюджет.",
+      "3–5 оплаченных вариантов формы на отобранный обычный предмет, затем одна текстура; ориентир 85–135 кредитов.",
+      "Около 20% запаса на изображения, повторные текстуры, дополнительные операции и отбракованные задачи.",
+      "Бесплатные web-повторы могут повысить выход; в гарантированный бюджет не включены.",
+      "Ручная подготовка в Blender/Unity не оплачивается этими кредитами, но требует времени."
+    ],
+    "roughSelectedOrdinaryAssetsPerMonth": {
+      "Pro": "5–10",
+      "Premium": "15–30",
+      "Ultra": "45–80"
+    },
+    "notGuaranteeOfFinishedInGameAssets": true,
+    "webCosts": "https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost",
+    "webDocs": "https://docs.meshy.ai/en/webapp/pricing",
+    "apiCostsSeparate": "https://help.meshy.ai/en/articles/16815622-how-many-credits-does-each-meshy-api-task-cost"
+  },
+  "productionJudgment": {
+    "primary": [
+      "статичные предметы окружения",
+      "простая мебель и реквизит",
+      "отдельные предметы инвентаря"
+    ],
+    "requiresAdditionalWork": [
+      "рюкзаки и разгрузки: посадка и веса",
+      "базовые тела: анатомия, единая сетка и скелет, деформации",
+      "мутанты: нестандартная анатомия и анимации"
+    ],
+    "doNotPromiseAsGeneratedReady": [
+      "руки от первого лица",
+      "оружие с раздельными механизмами и анимацией перезарядки",
+      "модульная архитектура с точными стыками",
+      "целая игровая карта",
+      "GUI/UX"
+    ],
+    "pipeline": [
+      "собственный согласованный референс с ракурсами",
+      "отбор формы без оплаты текстур всех вариантов",
+      "подготовка сетки и масштаба",
+      "текстуры выбранного результата",
+      "Blender: исправления, LOD, коллизии, сокеты/rig по необходимости",
+      "Unity: материалы текущего Built-in/Linear проекта и визуальный просмотр в игровом срезе"
+    ],
+    "qualityIsNotGuaranteedBySubscriptionTier": true
+  },
+  "recommendation": "Первый месяц Pro для ограниченной разнородной партии; после её показа решать переход на Premium. Годовую подписку и массовое расходование до фактического качества не планировать.",
+  "sources": [
+    "https://www.meshy.ai/pricing",
+    "https://help.meshy.ai/en/articles/12062933-which-meshy-plan-is-right-for-you-free-vs-pro-vs-premium-vs-ultra",
+    "https://help.meshy.ai/en/articles/10000507-how-many-credits-does-each-generation-task-cost",
+    "https://help.meshy.ai/en/articles/16815622-how-many-credits-does-each-meshy-api-task-cost",
+    "https://help.meshy.ai/en/articles/16102152-fix-character-pose-face-and-hand-issues-in-meshy",
+    "https://docs.meshy.ai/en/webapp/guides/3d-model/remesh",
+    "https://docs.meshy.ai/en/webapp/guides/3d-model/rigging",
+    "https://help.meshy.ai/en/articles/15724161-how-to-export-meshy-models-with-colors-and-textures",
+    "https://intercom.help/meshy/en/articles/16102098-can-i-use-meshy-assets-commercially"
+  ],
+  "continuationOfFreeSearch": {
+    "fourAdditionalEquipmentCandidates": [
+      {
+        "name": "[Free] Modern Combat Knife",
+        "author": "float3D",
+        "url": "https://assetstore.unity.com/packages/3d/props/weapons/free-modern-combat-knife-178655",
+        "license": "Unity Standard Asset Store EULA",
+        "trisReported": 928
+      },
+      {
+        "name": "Military chest rig",
+        "author": "Pieter Ferreira",
+        "url": "https://sketchfab.com/3d-models/31e7a2e8130d4f41a1c97e2e8327f815",
+        "license": "CC BY 4.0",
+        "trisMetadata": 68056
+      },
+      {
+        "name": "Military gloves",
+        "author": "Karnaval",
+        "url": "https://sketchfab.com/3d-models/86ce519b150a48bf9aea8ab9212b9482",
+        "license": "CC BY 4.0",
+        "trisMetadata": 11048
+      },
+      {
+        "name": "Game-Ready Boots",
+        "author": "ArtistForge16",
+        "url": "https://sketchfab.com/3d-models/e17df79947b949a092b84eea18904b58",
+        "license": "CC BY 4.0",
+        "trisMetadata": 5648
+      }
+    ],
+    "allUnapproved": true,
+    "modelArchivesDownloaded": false,
+    "maleUnderwearStrongReadyCandidateStillUnconfirmed": true
+  },
+  "checks": {
+    "officialPublicPricingAndDocsRead": true,
+    "subscriptionPurchased": false,
+    "MeshyGeneratedOurAssets": false,
+    "modelsDownloaded": false,
+    "unityRun": false,
+    "testsRun": false
+  }
+}

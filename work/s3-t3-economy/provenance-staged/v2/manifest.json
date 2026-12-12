@@ -1,0 +1,40 @@
+{
+  "mode": "STAGED QA v2 delta, not applied/run",
+  "patch_sha256": "228f52ec30481d20d749251cd440755fafd8405e4ac8792b4bc3f30c537cd0bc",
+  "files": {
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": {
+      "before": "f3022f53a39dff8a7a6b6ccd46e99d5a72d09fa7da12a7da30e7005680a6012f",
+      "after": "27d02826699a7ee5ed4d691796f2e34c16acab403536b9ef5f6d00e181ac6f72"
+    },
+    "tools/s3/provenance-route.py": {
+      "before": "71c56877a2e35bb5f695aab8aa2c86ad96b28c18ae73dcfe66c4ad9aae8aae1f",
+      "after": "057f686008cacaae65a53ea3c91e0945ef15006bd330f123b2cf1f7fddee5fd4"
+    }
+  },
+  "dependencies": {
+    "product_patch": "707f085996aaf06a6fa00ed858687030b081e29e5743c747a00ca077255b1beb",
+    "product_active_after_sha": {
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs": "c1f2c308fb8fc2958a471a18190c40b172e3fa412a0c3f4354b7b101e40036ef"
+    },
+    "qa_v1_patch": "39cc43279def2ab4edd8bdd31dfd3ad6770cde4949abc18bd5982fc672729306"
+  },
+  "apply_order": [
+    "product already applied after matching SHA",
+    "QA v1",
+    "this QA v2 delta"
+  ],
+  "checks": "runner AST + source contract + dependency/preimage SHA only",
+  "ordinary_actor_only": [
+    8,
+    9
+  ],
+  "no_seed_reset_database_write": true,
+  "product_state": "source-ready per existing reviewer, applied by root; active source never written by QA v2",
+  "runtime_prerequisite": "close old manual preview/Linux8; coherent instrumented Mac22/Linux9 or newer explicitly selected by root",
+  "compile_runs": 0,
+  "runtime_runs": 0,
+  "test_runs": 0,
+  "typed_readback_pending": true,
+  "t3_go": false
+}

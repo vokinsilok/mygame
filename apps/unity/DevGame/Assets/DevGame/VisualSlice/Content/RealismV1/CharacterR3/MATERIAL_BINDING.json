@@ -1,0 +1,116 @@
+{
+  "revision": "REALISM-CHAR-001-r3",
+  "renderer": "Unity Built-in",
+  "verified_in_unity": false,
+  "albedo_sRGB": true,
+  "data_maps_linear": true,
+  "normal_import_type": "NormalMap",
+  "metallic_smoothness_channels": "R=metallic,A=1-roughness",
+  "bindings": [
+    {
+      "material": "R3_Skin",
+      "shader": "Standard",
+      "mode": "Opaque",
+      "albedo": "textures/R3_SkinZonalAlbedo.png",
+      "normal": "textures/DevGame_skin_micro_normal.png",
+      "normal_scale": 0.12,
+      "metallic_smoothness": "textures/R3_SkinMetallicSmoothness.png"
+    },
+    {
+      "material": "R3_EyeAlpha",
+      "shader": "Standard",
+      "mode": "Fade",
+      "albedo": "textures/brown_eye.png",
+      "smoothness": 0.78,
+      "alpha_from_albedo": true,
+      "alpha_source": "albedo.a",
+      "zwrite": false,
+      "note": "Обязательны texture alpha brown_eye.png (FromInput) и Fade. _Color.a=1; Opaque запрещён: он закрывает склеру.",
+      "alpha_is_transparency": true,
+      "color_rgba": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "unity_standard": {
+        "_Mode": 2,
+        "_SrcBlend": 5,
+        "_DstBlend": 10,
+        "_ZWrite": 0,
+        "keyword": "_ALPHABLEND_ON",
+        "render_queue": 3000
+      }
+    },
+    {
+      "material": "R3_Cornea",
+      "shader": "Standard (Specular setup)",
+      "mode": "Transparent",
+      "color_rgba": [
+        1,
+        1,
+        1,
+        0.025
+      ],
+      "specular_rgb": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "smoothness": 0.965,
+      "note": "Прямой Principled export fallback alpha=.025; исходник и binding согласованы. Проверить Unity transparent sorting; роговица остаётся приближением."
+    },
+    {
+      "material": "R3_HairFibers",
+      "shader": "Standard",
+      "mode": "Cutout",
+      "albedo": "textures/R3_HairStrands_AlbedoAlpha.png",
+      "cutoff": 0.25,
+      "smoothness": 0.31,
+      "double_sided_geometry": true
+    },
+    {
+      "material": "R3_BrowFibers",
+      "shader": "Standard",
+      "mode": "Opaque",
+      "color_rgb": [
+        0.022,
+        0.015,
+        0.011
+      ],
+      "smoothness": 0.28
+    },
+    {
+      "material": "R3_SlateCanvas",
+      "shader": "Standard",
+      "mode": "Opaque",
+      "albedo": "textures/R3_CanvasAlbedo.png",
+      "normal": "textures/R3_CanvasNormal.png",
+      "normal_scale": 0.35,
+      "metallic_smoothness": "textures/R3_CanvasMetallicSmoothness.png"
+    },
+    {
+      "material": "R3_Stitch",
+      "shader": "Standard",
+      "mode": "Opaque",
+      "color_rgb": [
+        0.095,
+        0.105,
+        0.11
+      ],
+      "smoothness": 0.16
+    },
+    {
+      "material": "R3_DarkHardware",
+      "shader": "Standard",
+      "mode": "Opaque",
+      "color_rgb": [
+        0.045,
+        0.052,
+        0.055
+      ],
+      "metallic": 0.7,
+      "smoothness": 0.48
+    }
+  ]
+}

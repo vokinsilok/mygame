@@ -1,0 +1,93 @@
+{
+  "purpose": "S3 final game show44 / next immutable local TEST_ONLY QA11",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "execution_ready": false,
+  "resource_hold": true,
+  "files": {
+    "HANDOFF.md": {
+      "sha256": "9b7398efced23bca65465e23c33825ff4de528ac093a83c9e84873f7e28c08d7",
+      "bytes": 11631
+    },
+    "LITERAL_CHANGES.json": {
+      "sha256": "75710222815df7b36ff3313c3697268ef16a18a57cffc62b5ee394012b3d9498",
+      "bytes": 3830
+    },
+    "binding.pending.json": {
+      "sha256": "71bd2628ab5b62e82550d8a7be27c484921e0443a91643de788d943342fce8db",
+      "bytes": 7749
+    },
+    "owner-route.py": {
+      "sha256": "4da6e7f5ef4f053884b4c17fb528249c3b888d932317ee3ee9682955d5828d5c",
+      "bytes": 6719
+    },
+    "qa11-release.py": {
+      "sha256": "6acf82de96f3cbd624d0285bd4c0d28d9957876693a492a6831f35d7c961db1d",
+      "bytes": 20664
+    },
+    "window.pending.json": {
+      "sha256": "05017c91d28ac0693527e83217c47546f782e64e43bb34a9429ddd40f4962331",
+      "bytes": 1468
+    }
+  },
+  "release": {
+    "release_id": "s3.0.0-dev-qa-macos-r11",
+    "sequence": 11,
+    "from_sequence": 10,
+    "channel": "TEST_ONLY",
+    "observed_selected_sha256": "e5f0c7b97e7f4affecc5e16a520272801099bf2a68b7bcf286fd678797e92af6",
+    "fresh_launcher_data_root": "/Users/vokinsilok/DevGame/work/s3-final-show-44-staged/fresh-launcher-data",
+    "existing_QA10_kept_immutable": true
+  },
+  "candidate": {
+    "mac": "Mac44",
+    "windows": "Windows22",
+    "server": "LinuxARM64r29",
+    "counts": {
+      "source": 587,
+      "app": 311,
+      "windows": 318,
+      "server": 957
+    },
+    "manifest_sha256": "f913e4f6a23b5fe84a35cab83364ad7c48674cda84daedcd18ef435ffca35194",
+    "source_sha256": "8f4fab2795933bad4f7941faa9f628159018e357a7e8397d5fd5d9a004d29bf5",
+    "witness_sha256": "feb9f994c9adeb33e104966d613e3632dad9cfcac437582f44976d0fffd8e648",
+    "installed_entry_relative": "DevGameS1.app/Contents/MacOS/DevGameS3"
+  },
+  "source_refs": {
+    "/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa10-head-final-staged/README.md": "c70fdf6ff919c42cd0cdf0b69f1ac0236caa54e040374b2d722be0ba9f877bb7",
+    "/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa10-head-final-staged/owner-route/README.md": "486b42b852363c84bb58a23e38d1cff6949d8ab302ea2f681b27415b0ce34364",
+    "/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa10-head-final-staged/qa10-release-root37-v2.py": "093955fc56d0ce311ea8d1fba25774fc6c509257671f712704e23a3db090975b",
+    "/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa10-head-final-staged/binding-root37-verify-installed-v2.ready.json": "73d5066b1f112db15e6953ce656b62517270f92d1e5f217526814f855feb7e7e",
+    "/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa10-head-final-staged/prepared/package-summary.json": "961c56ded634ff8af73748aa35b8c93fcf8ff2da07c464dc96e3da7bf68062c0",
+    "/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa10-head-final-staged/installed-proof.json": "35e109ec4ddc9db0ca15ba0511d7988fc58ae9bafea025265a7874e9048a614f",
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-44-inventory-preview/FROZEN_BUILD_HASHES.json": "f913e4f6a23b5fe84a35cab83364ad7c48674cda84daedcd18ef435ffca35194",
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-44-inventory-preview/source-pins.json": "8f4fab2795933bad4f7941faa9f628159018e357a7e8397d5fd5d9a004d29bf5",
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-44-inventory-preview/compile-witness.json": "feb9f994c9adeb33e104966d613e3632dad9cfcac437582f44976d0fffd8e648"
+  },
+  "pinned_UI_sources": {
+    "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs": "b40659930b31ece4a8f219998376fe2aec6705ae77236803a88f6da83c4ada10",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Controls.cs": "7f6a027f9c43d42226b36d2a9ed5c4b3084f3bffe21e3177ff81640c0377527c",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs": "c70068557cef90e0c49e52e25712a5fbacc9d24f0f692ce5e6f8b2d937b369cf",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs": "82111810f73bbde1ef823d5b32b0b8a7eeee02270260288bcf13ebde0b8b9f4a"
+  },
+  "runtime_binding": null,
+  "package_summary": null,
+  "installed_proof": null,
+  "actual_GUI44_evidence": [],
+  "checks_performed": [
+    "Адресное чтение текста/JSON без project imports",
+    "Буквальная адаптация существующего publisher, перечень замен в LITERAL_CHANGES",
+    "SHA только небольших staged/public/source JSON и текстов; не hash binary/archive"
+  ],
+  "not_executed": [
+    "Publisher prepare/promote/verify-installed",
+    "Launcher/install/native/UI/capture/Continue/exit",
+    "Unity/build/compiler/tests/services/DB/download/archive"
+  ],
+  "limits": [
+    "Root сообщил actual30mini44 PASS; full50/1320 и separate8h pending",
+    "Существующий scoped art37 carry не является кадрами44",
+    "Runtime SHA связывает файл; PID/argv/live Linux29 и свободное окно подтверждает Root",
+    "Весь T3 и принятие владельцем не PASS"
+  ]
+}

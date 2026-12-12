@@ -1,0 +1,31 @@
+{
+  "python_ast": "PASS",
+  "parsed": [
+    "tools/s3/calendar-materialize.py",
+    "tools/s3/calendar-native.py",
+    "tools/s3/isolated-world.py",
+    "tools/s3/run-isolated.py"
+  ],
+  "active_beforeSHA_unchanged": {
+    "tests/s3/ScenarioFixture/Program.cs": true,
+    "tools/s3/isolated-world.py": true,
+    "tools/s3/run-isolated.py": true
+  },
+  "new_run_exists": false,
+  "no_runtime_or_database_actions_performed": true,
+  "csharp_compile": "NOT_RUN",
+  "domain_or_integration_tests": "NOT_RUN",
+  "native_warning_visibility": "NOT_VERIFIED",
+  "limitations": [
+    "AST does not verify C# APIs or gameplay",
+    "No fixture generation against a database",
+    "No rendered client / actualRepaint evidence",
+    "No general runtime PASS / T3 GO"
+  ],
+  "help": {
+    "calendar-materialize.py": "PASS; argparse only",
+    "calendar-native.py": "PASS; argparse exits before imports"
+  },
+  "json_parse": "PASS",
+  "patch_consistency": "PASS: regenerated from exact before/after copies"
+}

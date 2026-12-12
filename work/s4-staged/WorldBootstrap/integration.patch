@@ -1,0 +1,35 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
+@@ -61,9 +61,11 @@
+                 // Настоящий durable персонаж, без нового coordinator-body и без его движения/обнуления.
+                 Guid coordinator;long version;ExpeditionState character;
+                 if(Guid.TryParse(Environment.GetEnvironmentVariable("DEVGAME_WORLD_OWNER_CHARACTER_ID"),out coordinator)&&coordinator!=Guid.Empty)
+-                {var saved=await store.LoadAsync(worldId,coordinator,lifetime.Token)??throw new InvalidDataException("S4_BOOT_COORDINATOR_MISSING");version=saved.Version;character=ExpeditionState.Decode(saved.State);}
++                {var saved=await store.LoadAsync(worldId,coordinator,lifetime.Token);if(saved==null){var existing=await store.ReadCharactersPageAsync(worldId,null,1,lifetime.Token);if(existing.Count!=0)throw new InvalidDataException("S4_BOOT_COORDINATOR_MISSING");DeferS4PristineWorldBootstrap();return;}version=saved.Version;character=ExpeditionState.Decode(saved.State);}
++                else if(s4FirstAdmissionCoordinator!=Guid.Empty)
++                {coordinator=s4FirstAdmissionCoordinator;var saved=await store.LoadAsync(worldId,coordinator,lifetime.Token)??throw new InvalidDataException("S4_FIRST_ADMISSION_COORDINATOR_MISSING");version=saved.Version;character=ExpeditionState.Decode(saved.State);}
+                 else
+-                {var first=await store.ReadCharactersPageAsync(worldId,null,1,lifetime.Token);if(first.Count!=1)throw new InvalidDataException("S4_BOOT_COORDINATOR_REQUIRED");coordinator=first[0].CharacterId;version=first[0].Snapshot.Version;character=ExpeditionState.Decode(first[0].Snapshot.State);}
++                {var first=await store.ReadCharactersPageAsync(worldId,null,1,lifetime.Token);if(first.Count==0){DeferS4PristineWorldBootstrap();return;}coordinator=first[0].CharacterId;version=first[0].Snapshot.Version;character=ExpeditionState.Decode(first[0].Snapshot.State);}
+                 s4WorldCoordinator=coordinator;
+                 if(character.CharacterId!=coordinator)throw new InvalidDataException("S4_BOOT_COORDINATOR_IDENTITY");
+                 var zone=s3Realm.Zone;
+@@ -78,6 +80,8 @@
+                 var operation=S1InventoryCatalog.DeterministicId(worldId,"s4-world-restore:"+s4WorldBoot.ToString("N"));
+                 var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,coordinator,operation,
+                     new[]{new CharacterWrite(coordinator,version,ExpeditionState.Format,character.Encode())},writes,Encoding.UTF8.GetBytes("S4_WORLD_RESTORE_1")),lifetime.Token);
++                AcceptS4BootstrapCoordinatorVersion(coordinator,version,character,result);
++                s4AwaitingFirstCharacter=false;
+                 s3Realm.Zone=zone;foreach(var entity in result.Entities){if(entity.Id==S3Entity("zone"))s3Versions["zone"]=entity.Version;if(entity.Id==S3Entity("climate"))s3Versions["climate"]=entity.Version;}
+                 s4ZoneBridge=new S4ZoneServerBridge(new S4DedicatedZoneAuthority(this,SampleS4Environment,S4PoweredCharger,SampleS4LocalExposure),
+                     new S4ShelterQuery(S4GeometryReady,S4HostContent.BuildingLayers.value),S4GeometryReady,S4HostContent.OpaqueLayers.value);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -177,6 +177,7 @@
+         {
+             try
+             {
++                RequireS4InitialOwnerAdmission(session);
+                 while(stockActorLocks.Contains(session.Character)){if(stopping)throw new OperationCanceledException();await Task.Delay(25,lifetime.Token);}
+                 var ban=await store.ReadEntityAsync(worldId,S1InventoryCatalog.DeterministicId(session.Character,"s2-nlr-ban"),lifetime.Token);
+                 if(ban!=null&&!ban.Tombstone&&ban.ExpiresAt>DateTimeOffset.UtcNow)throw new InvalidOperationException("S2_WORLD_BANNED");

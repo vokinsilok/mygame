@@ -1,0 +1,271 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs
+@@ -115,8 +115,7 @@
+                     var parts=work.Kind==S4VehicleWorkKind.Restore?RestoreParts(state,vehicle,work,settings):new List<S4VehiclePart>{Installed(state,vehicle.Id,work.SlotId)};
+                     var resources=Resources(parts,RepairSkill(actor),settings);
+                     bool restore=work.Kind==S4VehicleWorkKind.Restore;
+-                    long price=restore&&work.Payment==S4VehiclePayment.Materials?0:resources.Money;
+-                    if(restore&&work.Payment!=S4VehiclePayment.Materials)price=checked(resources.Money-settings.Recipes.Single(x=>x.Kind==S4VehiclePartKind.Body).Money+(Model(settings,vehicle.ModelId).PurchasePrice+1L)/2);
++                    long price=WorkPrice(vehicle,work,resources.Money,settings);
+                     // Ремонт оплачивает исполнитель; групповая казна используется только гаражом/эвакуацией.
+                     if(price>actor.Money)Fail("FUNDS","Недостаточно денег на восстановление узлов");
+                     if(!restore||work.Payment!=S4VehiclePayment.Money)ConsumeResources(actor,resources,context);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -58,6 +58,9 @@
+             public long S4AdvancedThrough=-1;
+             public List<S4TerritoryNotice> S4Notices=new List<S4TerritoryNotice>();
+             public S4VehicleCommitPlan S4Vehicles;
++            public S4VehicleQuote VehicleConfirmation;
++            public S4VehicleSettings VehicleRequestSettings;
++            public S4VehicleRequestFence VehicleRequestFence;
+             public string Message="Сохранено";
+         }
+         Guid S3Entity(string name)=>S1InventoryCatalog.DeterministicId(worldId,"s3-"+name);
+@@ -196,14 +199,17 @@
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+                     ObserveS3AuctionRace(session,operation,request,"enqueue");
+ #endif
+-                    s3Queued++;_ = RunS3Request(session,operation,request);
+-                }catch(Exception){
+-                    if(operation!=Guid.Empty&&IsS4MenuCommand((string)request?["action"]))
++                    var vehicleFence=CaptureS4VehicleRequestFence(session,request);
++                    s3Queued++;_ = RunS3Request(session,operation,request,vehicleFence);
++                }catch(Exception e){
++                    if(operation!=Guid.Empty&&IsS4VehicleRequestAction((string)request?["action"]))
++                        SendS3(session,new JObject{["operation"]=operation.ToString("D"),["error"]=e is InvalidOperationException?HumanS4VehicleReason(e.Message):"Недопустимая команда транспорта"});
++                    else if(operation!=Guid.Empty&&IsS4MenuCommand((string)request?["action"]))
+                     {try{SendS3(session,S4MenuQueueReply(session,operation,request,"Операция не подтверждена. Повторите с тем же идентификатором"));}catch(Exception){}}
+                     else SendS3(session,new JObject{["error"]="Недопустимая команда"});}
+             });
+         }
+-        async Task RunS3Request(Session actor,Guid operation,JObject request)
++        async Task RunS3Request(Session actor,Guid operation,JObject request,S4VehicleRequestFence vehicleFence)
+         {
+             await s3Lane.WaitAsync(lifetime.Token);
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+@@ -214,8 +220,11 @@
+                 if(actor.Closing||actor.Player==null||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))return;
+                 string action=(string)request["action"]??"";
+                 if(action.Length>64)throw new InvalidOperationException("Неизвестное действие");
++                if(action=="vehicle-control-view"||action=="vehicle-inspect-view"||action=="vehicle-quote")
++                {RequireS4VehicleRequestFence(actor,vehicleFence);RunS4VehiclePrivateView(actor,operation,request);return;}
+                 if(action=="vehicle-cargo-view"){
+                     if(!CurrentS3Admission(actor))return;
++                    RequireS4VehicleRequestFence(actor,vehicleFence);
+                     SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["type"]="vehicle-cargo",["detail"]=ProjectS4VehicleCargo(actor,S3Id(S3Args(request),"vehicle"))});return;
+                 }
+                 if(action=="view"){BindS3ClientProjection(actor,request);SendS3(actor,ProjectS3(actor,operation));return;}
+@@ -226,10 +235,17 @@
+                 var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
+                 if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation);replay["message"]=(string)old["message"];replay["replayed"]=true;if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,replay);return;}
+                 if(action=="show-documents"){ShowS3OwnDocuments(actor,operation,request,intent);return;}
+-                var resolved=await ResolveS3Request(request);
++                // Исходный точный request hash/receipt проверен выше, ДО lookup/expiry token.
++                if(vehicleFence!=null)RequireS4VehicleRequestFence(actor,vehicleFence);
++                S4VehicleQuote vehicleConfirmation=null;
++                var vehicleRequest=request;
++                if(action=="vehicle-confirm")vehicleRequest=ResolveS4VehicleConfirmation(actor,request,out vehicleConfirmation);
++                var resolved=await ResolveS3Request(vehicleRequest);
+                 var affected=S3AffectedCharacters(actor.Character,resolved).Append(actor.Character).Distinct().ToArray();
+                 PrepareS4VehicleRequest(resolved);
+                 work=await LockS3Work(actor.Character,operation,resolved,affected);
++                work.VehicleConfirmation=vehicleConfirmation;work.VehicleRequestFence=vehicleFence;
++                if(vehicleFence!=null)RequireS4VehicleRequestFence(actor,vehicleFence);
+                 bool readOnly=await ApplyS3Command(work);
+                 if(!readOnly){
+                     if(actor.Closing||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))throw new InvalidOperationException("Сессия завершена до подтверждения");
+@@ -289,6 +305,7 @@
+             entities.AddRange(work.AdditionalEntities);
+             var receipt=S3Bytes(new JObject{["kind"]="S3_INTENT_1",["intent"]=intent,["message"]=work.Message});
+             var request=new WorldTransaction(worldId,work.Actor,work.Operation,characterWrites,entities,receipt,resourceMutation);
++            if(work.VehicleRequestFence!=null)RequireS4VehicleRequestFence(work.Sessions.Single(s=>s.Character==work.Actor),work.VehicleRequestFence);
+             var result=await CommitWorldDurableAsync(request,lifetime.Token);
+             work.S4MenuDurableAcknowledged=true; // До публикации/presentation/Complete: durable ACK уже получен.
+             work.S4MenuDurableResult=result;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
+@@ -177,12 +177,15 @@
+         void PublishS4VehicleControlGrant(S4LiveVehicle live,S4Vehicle vehicle)
+         {
+             var generation=live.Motor.ControlGeneration;if(generation==live.GrantedGeneration)return;
+-            live.GrantedGeneration=generation;
+             var seat=vehicle.Seats.FirstOrDefault(s=>s.Index==0&&s.CharacterId!=Guid.Empty);
+             if(generation==Guid.Empty||seat==null||!s4VehicleSessions.TryGetValue(seat.CharacterId,out var driver)||driver.Player==null||
+                 !TryS4LiveIdentity(driver.Player.OwnerClientId,out var identity,out _)||identity.BodyId!=seat.BodyId)return;
+-            SendS3(driver,new JObject{["type"]="vehicle-control",["vehicle"]=vehicle.Id.ToString("D"),["epoch"]=s4VehicleEpoch.ToString("D"),
+-                ["generation"]=generation.ToString("D"),["sequence"]=live.Motor.LastAcceptedSequence});
++            try
++            {
++                var grant=ProjectS4VehicleControl(driver,vehicle.Id,Guid.Empty);
++                live.GrantedGeneration=generation;SendS3(driver,grant);
++            }
++            catch(InvalidOperationException){ } // Grant не выдаётся до совпадения seat/avatar/motor.
+         }
+         bool S4VehicleObserver(Guid id,ulong peer)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs
+@@ -30,6 +30,40 @@
+         {
+             if(action!="vehicle")return false;
+             if(s4VehicleBooting||s4VehicleSettings==null||work.Realm.Vehicles.RuntimeEpoch!=s4VehicleEpoch)throw new InvalidOperationException("S4_VEHICLE_RUNTIME_NOT_READY");
++            var command=ParseS4VehicleCommand(args);
++            if(S4VehicleRequiresQuote(command)&&work.VehicleConfirmation==null)throw new InvalidOperationException("Сначала получите смету и отдельно подтвердите действие");
++            var context=BuildS4VehicleContext(work,command,true,out var liveSession,out var identity);
++            var actor=work.Characters[work.Actor];var vehicle=work.Realm.Vehicles.Vehicles.Single(v=>v.Id==command.VehicleId);
++            long simulation=context.SimulationMilliseconds;var p=liveSession.Player.transform.position;
++            if(work.VehicleConfirmation!=null)ValidateS4VehicleConfirmation(work,command,context,liveSession);
++            var result=S4VehicleRules.ApplyIntent(work.Realm.Vehicles,work.Realm.Society,work.Characters,work.Operation,command,context,S4VehicleRequestSettings(work),SocietySettings(work.Realm,work.Characters));
++            if(command.Action==S4VehicleAction.Exit)
++            {
++                var exit=context.ExitPose;work.S4Vehicles.Exits.Add(new S4VehicleExit{Character=work.Actor,Body=actor.BodyId,Vehicle=vehicle.Id,
++                    Position=new Vector3(exit.X,exit.Y,exit.Z),Yaw=exit.Yaw});
++            }
++            if(command.Action==S4VehicleAction.Enter)
++            {
++                liveSession.Player.Avatar.ServerMovementAllowed=false;work.RequiredCharacterWrites.Add(work.Actor);
++            }
++            if(command.Action==S4VehicleAction.Issue)work.S4Vehicles.ExplicitRestores.Add(vehicle.Id);
++            if(result.WorkId==work.Operation)
++            {
++                var pending=work.Realm.Vehicles.Work.Single(w=>w.Id==result.WorkId);
++                if(!s4VehicleWork.TryGetValue(pending.Id,out var continuity))
++                {
++                    continuity=new S4VehicleWorkContinuity{Id=pending.Id,Actor=work.Actor,Body=actor.BodyId,Session=identity.SessionId,Peer=identity.SenderClientId,
++                        Vehicle=vehicle.Id,Tool=pending.ToolId,Since=pending.StartedSimulationMilliseconds,LastSample=pending.StartedSimulationMilliseconds,
++                        ActorPosition=p,VehiclePosition=new Vector3(vehicle.Pose.X,vehicle.Pose.Y,vehicle.Pose.Z),LockRevision=vehicle.LockRevision,
++                        DamageRevision=liveSession.ExternalDamageRevision,Roll=S4VehicleRollOnce(work.Operation),Location=vehicle.Location,
++                        NeedsTechnician=pending.Kind!=S4VehicleWorkKind.Hack};s4VehicleWork.Add(pending.Id,continuity);
++                }
++            }
++            work.Message=result.Message;work.Detail["vehicle"]=new JObject{["id"]=vehicle.Id.ToString("D"),["work"]=result.WorkId.ToString("D"),["success"]=result.Success};
++            return true;
++        }
++        static S4VehicleCommand ParseS4VehicleCommand(JObject args)
++        {
+             var fields=new HashSet<string>(new[]{"command","vehicle","item","part","work","subject","slot","station","seat","millilitres","rights","payment","restoreSlots"},StringComparer.Ordinal);
+             if(args.Properties().Any(p=>!fields.Contains(p.Name)))throw new InvalidOperationException("S4_VEHICLE_UNKNOWN_INTENT_FIELD");
+             var command=new S4VehicleCommand{Action=S3Enum<S4VehicleAction>(args,"command"),VehicleId=S3Id(args,"vehicle"),
+@@ -37,11 +71,15 @@
+                 SlotId=(string)args["slot"]??"",StationId=(string)args["station"]??"",SeatIndex=(int?)args["seat"]??0,Millilitres=(int?)args["millilitres"]??0,
+                 Rights=(S4VehicleRight)((int?)args["rights"]??0),Payment=args["payment"]==null?S4VehiclePayment.Materials:S3Enum<S4VehiclePayment>(args,"payment"),
+                 RestoreSlots=(args["restoreSlots"] as JArray)?.Select(x=>(string)x).ToList()??new List<string>()};
+-            var actor=work.Characters[work.Actor];var liveSession=work.Sessions.SingleOrDefault(s=>s.Character==work.Actor);
+-            if(liveSession?.Player==null||!TryS4LiveIdentity(liveSession.Player.OwnerClientId,out var identity,out var current)||!ReferenceEquals(current,liveSession)||identity.BodyId!=actor.BodyId)
++            ValidateS4VehicleCommandFields(args,command);return command;
++        }
++        S4VehicleContext BuildS4VehicleContext(S3Work work,S4VehicleCommand command,bool reserve,out Session liveSession,out S4VehicleDriverIdentity identity)
++        {
++            var actor=work.Characters[work.Actor];liveSession=work.Sessions.SingleOrDefault(s=>s.Character==work.Actor);
++            if(liveSession?.Player==null||!TryS4LiveIdentity(liveSession.Player.OwnerClientId,out identity,out var current)||!ReferenceEquals(current,liveSession)||identity.BodyId!=actor.BodyId)
+                 throw new InvalidOperationException("S4_VEHICLE_ADMISSION_BODY_FENCE");
+             var vehicle=work.Realm.Vehicles.Vehicles.SingleOrDefault(v=>v.Id==command.VehicleId)??throw new InvalidOperationException("S4_VEHICLE_NOT_FOUND");
+-            StageS4VehicleBoundary(work,vehicle.Id);
++            if(reserve)StageS4VehicleBoundary(work,vehicle.Id);
+             long simulation=work.S4Vehicles.Samples.TryGetValue(vehicle.Id,out var sample)?sample.Observation.SimulationMilliseconds:S4VehicleNow;
+             var p=liveSession.Player.transform.position;
+             var context=new S4VehicleContext{ServerId=worldId,ActorId=work.Actor,BodyId=actor.BodyId,RuntimeEpoch=s4VehicleEpoch,
+@@ -52,12 +90,12 @@
+             var tool=actor.Items.SingleOrDefault(i=>i.Id==command.ItemId);
+             if(command.Action==S4VehicleAction.CompleteWork&&s4VehicleWork.TryGetValue(command.WorkId,out var currentWork))tool=actor.Items.SingleOrDefault(i=>i.Id==currentWork.Tool);
+             if(tool!=null)context.ToolQuality=Mathf.Clamp(tool.H/Math.Max(.01f,tool.M),.01f,1);
+-            if(command.Action==S4VehicleAction.Exit)
++            if(command.Action==S4VehicleAction.Exit&&reserve)
+             {
+                 context.ExitPose=ReserveS4VehicleExit(work,work.Actor,vehicle.Id,false)??throw new InvalidOperationException("S4_VEHICLE_NO_SAFE_EXIT");context.ExitSpaceApproved=true;
+             }
+             if(command.Action==S4VehicleAction.Issue)
+-            {context.Reservation=ReserveS4VehicleIssue(work,vehicle,command.StationId);context.Reservation.SimulationMilliseconds=simulation;}
++            {context.Reservation=ReserveS4VehicleIssue(work,vehicle,command.StationId,reserve);context.Reservation.SimulationMilliseconds=simulation;}
+             if(command.Action==S4VehicleAction.CompleteWork)
+             {
+                 if(!s4VehicleWork.TryGetValue(command.WorkId,out var continuity)||continuity.Interrupted||continuity.Actor!=work.Actor||continuity.Body!=actor.BodyId||
+@@ -66,33 +104,7 @@
+                 context.ActiveWorkId=continuity.Id;context.ContinuousWorkSinceSimulationMilliseconds=continuity.Since;
+                 context.HackRoll=continuity.Roll;
+             }
+-            var result=S4VehicleRules.ApplyIntent(work.Realm.Vehicles,work.Realm.Society,work.Characters,work.Operation,command,context,s4VehicleSettings,SocietySettings(work.Realm,work.Characters));
+-            if(command.Action==S4VehicleAction.Exit)
+-            {
+-                var exit=context.ExitPose;work.S4Vehicles.Exits.Add(new S4VehicleExit{Character=work.Actor,Body=actor.BodyId,Vehicle=vehicle.Id,
+-                    Position=new Vector3(exit.X,exit.Y,exit.Z),Yaw=exit.Yaw});
+-            }
+-            if(command.Action==S4VehicleAction.Enter)
+-            {
+-                // Пешее управление блокируется на commit/projection; Capsule выключит только post-ACK replica.
+-                liveSession.Player.Avatar.ServerMovementAllowed=false;
+-                work.RequiredCharacterWrites.Add(work.Actor);
+-            }
+-            if(command.Action==S4VehicleAction.Issue)work.S4Vehicles.ExplicitRestores.Add(vehicle.Id);
+-            if(result.WorkId==work.Operation)
+-            {
+-                var pending=work.Realm.Vehicles.Work.Single(w=>w.Id==result.WorkId);
+-                if(!s4VehicleWork.TryGetValue(pending.Id,out var continuity))
+-                {
+-                    continuity=new S4VehicleWorkContinuity{Id=pending.Id,Actor=work.Actor,Body=actor.BodyId,Session=identity.SessionId,Peer=identity.SenderClientId,
+-                        Vehicle=vehicle.Id,Tool=pending.ToolId,Since=pending.StartedSimulationMilliseconds,LastSample=pending.StartedSimulationMilliseconds,
+-                        ActorPosition=p,VehiclePosition=new Vector3(vehicle.Pose.X,vehicle.Pose.Y,vehicle.Pose.Z),LockRevision=vehicle.LockRevision,
+-                        DamageRevision=liveSession.ExternalDamageRevision,Roll=S4VehicleRollOnce(work.Operation),Location=vehicle.Location,
+-                        NeedsTechnician=pending.Kind!=S4VehicleWorkKind.Hack};s4VehicleWork.Add(pending.Id,continuity);
+-                }
+-            }
+-            work.Message=result.Message;work.Detail["vehicle"]=new JObject{["id"]=vehicle.Id.ToString("D"),["work"]=result.WorkId.ToString("D"),["success"]=result.Success};
+-            return true;
++            return context;
+         }
+         HashSet<Guid> S4VehicleReservedItems(S3Work work,Guid actor,Guid ownWork)
+         {
+@@ -138,11 +150,12 @@
+             var position=new Vector3(vehicle.Pose.X,vehicle.Pose.Y,vehicle.Pose.Z);
+             return station!=null&&(position-entry.VehiclePosition).sqrMagnitude<=.15f*.15f&&s4VehicleStreaming.IsCollisionReady(position,2);
+         }
+-        S4VehicleSpaceReservation ReserveS4VehicleIssue(S3Work work,S4Vehicle vehicle,string stationId)
+-        {
+-            var content=s4VehicleContent.Resolve(vehicle.ModelId);content.Validate(s4VehicleSettings.Models.Single(m=>m.Id==vehicle.ModelId));
+-            var category=s4VehicleSettings.Models.Single(m=>m.Id==vehicle.ModelId).Category;
+-            var station=s4VehicleSettings.Stations.SingleOrDefault(s=>s.Id==stationId)??throw new InvalidOperationException("S4_VEHICLE_STATION_NOT_AUTHORED");
++        S4VehicleSpaceReservation ReserveS4VehicleIssue(S3Work work,S4Vehicle vehicle,string stationId,bool reserve=true)
++        {
++            var settings=S4VehicleRequestSettings(work);
++            var content=s4VehicleContent.Resolve(vehicle.ModelId);content.Validate(settings.Models.Single(m=>m.Id==vehicle.ModelId));
++            var category=settings.Models.Single(m=>m.Id==vehicle.ModelId).Category;
++            var station=settings.Stations.SingleOrDefault(s=>s.Id==stationId)??throw new InvalidOperationException("S4_VEHICLE_STATION_NOT_AUTHORED");
+             var actor=work.Characters[work.Actor];Physics.SyncTransforms();
+             for(int ring=0;ring<4;ring++)for(int sector=0;sector<8;sector++)
+             {
+@@ -162,8 +175,11 @@
+                 Vector3 center=origin+Vector3.up*content.IssueCenterY;
+                 if(actor.NlrZones.Any(z=>z.ExpiresUnixSeconds>work.Now&&Vector3.Distance(origin,new Vector3(z.X,z.Y,z.Z))<300))continue;
+                 if(Physics.OverlapBox(center,content.IssueHalfExtents,Quaternion.Euler(0,station.Position.Yaw,0),Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).Length!=0)continue;
+-                var reservation=new GameObject("Резерв выдачи транспорта S4");reservation.transform.SetPositionAndRotation(center,Quaternion.Euler(0,station.Position.Yaw,0));
+-                var box=reservation.AddComponent<BoxCollider>();box.size=content.IssueHalfExtents*2;work.Reservations.Add(reservation);Physics.SyncTransforms();
++                if(reserve)
++                {
++                    var reservation=new GameObject("Резерв выдачи транспорта S4");reservation.transform.SetPositionAndRotation(center,Quaternion.Euler(0,station.Position.Yaw,0));
++                    var box=reservation.AddComponent<BoxCollider>();box.size=content.IssueHalfExtents*2;work.Reservations.Add(reservation);Physics.SyncTransforms();
++                }
+                 return new S4VehicleSpaceReservation{Id=work.Operation,ServerId=worldId,VehicleId=vehicle.Id,RuntimeEpoch=s4VehicleEpoch,StationId=stationId,
+                     SimulationMilliseconds=S4VehicleNow,Pose=S4VehicleRules.PoseFromPhysics(origin.x,origin.y,origin.z,station.Position.Yaw),GeometryClear=true,EnvironmentAllowed=true,NlrAllowed=true};
+             }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs
+@@ -55,6 +55,18 @@
+ 
+         public Guid VehicleId=>vehicleId;
+         public Guid ControlGeneration=>controlGeneration;
++        public float ControlDeadmanSeconds=>profile.DeadmanSeconds;
++        public float ControlInputIntervalSeconds=>profile.MinimumInputIntervalSeconds;
++        public S4VehicleCategory ControlCategory=>profile.Category;
++        // Просмотр не вызывает RefreshDriver/RevokeControl и не сбрасывает clock/sequence.
++        public bool TryReadCurrentControl(Guid epoch,S4VehicleDriverIdentity identity,out Guid generation,out ulong sequence)
++        {
++            generation=Guid.Empty;sequence=0;double now=Time.realtimeSinceStartupAsDouble;
++            if(!ServerBound||epoch!=runtimeEpoch||controlGeneration==Guid.Empty||identity==null||
++                identity.CharacterId!=driverCharacter||identity.BodyId!=driverBody||identity.SessionId!=driverSession||identity.SenderClientId!=driverPeer||
++                !Finite(now)||identity.LeaseExpiresMonotonicSeconds<=now||lastInputAt>=0&&now-lastInputAt>profile.DeadmanSeconds)return false;
++            generation=controlGeneration;sequence=acceptedSequence;return true;
++        }
+         public ulong LastAcceptedSequence=>acceptedSequence;
+         public ulong AcceptedInputs { get; private set; }
+         public ulong RejectedInputs { get; private set; }

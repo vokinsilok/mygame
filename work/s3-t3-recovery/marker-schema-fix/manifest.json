@@ -1,0 +1,26 @@
+{
+  "state": "STAGED_FIX_NOT_APPLIED",
+  "target": "tools/s3/backup-restore.py",
+  "before_sha256": "5444c51cbeae3c80a640fc75af2d63a494779fe38290ac365e0ce2d8a12a8159",
+  "after_sha256": "e050c1b499af1c570048c87f08e119b8232a467a207829ed3e8e82fb77b3d695",
+  "exact_change": "CREATE SCHEMA IF NOT EXISTS for empty marker schema after new-target pg_restore; table creation remains strict",
+  "failed_target": "t3-recovery-native-r1",
+  "failed_target_ready": false,
+  "observed_error": "PostgreSQL не подтвердил QA операцию; данные сохранены",
+  "catalog_observations": {
+    "common_role_and_database": true,
+    "world_role_and_database": false,
+    "marker_schema_exists": true,
+    "marker_schema_owner_is_new_common_role": true,
+    "marker_schema_objects": 0,
+    "marker_table_exists": false,
+    "common_public_tables": 5
+  },
+  "cause_status": "source/catalog-supported duplicate CREATE SCHEMA; raw PostgreSQL error not retained",
+  "next_attempt": "new t3-recovery-native-r2 only; preserve failed partial target and original source",
+  "files": {
+    "before.py": "5444c51cbeae3c80a640fc75af2d63a494779fe38290ac365e0ce2d8a12a8159",
+    "after.py": "e050c1b499af1c570048c87f08e119b8232a467a207829ed3e8e82fb77b3d695",
+    "changes.patch": "abc71ba791195fda7cb3dae01fdee3ef610bedb8a1cfb235e6fe1fd118e3d9e1"
+  }
+}

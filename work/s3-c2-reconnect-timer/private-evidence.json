@@ -1,0 +1,183 @@
+{
+  "scope": "source_and_existing_native_evidence_only",
+  "native_query_or_run": false,
+  "database_query": false,
+  "C2_request_operation": "74fad108-1e25-58b0-aa9e-76d081113b8b",
+  "C2_material_uid": "219fcc70-9da1-2290-f180-112e33aa38d0",
+  "steps": [
+    {
+      "label": "boot",
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-ad9066a07e9a4dc3934eb5039242b6fe/step-0000.json",
+      "sha256": "0edf56a02c8df45a6c9d8689b2f5bb9fa02c626fac67e637cedb9ff2e66cfcfc",
+      "sequence": 0,
+      "status": "snapshot_ready",
+      "action_ends": 0.0,
+      "server_time": 4474.4998361382,
+      "last_action_operation": "",
+      "last_action_result": 0,
+      "response": null
+    },
+    {
+      "label": "gather-interrupted-craft-cloth",
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-ad9066a07e9a4dc3934eb5039242b6fe/step-0170.json",
+      "sha256": "cbe2efe75de58b210eea5e0ca23108c510531241a7cddfc427beeb64c6d37f0f",
+      "sequence": 170,
+      "status": "item_action_confirmed",
+      "action_ends": 0.0,
+      "server_time": 4632.966352821284,
+      "last_action_operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+      "last_action_result": 1,
+      "response": {
+        "operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+        "result": 1,
+        "source_index": 0,
+        "owner_nv_matches": true,
+        "owner_nv_changed": true,
+        "transport_transition_observed": true,
+        "timer_cycle_observed": true,
+        "maximum_action_duration": 5.0,
+        "saved_replay": false,
+        "owner_nv_before": {
+          "operation": "b22d18a2-b9d6-5085-b978-e411588cd72f",
+          "result": 1
+        },
+        "owner_nv_after": {
+          "operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+          "result": 1
+        },
+        "elapsed_seconds": 5.166720416000004
+      }
+    },
+    {
+      "label": "gather-interrupted-craft-cloth-saved-replay",
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-ad9066a07e9a4dc3934eb5039242b6fe/step-0172.json",
+      "sha256": "ece161b5d13a8a03aa1e78330beacd37a3bc3e645e22738e776d7d2328036c9c",
+      "sequence": 172,
+      "status": "item_action_confirmed",
+      "action_ends": 0.0,
+      "server_time": 4638.312219259695,
+      "last_action_operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+      "last_action_result": 1,
+      "response": {
+        "operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+        "result": 1,
+        "source_index": 0,
+        "owner_nv_matches": true,
+        "owner_nv_changed": false,
+        "transport_transition_observed": false,
+        "timer_cycle_observed": true,
+        "maximum_action_duration": 5.0,
+        "saved_replay": true,
+        "owner_nv_before": {
+          "operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+          "result": 1
+        },
+        "owner_nv_after": {
+          "operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+          "result": 1
+        },
+        "elapsed_seconds": 5.083768166999988
+      }
+    },
+    {
+      "label": "C2-reservation-pending-observed",
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-ad9066a07e9a4dc3934eb5039242b6fe/step-0194.json",
+      "sha256": "46fedd2264528fdd2636303517d95489c1e714443489fde623a0983ce8bb3bd4",
+      "sequence": 194,
+      "status": "production_pending_observed",
+      "action_ends": 4666.816,
+      "server_time": 4651.817349743817,
+      "last_action_operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+      "last_action_result": 1,
+      "response": {
+        "operation": "74fad108-1e25-58b0-aa9e-76d081113b8b",
+        "terminal": false,
+        "pending_timer_observed": true,
+        "terminal_success_ack_observed": false,
+        "remaining_seconds": 14.99856822493257,
+        "action_duration": 15.0,
+        "owner_nv_before": {
+          "operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+          "result": 1
+        },
+        "owner_nv_after": {
+          "operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+          "result": 1
+        }
+      }
+    },
+    {
+      "label": "boot",
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-3dabe9e6061341deadc9ec92af8d6f13/step-0000.json",
+      "sha256": "b249391aadb73a19d1484e6ab38713e066e8a2a5d89338e1598808ee4bcb9b19",
+      "sequence": 0,
+      "status": "snapshot_ready",
+      "action_ends": 4666.816,
+      "server_time": 4652.999840796192,
+      "last_action_operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+      "last_action_result": 1,
+      "response": null
+    },
+    {
+      "label": "C2-after-reconnect-prepared-view-5",
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-3dabe9e6061341deadc9ec92af8d6f13/step-0005.json",
+      "sha256": "e7a2a68a4586a3a43d9086e7930ca41dd633a479717f06dcd8a014b7727936cf",
+      "sequence": 5,
+      "status": "response_received",
+      "action_ends": 4666.816,
+      "server_time": 4655.162337836951,
+      "last_action_operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+      "last_action_result": 1,
+      "response": null
+    },
+    {
+      "label": "C2-replay-away-from-workbench-outer-door",
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-3dabe9e6061341deadc9ec92af8d6f13/step-0013.json",
+      "sha256": "548e7ec688edcff87a3acda220377295e2d0b67b911e15bebe1db281e46fcbc6",
+      "sequence": 13,
+      "status": "movement_arrived",
+      "action_ends": 4666.816,
+      "server_time": 4659.050828375661,
+      "last_action_operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+      "last_action_result": 1,
+      "response": null
+    }
+  ],
+  "failure": {
+    "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-3dabe9e6061341deadc9ec92af8d6f13/status.json",
+    "sha256": "e194dea6bbc7a9310c0fc903b1c40940a1d9e2c680e311e9b6b05676d677b211",
+    "sequence": 14,
+    "code": "PRODUCTION_ACTION_ALREADY_PENDING",
+    "action_ends": 4666.816,
+    "server_time": 4659.2864819534425,
+    "remaining_seconds": 7.529518046557314,
+    "last_action_operation": "541fd698-d8bf-5a5c-9b4d-aec6c018d463",
+    "last_action_result": 1
+  },
+  "material_pending": {
+    "id": "219fcc70-9da1-2290-f180-112e33aa38d0",
+    "parent": "00000000-0000-0000-0000-000000000000",
+    "template": 17,
+    "slot": 0,
+    "quantity": 2,
+    "condition": 100.0,
+    "maximum": 100.0,
+    "charge": 0.0
+  },
+  "material_failed_attempt": {
+    "id": "219fcc70-9da1-2290-f180-112e33aa38d0",
+    "parent": "00000000-0000-0000-0000-000000000000",
+    "template": 17,
+    "slot": 0,
+    "quantity": 2,
+    "condition": 100.0,
+    "maximum": 100.0,
+    "charge": 0.0
+  },
+  "money_pending": 10151,
+  "money_failed_attempt": 10151,
+  "same_public_id": true,
+  "C2_RPC_sent": false,
+  "persisted_Craft_null_typed_proof": false,
+  "fresh_C2_reject_observed": false
+}

@@ -1,0 +1,35 @@
+{
+  "status": "EXACT_PER_WALLET_EXPECTED_TRANSFERS_NOT_BLANKET_MONEY_EXCEPTION",
+  "old": {
+    "path": "work/s3-t3-load/post-full54-network-failure-audit/assess-protected50-r1-unchanged-wallet-refused.py",
+    "sha256": "9231ef0cf18016ffbad5417df31539587ba28e5a517a063004f8e9b867d3f1a1"
+  },
+  "new": {
+    "path": "work/s3-t3-load/post-full54-network-failure-audit/assess-protected50.py",
+    "sha256": "dbd0399b4513c408f945259d2735b9910c222dbcca14bbb7304cd23861ad5460"
+  },
+  "replacements": [
+    [
+      "'items','item_single_bits','weight_grams'",
+      "'items','item_single_bits','weight_grams','money'"
+    ],
+    [
+      "    assert {k:v for k,v in n.items() if k not in exclude}",
+      "    # Exactly one-unit transfers to next ordinal from canonical measured cycle; no fee/purchase.\n    outgoing=summary['clients'][ordinal]['actions'].get('bank-transfer',0);incoming=summary['clients'][(ordinal-1)%50]['actions'].get('bank-transfer',0)\n    assert n['money']==o['money']-outgoing+incoming,('EXACT_TRANSFER_WALLET',ordinal)\n    assert {k:v for k,v in n.items() if k not in exclude}"
+    ],
+    [
+      "'all50_identity_body_wallet_ammo_health_parts_skills_xp_exact':True",
+      "'all50_identity_body_ammo_health_parts_skills_xp_exact_wallet_matches_exact_four_transfers':True"
+    ]
+  ],
+  "full_inverse_exact": true,
+  "expectation": "newmoney=oldmoney-own_confirmed_bank_transfer_count+previous_ordinal_confirmed_count; canonical measured cycle recipient nextordinal, amount1, fees0, purchases0; all50 checked",
+  "counter_sources": [
+    "Actor.command only increments action on validated response_received; retry errors do not count",
+    "Actor.cycle fixes amount=1 and recipient=(ordinal+1)%len(peers); measured peers50",
+    "summary has exactly sender0,2,3,4 one accepted bank-transfer each"
+  ],
+  "driver_sha256": "c1458e038bf6cc064fb3bff1b73f083c90c19b117714028f2291d25fdb7dcd7c",
+  "initial_refusal_preserved": true,
+  "all_other_core_13UID_bits_weight_progress_health_XP_guards_unchanged": true
+}

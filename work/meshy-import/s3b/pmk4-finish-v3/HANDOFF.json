@@ -1,0 +1,17 @@
+{
+  "status": "STATIC_LOD0_CANDIDATE_LOWER_LODS_HOLD",
+  "assetId": "pmk4",
+  "safeHandoff": "SAFE_STATIC_HANDOFF.json",
+  "result": "Ручная замена исходного непрозрачного полигонального визора: новая гладкая изогнутая деталь, ровный узкий ободок, исходные непрозрачные faces удалены. Корпус/фильтр/нос/дыхательные отверстия/задняя полость/ремни сохранены.",
+  "use": "PMK4_StaticDisplay_LOD0.fbx, 17785tri после FBX roundtrip, два материала. Для витрины использовать только LOD0. Параметры и точные хеши — SAFE_STATIC_HANDOFF.json; glass требует настоящего Cull Off transparent shader.",
+  "checked": "Просмотрены front/back/side neutral+PBR и aperture без линзы. Полость естественная: видны исходные задние диагональные ремни. Blender FBX roundtrip: 1 mesh/2materials/UVMap, bounds сохранены. UV оставшихся source faces exact, четыре PBR карты byte-identical; raw/v1 неизменны.",
+  "hold": "PMK4_StaticLODs.fbx и сохранённые LOD1/2 не применять: collapse серьёзно деформирует корпус/фильтр; превью LOD1/2 сохранены. Неровности исходных ремней и фильтрового шва остаются. Это static candidate, не wearable.",
+  "runtime": "Unity/native/gameplay не запускались и не менялись. Художественная приёмка владельцем и результат в игре не заявлены.",
+  "resources": {
+    "threads": 2,
+    "peakObservedGiB": 1.1659088134765625,
+    "processesActive": false
+  },
+  "history": "ATTEMPT1/2 diagnostic logs, production-ATTEMPT1/2, текущие production/deliver logs сохранены. Первый export с завышенной opacity и плохие lower LOD не скрыты.",
+  "next": "Builder импортирует только safe LOD0, явно remap двух материалов, затем собственный isolated Unity/static просмотр."
+}

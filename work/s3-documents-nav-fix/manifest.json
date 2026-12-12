@@ -1,0 +1,61 @@
+{
+  "status": "WRITTEN_STAGED_NOT_COMPILED_NOT_RUNTIME",
+  "requirements": [
+    "COM-003",
+    "NAV-002"
+  ],
+  "files": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs": {
+      "before_sha256": "005784fec44985bab8296016625e8d4f12eaba99865604a3432f053e31ea711f",
+      "after_sha256": "782071e5e98ac2944015baaf6a5a2f690600bd950d296bb499091f6dcc6a0542"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": {
+      "before_sha256": "507117077d21bbe4836cac828e4f59f06e4568ba3a77bd6b44359d507cd6966a",
+      "after_sha256": "64159326876f688c40d7491687a6b1e863c008bcda7fb787e7fde53fe9d1dfad"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs": {
+      "before_sha256": "287961817e89e453ced974ed8e881b15bd9ea5b376ca2add2a6110559e819a9a",
+      "after_sha256": "1f34b0281ce52394d8dc23f99b4a3bedf50392a1cebe29a61aa09dd1b33cf3e3"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs": {
+      "before_sha256": "d24e9325d21b9cf93ac7b6a016a676fd1b7689fc0d6dc0d3b78040f243bbe57a",
+      "after_sha256": "da52b7fe241681d88e749549aa5374d89facd2d09a0090ce048a370fb0fda134"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs": {
+      "before_sha256": "f014bed16894981f9ffd12cbe6d913644b9c2ab602104ea7a7ef499d54cf4843",
+      "after_sha256": "dc7e32b21fcf90dcafb93a0d639045be80ff6f1826933fe5a9916cb73f861f30"
+    }
+  },
+  "artifacts_sha256": {
+    "README.md": "626608e037e562ce4553a8ffea6c73a9adcee7e82b7965ddb9d5bdc94014fd7e",
+    "freeze.py": "188c65a969c3171faccfd359848886eb33919e63fbab038c9aeb050d91d89169",
+    "apply-staged.py": "7abf3175119811589433cc83f892fcf8732ff14c3f52ec5bdd85a2c3b8323dfb",
+    "before-sha256.json": "ae794b9ddaf784be912c54d08886f8beea706fc9d4918c4fe85fbbbfc045ce14",
+    "source-integrity.json": "666eb90ec95b833c1b6981e636baf3a3464e50ebfa074cc9bf731f4f505eb445",
+    "changes.patch": "13cde50809b90164e00e12a3d7ab7ca1f935eb8f264d62f8a32a00c67d614f56"
+  },
+  "dependencies_sha256": {
+    "agents/game/AGENTS.md": "94ab49cc6db39b05c392503bdfec30af90842a32e37799b398f14f099bc177e4",
+    "docs/spec/11-communication-navigation.md": "82e3e7d875608e399b3b9ce9bf8ac8d4535003e1a48422a81dc5e2ad943d1698",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs": "302873815e7f812dcdf663b1eb41d744135cbb99699ee1671611931c91675ae3",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs": "237169ab72796c0dc5b743ce4d96ccda19aea44cc0615039d338efe49b987b04",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "6d4e81e0c622f68a881daab295f4a41f05830bb0139bd4c1d534ce8bdfbad6dd",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs": "a8a9146f9d34b5766edf6789e552ac363fde7b039d20061587a4b78b1a2120df",
+    "apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Communication.cs": "b042a925277f35a443501ea84af823b2ae1f074dd8a769d57dd95c67f137c471",
+    "work/s3-t3-comms-isolation/staged/after/apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Communication.cs": "d2720f6d3d68099e2d1fa1571ed7a05941ef15c96971e79c2147b369ba4d536e"
+  },
+  "readback_source_pins_requiring_reviewed_rebuild_after_apply": [
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs"
+  ],
+  "s2_communication_modified": false,
+  "normal_durable_intent_changed": false,
+  "csharp_compiled": false,
+  "runtime_runs": 0,
+  "database_connections": 0,
+  "active_writes": 0,
+  "own_processes_remaining": 0,
+  "t3_go": false
+}

@@ -1,0 +1,165 @@
+{
+  "purpose": "devgame-s3-guarded-two-client-clothing-shell-v1",
+  "state": "V2_ORDINARY_PARKING_FRAMING_SOURCE_PENDING_NEW_RUNTIME",
+  "execution_ready": false,
+  "canonical_rebind_pending": false,
+  "runtime_rebind_pending": true,
+  "driver_sha256": "4fa098e19abc51306d2000f9aeb09cff2f6dcc2f1f4497240a1c230f266cb75c",
+  "lines": 208,
+  "build_key": "Mac31",
+  "expected_counts": {
+    "source_files": 458,
+    "full_bundle_files": 311,
+    "server_full_bundle_files": 956
+  },
+  "actual_binding": {
+    "runtime": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/runtime-20261101-232754-b68f7876-2.json",
+      "sha256": "fb0b4946a8cc56865026987c9b3423eff4f1fbd89ac82086bf4b35974d249339"
+    },
+    "source_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-31-display-r2/source-pins.json",
+      "sha256": "ea632a45e2bd9fe23159d094d8d91570927e2bcd8721d54a824ae5e13aa2499b"
+    },
+    "client_build_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-31-display-r2/FROZEN_BUILD_HASHES.json",
+      "sha256": "dfa329c13c9e09c7ff0150523d2b09c01671903fdaa9b6800d56d8c882706575"
+    },
+    "helper_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-rescue49/medical-ack-staged/manifest.json",
+      "sha256": "ec3679a4bb71c6fbc419948315b3084bac07fc591d93a8e72d7209178697f552"
+    }
+  },
+  "compile_witness": "work/s3-t3-integration/candidate-31-display-r2/compile-witness.json",
+  "server_preflight": "work/s3-t3-integration/candidate-31-display-r2/runtime-preflight-before-visual-v2.json",
+  "server_reference": {
+    "build_key": "LinuxARM64r16",
+    "game_assembly_relative_path": "GameAssembly.so",
+    "game_assembly_sha256": "379c0b76cfbf667fd04521c249d24551105074fcad34537dca906a9ab1b79031"
+  },
+  "required_helper_sha256": "ca806b15bd50336fe02a75f7af1c6bb245fe96ea33e72e4e8b0f751a35c9bd63",
+  "helper_target": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+  "post_clinical48_reviewed": true,
+  "checkpoints": {
+    "47": "work/s3-t3-stand/stands/t3-r1/evidence/3c6f5b56-9802-4052-8dec-a933ac0b2b26-inspect-after-main-mac31-before-two-client.json",
+    "48": "work/s3-t3-stand/stands/t3-r1/evidence/64f6c1ec-c78e-4f69-9652-bf28b5dda394-inspect-after-v13-rescued-safe.json"
+  },
+  "baseline47_identity_anchor": "work/s3-t3-stand/stands/t3-r1/evidence/3c6f5b56-9802-4052-8dec-a933ac0b2b26-inspect-after-main-mac30-before-final-show.json",
+  "explicit_new47_checkpoint_allowed_only_with_pin_and_anchor_typed_equality": true,
+  "input_sha256": {
+    "tools/s3/economic-route.py": "0d1935982f31da8feedc51db1a57b9676012b7778f57274f9ca2ed7a0956ff0b",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "tools/s3/load-metrics.py": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+    "tools/s3/isolated-world.py": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "work/s3-t3-visual-two-client-staged/clothing-phases.py": "efa7ec4e6556796364f8ec217a91e66e6c5bab37c4ac4223c15a412aa279363b",
+    "work/s3-t3-visual-two-client-staged/manifest.json": "8371d3403dc7fafdbd5fb2c178459d73dbb549f2ac59586646528d8201f4b72e",
+    "work/s3-t3-stand/stands/t3-r1/evidence/3c6f5b56-9802-4052-8dec-a933ac0b2b26-inspect-after-main-mac30-before-final-show.json": "f337aab499e599ab87fe6e4aec249746c03c2df174056cc8749328e7f0118d5e",
+    "work/s3-t3-stand/stands/t3-r1/evidence/64f6c1ec-c78e-4f69-9652-bf28b5dda394-inspect-after-v13-rescued-safe.json": "355d8996504515b448fa642b23cbdbb95c27238cb453cac7a07535281bece8cb",
+    "work/s3-t3-stand/stands/t3-r1/runtime-20261101-231648-25c8f4e2-2.json": "915acbc76f6aa391961d4daac5a1f8acde8f7ee226cca56ce8cbdd72862d3f0e",
+    "work/s3-t3-integration/candidate-31-display-r2/source-pins.json": "ea632a45e2bd9fe23159d094d8d91570927e2bcd8721d54a824ae5e13aa2499b",
+    "work/s3-t3-integration/candidate-31-display-r2/FROZEN_BUILD_HASHES.json": "dfa329c13c9e09c7ff0150523d2b09c01671903fdaa9b6800d56d8c882706575",
+    "work/s3-t3-integration/candidate-31-display-r2/compile-witness.json": "59727be917819ba10bb80796be3343564251d89bed7fa407d0c439a9bcc5ee82",
+    "work/s3-t3-integration/candidate-31-display-r2/runtime-preflight-before-visual-two.json": "eee9163e57ebeb6b452535194432bddaa8c42efa069b4b7892732f8f7ccd4e2a",
+    "work/s3-t3-rescue49/medical-ack-staged/manifest.json": "ec3679a4bb71c6fbc419948315b3084bac07fc591d93a8e72d7209178697f552",
+    "work/s3-t3-stand/stands/t3-r1/evidence/3c6f5b56-9802-4052-8dec-a933ac0b2b26-inspect-after-main-mac31-before-two-client.json": "9f82b3a9e259b5d9d596b0a163bd9ee7988470239dddca336de49dbc8351e735",
+    "work/s3-t3-visual-two-client-staged/runner/visual-two.py": "291c4730c15d2b464747c5ce3c77355b484e0a560b6e2637748397f39fbcf5c5",
+    "work/s3-t3-visual-two-client-staged/runner/manifest-mac31-reviewed.json": "3d3689c7093dfa969054351c22c67202146292dbc5b6b7946cb485da7ad65651",
+    "work/s3-t3-visual-two-client-staged/runner/runs/visual-two-890780d06c84435caeebea9ce9153455/summary.json": "b5950af443c5460768ea6bce00a35149aff1dbf24b6162730df09c8ecaeea3b7",
+    "work/s3-t3-visual-two-client-staged/runner/runs/visual-two-890780d06c84435caeebea9ce9153455/clothing-evidence.json": "571d1cd5d156fe05722c428113e3f15816e37f41cb9f911689b43f654b456f76",
+    "work/s3-t3-visual-two-client-staged/runner/runs/visual-two-890780d06c84435caeebea9ce9153455/binding.json": "f168fa99a8dee12965c55461eff72ff902005ea688404e45037791ce0b2cd200",
+    "work/s3-t3-stand/stands/t3-r1/evidence/3c6f5b56-9802-4052-8dec-a933ac0b2b26-inspect-after-two-clothing-v1.json": "57f1d9c880dd3d2b5e5d0efda07d407643cad4f86a694d4248bf3f44acd09ebd",
+    "work/s3-t3-stand/stands/t3-r1/evidence/64f6c1ec-c78e-4f69-9652-bf28b5dda394-inspect-after-two-clothing-v1.json": "e2b7a47d8bad375768f158e1079fa1ad46644b04f6e7ae3748dbe6ff3e93f6c5",
+    "work/s3-t3-visual-two-client-staged/runner/v1-typed-link.json": "ce64b4b3f47dca558682d4d4d656b26216bae6ef106a0e4a70ab00ec77dd3eb7",
+    "work/s3-t3-stand/stands/t3-r1/runtime-20261101-232754-b68f7876-2.json": "fb0b4946a8cc56865026987c9b3423eff4f1fbd89ac82086bf4b35974d249339",
+    "work/s3-t3-integration/candidate-31-display-r2/runtime-preflight-before-visual-v2.json": "e045d664ea5d1e5ae30b0a341733c0743889ce0ab4a7914394565274148e070a",
+    "work/s3-t3-integration/candidate-31-display-r2/preflight-live-31.py": "1090f4e400b31377cb0503be31f61c3fcfd875b08698436767a8200758513771"
+  },
+  "reported_actual31_facts_not_bound_to_unknown_paths": {
+    "builds": "Mac31/Windows9/LinuxARM64r16",
+    "all_exit0_all458_source_exact": true,
+    "source_manifest_sha256": "ea632a45e2bd9fe23159d094d8d91570927e2bcd8721d54a824ae5e13aa2499b",
+    "FROZEN_sha256": "dfa329c13c9e09c7ff0150523d2b09c01671903fdaa9b6800d56d8c882706575",
+    "compile_witness_sha256": "59727be917819ba10bb80796be3343564251d89bed7fa407d0c439a9bcc5ee82",
+    "counts": {
+      "source": 458,
+      "Mac": 311,
+      "Windows": 318,
+      "Linux": 956
+    },
+    "runtime_post_Main_and_checkpoint47_pending": true
+  },
+  "caps": {
+    "whole": 600,
+    "work": 480,
+    "cleanup": 120,
+    "native_heartbeat_original": 12,
+    "command": 30,
+    "commands_per_client": 600,
+    "status_interval": 0.2,
+    "sessions": 2,
+    "summary_and_index_bytes": 65536,
+    "PNG_bytes": 134217728,
+    "captures": 24,
+    "headless": false,
+    "required_capture_backend": "Metal"
+  },
+  "parking47": {
+    "waypoints": [
+      [
+        8,
+        2.5
+      ],
+      [
+        9,
+        -1
+      ],
+      [
+        9,
+        0.2
+      ]
+    ],
+    "kind": "ordinary movement only"
+  },
+  "no_force_yaw_teleport_purchase_fire_medical_corpse": true,
+  "phase_helper_sha256": "efa7ec4e6556796364f8ec217a91e66e6c5bab37c4ac4223c15a412aa279363b",
+  "phase_manifest_sha256": "8371d3403dc7fafdbd5fb2c178459d73dbb549f2ac59586646528d8201f4b72e",
+  "README_sha256": "679ce284910c2837b488dae46afa202555710207d5679758e5f8fddc2f791fc7",
+  "source_only_checks": {
+    "AST_no_import_no_CLI_execution": true,
+    "minimal_8_fixed_inputs_no_clinical_history_inheritance": true,
+    "old_phase_file_and_packet_byte_exact": true,
+    "normal_eActor_GuardedNative_heartbeat_stop_delegate_unchanged": true,
+    "both_coldpose_point5_and_nativevisibleUID_Singlebits_baselines": true,
+    "fullsource_and_fullapp_before_after_guards": true,
+    "original12_30_600_caps_unchanged": true,
+    "all_new_bindings_counts_null": true,
+    "active_apps_services_SQL_HTTP_Unity_or_tests_run": false
+  },
+  "pending": [
+    "Root explicit newFROZEN/source/app/witness/serverreference/runtimepreflight binding and same review",
+    "Main31foregroundexit/leaseclean/new47readonlycheckpoint ifposechanged/freshworldonline0",
+    "Actual24MetalPNGs/twoleasecleanup/typedafter",
+    "Separate ArmorHelmet/corpse/FP gates"
+  ],
+  "all_art_or_T3_PASS_claimed": false,
+  "parking48": {
+    "waypoints": [
+      [
+        8,
+        2.5
+      ],
+      [
+        9,
+        5.5
+      ],
+      [
+        9,
+        4
+      ]
+    ],
+    "kind": "ordinary movement only"
+  },
+  "new_camera_guard_dot_min": 0.85,
+  "first_only_marker": "visual-two-clothing-v2-framing-one-attempt.json",
+  "old_case": "V1 structured+typedPASS preserved; peer pixel framing pending, not overallartPASS"
+}

@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var go=UnityEngine.GameObject.Find(\"OwnerKolyaGenericV1\");var a=go.GetComponent<UnityEngine.Animator>();return new{go=go.name,unityNull=a==null,clrNull=System.Object.ReferenceEquals(a,null),components=go.GetComponents<UnityEngine.Component>().Select(c=>c==null?\"missing\":c.GetType().FullName)};"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "go": "OwnerKolyaGenericV1",
+        "unityNull": true,
+        "clrNull": false,
+        "components": [
+          "UnityEngine.Transform"
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

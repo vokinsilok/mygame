@@ -1,0 +1,127 @@
+{
+  "groundMacroMeanLinearRGB": [
+    0.16991907068982895,
+    0.15738749466128796,
+    0.13725885173732608
+  ],
+  "wallColorMeanLinearRGB": [
+    0.21834437764883902,
+    0.2130237716986597,
+    0.20545073084936039
+  ],
+  "boundsXZ_m": [
+    -16,
+    -16,
+    16,
+    16
+  ],
+  "heightBase_m": -0.034,
+  "meshSpacing_m": 0.125,
+  "detailTile_m": 6.75,
+  "heightOperation": "Same raw measured displacement quantiles and .030m height range for normal and mesh; mesh Gaussian18px=.0593m sigma; wet/soil/compaction attenuate relief",
+  "staticExclusionsXZ_m": [
+    [
+      -10.25,
+      3.75,
+      3.25,
+      14.25
+    ],
+    [
+      -6.65,
+      2.6,
+      -4.95,
+      4.3
+    ],
+    [
+      -2.28,
+      1.95,
+      1.48,
+      4.35
+    ]
+  ],
+  "integrationWaterExclusions": "Intersection x/z±16 with S2water x[-10,0]/z[28,39] is empty; preserve integrator GateApproach water-cut.",
+  "wallAtlas": {
+    "front": [
+      0,
+      0
+    ],
+    "right": [
+      0.5,
+      0
+    ],
+    "back": [
+      0,
+      0.5
+    ],
+    "left": [
+      0.5,
+      0.5
+    ],
+    "tileSizeUV": 0.5,
+    "heightRange_m": [
+      0,
+      5.6
+    ],
+    "channel": "UV3 / Mesh.SetUVs(2), raw; not lightmap UV2"
+  },
+  "deliveryVersion": "5.2",
+  "visibleCorridorXZ_m": [
+    -6,
+    -4,
+    6,
+    2
+  ],
+  "movedPuddleCentersXZ_m": [
+    [
+      -3.8,
+      -2.6
+    ],
+    [
+      3.6,
+      -1.8
+    ],
+    [
+      -0.6,
+      0.2
+    ],
+    [
+      2.7,
+      1.7
+    ]
+  ],
+  "groundDetailMeanLinearRGB": [
+    0.21095607855665208,
+    0.16239871477015133,
+    0.108734179074555
+  ],
+  "heightSpan_m": 0.03,
+  "heightInputQuantiles025_975": [
+    0.4549019607843137,
+    0.7137254901960784
+  ],
+  "puddleCentersXZ_m": [
+    [
+      -3.7,
+      -2.4
+    ],
+    [
+      3.8,
+      -1.35
+    ],
+    [
+      -0.65,
+      0.3
+    ],
+    [
+      2.75,
+      1.55
+    ]
+  ],
+  "groundMaskChannels": {
+    "R": "compaction",
+    "G": "damp",
+    "B": "soil coverage (v5.2, formerly reserved0)",
+    "A": "wetness"
+  },
+  "normalBasis": "OpenGL tangent normal reconstructed from same saved displacement; horizontal6.75m, vertical.030m; PBR maps all repeat6.75m"
+}

@@ -1,0 +1,388 @@
+{
+  "purpose": "s3b-ordinary-47-armor-helmet-purchase-equip-two-rendered-client-plan-v1",
+  "status": "SOURCE_PREPARED_NOT_EXECUTABLE_INTENT_LIST_ONLY",
+  "execution_ready": false,
+  "runtime_verified": false,
+  "art_accepted": false,
+  "candidate": {
+    "source_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-31-display-r2/source-pins.json",
+      "sha256": "ea632a45e2bd9fe23159d094d8d91570927e2bcd8721d54a824ae5e13aa2499b"
+    },
+    "full_build_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-31-display-r2/FROZEN_BUILD_HASHES.json",
+      "sha256": "dfa329c13c9e09c7ff0150523d2b09c01671903fdaa9b6800d56d8c882706575"
+    },
+    "compile_witness": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-31-display-r2/compile-witness.json",
+      "sha256": "59727be917819ba10bb80796be3343564251d89bed7fa407d0c439a9bcc5ee82"
+    },
+    "build_key": "Mac31",
+    "client_executable_sha256": "32c242cc0c166818be763e77e49c877475d868abad4a514805306670fa05b49f",
+    "app_files": 311,
+    "source_files": 458,
+    "server_key": "LinuxARM64r16",
+    "game_assembly_sha256": "379c0b76cfbf667fd04521c249d24551105074fcad34537dca906a9ab1b79031"
+  },
+  "future_required_binding": {
+    "accepted_clothing_restoration_summary": null,
+    "fresh_typed47_before": null,
+    "fresh_typed48_before": null,
+    "owner_public_ids": null,
+    "owner_client_ids": null,
+    "runtime_path_sha256": null,
+    "default_fault_trace_off_server_preflight": null,
+    "first_only_marker": null,
+    "outer_shell_source_sha256": null,
+    "root_same_review_approval": null,
+    "fresh_catalog_and_two_quotes": null
+  },
+  "roles": {
+    "47": "ONLY ordinary buyer and equip subject; initial18UID, final20UID",
+    "48": "ONLY ordinary observer; current typed post-clinical baseline exact, no item/business actions",
+    "49": "FORBIDDEN"
+  },
+  "bounds": {
+    "phase_seconds_max": 180,
+    "whole_runner_seconds": 600,
+    "work_seconds": 480,
+    "cleanup_seconds_reserved": 120,
+    "command_seconds": 30,
+    "sessions_max": 2,
+    "headless": false,
+    "full_snapshots": true,
+    "owner_peer_flag_readback_seconds": 5,
+    "PNG_each_bytes": 33554432,
+    "PNG_total_bytes": 134217728,
+    "summary_bytes": 65536,
+    "fresh_online_before_outer_boot": 0
+  },
+  "trader": {
+    "select_by_owner_view_name": "Торговец заставы",
+    "id_from_fresh_owner_projection_only": true,
+    "source_main_position": [
+      0,
+      0,
+      6
+    ],
+    "product_main_3D_radius": 3.5,
+    "QA_stricter_3D_radius_max": 2.5,
+    "fresh_near_required": true,
+    "conscious_awake_no_pending_action": true,
+    "row_sell_true_stock_at_least": 1,
+    "rowsHasMore_if_rows_missing": "FAIL; never choose other catalog implicitly",
+    "no_NPC_center_move": true,
+    "movement": "Root ordinary known ECON waypoints only after actual geometry/occupancy assessment; no new path or teleport defined here"
+  },
+  "purchase_items": [
+    {
+      "catalog": "ArmorVest",
+      "template": 28,
+      "russian_name": "Бронежилет",
+      "quantity": 1,
+      "equip_slot": 10,
+      "flag_bit": 1,
+      "weight_grams": 6000,
+      "source_sell_minimum": 150,
+      "source_sell_maximum": 250,
+      "strict_quote_cap": 250,
+      "source_stock_target": 100,
+      "reference_price_only_if_stock100_bonus0": 200
+    },
+    {
+      "catalog": "Helmet",
+      "template": 29,
+      "russian_name": "Шлем",
+      "quantity": 1,
+      "equip_slot": 11,
+      "flag_bit": 2,
+      "weight_grams": 1200,
+      "source_sell_minimum": 60,
+      "source_sell_maximum": 100,
+      "strict_quote_cap": 100,
+      "source_stock_target": 100,
+      "reference_price_only_if_stock100_bonus0": 80
+    }
+  ],
+  "total_strict_spend_cap": 350,
+  "actual_quote_totals": [
+    null,
+    null
+  ],
+  "fresh_quote_guard": [
+    "fresh row id/template/name/stock/sell and catalogSellMin/catalogSellMax match source values exactly",
+    "quantity1; public stock>=1; source physicalMinimum0 and finite real capacity>=7200g extra",
+    "reply server/current owner operation binding; status response_received/no error; fresh nonempty Token",
+    "one Lines row CatalogId/Template/Quantity1/Soldtrue; line Total==quote Total; UsesTreasuryfalse",
+    "integer Total>0 and <= explicit per-item250/100 and cumulative<=350; wallet covers personally",
+    "dynamic price/access/reputation/skill/stock may alter actual Total; source-reference200/80 is NOT promised",
+    "Root accepts fresh rows+quotes matching these caps, no new owner interview; changed row/overbudget/stalequote fails closed without repricing caps"
+  ],
+  "purchase_intents": [
+    {
+      "actor": 47,
+      "label": "ArmorVest-quote",
+      "api": "Actor.request",
+      "action": "shop-quote",
+      "args": {
+        "trader": "FRESH_MAIN_TRADER_ID",
+        "catalog": "ArmorVest",
+        "quantity": 1
+      },
+      "operation": "FRESH_EXPLICIT_ROOT_OPERATION_ArmorVest_QUOTE",
+      "then": {
+        "label": "ArmorVest-buy",
+        "action": "shop-buy",
+        "args": {
+          "trader": "SAME_MAIN_TRADER_ID",
+          "catalog": "ArmorVest",
+          "quantity": 1,
+          "token": "EXACT_PREVIOUS_QUOTE_TOKEN"
+        },
+        "operation": "FRESH_EXPLICIT_ROOT_OPERATION_ArmorVest_BUY",
+        "quantity_total_max": 1,
+        "business_confirmations_max": 1
+      }
+    },
+    {
+      "actor": 47,
+      "label": "Helmet-quote",
+      "api": "Actor.request",
+      "action": "shop-quote",
+      "args": {
+        "trader": "FRESH_MAIN_TRADER_ID",
+        "catalog": "Helmet",
+        "quantity": 1
+      },
+      "operation": "FRESH_EXPLICIT_ROOT_OPERATION_Helmet_QUOTE",
+      "then": {
+        "label": "Helmet-buy",
+        "action": "shop-buy",
+        "args": {
+          "trader": "SAME_MAIN_TRADER_ID",
+          "catalog": "Helmet",
+          "quantity": 1,
+          "token": "EXACT_PREVIOUS_QUOTE_TOKEN"
+        },
+        "operation": "FRESH_EXPLICIT_ROOT_OPERATION_Helmet_BUY",
+        "quantity_total_max": 1,
+        "business_confirmations_max": 1
+      }
+    }
+  ],
+  "request_retry_boundary": "Unchanged Actor.request only existing bounded TRANSIENT_BUSY retries with identical operation+args; no second successful buy/new-operation rerun/replay claim. Partial purchase retained and separately addressed, never reset/sell back.",
+  "shop_UI_gap": {
+    "S3Hud_shop": "IMGUI GUILayout; has shop-row:<id>/shop-confirm internal button keys",
+    "existing_probe_ui_button": "ONLY active interactable UnityEngine.UI.Button + TMP label; invokes real onClick, not hardware click",
+    "shop_UI_click_proof_available": false,
+    "permitted_reuse": "Actor.request ordinary S3 shop-quote/shop-buy through existing S3Hud.Request/authoritative checks; do not claim shop UI clicked",
+    "new_product_hook_proposed": false
+  },
+  "equip_UI_intents": {
+    "sequence": [
+      {
+        "catalog": "ArmorVest",
+        "action": "Equip",
+        "source_S2_target": 1,
+        "expected_slot": 10,
+        "expected_flags": 29
+      },
+      {
+        "catalog": "Helmet",
+        "action": "Equip",
+        "source_S2_target": 1,
+        "expected_slot": 11,
+        "expected_flags": 31
+      },
+      {
+        "capture_state": "both equipped; acquire required human-reviewed frames before restore"
+      },
+      {
+        "catalog": "Helmet",
+        "action": "Unequip",
+        "source_S2_target": 0,
+        "expected_slot": 0,
+        "expected_flags": 29
+      },
+      {
+        "catalog": "ArmorVest",
+        "action": "Unequip",
+        "source_S2_target": 0,
+        "expected_slot": 0,
+        "expected_flags": 28
+      }
+    ],
+    "commands": [
+      {
+        "kind": "menu",
+        "menu": "inventory"
+      },
+      {
+        "kind": "ui-button",
+        "button_name": "item:<exact newly committed UID>",
+        "label": "<Бронежилет|Шлем>"
+      },
+      {
+        "kind": "snapshot",
+        "save": "before LastActionOperation/currentowner/currentclient"
+      },
+      {
+        "kind": "ui-button",
+        "button_name": "action:<Equip|Unequip>",
+        "label": "<Надеть / закрепить|Снять>",
+        "expect_ack": true
+      }
+    ],
+    "ACK_checks": [
+      "status ui_action_confirmed; owner_action_ack=true",
+      "fresh canonical nonempty operation different from before LastActionOperation",
+      "result last_action_operation==response operation and last_action_result==1",
+      "Actor.refresh own inventory exact target UID/slot; owners/clientIDs match two distinct actual clients",
+      "owner and observer remote publicEquipmentFlags match29/31/29/28 within5s; no pending native command overlap"
+    ],
+    "restoration": "Original18 item fields/slots/Hands unchanged; new two purchased UIDs return to own Storage0. Wallet remains legitimately spent, no item refund/reset. If pending uncertain command do not send higher sequence/restore blindly; cleanup and FAIL restoration_pending."
+  },
+  "source_visual_contract": {
+    "anchors": [
+      "vest jnt_spine_03 fallback jnt_spine_02, upOffset-.28",
+      "helmet jnt_head, upOffset+.065"
+    ],
+    "body_forward": "MeshyBodyForward bind marker excluding Camera first, then existing readable face material projection/fallback; no generated new human",
+    "attachment_rotation": "Quaternion.LookRotation(-forward,up), equipped meshes face-Z; compensate bone lossyScale",
+    "remote_equipment": "S1Player only !IsOwner gets equipment mesh flags; owner FP is not expected to show own external armor mesh",
+    "preview": "S3GameplayPresentationAdapter.ConfigureEquipment uses same templates+EquipmentFlags; inventory preview FrameWholeBody existing profile",
+    "current_probe_renderer_list": [
+      "MeshyJacket",
+      "MeshyTrousers",
+      "MeshyBoots",
+      "BaseTorso",
+      "BasePants",
+      "BaseBoots"
+    ],
+    "six_renderer_list_PROVES_armor_helmet_mesh": false
+  },
+  "frame_plan": [
+    {
+      "actor": 47,
+      "flags": 31,
+      "view": "inventory full-body preview with vest and helmet, actual UID/slots",
+      "human_review": "chest/front orientation, no base duplicate/clipping/scale error"
+    },
+    {
+      "actor": 47,
+      "flags": 31,
+      "view": "profile/head preview",
+      "human_review": "face-forward/nose/eyes aligned to helmet, crown fits head, no duplicate hair/old headgear"
+    },
+    {
+      "actor": 47,
+      "flags": 31,
+      "view": "ordinary first-person world",
+      "human_review": "no helmet/vest intruding into own FP, original hands/weapon unchanged"
+    },
+    {
+      "actor": 48,
+      "flags_subject47": 31,
+      "view": "remote47 front torso+head",
+      "human_review": "both real equipped models, forward/face alignment and fit"
+    },
+    {
+      "actor": 48,
+      "flags_subject47": 31,
+      "view": "remote47 side profile",
+      "human_review": "helmet side/neck and vest chest fit"
+    },
+    {
+      "actor": 48,
+      "flags_subject47": 31,
+      "view": "remote47 rear",
+      "human_review": "no double mesh, correct straps/back scale"
+    },
+    {
+      "actor": 47,
+      "flags": 28,
+      "view": "restored inventory, two purchased items Storage",
+      "human_review": "original clothing/preview restored"
+    },
+    {
+      "actor": 48,
+      "flags_subject47": 28,
+      "view": "restored remote47 front",
+      "human_review": "armor/helmet absent, original face/hair/clothing restored"
+    }
+  ],
+  "capture_checks": [
+    "kind capture existing real ReadPixels; capture_written/actual_screen_readback/owner_ready true",
+    "PNG basename under own private native directory; <=32MiB each/128MiB total and SHA exact",
+    "two real rendered clients/Metal/nonNull; focus each client before its own capture and retain actual frame/camera metadata",
+    "Root actual manual framing/ordinary movement only, no forcedYaw/camera mutation or auto-art PASS",
+    "Existing capture no new mesh probe: human screen review mandatory, public flags31 alone insufficient"
+  ],
+  "typed_after_required": {
+    "47_items": "Before18 exact typed UIDs; after20 exactly old18 plus two distinct operation-derived npc roots template28/29 qty1/H100/M100/slotStorage0/parentempty/Origin npc. All old full fields exact, including ammo and weapon condition; custody unique once.",
+    "UID_derivation_source": "S3Economy.Deliver role <CatalogId>:0 → S3ItemTree.Template → production DeterministicId(buyOperation,\"s3-npc:\"+role); use production decode/source, no fabricated UID",
+    "wallet": "final47=before47−actualArmorQuote.Total−actualHelmetQuote.Total; each intermediate exact.48wallet and allUID/itemfields unchanged.",
+    "progress": "Two successful trade events source AwardSimpleActionXp+5 GeneralXp/+5 Trading each: +10/+10 attributable. Any separate Presence/reputation/quest progression must be exactly source/receipt accounted, not blanket equality/free allowance; no quest completion/reward requested.",
+    "receipts": "Root readonly after: exact real buyoperation PK once each, committed result/event/UIDs/amounts+catalog stock−1 each modulo separate actual maintenance receipt. Four uiEquip operations Target1/0+selectedUID exactlyonce where production receipts persist. Do not claim direct replay tested.",
+    "identity_health": "Same publicID/Character/PersistentBody both; lifeConscious/blood5000/noinjury/no medical changes. Pose/nutrition/time/version changes scoped ordinary lifecycle only; no HP-setting.",
+    "native_wire_fields": [
+      "id",
+      "parent",
+      "template",
+      "slot",
+      "quantity",
+      "condition",
+      "maximum",
+      "charge",
+      "waterMl",
+      "contaminated",
+      "boltState",
+      "chamberState",
+      "weightGrams"
+    ],
+    "charge_mapping": "Water wire charge=water_ml; other templates charge_seconds; typed water_ml/charge_seconds separate exact; root no epsilon loss"
+  },
+  "prohibited": [
+    "49",
+    "newfixtures",
+    "kit/give/loot/reseed/return-reset",
+    "Use/fire/ammoaction/sleep/mic/PTT/Vox",
+    "hand-set money/HP/pose/renderer",
+    "new product UI/probe hook",
+    "new shell/admission/lease bypass",
+    "wholeT3 or armor screen PASS by6clothing names"
+  ],
+  "source_sha256": {
+    "tools/s3/economic-route.py": "0d1935982f31da8feedc51db1a57b9676012b7778f57274f9ca2ed7a0956ff0b",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs": "cc6d6381730ecd93395533150e27b095e9df671ac5dc3e431755fd28fba940af",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs": "39587381bd47aa600d2c2cbb0f96040686e726898b955a5c7cffc618ec46e30e",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs": "c0c2e606867259d7957763b7e7b58dec5082139aeb67f549af8ba3de7db8a61e",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "dcc85b724f9216f9b0c4008c8229102bcd650787aad507e9d870e451d83c890c",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs": "82111810f73bbde1ef823d5b32b0b8a7eeee02270260288bcf13ebde0b8b9f4a",
+    "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs": "b40659930b31ece4a8f219998376fe2aec6705ae77236803a88f6da83c4ada10",
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "ca806b15bd50336fe02a75f7af1c6bb245fe96ea33e72e4e8b0f751a35c9bd63",
+    "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2CharacterPreview.cs": "478aa96195df372b99059c95e2df302378780486f8857ccd22151f03ec3ec1e9",
+    "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2EquipmentPresentation.cs": "ed1f791a2136043a6f7f91172b1d2f2b043b3eadecec5d60f12fb9d589530182",
+    "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2AvatarCosmetics.cs": "5684db44026578e528df124dd841e0dcace9788a318f79e458798ff85c5dea91",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2PresentationController.cs": "d7bc49cd947ce7ccdc9d9f5983d48f2f30032f565db7d25561544974b0ed37eb",
+    "apps/unity/DevGame/Assets/DevGame/S3/Content/Meshy/S3B/Equipment/Meshy6b45Equipped.prefab": "0248a196546612549a8f743bbf2e8e705e752efa243de8cafc266af364a964bb",
+    "apps/unity/DevGame/Assets/DevGame/S3/Content/Meshy/S3B/Equipment/Meshy6b45Equipped.prefab.meta": "33c18744fb0097995545e83fcc77e2a20a50e74bbca1a5bc3563f6037a96452a",
+    "apps/unity/DevGame/Assets/DevGame/S3/Content/Meshy/S3B/Equipment/Meshy6b47Equipped.prefab": "5b716eeb2472454e13d0aed2e20477aaa2218d11e3ef4db9b05e41b736097ac5",
+    "apps/unity/DevGame/Assets/DevGame/S3/Content/Meshy/S3B/Equipment/Meshy6b47Equipped.prefab.meta": "6450de96eb8bb77c33de92155a5e572f819d2e6dc339ce804fd46a8502d9ccf8",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity": "23324a3577a9bd1f2b123e10dd0df1a7f6202aa36085d5e29abc250efe78ccf2",
+    "work/s3-t3-visual-two-client-staged/clothing-phases.py": "efa7ec4e6556796364f8ec217a91e66e6c5bab37c4ac4223c15a412aa279363b",
+    "work/s3-t3-visual-two-client-staged/runner/visual-two.py": "291c4730c15d2b464747c5ce3c77355b484e0a560b6e2637748397f39fbcf5c5",
+    "work/s3-t3-visual-two-client-staged/runner/manifest.json": "0ce61d9252f54c3ca69242355f9796ae27183bdabd3e8858893ec516613aa0ca"
+  },
+  "remaining_gaps": [
+    "accepted clothing restoration summary and current47/48 typed baselines/runtime/firstonly outer shell are future Root-reviewed inputs",
+    "fresh actual catalog/stock/access/quotes/capacity not observed here",
+    "IMGUI shop on-screen click path is not covered by current uGUI hook; direct normalrequest case only",
+    "actual two-client frames/face-forward/armor-helmet mesh fit and typed durable after pending"
+  ]
+}

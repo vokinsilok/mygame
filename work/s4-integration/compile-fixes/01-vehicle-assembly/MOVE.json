@@ -1,0 +1,41 @@
+{
+  "reason": "Фактические CS0234/CS0246: shared replica/content ссылаются на motor и physics DTO. Motor уже использует IS4VehiclePhysicsAuthority и ServerBound, без зависимости S1Dedicated. Три shared файла перенесены в runtime без обратной asmdef ссылки, GUID/код сохранены. На клиенте motor удерживает physics и не получает authority.",
+  "moves": [
+    {
+      "from": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePhysicsAuthority.cs",
+      "to": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehiclePhysicsAuthority.cs",
+      "sha256": "a50b19acceb7056b87964e7180d140e3e160e704792657857bd9f499f0beb264",
+      "GUID_and_content_preserved": true
+    },
+    {
+      "from": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePhysicsAuthority.cs.meta",
+      "to": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehiclePhysicsAuthority.cs.meta",
+      "sha256": "50086a02f22032ce7f3fffad974126f0c85b5d9856423b3fbf60e0121e8533d7",
+      "GUID_and_content_preserved": true
+    },
+    {
+      "from": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs",
+      "to": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleServerMotor.cs",
+      "sha256": "c06b81c0f93ef654291c8e7897c82125353c5f959f3f110fd96b9082cb9192e6",
+      "GUID_and_content_preserved": true
+    },
+    {
+      "from": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs.meta",
+      "to": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleServerMotor.cs.meta",
+      "sha256": "69ff6df8ead9508a9708ec4592bb513607ad4674112cb4272efa489d8a805ef7",
+      "GUID_and_content_preserved": true
+    },
+    {
+      "from": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerForces.cs",
+      "to": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleServerForces.cs",
+      "sha256": "5048f25647fb1a9c3d2180c0918d85eba5794cc62f999be2a5388ba576f62748",
+      "GUID_and_content_preserved": true
+    },
+    {
+      "from": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerForces.cs.meta",
+      "to": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleServerForces.cs.meta",
+      "sha256": "a8189628a055bca0687c8e02812f810b4f49b9d64b7ddc415c2a8b8c47312286",
+      "GUID_and_content_preserved": true
+    }
+  ]
+}

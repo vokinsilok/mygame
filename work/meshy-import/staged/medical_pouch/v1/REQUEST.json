@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "assetId": "medical_pouch",
+  "version": "v1",
+  "source": {
+    "path": "assets-source/meshy/medical_pouch/v1/raw/medical_pouch-original.glb",
+    "sha256": "a74cfe85bf7dff7a7a839fb336344cfed6c34380b2d5962c44a8d798f95cb55a"
+  },
+  "ready": {
+    "path": "assets-source/meshy/medical_pouch/v1/READY.json",
+    "sha256": "04deb11029fe1eddf4228ebab54b6902eb4053ccc9e57f3f642f1011a2647276"
+  },
+  "passport": {
+    "path": "assets-source/meshy/medical_pouch/v1/PASSPORT.json",
+    "sha256": "f7726391428690b67f2dcfcc6cae009e6bc76c7ee7517f6703457346714ad96b"
+  },
+  "delivery": {
+    "path": "assets-source/meshy/medical_pouch/v1/DELIVERY.json",
+    "sha256": "18302fa64a98def4db541e9155dc6d9be8b64ffcd4bf3a527d7c91f2984e7300"
+  },
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "pivot": "В staging исходный origin сохранён; производный FBX будет иметь pivot по центру основания bounds. Посадка/хват в Unity не проверены.",
+    "evidence": "Утверждённый references-v2/PROMPTS.json: small pouch about 22cm wide by 15cm tall by 8cm deep. По правилу приоритета референса target longest=0.22 м. glTF meter convention; производная подготовка применит единый коэффициент без подгонки трёх осей отдельно.",
+    "axisConversion": "pending-isolated-verification",
+    "sourceLocalBounds": {
+      "min": [
+        -0.9514089822769165,
+        -0.7043139934539795,
+        -0.461093008518219
+      ],
+      "max": [
+        0.9505540132522583,
+        0.7012959718704224,
+        0.46216198801994324
+      ],
+      "extents": [
+        1.9019629955291748,
+        1.4056099653244019,
+        0.9232549965381622
+      ],
+      "longest": 1.9019629955291748,
+      "accessorMetadataOnly": true
+    },
+    "referenceDimensionsMeters": {
+      "width": 0.22,
+      "height": 0.15,
+      "depth": 0.08
+    },
+    "targetLongestMeters": 0.22,
+    "uniformScaleToReference": 0.1156699686151309,
+    "physicalDimensionsVerified": false,
+    "stagedGeometryUnchanged": true
+  },
+  "reference": {
+    "path": "assets-source/meshy/references-v2/medical-pouch-v1.png",
+    "sha256": "6d29009be7d7e7e8b4b5959f0ae97193abbe7c2b87386ef8752710b3e913b4e0",
+    "dimensionSource": "assets-source/meshy/references-v2/PROMPTS.json medical_pouch"
+  },
+  "itemMapping": [
+    {
+      "itemType": "Medkit",
+      "templateId": 12
+    }
+  ],
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "accountTierObserved": "Premium",
+    "taskId": "01a19762-b737-759e-b2ff-fdd9ecd0ce05",
+    "taskIdConfirmed": true,
+    "taskIdConfirmationScope": "Совпадает в локальных READY/DELIVERY; API этим инструментом не запрашивался"
+  }
+}

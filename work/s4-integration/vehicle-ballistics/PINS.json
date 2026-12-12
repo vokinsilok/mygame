@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "status": "WRITTEN_NOT_COMPILED_NOT_GAME_TESTED",
+  "mode": "isolated-source-only",
+  "writer": "RELEASED",
+  "sourceSetSHA": "2197c513180a1193265c7e8ecec109b9403db86b9e521009880f6f53fa9129a3",
+  "sourceSetAlgorithm": "SHA256 sorted target + NUL + afterSHA + LF",
+  "compositionDependency": {
+    "path": "work/s4-integration/vehicle-collision/PINS.json",
+    "sourceSetSHA": "f242ed0945fc2853c7305f794e045aa103f99790ba9468cd816ddec04da37bf5",
+    "pinsSHA": "16e70e99b9cb3126fdd5ea120b68b546b7cb3a6cbf81e6a5a5dc28ea94404112",
+    "allTargets": [
+      {
+        "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehiclePhysicsAuthority.cs",
+        "expectedAfterSHA": "5394691a7f90913db7d6d54ec66c86801135458ea914b38fa508233d4dd4bcf0"
+      },
+      {
+        "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleServerMotor.cs",
+        "expectedAfterSHA": "284250eb483906c1fbb37c68972281f08f6aae3057dd43e5329bf645ec6282dd"
+      },
+      {
+        "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs",
+        "expectedAfterSHA": "ae606af4ca267b4fa805b57dd8da4e88b20b180bf1319de61e202d6175bcb224"
+      },
+      {
+        "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs",
+        "expectedAfterSHA": "20c75999a358a372ce490ec23ca328eefc02ac8f24771bdd27ce598c23a98905"
+      },
+      {
+        "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs",
+        "expectedAfterSHA": "5e1ade8e9d8fe11113eab6b75cea5b7c61bc62ff51dfffeb8be3972075b28e7b"
+      },
+      {
+        "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs",
+        "expectedAfterSHA": "1e0ccc8756efde1384981f986d9fbbe3f0dd099858d90a07d915b0e9b431bde5"
+      }
+    ]
+  },
+  "counts": {
+    "targets": 12,
+    "existing": 8,
+    "new": 4,
+    "csharp": 10
+  },
+  "targets": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "kind": "existing",
+      "basis": "current active",
+      "beforeSHA": "3a137d7392e193830037d9070dda1c2ad3f55de7267088c2080d31f01355628e",
+      "afterSHA": "aeec2df70074789f31f081df487b0bac388bcd6c30178fc9eeee0d643dc75960",
+      "metaSHA": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "patch": "patches/S1Dedicated.cs.patch",
+      "patchSHA": "fd9105c87443a1d44662c4f0326d7f47170c76b30a8543e937e9d12b3871fd91"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "kind": "existing",
+      "basis": "current active",
+      "beforeSHA": "d7171acd57475bc419deb15999be50043a893ea85ff66acde03f2c7087b78dc0",
+      "afterSHA": "0f684c3edd161b0316f509ad614484da040b1ccdd1da0415fc5c5688eaa38019",
+      "metaSHA": "c7a110f35be6e26ca022c06a0b0363179fdcb9cd0aea91534cd18ed73a50d249",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "patch": "patches/S2CombatServer.cs.patch",
+      "patchSHA": "45c81c7920c4b3255e6153d976ee5877ad6e71be6da7269bad1528ad63a422f3"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs",
+      "kind": "existing",
+      "basis": "collision overlay",
+      "beforeSHA": "20c75999a358a372ce490ec23ca328eefc02ac8f24771bdd27ce598c23a98905",
+      "afterSHA": "b24b94e3afbaa1db18e695cf2168685ffb60b7d753851abb9b55f199a5fa2836",
+      "metaSHA": "f41be699a845c88c64724d3dd3a6a55df382f769d982fac55c711dd0f495a5e6",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs",
+      "patch": "patches/S4VehicleAuthorityServer.cs.patch",
+      "patchSHA": "b61d24b95aba334321dba0336b1bb12a60abe1ada8d337723362984251aafd97"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs",
+      "kind": "existing",
+      "basis": "collision overlay",
+      "beforeSHA": "5e1ade8e9d8fe11113eab6b75cea5b7c61bc62ff51dfffeb8be3972075b28e7b",
+      "afterSHA": "3023d6ca7362dd2687a118e9119aa978892cc7aafbfe8558c676f70b21f3537f",
+      "metaSHA": "36fc8e6cf119296ef6a7f3187bee855c9bc9b5eb5e1b212f55fad471631b245e",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs",
+      "patch": "patches/S4VehicleLifecycleServer.cs.patch",
+      "patchSHA": "1c33c40e2ea45f4b5a9712e64f947231ecbabbeabf141bfea1c88778b60ffc56"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs",
+      "kind": "existing",
+      "basis": "collision overlay",
+      "beforeSHA": "1e0ccc8756efde1384981f986d9fbbe3f0dd099858d90a07d915b0e9b431bde5",
+      "afterSHA": "ff736faaa80b59d7da6e8cc0337ead923c99f10c880dd0200e6091a6174d2810",
+      "metaSHA": "4b3bfab09f63f348c27d433bfad9f8d4071631933f1c79439c0d1de432b06198",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs",
+      "patch": "patches/S4VehicleTransactionsServer.cs.patch",
+      "patchSHA": "9c0f9b16112fe7bdf71e2796328262bcf358f9f51d276bc1b2425c121d6de58c"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs",
+      "kind": "existing",
+      "basis": "collision overlay",
+      "beforeSHA": "ae606af4ca267b4fa805b57dd8da4e88b20b180bf1319de61e202d6175bcb224",
+      "afterSHA": "38cb7744fbf4f3fbebce733c27d4ebb88e5e723a40849495755c627cbf599304",
+      "metaSHA": "254ca86e95dd369e1538fdc3f3ef47fe77999c2546f630faf723dc08fdcdd22a",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs",
+      "patch": "patches/S4VehicleLifecycleRules.cs.patch",
+      "patchSHA": "8e842dd94c376f9323caea4be356cc2210127981ec38b42368c1f6c957c18c85"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Vehicles.cs",
+      "kind": "existing",
+      "basis": "current active; Root authorized persisted VEH-003 combat timestamp",
+      "beforeSHA": "a42140bb540879787183c48bcbe13fa4aabab14b4b998179b0ce7724d9ae0a16",
+      "afterSHA": "ac7b128804d3a6f5c63ff548d176680ede12510b4bfad846e917b12897ab3dd7",
+      "metaSHA": "901a631b958f2cdeaa753216405ae58a176defc199b6f0d919cb3a5593ac708c",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Vehicles.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Vehicles.cs",
+      "patch": "patches/S4Vehicles.cs.patch",
+      "patchSHA": "941d010443262ef4e7b7dc64b5651800b4c4c21445dde13cbbcd587c7e95ba8c"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs",
+      "kind": "existing",
+      "basis": "current active; Root authorized persisted VEH-003 combat timestamp",
+      "beforeSHA": "3c45a28e7ba6f404160b960625db2e667cd7fef6c9eb9932793ac1b25bd6c311",
+      "afterSHA": "dc6e0e8df4e7cbd652d33f2a922fd6abeca44a235a5e8245d544b0a5992d13ab",
+      "metaSHA": "206a593c1d0301fffdf1ddc16a2a7ad70a41287480ceb1bef32264ffc629ec48",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs",
+      "patch": "patches/S4VehicleValidation.cs.patch",
+      "patchSHA": "a6f195168dd231db9835131d7513a5e2b83d116138387a53ac7fb4b957049c52"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleBallisticRig.cs",
+      "kind": "new",
+      "beforeSHA": null,
+      "afterSHA": "eb207aadf5b77b8850bd9563c69cd59d68f6c9d2d10a47e87de3a3980e038938",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleBallisticRig.cs",
+      "patch": "patches/S4VehicleBallisticRig.cs.patch",
+      "patchSHA": "dcaa6dd8f6ae7c6721df14d4baad3f69339fb2ec99d8a6f746f3d1af7a9127df",
+      "alreadyExactAfterAllowed": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleBallisticRig.cs.meta",
+      "kind": "new",
+      "beforeSHA": null,
+      "afterSHA": "d3c1818171f8076a370d54492923789bca742b11b7cc54e526fb4e2779351fef",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleBallisticRig.cs.meta",
+      "patch": "patches/S4VehicleBallisticRig.cs.meta.patch",
+      "patchSHA": "7fbcf8e1433c6aa3e41044365b92be81b2b1e8879a912938b5a9778935a5de4f",
+      "alreadyExactAfterAllowed": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleBallisticsServer.cs",
+      "kind": "new",
+      "beforeSHA": null,
+      "afterSHA": "72d31babcc70740e3ef957a810afbe03c688f4f04519178a5b649465c0dd417f",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleBallisticsServer.cs",
+      "patch": "patches/S4VehicleBallisticsServer.cs.patch",
+      "patchSHA": "ff96daa73e048b4d58d2ea4534b3967ea0690a180558f6e88b6ae1f9d99a3146",
+      "alreadyExactAfterAllowed": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleBallisticsServer.cs.meta",
+      "kind": "new",
+      "beforeSHA": null,
+      "afterSHA": "b9a5d89b1f6fe4e077064b922b4cb8719cd07107de3ec5e8e52a49c55077aaa2",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleBallisticsServer.cs.meta",
+      "patch": "patches/S4VehicleBallisticsServer.cs.meta.patch",
+      "patchSHA": "17cfe243883bd366a107d0470639e7f843a20daea094cef7c3bdbdb53e254394",
+      "alreadyExactAfterAllowed": true
+    }
+  ],
+  "readDependencies": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleContent.cs",
+      "sha256": "6163547e5a3d23ff73f914b246ee5c49cb7450d4184d19b3a0a69c897129c10d"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "sha256": "91944e40dc21e14782d0fd66f305ccc729f425ad0c664de8814849860ff522fe"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldServicesServer.cs",
+      "sha256": "ebb08d8cd56374fe7330de3220ee2100a7f851a832978633f259926bd5ca796a"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs",
+      "sha256": "579f3c7e7152ae5f7fbdab0e0458b5958d930ba210bc97725e03a819f2bfdf98"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs",
+      "sha256": "e8ae7ed311f98b771ddae015867db4c54008aa125d751d068e3ff197ab4775bc"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PhysicsQuery.cs",
+      "sha256": "167011a6ee219653a7a01fe00d7aa0126cddbf85f90b1be1dca54b4952e13b2f"
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.VehicleSeating.cs",
+      "sha256": "094459e5c47fbb02cfd5b84a1a3955fd5b9b9d71a1e45d4c9315e57a9c4d71be"
+    }
+  ],
+  "contracts": {
+    "rigApiSHA": "eb207aadf5b77b8850bd9563c69cd59d68f6c9d2d10a47e87de3a3980e038938",
+    "ray": "nearest scoped union of original nonvehicle scene colliders and exact current vehicle trigger shapes; ignore solver only for registered current rig; unchanged material resistance/ricochet law",
+    "damage": "absorbed kinetic joules = incoming minus continued energy; explicit JoulesPerHp + MinimumPenetration; real installed part UID",
+    "rider": "exact authored S2BodyPart shape + actual seat/eye + avatar/body/admission/epoch frozen before await; shared armor/death/corpse commit",
+    "replay": "stable world+shot+shooter+shooterBody+weapon/ammo+target partUID/bodyUID key; canonical first receipt survives ricochet/current owner/epoch/restart; source death/disconnect cannot remove accepted shot; no second ammo/wear",
+    "combatTimestamp": "optional additive LastCombatUnixSeconds old JSON defaults 0; monotone max from capture/allowed shot including stopped/armored impact; runtime restart/replay never reset; garage checks persisted timestamp",
+    "durability": "existing collision gate -> custom lane -> WorldTransaction -> ACK publication/quarantine; FIFO accepted impact order; 10-second work watchdog and graceful drain retained"
+  },
+  "notRun": [
+    "Unity",
+    "C# compilation",
+    "tests",
+    "gameplay",
+    "services",
+    "SQL"
+  ],
+  "integrationNeeds": [
+    "apply collision6 f242ed first",
+    "guarded source apply12",
+    "separate finalizer supplies exact ballistic bindings for existing9 prefabs before startup",
+    "Root updates S4Vehicles ContractPin",
+    "real compile and unified T4"
+  ]
+}

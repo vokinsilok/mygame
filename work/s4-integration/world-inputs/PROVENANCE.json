@@ -1,0 +1,48 @@
+{
+  "schema": "devgame-s4-team-authored-world-inputs-v1",
+  "state": "world-v4-inputs-created-in-Unity-not-generated-not-game-verified",
+  "ownership": "DevGame team original derivative/source; existing source licenses remain applicable",
+  "source_pins": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity",
+      "sha256": "f2e2aea7a6d90bffd0c0c5a016cf9e5bcc09bbe5b38ae9f1a9f347c6cd1c3bc4"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldInputProduction.cs",
+      "sha256": "3b702a48ccb9477bd807ada98b6a6ee1c95e304c7d5e11af503220939a620831"
+    },
+    {
+      "path": "assets-source/s4/world-materials/PROVENANCE.json",
+      "sha256": "f0f7ac530650e71fed32cec47921093050264c1ad89fcb426dbb6a49f56e093f"
+    },
+    {
+      "path": "assets-source/art-sample/realism-yard-v1/vegetation-v3/PROVENANCE.json",
+      "sha256": "12a57c2b5276d8db3fd2f1049ac5b6f17dc94bfc61025bae89f1bef922ad018e"
+    }
+  ],
+  "decisions": [
+    "Author S3 never saved; all inputs CreateNew; existing world UUID and XYZ preserved",
+    "Ground union rectangular 96x96m heightfield and90x420m road support retained; new apron only outside their horizontal union, boundary5m-linear",
+    "31 static PhysX capsule volumes become outward mesh derivatives at64longitudes/32latitude arcs; measuredmaximumerror recorded",
+    "Legacy statics exclude NetworkObject/Rigidbody ancestors; static skinned poses baked only in new derivative",
+    "CC0 fir normalized at ground with independent physical trunk; original3LOD boulder and river PBR produced by Editor source",
+    "New10PBRroles bind actual texture channels; PolyHaven ARM→MetalSmooth and AO exact linear channel packing",
+    "No generation/build/activation/DB implied by inputproduction"
+  ],
+  "receipt": "work/s4-integration/world-inputs/RECEIPT-v4.json",
+  "receipt_sha256": "3edb2283d0d72508f7820624f80241643d2aabc498095b6821fc0b201a5b736f",
+  "source_pins_current": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldInputProduction.cs",
+      "sha256": "dc0d1d4040a4e9a760bfe6de0f5d6880217d95526636a4311eeca9709ec405c9"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4GenerateWorld.cs",
+      "sha256": "50ef7977ff8565a4139b1a0d5796070cb8001fc82dec0ef5b6361e9c856b2976"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/Content/WorldShaders/S4BiomeSurface.shader",
+      "sha256": "3e9cc416b52296df2ece81a3172dc74822eea5277b67370ec5604650ca277d9a"
+    }
+  ]
+}

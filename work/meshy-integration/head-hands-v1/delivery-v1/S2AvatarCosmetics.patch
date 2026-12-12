@@ -1,0 +1,153 @@
+--- a/Assets/DevGame/S2/Content/Runtime/S2AvatarCosmetics.cs
++++ b/Assets/DevGame/S2/Content/Runtime/S2AvatarCosmetics.cs
+@@ -5,7 +5,7 @@
+ 
+ namespace DevGame.S2.Content
+ {
+-    /// <summary>Восемь косметических форм лица, восемь оттенков кожи и шестнадцать собственных геометрических причёсок.</summary>
++    /// <summary>Восемь форм лица, восемь оттенков кожи и шестнадцать индексов причёски.</summary>
+     public sealed class S2AvatarCosmetics : MonoBehaviour
+     {
+         static readonly Color[] Skin = { new Color(1,.94f,.87f),new Color(.93f,.81f,.69f),new Color(.85f,.69f,.54f),new Color(.76f,.57f,.41f),new Color(.66f,.46f,.32f),new Color(.55f,.35f,.23f),new Color(.43f,.26f,.17f),new Color(.32f,.18f,.12f) };
+@@ -15,10 +15,13 @@
+         GameObject hairRoot,headRoot; Material hairMaterial,skinMaterial,eyeMaterial,pupilMaterial,lipMaterial;
+         int previousAppearance=-1,previousSkin=-1,previousHair=-1;
+         bool hairCovered;
++        TexturedAvatarHead texturedHead;
++        bool previousTextured, hasFaceForward;
++        Vector3 faceForwardLocal;
+         public string LastDiagnostic { get; private set; } = "pending";
+         public bool LastApplySucceeded { get; private set; }
+         long previousSignature;
+-        public void SetHairCovered(bool covered) { hairCovered=covered; if(hairRoot!=null)hairRoot.SetActive(!covered); }
++        public void SetHairCovered(bool covered) { hairCovered=covered; if(texturedHead!=null)texturedHead.SetHairCovered(covered); if(hairRoot!=null)hairRoot.SetActive(!covered); }
+         static bool IsSkin(string name) => name.StartsWith("MI_fac_20_00_a",StringComparison.Ordinal) || name.StartsWith("MI_han_01_a_01",StringComparison.Ordinal);
+         static bool IsFace(string name) => name.StartsWith("MI_fac_20_00_a",StringComparison.Ordinal);
+         static bool IsHeadgear(string name) => name.StartsWith("MI_hea_sta_17_b_04",StringComparison.Ordinal) || name.StartsWith("MI_fac_20_00_mas_01_a_02",StringComparison.Ordinal);
+@@ -40,6 +43,12 @@
+         public static Vector3 FaceForward(GameObject visualRoot)
+         {
+             if(TryExplicitBodyForward(visualRoot,Vector3.up,out var explicitForward))return explicitForward;
++            var cosmetics=visualRoot.GetComponent<S2AvatarCosmetics>();
++            if(cosmetics!=null&&cosmetics.hasFaceForward)
++            {
++                Vector3 cached=Vector3.ProjectOnPlane(visualRoot.transform.TransformDirection(cosmetics.faceForwardLocal),Vector3.up);
++                if(cached.sqrMagnitude>.0001f)return cached.normalized;
++            }
+             var head=S2RenderClone.FindBone(visualRoot.transform,"jnt_head");
+             if(head!=null)foreach(var renderer in visualRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+             {
+@@ -80,18 +89,27 @@
+                     if(material.name.StartsWith("MI_hea_sta_17_b_04",StringComparison.Ordinal))helmetSlots++;
+                 }
+             }
+-            bool head=S2RenderClone.FindBone(transform,"jnt_head")!=null;
++            var headBone=S2RenderClone.FindBone(transform,"jnt_head");
++            bool head=headBone!=null;
+             if(renderers.Length==0||readable!=renderers.Length||faceSlots==0||!head)
+             {
+                 LastApplySucceeded=false;
+                 LastDiagnostic=$"pending renderers={renderers.Length} readable={readable} faceSlots={faceSlots} maskSlots={maskSlots} helmetSlots={helmetSlots} head={(head?1:0)} maskRemoved=0 helmetRemoved=0 hairCap=0";
+                 return false;
+             }
+-            if(LastApplySucceeded&&previousAppearance==appearance&&previousSkin==skinTone&&previousHair==hair&&previousSignature==signature)return true;
++            var headPrefab=Resources.Load<GameObject>(TexturedAvatarHead.ResourcePath);
++            var headVisual=headPrefab!=null?headPrefab.GetComponent<TexturedAvatarHead>():null;
++            bool useTextured=headVisual!=null&&headVisual.IsReady;
++            if(LastApplySucceeded&&previousAppearance==appearance&&previousSkin==skinTone&&previousHair==hair&&previousSignature==signature&&previousTextured==useTextured)return true;
+             foreach(var pair in originals) if(pair.Key!=null)pair.Key.sharedMesh=pair.Value;
++            // Сохранить направление до удаления semantic face из исходного mesh.
++            Vector3 forward=FaceForward(gameObject);
++            faceForwardLocal=transform.InverseTransformDirection(forward);hasFaceForward=true;
+             foreach(var mesh in ownedMeshes)if(mesh!=null)Destroy(mesh);ownedMeshes.Clear();
+-            if(hairRoot!=null){hairRoot.SetActive(false);Destroy(hairRoot);}
+-            if(headRoot!=null){headRoot.SetActive(false);Destroy(headRoot);}
++            if(hairRoot!=null){hairRoot.SetActive(false);Destroy(hairRoot);}hairRoot=null;
++            if(headRoot!=null){headRoot.SetActive(false);Destroy(headRoot);}headRoot=null;
++            texturedHead=null;
++            int headThreadsRemoved=0;
+             foreach(var renderer in renderers)
+             {
+                 if(!originals.TryGetValue(renderer,out var source)){source=renderer.sharedMesh;originals.Add(renderer,source);}
+@@ -116,7 +134,11 @@
+                         if(name.StartsWith("MI_hea_sta_17_b_04",StringComparison.Ordinal))helmetRemoved+=triangles;else maskRemoved+=triangles;
+                         mesh.SetTriangles(Array.Empty<int>(),slot,false);
+                     }
+-                    if(IsFace(name))foreach(int index in source.GetTriangles(slot))selected.Add(index);
++                    if(IsFace(name))
++                    {
++                        if(useTextured)mesh.SetTriangles(Array.Empty<int>(),slot,false);
++                        else foreach(int index in source.GetTriangles(slot))selected.Add(index);
++                    }
+                 }
+                 if(selected.Count>0)
+                 {
+@@ -133,15 +155,60 @@
+                     }
+                     mesh.vertices=vertices;mesh.RecalculateNormals();mesh.RecalculateBounds();
+                 }
+-                renderer.sharedMesh=mesh;
+-            }
+-            BuildHead(appearance,skinTone);
+-            BuildHair(hair);
+-            if(hairRoot!=null)hairRoot.SetActive(!hairCovered);
+-            LastApplySucceeded=hairRoot!=null&&headRoot!=null;
+-            LastDiagnostic=$"{(LastApplySucceeded?"applied":"pending")} renderers={renderers.Length} readable={readable} faceSlots={faceSlots} maskSlots={maskSlots} helmetSlots={helmetSlots} head=1 maskRemoved={maskRemoved} helmetRemoved={helmetRemoved} hairCap={(hairRoot!=null?1:0)} ownHead={(headRoot!=null?1:0)}";
+-            if(LastApplySucceeded){previousAppearance=appearance;previousSkin=skinTone;previousHair=hair;previousSignature=signature;}
++                if(useTextured)headThreadsRemoved+=RemoveLegacyHeadThreads(source,mesh,renderer,headBone);
++                mesh.RecalculateBounds();renderer.sharedMesh=mesh;
++            }
++            if(useTextured)
++            {
++                var bone=S2RenderClone.FindBone(transform,"jnt_head");
++                headRoot=Instantiate(headPrefab,bone,false);headRoot.name="S3 textured human head";
++                foreach(var node in headRoot.GetComponentsInChildren<Transform>(true))node.gameObject.layer=gameObject.layer;
++                headRoot.transform.localPosition=Vector3.zero;
++                headRoot.transform.rotation=Quaternion.LookRotation(forward,transform.up);
++                Vector3 scale=bone.lossyScale;
++                headRoot.transform.localScale=Vector3.Scale(Face[appearance],new Vector3(1/Mathf.Max(.0001f,Mathf.Abs(scale.x)),1/Mathf.Max(.0001f,Mathf.Abs(scale.y)),1/Mathf.Max(.0001f,Mathf.Abs(scale.z))));
++                Color tint=Skin[skinTone];tint=new Color(tint.r/Skin[0].r,tint.g/Skin[0].g,tint.b/Skin[0].b,1);
++                texturedHead=headRoot.GetComponent<TexturedAvatarHead>();texturedHead.Configure(tint,hair,hairCovered);
++            }
++            else
++            {
++                BuildHead(appearance,skinTone);BuildHair(hair);
++                if(hairRoot!=null)hairRoot.SetActive(!hairCovered);
++            }
++            LastApplySucceeded=useTextured?texturedHead!=null&&texturedHead.IsReady:hairRoot!=null&&headRoot!=null;
++            LastDiagnostic=$"{(LastApplySucceeded?"applied":"pending")} renderers={renderers.Length} readable={readable} faceSlots={faceSlots} maskSlots={maskSlots} helmetSlots={helmetSlots} head=1 maskRemoved={maskRemoved} helmetRemoved={helmetRemoved} hairCap={(hairRoot!=null?1:0)} ownHead={(headRoot!=null?1:0)} texturedHead={(texturedHead!=null?1:0)} headThreadsRemoved={headThreadsRemoved}";
++            if(LastApplySucceeded){previousAppearance=appearance;previousSkin=skinTone;previousHair=hair;previousSignature=signature;previousTextured=useTextured;}
+             return LastApplySucceeded;
++        }
++        // У исходной маски швы вынесены в общий MI_thr_ submesh одежды.
++        // Удаляем только швы, привязанные к голове; швы куртки/перчаток остаются.
++        public static int RemoveLegacyHeadThreads(Mesh source,Mesh target,SkinnedMeshRenderer renderer,Transform head)
++        {
++            if(source==null||target==null||renderer==null||head==null||!source.isReadable)return 0;
++            var weights=source.boneWeights;if(weights.Length!=source.vertexCount)return 0;
++            var indices=new HashSet<int>();var bones=renderer.bones;
++            for(int i=0;i<bones.Length;i++)if(bones[i]!=null&&(bones[i]==head||bones[i].IsChildOf(head)))indices.Add(i);
++            if(indices.Count==0)return 0;
++            float HeadWeight(int index)
++            {
++                var weight=weights[index];
++                return (indices.Contains(weight.boneIndex0)?weight.weight0:0)+(indices.Contains(weight.boneIndex1)?weight.weight1:0)
++                    +(indices.Contains(weight.boneIndex2)?weight.weight2:0)+(indices.Contains(weight.boneIndex3)?weight.weight3:0);
++            }
++            int removed=0;var materials=renderer.sharedMaterials;
++            for(int slot=0;slot<Mathf.Min(materials.Length,source.subMeshCount);slot++)
++            {
++                if(materials[slot]==null||!materials[slot].name.StartsWith("MI_thr_",StringComparison.Ordinal))continue;
++                var triangles=source.GetTriangles(slot);var kept=new List<int>(triangles.Length);
++                for(int i=0;i<triangles.Length;i+=3)
++                {
++                    float weight=(HeadWeight(triangles[i])+HeadWeight(triangles[i+1])+HeadWeight(triangles[i+2]))/3;
++                    if(weight>=.5f){removed++;continue;}
++                    kept.Add(triangles[i]);kept.Add(triangles[i+1]);kept.Add(triangles[i+2]);
++                }
++                target.SetTriangles(kept,slot,false);
++            }
++            return removed;
+         }
+         // Собственная процедурная голова: исходный masked submesh содержит сам череп,
+         // а semantic face — только нижний участок/шею. Удаление маски требует замены головы.

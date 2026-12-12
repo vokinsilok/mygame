@@ -1,0 +1,72 @@
+--- a/work/s3-t3-rescue49/runner-staged/rescue49-v10.py
++++ b/work/s3-t3-rescue49/runner-staged/rescue49-v11.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""No-fire medical continuation after persisted NPC death; source preparation is not native PASS."""
++"""No-fire clinical continuation after V10 committed bandage; source preparation is not native PASS."""
+ import argparse
+ import asyncio
+ import fcntl
+@@ -53,7 +53,7 @@
+     witness = own.get('compile_witness')
+     need(type(witness) is str and not Path(witness).is_absolute() and '..' not in Path(witness).parts
+          and re.fullmatch(r'[0-9a-f]{64}', str(own['input_sha256'].get(witness))), 'PINNED_ROOT_COMPILE_WITNESS_REQUIRED')
+-    need(args.build_key == own['client_reference']['build_key'] == 'Mac29', 'FIXED_CANONICAL_MAC29_BUILD_KEY')
++    need(type(own['client_reference'].get('build_key')) is str and args.build_key == own['client_reference']['build_key'], 'EXPLICIT_REVIEWED_NEW_CANONICAL_BUILD_KEY')
+     dead_evidence = own.get('npc_dead_evidence')
+     need(type(dead_evidence) is dict and dead_evidence.get('same_reviewer_status') == 'ACCEPTED'
+          and type(dead_evidence.get('path')) is str and not Path(dead_evidence['path']).is_absolute() and '..' not in Path(dead_evidence['path']).parts
+@@ -71,6 +71,9 @@
+     sources = json.loads(args.source_manifest.read_text())
+     need(type(sources) is dict and sources and all(isinstance(k, str) and re.fullmatch(r'[0-9a-f]{64}', v) for k, v in sources.items()), 'FLAT_FULL_SOURCE_MAP_REQUIRED')
+     need(len(sources) == counts['source_files'], 'EXACT_ROOT_SOURCE_COUNT')
++    required = own['required_product_source_sha256']
++    need(type(required) is dict and set(required) == {own['helper_target'], 'apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs'}
++         and required[own['helper_target']] == args.helper_sha256 and all(sources.get(p) == expected for p, expected in required.items()), 'NEW_MEDICAL_ACK_AND_RETRY_SOURCES_REQUIRED')
+     for name, expected in sources.items():
+         path = ROOT/name;need(not Path(name).is_absolute() and '..' not in Path(name).parts, 'SOURCE_SCOPE')
+         need(path not in pins or pins[path] == expected, 'SOURCE_PIN_CONFLICT');pins[path] = expected
+@@ -104,7 +107,7 @@
+         need(len(raw.encode()) <= 65536, 'SUMMARY_64K_CAP');n.isolated.private_write(output/name, raw)
+     lock = os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock', os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW, 0o600)
+     fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+-    marker = n.isolated.run_path('t3-r1')/'private/rescue49-no-fire-clinical-v10-one-attempt.json'
++    marker = n.isolated.run_path('t3-r1')/'private/rescue49-no-fire-clinical-v11-one-attempt.json'
+     n.isolated.private_write(marker, json.dumps({'driver_sha256': args.driver_sha256, 'runtime_sha256': args.runtime_sha256, 'output': str(output)}))
+     args.client = args.client.absolute();args.headless = True;args.probe_metrics_only = False
+     args.probe_command_limit = 600;args.probe_status_interval = .2;args.route_id = 'rescue49-'+uuid.uuid4().hex;args.seconds = 600
+@@ -241,8 +244,8 @@
+     try:
+         route.max_online = 1;await medic.boot();initial = await snap(medic, 'healthy48-boot')
+         before = checkpoints[48]['result']['snapshot'];need(e.money(medic.view) == before['money'] and e.ids(medic.view) == {r['uid'] for r in before['items']} and all(next(x['quantity'] for x in e.inventory(medic.view) if x['id'] == r['uid']) == r['quantity'] for r in before['items']), 'MEDIC_INITIAL_UID_MONEY')
+-        need(distance(initial['current_position'],before['position']) <= .5 and -.1 <= initial['current_position']['y'] <= .45, 'ADDRESSED_OPEN_YARD_CURRENT_POSE')
+-        need(quantity(medic,11) >= 1 and quantity(medic,12) >= 1 and quantity(medic,21) == 3 and e.money(medic.view) == 9985, 'PRIOR_MEDICAL_PURCHASE_PRESERVED_NO_REPEAT')
++        need(distance(initial['current_position'],before['position']) <= .5 and -.1 <= initial['current_position']['y'] <= .45, 'ADDRESSED_PATIENT_SIDE_CURRENT_POSE')
++        need(quantity(medic,11) == 1 and quantity(medic,12) == 1 and quantity(medic,21) == 3 and e.money(medic.view) == 9985, 'PRIOR_MEDICAL_PURCHASE_PRESERVED_NO_REPEAT')
+         dead = n.read_private(ROOT/dead_evidence['path'])
+         need(dead['readonly'] == 'on' and uuid.UUID(dead['run']) == uuid.UUID(values['run_id'])
+              and len(dead['rows']) == 1 and dead['rows'][0]['kind'] == 'combat-mutant' and dead['rows'][0]['format_version'] == 1
+@@ -259,11 +262,10 @@
+             await asyncio.sleep(.3)
+         proof.append({'npc_dead_before_patient_boot':stable,'public_NPC_packet_receive_age_observed':False})
+         route.max_online = 2;await patient.boot();target = await snap(patient,'patient49-full')
+-        for i,p in enumerate([(.5,0),(9,0),(9,-3)]):await move(medic,*p,'rescue-south-'+str(i))
+         goal = target['current_position'];need(abs(goal['x']-9.6999035) <= .5 and abs(goal['z']+23.344397) <= .5,'SEALED_CURRENT_SOUTH_PATIENT_ANCHOR')
+-        mutant(await snap(medic,'before-south'),True);z=-3
+-        while z > goal['z']+2:z=max(goal['z']+2,z-5);await move(medic,9,z,'south-corridor-'+str(z))
+-        await move(medic,goal['x']+1.7,goal['z']+2,'patient-side-clear');await move(medic,goal['x']+1.7,goal['z'],'medical-stance')
++        doctor = await snap(medic,'already-patient-side');mutant(doctor,True)
++        need(1.5 <= distance(doctor['current_position'],goal) <= 2, 'ACTUAL_CONTINUATION_PATIENT_SIDE_STANCE')
++        proof.append({'already_patient_side':True,'actual_distance_m':distance(doctor['current_position'],goal),'prior_V10_bandage_committed_no_ACK':True,'repeat_old_medical_operation':False})
+         for part in range(7):
+             target = await snap(patient,'bleed-'+str(part))
+             if medical(target)['body_bleeding'][part]:target=await treatment(11,'Aid',part);need(medical(target)['body_bleeding'][part] == 0,'ACTUAL_BLEED_STOPPED')
+@@ -296,7 +298,7 @@
+         except Exception:failure=failure or 'FINAL_SOURCE_CLIENT_INPUT_DRIFT'
+         if time.monotonic()-started > 600:failure=failure or 'TOTAL600_INCLUDING_CLEANUP'
+         save('binding.json',{'inputs':{str(ROOT/p):h for p,h in own['input_sha256'].items()},'driver':str(Path(__file__)),'driver_sha256':args.driver_sha256,'binding_manifest':str(args.binding_manifest.absolute()),'binding_manifest_sha256':args.binding_manifest_sha256,'source_manifest':str(args.source_manifest.absolute()),'source_manifest_sha256':args.source_manifest_sha256,'verified_source_files':len(sources),'client_build_manifest':str(args.client_build_manifest.absolute()),'client_build_manifest_sha256':args.client_build_manifest_sha256,'full_bundle_files':len(files),'client_sha256':args.client_sha256,'helper_manifest':str(args.helper_manifest.absolute()),'helper_manifest_sha256':args.helper_manifest_sha256,'helper_sha256':args.helper_sha256,'runtime':str(args.runtime.absolute()),'runtime_sha256':args.runtime_sha256})
+-        save('summary.json',{'status':'NATIVE_RESCUE_TYPED_AFTER_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in (medic,patient)],'actual_owner_client_ids':observed_clients,'scope':'NO_FIRE_MEDICAL_CONTINUATION_AFTER_V8_NPC_DEATH','historical_six_shot_cap_status':'FAILED_EXHAUSTED','historical_corrected_V8_shots':1,'new_shots':0,'new_purchases':0,'direct_body_id_observed':False,'typed_after':'ROOT_REQUIRED','t3_go':False})
++        save('summary.json',{'status':'NATIVE_RESCUE_TYPED_AFTER_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in (medic,patient)],'actual_owner_client_ids':observed_clients,'scope':'NO_FIRE_MEDICAL_CONTINUATION_AFTER_V10_COMMITTED_BANDAGE','historical_six_shot_cap_status':'FAILED_EXHAUSTED','historical_corrected_V8_shots':1,'new_shots':0,'new_purchases':0,'direct_body_id_observed':False,'typed_after':'ROOT_REQUIRED','t3_go':False})
+         fcntl.flock(lock,fcntl.LOCK_UN);os.close(lock)
+     print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_RESCUE_TYPED_AFTER_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}))
+     return 1 if failure or cleanup else 0

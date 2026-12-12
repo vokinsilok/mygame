@@ -1,0 +1,61 @@
+{
+  "status": "RELEASED_SOURCE_ONLY_NOT_APPLIED_NOT_COMPILED_NOT_RUN",
+  "writer": "RELEASED",
+  "target": "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs",
+  "preimage_sha256": "598e05cdd9ccef3058275ac1482b6a1b828a729a0971601ff2d0178aff8b7353",
+  "proposed_sha256": "24dca79763c4417378cdbbffa36c8fcafe87e76b7341f1ace8a6ac1641de744c",
+  "patch_sha256": "8253466b72ffa05098b3a545a7bad2bb6e625d18e51782374e67012d0a25de2a",
+  "patch_hunks": 4,
+  "unchanged_meta_sha256": "1193ec286509789f833eacad7b8e4e75c01f01103435d277226df43dd7a142ab",
+  "source_and_evidence_sha256": {
+    "CURRENT.md": "c5c8588bea2e280c288359a79a7bad02a53d45d965665ba185906fc5e5951139",
+    "agents/game/AGENTS.md": "94ab49cc6db39b05c392503bdfec30af90842a32e37799b398f14f099bc177e4",
+    "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs": "598e05cdd9ccef3058275ac1482b6a1b828a729a0971601ff2d0178aff8b7353",
+    "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs.meta": "1193ec286509789f833eacad7b8e4e75c01f01103435d277226df43dd7a142ab",
+    "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4EditorPhysicsCapability77.cs": "fbd8e8080ed718080cad29f5858632dc42acabc58c89de8e8a73010d731d5990",
+    "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4StartupNavigationProbe72.cs": "7c355300bac09bf527a11302b22d9c574c568dc7354ab7628db7d91f318445b0",
+    "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4ImportedAxesSurvey.cs": "696897200548e53b488a8bb07045e4430919453e84e634fcd751e554342ce561",
+    "work/s4-integration/polish77-apply-r2/Editor.log": "40e26c6e7a51a2ea477ba14ac51e0a24f482f0f8bd3ce5e146d6943a53ea1d5e",
+    "work/s4-integration/editor-physics-probe77/PROOF.json": "e08372763e492c855895bbf821262706f8de1009ed1ae3c86b9abc9f69c9a3ad",
+    "apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity": "f2e2aea7a6d90bffd0c0c5a016cf9e5bcc09bbe5b38ae9f1a9f347c6cd1c3bc4",
+    "apps/unity/DevGame/Assets/DevGame/S4/Scenes/ZoneWorld_S4.unity": "0cc571b75250d6521c80c53744671168ea56c185638dc462e1d03832e1e7fd0e",
+    "apps/unity/DevGame/ProjectSettings/ProjectVersion.txt": "56aead51018c992af406752e47c49e8d9458c70f00b983f4bb603b1b3afc223e"
+  },
+  "actual_capability": {
+    "evidence": "work/s4-integration/editor-physics-probe77/PROOF.json",
+    "values": {
+      "purpose": "editor-api-capability-only-not-game-pass",
+      "sceneValid": true,
+      "preview": true,
+      "physicsValid": true,
+      "separatePhysics": true,
+      "previewRayHit": true,
+      "defaultRayHit": false,
+      "isolatedQueriesConfirmed": true,
+      "previewClosed": true
+    },
+    "tool_exit0_and_10_064_seconds": "reported by Root; not reexecuted by this agent",
+    "interpretation": "preview-scene separate physics + ray isolation + close capability only; not full geometry repair/game PASS"
+  },
+  "outputs_r3": {
+    "repair": "Assets/DevGame/S4/OriginalWorld/original-002/Repairs/world-polish-077-r3",
+    "preimage": "work/s4-integration/world-polish77-execution-r3/ZoneWorld_S4.before.txt"
+  },
+  "official_sources": [
+    "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/scenemanagement/scenemanager",
+    "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/scenemanagement/editorscenemanager/newpreviewscene",
+    "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityeditor/scenemanagement/editorscenemanager/closepreviewscene",
+    "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physicssceneextensions/getphysicsscene",
+    "https://raw.githubusercontent.com/Unity-Technologies/UnityCsReference/6000.3/Editor/Mono/EditorSceneManager.bindings.cs"
+  ],
+  "artifacts_sha256": {
+    "source.patch": "8253466b72ffa05098b3a545a7bad2bb6e625d18e51782374e67012d0a25de2a",
+    "HANDOFF.md": "8216e76abf6b7a011f689872d2ef4ee974f7315bfe32922ae2276ff52b816f68",
+    "patches/preview-r3-04.patch": "4f598525e9deb0dde5a23208eebd323958f312756d8a5e961ab1861ea627f595",
+    "patches/preview-r3-02.patch": "8cecf45bccf75503c453b34a36e192f46e211b3bd862f9259607a70e96ee6718",
+    "patches/preview-r3-03.patch": "7ed3a60b3ef81d2f20818da898b6973a79bbfc79536ffb88d5e0c8f75b7d8e97",
+    "patches/preview-r3-01.patch": "ee3366e8be33053af2f429f2eda349dc6581976329efdf3d8ff587702e5a6058",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs": "24dca79763c4417378cdbbffa36c8fcafe87e76b7341f1ace8a6ac1641de744c",
+    "preimage/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs": "598e05cdd9ccef3058275ac1482b6a1b828a729a0971601ff2d0178aff8b7353"
+  }
+}

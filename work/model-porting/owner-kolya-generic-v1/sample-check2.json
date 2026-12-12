@@ -1,0 +1,78 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var a=UnityEngine.Object.FindFirstObjectByType<UnityEngine.Animator>();var ts=a.GetComponentsInChildren<UnityEngine.Transform>();var p=ts.Select(t=>t.localPosition).ToArray();var q=ts.Select(t=>t.localRotation).ToArray();var records=new System.Collections.Generic.List<object>();\ntry{foreach(string n in new[]{\"Idle\",\"Walk\"}){var clip=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.AnimationClip>(DevGame.VisualSlice.EditorTools.OwnerKolyaGenericSample.Root+\"/\"+n+\".anim\");clip.SampleAnimation(a.gameObject,n==\"Idle\"?0:.3f);records.Add(new{n,clip.length,clip.legacy,clip.isLooping,curves=UnityEditor.AnimationUtility.GetCurveBindings(clip).Length,hands=ts.Where(t=>t.name==\"jnt_l_hand\"||t.name==\"jnt_r_hand\").Select(t=>new{t.name,position=t.position.ToString(\"F4\")}).ToArray(),feet=ts.Where(t=>t.name==\"jnt_l_foot\"||t.name==\"jnt_r_foot\").Select(t=>new{t.name,position=t.position.ToString(\"F4\")}).ToArray()});}}finally{for(int i=0;i<ts.Length;i++){ts[i].localPosition=p[i];ts[i].localRotation=q[i];}}\nreturn records;\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "n": "Idle",
+          "length": 4,
+          "legacy": false,
+          "isLooping": true,
+          "curves": 1176,
+          "hands": [
+            {
+              "name": "jnt_l_hand",
+              "position": "(-0.3000, 0.9700, 0.0350)"
+            },
+            {
+              "name": "jnt_r_hand",
+              "position": "(0.3000, 0.9700, 0.0350)"
+            }
+          ],
+          "feet": [
+            {
+              "name": "jnt_l_foot",
+              "position": "(-0.1700, 0.1046, -0.0717)"
+            },
+            {
+              "name": "jnt_r_foot",
+              "position": "(0.1700, 0.1043, -0.0721)"
+            }
+          ]
+        },
+        {
+          "n": "Walk",
+          "length": 1.2,
+          "legacy": false,
+          "isLooping": true,
+          "curves": 1176,
+          "hands": [
+            {
+              "name": "jnt_l_hand",
+              "position": "(-0.3000, 0.9640, 0.0350)"
+            },
+            {
+              "name": "jnt_r_hand",
+              "position": "(0.3000, 0.9640, 0.0350)"
+            }
+          ],
+          "feet": [
+            {
+              "name": "jnt_l_foot",
+              "position": "(-0.1350, 0.1046, -0.0252)"
+            },
+            {
+              "name": "jnt_r_foot",
+              "position": "(0.1350, 0.1823, -0.2029)"
+            }
+          ]
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

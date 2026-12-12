@@ -1,0 +1,10 @@
+{
+  "requires_product_patch": "work/s3-m700/review-fixes/staged.patch",
+  "requires_product_patch_sha256": "44a42776d5d8bd4988c31ecfac0a8c32c1c8761251fcf8540a26d569a08ca929",
+  "apply_order": "M700 review-fixes v2 first, then this QA-only patch",
+  "native_reuse": [
+    "tools/s3/gameplay-probe.py",
+    "tools/s3/economic-route.py"
+  ],
+  "normal_default": "fault/trace disabled"
+}

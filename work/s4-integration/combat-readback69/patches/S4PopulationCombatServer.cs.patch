@@ -1,0 +1,42 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs
+@@ -31,7 +31,9 @@
+                 if(prior!=null)
+                 {
+                     if(prior.ActorCharacterId!=victimId||!prior.Result.SequenceEqual(proposal.Receipt))throw new InvalidOperationException("S4_POPULATION_OUTBOX_BINDING");
+-                    await ReloadS4Population();if(!offline){var state=await store.LoadAsync(worldId,victimId,lifetime.Token);AcceptSurvivor(live,ExpeditionState.Decode(state.State),state.Version,"Попадание уже сохранено");}return;
++                    var restored=await ReadbackS3AcknowledgedCharacters(impact.Operation,victimId,proposal.Receipt,prior,new[]{live});
++                    try{await ReloadS4Population();foreach(var target in restored.Online)AcceptSurvivor(target,restored.Characters[target.Character],restored.Versions[target.Character],"Попадание уже сохранено");}
++                    catch(Exception error){QuarantineS3Acknowledgement(impact.Operation,error);throw new S3CommittedRecoveryRequired(impact.Operation,true,error);}return;
+                 }
+                 var entities=new List<EntityWrite>();var events=new List<S3AuthoritativeEvent>();
+                 if(proposal.Corpse!=null)entities.Add(new EntityWrite(proposal.Corpse.Id,"corpse",0,S2Corpse.Format,proposal.Corpse.Encode(),false,DateTimeOffset.FromUnixTimeSeconds(proposal.Corpse.ExpiresUnixSeconds)));
+@@ -53,7 +55,7 @@
+                 }
+                 if(proposal.Corpse!=null){var record=await store.ReadEntityAsync(worldId,proposal.Corpse.Id,lifetime.Token);if(record!=null)corpses[record.EntityId]=record;}
+             }
+-            finally{if(offline)stockActorLocks.Remove(victimId);else live.Busy=false;}
++            finally{if(!s3AcknowledgementQuarantined){if(offline)stockActorLocks.Remove(victimId);else live.Busy=false;}}
+         }
+         bool TryS4PopulationKnife(Session actor,Guid operation,Vector3 origin,Vector3 forward,float nearest)
+         {
+@@ -89,7 +91,9 @@
+                 if(prior!=null)
+                 {
+                     if(prior.ActorCharacterId!=hit.Shooter||!prior.Result.SequenceEqual(hit.Receipt))throw new InvalidOperationException("S2_COMBAT_OPERATION_BINDING");
+-                    await ReloadS4Population();if(!offline){var saved=await store.LoadAsync(worldId,hit.Shooter,lifetime.Token);AcceptSurvivor(actor,ExpeditionState.Decode(saved.State),saved.Version,"Попадание уже сохранено");}ProjectS4Population();return true;
++                    var restored=await ReadbackS3AcknowledgedCharacters(hit.Operation,hit.Shooter,hit.Receipt,prior,new[]{actor});
++                    try{await ReloadS4Population();foreach(var target in restored.Online)AcceptSurvivor(target,restored.Characters[target.Character],restored.Versions[target.Character],"Попадание уже сохранено");ProjectS4Population();}
++                    catch(Exception error){QuarantineS3Acknowledgement(hit.Operation,error);throw new S3CommittedRecoveryRequired(hit.Operation,true,error);}return true;
+                 }
+                 if(!S4WorldEnabled||s4Population==null||s4PopulationFailed)throw new InvalidOperationException("S4_POPULATION_NOT_READY");
+                 var record=offline?await store.LoadAsync(worldId,hit.Shooter,lifetime.Token):null;
+@@ -116,7 +120,7 @@
+                         (hit.Knife==Guid.Empty||IntentSessionActive(actor,player,player.OwnerClientId,authority)));
+                 if(!offline)AcceptSurvivor(actor,result.Characters[hit.Shooter],result.Versions[hit.Shooter],hit.Knife==Guid.Empty?"Попадание сохранено":"Нож: попадание сохранено");ProjectS4Population();return true;
+             }
+-            finally{if(ownsOffline)stockActorLocks.Remove(hit.Shooter);if(ownsBusy)actor.Busy=false;s4WorldGate.Release();}
++            finally{if(!s3AcknowledgementQuarantined){if(ownsOffline)stockActorLocks.Remove(hit.Shooter);if(ownsBusy)actor.Busy=false;}s4WorldGate.Release();}
+         }
+     }
+ }

@@ -1,0 +1,115 @@
+[
+  {
+    "case": "positive",
+    "leaf_sha256": "cf0fadc12bd2e4b5dfbd76484bd7a7152b62e359532674e6cd55c49255724a85",
+    "observed_leaf_matches_public_file": true,
+    "public_cert_properties": [
+      "subject=CN=devgame-world-s2.local",
+      "issuer=CN=DevGame S2 TEST ONLY CA",
+      "notBefore=Oct 28 16:07:07 2026 GMT",
+      "notAfter=Nov  4 16:12:07 2026 GMT",
+      "X509v3 Subject Alternative Name: ",
+      "    DNS:devgame-world-s2.local"
+    ],
+    "verify_default_trust_hostname_time": true,
+    "client_key_exchange_records": 1,
+    "client_application_epoch1": 773,
+    "server_application_epoch1": 636,
+    "alerts": [],
+    "driver_connected": true,
+    "replication_changes": 153,
+    "catalog_online_peak": 1,
+    "sdk_authentication_failure_count": 0,
+    "verify_with_only_fixture_deviation_allowed": true
+  },
+  {
+    "case": "unknown-ca",
+    "leaf_sha256": "540f7878452d7bf574bb3063c76910d6741b0f9a229d4f8cb083ff213c4db64d",
+    "observed_leaf_matches_public_file": true,
+    "public_cert_properties": [
+      "subject=CN=devgame-world-s2.local",
+      "issuer=CN=DevGame S2 TEST ONLY UNKNOWN CA",
+      "notBefore=Oct 28 16:45:13 2026 GMT",
+      "notAfter=Oct 30 16:50:13 2026 GMT",
+      "X509v3 Subject Alternative Name: ",
+      "    DNS:devgame-world-s2.local"
+    ],
+    "verify_default_trust_hostname_time": false,
+    "client_key_exchange_records": 0,
+    "client_application_epoch1": 0,
+    "server_application_epoch1": 0,
+    "alerts": [
+      {
+        "direction": "client_to_server",
+        "level": 2,
+        "description": 49,
+        "count": 19
+      }
+    ],
+    "driver_connected": false,
+    "replication_changes": 0,
+    "catalog_online_peak": 0,
+    "sdk_authentication_failure_count": 0,
+    "verify_with_only_fixture_deviation_allowed": true
+  },
+  {
+    "case": "wrong-san",
+    "leaf_sha256": "8689a2cab4bb56ae7d6329addfc8cff62cce76f6a5967795d2e578d097870837",
+    "observed_leaf_matches_public_file": true,
+    "public_cert_properties": [
+      "subject=CN=wrong-world-s2.local",
+      "issuer=CN=DevGame S2 TEST ONLY CA",
+      "notBefore=Oct 28 16:45:13 2026 GMT",
+      "notAfter=Oct 30 16:50:13 2026 GMT",
+      "X509v3 Subject Alternative Name: ",
+      "    DNS:wrong-world-s2.local"
+    ],
+    "verify_default_trust_hostname_time": false,
+    "client_key_exchange_records": 0,
+    "client_application_epoch1": 0,
+    "server_application_epoch1": 0,
+    "alerts": [
+      {
+        "direction": "client_to_server",
+        "level": 2,
+        "description": 49,
+        "count": 19
+      }
+    ],
+    "driver_connected": false,
+    "replication_changes": 0,
+    "catalog_online_peak": 0,
+    "sdk_authentication_failure_count": 0,
+    "verify_with_only_fixture_deviation_allowed": true
+  },
+  {
+    "case": "expired-leaf",
+    "leaf_sha256": "03f5d5f79b868bd5febaea396bb9236d8332cba9ea035aacf3b8f7868b494132",
+    "observed_leaf_matches_public_file": true,
+    "public_cert_properties": [
+      "subject=CN=devgame-world-s2.local",
+      "issuer=CN=DevGame S2 TEST ONLY CA",
+      "notBefore=Oct 26 16:50:13 2026 GMT",
+      "notAfter=Oct 27 16:50:13 2026 GMT",
+      "X509v3 Subject Alternative Name: ",
+      "    DNS:devgame-world-s2.local"
+    ],
+    "verify_default_trust_hostname_time": false,
+    "client_key_exchange_records": 0,
+    "client_application_epoch1": 0,
+    "server_application_epoch1": 0,
+    "alerts": [
+      {
+        "direction": "client_to_server",
+        "level": 2,
+        "description": 49,
+        "count": 19
+      }
+    ],
+    "driver_connected": false,
+    "replication_changes": 0,
+    "catalog_online_peak": 0,
+    "sdk_authentication_failure_count": 0,
+    "verify_with_only_fixture_deviation_allowed": true
+  }
+]

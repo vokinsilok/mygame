@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs
+@@ -186,7 +187,7 @@
+                 SceneManager.MoveGameObjectToScene(root, Scene); root.transform.SetPositionAndRotation(new Vector3(p.X, p.Y, p.Z) + rotation * (Vector3.up * content.IssueCenterY), rotation);
+                 root.AddComponent<BoxCollider>().size = content.IssueHalfExtents * 2;
+             }
+-            public void Dispose() { if (Scene.IsValid() && Scene.isLoaded) Need(EditorSceneManager.CloseScene(Scene, true), "MEASUREMENT_LOCAL_SCENE_CLOSE_FAILED"); }
++            public void Dispose() { if (Scene.IsValid() && Scene.isLoaded) Need(EditorSceneManager.ClosePreviewScene(Scene), "MEASUREMENT_PREVIEW_SCENE_CLOSE_FAILED"); }
+         }
+         static JObject MeasureTruck(S4VehicleContent content, JObject manifest, JObject full)
+         {

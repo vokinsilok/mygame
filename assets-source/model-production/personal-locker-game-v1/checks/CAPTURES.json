@@ -1,0 +1,168 @@
+{
+  "settings": {
+    "engine": "Cycles CPU",
+    "threads": 3,
+    "samples": 32,
+    "seed": 0,
+    "colorTransform": "AgX",
+    "resolution": [
+      1100,
+      1100
+    ]
+  },
+  "shots": [
+    {
+      "file": "captures/lod0_closed.png",
+      "lod": 0,
+      "doorDegrees": 0,
+      "distanceMeters": null,
+      "cameraLocation": [
+        2.700000047683716,
+        -4.300000190734863,
+        2.549999952316284
+      ],
+      "cameraTarget": [
+        0.0,
+        0.0,
+        0.9399999976158142
+      ],
+      "projection": "ORTHO",
+      "lensMM": null,
+      "orthoScale": 2.5199999809265137
+    },
+    {
+      "file": "captures/lod0_open.png",
+      "lod": 0,
+      "doorDegrees": -105,
+      "distanceMeters": null,
+      "cameraLocation": [
+        2.700000047683716,
+        -4.300000190734863,
+        2.549999952316284
+      ],
+      "cameraTarget": [
+        0.0,
+        0.0,
+        0.9399999976158142
+      ],
+      "projection": "ORTHO",
+      "lensMM": null,
+      "orthoScale": 2.75
+    },
+    {
+      "file": "captures/lod0_distance_3m.png",
+      "lod": 0,
+      "doorDegrees": 0,
+      "distanceMeters": 3,
+      "cameraLocation": [
+        1.5206849575042725,
+        -2.4218318462371826,
+        1.8467788696289062
+      ],
+      "cameraTarget": [
+        0.0,
+        0.0,
+        0.9399999976158142
+      ],
+      "projection": "PERSP",
+      "lensMM": 50.0,
+      "orthoScale": null
+    },
+    {
+      "file": "captures/lod1_distance_8m.png",
+      "lod": 1,
+      "doorDegrees": 0,
+      "distanceMeters": 8,
+      "cameraLocation": [
+        4.055160045623779,
+        -6.458218097686768,
+        3.358077049255371
+      ],
+      "cameraTarget": [
+        0.0,
+        0.0,
+        0.9399999976158142
+      ],
+      "projection": "PERSP",
+      "lensMM": 50.0,
+      "orthoScale": null
+    },
+    {
+      "file": "captures/lod0_reference_at_8m.png",
+      "lod": 0,
+      "doorDegrees": 0,
+      "distanceMeters": 8,
+      "cameraLocation": [
+        4.055160045623779,
+        -6.458218097686768,
+        3.358077049255371
+      ],
+      "cameraTarget": [
+        0.0,
+        0.0,
+        0.9399999976158142
+      ],
+      "projection": "PERSP",
+      "lensMM": 50.0,
+      "orthoScale": null
+    },
+    {
+      "file": "captures/lod2_distance_20m.png",
+      "lod": 2,
+      "doorDegrees": 0,
+      "distanceMeters": 20,
+      "cameraLocation": [
+        10.137900352478027,
+        -16.145545959472656,
+        6.985192775726318
+      ],
+      "cameraTarget": [
+        0.0,
+        0.0,
+        0.9399999976158142
+      ],
+      "projection": "PERSP",
+      "lensMM": 50.0,
+      "orthoScale": null
+    },
+    {
+      "file": "captures/lod0_reference_at_20m.png",
+      "lod": 0,
+      "doorDegrees": 0,
+      "distanceMeters": 20,
+      "cameraLocation": [
+        10.137900352478027,
+        -16.145545959472656,
+        6.985192775726318
+      ],
+      "cameraTarget": [
+        0.0,
+        0.0,
+        0.9399999976158142
+      ],
+      "projection": "PERSP",
+      "lensMM": 50.0,
+      "orthoScale": null
+    }
+  ],
+  "comparisons": {
+    "approvedVsLOD0Closed": {
+      "fractionPixelsAnyChannelOver001": 0.0003322314049586777,
+      "meanAbsoluteLoadedRGB": 4.8543177399551496e-05,
+      "maxAbsoluteLoadedRGB": 0.7254902124404907
+    },
+    "LOD1VsLOD0At8m": {
+      "fractionPixelsAnyChannelOver001": 0.0022380165289256197,
+      "meanAbsoluteLoadedRGB": 9.34372583287768e-05,
+      "maxAbsoluteLoadedRGB": 0.22745099663734436
+    },
+    "LOD2VsLOD0At20m": {
+      "fractionPixelsAnyChannelOver001": 0.0009826446280991735,
+      "meanAbsoluteLoadedRGB": 3.5502613172866404e-05,
+      "maxAbsoluteLoadedRGB": 0.20392155647277832
+    }
+  },
+  "captureSeconds": 81.82960987091064,
+  "note": "Числа приведены для воспроизводимости, не являются owner/QA acceptance.",
+  "pixelReadback": "Blender Image.pixels; вспомогательное числовое сравнение PNG, без заявления колориметрической метрики."
+}

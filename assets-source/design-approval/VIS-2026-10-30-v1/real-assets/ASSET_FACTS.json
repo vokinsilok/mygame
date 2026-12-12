@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "mode": "DESIGN / ASSET REVIEW: рендеры реально существующих 3D-ассетов, не игра и не новый production",
+  "approval": "Полный дизайн ещё не принят; v3/v4 WIP не приняты. Реализация только после approval.",
+  "assets": [
+    {
+      "id": "FP-v4-WIP",
+      "blend": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/realism-fp-v4.blend",
+      "sha256": "274245721fed94ab1301a86acfbbd347b424eda4017fd2c936df35f49705853d",
+      "arms": {
+        "vertices": 10041,
+        "triangles": 14438,
+        "bones": 48,
+        "maxInfluences": 8,
+        "materials": 4
+      },
+      "textures": "M700 C/MAOR/N исходные2K; ткань arm color/normal/MS4K, trim color1K, skin/gloves2K. Без upscaling.",
+      "materialContract": "assets-source/art-sample/realism-yard-v1/first-person-v4/MATERIALS.json",
+      "rights": "Руки — заказная модель владельца, подтверждение23.10.2026; M700 Stein Games CC0 1.0",
+      "v4FBXExported": false
+    },
+    {
+      "id": "SteinGames-M700",
+      "sourceFBX": "assets-source/art-sample/realism-yard-v1/vendor/stein-m700/extracted/Assets/SKM_SniperR700.fbx",
+      "sha256": "b7e003e01be8441e452730bc06c38c5e9752e523ae1b401ed2a6cc6cdca16840",
+      "archiveSHA256": "67e960d12c1fe7570469ccb295b92f27f11fa26aa9a63bda4fe1de807d22f319",
+      "vertices": 10774,
+      "triangles": 12594,
+      "bones": 18,
+      "materials": 1,
+      "textures": "3 исходных PNG2048×2048: C, MAOR, N; MS.R=MAOR.R/MS.A=MAOR.B, AO=MAOR.G, normal original RGB",
+      "rights": "Stein Games CC0 1.0",
+      "provenance": "assets-source/art-sample/realism-yard-v1/vendor/stein-m700/PROVENANCE.md",
+      "fixedMagazine": true
+    },
+    {
+      "id": "owner-kolya-v1",
+      "originalBlend": "assets-source/visual-slice/characters/owner-kolya-v1/source/VaranBan_KolyaGastroler/KolaGastroler.blend",
+      "originalSHA256": "539d8b161629c9b434d0f0ad0721ea7e3050e0b8280d3429f394c10d07d92c2d",
+      "renderedPreview": "assets-source/visual-slice/characters/owner-kolya-v1/preview/owner-kolya-v1-fbx-preview.blend",
+      "previewSHA256": "f40186a881ddd4cfc88ce7ab60b05e8997670936eaa5170c380a09029e4bca20",
+      "vertices": 66240,
+      "triangles": 92302,
+      "previewBones": 200,
+      "maxInfluences": 8,
+      "materials": 10,
+      "textureSizes": {
+        "files": 28,
+        "2048x2048": 21,
+        "4096x4096": 6,
+        "1024x1024": 1
+      },
+      "heightMetres": 1.8488186,
+      "variants": 1,
+      "clips": 0,
+      "rights": "Владелец23.10.2026: «Наша/заказная модель, права есть»; публичная лицензия не заявлена",
+      "provenance": "assets-source/visual-slice/characters/owner-kolya-v1/ASSET_PASSPORT.md"
+    }
+  ],
+  "renders": {
+    "fp_hip_existing_v4.png": {
+      "purpose": "FP hip, existing v4 WIP geometry/materials",
+      "size": [
+        1440,
+        810
+      ],
+      "sha256": "773b2c5a2f87abb5c5c147a86645a88149bb6c646911bb16d6f34dfd9ba8f01d",
+      "lighting": "Original v4 daylight, white SUN energy2, exposure0/gamma1; no studio area override. Profile/closeup light direction faces inspected side."
+    },
+    "fp_ads_socket_review.png": {
+      "purpose": "ADS socket alignment review only, same existing geometry",
+      "size": [
+        1440,
+        810
+      ],
+      "sha256": "dcca269c11c0d1179b13b868b691a5f1c6c207b25418484b1e5a0f8bfa190a4e",
+      "lighting": "Original v4 daylight, white SUN energy2, exposure0/gamma1; no studio area override. Profile/closeup light direction faces inspected side."
+    },
+    "m700_side_existing_asset.png": {
+      "purpose": "Orthographic right side of actual CC0 mesh, no imagined attachments",
+      "size": [
+        1440,
+        810
+      ],
+      "sha256": "7ad66b966240bc3486d26ffe5ba249f59de5524d0b33c3fa641867ffbca05790",
+      "lighting": "Original v4 daylight, white SUN energy2, exposure0/gamma1; no studio area override. Profile/closeup light direction faces inspected side."
+    },
+    "materials_existing_closeup.png": {
+      "purpose": "Existing wood/metal/fingerless glove/cloth material closeup",
+      "size": [
+        1440,
+        810
+      ],
+      "sha256": "fb32b3b1ea83676f09a7d866634a639eacbbc40fa5ae4f3bef230c074f25ba09",
+      "lighting": "Original v4 daylight, white SUN energy2, exposure0/gamma1; no studio area override. Profile/closeup light direction faces inspected side."
+    },
+    "character_front_existing.png": {
+      "purpose": "Actual existing single male dressed mesh, unmodified bind pose",
+      "size": [
+        1320,
+        1500
+      ],
+      "sha256": "f6d9a6b8bfd62a38fa3f8c83e2d9c074b44824bb9895e8537a3a5c7b607cfac4"
+    },
+    "character_three_quarter_existing.png": {
+      "purpose": "Actual existing single male dressed mesh, unmodified bind pose",
+      "size": [
+        1320,
+        1500
+      ],
+      "sha256": "d598a0ac6cd0d6808cdf3ed59720651b7a46157a90430c489312ac04f99d354a"
+    },
+    "character_back_existing.png": {
+      "purpose": "Actual existing single male dressed mesh, unmodified bind pose",
+      "size": [
+        1320,
+        1500
+      ],
+      "sha256": "a60c314fa5731bc4e0a111c8ae3c0541b335b86371dd08589c73e282a76e7466"
+    },
+    "fp_hip_existing_v4_transparent.png": {
+      "purpose": "Actual existing v4 FP hip RGBA for DESIGN composition only; no 2D retouch",
+      "size": [
+        1440,
+        810
+      ],
+      "sha256": "1940b8edb59888b79a637a60d6559de17f1cb15ea2174cd3e7e86163e50c6518",
+      "provenance": "Same read-only v4 blend, original SUN2/sky/ColorManagement/FOV70/materials/geometry as opaque hip; only film_transparent=True and PNG RGBA output",
+      "sourceBlendSHA256": "274245721fed94ab1301a86acfbbd347b424eda4017fd2c936df35f49705853d",
+      "sourceBlendSHAUnchanged": true,
+      "verticalFOVDegrees": 70.0000065013869,
+      "colorMode": "RGBA8",
+      "filmTransparent": true,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "backgroundAlpha": 0,
+      "alphaVerified": true
+    }
+  },
+  "ADSReview": {
+    "existingSocket": "ADS",
+    "commonRootShiftUnity": [
+      -0.1599999964237213,
+      0.1159840002655983,
+      0.0
+    ],
+    "socketAfterShiftUnity": [
+      0.0,
+      0.0,
+      0.5632280111312866
+    ],
+    "verticalFOV": 70,
+    "nearClip": 0.025,
+    "status": "Static socket alignment/occupancy review; нет целика/оптики/author ADS clip, эргономика не утверждена. Не выдавать за готовый tactical ADS."
+  },
+  "requiresSeparateProduction": [
+    "Полноценные Idle/Aim/Fire/Reload с взаимодействием кистей и затвора",
+    "Доведённая ADS-эргономика, оптический прицел/целик если выбран дизайн",
+    "LOD/коллизии/third-person хват/игровой импорт и свет",
+    "Женский body, другие типы тела/головы, варианты одежды и модульная совместимость",
+    "Полный редактор внешности и его реальные наборы вариантов; один мужской одетый body его не обеспечивает"
+  ],
+  "review": {
+    "sevenPNGsActuallyViewed": true,
+    "fullWeaponProfileIncludesBothEnds": true,
+    "noTextOnPNGs": true,
+    "noNewGeometryMaterialsFBXAnimationOrUnity": true,
+    "sourceBlendNotSaved": true,
+    "v4SourceSHAUnchanged": true,
+    "character": "Front/3quarter/back — один и тот же имеющийся мужской одетый персонаж, не новые варианты.",
+    "renderer": "Cycles CPU2threads; FP1440×810/24samples, character1320×1500/20samples; review cameras/lights only",
+    "FPColorCorrection": "Проверены все source PBR links/relative paths/sRGB/linear. Удалён выбеливавший review Area450/160/250W override; возвращён исходный SUN2/daylight при exposure0/gamma1. Для profile/closeup SUN2 повёрнут к рассматриваемой стороне. Shader graph/maps/source byte SHA неизменны.",
+    "characterPNGsUnchanged": true,
+    "fourCorrectedFPActualPNGsViewed": true,
+    "renderCount": 8,
+    "transparentHipPurpose": "UI design coordinator may compose this actual 3D pose over a concept world/HUD; resulting composition remains DESIGN, not a game frame."
+  },
+  "checkpoint": "WIP_CHECKPOINT.json"
+}

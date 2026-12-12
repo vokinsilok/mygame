@@ -1,0 +1,175 @@
+{
+  "purpose": "devgame-s2-isolated-synthetic-v1",
+  "profile": "s2.0.2-dev",
+  "mode": "aid-restart",
+  "restart_kind": "graceful",
+  "synthetic_initial_state": true,
+  "fixture_gameplay_progress": false,
+  "verified": {
+    "active_at_stop_request": {
+      "stage": "aid",
+      "duration_seconds": 5,
+      "remaining_lower_bound_seconds": 4.3986,
+      "sample_age_seconds": 0.0014
+    },
+    "aid_restart_cancellation": {
+      "same_two_accounts": true,
+      "actual_two_native_clients_before_and_after_restart": true,
+      "patient_chest_health": 80,
+      "patient_chest_bleeding": 1,
+      "actor_bandages": 2,
+      "exact_original_uids_and_fields_except_declared_hands_slot": true,
+      "money_ammo_water_weight_xp_unchanged": true,
+      "no_late_heal_or_bandage_expense": true,
+      "patient_blood_naturally_decreased_without_refill": true
+    }
+  },
+  "failure": null,
+  "not_verified": [],
+  "elapsed_seconds": 20.368,
+  "passed": true,
+  "clients": [
+    {
+      "samples": 4,
+      "errors": 0,
+      "pongs": 13,
+      "lease_cleanup_confirmed": true,
+      "exit_code": 0
+    },
+    {
+      "samples": 4,
+      "errors": 0,
+      "pongs": 13,
+      "lease_cleanup_confirmed": true,
+      "exit_code": 0
+    },
+    {
+      "samples": 6,
+      "errors": 0,
+      "pongs": 21,
+      "lease_cleanup_confirmed": true,
+      "exit_code": 0
+    },
+    {
+      "samples": 6,
+      "errors": 0,
+      "pongs": 21,
+      "lease_cleanup_confirmed": true,
+      "exit_code": 0
+    }
+  ],
+  "release": "s2.0.2-dev-macos-r2",
+  "sequence": 25,
+  "client_build": "Macr28",
+  "server_build": "LinuxARM64r18",
+  "durable_readbacks": {
+    "initial": {
+      "actor": {
+        "version": null,
+        "state_sha256": "1f943c3373021d652c4788063650b1628830f71052578f1455254fbe368a9456",
+        "aggregate_health": 100,
+        "chest_health": 100,
+        "bleeding_total": 0,
+        "blood_ml": 5000,
+        "bandages": 2,
+        "money": 500,
+        "skills": {
+          "general": 0,
+          "medicine": 0,
+          "crafting": 0,
+          "repair": 0
+        },
+        "uid_set_sha256": "ff98cd3171a9dfe7f9251ea20b0e3542abc4b9434f5fadc4f82d47247c86a4bb"
+      },
+      "patient": {
+        "version": null,
+        "state_sha256": "eafe42f5ff82d702d84fe61f6184953a0e73244b9bcc5351526083aabedb82a4",
+        "aggregate_health": 96,
+        "chest_health": 80,
+        "bleeding_total": 1,
+        "blood_ml": 5000,
+        "bandages": 2,
+        "money": 500,
+        "skills": {
+          "general": 0,
+          "medicine": 0,
+          "crafting": 0,
+          "repair": 0
+        },
+        "uid_set_sha256": "935069f25a339b30ee2b08cb5b0286bc8f125372e4c0b1fc349f723e2b37ee15"
+      }
+    },
+    "after_world_stop": {
+      "actor": {
+        "version": 6,
+        "state_sha256": "d72703051e530adf07e057f1f00a6c0117a12af2d77513910d2c325ed37e92db",
+        "aggregate_health": 100,
+        "chest_health": 100,
+        "bleeding_total": 0,
+        "blood_ml": 5000,
+        "bandages": 2,
+        "money": 500,
+        "skills": {
+          "general": 0,
+          "medicine": 0,
+          "crafting": 0,
+          "repair": 0
+        },
+        "uid_set_sha256": "ff98cd3171a9dfe7f9251ea20b0e3542abc4b9434f5fadc4f82d47247c86a4bb"
+      },
+      "patient": {
+        "version": 6,
+        "state_sha256": "4fcd293bdd280e2de99b89fe4051854f0c7ed3c81d6c650af2c2f03bda9101d0",
+        "aggregate_health": 96,
+        "chest_health": 80,
+        "bleeding_total": 1,
+        "blood_ml": 4998.314,
+        "bandages": 2,
+        "money": 500,
+        "skills": {
+          "general": 0,
+          "medicine": 0,
+          "crafting": 0,
+          "repair": 0
+        },
+        "uid_set_sha256": "935069f25a339b30ee2b08cb5b0286bc8f125372e4c0b1fc349f723e2b37ee15"
+      }
+    },
+    "after_reconnect": {
+      "actor": {
+        "version": 13,
+        "state_sha256": "e82520e0382767935ac96118347d495eaf38e80d7765bdcaaab79ce36f3baa4a",
+        "aggregate_health": 100,
+        "chest_health": 100,
+        "bleeding_total": 0,
+        "blood_ml": 5000,
+        "bandages": 2,
+        "money": 500,
+        "skills": {
+          "general": 0,
+          "medicine": 0,
+          "crafting": 0,
+          "repair": 0
+        },
+        "uid_set_sha256": "ff98cd3171a9dfe7f9251ea20b0e3542abc4b9434f5fadc4f82d47247c86a4bb"
+      },
+      "patient": {
+        "version": 13,
+        "state_sha256": "17d951bc7574e66469953cba559348eac73c5ad3c2c24269708697075bc912bc",
+        "aggregate_health": 96,
+        "chest_health": 80,
+        "bleeding_total": 1,
+        "blood_ml": 4995.2827,
+        "bandages": 2,
+        "money": 500,
+        "skills": {
+          "general": 0,
+          "medicine": 0,
+          "crafting": 0,
+          "repair": 0
+        },
+        "uid_set_sha256": "935069f25a339b30ee2b08cb5b0286bc8f125372e4c0b1fc349f723e2b37ee15"
+      }
+    }
+  }
+}

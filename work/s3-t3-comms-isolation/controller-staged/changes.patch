@@ -1,0 +1,111 @@
+--- a/tools/s3/run-isolated.py
++++ b/tools/s3/run-isolated.py
+@@ -45,6 +45,8 @@
+     rows = [row for row in population.get('accounts', []) if row.get('ordinal') == 4]
+     if (population.get('purpose') != isolated.PURPOSE or population.get('run_id') != values['run_id']
+             or population.get('server_id') != values['server'] or population.get('seeded') is not True
++            or population.get('initial_profile', 'baseline') != 'baseline'
++            or population.get('sustain_supplies', False) is not False
+             or len(rows) != 1 or rows[0].get('world_owner') is not False or rows[0].get('kind') != 'society-ready'
+             or rows[0].get('account_id') != plan['actor_id']):
+         raise RuntimeError('S3_QA_WEAPON_ACTOR_NOT_ORDINAL_FOUR')
+@@ -57,9 +59,47 @@
+     return plan
+ 
+ 
++def wrong_world_trace_profile(values, enabled):
++    if not enabled:
++        return False
++    if (type(enabled) is not bool or values.get('purpose') != isolated.PURPOSE or values.get('run') != 't3-r1'
++            or values.get('root') != str(ROOT) or values.get('ready') is not True
++            or values.get('initial_profile', 'baseline') != 'baseline' or values.get('sustain_supplies', False) is not False
++            or not re.fullmatch(r'[0-9a-f]{32}', values.get('run_id', '')) or uuid.UUID(values['run_id']).int == 0
++            or not isinstance(values.get('owner_account'), str)):
++        raise RuntimeError('S3_QA_WRONG_WORLD_TRACE_REQUIRES_EXISTING_T3_R1')
++    for key in ('server', 'foreign_server', 'owner_account'):
++        value = uuid.UUID(values[key])
++        if value.int == 0 or str(value) != values[key] or values[key] == isolated.DEFAULT_SERVER:
++            raise RuntimeError('S3_QA_WRONG_WORLD_TRACE_IDENTITY')
++    if values['server'] == values['foreign_server']:
++        raise RuntimeError('S3_QA_WRONG_WORLD_TRACE_FOREIGN_NAMESPACE')
++    population = isolated.read_json(isolated.run_path('t3-r1') / 'private/population.json', private=True)
++    rows = population.get('accounts', [])
++    if (population.get('purpose') != isolated.PURPOSE or population.get('run_id') != values['run_id']
++            or population.get('server_id') != values['server'] or population.get('seeded') is not True
++            or not isinstance(rows, list) or len(rows) != 50
++            or not all(isinstance(row, dict) and type(row.get('ordinal')) is int and isinstance(row.get('account_id'), str) for row in rows)
++            or {row.get('ordinal') for row in rows} != set(range(50))
++            or len({row.get('account_id') for row in rows}) != 50
++            or sum(row.get('world_owner') is False for row in rows) != 49
++            or not any(row.get('ordinal') == 0 and row.get('world_owner') is True
++                       and row.get('account_id') == values['owner_account'] for row in rows)):
++        raise RuntimeError('S3_QA_WRONG_WORLD_TRACE_OWNED_POPULATION_REQUIRED')
++    for row in rows:
++        account = uuid.UUID(row['account_id'])
++        if account.int == 0 or str(account) != row['account_id']:
++            raise RuntimeError('S3_QA_WRONG_WORLD_TRACE_POPULATION_IDENTITY')
++    return True
++
++
+ class Route:
+-    def __init__(self, name, phases=None, qa_weapon_fault_plan=None):
++    def __init__(self, name, phases=None, qa_weapon_fault_plan=None, qa_wrong_world_trace=False):
+         self.values = isolated.load(name)
++        if qa_wrong_world_trace and qa_weapon_fault_plan is not None:
++            raise RuntimeError('S3_QA_WRONG_WORLD_TRACE_FORBIDS_WEAPON_FAULT')
++        self.wrong_world_trace = wrong_world_trace_profile(self.values, qa_wrong_world_trace)
++        self.trace_identity = tuple(self.values[key] for key in ('run_id', 'server', 'foreign_server', 'owner_account')) if self.wrong_world_trace else None
+         self.weapon_fault = weapon_fault_plan(self.values, qa_weapon_fault_plan)
+         self.run, self.directory, self.phases = name, isolated.run_path(name), phases
+         self.lock = os.open(self.directory / '.route.lock', os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+@@ -117,6 +157,10 @@
+         if self.world and self.world.poll() is None:
+             return
+         self.values = isolated.load(self.run)
++        if self.wrong_world_trace:
++            wrong_world_trace_profile(self.values, True)
++            if tuple(self.values[key] for key in ('run_id', 'server', 'foreign_server', 'owner_account')) != self.trace_identity:
++                raise RuntimeError('S3_QA_WRONG_WORLD_TRACE_NAMESPACE_CHANGED')
+         if not self.values.get('owner_account'):
+             raise RuntimeError('S3_QA_OWNER_BOOTSTRAP_MISSING; сначала --prepare-population')
+         binary = BUILD / 'DevGameS1Server'
+@@ -131,6 +175,8 @@
+         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+             probe.bind(('127.0.0.1', 7977))
+         env = isolated.environment(self.values, container=True)
++        if self.wrong_world_trace:
++            env.update(DEVGAME_SYNTHETIC_TEST='1', DEVGAME_S3_QA_WRONG_WORLD_TRACE='1')
+         if self.weapon_fault is not None:
+             env.update(DEVGAME_SYNTHETIC_TEST='1', DEVGAME_S3_QA_WEAPON_FAULT='1',
+                 DEVGAME_S3_QA_FAULT_ACTOR=self.weapon_fault['actor_id'],
+@@ -178,6 +224,8 @@
+                              'common_pid': self.common.pid if self.common else None,
+                              'server_id': self.values['server'], 'run_id': self.values['run_id'],
+                              'run': self.run, 'profile': isolated.PROFILE, 'protocol_revision': 204}
++                    if self.wrong_world_trace:
++                        state['qa_wrong_world_trace'] = True  # Startup opt-in, не доказательство trace event/ACK.
+                     if self.weapon_fault is not None:
+                         state['qa_weapon_fault'] = {key: self.weapon_fault[key] for key in ('fire_operation', 'load_operation', 'actor_ordinal', 'case_id')}
+                     isolated.private_write(self.directory / ('runtime-' + self.session + '-' + str(self.count) + '.json'), json.dumps(state))
+@@ -298,7 +346,12 @@
+     parser.add_argument('--common-only', action='store_true')
+     parser.add_argument('--phases', type=Path)
+     parser.add_argument('--qa-weapon-fault-plan', type=Path, help='Local private ordinal4 Fire/ACK fault plan, default off')
++    parser.add_argument('--qa-wrong-world-trace', action='store_true',
++                        help='Явный readonly WrongWorld trace только готового owned t3-r1, default off; без weapon fault')
+     args = parser.parse_args()
++    if args.qa_wrong_world_trace and (args.run != 't3-r1' or args.common_only or args.prepare_population
++            or args.sustain_supplies or args.initial_profile != 'baseline' or args.qa_weapon_fault_plan is not None):
++        parser.error('--qa-wrong-world-trace: только готовый owned t3-r1/dedicated, без prepare/supplies/calendar/common-only/weapon-fault')
+     if args.initial_profile == 'calendar-offline-v1':
+         prepared = isolated.load(args.run)
+         if (not args.prepare_population or args.sustain_supplies or args.run != 't3-calendar-r1'
+@@ -318,7 +371,7 @@
+             parser.error('--sustain-supplies разрешён только для нового стенда без population')
+     if args.phases:
+         isolated.private_directory(args.phases)
+-    route = Route(args.run, args.phases, args.qa_weapon_fault_plan)
++    route = Route(args.run, args.phases, args.qa_weapon_fault_plan, args.qa_wrong_world_trace)
+     try:
+         route.start_common()
+         if args.prepare_population:

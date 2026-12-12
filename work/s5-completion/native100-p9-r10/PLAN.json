@@ -1,0 +1,58 @@
+{
+  "status": "CONTINUATION_EXISTING_P9_ALREADY_LOADED",
+  "actorOrdinal": 1,
+  "operations": {
+    "buyP9": "0ac533cb-d08a-5d82-8251-d0d4b715fa4d",
+    "buyMags": "604bf3a8-9dfa-544a-b993-6f8b25c4b136",
+    "buyAmmo": "02e9ba7c-dc5d-5651-8c6d-38d345f90f0a",
+    "reload1": "a7da54f4-9aa5-5924-9a79-203cbd36c616",
+    "reload2": "82c1b5f1-bd02-561e-9fd3-d9fbed6bb6b7",
+    "open": "a002f8fe-f1cb-50ac-a89f-df69e641f754",
+    "close1": "5012a205-013e-5883-8cd2-f67b39128ca8",
+    "close2": "7048ff14-b5d8-58e4-96e1-1be55835a6bd",
+    "shot1": "7dd5aad4-aad8-5f21-9f42-2a238f6ae154",
+    "shot2": "ec0f7965-9afb-57bf-938e-b61e8578ac05",
+    "shot3": "7666d641-4a8a-5999-b4d7-803c153d81b7",
+    "shot4": "8f81e60a-300e-5e50-90c2-1e06d0d7eccd",
+    "load1": "19df00e3-fb73-5aad-8d40-fe69f81ec6e7",
+    "load2": "69e113c8-b4fd-5fe8-aefc-a0c8cf2fec42",
+    "load3": "f1872af4-8a93-5b42-9dc9-25d82fc9f9ff",
+    "load4": "1cd44f4e-3013-5e66-9414-e177f135612a"
+  },
+  "p9Uid": "3c19f67b-06d7-0fd1-acef-e2711641f026",
+  "magazineUids": [
+    "b579e9df-700f-3d25-35ca-eee8db49f31e",
+    "8d8ec539-a65b-74e7-5263-2a74455ee3d8"
+  ],
+  "newPurchaseQuantities": {},
+  "maximumNewMissShots": 4,
+  "existingCharactersTargeted": false,
+  "dataResetOrRefund": false,
+  "restoreEquipmentAfterShortDetachedObserver": true,
+  "steps": 22,
+  "manualKeyboardActions": {
+    "keyboardLoadAndReload1": [
+      "T",
+      "T",
+      "R"
+    ],
+    "keyboardLoadAndReload2": [
+      "T",
+      "T",
+      "R"
+    ],
+    "keyboardAim": "Right mouse press for8s spanning the next capture, release during keyboardLower",
+    "keyboardLower": "Release right mouse; verify actual aiming false"
+  },
+  "unusedPreparedOperationIds": [
+    "load1",
+    "load2",
+    "load3",
+    "load4",
+    "reload1",
+    "reload2"
+  ],
+  "priorCase": "native100-p9-r9",
+  "cause": "R7 reached trader and quote11335; explicit world-busy refused purchase with no cost/item. Retry only exact busy8x/same op. ReplayShot1 after Shot2 so real owner ack transition is fresh; same sent_aim. Physical Up-arrow before ADS, shots use actual current camera forward.",
+  "scope": "No purchases or first load/reload repetition. Continue chamber1+attachedmag1+loose2. Four bounded upward misses; physical T/T/R for second magazine."
+}

@@ -1,0 +1,147 @@
+{
+  "status": "PASS domains only; T3 not complete",
+  "checksLatestUnique": 136,
+  "scenariosLatest": [
+    {
+      "name": "economy-exact-and-stock",
+      "status": "PASS",
+      "checks": 14,
+      "evidence": "run1.json"
+    },
+    {
+      "name": "treasury-and-semantic-quotes",
+      "status": "PASS",
+      "checks": 6,
+      "evidence": "run1.json"
+    },
+    {
+      "name": "npc-partial-uid-tree",
+      "status": "PASS",
+      "checks": 3,
+      "evidence": "run1.json"
+    },
+    {
+      "name": "auction-held-offline-restart-copy",
+      "status": "PASS",
+      "checks": 10,
+      "evidence": "run1.json"
+    },
+    {
+      "name": "auction-overflow-and-warning",
+      "status": "PASS",
+      "checks": 7,
+      "evidence": "run1.json"
+    },
+    {
+      "name": "society-eligibility-ranks-obligations",
+      "status": "PASS",
+      "checks": 11,
+      "evidence": "run1.json"
+    },
+    {
+      "name": "storage-rent-travel",
+      "status": "PASS",
+      "checks": 12,
+      "evidence": "run1.json"
+    },
+    {
+      "name": "quest-provenance-partial-right",
+      "status": "PASS",
+      "checks": 12,
+      "evidence": "run3-targeted.json"
+    },
+    {
+      "name": "quest-group-threshold-tenure",
+      "status": "PASS",
+      "checks": 5,
+      "evidence": "run2-targeted.json"
+    },
+    {
+      "name": "quest-group-reputation-bonus",
+      "status": "PASS",
+      "checks": 1,
+      "evidence": "run2-targeted.json"
+    },
+    {
+      "name": "quest-personal-group-bonus",
+      "status": "PASS",
+      "checks": 2,
+      "evidence": "run2-targeted.json"
+    },
+    {
+      "name": "formats1to5-skills",
+      "status": "PASS",
+      "checks": 10,
+      "evidence": "run1.json"
+    },
+    {
+      "name": "spawn-newbody-replay-fallback",
+      "status": "PASS",
+      "checks": 8,
+      "evidence": "run3-targeted.json"
+    },
+    {
+      "name": "administration-rights-audit",
+      "status": "PASS",
+      "checks": 5,
+      "evidence": "run1.json"
+    },
+    {
+      "name": "economy-conservation",
+      "status": "PASS",
+      "checks": 6,
+      "evidence": "run2-targeted.json"
+    },
+    {
+      "name": "auction-buyout-cancel",
+      "status": "PASS",
+      "checks": 6,
+      "evidence": "run2-targeted.json"
+    },
+    {
+      "name": "cupboard-membership",
+      "status": "PASS",
+      "checks": 8,
+      "evidence": "run2-targeted.json"
+    },
+    {
+      "name": "prepared-quest-chain",
+      "status": "PASS",
+      "checks": 5,
+      "evidence": "run2-targeted.json"
+    },
+    {
+      "name": "reputation-events",
+      "status": "PASS",
+      "checks": 5,
+      "evidence": "run2-targeted.json"
+    }
+  ],
+  "failuresResolved": [
+    {
+      "id": "T3-DOM-001",
+      "source": "S3ProgressRules.Complete",
+      "requirement": "GRP-006",
+      "description": "Групповая награда не усиливала положительную репутацию",
+      "first": "run1.json",
+      "retest": "run2-targeted.json"
+    },
+    {
+      "id": "T3-DOM-002",
+      "source": "S3ProgressRules.Complete",
+      "requirement": "GRP-006",
+      "description": "Личная награда текущего участника не применяла бонус группы",
+      "first": "run1.json",
+      "retest": "run2-targeted.json"
+    }
+  ],
+  "excluded": [
+    "Unity gameplay/native",
+    "WorldTransaction/operation receipt durability",
+    "database backup/restore or power-loss",
+    "50 clients/30 cluster",
+    "QA4h/soak8h",
+    "cross-platform runtime",
+    "independent final integration review"
+  ]
+}

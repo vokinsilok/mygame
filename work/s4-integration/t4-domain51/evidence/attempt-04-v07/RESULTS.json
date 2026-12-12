@@ -1,0 +1,60 @@
+{
+  "schema": "devgame-t4-domain51-results-v1",
+  "synthetic": true,
+  "existingSaveRead": false,
+  "resourceSignature": "e1af3b9ed972ae14c8358e08a827d1aa59d04e863d109aa9919d5cbc1cede2c0",
+  "manifestSha256": "a9c17faf057db826f3fb40bd29a9b1e419fee16c177999e3b6aa24d634e141ab",
+  "scenarios": [
+    {
+      "id": "V07",
+      "name": "work stale part/body/continuity and engine field service refuse",
+      "status": "FAIL",
+      "assertions": 7,
+      "error": "System.Exception: wrong rejection for engine requires workshop: expected S4_VEHICLE_WORKSHOP:, got S4_VEHICLE_SKILL: Недостаточный навык для узла\n   at Program.Assert(Boolean value, String message) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 16\n   at Program.Reject(Action action, String message, String expected) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 23\n   at Program.VF.RejectOnClone(S4VehicleCommand cmd, S4VehicleContext c, String reason, String code) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 54\n   at Program.<>c.<VehicleCases>b__24_6() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 64\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 27"
+    }
+  ],
+  "rejections": [
+    {
+      "scenario": "V07",
+      "message": "installed UID changed",
+      "expected": "S4_VEHICLE_PART_CHANGED:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_PART_CHANGED: Узел изменён после начала работы"
+    },
+    {
+      "scenario": "V07",
+      "message": "context is different body",
+      "expected": "S4_VEHICLE_LIFE:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_LIFE: Требуется текущее сознательное тело"
+    },
+    {
+      "scenario": "V07",
+      "message": "work current body changed",
+      "expected": "S4_VEHICLE_WORK:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_WORK: Работа принадлежит другому телу/запуску"
+    },
+    {
+      "scenario": "V07",
+      "message": "continuity",
+      "expected": "S4_VEHICLE_CONTINUITY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_CONTINUITY: Сервер не подтвердил непрерывное действие нужной длительности"
+    },
+    {
+      "scenario": "V07",
+      "message": "engine requires workshop",
+      "expected": "S4_VEHICLE_WORKSHOP:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_SKILL: Недостаточный навык для узла"
+    }
+  ],
+  "assertions": 8,
+  "notVerified": [
+    "Unity physics/nav/actual observations",
+    "server quote-token confirmation/admission/deadline wrapper",
+    "durable WorldTransaction/DB atomicity/crash recovery",
+    "real gameplay/native multi-client/visual art"
+  ]
+}

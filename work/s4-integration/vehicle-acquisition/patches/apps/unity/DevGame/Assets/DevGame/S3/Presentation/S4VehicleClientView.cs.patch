@@ -1,0 +1,22 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4VehicleClientView.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4VehicleClientView.cs
+@@ -52,7 +52,7 @@
+             var navBody = T.Rect("NavigationBody", navigation, Vector2.zero, Vector2.one, new Vector2(16, 16), new Vector2(16, 16));
+             Column(navBody);
+             foreach (var pair in new[] { new[] { "drive", "Места и управление" }, new[] { "cargo", "Груз" },
+-                new[] { "nodes", "Узлы машины" }, new[] { "work", "Работы" }, new[] { "garage", "Гараж" } })
++                new[] { "nodes", "Узлы машины" }, new[] { "work", "Работы" }, new[] { "garage", "Гараж" }, new[] { "market", "Покупка и выдача" } })
+             {
+                 string key = pair[0]; var button = T.Button(navBody, font, pair[1], () => page(key)); T.Height(button, 58);
+             }
+@@ -111,6 +111,10 @@
+                     AddLabel(detail, "Оплата: " + ((long?)confirmation["costMoney"] ?? 0).ToString(CultureInfo.InvariantCulture) + " ₽", detailObjects);
+                     foreach (var material in confirmation["materials"] as JArray ?? new JArray())
+                         AddLabel(detail, ((string)material["name"] ?? "Материал") + " ×" + ((int?)material["quantity"] ?? 0), detailObjects, true);
++                    foreach(var part in confirmation["parts"] as JArray??new JArray())
++                        AddLabel(detail,((string)part["name"]??"Узел")+" · "+((float?)part["health"]??0).ToString("F0",CultureInfo.InvariantCulture)+"/"+
++                            ((float?)part["maximum"]??0).ToString("F0",CultureInfo.InvariantCulture)+
++                            (((int?)part["capacityMl"]??0)>0?" · "+((int?)part["fillMl"]??0)+" / "+((int?)part["capacityMl"]??0)+" мл":""),detailObjects,true);
+                     AddLabel(detail, "При изменении условий мир отменит расчёт до оплаты.", detailObjects, true);
+                 }
+                 var yes = T.Button(detail, font, confirmation["token"] != null ? "Подтверждаю состав и оплату" : "Подтверждаю действие", () => confirm(), !pending);

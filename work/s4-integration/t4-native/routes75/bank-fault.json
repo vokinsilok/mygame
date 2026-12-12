@@ -1,0 +1,41 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "t4-e01-bank75-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "quote",
+      "kind": "request",
+      "action": "bank-quote",
+      "args": {
+        "recipient": "DG-9876b2842f729722e788410932f859d0",
+        "amount": 7
+      },
+      "timeout": 20,
+      "expect": {
+        "response.detail.transfer.Token": {
+          "$exists": true
+        }
+      }
+    },
+    {
+      "id": "transfer",
+      "kind": "request",
+      "action": "bank-transfer",
+      "operation": "fe4d590c-0eb1-5475-8355-647a9f9b1a26",
+      "args": {
+        "recipient": "DG-9876b2842f729722e788410932f859d0",
+        "amount": 7,
+        "token": {
+          "$ref": "quote.response.detail.transfer.Token"
+        }
+      },
+      "timeout": 25
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+from pathlib import Path
+import importlib.util,json
+R=Path('/Users/vokinsilok/DevGame');spec=importlib.util.spec_from_file_location('r100zone',R/'tools/s3/backup-restore.py');rec=importlib.util.module_from_spec(spec);spec.loader.exec_module(rec);v,_=rec.load_recovery('t4-world-migration-r1');S=rec.iso.run_path(v['run'])
+with rec.lock(S/'.route.lock'),rec.lock(S/'.fixture.lock'):
+ rec.ports_free(5380,8077);rec.no_connections(v,rec.iso.existing_cluster());rec.marker(v,'world');a=rec.table_metadata(v,'world');x=json.loads(rec.pg(v,'world',"SELECT coalesce(json_agg(json_build_object('kind',kind,'version',version,'payload',convert_from(payload,'UTF8'))),'[]') FROM devgame_world.entities WHERE server_id='"+v['server']+"' AND kind='s3-zone' AND NOT tombstone"));assert rec.table_metadata(v,'world')==a
+assert len(x)==1;z=json.loads(x[0]['payload']);q={k:z.get(k)for k in ['RunningMilliseconds','NextEmissionMilliseconds','NextPsiStormMilliseconds','Active','Queue','EmissionIntervalMilliseconds','PsiStormIntervalMilliseconds']};out=R/'work/s5-completion/p9-100/ZONE-BEFORE-CONTINUATION.json';assert not out.exists();rec.write(out,{'scope':'READONLY_ZONE_TIMING_NO_GAMEPLAY_OR_CLOCK_WRITE','zoneVersion':x[0]['version'],'timing':q,'sourceSchemaAndWorldMarkerChecked':True,'readonlyTableDigestsExact':True});print(json.dumps(q,ensure_ascii=False))

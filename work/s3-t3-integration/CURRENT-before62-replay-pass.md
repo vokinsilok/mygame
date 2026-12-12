@@ -1,0 +1,46 @@
+# DevGame — текущее состояние
+
+12.11.2026, МСК. **S2 принят; S3/T3 HOLD, владельцем не принят.** Поручение — полностью закончить S3 и показать реальную игру. Windows runtime исключён владельцем; compilation обязательна. Зарядка не gate, реальные sleep/clock gaps не PASS.
+
+## Активно
+
+**FULL60 FAIL сохранён**, exec95598 ended1: `t3-load-meshy-r1-20261110-013101-0121cd35/summary.json` SHA `7191c1bb…`, NATIVE_ACTION_FAILED actor28/125.013total/0measured. 40native started exit0+leaseACKtrue,10notstarted. Для actor28 первичный durable receipt того же Use `b844af38…` подтверждает Food commit; поздний sameop ACK2 «Выберите предмет» возникает до durable replay lookup. Время первого ACK не установлено. Sealed raw и targeted26 primary receipts сохранены. Afterstrong `510dabaaf…`; controller31674 fullyquit0/BOTHSTOP доRO; phasechildren ended/leftovers0. No600/1320PASS.
+
+**Post60 preservation ACCEPTED (review1996):** freshRO `44adccd491594e82bdec94538f320fde/`, assessment `895773cd…`: 26 actual uses=25 summary+committed28, 11Food+3750mlWater/1empty →2076UID; full50 identity/body/EVERYwallet/health/ammo/XP/13itemfields exact; 40started only ordinary pose/natural H/T/F/Played,10unstarted fullpayloadexact;2465SET→2524/onlyPlayed/50stopped. Первичный failed-use receipt `641b1e78…`/lookup `2e7747a5…`; не даёт capacity credit.
+
+**Coherent61:** Mac61/Windows39/LinuxARM64r46 3exit0 35.616/14.658/43.203с;source587289ab7f2…/freeze65517112…/witnessddc73851…/311318958. Use/Aid replay source d585/manifest23be SOURCE-READY2006;20actualofflinecasesPASS. Applied215eb8c6…, толькооднаC#/другие586exact.
+
+**Actual61 PREOWNER FAIL**, не replay outcome: runner27d SOURCE-READY2014, `item-replay61-staged/case-210046fd2cb64adeafb7e4671478cc72/summary.json`7274c6c0…, NATIVE_COMMAND_DEADLINE/36.357s/commands0/ownerempty/seq0 waiting_for_owner/networkfalse. SameopUse НЕ отправлен. Native0/leasecleanupFALSE retained. Defaultcontroller24549 quit0/BOTHSTOP, runtime97af6db6… world83672/common83669/cid3982eccb… ended; native/Editor/build/collectors OFF. UDP onepacket host→owncontainer InDatagrams46→47; это transportreachability, не admissionPASS.
+
+**Fresh9321 audit f0a69569…:** capture72ad08da/input7ab41beb/commoncbeac862/decodedf9cf7488/cache13 exact. Все50 gameplaypayload (включая pose/vitals/items13bits/body/wallethealthXP) и wholeprogress2524 точны vs44ad; только10row_version2665→2666. Worldoperations93532→93533, этот1receipt не классифицирован даннымscopedаудитом. Common49stopped+1revokingExpired; cleanupPASS не приписан/lease не форсирован.
+
+**Coherent62-r2:** UIv2 + preowner QA status и узкий compilefix Theme672e SOURCE-READY. Первый Mac62compileFAIL CS1061 scaledBackgrounds сохранён вcandidate62 (a559source589/log45223263/11.812s), не перезаписан. R2 `candidate-62-ui-boot-status-r2/` active source5890b4bedc0…/promotion4d0eac43/appliedd6c58d4d; Mac62/Win40/Linux47 all3exit0 29.187/21.665/49.894s,311318958/freeze91db1526…/witnesse6d68951… . New.cs+meta GUID провереннаcollision, authorScene/protocol204/save6/3 прежние. OriginalUI015b неизменён, readonlyNull53refdrift explicit5d66. GUI ещёнепроверен.
+
+**Actual62 replay ACTIVE exec88037**, R2runner4fa54cc8 SOURCE-READY2042, preflight1815c000… full589/958/defaultfaulttraceSyntheticOFF/online0. Defaultcontroller exec86846, runtime48e7348c… world85905/common85903/cideb75d7a2…; native replay existing28+sameoldop/goneUID, новаяonce62 сохраняет61FAIL. Readerinverse85458278… exact61 rebind+actual589 count/BOTHproducerhash. NEXT: actualconnectionstatus/replay result→normalBOTHSTOP→newRO/scopedprotected audit; после успешноговхода GUI/show/full50gates. No600/1320/8hPASS.
+
+Finiteprep exec72454/window-abab4930… PID81060/caff81061 finite2700/BOTH5/idleonly (передсигналомноваяidentityпроверка). Docker29.5.2/PGup. Rootonlywriter; тотжеreviewer inspect-only, lastreview3dadcaea… . Main externalstaging безhandoffruntime/activewrites непереданы.
+
+
+Предыдущий controller **exec31674 ENDED0**, runtime `runtime-20261110-012139-65e13c96-2.json` SHA `6b2ff9b1651a22e2c19b4e3c26e596e81bf940fe3e195becb330994b3ea30ea6`, world52438/common52435/cid `f269e4d2…`. Worker2/read-only/defaulttrace+SyntheticENV OFF. DockerDesktop/ownedPG16:55432 включены. Предыдущий prep4701/PID48569/caff48572 ENDED0: ownparentSIGTERM только после проверки нового phaseinhibitor/setup; UID/source/absoluteargv/lstart/childPPID checked, proof `window-8d2ef8e6…/stopped-after-full60-setup.json`. Повторно старыеPID не сигналить.
+
+## Версия и подтверждённая база
+
+**Coherent60:** Mac60/Windows38/LinuxARM64r45 all3exit0 **18.816/17.906/32.097с**, source587/bundles311/318/958. `work/s3-t3-integration/candidate-60-owned-settings/`: source `cc8dcbb5…`, freeze `3368a561…`, witness `283b10aa…`, applied `d11e3fd9…`; directBuild* безPrepare. ДваC#: старые immutableApply APIs сохранены; explicitOwned применяется только к свежим независимым serverDTO, полныеvalidation/errororder/authority/geometry прежние. SOURCE-READY1958;441offlinecases (393DTOexact/48sameerrors), publicinputs/admin immutable, freshproposals independent. Pairedofflinebench:Society3.34x/−72%alloc,Storage6.25x/−74%,Spawn1.77x/−47%; это DOTNEToffline, НЕUnity/capacityPASS. Assets/meta/authorScene/protocol204/char6/corpse3 прежние.
+
+**Baseline796f independently ACCEPTED1980/8cffadd9…:** `private/retake-capture-796f225ab1934eb2b84c8da03b34e6bd/`, assessment `3afdb064…`, decoded `1220f066…`, input `34a79d88…`, capture `41014f0f…`, common `e5919bd8…`. OrdinaryReturn45(0..44) на60 allnative0+leaseACKtrue/12steps/max5concurrent/full311before, exec23953exit0; summary `523acbb4…`. Body0proof `4cf71279…`:2distinctfreshpublicationsonline0/body0 ДОcapture. Все2088UID/13fields/Origin/bits/slots/weight/full50core/EVERYwallethealthammoXP точны vs166e; только45ordinarypose/naturalvitals/Played, другие5payloadexact; all50XYZ±.08;2439SET→2465/wholeotherprogress onlyPlayed/50ROstopped. Helper/assessor/bodyobserver full59inverses. `actual60-projection-coverage.json` `a2798f68…`:45realwirefullviews/selfmoney/owner/inventoryUIDsets/spawns/availability expectedsections, НЕwholeUIequality/perf50.
+
+StrongbeforeANDafterReturn `409d1dcd…`; ActualCommon v5 `private/common-rate2-live-6027c35b15cb4659b810db0a20725e5f.json` `b699d955…`: source6/active9/frozen9,stablePID52435/memoryhashfalse/BOTHproducerrefs exact.
+
+Full60 packet `candidate60-load-adapters-staged/awake-v16-paired-full600-r2/manifest.json` `f3ff0bc2…`, SOURCE-READY1968/67ce05db…;120guard/121template pins/21actualdelta41→60. V16driver `d2e80afc…` sameacceptedimmutableproof≤3/actor,5actualActorofflinecases. Original50awake/30cluster/14roles600/status5/FIFO1/.08/25TTL/27Hz/p99frame500/phase1380/resources1320/cleanup180/BOTH5 unchanged. Ready `2c267d2e…` ONLY3flags. Prefix `Root60-v16-default-full600-r2`: bindings `baf9e574…`, preliminary `7fda881f…`, phaseconfig `db80d9d1…`; actualguard0. Новыеonce теперь использованы ЭТИМ прогоном, не удалять/не повторять.
+
+## Осталось до закрытия S3
+
+Нет полного50/14roles600+1320PASS и8hPASS. Послеphase — strong0/нормальнаяполнаяостановка→RO/domainaudit→review. **Soaknamespace ABSENT**, не создавать до600+1320PASS. До8h требуется конечныйQAcommandbudget: reviewerstatic1934/66763183,4094не доказандостаточным (nominalbase2763,looseretryupper5205+optional), НЕactual8hFAIL; не снижатьtraffic/FIFO/deadlines. Fulltyped7/targetedledger/UIDmoneyXP/finalbackup audit/defaultEvent+concurrentviewactual открыты; принятые домены/recovery/backup безновогоfinding не повторять.
+
+Последний full59 FAIL `005700-0d61469b`/`4dc5ee44…`: WORLD_FRAME_INTERVAL_CAP,152.124total/0measured/world50online/50native0ACKtrue/13WorldBusy,phase160.324BOTH/leftovers0,partialне1320. Protected166e `f41eb8f0…` accepted1946/128745df…:19uses8Food2750Water1empty→2088UID/full50protected/EACHwallethealthXP/13bits exact,2380SET→2439/onlyPlayed/50stopped;19primaryreceipts `2d971728…`;37cancelled=32wait+5initialsnapshot, itemcancel0. V16all13immutableerrors exact,40currentlateroverwritten:retentionPASS неcapacity. Lazy59попыткане доказалаperformancelosure. Все старыеFAIL/once сохранены вreview/checkpoint.
+
+Показ пока **QA12/Mac46**, `work/s3-final-show-46-staged/evidence/INDEX.json` (9MetalPNG/route), scopedlauncher→arrival→savedbodyReturn→движение. Нужны текущаядоставка/реальнаяигра/версия/кадры/маршрут/owneracceptance,focus/hardware/Metal20profiling. VisualGO NONE/4OPEN: blackdottedfoliage, FPgrip/fingers, whiteleftdottedlineUNKNOWN, legacygrayRP/traderUI. UIcoherencev2 `015b00f6…` source-only, не интегрирован. Acceptedhead/hands37/clothing31/remotegear33/corpse33/clinical49 сохраняются; пациента49 не запускать/убивать/resetрадиart. Послеcompaction CUA сначалаrewriteDocumentation. S4 не начинать.
+
+Root единственныйwriter code/runtime/CURRENT; тотже `/root/s3_t3_review_resume` inspect-only, appendтолькоT3-REVIEW. Новыхагентов/чатов/goals/автоматизаций нет. No reset/reseed/refund/forcepose/Ready/noAI/удаленияFAIL/once. Production/платежи/сайт/внешниесообщения не поручены.
+
+Детали иточныеpins: `work/s3-t3-integration/root-checkpoint-art37-20261103.md`; карточка `docs/tasks/S3.md`; `docs/slices/S3/T3-REVIEW.md`; план `docs/DEVELOPMENT_PLAN.md`. Предыдущий CURRENT сохранён `work/s3-t3-integration/CURRENT-before-full60.md`.

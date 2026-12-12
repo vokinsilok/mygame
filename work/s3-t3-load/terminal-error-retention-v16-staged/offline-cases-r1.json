@@ -1,0 +1,32 @@
+{
+  "status": "OFFLINE_ACTUAL_ACTOR_RETENTION_CASES_PASS",
+  "driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/terminal-error-retention-v16-staged/load-clients-terminal-error-v16.py",
+    "sha256": "d2e80afc7bf1b82de5885df88ab33dabaf856c404b9cb474ccf0ce469e34b8c6"
+  },
+  "harness_sha256": "a303950553b3c65f490b57796d9087a2e52f445592c0405d2b779785b4c77989",
+  "cases": [
+    {
+      "case": "actual_reader_captures_validated_original_bytes_before_expiry",
+      "passed": true
+    },
+    {
+      "case": "same_request_reuses_only_identical_CreateNew_proof",
+      "passed": true
+    },
+    {
+      "case": "fourth_actor_proof_rejected_bound3",
+      "passed": true
+    },
+    {
+      "case": "mismatched_bytes_rejected_before_copy",
+      "passed": true
+    },
+    {
+      "case": "actual_request_keeps_failure_and_4_attempts_sameop_and_exact_preexpiry_bytes",
+      "passed": true
+    }
+  ],
+  "no_services_SQL_or_native_clients": true,
+  "no_capacity_or_clock_performance_PASS": true
+}

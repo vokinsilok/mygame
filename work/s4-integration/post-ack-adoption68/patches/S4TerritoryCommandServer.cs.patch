@@ -1,0 +1,44 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs
+@@ -39,6 +39,7 @@
+                         throw new S4MenuRejected("Идентификатор операции уже принадлежит другому действию");
+                     // До TTL/cache/admission условий. Scope выше запрещает resolution через новый вход/тело/context.
+                     verifiedReceipt=true;replayed=true;disposition="committed";reason=(string)receipt["message"]??"Действие сохранено миром";
++                    await ReloadS3EventCommit(previous.Characters.Select(v=>v.Id),previous,operation);
+                 }
+                 else
+                 {
+@@ -107,32 +108,7 @@
+         }
+ 
+         bool AdoptS4MenuAcknowledgedState(S3Work work)
+-        {
+-            var result=work.S4MenuDurableResult;if(result==null)return false;
+-            // Сначала проверить shape результата, затем только простые RAM assignments без Unity hooks/I/O.
+-            foreach(var live in work.Sessions)
+-                if(!work.Characters.ContainsKey(live.Character)||!result.Characters.Any(c=>c.Id==live.Character&&c.Version>0))return false;
+-            s3Realm=work.Realm;s3WeaponCatalogPending=false;
+-            foreach(var name in S3DocumentNames)
+-            {
+-                var version=result.Entities.FirstOrDefault(v=>v.Id==S3Entity(name));
+-                if(version!=null)s3Versions[name]=version.Version;
+-            }
+-            foreach(var live in work.Sessions)
+-            {
+-                var next=work.Characters[live.Character];var saved=result.Characters.First(c=>c.Id==live.Character);
+-                live.State=next;live.Version=saved.Version;live.SimulationDirty=false;live.NextSnapshot=0;live.DetectorChargedAt=live.CapturedAt;
+-                live.Detector=next.HandsId!=Guid.Empty&&next.HandsId==next.DetectorId&&next.DetectorChargeSeconds>0;
+-            }
+-            s4CommitRevision++;
+-            if(work.S4AdvancedThrough>=0)
+-            {
+-                long through=work.S4AdvancedThrough;s4Observations.RemoveAll(f=>f.ToUptimeMilliseconds<=through);
+-                if(s4Observations.Count>0&&s4Observations[0].FromUptimeMilliseconds<through)s4Observations[0].FromUptimeMilliseconds=through;
+-            }
+-            // Эти семь intent не меняют pose. Штатный Unlock делает visual Project отдельно, под catch.
+-            return true;
+-        }
++        {return work?.S3AcknowledgedAdopted==true&&!s3AcknowledgementQuarantined;}
+         void QuarantineS4MenuAcknowledgedState(S3Work work)
+         {
+             // Только нарушение shape trusted store result. Durable данные остаются в store/work.

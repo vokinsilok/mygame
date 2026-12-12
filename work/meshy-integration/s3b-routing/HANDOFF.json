@@ -1,0 +1,222 @@
+{
+  "id": "MESHY-S3B-ROUTING-v1",
+  "dateMoscow": "2026-11-01",
+  "status": "read-only-contract-inspection-no-Unity-no-asset-application",
+  "writeScope": [
+    "work/meshy-integration/s3b-routing/HANDOFF.json"
+  ],
+  "activeOrCloneWrites": [],
+  "servicesOrEditorStarted": [],
+  "summary": "Уже существующие IDs подключаются к тем же UI и slots. Для настоящей надетой одежды статическим GLB не хватает skin/weights и посадки; надёжный путь — производный RunSample с одним существующим Generic skeleton и добавленными skinned garment meshes. 6b45/6b47 можно подключить к уже работающим bone attachments после отдельной метрической подгонки. Новые props без ID показывать только неинтерактивно.",
+  "assets": [
+    {
+      "asset": "combat_boots",
+      "template": "Boots",
+      "templateId": 6,
+      "ready": "assets-source/meshy/combat_boots/v1/READY.json",
+      "glb": "assets-source/meshy/combat_boots/v1/raw/combat_boots-original.glb",
+      "skins": 0,
+      "animations": 0,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "asset": "ratnik_trousers",
+      "template": "Pants",
+      "templateId": 5,
+      "ready": "assets-source/meshy/ratnik_trousers/v1/READY.json",
+      "glb": "assets-source/meshy/ratnik_trousers/v1/raw/ratnik_trousers-original.glb",
+      "skins": 0,
+      "animations": 0,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "asset": "ratnik_jacket",
+      "template": "Torso",
+      "templateId": 4,
+      "ready": "assets-source/meshy/ratnik_jacket/v1/READY.json",
+      "glb": "assets-source/meshy/ratnik_jacket/v1/raw/ratnik_jacket-original.glb",
+      "skins": 0,
+      "animations": 0,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "asset": "ratnik_6b45",
+      "template": "ArmorVest",
+      "templateId": 28,
+      "ready": "assets-source/meshy/ratnik_6b45/v1/READY.json",
+      "glb": "assets-source/meshy/ratnik_6b45/v1/raw/ratnik_6b45-original.glb",
+      "skins": 0,
+      "animations": 0,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "asset": "ratnik_6b47",
+      "template": "Helmet",
+      "templateId": 29,
+      "ready": "assets-source/meshy/ratnik_6b47/v1/READY.json",
+      "glb": "assets-source/meshy/ratnik_6b47/v1/raw/ratnik_6b47-original.glb",
+      "skins": 0,
+      "animations": 0,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "asset": "pmk4",
+      "template": null,
+      "templateId": null,
+      "ready": "assets-source/meshy/pmk4/v1/READY.json",
+      "glb": "assets-source/meshy/pmk4/v1/raw/pmk4-original.glb",
+      "skins": 0,
+      "animations": 0,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "asset": "canister",
+      "template": null,
+      "templateId": null,
+      "ready": "assets-source/meshy/canister/v1/READY.json",
+      "glb": "assets-source/meshy/canister/v1/raw/canister-original.glb",
+      "skins": 0,
+      "animations": 0,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    },
+    {
+      "asset": "full_gloves",
+      "template": null,
+      "templateId": null,
+      "ready": "assets-source/meshy/full_gloves/v1/READY.json",
+      "glb": "assets-source/meshy/full_gloves/v1/raw/full_gloves-original.glb",
+      "skins": 0,
+      "animations": 0,
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0"
+      ]
+    }
+  ],
+  "hat": "READY шапки среди assets-source/meshy/**/READY.json на момент чтения не найден; не добавлять до готового локального READY.",
+  "contracts": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "sha256": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0",
+      "cloneSame": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2EquipmentPresentation.cs",
+      "sha256": "e748ac2caaeb4720128c932333c6ad9a6cabc85756e3adc24dd627897edf01be",
+      "cloneSame": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2AvatarCosmetics.cs",
+      "sha256": "8e7d6e0073972cbdc2dcd6c312f24378c9bf69eeed01cd7a8b538aed53a833e9",
+      "cloneSame": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2CharacterPreview.cs",
+      "sha256": "4b69ed32d95da72c6e72ca79e11730540c39b9505bb71e7c229cb05e40f83142",
+      "cloneSame": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2RenderClone.cs",
+      "sha256": "35dc85211c0d00616f40cdbc8c0e76c06a09cd43a92c7de822cd744b021780a7",
+      "cloneSame": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/V01/Runtime/Presentation/RemoteCharacterPresentation.cs",
+      "sha256": "3dc5347d0f03e190efcb9bd1c0bfe36d76137b23461e99eab4d218e95d47f07e",
+      "cloneSame": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "sha256": "237b5e7ff339bcbe84b2744c8bac7f12eda7bef3811f3885a756c1b3ff9dc7be",
+      "cloneSame": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3ItemIcons.cs",
+      "sha256": "fd179c8dc30df572bb25beb06475dd89415876bac2f6362075caa26be12cc2bc",
+      "cloneSame": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2PresentationController.cs",
+      "sha256": "d7bc49cd947ce7ccdc9d9f5983d48f2f30032f565db7d25561544974b0ed37eb",
+      "cloneSame": true
+    }
+  ],
+  "currentBody": {
+    "playerPrefab": "apps/unity/DevGame/Assets/DevGame/S1/Prefabs/S1Player.prefab:133, RemoteCharacterPresentation.profile GUID50a5c1f378e874d1bb94a236fc0544d0",
+    "profile": "apps/unity/DevGame/Assets/DevGame/V01/CharacterNetworkSlice/FirstServerMaleR3.asset:16, modelPrefab GUID8052bbe39022b4bbd8c48fa133f5e55b; mountOffset(0,-.08,0), controller/Speed/Phase параметры сохранять.",
+    "model": "apps/unity/DevGame/Assets/DevGame/VisualSlice/Content/ModelPorting/OwnerKolyaRunV1/RunSample.prefab; root scale.01 и авторские calibration rotation/position сохранять.",
+    "rigType": "OwnerKolyaRun.fbx.meta animationType2=Generic, optimizeGameObjects0/readable1; RunSample Animator.m_Avatar0. Это не текущий Humanoid Avatar. Не переводить в Humanoid и не заменять skeleton/controller ради одежды.",
+    "previewAndCorpses": "В S3_Meshy.unity S2PresentationController.CharacterTemplate тот же RunSample. Start→S2CharacterPreview и S2CorpseVisuals; S3GameplayPresentationAdapter:371-378 отдельно Configure/ShowPreview для inventory. Preview и corpse клонируют только render/bones через S2RenderClone.",
+    "bones": "jnt_hips → jnt_spine_01/02/03 → jnt_neck/head; jnt_{r,l}_shoulder/arm/fore_arm/hand; jnt_{r,l}_up_leg/leg/foot/toe_base. Legacy sockets включают foot_{r,l}Socket, MainWeaponCaseSocket, LeftHandSocket; для jacket/pants нужен весовой skin, не один socket.",
+    "ownerFP": "RemoteCharacterPresentation.CanRender исключает Owner. FP AK/M700 руки — отдельные camera children со своими skins. Их материалам/костям нельзя применять общую body-маску; целиться только в производный RunSample model subtree, не во все renderer под S1Player."
+  },
+  "clothesIntegration": {
+    "assetProductionRequired": "GLB каждой одежды содержит только POSITION/NORMAL/TEXCOORD_0, skins0/animations0, JOINTS/WEIGHTS нет. Сначала производная подгонка к существующему body bind pose и skin weights: раздельные левая/правая обувь; trousers по hips/up_leg/leg; jacket по spine/shoulder/arm/forearm. Сохранить Meshy UV/PBR. Nearest-bone assignment без проверки не считать готовым skin.",
+    "concreteOutput": "Один производный RunSampleMeshyS3B.prefab с тем же единственным skeleton/Animator и calibration. Новые garment SkinnedMeshRenderer ссылаются на существующие bones/rootBone по точному path, а не на второй импортированный skeleton. Bindposes должны отвечать geometry/renderer-space после посадки: bone.worldToLocalMatrix * garmentRenderer.localToWorldMatrix в исходном bind pose.",
+    "noDoubleBody": "Не добавлять полный второй персонаж. В отдельной копии старого body mesh убрать только triangles прежних garment submeshes: jacket MI_tor_ban_01_a_01 (+MI_thr_01_a только после осмотра его зоны), trousers MI_leg_sel_01_a_01, shoes MI_sho_sel_02_a. Старый baked vest MI_tor_sta_17_a_05 тоже конфликтует с новым6b45; удалять лишь в derived mesh после проверки закрытого underlying jacket. Сохранять neck/face/hand skin. Это материал-семантика исходника, а не подтверждение отсутствия дыр под одеждой.",
+    "editorMaskOnly": "S2AvatarCosmetics:75 восстанавливает закешированный original mesh; выполнить mask в Editor до первого ApplyCosmetics, иначе последующий cosmetics вернёт старые triangles. Не скрывать весь исходный SkinnedMeshRenderer: он также несёт голову/кисти. Не править shared imported mesh.",
+    "rendererLifecycle": "RemoteCharacterPresentation:56/61 и83/93 кеширует renderer при Instantiate и включает каждый кадр. Поэтому одежду включить в derived modelPrefab до Instantiate. Поздно добавленные garments не попадут в Hide(false) и могут остаться висящими при Unsupported. Renderer.enabled=false не является устойчивой маской старой одежды.",
+    "previewConstraints": "Каждый garment mesh оставить readable1: S2AvatarCosmetics:68 требует readable у всех skins. Исходный полный body skin оставить первым в hierarchy traversal, поскольку S2RenderClone.RestoreBindPose:53 берёт первый skin. Для первого body/preview candidate по одному garmentLOD: S2RenderClone не переносит LODGroup и иначе покажет все LOD одновременно.",
+    "wiring": "Создать derived CharacterPresentationProfile с неизменными controller/mount/parameters и modelPrefab=RunSampleMeshyS3B. Подключить эту profile в поле S1Player.prefab RemoteCharacterPresentation.profile, сохранив GUID/meta/network hierarchy/NetworkBehaviour order; это отдельная presentation-only правка prefab у root, не выполнена здесь. В производной S3 сцене назначить S2PresentationController.CharacterTemplate=тот же derived RunSample. Один CharacterTemplate не меняет remote profile автоматически.",
+    "equippedStateGap": "S1Player:122 public EquipmentFlags содержит только Armor1/Helmet2. Owner-only Items/ItemViews знают slots Torso/Pants/Boots, remote этих данных не получает. Без изменения публичной проекции новый outfit может лишь заменить нынешний постоянный default внешний вид; нельзя объявлять корректное remote снятие/надевание4/5/6. Inventory preview тоже сейчас принимает только appearance/skin/hair, без equipped slots. Для точного owner preview нужен маленький явный ApplyClothingVisibility от owner slots и invalidation cache. Полную remote семантику согласовать отдельным coherent client/server presentation-contract изменением; здесь новые flags/сетевые поля не придуманы."
+  },
+  "armorHelmet": {
+    "existingRoute": "S1Player:95→S2PresentationController.Equipment.Apply(gameObject,!IsOwner&&flags1,!IsOwner&&flags2); templates задаются Start.Configure(ArmorVest,Helmet).",
+    "bonesAndPose": "S2EquipmentPresentation:40 Attach: vest jnt_spine_03 (fallback02), world upOffset-.28; helmet jnt_head upOffset+.065. Root LookRotation(-FaceForward,avatar.up), поскольку существующие meshes смотрят -Z; inverse bone lossyScale удерживает метры. Сохранить этот контракт.",
+    "concreteWrapper": "Новые ArmorVest/Helmet prefab: identity outer wrapper, дочерняя Meshy geometry метрически откалибрована под существующий Attach и -Z front. Сам Attach root position/rotation/scale перезаписывает, поэтому fit-offset/rotation/scale хранятся на дочернем GeometryPose. Не переносить GLB root прямо как готовый fitted equipment.",
+    "lod": "Сделать equipped wrapper ровно с LOD0+LOD1 (без LOD2). Attach классифицирует только _LOD1; LOD2 ошибочно попадёт вместе с high. S2RenderClone также не сохраняет renderer.enabled, поэтому просто выключенный LOD2 не помогает: его убрать из equipped wrapper.",
+    "wiring": "В отдельной производной S3 сцене назначить S2PresentationController.ArmorVest=Meshy6b45Equipped.prefab, Helmet=Meshy6b47Equipped.prefab. ID/слоты/EquipmentFlags/сохранения не менять. Runtime hairstyles скрываются только у собственного S2AvatarCosmetics.hairRoot, другие source hair renderer не трогать.",
+    "previewGap": "S2CharacterPreview.ShowPreview сейчас не вызывает Equipment.Apply; одна смена ArmorVest/Helmet полей не покажет надетую броню в inventory preview. Для owner preview можно адресно добавить instance equipment projection после ShowPreview, используя только owner flags; нужен пересчёт при их смене. Не приклеивать броню навечно внутрь CharacterTemplate и не выдавать её за equipped.",
+    "risks": "Ригидный6b45 на spine может пересекать плечи/руки при jog/run; шлем требует проверки scale/head clearance и поворота головы. Слотовые hitbox/armorstats не менять."
+  },
+  "iconsAndHeld": {
+    "icons": "S3ItemIcons.For:10 загружает Sprite Resources/DevGameItems/{enumName} и кеширует, включая null. Для5существующих IDs заменить PNG Assets/Resources/DevGameItems/{Torso,Pants,Boots,ArmorVest,Helmet}.png, сохранив существующие .meta/GUID. Все5 PNG/meta уже существуют. Existing S3MeshyPreviewBuilder.ReplaceRuntimeIcon:401 делает такой импорт с проверкой metaSHA. Inventory/catalog/trade/stash используют этот же S3ItemIcons.",
+    "iconRefresh": "Новый coherent build/process читает новые sprites; менять файл в уже работающем процессе недостаточно из-за статического Cache. Не добавлять второй icon service.",
+    "held": "S2PresentationController.HeldPrefabOverrides[] принимает существующий enum+готовый camera-local prefab; Rifle/M700/Detector зарезервированы S1Game. Для Torso/Pants/Boots/ArmorVest/Helmet можно назначить отдельный проверенный held-префаб при наличии hand pose. Одетый body skin не использовать как held-префаб. Неназначенные overrides сохраняют прежний fallback/null."
+  },
+  "propsWithoutIds": {
+    "allowed": "ПМК-4, канистра, full_gloves и шапка после READY — отдельные static render-only витринные модели с понятными русскими подписями, например «ПМК-4 · выставочный образец». Ни enumID, ни inventory/catalog row, ни equipped flag этим не создаются.",
+    "concretePlacement": "В новой производной сцене создать собственный MeshyS3BShowcase root у существующей торговой точки game.trader; привязку к столешнице/боковой стойке подобрать в scene по фактическим bounds. Дочерние geometry+TextMesh; без Collider/Rigidbody/NetworkObject/NetworkBehaviour/interaction script и без изменения существующей точки/коллизий/прохода.",
+    "existingDisplayGeometry": "S3WorldPresentation.Desk имеет top y.92 centrez.75 thickness.10, но это private runtime bunker trader путь, не гарантированный tabletop game.trader в yard. Если показывать в bunker trader, точная врезка CreateEquipment case Trader после Operator, отдельная optional presentation prefab reference; нельзя использовать эти координаты для любого yard trader без проверки.",
+    "glovesAndMask": "Full_gloves сейчас static model без skin и своего32templateId; не заменять ими движущиеся FP glove skins. ПМК-4 не надевать на голову как новый gameplay item. Для витрины достаточно PBR/LOD/метрического fit, для носимого варианта нужна отдельная авторизация item/rig."
+  },
+  "nextCoherentSlice": [
+    "Подготовить real skinned jacket/trousers/boots на существующем Generic rig, fitted6b45/6b47 wrappers,5иконок и display-only props.",
+    "В isolated derivative подключить обе body-ссылки,2equipment поля и5Resources PNG; не менять player network GUID/hierarchy/IDs. Если доступ к S1Player.prefab/root profile не разрешён текущим окном, root расширяет узкий presentation scope до этой конкретной ссылки.",
+    "Целевой native: inventory whole-body с icon/одеждой; второй клиент показывает idle/jog/run и Armor/Helmet on/off; убедиться в отсутствии второго body/LOD-дублей/FP изменений, прочитать подписи витрины. Cloth remove/put-on не считать проверенным до решения public projection gap."
+  ],
+  "notPerformed": [
+    "C# helper не написан: для сырого static GLB нет подтверждённой геометрической посадки/weight map; фиктивный autobind не внедрялся.",
+    "Нет записей active/PreviewProject, Unity/Blender/native/сервисов/SQL/API/тестов.",
+    "Нет игровых/skin/LOD/performance/художественной приёмки; READY/export не означает замену в игре."
+  ]
+}

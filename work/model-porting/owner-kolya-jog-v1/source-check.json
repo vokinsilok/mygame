@@ -1,0 +1,71 @@
+{
+  "status": "passed-source-targets-only",
+  "samples": 43,
+  "denseSamples": 8400,
+  "cycleSeconds": 0.7,
+  "targetSpeed": 3.5,
+  "strideMeters": 2.4499999999999997,
+  "contactSeconds": 0.196,
+  "stanceTravel": 0.6859999999999999,
+  "flightBetweenSupportsSeconds": 0.15399999999999997,
+  "cadenceStepsPerMinute": 171.42857142857144,
+  "minTargetSoleHeight": 0.0,
+  "maxTargetSoleHeight": 0.26999999831757043,
+  "pelvisRange": [
+    0.8078734192095766,
+    0.8840817449999999
+  ],
+  "bothAirFraction": 0.44,
+  "maxAnalyticWorldContactXZError": 3.885780586188048e-16,
+  "maxTargetSeamDelta": 4.5438957556598325e-06,
+  "maxVelocitySeamDelta": 0.0056424071764078175,
+  "loopExact": true,
+  "finite": true,
+  "rejections": {
+    "wrong-speed": "JOG_SPEED_OR_ROOT_MOTION",
+    "bad-duty": "JOG_PHASE_RANGE",
+    "contact-seam": "JOG_CONTACT_SEAM",
+    "nonfinite": "JOG_NONFINITE"
+  },
+  "speedSourceSHA256": "77891ebfb0e7e5b06ebefe5ae8f5eb70db8a89e2ad45f8fdf5b411d1e316e48a",
+  "runComparison": {
+    "cycleSeconds": {
+      "jog": 0.7,
+      "run": 0.6
+    },
+    "stanceFraction": {
+      "jog": 0.28,
+      "run": 0.16666666666666666
+    },
+    "targetSpeed": {
+      "jog": 3.5,
+      "run": 6.0
+    },
+    "contactPelvisY": {
+      "jog": 0.855,
+      "run": 0.88
+    },
+    "armSwingDegrees": {
+      "jog": 20,
+      "run": 30.0
+    },
+    "elbowFlexDegrees": {
+      "jog": 80,
+      "run": 90.0
+    },
+    "torsoLeanDegrees": {
+      "jog": 7,
+      "run": 12.0
+    }
+  },
+  "notVerified": [
+    "Unity compilation/import",
+    "actual rig reach",
+    "actual skin sole/contact",
+    "actual Animator/SMR Play",
+    "transitions",
+    "client build",
+    "owner visual approval",
+    "independent QA"
+  ]
+}

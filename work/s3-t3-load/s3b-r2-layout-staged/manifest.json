@@ -1,0 +1,112 @@
+{
+  "purpose": "devgame-s3-s3b-r2-load-layout-output-staged",
+  "state": "SOURCE_PREPARED_PENDING_REVIEW_SCENE_APPLY_ACTUAL_EDITOR_REPORT",
+  "target_count": 1,
+  "target": {
+    "path": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs",
+    "before": "work/s3-t3-load/s3b-r2-layout-staged/before/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs",
+    "before_sha256": "21c4e9c226fa731c60efb3ae6c5ad2eeea38be089ed1e9ebbbdfb615af337e1b",
+    "after": "work/s3-t3-load/s3b-r2-layout-staged/after/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs",
+    "after_sha256": "3fd15756a1cef510de2e33d38f61e5ccac8644c5c0a16fc265dbacde8dc39c9d",
+    "existing_meta_sha256": "90617eeb4eecba9c84067fab1a3af71f5318d15c6f75150d904345a4bdf31654"
+  },
+  "patch_sha256": "01c3b0a9d56f04f2f9ecc733069db3178384b9120c2bab132770f2ff593474b4",
+  "readme_sha256": "53720d98c94840aa340713c4c03372799f1f68a25de2d4f02b8d5620c6de5e6d",
+  "delta": {
+    "hunks": 1,
+    "removed_lines": 1,
+    "added_lines": 1,
+    "only_change": "CreateNew output filename load-sites-s3b-r1.json -> load-sites-s3b-r2.json",
+    "reverse_normalization_byte_exact": true
+  },
+  "source_current_preimages_sha256": {
+    "tools/s3/isolated-world.py": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "tools/s3/load-clients.py": "281e6a43f574f86c1858b0d34aa244953df403d71f17b140a7d5926076851592",
+    "work/s3-t3-load/load-sites-s3b-r1.json": "cbac2c1debabfa27c87c72cb8f687f463111e75f8f9766f9f8acce4b8bd59cf4",
+    "work/s3-t3-load/canonical29-ready/guard-final-pins-v2.py": "17ed62447620aa7035f562ef509de1c72b7a8f15e78be4d1e1c4cc8915096bf9",
+    "work/s3-t3-integration/candidate-30-medical-preview/source-pins.json": "27327cbdf1b7048faddd22ad5d2cbdcb0f96d42d45df96f0a340977b1359fc97",
+    "work/meshy-integration/s3b-display-relocation/PROMOTION.json": "a972c61de3a73d901309d5e6e968402976972bcb535db834eafc80b8bb369192",
+    "work/meshy-integration/s3b-display-relocation/HANDOFF.md": "55ea02a54295c1a590ffc46399d771804bbef874d1893e6fac9cc333ba904556"
+  },
+  "scene_promotion_reference": {
+    "target": "apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity",
+    "before_sha256": "89a6749dc8d70dd8d4f1451d3a945c41731fe02be6886266fbc838e8dcf86da6",
+    "expected_after_sha256": "23324a3577a9bd1f2b123e10dd0df1a7f6202aa36085d5e29abc250efe78ccf2",
+    "payload_path": "/Users/vokinsilok/DevGame/work/meshy-integration/s3b-display-relocation/staged/apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity",
+    "payload_actual_sha256": "23324a3577a9bd1f2b123e10dd0df1a7f6202aa36085d5e29abc250efe78ccf2",
+    "prepared_by_other_writer": true,
+    "applied_or_modified_here": false
+  },
+  "expected_old_author4": {
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity": "89a6749dc8d70dd8d4f1451d3a945c41731fe02be6886266fbc838e8dcf86da6"
+  },
+  "expected_r2_author4_before_equals_after": {
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity": "23324a3577a9bd1f2b123e10dd0df1a7f6202aa36085d5e29abc250efe78ccf2"
+  },
+  "protected_scene_meta_unchanged_expected": {
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity.meta": "d6564fd7e04a80a56207c98bba3e494fbe2e9e78b8964f5f84f3b316c0d6a322",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity.meta": "e56694a3db5c9bb620dcb9971d6aaccadb6907417f1bd97656f3132a7f5adc2b",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity.meta": "34c7dcec0f21b4d34e1effe15e1f7924ca9a4b422305f2fb83c8aa685f895ead",
+    "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity.meta": "a995196935e57cc0507a25095fbc9cd5fec4bc2ff3bcba81885776df18d42a77"
+  },
+  "validator": {
+    "path": "tools/s3/isolated-world.py",
+    "sha256": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "already_dynamic_current4source_hashes": true,
+    "exact_scene_identity_retained": "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity",
+    "literal_old_derived_scene_SHA_present": false,
+    "edit_required": false,
+    "staged_copy_created": false,
+    "existing_all_guards_preserved": true
+  },
+  "new_report": {
+    "path": "work/s3-t3-load/load-sites-s3b-r2.json",
+    "exists_at_prep": false,
+    "sha256": null,
+    "runtime_verified_required": false,
+    "first_only_CreateNew": true
+  },
+  "driver": {
+    "current_sha256": "281e6a43f574f86c1858b0d34aa244953df403d71f17b140a7d5926076851592",
+    "current_TRAFFIC_LAYOUT_SHA256": "cbac2c1debabfa27c87c72cb8f687f463111e75f8f9766f9f8acce4b8bd59cf4",
+    "future_literal_sha256": null,
+    "manual_single_literal_rebind_pending_actual_r2_same_review": true,
+    "edited_here": false
+  },
+  "actual_comparison_required": {
+    "ordered_poses50": "EXACT oldcbac",
+    "passed_candidates51": "EXACT oldcbac",
+    "failed_candidates4": "EXACT oldcbac",
+    "contract": "EXACT oldcbac",
+    "purpose_kind_scene_candidate55_flags": "unchanged, runtime_verified=false",
+    "old_vs_new_author4": "ONLY derived scene SHA changes89->233; protected3 exact",
+    "new_before_vs_after_author4": "EXACT equal",
+    "report_unix_timestamp_and_SHA": "actual new values; not guessed"
+  },
+  "future_root_sequence": [
+    "V13clinical close +same review",
+    "Root exact guarded scene promotion +Nav filename preimage apply",
+    "Actual Editor DumpLoadSites CreateNew r2 BEFORE full source freeze/threebuilds",
+    "Readonly all50/51/4/contract/4hash comparison vsimmutablecbac",
+    "Same reviewer accepts actual r2 report; root manual singleliteral driverSHA rebind",
+    "Root full source freeze actual count/SHA, then coherentMac31/Windows9/Linux16",
+    "Separate final artifact/load-guard reviewed sibling binding; currentguard-v2 unchanged/not runtime ready"
+  ],
+  "source_scope_guards": [
+    "All Nav bytes except outputfilename exact",
+    "No ground/radius/slope/grid/order/corridor/authorhash/seed/threshold changes",
+    "Oldcbac/validator/loadclients/currentguard-v2/source457 not written",
+    "Currentoldscene remains89 atprep; derived233 is staged payload only",
+    "No imports/Editor/CLI/tests/HTTP/SQL/services/native/apps executed"
+  ],
+  "executed": false,
+  "active_writes": false,
+  "runtime_ready_or_PASS_claimed": false,
+  "freeze": "Compact one-target packet frozen; actual r2 SHA/new driver literal and new build/runtime pins stay hard pending."
+}

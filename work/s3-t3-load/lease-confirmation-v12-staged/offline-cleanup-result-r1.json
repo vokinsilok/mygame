@@ -1,0 +1,137 @@
+{
+  "status": "OFFLINE_CLEANUP_REGRESSION_PASS",
+  "checks": [
+    {
+      "case": "stopped_immediate",
+      "confirmed": true,
+      "current_calls": 1,
+      "revoke_calls": 1,
+      "elapsed_virtual_seconds": 0.0,
+      "metrics": {
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": null,
+        "lease_cleanup_checks": 1
+      }
+    },
+    {
+      "case": "async_revoking_then_stopped",
+      "confirmed": true,
+      "current_calls": 3,
+      "revoke_calls": 1,
+      "elapsed_virtual_seconds": 2.0,
+      "metrics": {
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": null,
+        "lease_cleanup_checks": 3
+      }
+    },
+    {
+      "case": "bounded_unconfirmed",
+      "confirmed": false,
+      "current_calls": 5,
+      "revoke_calls": 1,
+      "elapsed_virtual_seconds": 5.0,
+      "metrics": {
+        "lease_cleanup_confirmed": false,
+        "native_exit_code": null,
+        "lease_cleanup_checks": 5,
+        "lease_cleanup_unconfirmed": true
+      }
+    },
+    {
+      "case": "reject_other_account_id",
+      "confirmed": false,
+      "current_calls": 1,
+      "revoke_calls": 1,
+      "elapsed_virtual_seconds": 0.0,
+      "metrics": {
+        "lease_cleanup_confirmed": false,
+        "native_exit_code": null,
+        "lease_cleanup_checks": 1,
+        "lease_cleanup_identity_mismatch": true,
+        "lease_cleanup_unconfirmed": true
+      }
+    },
+    {
+      "case": "reject_other_server_id",
+      "confirmed": false,
+      "current_calls": 1,
+      "revoke_calls": 1,
+      "elapsed_virtual_seconds": 0.0,
+      "metrics": {
+        "lease_cleanup_confirmed": false,
+        "native_exit_code": null,
+        "lease_cleanup_checks": 1,
+        "lease_cleanup_identity_mismatch": true,
+        "lease_cleanup_unconfirmed": true
+      }
+    },
+    {
+      "case": "reject_other_session_id",
+      "confirmed": false,
+      "current_calls": 1,
+      "revoke_calls": 1,
+      "elapsed_virtual_seconds": 0.0,
+      "metrics": {
+        "lease_cleanup_confirmed": false,
+        "native_exit_code": null,
+        "lease_cleanup_checks": 1,
+        "lease_cleanup_identity_mismatch": true,
+        "lease_cleanup_unconfirmed": true
+      }
+    },
+    {
+      "case": "reject_other_generation",
+      "confirmed": false,
+      "current_calls": 1,
+      "revoke_calls": 1,
+      "elapsed_virtual_seconds": 0.0,
+      "metrics": {
+        "lease_cleanup_confirmed": false,
+        "native_exit_code": null,
+        "lease_cleanup_checks": 1,
+        "lease_cleanup_identity_mismatch": true,
+        "lease_cleanup_unconfirmed": true
+      }
+    },
+    {
+      "case": "no_current_lease",
+      "confirmed": true,
+      "current_calls": 1,
+      "revoke_calls": 1,
+      "elapsed_virtual_seconds": 0.0,
+      "metrics": {
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": null,
+        "lease_cleanup_checks": 1
+      }
+    },
+    {
+      "case": "read_timeout_stays_false",
+      "confirmed": false,
+      "current_calls": 1,
+      "revoke_calls": 1,
+      "elapsed_virtual_seconds": 0.0,
+      "metrics": {
+        "lease_cleanup_confirmed": false,
+        "native_exit_code": null,
+        "lease_cleanup_checks": 0,
+        "cleanup_error": true
+      }
+    },
+    {
+      "case": "no_issued_lease",
+      "confirmed": false,
+      "current_calls": 0,
+      "revoke_calls": 0,
+      "elapsed_virtual_seconds": 0.0,
+      "metrics": {
+        "lease_cleanup_confirmed": false,
+        "native_exit_code": null
+      }
+    }
+  ],
+  "sdk_sha256": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b",
+  "runner_sha256": "5e77f519435e078d66beff54f59936246d47d0bc29161a3e04ed25f57ab5f750",
+  "ctor_network_SQL_native_or_capacity_check": false
+}

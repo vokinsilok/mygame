@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var original=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(DevGame.VisualSlice.EditorTools.OwnerKolyaRigValidation.Model);var copy=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Model);var oldSkin=original.GetComponentInChildren<UnityEngine.SkinnedMeshRenderer>();var newSkin=copy.GetComponentInChildren<UnityEngine.SkinnedMeshRenderer>();var a=oldSkin.sharedMesh;var b=newSkin.sharedMesh;\nvar ta=original.GetComponentsInChildren<UnityEngine.Transform>();var tb=copy.GetComponentsInChildren<UnityEngine.Transform>();\nfloat maxLocalPosition=ta.Select((t,i)=>UnityEngine.Vector3.Distance(t.localPosition,tb[i].localPosition)).Max();float maxLocalAngle=ta.Select((t,i)=>UnityEngine.Quaternion.Angle(t.localRotation,tb[i].localRotation)).Max();float maxLocalScale=ta.Select((t,i)=>UnityEngine.Vector3.Distance(t.localScale,tb[i].localScale)).Max();\nvar countsA=a.GetBonesPerVertex();var countsB=b.GetBonesPerVertex();var wa=a.GetAllBoneWeights();var wb=b.GetAllBoneWeights();bool weightsEqual=wa.Length==wb.Length&&countsA.Length==countsB.Length;for(int n=0;weightsEqual&&n<wa.Length;n++)weightsEqual=wa[n].boneIndex==wb[n].boneIndex&&wa[n].weight==wb[n].weight;for(int n=0;weightsEqual&&n<countsA.Length;n++)weightsEqual=countsA[n]==countsB[n];int max=0;foreach(var n in countsB)max=System.Math.Max(max,n);wa.Dispose();wb.Dispose();countsA.Dispose();countsB.Dispose();\nbool verticesEqual=a.vertices.SequenceEqual(b.vertices);bool indicesEqual=a.triangles.SequenceEqual(b.triangles);bool bindposesEqual=a.bindposes.SequenceEqual(b.bindposes);bool normalsEqual=a.normals.SequenceEqual(b.normals);bool hierarchyEqual=original.GetComponentsInChildren<UnityEngine.Transform>().Skip(1).Select(t=>t.name+\"|\"+t.parent.name.Replace(original.name,copy.name)).SequenceEqual(copy.GetComponentsInChildren<UnityEngine.Transform>().Skip(1).Select(t=>t.name+\"|\"+t.parent.name));\nif(!weightsEqual||!verticesEqual||!indicesEqual||!bindposesEqual||!normalsEqual||!hierarchyEqual)throw new System.Exception(\"CALIBRATION_IMMUTABLE_MESH_OR_SKELETON_CHANGED\");\nvar importer=(UnityEditor.ModelImporter)UnityEditor.AssetImporter.GetAtPath(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Model);var d=importer.humanDescription;var sceneSkin=UnityEngine.Object.FindFirstObjectByType<UnityEngine.SkinnedMeshRenderer>();var mesh=new UnityEngine.Mesh();sceneSkin.BakeMesh(mesh);var points=mesh.vertices.Select(sceneSkin.transform.TransformPoint).ToArray();UnityEngine.Object.DestroyImmediate(mesh);var avatar=copy.GetComponent<UnityEngine.Animator>().avatar;\nvar result=new{version=UnityEngine.Application.unityVersion,verticesEqual,indicesEqual,normalsEqual,bindposesEqual,weightsEqual,hierarchyEqual,maxLocalPosition,maxLocalAngle,maxLocalScale,a.vertexCount,triangles=a.triangles.Length/3,skinBones=newSkin.bones.Length,maxInfluences=max,mapping=d.human.Select(h=>new{h.humanName,h.boneName,h.limit.useDefaultValues}).ToArray(),avatar.isValid,avatar.isHuman,d.upperArmTwist,d.lowerArmTwist,d.upperLegTwist,d.lowerLegTwist,skinPolicy=UnityEngine.QualitySettings.skinWeights.ToString(),height=points.Max(v=>v.y)-points.Min(v=>v.y),sole=points.Min(v=>v.y),sceneDirty=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty,play=UnityEditor.EditorApplication.isPlaying,clips=UnityEditor.AssetDatabase.LoadAllAssetsAtPath(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Model).OfType<UnityEngine.AnimationClip>().Count()};\nSystem.IO.File.WriteAllText(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Output+\"/validation.json\",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return new{avatar.isValid,avatar.isHuman,weightsEqual,verticesEqual,indicesEqual,normalsEqual,bindposesEqual,hierarchyEqual,maxInfluences=max};\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "isValid": true,
+        "isHuman": true,
+        "weightsEqual": true,
+        "verticesEqual": true,
+        "indicesEqual": true,
+        "normalsEqual": true,
+        "bindposesEqual": true,
+        "hierarchyEqual": true,
+        "maxInfluences": 8
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

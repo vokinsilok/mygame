@@ -1,0 +1,57 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
+@@ -138,6 +138,9 @@
+         readonly Dictionary<Guid,GameObject> s4RetainedExitReservations=new Dictionary<Guid,GameObject>();
+         readonly Dictionary<Guid,S4VehicleWorkContinuity> s4VehicleWork=new Dictionary<Guid,S4VehicleWorkContinuity>();
+         S4VehicleState s4IndexedFleet;
++        Dictionary<Guid,S4VehiclePublicParts> s4VisibleParts=new Dictionary<Guid,S4VehiclePublicParts>();
++        S4VehicleSettings s4VisiblePartsSettings;
++        ulong s4VisiblePartsSequence;
+         S4VehicleSettings s4VehicleBaseSettings;
+         S4VehicleContent s4VehicleContent;
+         IPrototypeWorldStreaming s4VehicleStreaming;
+@@ -149,7 +152,21 @@
+ 
+         void RefreshS4VehicleIndex()
+         {
+-            var state=s3Realm?.Vehicles;if(ReferenceEquals(state,s4IndexedFleet))return;
++            var state=s3Realm?.Vehicles;var settings=state!=null?s4VehicleSettings:null;
++            if(ReferenceEquals(state,s4IndexedFleet)&&ReferenceEquals(settings,s4VisiblePartsSettings))return;
++            // This is the same immutable committed snapshot used by motor authority; never a pending work clone.
++            var projected=new Dictionary<Guid,S4VehiclePublicParts>();
++            if(state!=null&&settings!=null)
++            {
++                var installed=state.Parts.Where(part=>part.Location==S4VehiclePartLocation.Installed).ToLookup(part=>part.HolderId);
++                foreach(var vehicle in state.Vehicles)
++                {
++                    var model=settings.Models.Single(m=>m.Id==vehicle.ModelId);var next=S4VehiclePublicParts.FromCommitted(model,installed[vehicle.Id]);
++                    if(s4VisibleParts.TryGetValue(vehicle.Id,out var previous)&&previous.SameContent(next))next.Sequence=previous.Sequence;
++                    else next.Sequence=checked(++s4VisiblePartsSequence);projected.Add(vehicle.Id,next);
++                }
++            }
++            s4VisibleParts=projected;s4VisiblePartsSettings=settings;
+             s4VehicleIndex.Clear();if(state!=null)foreach(var v in state.Vehicles)s4VehicleIndex.Add(v.Id,v);
+             if(state!=null)
+             {
+@@ -159,6 +176,8 @@
+                     {if(p.Kind==S4VehiclePartKind.Fuel)live.CommittedFuelMl=p.FillMl;else if(p.Kind==S4VehiclePartKind.Fluid)live.CommittedFluidMl=p.FillMl;}
+             }
+             s4IndexedFleet=state;
++            foreach(var live in s4LiveVehicles.Values)
++                if(live.Replica!=null&&live.Replica.IsSpawned&&live.Replica.VehicleUid.Value.ToString()==live.Id.ToString("D")&&s4VisibleParts.TryGetValue(live.Id,out var visible))live.Replica.ServerPublishCommittedParts(live.Id,visible);
+         }
+         bool TryS4LiveIdentity(ulong sender,out S4VehicleDriverIdentity identity,out Session session)
+         {
+@@ -220,7 +239,11 @@
+             if(!rest)live.RestSince=-1;
+             else if(live.RestSince<0)live.RestSince=at;
+             else if(at-live.RestSince>=1000){live.Cause=S4MotionCause.Environment;live.LastActiveIntent=-1;}
+-            if(s4VehicleIndex.TryGetValue(live.Id,out var vehicle))live.Replica.ServerPublishMotion(sample,vehicle,live.PoseRevision);
++            if(s4VehicleIndex.TryGetValue(live.Id,out var vehicle))
++            {
++                if(!s4VisibleParts.TryGetValue(live.Id,out var visible))throw new InvalidOperationException("S4_PUBLIC_PARTS_COMMITTED_INDEX_MISSING");
++                live.Replica.ServerPublishCommittedParts(live.Id,visible);live.Replica.ServerPublishMotion(sample,vehicle,live.PoseRevision);
++            }
+             if(S4SupplyBoundaryPending(live))live.Frozen=true;
+         }
+         bool IS4VehiclePhysicsAuthority.TryAcceptControlCause(Guid vehicleId,S4VehicleControlIntent input,S4VehicleDriverIdentity sender)

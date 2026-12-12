@@ -1,0 +1,60 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -357,24 +357,47 @@
+                 }
+                 TraceSurvivalQa("finish-write-start",s.Player,job.Request.ToString("D"),(int)job.Action);
+                 next=await WriteSurvivor(s,next,job.Operation,message,job);
+-                TraceSurvivalQa("finish-write-complete",s.Player,job.Request.ToString("D"),(int)job.Action);
+-                if(job.Action==S2Action.ChooseArrival){
+-                    arrivalChosenThisRun.Add(s.Character);s.Player.ArrivalSelectionAllowed.Value=false;
+-                    s.Player.Project(next,message);
+-                    if(job.Target!=0)s.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);
+-                }
+-                if (job.Action == S2Action.Respawn) { arrivalChosenThisRun.Add(s.Character); s.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health); }
+-            } catch (InvalidOperationException exception) { Say(s,exception.Message);uiRejected=true; }
++                try
++                {
++                    TraceSurvivalQa("finish-write-complete",s.Player,job.Request.ToString("D"),(int)job.Action);
++                    if(job.Action==S2Action.ChooseArrival){
++                        arrivalChosenThisRun.Add(s.Character);s.Player.ArrivalSelectionAllowed.Value=false;
++                        s.Player.Project(next,message);
++                        if(job.Target!=0)s.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);
++                    }
++                    if (job.Action == S2Action.Respawn) { arrivalChosenThisRun.Add(s.Character); s.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health); }
++                }
++                catch(Exception error){QuarantineS3Acknowledgement(job.Operation,error);throw new S3CommittedRecoveryRequired(job.Operation,s.Acknowledged?.Replayed??false,error);}
++            } catch(S3CommittedRecoveryRequired exception)
++            {QuarantineS3Acknowledgement(exception.Operation,exception);uiRejected=false;Debug.LogError("S2_ACTION_COMMITTED_RECOVERY_REQUIRED");}
++            catch (InvalidOperationException exception) { Say(s,exception.Message);uiRejected=true; }
+             catch (System.Data.DBConcurrencyException) { Say(s,"Предмет или состояние уже изменились; повторите действие");uiRejected=true; }
+             catch (Exception exception) { Debug.LogError("S2_ACTION_FAILED " + exception.GetType().Name); Close(s.Player.OwnerClientId,s); }
+             finally {
+                 if(uiRejected||uiReplayed||s.Version>beforeVersion){TraceSurvivalQa("ack-before",s.Player,job.Request.ToString("D"),(int)job.Action);AckS3UiAction(s,job.Request==Guid.Empty?job.Operation:job.Request,job.Action,uiRejected);TraceSurvivalQa("ack-after",s.Player,job.Request.ToString("D"),(int)job.Action);}
+-                try{await ReleaseS3JobReservation(s,job);}catch(Exception error){Debug.LogError("S3_RESERVATION_RELEASE_PENDING "+error.GetType().Name);Close(s.Player==null?ulong.MaxValue:s.Player.OwnerClientId,s);}
+-                s.Busy=false;if(patient!=null&&patient!=s)patient.Busy=false;
++                if(!s3AcknowledgementQuarantined)
++                {
++                    try{await ReleaseS3JobReservation(s,job);}catch(Exception error){Debug.LogError("S3_RESERVATION_RELEASE_PENDING "+error.GetType().Name);Close(s.Player==null?ulong.MaxValue:s.Player.OwnerClientId,s);}
++                    s.Busy=false;if(patient!=null&&patient!=s)patient.Busy=false;
++                }
+             }
+         }
+         void AcceptSurvivor(Session s, ExpeditionState state, long version, string message)
+         {
++            if(s3AcknowledgementQuarantined)throw new S3CommittedRecoveryRequired(s.Acknowledged?.Operation??Guid.Empty,s.Acknowledged?.Replayed??false,new InvalidOperationException("S3_ACK_QUARANTINED"));
++            if(s.Acknowledged!=null&&version<=s.Acknowledged.Version)
++            {
++                try
++                {
++                    IsS3AcknowledgedAcceptance(s,state,version);
++                    if(S4WorldEnabled&&s3Realm?.Zone!=null)S4ZoneArtifactRules.Bind(state,s3Realm.Zone.LiveSettings);
++                    SampleS4TerritoryBoundary();
++                    if(s.Player!=null){s.Player.DetectorActive.Value=s.Detector;s.Player.Project(state,message);}
++                }
++                catch(Exception error){QuarantineS3Acknowledgement(s.Acknowledged.Operation,error);throw new S3CommittedRecoveryRequired(s.Acknowledged.Operation,s.Acknowledged.Replayed,error);}
++                return;
++            }
++            s.Acknowledged=null;
+             if(S4WorldEnabled&&s3Realm?.Zone!=null)S4ZoneArtifactRules.Bind(state,s3Realm.Zone.LiveSettings);
+             SampleS4TerritoryBoundary();s.State=state;SampleS4TerritoryBoundary();s.Version=version;s.SimulationDirty=false;s.NextSnapshot=0;s.DetectorChargedAt=s.CapturedAt;
+             s.Detector=state.HandsId!=Guid.Empty&&state.HandsId==state.DetectorId&&state.DetectorChargeSeconds>0;

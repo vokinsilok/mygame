@@ -1,0 +1,97 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3SpawnPanel.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3SpawnPanel.cs
+@@ -14,31 +14,77 @@
+         string selectedPoint="",selectedKit="";
+         int pointPage,kitPage,offerPage;
+         Vector2 arrivalScroll;
++        readonly S2HudNavigation arrivalNavigation=new S2HudNavigation();
++        int arrivalNavigationTab;
++        bool arrivalEnterArmed,arrivalEnterMustSeeKeyUp;
++        S1Player arrivalOwner;
+         GUIStyle heading,body,small,choice;
+         const int PageSize=8,MaximumRows=256;
+ 
+         public bool DrawArrival(S1Player player)
+         {
+-            if(player==null||!player.ArrivalSelectionAllowed.Value)return false;
+-            var hud=Hud();var section=Section(hud);if(section==null)return false;Styles();
++            if(player==null||!player.ArrivalSelectionAllowed.Value){ResetArrivalNavigation();return false;}
++            var hud=Hud();var section=Section(hud);if(section==null){ResetArrivalNavigation();return false;}Styles();
++            if(arrivalOwner!=player){ResetArrivalNavigation();arrivalOwner=player;GUI.FocusControl(null);}
+             float width=Mathf.Min(760,Mathf.Max(180,Screen.width-32));
+             float height=Mathf.Min(650,Mathf.Max(180,Screen.height-48));
+             var bounds=new Rect((Screen.width-width)/2,Mathf.Max(16,(Screen.height-height)/2),width,height);
+-            GUILayout.BeginArea(bounds,GUI.skin.box);
+-            arrivalScroll=GUILayout.BeginScrollView(arrivalScroll);
+-            GUILayout.Label("Вход после перезапуска мира",heading);
+-            GUILayout.Label("Продолжите на прежнем месте или выберите доступную точку входа. Здоровье, вещи и действующие ограничения сохраняются.",body);
+-            var points=Rows(section,"points");var kits=Rows(section,"kits");
+-            Normalize(points,ref selectedPoint);Normalize(kits,ref selectedKit);
+-            bool allowed=Flag(section,"arrivalAllowed")&&!Flag(section,"dead")&&!hud.BlocksControl&&selectedKit.Length>0;
+-            if(Button("arrival-continue","Продолжить на месте выхода",allowed))Select(hud,"continue");
+-            DrawChoices("Точка входа",points,ref selectedPoint,ref pointPage,"arrival-point");
+-            DrawChoices("Комплект для следующего нового тела",kits,ref selectedKit,ref kitPage,"arrival-kit");
+-            GUILayout.Label("Комплект выдаётся только с новым телом. Вход не восстанавливает вещи.",small);
+-            if(Button("arrival-enter","Войти в выбранной точке",allowed&&selectedPoint.Length>0))Select(hud,selectedPoint);
+-            if(!Flag(section,"arrivalAllowed"))GUILayout.Label("Дождитесь обновления сведений о входе.",small);
+-            Message(hud);GUILayout.EndScrollView();GUILayout.EndArea();return true;
+-        }
++            bool keyCapture=!Application.isFocused||S2SettingsPanel.IsCapturing||(Game.CommunicationOverlay?.IsCapturing??false);
++            PrepareArrivalEnter(keyCapture||Game.S3Blocking);
++            arrivalNavigation.Begin(ref arrivalNavigationTab,ref arrivalScroll,height-20,keyCapture);
++            try
++            {
++                GUILayout.BeginArea(bounds,GUI.skin.box);
++                arrivalScroll=GUILayout.BeginScrollView(arrivalScroll);
++                GUILayout.Label("Вход после перезапуска мира",heading);
++                GUILayout.Label(arrivalEnterMustSeeKeyUp?"После возврата в окно: нажмите и отпустите Enter, затем подтвердите снова.":"↑↓ — выбор · Enter — действие · "+arrivalNavigation.FocusHint,small);
++                GUILayout.Label("Продолжите на прежнем месте или выберите доступную точку входа. Здоровье, вещи и действующие ограничения сохраняются.",body);
++                var points=Rows(section,"points");var kits=Rows(section,"kits");
++                Normalize(points,ref selectedPoint);Normalize(kits,ref selectedKit);
++                bool allowed=Flag(section,"arrivalAllowed")&&!Flag(section,"dead")&&!hud.BlocksControl&&selectedKit.Length>0;
++                if(Button("arrival-continue","Продолжить на месте выхода",allowed))Select(hud,"continue");
++                DrawChoices("Точка входа",points,ref selectedPoint,ref pointPage,"arrival-point");
++                DrawChoices("Комплект для следующего нового тела",kits,ref selectedKit,ref kitPage,"arrival-kit");
++                GUILayout.Label("Комплект выдаётся только с новым телом. Вход не восстанавливает вещи.",small);
++                if(Button("arrival-enter","Войти в выбранной точке",allowed&&selectedPoint.Length>0))Select(hud,selectedPoint);
++                if(!Flag(section,"arrivalAllowed"))GUILayout.Label("Дождитесь обновления сведений о входе.",small);
++                Message(hud);GUILayout.EndScrollView();GUILayout.EndArea();return true;
++            }
++            finally{arrivalNavigation.End();}
++        }
++        static bool ArrivalEnterUp()
++        {
++            var keyboard=UnityEngine.InputSystem.Keyboard.current;
++            return keyboard!=null&&!keyboard.enterKey.isPressed&&!keyboard.numpadEnterKey.isPressed;
++        }
++        void PrepareArrivalEnter(bool blocked)
++        {
++            var e=Event.current;bool enter=e!=null&&(e.keyCode==KeyCode.Return||e.keyCode==KeyCode.KeypadEnter);
++            if(!Application.isFocused){arrivalEnterMustSeeKeyUp=true;arrivalEnterArmed=false;}
++            // После потери фокуса device-neutral не доказывает release: нужен настоящий KeyUp в этом окне.
++            if(Application.isFocused&&enter&&e.rawType==EventType.KeyUp&&ArrivalEnterUp())arrivalEnterMustSeeKeyUp=false;
++            if(blocked||arrivalEnterMustSeeKeyUp)arrivalEnterArmed=false;
++            else if(ArrivalEnterUp()&&e!=null&&(e.type==EventType.Layout||e.type==EventType.Repaint||enter&&e.rawType==EventType.KeyUp))arrivalEnterArmed=true;
++            // Capture получает свои клавиши; блокируется только Enter arrival, мышь и стрелки остаются штатными.
++            if(!blocked&&!arrivalEnterArmed&&enter&&e.type==EventType.KeyDown)e.Use();
++        }
++        void ResetArrivalNavigation()
++        {
++            if(ReferenceEquals(arrivalOwner,null))return;
++            if(!Application.isFocused)arrivalEnterMustSeeKeyUp=true;
++            arrivalEnterArmed=false;arrivalNavigation.Reset();arrivalOwner=null;
++        }
++        void Update()
++        {
++            var player=Game?.LocalPlayer;
++            if(player==null||player!=arrivalOwner||!player.ArrivalSelectionAllowed.Value||!Application.isFocused||Game.S3Blocking)ResetArrivalNavigation();
++        }
++        void OnApplicationFocus(bool focused)
++        {
++            if(focused||ReferenceEquals(arrivalOwner,null))return;
++            arrivalEnterMustSeeKeyUp=true;arrivalEnterArmed=false;ResetArrivalNavigation();
++        }
++        void OnDisable(){ResetArrivalNavigation();}
+ 
+         public bool DrawRespawn(S1Player player)
+         {

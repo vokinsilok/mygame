@@ -1,0 +1,141 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_APPLIED_NO_SOAK_NAMESPACE",
+  "changes": [
+    {
+      "old_path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "old_sha256": "fa9027ddd44077dc03a2ce67d98f866d2c627aecaba5787ffcf8f84ef4de4109",
+      "new_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak-command-budget-v17-staged/S3GameplayProbe.cs",
+      "new_sha256": "74830904e8c52bfb646dcbd940b36e95ef05079333dc3b6ee38be55282d3c200",
+      "ordered_replacements": [
+        [
+          "                if(commandLimit<1||commandLimit>4096||!float.IsFinite(statusInterval)||statusInterval<.2f||statusInterval>10)throw new IOException(\"PROBE_LIMIT_INVALID\");",
+          "                bool soakBudget=commandLimit==65536&&Text(config,\"run\")==\"t3-soak-meshy-r1\"&&(bool?)config[\"sustain_supplies\"]==true&&statusInterval<=2;\n                if(commandLimit<1||(commandLimit>4096&&!soakBudget)||!float.IsFinite(statusInterval)||statusInterval<.2f||statusInterval>10)throw new IOException(\"PROBE_LIMIT_INVALID\");"
+        ],
+        [
+          "&&(bool?)config[\"sustain_supplies\"]==true&&statusInterval<=2;",
+          "&&config[\"sustain_supplies\"]?.Type==JTokenType.Boolean&&(bool?)config[\"sustain_supplies\"]==true&&statusInterval<=2;"
+        ]
+      ],
+      "counts": [
+        1,
+        1
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "old_path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3PrivateFiles.cs",
+      "old_sha256": "88f8bd277588228f13fe47ed893bdbba409d176c9bcae232fe772d1a4d3e7588",
+      "new_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak-command-budget-v17-staged/S3PrivateFiles.cs",
+      "new_sha256": "24fdc242c0574ea45ca955dda68e71d7e57d999b884d3908e9d40908c93d14aa",
+      "ordered_replacements": [
+        [
+          "^step-[0-9]{4}",
+          "^step-[0-9]{4,5}"
+        ]
+      ],
+      "counts": [
+        1
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "old_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py",
+      "old_sha256": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b",
+      "new_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak-command-budget-v17-staged/gameplay-probe-step5-v17.py",
+      "new_sha256": "c628c6d6290ab0c78b4ed834951cdf4e1648c648b73cdeda11919f1728b46e82",
+      "ordered_replacements": [
+        [
+          "step-[0-9]{4}\\.json",
+          "step-[0-9]{4,5}\\.json"
+        ]
+      ],
+      "counts": [
+        1
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "old_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/terminal-error-retention-v16-staged/load-clients-terminal-error-v16.py",
+      "old_sha256": "d2e80afc7bf1b82de5885df88ab33dabaf856c404b9cb474ccf0ce469e34b8c6",
+      "new_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak-command-budget-v17-staged/load-clients-soak-budget-v17.py",
+      "new_sha256": "b6311adfee1762266bf7500234c52b63089f8688d7b09f84f0c681df7a703a85",
+      "ordered_replacements": [
+        [
+          "work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py",
+          "work/s3-t3-load/soak-command-budget-v17-staged/gameplay-probe-step5-v17.py"
+        ],
+        [
+          "if self.sequence >= 4094:",
+          "if self.sequence >= self.args.probe_command_limit - 2:"
+        ],
+        [
+          "    args.probe_command_limit, args.probe_status_interval = 4096, args.status_interval",
+          "    # Большой конечный бюджет только для явно выбранного исходного8h профиля.\n    soak_budget = (args.rest_profile and args.seconds == 28800 and args.count == 50\n                   and args.cluster == 30 and args.run == 't3-soak-meshy-r1')\n    args.probe_command_limit, args.probe_status_interval = (65536 if soak_budget else 4096), args.status_interval"
+        ],
+        [
+          "            while time.monotonic() - sleep_started < 90 and not stop.is_set():",
+          "            wait_polls = 0\n            while time.monotonic() - sleep_started < 90 and not stop.is_set():\n                if self.args.probe_command_limit == 65536 and wait_polls >= 8:\n                    raise ValueError('REST_WAIT_COMMAND_BUDGET_EXHAUSTED')\n                wait_polls += 1"
+        ],
+        [
+          "            'profile': 'connected-mixed-rest' if args.rest_profile else 'strict-awake',",
+          "            'profile': 'connected-mixed-rest' if args.rest_profile else 'strict-awake',\n            'qa_command_budget': {'probe_limit': args.probe_command_limit, 'last_actor_sequence': args.probe_command_limit - 2,\n                                  'rest_wait_poll_limit': 8 if args.probe_command_limit == 65536 else None,\n                                  'cadence_retry_FIFO_deadline_changed': False},"
+        ],
+        [
+          "        self.rest_phase, self.rest_phase_since = 'sleep_requested', time.monotonic()",
+          "        wait_budget_exhausted = False\n        self.rest_phase, self.rest_phase_since = 'sleep_requested', time.monotonic()"
+        ],
+        [
+          "                if self.args.probe_command_limit == 65536 and wait_polls >= 8:\n                    raise ValueError('REST_WAIT_COMMAND_BUDGET_EXHAUSTED')",
+          "                if self.args.probe_command_limit == 65536 and wait_polls >= 8:\n                    wait_budget_exhausted = True\n                    raise ValueError('REST_WAIT_COMMAND_BUDGET_EXHAUSTED')"
+        ],
+        [
+          "                complete = seconds >= 89 and finished is not None",
+          "                complete = not wait_budget_exhausted and seconds >= 89 and finished is not None"
+        ]
+      ],
+      "counts": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "full_inverse_exact": true
+    }
+  ],
+  "base_full_gate_driver_unchanged": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/terminal-error-retention-v16-staged/load-clients-terminal-error-v16.py",
+    "sha256": "d2e80afc7bf1b82de5885df88ab33dabaf856c404b9cb474ccf0ce469e34b8c6"
+  },
+  "planned_budget": {
+    "only_profile": "t3-soak-meshy-r1 / rest / 28800 /50 /30",
+    "probe_limit": 65536,
+    "actor_last_sequence": 65534,
+    "max_cycles_including420ramp": 2041,
+    "terms": {
+      "base_moves": 2041,
+      "view_max4_attempts": 2044,
+      "bank2_max4_attempts": 1368,
+      "nourish2_per_view_max6controls": 6132,
+      "rest_per_cycle_max10controls": 20410,
+      "storage_max27controls": 3483,
+      "startup": 11,
+      "parking": 8,
+      "terminal_cleanup_and_boundary_reserve": 256
+    },
+    "conservative_per_actor_controls": 35753,
+    "bound_is_not_actual_traffic_or_runtime_result": true,
+    "rest_guard": "Только будущий8h профиль: максимум8 wait-проверок за90s сна, затем FAIL с обычным Wake вfinally; успешный сон по-прежнему требует89s и реального восстановления. Штатно5 проверок; команды, паузы и credit не добавляются. Guard делает оценку строгой при аномальном clock/wait.",
+    "default4096_4094_600_gate_and_all_traffic_unchanged": true,
+    "budget_window_seconds": 30600,
+    "budget_window_reason": "Весь parent30360+cleanup180+60reserve; покрывает420ramp/28800measure и возможныйfinalsampleovershoot, а не толькоидеальный8h интервал.",
+    "parent_lifetime_must_not_exceed30600_for_this_proof": true
+  },
+  "same_physics_server_authority_RPC_save_format_input_rate_FIFO_25TTL_4attempts_90s_sleep_180cleanup": true,
+  "not_actual600_1320_8h_or_runtime_PASS": true,
+  "rest_budget_P2_no_sleepcycle_credit_on_guard_exhaustion": true,
+  "strict_boolean_sustain_flag_for_large_probe_budget": true
+}

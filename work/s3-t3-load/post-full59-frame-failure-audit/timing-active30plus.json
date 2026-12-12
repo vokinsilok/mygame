@@ -1,0 +1,6457 @@
+{
+  "source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/logs/20261110-004317-84b01664-2-world.log",
+    "sha256": "30cee31b1ceac469afa3e83e45bbe4a28cb2a4ba2db83d80683db8d6692fd2be"
+  },
+  "rows": [
+    {
+      "unix_seconds": 1794261503.171,
+      "elapsed_seconds": 905.176642892034,
+      "connected_sessions": 30,
+      "simulated_bodies": 30,
+      "frame_interval_ms_p99": 69.18659973144531,
+      "update_cpu_ms_p99": 25.58209991455078,
+      "s3": {
+        "valid": true,
+        "queue_current": 0,
+        "queue_max": 1,
+        "queue_rejected": 0,
+        "serialized_json_chars": 567366,
+        "serialized_json_utf8_bytes": 673659,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 8,
+            "elapsed_ms_total": 0.0379,
+            "elapsed_ms_max": 0.0171
+          },
+          {
+            "name": "RequestHold",
+            "count": 8,
+            "elapsed_ms_total": 1258.5469,
+            "elapsed_ms_max": 731.7838
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 1,
+            "elapsed_ms_total": 0.0015,
+            "elapsed_ms_max": 0.0015
+          },
+          {
+            "name": "CalendarHold",
+            "count": 2,
+            "elapsed_ms_total": 114.6804,
+            "elapsed_ms_max": 94.9414
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 1,
+            "elapsed_ms_total": 19.7099,
+            "elapsed_ms_max": 19.7099
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 2,
+            "elapsed_ms_total": 72.3754,
+            "elapsed_ms_max": 72.3537
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 13,
+            "elapsed_ms_total": 1299.7969,
+            "elapsed_ms_max": 730.7395
+          },
+          {
+            "name": "Spawns",
+            "count": 13,
+            "elapsed_ms_total": 159.6465,
+            "elapsed_ms_max": 31.181900000000002
+          },
+          {
+            "name": "Inventory",
+            "count": 13,
+            "elapsed_ms_total": 190.0103,
+            "elapsed_ms_max": 56.6982
+          },
+          {
+            "name": "Availability",
+            "count": 13,
+            "elapsed_ms_total": 742.9075,
+            "elapsed_ms_max": 571.5551
+          },
+          {
+            "name": "SendSerialize",
+            "count": 38,
+            "elapsed_ms_total": 158.9232,
+            "elapsed_ms_max": 143.106
+          },
+          {
+            "name": "SendDispatch",
+            "count": 38,
+            "elapsed_ms_total": 1.3019,
+            "elapsed_ms_max": 0.1436
+          },
+          {
+            "name": "Navigation",
+            "count": 1,
+            "elapsed_ms_total": 9.7188,
+            "elapsed_ms_max": 9.7188
+          },
+          {
+            "name": "PoseSave",
+            "count": 27,
+            "elapsed_ms_total": 8029.5083,
+            "elapsed_ms_max": 865.6208
+          },
+          {
+            "name": "Survival",
+            "count": 19,
+            "elapsed_ms_total": 54.2719,
+            "elapsed_ms_max": 27.658
+          },
+          {
+            "name": "StepS3",
+            "count": 19,
+            "elapsed_ms_total": 72.807,
+            "elapsed_ms_max": 31.636000000000003
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 8,
+            "elapsed_ms_total": 1110.5286,
+            "elapsed_ms_max": 730.7396
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 5,
+            "elapsed_ms_total": 189.26940000000002,
+            "elapsed_ms_max": 57.6835
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 13,
+            "elapsed_ms_total": 123.0507,
+            "elapsed_ms_max": 83.8617
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 13,
+            "elapsed_ms_total": 6.5598,
+            "elapsed_ms_max": 1.7278
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 13,
+            "elapsed_ms_total": 4.7837000000000005,
+            "elapsed_ms_max": 3.0811
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 13,
+            "elapsed_ms_total": 36.6074,
+            "elapsed_ms_max": 9.531600000000001
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 13,
+            "elapsed_ms_total": 1.5711000000000002,
+            "elapsed_ms_max": 0.3443
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 13,
+            "elapsed_ms_total": 0.2069,
+            "elapsed_ms_max": 0.0495
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 13,
+            "elapsed_ms_total": 0.014700000000000001,
+            "elapsed_ms_max": 0.002
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 13,
+            "elapsed_ms_total": 16.645,
+            "elapsed_ms_max": 6.3185
+          }
+        ],
+        "waiters_current": 0,
+        "synchronous_waits": 9,
+        "asynchronous_waits": 0,
+        "handoff_frame_gaps_total": 0,
+        "handoff_frame_gap_max": 0,
+        "handoff_pending": false
+      }
+    },
+    {
+      "unix_seconds": 1794261505.207,
+      "elapsed_seconds": 907.2124380180339,
+      "connected_sessions": 30,
+      "simulated_bodies": 30,
+      "frame_interval_ms_p99": 84.13700103759766,
+      "update_cpu_ms_p99": 28.001800537109375,
+      "s3": {
+        "valid": true,
+        "queue_current": 0,
+        "queue_max": 3,
+        "queue_rejected": 0,
+        "serialized_json_chars": 887763,
+        "serialized_json_utf8_bytes": 1051551,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 20,
+            "elapsed_ms_total": 659.4244,
+            "elapsed_ms_max": 164.07670000000002
+          },
+          {
+            "name": "RequestHold",
+            "count": 20,
+            "elapsed_ms_total": 590.4010000000001,
+            "elapsed_ms_max": 73.2998
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 2,
+            "elapsed_ms_total": 0.0028,
+            "elapsed_ms_max": 0.0015
+          },
+          {
+            "name": "CalendarHold",
+            "count": 2,
+            "elapsed_ms_total": 188.1982,
+            "elapsed_ms_max": 115.17
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 2,
+            "elapsed_ms_total": 20.395400000000002,
+            "elapsed_ms_max": 12.903
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 2,
+            "elapsed_ms_total": 167.7928,
+            "elapsed_ms_max": 102.2617
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 20,
+            "elapsed_ms_total": 576.1511,
+            "elapsed_ms_max": 72.8127
+          },
+          {
+            "name": "Spawns",
+            "count": 20,
+            "elapsed_ms_total": 174.2242,
+            "elapsed_ms_max": 49.4191
+          },
+          {
+            "name": "Inventory",
+            "count": 20,
+            "elapsed_ms_total": 59.085100000000004,
+            "elapsed_ms_max": 7.4885
+          },
+          {
+            "name": "Availability",
+            "count": 20,
+            "elapsed_ms_total": 206.09140000000002,
+            "elapsed_ms_max": 16.547800000000002
+          },
+          {
+            "name": "SendSerialize",
+            "count": 80,
+            "elapsed_ms_total": 13.0191,
+            "elapsed_ms_max": 2.1389
+          },
+          {
+            "name": "SendDispatch",
+            "count": 80,
+            "elapsed_ms_total": 1.6838000000000002,
+            "elapsed_ms_max": 0.26530000000000004
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 2.3946,
+            "elapsed_ms_max": 1.8135000000000001
+          },
+          {
+            "name": "PoseSave",
+            "count": 48,
+            "elapsed_ms_total": 1854.4744,
+            "elapsed_ms_max": 149.0966
+          },
+          {
+            "name": "Survival",
+            "count": 73,
+            "elapsed_ms_total": 53.3791,
+            "elapsed_ms_max": 19.8688
+          },
+          {
+            "name": "StepS3",
+            "count": 73,
+            "elapsed_ms_total": 69.67710000000001,
+            "elapsed_ms_max": 26.8624
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 20,
+            "elapsed_ms_total": 576.1529,
+            "elapsed_ms_max": 72.8129
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 6,
+            "elapsed_ms_total": 87.87190000000001,
+            "elapsed_ms_max": 29.8078
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 20,
+            "elapsed_ms_total": 58.662600000000005,
+            "elapsed_ms_max": 6.6256
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 20,
+            "elapsed_ms_total": 5.3842,
+            "elapsed_ms_max": 0.4726
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 20,
+            "elapsed_ms_total": 1.8549,
+            "elapsed_ms_max": 0.24880000000000002
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 20,
+            "elapsed_ms_total": 48.5824,
+            "elapsed_ms_max": 6.6423000000000005
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 20,
+            "elapsed_ms_total": 2.6349,
+            "elapsed_ms_max": 1.0250000000000001
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 20,
+            "elapsed_ms_total": 0.2082,
+            "elapsed_ms_max": 0.0313
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 20,
+            "elapsed_ms_total": 0.0327,
+            "elapsed_ms_max": 0.014700000000000001
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 20,
+            "elapsed_ms_total": 14.1403,
+            "elapsed_ms_max": 3.3425000000000002
+          }
+        ],
+        "waiters_current": 0,
+        "synchronous_waits": 15,
+        "asynchronous_waits": 7,
+        "handoff_frame_gaps_total": 5,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": false
+      }
+    },
+    {
+      "unix_seconds": 1794261507.243,
+      "elapsed_seconds": 909.248112561034,
+      "connected_sessions": 30,
+      "simulated_bodies": 30,
+      "frame_interval_ms_p99": 102.0165023803711,
+      "update_cpu_ms_p99": 32.14400100708008,
+      "s3": {
+        "valid": true,
+        "queue_current": 9,
+        "queue_max": 9,
+        "queue_rejected": 0,
+        "serialized_json_chars": 32580,
+        "serialized_json_utf8_bytes": 34560,
+        "lane_owner": "CalendarHold",
+        "lane_current_age_ms": 578.1278,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "RequestHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 2,
+            "elapsed_ms_total": 0.007500000000000001,
+            "elapsed_ms_max": 0.0064
+          },
+          {
+            "name": "CalendarHold",
+            "count": 1,
+            "elapsed_ms_total": 151.42860000000002,
+            "elapsed_ms_max": 151.42860000000002
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 2,
+            "elapsed_ms_total": 260.1103,
+            "elapsed_ms_max": 248.6773
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 1,
+            "elapsed_ms_total": 139.9906,
+            "elapsed_ms_max": 139.9906
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Spawns",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Inventory",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Availability",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "SendSerialize",
+            "count": 60,
+            "elapsed_ms_total": 11.1623,
+            "elapsed_ms_max": 10.003300000000001
+          },
+          {
+            "name": "SendDispatch",
+            "count": 60,
+            "elapsed_ms_total": 1.0247,
+            "elapsed_ms_max": 0.1414
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 22.3138,
+            "elapsed_ms_max": 17.5062
+          },
+          {
+            "name": "PoseSave",
+            "count": 37,
+            "elapsed_ms_total": 4516.4358,
+            "elapsed_ms_max": 1044.4864
+          },
+          {
+            "name": "Survival",
+            "count": 15,
+            "elapsed_ms_total": 768.4507,
+            "elapsed_ms_max": 722.2219
+          },
+          {
+            "name": "StepS3",
+            "count": 15,
+            "elapsed_ms_total": 371.79310000000004,
+            "elapsed_ms_max": 291.1659
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          }
+        ],
+        "waiters_current": 9,
+        "synchronous_waits": 2,
+        "asynchronous_waits": 9,
+        "handoff_frame_gaps_total": 0,
+        "handoff_frame_gap_max": 0,
+        "handoff_pending": false
+      }
+    },
+    {
+      "unix_seconds": 1794261509.28,
+      "elapsed_seconds": 911.285209312034,
+      "connected_sessions": 35,
+      "simulated_bodies": 35,
+      "frame_interval_ms_p99": 144.8842010498047,
+      "update_cpu_ms_p99": 34.13330078125,
+      "s3": {
+        "valid": true,
+        "queue_current": 22,
+        "queue_max": 23,
+        "queue_rejected": 0,
+        "serialized_json_chars": 907149,
+        "serialized_json_utf8_bytes": 1073813,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 15,
+            "elapsed_ms_total": 10467.689900000001,
+            "elapsed_ms_max": 1168.8500000000001
+          },
+          {
+            "name": "RequestHold",
+            "count": 15,
+            "elapsed_ms_total": 790.143,
+            "elapsed_ms_max": 187.08270000000002
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 1,
+            "elapsed_ms_total": 704.6182,
+            "elapsed_ms_max": 704.6182
+          },
+          {
+            "name": "CalendarHold",
+            "count": 2,
+            "elapsed_ms_total": 786.71,
+            "elapsed_ms_max": 580.5337000000001
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 1,
+            "elapsed_ms_total": 19.020400000000002,
+            "elapsed_ms_max": 19.020400000000002
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 2,
+            "elapsed_ms_total": 518.9768,
+            "elapsed_ms_max": 331.8456
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 20,
+            "elapsed_ms_total": 1119.3978,
+            "elapsed_ms_max": 233.09820000000002
+          },
+          {
+            "name": "Spawns",
+            "count": 20,
+            "elapsed_ms_total": 350.9707,
+            "elapsed_ms_max": 85.7697
+          },
+          {
+            "name": "Inventory",
+            "count": 20,
+            "elapsed_ms_total": 66.4688,
+            "elapsed_ms_max": 9.1799
+          },
+          {
+            "name": "Availability",
+            "count": 20,
+            "elapsed_ms_total": 501.1426,
+            "elapsed_ms_max": 216.61270000000002
+          },
+          {
+            "name": "SendSerialize",
+            "count": 90,
+            "elapsed_ms_total": 31.2555,
+            "elapsed_ms_max": 8.7273
+          },
+          {
+            "name": "SendDispatch",
+            "count": 90,
+            "elapsed_ms_total": 1.6262,
+            "elapsed_ms_max": 0.1386
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 8.3774,
+            "elapsed_ms_max": 4.4377
+          },
+          {
+            "name": "PoseSave",
+            "count": 23,
+            "elapsed_ms_total": 1892.1562000000001,
+            "elapsed_ms_max": 198.1553
+          },
+          {
+            "name": "Survival",
+            "count": 17,
+            "elapsed_ms_total": 41.3494,
+            "elapsed_ms_max": 13.5065
+          },
+          {
+            "name": "StepS3",
+            "count": 17,
+            "elapsed_ms_total": 18.0252,
+            "elapsed_ms_max": 5.083200000000001
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 15,
+            "elapsed_ms_total": 760.7067000000001,
+            "elapsed_ms_max": 178.9033
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 5,
+            "elapsed_ms_total": 358.6927,
+            "elapsed_ms_max": 233.09820000000002
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 16,
+            "elapsed_ms_total": 1000.4749,
+            "elapsed_ms_max": 412.05260000000004
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 20,
+            "elapsed_ms_total": 109.59110000000001,
+            "elapsed_ms_max": 30.3392
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 20,
+            "elapsed_ms_total": 6.681100000000001,
+            "elapsed_ms_max": 0.5646
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 20,
+            "elapsed_ms_total": 2.0829,
+            "elapsed_ms_max": 0.2056
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 20,
+            "elapsed_ms_total": 57.8894,
+            "elapsed_ms_max": 10.0801
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 20,
+            "elapsed_ms_total": 6.12,
+            "elapsed_ms_max": 2.0621
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 20,
+            "elapsed_ms_total": 1.185,
+            "elapsed_ms_max": 0.8963000000000001
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 20,
+            "elapsed_ms_total": 0.3624,
+            "elapsed_ms_max": 0.3396
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 20,
+            "elapsed_ms_total": 12.942,
+            "elapsed_ms_max": 1.1527
+          }
+        ],
+        "waiters_current": 23,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 30,
+        "handoff_frame_gaps_total": 14,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261511.504,
+      "elapsed_seconds": 913.509505438034,
+      "connected_sessions": 35,
+      "simulated_bodies": 35,
+      "frame_interval_ms_p99": 148.32659912109375,
+      "update_cpu_ms_p99": 35.224700927734375,
+      "s3": {
+        "valid": true,
+        "queue_current": 5,
+        "queue_max": 25,
+        "queue_rejected": 0,
+        "serialized_json_chars": 1679981,
+        "serialized_json_utf8_bytes": 1995772,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 38,
+            "elapsed_ms_total": 43701.2102,
+            "elapsed_ms_max": 1490.5683000000001
+          },
+          {
+            "name": "RequestHold",
+            "count": 38,
+            "elapsed_ms_total": 1316.103,
+            "elapsed_ms_max": 196.03320000000002
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 2,
+            "elapsed_ms_total": 1680.4726,
+            "elapsed_ms_max": 1090.8596
+          },
+          {
+            "name": "CalendarHold",
+            "count": 2,
+            "elapsed_ms_total": 182.41240000000002,
+            "elapsed_ms_max": 104.00540000000001
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 2,
+            "elapsed_ms_total": 31.2972,
+            "elapsed_ms_max": 17.5284
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 2,
+            "elapsed_ms_total": 151.0248,
+            "elapsed_ms_max": 86.4449
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 38,
+            "elapsed_ms_total": 1290.304,
+            "elapsed_ms_max": 195.2093
+          },
+          {
+            "name": "Spawns",
+            "count": 38,
+            "elapsed_ms_total": 304.57120000000003,
+            "elapsed_ms_max": 16.3804
+          },
+          {
+            "name": "Inventory",
+            "count": 38,
+            "elapsed_ms_total": 180.8844,
+            "elapsed_ms_max": 16.1396
+          },
+          {
+            "name": "Availability",
+            "count": 38,
+            "elapsed_ms_total": 536.0094,
+            "elapsed_ms_max": 177.5608
+          },
+          {
+            "name": "SendSerialize",
+            "count": 108,
+            "elapsed_ms_total": 30.974600000000002,
+            "elapsed_ms_max": 4.1690000000000005
+          },
+          {
+            "name": "SendDispatch",
+            "count": 108,
+            "elapsed_ms_total": 3.5744000000000002,
+            "elapsed_ms_max": 0.40080000000000005
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 20.5122,
+            "elapsed_ms_max": 12.6607
+          },
+          {
+            "name": "PoseSave",
+            "count": 75,
+            "elapsed_ms_total": 7510.9303,
+            "elapsed_ms_max": 259.1327
+          },
+          {
+            "name": "Survival",
+            "count": 42,
+            "elapsed_ms_total": 88.0977,
+            "elapsed_ms_max": 23.9222
+          },
+          {
+            "name": "StepS3",
+            "count": 42,
+            "elapsed_ms_total": 31.7957,
+            "elapsed_ms_max": 13.522300000000001
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 38,
+            "elapsed_ms_total": 1290.3068,
+            "elapsed_ms_max": 195.2093
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 40,
+            "elapsed_ms_total": 696.1981000000001,
+            "elapsed_ms_max": 83.187
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 38,
+            "elapsed_ms_total": 114.1812,
+            "elapsed_ms_max": 11.2142
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 38,
+            "elapsed_ms_total": 19.4997,
+            "elapsed_ms_max": 5.052300000000001
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 38,
+            "elapsed_ms_total": 5.770700000000001,
+            "elapsed_ms_max": 1.1426
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 38,
+            "elapsed_ms_total": 92.1346,
+            "elapsed_ms_max": 7.1146
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 38,
+            "elapsed_ms_total": 4.1923,
+            "elapsed_ms_max": 0.8234
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 38,
+            "elapsed_ms_total": 0.6631,
+            "elapsed_ms_max": 0.23900000000000002
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 38,
+            "elapsed_ms_total": 0.0993,
+            "elapsed_ms_max": 0.057600000000000005
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 38,
+            "elapsed_ms_total": 24.7252,
+            "elapsed_ms_max": 3.1622000000000003
+          }
+        ],
+        "waiters_current": 5,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 22,
+        "handoff_frame_gaps_total": 38,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261513.726,
+      "elapsed_seconds": 915.731303897034,
+      "connected_sessions": 35,
+      "simulated_bodies": 35,
+      "frame_interval_ms_p99": 175.09109497070312,
+      "update_cpu_ms_p99": 35.224700927734375,
+      "s3": {
+        "valid": true,
+        "queue_current": 0,
+        "queue_max": 5,
+        "queue_rejected": 0,
+        "serialized_json_chars": 278769,
+        "serialized_json_utf8_bytes": 329126,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 6,
+            "elapsed_ms_total": 3417.3659000000002,
+            "elapsed_ms_max": 871.9427000000001
+          },
+          {
+            "name": "RequestHold",
+            "count": 6,
+            "elapsed_ms_total": 268.0344,
+            "elapsed_ms_max": 56.357200000000006
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 1,
+            "elapsed_ms_total": 360.9463,
+            "elapsed_ms_max": 360.9463
+          },
+          {
+            "name": "CalendarHold",
+            "count": 1,
+            "elapsed_ms_total": 13.4684,
+            "elapsed_ms_max": 13.4684
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 1,
+            "elapsed_ms_total": 13.4122,
+            "elapsed_ms_max": 13.4122
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 1,
+            "elapsed_ms_total": 0.0346,
+            "elapsed_ms_max": 0.0346
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 6,
+            "elapsed_ms_total": 264.03360000000004,
+            "elapsed_ms_max": 55.4313
+          },
+          {
+            "name": "Spawns",
+            "count": 6,
+            "elapsed_ms_total": 69.9892,
+            "elapsed_ms_max": 19.1368
+          },
+          {
+            "name": "Inventory",
+            "count": 6,
+            "elapsed_ms_total": 32.0601,
+            "elapsed_ms_max": 8.970600000000001
+          },
+          {
+            "name": "Availability",
+            "count": 6,
+            "elapsed_ms_total": 82.4569,
+            "elapsed_ms_max": 21.653000000000002
+          },
+          {
+            "name": "SendSerialize",
+            "count": 41,
+            "elapsed_ms_total": 3.1912000000000003,
+            "elapsed_ms_max": 0.8834000000000001
+          },
+          {
+            "name": "SendDispatch",
+            "count": 41,
+            "elapsed_ms_total": 0.6057,
+            "elapsed_ms_max": 0.07680000000000001
+          },
+          {
+            "name": "Navigation",
+            "count": 1,
+            "elapsed_ms_total": 2.3307,
+            "elapsed_ms_max": 2.3307
+          },
+          {
+            "name": "PoseSave",
+            "count": 19,
+            "elapsed_ms_total": 1452.9104,
+            "elapsed_ms_max": 117.027
+          },
+          {
+            "name": "Survival",
+            "count": 7,
+            "elapsed_ms_total": 549.9669,
+            "elapsed_ms_max": 544.5284
+          },
+          {
+            "name": "StepS3",
+            "count": 7,
+            "elapsed_ms_total": 10.9389,
+            "elapsed_ms_max": 7.336
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 6,
+            "elapsed_ms_total": 264.034,
+            "elapsed_ms_max": 55.4313
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 7,
+            "elapsed_ms_total": 308.88210000000004,
+            "elapsed_ms_max": 101.01100000000001
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 6,
+            "elapsed_ms_total": 23.0686,
+            "elapsed_ms_max": 7.1702
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 6,
+            "elapsed_ms_total": 3.2673,
+            "elapsed_ms_max": 1.5464
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 6,
+            "elapsed_ms_total": 0.6029,
+            "elapsed_ms_max": 0.12480000000000001
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 6,
+            "elapsed_ms_total": 44.9132,
+            "elapsed_ms_max": 19.9159
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 6,
+            "elapsed_ms_total": 0.7241000000000001,
+            "elapsed_ms_max": 0.31220000000000003
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 6,
+            "elapsed_ms_total": 1.7748000000000002,
+            "elapsed_ms_max": 1.6922000000000001
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 6,
+            "elapsed_ms_total": 0.0071,
+            "elapsed_ms_max": 0.0015
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 6,
+            "elapsed_ms_total": 3.8631,
+            "elapsed_ms_max": 0.7893
+          }
+        ],
+        "waiters_current": 1,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 3,
+        "handoff_frame_gaps_total": 7,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": false
+      }
+    },
+    {
+      "unix_seconds": 1794261515.916,
+      "elapsed_seconds": 917.921323732034,
+      "connected_sessions": 40,
+      "simulated_bodies": 40,
+      "frame_interval_ms_p99": 228.78140258789062,
+      "update_cpu_ms_p99": 42.01470184326172,
+      "s3": {
+        "valid": true,
+        "queue_current": 5,
+        "queue_max": 6,
+        "queue_rejected": 0,
+        "serialized_json_chars": 1085903,
+        "serialized_json_utf8_bytes": 1285823,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 19,
+            "elapsed_ms_total": 3777.4462000000003,
+            "elapsed_ms_max": 399.26030000000003
+          },
+          {
+            "name": "RequestHold",
+            "count": 19,
+            "elapsed_ms_total": 693.6215000000001,
+            "elapsed_ms_max": 109.34700000000001
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 2,
+            "elapsed_ms_total": 139.608,
+            "elapsed_ms_max": 135.669
+          },
+          {
+            "name": "CalendarHold",
+            "count": 2,
+            "elapsed_ms_total": 598.7787000000001,
+            "elapsed_ms_max": 394.8489
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 2,
+            "elapsed_ms_total": 44.057500000000005,
+            "elapsed_ms_max": 31.5224
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 2,
+            "elapsed_ms_total": 554.6676,
+            "elapsed_ms_max": 363.3045
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 24,
+            "elapsed_ms_total": 815.5989000000001,
+            "elapsed_ms_max": 108.46390000000001
+          },
+          {
+            "name": "Spawns",
+            "count": 24,
+            "elapsed_ms_total": 203.3539,
+            "elapsed_ms_max": 22.1304
+          },
+          {
+            "name": "Inventory",
+            "count": 24,
+            "elapsed_ms_total": 79.73660000000001,
+            "elapsed_ms_max": 9.0764
+          },
+          {
+            "name": "Availability",
+            "count": 24,
+            "elapsed_ms_total": 270.08910000000003,
+            "elapsed_ms_max": 24.695500000000003
+          },
+          {
+            "name": "SendSerialize",
+            "count": 99,
+            "elapsed_ms_total": 26.6554,
+            "elapsed_ms_max": 11.152000000000001
+          },
+          {
+            "name": "SendDispatch",
+            "count": 99,
+            "elapsed_ms_total": 2.8141000000000003,
+            "elapsed_ms_max": 0.1731
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 15.7131,
+            "elapsed_ms_max": 11.271700000000001
+          },
+          {
+            "name": "PoseSave",
+            "count": 57,
+            "elapsed_ms_total": 2598.5834,
+            "elapsed_ms_max": 498.6768
+          },
+          {
+            "name": "Survival",
+            "count": 23,
+            "elapsed_ms_total": 86.2412,
+            "elapsed_ms_max": 36.9273
+          },
+          {
+            "name": "StepS3",
+            "count": 23,
+            "elapsed_ms_total": 29.160300000000003,
+            "elapsed_ms_max": 11.6091
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 19,
+            "elapsed_ms_total": 669.7636,
+            "elapsed_ms_max": 108.464
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 5,
+            "elapsed_ms_total": 145.8372,
+            "elapsed_ms_max": 37.3543
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 20,
+            "elapsed_ms_total": 731.2191,
+            "elapsed_ms_max": 188.5036
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 24,
+            "elapsed_ms_total": 66.59700000000001,
+            "elapsed_ms_max": 11.467600000000001
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 24,
+            "elapsed_ms_total": 10.593,
+            "elapsed_ms_max": 3.3842000000000003
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 24,
+            "elapsed_ms_total": 70.3271,
+            "elapsed_ms_max": 64.9287
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 24,
+            "elapsed_ms_total": 77.51780000000001,
+            "elapsed_ms_max": 12.415700000000001
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 24,
+            "elapsed_ms_total": 9.8393,
+            "elapsed_ms_max": 5.2462
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 24,
+            "elapsed_ms_total": 2.8328,
+            "elapsed_ms_max": 2.3545000000000003
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 24,
+            "elapsed_ms_total": 3.4649,
+            "elapsed_ms_max": 3.4366000000000003
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 24,
+            "elapsed_ms_total": 13.7383,
+            "elapsed_ms_max": 0.8774000000000001
+          }
+        ],
+        "waiters_current": 6,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 26,
+        "handoff_frame_gaps_total": 18,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261517.973,
+      "elapsed_seconds": 919.978771941034,
+      "connected_sessions": 40,
+      "simulated_bodies": 40,
+      "frame_interval_ms_p99": 228.78140258789062,
+      "update_cpu_ms_p99": 43.303199768066406,
+      "s3": {
+        "valid": true,
+        "queue_current": 5,
+        "queue_max": 15,
+        "queue_rejected": 0,
+        "serialized_json_chars": 1132953,
+        "serialized_json_utf8_bytes": 1344266,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 25,
+            "elapsed_ms_total": 21112.721700000002,
+            "elapsed_ms_max": 1110.5544
+          },
+          {
+            "name": "RequestHold",
+            "count": 25,
+            "elapsed_ms_total": 899.5252,
+            "elapsed_ms_max": 64.7427
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 2,
+            "elapsed_ms_total": 1396.3712,
+            "elapsed_ms_max": 825.7169
+          },
+          {
+            "name": "CalendarHold",
+            "count": 2,
+            "elapsed_ms_total": 245.6421,
+            "elapsed_ms_max": 230.66150000000002
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 2,
+            "elapsed_ms_total": 38.252700000000004,
+            "elapsed_ms_max": 23.3135
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 2,
+            "elapsed_ms_total": 207.221,
+            "elapsed_ms_max": 207.19240000000002
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 25,
+            "elapsed_ms_total": 882.976,
+            "elapsed_ms_max": 64.0353
+          },
+          {
+            "name": "Spawns",
+            "count": 25,
+            "elapsed_ms_total": 228.2803,
+            "elapsed_ms_max": 16.5187
+          },
+          {
+            "name": "Inventory",
+            "count": 25,
+            "elapsed_ms_total": 127.00580000000001,
+            "elapsed_ms_max": 13.532900000000001
+          },
+          {
+            "name": "Availability",
+            "count": 25,
+            "elapsed_ms_total": 299.2856,
+            "elapsed_ms_max": 38.4587
+          },
+          {
+            "name": "SendSerialize",
+            "count": 105,
+            "elapsed_ms_total": 28.8502,
+            "elapsed_ms_max": 8.8423
+          },
+          {
+            "name": "SendDispatch",
+            "count": 105,
+            "elapsed_ms_total": 3.1962,
+            "elapsed_ms_max": 1.0488
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 38.864200000000004,
+            "elapsed_ms_max": 21.5928
+          },
+          {
+            "name": "PoseSave",
+            "count": 58,
+            "elapsed_ms_total": 3985.038,
+            "elapsed_ms_max": 202.2895
+          },
+          {
+            "name": "Survival",
+            "count": 28,
+            "elapsed_ms_total": 215.1237,
+            "elapsed_ms_max": 123.82780000000001
+          },
+          {
+            "name": "StepS3",
+            "count": 28,
+            "elapsed_ms_total": 47.7028,
+            "elapsed_ms_max": 21.938000000000002
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 25,
+            "elapsed_ms_total": 882.9779000000001,
+            "elapsed_ms_max": 64.03540000000001
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 27,
+            "elapsed_ms_total": 1032.9721,
+            "elapsed_ms_max": 179.05970000000002
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 25,
+            "elapsed_ms_total": 82.9037,
+            "elapsed_ms_max": 7.190300000000001
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 25,
+            "elapsed_ms_total": 50.6349,
+            "elapsed_ms_max": 32.118500000000004
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 25,
+            "elapsed_ms_total": 4.3379,
+            "elapsed_ms_max": 1.1999
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 25,
+            "elapsed_ms_total": 59.386300000000006,
+            "elapsed_ms_max": 7.4670000000000005
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 25,
+            "elapsed_ms_total": 6.2521,
+            "elapsed_ms_max": 3.3516000000000004
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 25,
+            "elapsed_ms_total": 0.2811,
+            "elapsed_ms_max": 0.0239
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 25,
+            "elapsed_ms_total": 0.0284,
+            "elapsed_ms_max": 0.0023
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 25,
+            "elapsed_ms_total": 18.2209,
+            "elapsed_ms_max": 2.3434
+          }
+        ],
+        "waiters_current": 6,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 27,
+        "handoff_frame_gaps_total": 26,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261522.079,
+      "elapsed_seconds": 924.0848064010339,
+      "connected_sessions": 40,
+      "simulated_bodies": 40,
+      "frame_interval_ms_p99": 229.1436004638672,
+      "update_cpu_ms_p99": 48.77349853515625,
+      "s3": {
+        "valid": true,
+        "queue_current": 0,
+        "queue_max": 5,
+        "queue_rejected": 0,
+        "serialized_json_chars": 611987,
+        "serialized_json_utf8_bytes": 724721,
+        "lane_owner": "CalendarHold",
+        "lane_current_age_ms": 38.184200000000004,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 13,
+            "elapsed_ms_total": 4170.6547,
+            "elapsed_ms_max": 918.5534
+          },
+          {
+            "name": "RequestHold",
+            "count": 13,
+            "elapsed_ms_total": 2623.481,
+            "elapsed_ms_max": 1454.5918000000001
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 3,
+            "elapsed_ms_total": 361.1592,
+            "elapsed_ms_max": 361.1548
+          },
+          {
+            "name": "CalendarHold",
+            "count": 2,
+            "elapsed_ms_total": 292.253,
+            "elapsed_ms_max": 192.15970000000002
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 3,
+            "elapsed_ms_total": 60.0283,
+            "elapsed_ms_max": 25.1296
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 2,
+            "elapsed_ms_total": 251.48620000000003,
+            "elapsed_ms_max": 167.0247
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 13,
+            "elapsed_ms_total": 2610.2662,
+            "elapsed_ms_max": 1452.0739
+          },
+          {
+            "name": "Spawns",
+            "count": 13,
+            "elapsed_ms_total": 596.8544,
+            "elapsed_ms_max": 257.1868
+          },
+          {
+            "name": "Inventory",
+            "count": 13,
+            "elapsed_ms_total": 60.8309,
+            "elapsed_ms_max": 13.200800000000001
+          },
+          {
+            "name": "Availability",
+            "count": 13,
+            "elapsed_ms_total": 1718.3068,
+            "elapsed_ms_max": 1426.6417000000001
+          },
+          {
+            "name": "SendSerialize",
+            "count": 93,
+            "elapsed_ms_total": 11.564300000000001,
+            "elapsed_ms_max": 3.0788
+          },
+          {
+            "name": "SendDispatch",
+            "count": 93,
+            "elapsed_ms_total": 2.8093000000000004,
+            "elapsed_ms_max": 1.0348
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 11.6722,
+            "elapsed_ms_max": 8.852
+          },
+          {
+            "name": "PoseSave",
+            "count": 54,
+            "elapsed_ms_total": 2173.0219,
+            "elapsed_ms_max": 106.46180000000001
+          },
+          {
+            "name": "Survival",
+            "count": 26,
+            "elapsed_ms_total": 92.2163,
+            "elapsed_ms_max": 27.858
+          },
+          {
+            "name": "StepS3",
+            "count": 26,
+            "elapsed_ms_total": 133.49970000000002,
+            "elapsed_ms_max": 48.4855
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 13,
+            "elapsed_ms_total": 2610.2670000000003,
+            "elapsed_ms_max": 1452.074
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 7,
+            "elapsed_ms_total": 222.0755,
+            "elapsed_ms_max": 49.604800000000004
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 13,
+            "elapsed_ms_total": 47.9103,
+            "elapsed_ms_max": 16.8401
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 13,
+            "elapsed_ms_total": 7.688000000000001,
+            "elapsed_ms_max": 3.3262
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 13,
+            "elapsed_ms_total": 1.7701,
+            "elapsed_ms_max": 0.37160000000000004
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 13,
+            "elapsed_ms_total": 145.66660000000002,
+            "elapsed_ms_max": 80.72070000000001
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 13,
+            "elapsed_ms_total": 5.252000000000001,
+            "elapsed_ms_max": 1.6886
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 13,
+            "elapsed_ms_total": 1.332,
+            "elapsed_ms_max": 1.1752
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 13,
+            "elapsed_ms_total": 0.0366,
+            "elapsed_ms_max": 0.0165
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 13,
+            "elapsed_ms_total": 15.0601,
+            "elapsed_ms_max": 4.403700000000001
+          }
+        ],
+        "waiters_current": 0,
+        "synchronous_waits": 9,
+        "asynchronous_waits": 1,
+        "handoff_frame_gaps_total": 6,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": false
+      }
+    },
+    {
+      "unix_seconds": 1794261524.105,
+      "elapsed_seconds": 926.110556527034,
+      "connected_sessions": 40,
+      "simulated_bodies": 40,
+      "frame_interval_ms_p99": 330.1068115234375,
+      "update_cpu_ms_p99": 62.77080154418945,
+      "s3": {
+        "valid": true,
+        "queue_current": 25,
+        "queue_max": 25,
+        "queue_rejected": 0,
+        "serialized_json_chars": 569954,
+        "serialized_json_utf8_bytes": 671190,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 12,
+            "elapsed_ms_total": 10136.7152,
+            "elapsed_ms_max": 1171.2037
+          },
+          {
+            "name": "RequestHold",
+            "count": 12,
+            "elapsed_ms_total": 797.5209,
+            "elapsed_ms_max": 395.03880000000004
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 1,
+            "elapsed_ms_total": 460.39930000000004,
+            "elapsed_ms_max": 460.39930000000004
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 1,
+            "elapsed_ms_total": 441.1061,
+            "elapsed_ms_max": 441.1061
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 12,
+            "elapsed_ms_total": 787.6169,
+            "elapsed_ms_max": 393.994
+          },
+          {
+            "name": "Spawns",
+            "count": 12,
+            "elapsed_ms_total": 108.8309,
+            "elapsed_ms_max": 20.4644
+          },
+          {
+            "name": "Inventory",
+            "count": 12,
+            "elapsed_ms_total": 365.9796,
+            "elapsed_ms_max": 330.69870000000003
+          },
+          {
+            "name": "Availability",
+            "count": 12,
+            "elapsed_ms_total": 185.42770000000002,
+            "elapsed_ms_max": 34.1544
+          },
+          {
+            "name": "SendSerialize",
+            "count": 92,
+            "elapsed_ms_total": 14.818100000000001,
+            "elapsed_ms_max": 3.8828
+          },
+          {
+            "name": "SendDispatch",
+            "count": 92,
+            "elapsed_ms_total": 2.9467000000000003,
+            "elapsed_ms_max": 0.5454
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 25.948800000000002,
+            "elapsed_ms_max": 20.1191
+          },
+          {
+            "name": "PoseSave",
+            "count": 101,
+            "elapsed_ms_total": 24990.8437,
+            "elapsed_ms_max": 588.7342
+          },
+          {
+            "name": "Survival",
+            "count": 13,
+            "elapsed_ms_total": 227.169,
+            "elapsed_ms_max": 190.31470000000002
+          },
+          {
+            "name": "StepS3",
+            "count": 13,
+            "elapsed_ms_total": 40.0773,
+            "elapsed_ms_max": 21.000400000000003
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 12,
+            "elapsed_ms_total": 787.6675,
+            "elapsed_ms_max": 394.0437
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 12,
+            "elapsed_ms_total": 754.8954,
+            "elapsed_ms_max": 192.5569
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 12,
+            "elapsed_ms_total": 55.1755,
+            "elapsed_ms_max": 8.8785
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 12,
+            "elapsed_ms_total": 7.5567,
+            "elapsed_ms_max": 1.1317000000000002
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 12,
+            "elapsed_ms_total": 1.5628,
+            "elapsed_ms_max": 0.2467
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 12,
+            "elapsed_ms_total": 36.1336,
+            "elapsed_ms_max": 5.5008
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 12,
+            "elapsed_ms_total": 1.4539,
+            "elapsed_ms_max": 0.38120000000000004
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 12,
+            "elapsed_ms_total": 2.7766,
+            "elapsed_ms_max": 2.5460000000000003
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 12,
+            "elapsed_ms_total": 3.4706,
+            "elapsed_ms_max": 3.4568000000000003
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 12,
+            "elapsed_ms_total": 12.161800000000001,
+            "elapsed_ms_max": 4.5303
+          }
+        ],
+        "waiters_current": 26,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 38,
+        "handoff_frame_gaps_total": 11,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261526.113,
+      "elapsed_seconds": 928.118932903034,
+      "connected_sessions": 45,
+      "simulated_bodies": 45,
+      "frame_interval_ms_p99": 331.6664123535156,
+      "update_cpu_ms_p99": 62.77080154418945,
+      "s3": {
+        "valid": true,
+        "queue_current": 18,
+        "queue_max": 25,
+        "queue_rejected": 0,
+        "serialized_json_chars": 765250,
+        "serialized_json_utf8_bytes": 907877,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 12,
+            "elapsed_ms_total": 20231.7621,
+            "elapsed_ms_max": 2234.5862
+          },
+          {
+            "name": "RequestHold",
+            "count": 12,
+            "elapsed_ms_total": 717.8301,
+            "elapsed_ms_max": 186.2936
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 1,
+            "elapsed_ms_total": 1051.3937,
+            "elapsed_ms_max": 1051.3937
+          },
+          {
+            "name": "CalendarHold",
+            "count": 1,
+            "elapsed_ms_total": 178.4819,
+            "elapsed_ms_max": 178.4819
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 1,
+            "elapsed_ms_total": 18.4878,
+            "elapsed_ms_max": 18.4878
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 1,
+            "elapsed_ms_total": 159.9596,
+            "elapsed_ms_max": 159.9596
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 17,
+            "elapsed_ms_total": 1015.2919,
+            "elapsed_ms_max": 185.83780000000002
+          },
+          {
+            "name": "Spawns",
+            "count": 17,
+            "elapsed_ms_total": 271.3242,
+            "elapsed_ms_max": 158.9882
+          },
+          {
+            "name": "Inventory",
+            "count": 17,
+            "elapsed_ms_total": 204.663,
+            "elapsed_ms_max": 156.3152
+          },
+          {
+            "name": "Availability",
+            "count": 17,
+            "elapsed_ms_total": 344.4787,
+            "elapsed_ms_max": 78.60000000000001
+          },
+          {
+            "name": "SendSerialize",
+            "count": 57,
+            "elapsed_ms_total": 36.1693,
+            "elapsed_ms_max": 12.5385
+          },
+          {
+            "name": "SendDispatch",
+            "count": 57,
+            "elapsed_ms_total": 1.9837,
+            "elapsed_ms_max": 0.40700000000000003
+          },
+          {
+            "name": "Navigation",
+            "count": 1,
+            "elapsed_ms_total": 7.977600000000001,
+            "elapsed_ms_max": 7.977600000000001
+          },
+          {
+            "name": "PoseSave",
+            "count": 13,
+            "elapsed_ms_total": 846.7292,
+            "elapsed_ms_max": 128.6011
+          },
+          {
+            "name": "Survival",
+            "count": 14,
+            "elapsed_ms_total": 57.664300000000004,
+            "elapsed_ms_max": 27.3759
+          },
+          {
+            "name": "StepS3",
+            "count": 14,
+            "elapsed_ms_total": 13.8217,
+            "elapsed_ms_max": 8.4342
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 12,
+            "elapsed_ms_total": 706.2904000000001,
+            "elapsed_ms_max": 185.83790000000002
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 5,
+            "elapsed_ms_total": 309.0036,
+            "elapsed_ms_max": 181.5646
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 13,
+            "elapsed_ms_total": 645.818,
+            "elapsed_ms_max": 97.19720000000001
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 17,
+            "elapsed_ms_total": 74.97240000000001,
+            "elapsed_ms_max": 13.572700000000001
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 17,
+            "elapsed_ms_total": 9.4045,
+            "elapsed_ms_max": 1.5525
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 17,
+            "elapsed_ms_total": 6.1577,
+            "elapsed_ms_max": 3.2697000000000003
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 17,
+            "elapsed_ms_total": 70.2603,
+            "elapsed_ms_max": 16.7869
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 17,
+            "elapsed_ms_total": 1.6117000000000001,
+            "elapsed_ms_max": 0.20620000000000002
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 17,
+            "elapsed_ms_total": 0.20700000000000002,
+            "elapsed_ms_max": 0.0405
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 17,
+            "elapsed_ms_total": 0.0211,
+            "elapsed_ms_max": 0.0023
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 17,
+            "elapsed_ms_total": 27.4924,
+            "elapsed_ms_max": 5.2517000000000005
+          }
+        ],
+        "waiters_current": 19,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 6,
+        "handoff_frame_gaps_total": 12,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261528.124,
+      "elapsed_seconds": 930.130101321034,
+      "connected_sessions": 45,
+      "simulated_bodies": 45,
+      "frame_interval_ms_p99": 357.9507141113281,
+      "update_cpu_ms_p99": 76.10679626464844,
+      "s3": {
+        "valid": true,
+        "queue_current": 22,
+        "queue_max": 22,
+        "queue_rejected": 0,
+        "serialized_json_chars": 474220,
+        "serialized_json_utf8_bytes": 557704,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 10,
+            "elapsed_ms_total": 37321.1221,
+            "elapsed_ms_max": 4277.0378
+          },
+          {
+            "name": "RequestHold",
+            "count": 10,
+            "elapsed_ms_total": 470.4277,
+            "elapsed_ms_max": 83.1876
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 10,
+            "elapsed_ms_total": 462.61760000000004,
+            "elapsed_ms_max": 82.60470000000001
+          },
+          {
+            "name": "Spawns",
+            "count": 10,
+            "elapsed_ms_total": 103.2086,
+            "elapsed_ms_max": 27.311500000000002
+          },
+          {
+            "name": "Inventory",
+            "count": 10,
+            "elapsed_ms_total": 64.3651,
+            "elapsed_ms_max": 12.056000000000001
+          },
+          {
+            "name": "Availability",
+            "count": 10,
+            "elapsed_ms_total": 210.4727,
+            "elapsed_ms_max": 36.0201
+          },
+          {
+            "name": "SendSerialize",
+            "count": 100,
+            "elapsed_ms_total": 10.9869,
+            "elapsed_ms_max": 2.0811
+          },
+          {
+            "name": "SendDispatch",
+            "count": 100,
+            "elapsed_ms_total": 2.7590000000000003,
+            "elapsed_ms_max": 1.0144
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 73.79740000000001,
+            "elapsed_ms_max": 68.4765
+          },
+          {
+            "name": "PoseSave",
+            "count": 104,
+            "elapsed_ms_total": 9372.6391,
+            "elapsed_ms_max": 463.51210000000003
+          },
+          {
+            "name": "Survival",
+            "count": 10,
+            "elapsed_ms_total": 468.04330000000004,
+            "elapsed_ms_max": 329.70320000000004
+          },
+          {
+            "name": "StepS3",
+            "count": 10,
+            "elapsed_ms_total": 81.5922,
+            "elapsed_ms_max": 69.5274
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 10,
+            "elapsed_ms_total": 462.61870000000005,
+            "elapsed_ms_max": 82.6048
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 10,
+            "elapsed_ms_total": 2010.9239,
+            "elapsed_ms_max": 536.9049
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 10,
+            "elapsed_ms_total": 38.0341,
+            "elapsed_ms_max": 10.4536
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 10,
+            "elapsed_ms_total": 6.311,
+            "elapsed_ms_max": 1.6683000000000001
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 10,
+            "elapsed_ms_total": 0.8847,
+            "elapsed_ms_max": 0.11180000000000001
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 10,
+            "elapsed_ms_total": 26.1386,
+            "elapsed_ms_max": 5.9059
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 10,
+            "elapsed_ms_total": 0.9804,
+            "elapsed_ms_max": 0.16790000000000002
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 10,
+            "elapsed_ms_total": 0.21400000000000002,
+            "elapsed_ms_max": 0.08800000000000001
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 10,
+            "elapsed_ms_total": 0.0159,
+            "elapsed_ms_max": 0.006200000000000001
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 10,
+            "elapsed_ms_total": 9.6856,
+            "elapsed_ms_max": 1.9702000000000002
+          }
+        ],
+        "waiters_current": 23,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 14,
+        "handoff_frame_gaps_total": 10,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261530.318,
+      "elapsed_seconds": 932.323253197034,
+      "connected_sessions": 45,
+      "simulated_bodies": 45,
+      "frame_interval_ms_p99": 376.2488098144531,
+      "update_cpu_ms_p99": 76.10679626464844,
+      "s3": {
+        "valid": true,
+        "queue_current": 35,
+        "queue_max": 35,
+        "queue_rejected": 0,
+        "serialized_json_chars": 879309,
+        "serialized_json_utf8_bytes": 1039774,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 19,
+            "elapsed_ms_total": 59006.5892,
+            "elapsed_ms_max": 4288.5033
+          },
+          {
+            "name": "RequestHold",
+            "count": 19,
+            "elapsed_ms_total": 1090.3662000000002,
+            "elapsed_ms_max": 318.62710000000004
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 1,
+            "elapsed_ms_total": 4169.8435,
+            "elapsed_ms_max": 4169.8435
+          },
+          {
+            "name": "CalendarHold",
+            "count": 1,
+            "elapsed_ms_total": 148.2905,
+            "elapsed_ms_max": 148.2905
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 1,
+            "elapsed_ms_total": 30.136300000000002,
+            "elapsed_ms_max": 30.136300000000002
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 1,
+            "elapsed_ms_total": 118.1337,
+            "elapsed_ms_max": 118.1337
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 19,
+            "elapsed_ms_total": 1054.703,
+            "elapsed_ms_max": 315.3903
+          },
+          {
+            "name": "Spawns",
+            "count": 19,
+            "elapsed_ms_total": 213.7093,
+            "elapsed_ms_max": 39.2257
+          },
+          {
+            "name": "Inventory",
+            "count": 19,
+            "elapsed_ms_total": 111.4184,
+            "elapsed_ms_max": 16.4255
+          },
+          {
+            "name": "Availability",
+            "count": 19,
+            "elapsed_ms_total": 259.579,
+            "elapsed_ms_max": 27.837600000000002
+          },
+          {
+            "name": "SendSerialize",
+            "count": 109,
+            "elapsed_ms_total": 53.627700000000004,
+            "elapsed_ms_max": 17.7808
+          },
+          {
+            "name": "SendDispatch",
+            "count": 109,
+            "elapsed_ms_total": 7.0987,
+            "elapsed_ms_max": 3.5338000000000003
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 64.807,
+            "elapsed_ms_max": 33.3163
+          },
+          {
+            "name": "PoseSave",
+            "count": 29,
+            "elapsed_ms_total": 1712.507,
+            "elapsed_ms_max": 160.0329
+          },
+          {
+            "name": "Survival",
+            "count": 21,
+            "elapsed_ms_total": 76.6324,
+            "elapsed_ms_max": 42.063700000000004
+          },
+          {
+            "name": "StepS3",
+            "count": 21,
+            "elapsed_ms_total": 76.2369,
+            "elapsed_ms_max": 33.681200000000004
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 19,
+            "elapsed_ms_total": 1054.7044,
+            "elapsed_ms_max": 315.3904
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 20,
+            "elapsed_ms_total": 882.1011000000001,
+            "elapsed_ms_max": 117.67530000000001
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 19,
+            "elapsed_ms_total": 361.19530000000003,
+            "elapsed_ms_max": 286.48810000000003
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 19,
+            "elapsed_ms_total": 12.152000000000001,
+            "elapsed_ms_max": 3.0351000000000004
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 19,
+            "elapsed_ms_total": 4.8340000000000005,
+            "elapsed_ms_max": 2.3767
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 19,
+            "elapsed_ms_total": 65.9421,
+            "elapsed_ms_max": 7.521100000000001
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 19,
+            "elapsed_ms_total": 2.2334,
+            "elapsed_ms_max": 0.48450000000000004
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 19,
+            "elapsed_ms_total": 0.3027,
+            "elapsed_ms_max": 0.0864
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 19,
+            "elapsed_ms_total": 0.0386,
+            "elapsed_ms_max": 0.0122
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 19,
+            "elapsed_ms_total": 19.7983,
+            "elapsed_ms_max": 3.2609000000000004
+          }
+        ],
+        "waiters_current": 36,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 33,
+        "handoff_frame_gaps_total": 19,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261532.629,
+      "elapsed_seconds": 934.634797865034,
+      "connected_sessions": 45,
+      "simulated_bodies": 45,
+      "frame_interval_ms_p99": 390.96630859375,
+      "update_cpu_ms_p99": 76.10679626464844,
+      "s3": {
+        "valid": true,
+        "queue_current": 28,
+        "queue_max": 37,
+        "queue_rejected": 0,
+        "serialized_json_chars": 794053,
+        "serialized_json_utf8_bytes": 937219,
+        "lane_owner": "CalendarHold",
+        "lane_current_age_ms": 665.301,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 17,
+            "elapsed_ms_total": 50762.0003,
+            "elapsed_ms_max": 3267.7766
+          },
+          {
+            "name": "RequestHold",
+            "count": 17,
+            "elapsed_ms_total": 899.6725,
+            "elapsed_ms_max": 214.4456
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 1,
+            "elapsed_ms_total": 3235.0594,
+            "elapsed_ms_max": 3235.0594
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 1,
+            "elapsed_ms_total": 470.0543,
+            "elapsed_ms_max": 470.0543
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 17,
+            "elapsed_ms_total": 886.7217,
+            "elapsed_ms_max": 212.2698
+          },
+          {
+            "name": "Spawns",
+            "count": 17,
+            "elapsed_ms_total": 231.55720000000002,
+            "elapsed_ms_max": 85.70530000000001
+          },
+          {
+            "name": "Inventory",
+            "count": 17,
+            "elapsed_ms_total": 191.6474,
+            "elapsed_ms_max": 91.8448
+          },
+          {
+            "name": "Availability",
+            "count": 17,
+            "elapsed_ms_total": 312.7798,
+            "elapsed_ms_max": 83.9992
+          },
+          {
+            "name": "SendSerialize",
+            "count": 107,
+            "elapsed_ms_total": 11.0481,
+            "elapsed_ms_max": 1.3953
+          },
+          {
+            "name": "SendDispatch",
+            "count": 107,
+            "elapsed_ms_total": 5.3243,
+            "elapsed_ms_max": 3.2431
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 12.3114,
+            "elapsed_ms_max": 10.6981
+          },
+          {
+            "name": "PoseSave",
+            "count": 48,
+            "elapsed_ms_total": 12884.4954,
+            "elapsed_ms_max": 360.5287
+          },
+          {
+            "name": "Survival",
+            "count": 18,
+            "elapsed_ms_total": 79.6643,
+            "elapsed_ms_max": 39.1982
+          },
+          {
+            "name": "StepS3",
+            "count": 18,
+            "elapsed_ms_total": 34.6174,
+            "elapsed_ms_max": 18.0649
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 17,
+            "elapsed_ms_total": 886.7231,
+            "elapsed_ms_max": 212.27
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 18,
+            "elapsed_ms_total": 867.8886,
+            "elapsed_ms_max": 120.0493
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 17,
+            "elapsed_ms_total": 71.9538,
+            "elapsed_ms_max": 10.4183
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 17,
+            "elapsed_ms_total": 6.771800000000001,
+            "elapsed_ms_max": 0.8938
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 17,
+            "elapsed_ms_total": 2.1649000000000003,
+            "elapsed_ms_max": 0.7028
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 17,
+            "elapsed_ms_total": 34.289300000000004,
+            "elapsed_ms_max": 7.2376000000000005
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 17,
+            "elapsed_ms_total": 6.5593,
+            "elapsed_ms_max": 4.2251
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 17,
+            "elapsed_ms_total": 3.0619,
+            "elapsed_ms_max": 2.6738
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 17,
+            "elapsed_ms_total": 0.7692,
+            "elapsed_ms_max": 0.7485
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 17,
+            "elapsed_ms_total": 16.3739,
+            "elapsed_ms_max": 2.2746
+          }
+        ],
+        "waiters_current": 28,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 10,
+        "handoff_frame_gaps_total": 18,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": false
+      }
+    },
+    {
+      "unix_seconds": 1794261536.375,
+      "elapsed_seconds": 938.434222825034,
+      "connected_sessions": 45,
+      "simulated_bodies": 45,
+      "frame_interval_ms_p99": 468.7315979003906,
+      "update_cpu_ms_p99": 81.402099609375,
+      "s3": {
+        "valid": true,
+        "queue_current": 33,
+        "queue_max": 33,
+        "queue_rejected": 0,
+        "serialized_json_chars": 66014,
+        "serialized_json_utf8_bytes": 75341,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 1,
+            "elapsed_ms_total": 3751.4191,
+            "elapsed_ms_max": 3751.4191
+          },
+          {
+            "name": "RequestHold",
+            "count": 1,
+            "elapsed_ms_total": 2407.0296000000003,
+            "elapsed_ms_max": 2407.0296000000003
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 1,
+            "elapsed_ms_total": 797.5727,
+            "elapsed_ms_max": 797.5727
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 1,
+            "elapsed_ms_total": 327.4877,
+            "elapsed_ms_max": 327.4877
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 1,
+            "elapsed_ms_total": 2373.4590000000003,
+            "elapsed_ms_max": 2373.4590000000003
+          },
+          {
+            "name": "Spawns",
+            "count": 1,
+            "elapsed_ms_total": 89.72070000000001,
+            "elapsed_ms_max": 89.72070000000001
+          },
+          {
+            "name": "Inventory",
+            "count": 1,
+            "elapsed_ms_total": 11.135,
+            "elapsed_ms_max": 11.135
+          },
+          {
+            "name": "Availability",
+            "count": 1,
+            "elapsed_ms_total": 52.429100000000005,
+            "elapsed_ms_max": 52.429100000000005
+          },
+          {
+            "name": "SendSerialize",
+            "count": 46,
+            "elapsed_ms_total": 35.170700000000004,
+            "elapsed_ms_max": 33.2522
+          },
+          {
+            "name": "SendDispatch",
+            "count": 46,
+            "elapsed_ms_total": 1.2042000000000002,
+            "elapsed_ms_max": 0.2666
+          },
+          {
+            "name": "Navigation",
+            "count": 1,
+            "elapsed_ms_total": 6.854,
+            "elapsed_ms_max": 6.854
+          },
+          {
+            "name": "PoseSave",
+            "count": 30,
+            "elapsed_ms_total": 2697.2896,
+            "elapsed_ms_max": 163.8485
+          },
+          {
+            "name": "Survival",
+            "count": 2,
+            "elapsed_ms_total": 21.605900000000002,
+            "elapsed_ms_max": 21.5959
+          },
+          {
+            "name": "StepS3",
+            "count": 2,
+            "elapsed_ms_total": 9.715,
+            "elapsed_ms_max": 9.628
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 1,
+            "elapsed_ms_total": 2373.4591,
+            "elapsed_ms_max": 2373.4591
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 1,
+            "elapsed_ms_total": 0.005200000000000001,
+            "elapsed_ms_max": 0.005200000000000001
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 1,
+            "elapsed_ms_total": 2.7947,
+            "elapsed_ms_max": 2.7947
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 1,
+            "elapsed_ms_total": 2.3708,
+            "elapsed_ms_max": 2.3708
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 1,
+            "elapsed_ms_total": 0.08510000000000001,
+            "elapsed_ms_max": 0.08510000000000001
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 1,
+            "elapsed_ms_total": 2210.1416,
+            "elapsed_ms_max": 2210.1416
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 1,
+            "elapsed_ms_total": 3.202,
+            "elapsed_ms_max": 3.202
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 1,
+            "elapsed_ms_total": 0.4318,
+            "elapsed_ms_max": 0.4318
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 1,
+            "elapsed_ms_total": 0.0019,
+            "elapsed_ms_max": 0.0019
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 1,
+            "elapsed_ms_total": 0.9313,
+            "elapsed_ms_max": 0.9313
+          }
+        ],
+        "waiters_current": 34,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 7,
+        "handoff_frame_gaps_total": 0,
+        "handoff_frame_gap_max": 0,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261538.438,
+      "elapsed_seconds": 940.497132159034,
+      "connected_sessions": 45,
+      "simulated_bodies": 45,
+      "frame_interval_ms_p99": 529.10302734375,
+      "update_cpu_ms_p99": 124.9092025756836,
+      "s3": {
+        "valid": true,
+        "queue_current": 64,
+        "queue_max": 64,
+        "queue_rejected": 13,
+        "serialized_json_chars": 274036,
+        "serialized_json_utf8_bytes": 319670,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 5,
+            "elapsed_ms_total": 41531.3379,
+            "elapsed_ms_max": 8946.8423
+          },
+          {
+            "name": "RequestHold",
+            "count": 5,
+            "elapsed_ms_total": 485.7334,
+            "elapsed_ms_max": 190.4267
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 5,
+            "elapsed_ms_total": 475.28310000000005,
+            "elapsed_ms_max": 189.6843
+          },
+          {
+            "name": "Spawns",
+            "count": 5,
+            "elapsed_ms_total": 193.3077,
+            "elapsed_ms_max": 148.10920000000002
+          },
+          {
+            "name": "Inventory",
+            "count": 5,
+            "elapsed_ms_total": 24.4819,
+            "elapsed_ms_max": 14.3194
+          },
+          {
+            "name": "Availability",
+            "count": 5,
+            "elapsed_ms_total": 107.6538,
+            "elapsed_ms_max": 34.8162
+          },
+          {
+            "name": "SendSerialize",
+            "count": 108,
+            "elapsed_ms_total": 10.628300000000001,
+            "elapsed_ms_max": 3.0575
+          },
+          {
+            "name": "SendDispatch",
+            "count": 108,
+            "elapsed_ms_total": 1.8313000000000001,
+            "elapsed_ms_max": 0.27390000000000003
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 13.974300000000001,
+            "elapsed_ms_max": 10.7933
+          },
+          {
+            "name": "PoseSave",
+            "count": 84,
+            "elapsed_ms_total": 16298.032700000002,
+            "elapsed_ms_max": 482.3605
+          },
+          {
+            "name": "Survival",
+            "count": 5,
+            "elapsed_ms_total": 375.44280000000003,
+            "elapsed_ms_max": 317.3099
+          },
+          {
+            "name": "StepS3",
+            "count": 5,
+            "elapsed_ms_total": 17.3744,
+            "elapsed_ms_max": 11.7169
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 5,
+            "elapsed_ms_total": 475.28360000000004,
+            "elapsed_ms_max": 189.6845
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 5,
+            "elapsed_ms_total": 2502.6705,
+            "elapsed_ms_max": 1294.1955
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 5,
+            "elapsed_ms_total": 30.5931,
+            "elapsed_ms_max": 10.207500000000001
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 5,
+            "elapsed_ms_total": 17.712500000000002,
+            "elapsed_ms_max": 15.902000000000001
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 5,
+            "elapsed_ms_total": 3.4567,
+            "elapsed_ms_max": 1.7873
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 5,
+            "elapsed_ms_total": 22.4572,
+            "elapsed_ms_max": 7.8341
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 5,
+            "elapsed_ms_total": 1.0366,
+            "elapsed_ms_max": 0.38430000000000003
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 5,
+            "elapsed_ms_total": 0.13820000000000002,
+            "elapsed_ms_max": 0.0767
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 5,
+            "elapsed_ms_total": 0.0099,
+            "elapsed_ms_max": 0.0053
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 5,
+            "elapsed_ms_total": 9.8435,
+            "elapsed_ms_max": 4.5787
+          }
+        ],
+        "waiters_current": 65,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 36,
+        "handoff_frame_gaps_total": 5,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261540.683,
+      "elapsed_seconds": 942.742174868034,
+      "connected_sessions": 49,
+      "simulated_bodies": 49,
+      "frame_interval_ms_p99": 529.10302734375,
+      "update_cpu_ms_p99": 124.9092025756836,
+      "s3": {
+        "valid": true,
+        "queue_current": 64,
+        "queue_max": 64,
+        "queue_rejected": 43,
+        "serialized_json_chars": 605583,
+        "serialized_json_utf8_bytes": 715823,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 9,
+            "elapsed_ms_total": 88930.1878,
+            "elapsed_ms_max": 10350.4369
+          },
+          {
+            "name": "RequestHold",
+            "count": 9,
+            "elapsed_ms_total": 683.4086,
+            "elapsed_ms_max": 247.42350000000002
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 13,
+            "elapsed_ms_total": 842.4861000000001,
+            "elapsed_ms_max": 246.4986
+          },
+          {
+            "name": "Spawns",
+            "count": 13,
+            "elapsed_ms_total": 268.6263,
+            "elapsed_ms_max": 120.50630000000001
+          },
+          {
+            "name": "Inventory",
+            "count": 13,
+            "elapsed_ms_total": 118.6434,
+            "elapsed_ms_max": 32.822
+          },
+          {
+            "name": "Availability",
+            "count": 13,
+            "elapsed_ms_total": 237.9453,
+            "elapsed_ms_max": 49.5114
+          },
+          {
+            "name": "SendSerialize",
+            "count": 105,
+            "elapsed_ms_total": 21.628700000000002,
+            "elapsed_ms_max": 5.0271
+          },
+          {
+            "name": "SendDispatch",
+            "count": 105,
+            "elapsed_ms_total": 3.2343,
+            "elapsed_ms_max": 0.7586
+          },
+          {
+            "name": "Navigation",
+            "count": 1,
+            "elapsed_ms_total": 3.7438000000000002,
+            "elapsed_ms_max": 3.7438000000000002
+          },
+          {
+            "name": "PoseSave",
+            "count": 50,
+            "elapsed_ms_total": 5756.9995,
+            "elapsed_ms_max": 269.5332
+          },
+          {
+            "name": "Survival",
+            "count": 9,
+            "elapsed_ms_total": 77.98570000000001,
+            "elapsed_ms_max": 41.3343
+          },
+          {
+            "name": "StepS3",
+            "count": 9,
+            "elapsed_ms_total": 7.4272,
+            "elapsed_ms_max": 3.9132000000000002
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 9,
+            "elapsed_ms_total": 668.3539000000001,
+            "elapsed_ms_max": 246.49880000000002
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 4,
+            "elapsed_ms_total": 174.1335,
+            "elapsed_ms_max": 70.3536
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 9,
+            "elapsed_ms_total": 1839.093,
+            "elapsed_ms_max": 463.9076
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 13,
+            "elapsed_ms_total": 90.4533,
+            "elapsed_ms_max": 40.6119
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 13,
+            "elapsed_ms_total": 9.868500000000001,
+            "elapsed_ms_max": 3.6542000000000003
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 13,
+            "elapsed_ms_total": 4.9579,
+            "elapsed_ms_max": 3.1055
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 13,
+            "elapsed_ms_total": 84.35040000000001,
+            "elapsed_ms_max": 32.1788
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 13,
+            "elapsed_ms_total": 4.5689,
+            "elapsed_ms_max": 2.777
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 13,
+            "elapsed_ms_total": 0.7961,
+            "elapsed_ms_max": 0.2958
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 13,
+            "elapsed_ms_total": 0.049,
+            "elapsed_ms_max": 0.0356
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 13,
+            "elapsed_ms_total": 18.6126,
+            "elapsed_ms_max": 4.9261
+          }
+        ],
+        "waiters_current": 65,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 9,
+        "handoff_frame_gaps_total": 9,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261542.889,
+      "elapsed_seconds": 944.948043536034,
+      "connected_sessions": 50,
+      "simulated_bodies": 50,
+      "frame_interval_ms_p99": 529.10302734375,
+      "update_cpu_ms_p99": 128.84930419921875,
+      "s3": {
+        "valid": true,
+        "queue_current": 64,
+        "queue_max": 64,
+        "queue_rejected": 27,
+        "serialized_json_chars": 592239,
+        "serialized_json_utf8_bytes": 697803,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 11,
+            "elapsed_ms_total": 116638.44170000001,
+            "elapsed_ms_max": 11114.331
+          },
+          {
+            "name": "RequestHold",
+            "count": 11,
+            "elapsed_ms_total": 468.55670000000003,
+            "elapsed_ms_max": 55.091
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 12,
+            "elapsed_ms_total": 634.3778,
+            "elapsed_ms_max": 176.9447
+          },
+          {
+            "name": "Spawns",
+            "count": 12,
+            "elapsed_ms_total": 117.9045,
+            "elapsed_ms_max": 21.0698
+          },
+          {
+            "name": "Inventory",
+            "count": 12,
+            "elapsed_ms_total": 205.9111,
+            "elapsed_ms_max": 142.4299
+          },
+          {
+            "name": "Availability",
+            "count": 12,
+            "elapsed_ms_total": 175.60940000000002,
+            "elapsed_ms_max": 27.375
+          },
+          {
+            "name": "SendSerialize",
+            "count": 138,
+            "elapsed_ms_total": 12.0754,
+            "elapsed_ms_max": 2.5267
+          },
+          {
+            "name": "SendDispatch",
+            "count": 138,
+            "elapsed_ms_total": 2.5244,
+            "elapsed_ms_max": 0.5829
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 11.5363,
+            "elapsed_ms_max": 9.526
+          },
+          {
+            "name": "PoseSave",
+            "count": 62,
+            "elapsed_ms_total": 15517.5015,
+            "elapsed_ms_max": 378.96790000000004
+          },
+          {
+            "name": "Survival",
+            "count": 11,
+            "elapsed_ms_total": 92.8335,
+            "elapsed_ms_max": 37.371900000000004
+          },
+          {
+            "name": "StepS3",
+            "count": 11,
+            "elapsed_ms_total": 15.924900000000001,
+            "elapsed_ms_max": 9.734300000000001
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 11,
+            "elapsed_ms_total": 457.4388,
+            "elapsed_ms_max": 54.2396
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 1,
+            "elapsed_ms_total": 176.94480000000001,
+            "elapsed_ms_max": 176.94480000000001
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 11,
+            "elapsed_ms_total": 1157.611,
+            "elapsed_ms_max": 313.43870000000004
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 12,
+            "elapsed_ms_total": 50.905300000000004,
+            "elapsed_ms_max": 12.488000000000001
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 12,
+            "elapsed_ms_total": 8.6569,
+            "elapsed_ms_max": 4.6319
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 12,
+            "elapsed_ms_total": 1.6419000000000001,
+            "elapsed_ms_max": 0.33030000000000004
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 12,
+            "elapsed_ms_total": 41.4471,
+            "elapsed_ms_max": 9.8253
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 12,
+            "elapsed_ms_total": 1.0528,
+            "elapsed_ms_max": 0.17650000000000002
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 12,
+            "elapsed_ms_total": 0.1421,
+            "elapsed_ms_max": 0.0212
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 12,
+            "elapsed_ms_total": 0.014700000000000001,
+            "elapsed_ms_max": 0.002
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 12,
+            "elapsed_ms_total": 16.7884,
+            "elapsed_ms_max": 7.5232
+          }
+        ],
+        "waiters_current": 65,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 11,
+        "handoff_frame_gaps_total": 11,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261544.954,
+      "elapsed_seconds": 947.0129273290339,
+      "connected_sessions": 50,
+      "simulated_bodies": 50,
+      "frame_interval_ms_p99": 622.455810546875,
+      "update_cpu_ms_p99": 172.70950317382812,
+      "s3": {
+        "valid": true,
+        "queue_current": 64,
+        "queue_max": 64,
+        "queue_rejected": 16,
+        "serialized_json_chars": 356085,
+        "serialized_json_utf8_bytes": 416512,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 7,
+            "elapsed_ms_total": 64881.251800000005,
+            "elapsed_ms_max": 11375.0558
+          },
+          {
+            "name": "RequestHold",
+            "count": 7,
+            "elapsed_ms_total": 645.971,
+            "elapsed_ms_max": 205.48350000000002
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 7,
+            "elapsed_ms_total": 638.4038,
+            "elapsed_ms_max": 204.6003
+          },
+          {
+            "name": "Spawns",
+            "count": 7,
+            "elapsed_ms_total": 95.5497,
+            "elapsed_ms_max": 37.751400000000004
+          },
+          {
+            "name": "Inventory",
+            "count": 7,
+            "elapsed_ms_total": 38.3372,
+            "elapsed_ms_max": 10.7498
+          },
+          {
+            "name": "Availability",
+            "count": 7,
+            "elapsed_ms_total": 415.805,
+            "elapsed_ms_max": 171.651
+          },
+          {
+            "name": "SendSerialize",
+            "count": 123,
+            "elapsed_ms_total": 13.8377,
+            "elapsed_ms_max": 2.9914
+          },
+          {
+            "name": "SendDispatch",
+            "count": 123,
+            "elapsed_ms_total": 2.5602,
+            "elapsed_ms_max": 0.4752
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 53.1197,
+            "elapsed_ms_max": 30.896
+          },
+          {
+            "name": "PoseSave",
+            "count": 121,
+            "elapsed_ms_total": 38003.075300000004,
+            "elapsed_ms_max": 1461.5511000000001
+          },
+          {
+            "name": "Survival",
+            "count": 7,
+            "elapsed_ms_total": 531.4836,
+            "elapsed_ms_max": 462.134
+          },
+          {
+            "name": "StepS3",
+            "count": 7,
+            "elapsed_ms_total": 56.752900000000004,
+            "elapsed_ms_max": 31.085900000000002
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 7,
+            "elapsed_ms_total": 638.4042000000001,
+            "elapsed_ms_max": 204.6004
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 7,
+            "elapsed_ms_total": 1903.8442,
+            "elapsed_ms_max": 713.3475000000001
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 7,
+            "elapsed_ms_total": 29.4232,
+            "elapsed_ms_max": 8.6278
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 7,
+            "elapsed_ms_total": 23.7433,
+            "elapsed_ms_max": 17.1296
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 7,
+            "elapsed_ms_total": 1.5542,
+            "elapsed_ms_max": 0.6184000000000001
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 7,
+            "elapsed_ms_total": 21.4083,
+            "elapsed_ms_max": 6.069
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 7,
+            "elapsed_ms_total": 0.8951,
+            "elapsed_ms_max": 0.2595
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 7,
+            "elapsed_ms_total": 0.4339,
+            "elapsed_ms_max": 0.27690000000000003
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 7,
+            "elapsed_ms_total": 0.037000000000000005,
+            "elapsed_ms_max": 0.029900000000000003
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 7,
+            "elapsed_ms_total": 8.9764,
+            "elapsed_ms_max": 2.7817000000000003
+          }
+        ],
+        "waiters_current": 65,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 7,
+        "handoff_frame_gaps_total": 7,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261547.08,
+      "elapsed_seconds": 949.139022038034,
+      "connected_sessions": 50,
+      "simulated_bodies": 50,
+      "frame_interval_ms_p99": 622.455810546875,
+      "update_cpu_ms_p99": 172.70950317382812,
+      "s3": {
+        "valid": true,
+        "queue_current": 64,
+        "queue_max": 64,
+        "queue_rejected": 15,
+        "serialized_json_chars": 528795,
+        "serialized_json_utf8_bytes": 621893,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 11,
+            "elapsed_ms_total": 106539.8656,
+            "elapsed_ms_max": 10476.5915
+          },
+          {
+            "name": "RequestHold",
+            "count": 11,
+            "elapsed_ms_total": 709.8673,
+            "elapsed_ms_max": 178.28490000000002
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 1,
+            "elapsed_ms_total": 9005.0372,
+            "elapsed_ms_max": 9005.0372
+          },
+          {
+            "name": "CalendarHold",
+            "count": 1,
+            "elapsed_ms_total": 302.6471,
+            "elapsed_ms_max": 302.6471
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 1,
+            "elapsed_ms_total": 33.3081,
+            "elapsed_ms_max": 33.3081
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 1,
+            "elapsed_ms_total": 269.247,
+            "elapsed_ms_max": 269.247
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 11,
+            "elapsed_ms_total": 691.7516,
+            "elapsed_ms_max": 172.7336
+          },
+          {
+            "name": "Spawns",
+            "count": 11,
+            "elapsed_ms_total": 159.9695,
+            "elapsed_ms_max": 26.8568
+          },
+          {
+            "name": "Inventory",
+            "count": 11,
+            "elapsed_ms_total": 74.4278,
+            "elapsed_ms_max": 15.0477
+          },
+          {
+            "name": "Availability",
+            "count": 11,
+            "elapsed_ms_total": 299.2409,
+            "elapsed_ms_max": 141.3161
+          },
+          {
+            "name": "SendSerialize",
+            "count": 126,
+            "elapsed_ms_total": 22.5734,
+            "elapsed_ms_max": 6.838100000000001
+          },
+          {
+            "name": "SendDispatch",
+            "count": 126,
+            "elapsed_ms_total": 2.5673,
+            "elapsed_ms_max": 0.41500000000000004
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 39.1454,
+            "elapsed_ms_max": 33.2404
+          },
+          {
+            "name": "PoseSave",
+            "count": 54,
+            "elapsed_ms_total": 9688.308200000001,
+            "elapsed_ms_max": 259.7266
+          },
+          {
+            "name": "Survival",
+            "count": 13,
+            "elapsed_ms_total": 93.6204,
+            "elapsed_ms_max": 31.7889
+          },
+          {
+            "name": "StepS3",
+            "count": 13,
+            "elapsed_ms_total": 46.6253,
+            "elapsed_ms_max": 33.7511
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 11,
+            "elapsed_ms_total": 691.7528,
+            "elapsed_ms_max": 172.7337
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 12,
+            "elapsed_ms_total": 1158.1046000000001,
+            "elapsed_ms_max": 245.7829
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 11,
+            "elapsed_ms_total": 79.3904,
+            "elapsed_ms_max": 25.7147
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 11,
+            "elapsed_ms_total": 18.9645,
+            "elapsed_ms_max": 10.9627
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 11,
+            "elapsed_ms_total": 1.0521,
+            "elapsed_ms_max": 0.1752
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 11,
+            "elapsed_ms_total": 33.857800000000005,
+            "elapsed_ms_max": 6.2004
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 11,
+            "elapsed_ms_total": 8.9275,
+            "elapsed_ms_max": 3.1452
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 11,
+            "elapsed_ms_total": 0.6138,
+            "elapsed_ms_max": 0.3724
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 11,
+            "elapsed_ms_total": 2.6338,
+            "elapsed_ms_max": 2.6193
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 11,
+            "elapsed_ms_total": 9.6027,
+            "elapsed_ms_max": 1.9103
+          }
+        ],
+        "waiters_current": 65,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 12,
+        "handoff_frame_gaps_total": 11,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261549.209,
+      "elapsed_seconds": 951.2680513730339,
+      "connected_sessions": 50,
+      "simulated_bodies": 50,
+      "frame_interval_ms_p99": 622.455810546875,
+      "update_cpu_ms_p99": 172.70950317382812,
+      "s3": {
+        "valid": true,
+        "queue_current": 57,
+        "queue_max": 64,
+        "queue_rejected": 2,
+        "serialized_json_chars": 533869,
+        "serialized_json_utf8_bytes": 628018,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 11,
+            "elapsed_ms_total": 122530.2703,
+            "elapsed_ms_max": 11805.3711
+          },
+          {
+            "name": "RequestHold",
+            "count": 11,
+            "elapsed_ms_total": 1084.3146000000002,
+            "elapsed_ms_max": 311.5984
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 11,
+            "elapsed_ms_total": 1073.1223,
+            "elapsed_ms_max": 310.75210000000004
+          },
+          {
+            "name": "Spawns",
+            "count": 11,
+            "elapsed_ms_total": 69.38940000000001,
+            "elapsed_ms_max": 11.9632
+          },
+          {
+            "name": "Inventory",
+            "count": 11,
+            "elapsed_ms_total": 235.3616,
+            "elapsed_ms_max": 174.97990000000001
+          },
+          {
+            "name": "Availability",
+            "count": 11,
+            "elapsed_ms_total": 505.10200000000003,
+            "elapsed_ms_max": 266.0048
+          },
+          {
+            "name": "SendSerialize",
+            "count": 113,
+            "elapsed_ms_total": 15.4654,
+            "elapsed_ms_max": 3.1116
+          },
+          {
+            "name": "SendDispatch",
+            "count": 113,
+            "elapsed_ms_total": 2.5684,
+            "elapsed_ms_max": 0.8565
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 24.6887,
+            "elapsed_ms_max": 14.175
+          },
+          {
+            "name": "PoseSave",
+            "count": 85,
+            "elapsed_ms_total": 7714.8917,
+            "elapsed_ms_max": 290.5405
+          },
+          {
+            "name": "Survival",
+            "count": 11,
+            "elapsed_ms_total": 117.6931,
+            "elapsed_ms_max": 59.755900000000004
+          },
+          {
+            "name": "StepS3",
+            "count": 11,
+            "elapsed_ms_total": 27.8548,
+            "elapsed_ms_max": 14.377600000000001
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 11,
+            "elapsed_ms_total": 1073.1235000000001,
+            "elapsed_ms_max": 310.7523
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 11,
+            "elapsed_ms_total": 1053.4682,
+            "elapsed_ms_max": 161.05800000000002
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 11,
+            "elapsed_ms_total": 37.1032,
+            "elapsed_ms_max": 5.9656
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 11,
+            "elapsed_ms_total": 87.12,
+            "elapsed_ms_max": 79.0479
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 11,
+            "elapsed_ms_total": 1.4694,
+            "elapsed_ms_max": 0.3206
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 11,
+            "elapsed_ms_total": 53.744400000000006,
+            "elapsed_ms_max": 20.325400000000002
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 11,
+            "elapsed_ms_total": 1.0733000000000001,
+            "elapsed_ms_max": 0.22560000000000002
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 11,
+            "elapsed_ms_total": 0.1759,
+            "elapsed_ms_max": 0.042300000000000004
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 11,
+            "elapsed_ms_total": 0.0129,
+            "elapsed_ms_max": 0.0021000000000000003
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 11,
+            "elapsed_ms_total": 77.7767,
+            "elapsed_ms_max": 48.1841
+          }
+        ],
+        "waiters_current": 58,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 4,
+        "handoff_frame_gaps_total": 11,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261551.267,
+      "elapsed_seconds": 953.325707957034,
+      "connected_sessions": 50,
+      "simulated_bodies": 50,
+      "frame_interval_ms_p99": 622.455810546875,
+      "update_cpu_ms_p99": 172.70950317382812,
+      "s3": {
+        "valid": true,
+        "queue_current": 58,
+        "queue_max": 59,
+        "queue_rejected": 0,
+        "serialized_json_chars": 836803,
+        "serialized_json_utf8_bytes": 991952,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 19,
+            "elapsed_ms_total": 232291.4095,
+            "elapsed_ms_max": 12747.617100000001
+          },
+          {
+            "name": "RequestHold",
+            "count": 19,
+            "elapsed_ms_total": 960.8477,
+            "elapsed_ms_max": 116.8708
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 19,
+            "elapsed_ms_total": 942.7620000000001,
+            "elapsed_ms_max": 116.3332
+          },
+          {
+            "name": "Spawns",
+            "count": 19,
+            "elapsed_ms_total": 222.2577,
+            "elapsed_ms_max": 48.1621
+          },
+          {
+            "name": "Inventory",
+            "count": 19,
+            "elapsed_ms_total": 124.26320000000001,
+            "elapsed_ms_max": 15.302000000000001
+          },
+          {
+            "name": "Availability",
+            "count": 19,
+            "elapsed_ms_total": 392.71090000000004,
+            "elapsed_ms_max": 94.4435
+          },
+          {
+            "name": "SendSerialize",
+            "count": 69,
+            "elapsed_ms_total": 16.214100000000002,
+            "elapsed_ms_max": 4.4027
+          },
+          {
+            "name": "SendDispatch",
+            "count": 69,
+            "elapsed_ms_total": 2.0208,
+            "elapsed_ms_max": 0.2041
+          },
+          {
+            "name": "Navigation",
+            "count": 1,
+            "elapsed_ms_total": 6.2313,
+            "elapsed_ms_max": 6.2313
+          },
+          {
+            "name": "PoseSave",
+            "count": 61,
+            "elapsed_ms_total": 5482.2639,
+            "elapsed_ms_max": 201.81490000000002
+          },
+          {
+            "name": "Survival",
+            "count": 19,
+            "elapsed_ms_total": 75.16680000000001,
+            "elapsed_ms_max": 36.8781
+          },
+          {
+            "name": "StepS3",
+            "count": 19,
+            "elapsed_ms_total": 19.241300000000003,
+            "elapsed_ms_max": 6.383900000000001
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 19,
+            "elapsed_ms_total": 942.7634,
+            "elapsed_ms_max": 116.33330000000001
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 19,
+            "elapsed_ms_total": 1134.613,
+            "elapsed_ms_max": 131.1634
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 19,
+            "elapsed_ms_total": 73.56320000000001,
+            "elapsed_ms_max": 7.4957
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 19,
+            "elapsed_ms_total": 10.4913,
+            "elapsed_ms_max": 1.4151
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 19,
+            "elapsed_ms_total": 12.9235,
+            "elapsed_ms_max": 9.7309
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 19,
+            "elapsed_ms_total": 78.53790000000001,
+            "elapsed_ms_max": 12.1867
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 19,
+            "elapsed_ms_total": 2.1485000000000003,
+            "elapsed_ms_max": 0.3579
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 19,
+            "elapsed_ms_total": 0.25570000000000004,
+            "elapsed_ms_max": 0.0427
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 19,
+            "elapsed_ms_total": 0.041600000000000005,
+            "elapsed_ms_max": 0.019
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 19,
+            "elapsed_ms_total": 21.6952,
+            "elapsed_ms_max": 6.733700000000001
+          }
+        ],
+        "waiters_current": 59,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 20,
+        "handoff_frame_gaps_total": 19,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261553.643,
+      "elapsed_seconds": 955.702025458034,
+      "connected_sessions": 50,
+      "simulated_bodies": 50,
+      "frame_interval_ms_p99": 622.455810546875,
+      "update_cpu_ms_p99": 172.82009887695312,
+      "s3": {
+        "valid": true,
+        "queue_current": 53,
+        "queue_max": 59,
+        "queue_rejected": 0,
+        "serialized_json_chars": 772343,
+        "serialized_json_utf8_bytes": 908442,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 16,
+            "elapsed_ms_total": 175921.2794,
+            "elapsed_ms_max": 11725.6232
+          },
+          {
+            "name": "RequestHold",
+            "count": 16,
+            "elapsed_ms_total": 1073.9629,
+            "elapsed_ms_max": 298.56120000000004
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 16,
+            "elapsed_ms_total": 1059.0518,
+            "elapsed_ms_max": 297.3081
+          },
+          {
+            "name": "Spawns",
+            "count": 16,
+            "elapsed_ms_total": 218.74,
+            "elapsed_ms_max": 40.9215
+          },
+          {
+            "name": "Inventory",
+            "count": 16,
+            "elapsed_ms_total": 81.3916,
+            "elapsed_ms_max": 15.533100000000001
+          },
+          {
+            "name": "Availability",
+            "count": 16,
+            "elapsed_ms_total": 303.9195,
+            "elapsed_ms_max": 49.4677
+          },
+          {
+            "name": "SendSerialize",
+            "count": 166,
+            "elapsed_ms_total": 18.735300000000002,
+            "elapsed_ms_max": 2.7719
+          },
+          {
+            "name": "SendDispatch",
+            "count": 166,
+            "elapsed_ms_total": 3.1818,
+            "elapsed_ms_max": 0.2738
+          },
+          {
+            "name": "Navigation",
+            "count": 3,
+            "elapsed_ms_total": 31.259300000000003,
+            "elapsed_ms_max": 14.8549
+          },
+          {
+            "name": "PoseSave",
+            "count": 54,
+            "elapsed_ms_total": 8721.1332,
+            "elapsed_ms_max": 243.77960000000002
+          },
+          {
+            "name": "Survival",
+            "count": 16,
+            "elapsed_ms_total": 132.5659,
+            "elapsed_ms_max": 97.6375
+          },
+          {
+            "name": "StepS3",
+            "count": 16,
+            "elapsed_ms_total": 68.7716,
+            "elapsed_ms_max": 28.346500000000002
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 16,
+            "elapsed_ms_total": 1059.0531,
+            "elapsed_ms_max": 297.3082
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 16,
+            "elapsed_ms_total": 1088.9717,
+            "elapsed_ms_max": 157.17780000000002
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 16,
+            "elapsed_ms_total": 72.71860000000001,
+            "elapsed_ms_max": 14.4482
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 16,
+            "elapsed_ms_total": 7.3276,
+            "elapsed_ms_max": 0.9436
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 16,
+            "elapsed_ms_total": 5.867,
+            "elapsed_ms_max": 4.0379000000000005
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 16,
+            "elapsed_ms_total": 342.62440000000004,
+            "elapsed_ms_max": 230.4186
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 16,
+            "elapsed_ms_total": 2.7835,
+            "elapsed_ms_max": 0.8529
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 16,
+            "elapsed_ms_total": 0.3507,
+            "elapsed_ms_max": 0.1277
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 16,
+            "elapsed_ms_total": 0.0206,
+            "elapsed_ms_max": 0.0027
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 16,
+            "elapsed_ms_total": 20.1075,
+            "elapsed_ms_max": 4.625100000000001
+          }
+        ],
+        "waiters_current": 54,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 11,
+        "handoff_frame_gaps_total": 16,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261555.644,
+      "elapsed_seconds": 957.702290376034,
+      "connected_sessions": 50,
+      "simulated_bodies": 50,
+      "frame_interval_ms_p99": 622.455810546875,
+      "update_cpu_ms_p99": 244.41050720214844,
+      "s3": {
+        "valid": true,
+        "queue_current": 56,
+        "queue_max": 56,
+        "queue_rejected": 0,
+        "serialized_json_chars": 484627,
+        "serialized_json_utf8_bytes": 571889,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 10,
+            "elapsed_ms_total": 95050.1585,
+            "elapsed_ms_max": 10517.748000000001
+          },
+          {
+            "name": "RequestHold",
+            "count": 10,
+            "elapsed_ms_total": 571.0783,
+            "elapsed_ms_max": 200.0654
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 1,
+            "elapsed_ms_total": 8593.2232,
+            "elapsed_ms_max": 8593.2232
+          },
+          {
+            "name": "CalendarHold",
+            "count": 1,
+            "elapsed_ms_total": 301.5054,
+            "elapsed_ms_max": 301.5054
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 1,
+            "elapsed_ms_total": 15.9763,
+            "elapsed_ms_max": 15.9763
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 1,
+            "elapsed_ms_total": 285.5036,
+            "elapsed_ms_max": 285.5036
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 10,
+            "elapsed_ms_total": 559.4954,
+            "elapsed_ms_max": 199.4987
+          },
+          {
+            "name": "Spawns",
+            "count": 10,
+            "elapsed_ms_total": 124.6529,
+            "elapsed_ms_max": 25.8303
+          },
+          {
+            "name": "Inventory",
+            "count": 10,
+            "elapsed_ms_total": 28.221400000000003,
+            "elapsed_ms_max": 7.1888000000000005
+          },
+          {
+            "name": "Availability",
+            "count": 10,
+            "elapsed_ms_total": 149.2944,
+            "elapsed_ms_max": 26.3017
+          },
+          {
+            "name": "SendSerialize",
+            "count": 60,
+            "elapsed_ms_total": 10.9944,
+            "elapsed_ms_max": 3.5015
+          },
+          {
+            "name": "SendDispatch",
+            "count": 60,
+            "elapsed_ms_total": 0.7844,
+            "elapsed_ms_max": 0.12710000000000002
+          },
+          {
+            "name": "Navigation",
+            "count": 1,
+            "elapsed_ms_total": 3.196,
+            "elapsed_ms_max": 3.196
+          },
+          {
+            "name": "PoseSave",
+            "count": 60,
+            "elapsed_ms_total": 8825.2785,
+            "elapsed_ms_max": 257.28630000000004
+          },
+          {
+            "name": "Survival",
+            "count": 12,
+            "elapsed_ms_total": 133.0512,
+            "elapsed_ms_max": 99.81060000000001
+          },
+          {
+            "name": "StepS3",
+            "count": 12,
+            "elapsed_ms_total": 10.2226,
+            "elapsed_ms_max": 3.362
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 10,
+            "elapsed_ms_total": 559.4964,
+            "elapsed_ms_max": 199.49880000000002
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 11,
+            "elapsed_ms_total": 1056.0814,
+            "elapsed_ms_max": 352.272
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 10,
+            "elapsed_ms_total": 46.1287,
+            "elapsed_ms_max": 13.2979
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 10,
+            "elapsed_ms_total": 10.57,
+            "elapsed_ms_max": 5.760800000000001
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 10,
+            "elapsed_ms_total": 2.9595000000000002,
+            "elapsed_ms_max": 0.9131
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 10,
+            "elapsed_ms_total": 183.3051,
+            "elapsed_ms_max": 152.18550000000002
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 10,
+            "elapsed_ms_total": 1.2442,
+            "elapsed_ms_max": 0.28250000000000003
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 10,
+            "elapsed_ms_total": 0.7005,
+            "elapsed_ms_max": 0.4878
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 10,
+            "elapsed_ms_total": 0.28400000000000003,
+            "elapsed_ms_max": 0.2591
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 10,
+            "elapsed_ms_total": 10.4692,
+            "elapsed_ms_max": 4.1318
+          }
+        ],
+        "waiters_current": 57,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 14,
+        "handoff_frame_gaps_total": 10,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261558.542,
+      "elapsed_seconds": 960.600442127034,
+      "connected_sessions": 50,
+      "simulated_bodies": 50,
+      "frame_interval_ms_p99": 695.305908203125,
+      "update_cpu_ms_p99": 257.81890869140625,
+      "s3": {
+        "valid": true,
+        "queue_current": 62,
+        "queue_max": 64,
+        "queue_rejected": 0,
+        "serialized_json_chars": 522139,
+        "serialized_json_utf8_bytes": 614231,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 11,
+            "elapsed_ms_total": 103625.3683,
+            "elapsed_ms_max": 9667.7877
+          },
+          {
+            "name": "RequestHold",
+            "count": 11,
+            "elapsed_ms_total": 677.0161,
+            "elapsed_ms_max": 190.8047
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 11,
+            "elapsed_ms_total": 658.8649,
+            "elapsed_ms_max": 188.09140000000002
+          },
+          {
+            "name": "Spawns",
+            "count": 11,
+            "elapsed_ms_total": 270.7705,
+            "elapsed_ms_max": 137.9547
+          },
+          {
+            "name": "Inventory",
+            "count": 11,
+            "elapsed_ms_total": 42.6559,
+            "elapsed_ms_max": 7.338900000000001
+          },
+          {
+            "name": "Availability",
+            "count": 11,
+            "elapsed_ms_total": 187.4092,
+            "elapsed_ms_max": 29.1841
+          },
+          {
+            "name": "SendSerialize",
+            "count": 111,
+            "elapsed_ms_total": 19.9421,
+            "elapsed_ms_max": 7.1141000000000005
+          },
+          {
+            "name": "SendDispatch",
+            "count": 111,
+            "elapsed_ms_total": 2.1032,
+            "elapsed_ms_max": 0.5277000000000001
+          },
+          {
+            "name": "Navigation",
+            "count": 2,
+            "elapsed_ms_total": 13.414200000000001,
+            "elapsed_ms_max": 7.9378
+          },
+          {
+            "name": "PoseSave",
+            "count": 50,
+            "elapsed_ms_total": 5099.369900000001,
+            "elapsed_ms_max": 458.1856
+          },
+          {
+            "name": "Survival",
+            "count": 11,
+            "elapsed_ms_total": 38.0139,
+            "elapsed_ms_max": 13.5221
+          },
+          {
+            "name": "StepS3",
+            "count": 11,
+            "elapsed_ms_total": 22.837600000000002,
+            "elapsed_ms_max": 8.6991
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 11,
+            "elapsed_ms_total": 658.8659,
+            "elapsed_ms_max": 188.0915
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 11,
+            "elapsed_ms_total": 968.1525,
+            "elapsed_ms_max": 360.58430000000004
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 11,
+            "elapsed_ms_total": 53.376200000000004,
+            "elapsed_ms_max": 12.6876
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 11,
+            "elapsed_ms_total": 9.8759,
+            "elapsed_ms_max": 3.9319
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 11,
+            "elapsed_ms_total": 2.0629,
+            "elapsed_ms_max": 0.2745
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 11,
+            "elapsed_ms_total": 64.8285,
+            "elapsed_ms_max": 31.412200000000002
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 11,
+            "elapsed_ms_total": 2.1132,
+            "elapsed_ms_max": 1.0811
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 11,
+            "elapsed_ms_total": 0.18580000000000002,
+            "elapsed_ms_max": 0.0608
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 11,
+            "elapsed_ms_total": 0.0122,
+            "elapsed_ms_max": 0.0015
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 11,
+            "elapsed_ms_total": 14.256200000000002,
+            "elapsed_ms_max": 4.703
+          }
+        ],
+        "waiters_current": 63,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 17,
+        "handoff_frame_gaps_total": 11,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    },
+    {
+      "unix_seconds": 1794261560.557,
+      "elapsed_seconds": 962.6156966700339,
+      "connected_sessions": 30,
+      "simulated_bodies": 50,
+      "frame_interval_ms_p99": 695.305908203125,
+      "update_cpu_ms_p99": 257.81890869140625,
+      "s3": {
+        "valid": true,
+        "queue_current": 2,
+        "queue_max": 63,
+        "queue_rejected": 0,
+        "serialized_json_chars": 1942854,
+        "serialized_json_utf8_bytes": 2307881,
+        "lane_owner": "",
+        "lane_current_age_ms": 0.0,
+        "parts": [
+          {
+            "name": "RequestWait",
+            "count": 68,
+            "elapsed_ms_total": 406991.8988,
+            "elapsed_ms_max": 10057.2106
+          },
+          {
+            "name": "RequestHold",
+            "count": 68,
+            "elapsed_ms_total": 1195.726,
+            "elapsed_ms_max": 74.1268
+          },
+          {
+            "name": "Lookup",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Resolve",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LockWork",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Apply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Commit",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "CalendarWait",
+            "count": 1,
+            "elapsed_ms_total": 4670.3927,
+            "elapsed_ms_max": 4670.3927
+          },
+          {
+            "name": "CalendarHold",
+            "count": 1,
+            "elapsed_ms_total": 90.0232,
+            "elapsed_ms_max": 90.0232
+          },
+          {
+            "name": "CalendarMaintain",
+            "count": 1,
+            "elapsed_ms_total": 9.71,
+            "elapsed_ms_max": 9.71
+          },
+          {
+            "name": "PlayedCheckpoint",
+            "count": 1,
+            "elapsed_ms_total": 80.2916,
+            "elapsed_ms_max": 80.2916
+          },
+          {
+            "name": "EventsWait",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "EventsHold",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "Projection",
+            "count": 44,
+            "elapsed_ms_total": 1157.7682,
+            "elapsed_ms_max": 73.21520000000001
+          },
+          {
+            "name": "Spawns",
+            "count": 44,
+            "elapsed_ms_total": 311.65500000000003,
+            "elapsed_ms_max": 17.7179
+          },
+          {
+            "name": "Inventory",
+            "count": 44,
+            "elapsed_ms_total": 162.1379,
+            "elapsed_ms_max": 35.264900000000004
+          },
+          {
+            "name": "Availability",
+            "count": 44,
+            "elapsed_ms_total": 414.90450000000004,
+            "elapsed_ms_max": 34.7578
+          },
+          {
+            "name": "SendSerialize",
+            "count": 75,
+            "elapsed_ms_total": 33.3461,
+            "elapsed_ms_max": 4.317
+          },
+          {
+            "name": "SendDispatch",
+            "count": 75,
+            "elapsed_ms_total": 3.3461000000000003,
+            "elapsed_ms_max": 0.809
+          },
+          {
+            "name": "Navigation",
+            "count": 1,
+            "elapsed_ms_total": 1.5190000000000001,
+            "elapsed_ms_max": 1.5190000000000001
+          },
+          {
+            "name": "PoseSave",
+            "count": 106,
+            "elapsed_ms_total": 26437.159,
+            "elapsed_ms_max": 665.1585
+          },
+          {
+            "name": "Survival",
+            "count": 47,
+            "elapsed_ms_total": 69.7305,
+            "elapsed_ms_max": 22.3354
+          },
+          {
+            "name": "StepS3",
+            "count": 47,
+            "elapsed_ms_total": 25.2539,
+            "elapsed_ms_max": 8.5652
+          },
+          {
+            "name": "ProjectionRequestView",
+            "count": 44,
+            "elapsed_ms_total": 1157.7720000000002,
+            "elapsed_ms_max": 73.2154
+          },
+          {
+            "name": "ProjectionRequestReply",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionAdmission",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionCalendar",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "ProjectionOther",
+            "count": 0,
+            "elapsed_ms_total": 0.0,
+            "elapsed_ms_max": 0.0
+          },
+          {
+            "name": "LaneHandoff",
+            "count": 69,
+            "elapsed_ms_total": 2319.9274,
+            "elapsed_ms_max": 1615.046
+          },
+          {
+            "name": "ProjectionSetup",
+            "count": 44,
+            "elapsed_ms_total": 106.84100000000001,
+            "elapsed_ms_max": 10.5595
+          },
+          {
+            "name": "ProjectionSociety",
+            "count": 44,
+            "elapsed_ms_total": 26.930300000000003,
+            "elapsed_ms_max": 8.7605
+          },
+          {
+            "name": "ProjectionStorage",
+            "count": 44,
+            "elapsed_ms_total": 5.2681000000000004,
+            "elapsed_ms_max": 0.9114000000000001
+          },
+          {
+            "name": "ProjectionTrade",
+            "count": 44,
+            "elapsed_ms_total": 83.1586,
+            "elapsed_ms_max": 8.0114
+          },
+          {
+            "name": "ProjectionProgress",
+            "count": 44,
+            "elapsed_ms_total": 3.4825000000000004,
+            "elapsed_ms_max": 0.2682
+          },
+          {
+            "name": "ProjectionAdministration",
+            "count": 44,
+            "elapsed_ms_total": 2.7465,
+            "elapsed_ms_max": 1.5175
+          },
+          {
+            "name": "ProjectionDataEditors",
+            "count": 44,
+            "elapsed_ms_total": 4.6401,
+            "elapsed_ms_max": 4.0049
+          },
+          {
+            "name": "ProjectionFinalBudget",
+            "count": 44,
+            "elapsed_ms_total": 29.2608,
+            "elapsed_ms_max": 3.5034
+          }
+        ],
+        "waiters_current": 3,
+        "synchronous_waits": 0,
+        "asynchronous_waits": 9,
+        "handoff_frame_gaps_total": 44,
+        "handoff_frame_gap_max": 1,
+        "handoff_pending": true
+      }
+    }
+  ],
+  "timing_includes_descheduling_not_exclusive_CPU": true
+}

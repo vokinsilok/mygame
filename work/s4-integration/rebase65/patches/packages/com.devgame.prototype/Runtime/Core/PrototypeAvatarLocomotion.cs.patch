@@ -1,0 +1,20 @@
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs
+@@ -29,7 +29,7 @@
+         public readonly NetworkVariable<bool> ExtendedLocomotionEnabled=new NetworkVariable<bool>();
+         public const float S2WalkSpeed=1.5f,S2RunSpeed=3.2f,S2SprintSpeed=5.5f,S2CrouchSpeed=1.2f,S2ProneSpeed=.5f,S2SwimSpeed=1.2f;
+         public const float JumpStaminaCost=10,VaultStaminaCost=20;
+-        public Vector3 ServerEyePosition=>FootPosition+Vector3.up*EyeHeight(Stance.Value)+(Quaternion.Euler(0,Yaw.Value,0)*Vector3.right)*Lean.Value;
++        public Vector3 ServerEyePosition=>VehicleSeated.Value&&serverVehicleEye!=null?VehicleSeatEyePosition:FootPosition+Vector3.up*EyeHeight(Stance.Value)+(Quaternion.Euler(0,Yaw.Value,0)*Vector3.right)*Lean.Value;
+         private PrototypeLocomotionBindings bindings=new PrototypeLocomotionBindings();
+         public void ConfigureLocomotionBindings(PrototypeLocomotionBindings value){if(value==null)throw new ArgumentNullException(nameof(value));value.Validate();bindings=value.Copy();}
+         public PrototypeLocomotionBindings GetLocomotionBindings()=>bindings.Copy();
+@@ -65,7 +65,7 @@
+         [Rpc(SendTo.Server,Delivery=RpcDelivery.Unreliable,InvokePermission=RpcInvokePermission.Owner)]
+         private void LocomotionRpc(uint sequence,byte stance,bool walk,float lean,float vertical,uint jump,uint vault,bool armed,RpcParams rpc=default)
+         {
+-            if(!IsServer||!ExtendedLocomotion||rpc.Receive.SenderClientId!=OwnerClientId||!HasServerAuthority())return;double now=Time.realtimeSinceStartupAsDouble;
++            if(!IsServer||!ExtendedLocomotion||rpc.Receive.SenderClientId!=OwnerClientId||!HasServerAuthority()||VehicleSeated.Value||vehicleExitPending||Time.realtimeSinceStartupAsDouble<vehicleWalkingAllowedAfter)return;double now=Time.realtimeSinceStartupAsDouble;
+             locomotionTokens=Math.Min(10,locomotionTokens+Math.Max(0,now-locomotionRefill)*40);locomotionRefill=now;if(locomotionTokens<1){RejectedInputCount.Value++;return;}locomotionTokens--;
+             if(stance>2||!float.IsFinite(lean)||!float.IsFinite(vertical)||Mathf.Abs(lean)>1||Mathf.Abs(vertical)>1||hasLocomotionSequence&&unchecked((int)(sequence-lastLocomotionSequence))<=0){RejectedInputCount.Value++;return;}
+             hasLocomotionSequence=true;lastLocomotionSequence=sequence;locomotionReceived=now;intentStance=(PrototypeStance)stance;intentWalk=walk;intentLean=lean;intentVertical=vertical;

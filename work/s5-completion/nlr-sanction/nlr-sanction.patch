@@ -1,0 +1,135 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -32,6 +32,9 @@
+             public bool Busy, Renewing, Closing, Detached, Freezing, StopAckSending;
+             public double NextStopAck;
+             public double VulnerableUntil, NlrEnteredAt=-1, NextNlrCheck;
++            public long NlrWarningStartedUnixSeconds;
++            public Vector3 NlrWarningPosition;
++            public Guid[] NlrWarningZoneIds=Array.Empty<Guid>();
+             public bool Detector;
+             public double DetectorChargedAt, CapturedAt;
+             public PendingAction Pending;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
+@@ -44,19 +44,91 @@
+         }
+         void CheckNlr(Session s,double now)
+         {
+-            long utc=DateTimeOffset.UtcNow.ToUnixTimeSeconds();bool inside=s.State.Vitals.Life!=S2LifeState.Dead&&s.State.NlrZones.Any(z=>z.ExpiresUnixSeconds>utc&&Vector3.Distance(s.Player.transform.position,new Vector3(z.X,z.Y,z.Z))<300);
+-            if(!inside){s.NlrEnteredAt=-1;return;}if(s.NlrEnteredAt<0){s.NlrEnteredAt=now;Say(s,"NLR: покиньте зону300м за10с");}
++            long utc=DateTimeOffset.UtcNow.ToUnixTimeSeconds();var position=s.Player.transform.position;
++            var zones=s.State.NlrZones.Where(z=>z.ActiveUnixSeconds<=utc&&z.ExpiresUnixSeconds>utc&&Vector3.Distance(position,new Vector3(z.X,z.Y,z.Z))<300).ToArray();
++            bool inside=s.State.Vitals.Life!=S2LifeState.Dead&&zones.Length>0;
++            if(!inside){s.NlrEnteredAt=-1;s.NlrWarningStartedUnixSeconds=0;s.NlrWarningZoneIds=Array.Empty<Guid>();return;}
++            if(s.NlrEnteredAt<0||s.NlrWarningStartedUnixSeconds<=0){
++                s.NlrEnteredAt=now;s.NlrWarningStartedUnixSeconds=utc;s.NlrWarningPosition=position;
++                s.NlrWarningZoneIds=zones.Select(z=>z.DeathOperationId).ToArray();Say(s,"NLR: покиньте зону300м за10с");
++            }
+             if(now-s.NlrEnteredAt>=10)_=BanNlr(s);
+         }
+         async Task BanNlr(Session s)
+         {
+-            s.Busy=true;
++            s.Busy=true;bool close=true;
+             try{
+-                Guid id=S1InventoryCatalog.DeterministicId(s.Character,"s2-nlr-ban");var existing=await store.ReadEntityAsync(worldId,id,lifetime.Token);
+-                var until=DateTimeOffset.UtcNow.AddHours(4);var state=s.State.Copy();Capture(s,state);
+-                var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,s.Character,Guid.NewGuid(),new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,state.Encode())},new[]{new EntityWrite(id,"world-ban",existing?.Version??0,1,Encoding.UTF8.GetBytes("NLR"),false,until)},Encoding.UTF8.GetBytes("S2_NLR_BAN_4H")),lifetime.Token);
+-                AcceptSurvivor(s,state,result.Characters[0].Version,"Нарушение NLR: доступ к миру закрыт на4часа");
+-            }catch(Exception){Debug.LogError("S2_NLR_PERSIST_FAILED");}finally{s.Busy=false;Close(s.Player.OwnerClientId,s);}
++                // Один intent на текущее тело. Snapshot/время фиксируются до первого await,
++                // чтобы ожидание I/O не меняло причину, место и время санкционной смерти.
++                string accountText=s.Ticket==null?null:(string)s.Ticket["account_id"];
++                string ticketServer=s.Ticket==null?null:(string)s.Ticket["server_id"];
++                if(!Guid.TryParse(accountText,out var account)||account==Guid.Empty||account!=s.Character||
++                    ticketServer!=serverId||!Guid.TryParse(ticketServer,out var ticketWorld)||ticketWorld!=worldId)
++                    throw new InvalidDataException("S5_NLR_SANCTION_ADMISSION_BINDING");
++                var utc=DateTimeOffset.FromUnixTimeSeconds(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
++                long now=utc.ToUnixTimeSeconds();var state=s.State.Copy();Capture(s,state);
++                var zones=state.NlrZones.Where(z=>z.ActiveUnixSeconds<=now&&z.ExpiresUnixSeconds>now&&
++                    Vector3.Distance(new Vector3(state.X,state.Y,state.Z),new Vector3(z.X,z.Y,z.Z))<300).ToArray();
++                if(state.Vitals.Life==S2LifeState.Dead||zones.Length==0||s.NlrWarningStartedUnixSeconds<=0){close=false;return;}
++                Guid operation=S1InventoryCatalog.DeterministicId(state.BodyId,"s5-nlr-sanction-v1");
++                Guid corpseId=S1InventoryCatalog.DeterministicId(operation,"corpse");
++                Guid banId=S1InventoryCatalog.DeterministicId(account,"s2-nlr-ban");
++                var prior=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
++                if(prior!=null){
++                    RequireNlrSanctionReceipt(prior,account,s.Character,state.BodyId,operation,corpseId,banId);
++                    await ReplayNlrSanction(s,operation,prior,corpseId);return;
++                }
++                var existing=await store.ReadEntityAsync(worldId,banId,lifetime.Token);
++                long until=checked(now+4*60*60);
++                var receipt=new JObject{
++                    ["kind"]="S5_NLR_SANCTION_1",["reason"]="NLR",["server_id"]=worldId.ToString("D"),
++                    ["account_id"]=account.ToString("D"),["character_id"]=s.Character.ToString("D"),
++                    ["body_id"]=state.BodyId.ToString("D"),["operation_id"]=operation.ToString("D"),["corpse_id"]=corpseId.ToString("D"),
++                    ["warning_started_unix"]=s.NlrWarningStartedUnixSeconds,
++                    ["warning_position"]=new JObject{["x"]=s.NlrWarningPosition.x,["y"]=s.NlrWarningPosition.y,["z"]=s.NlrWarningPosition.z},
++                    ["warning_zone_ids"]=new JArray(s.NlrWarningZoneIds.Select(id=>id.ToString("D"))),
++                    ["death_unix"]=now,["violation_position"]=new JObject{["x"]=state.X,["y"]=state.Y,["z"]=state.Z},
++                    ["violation_zones"]=new JArray(zones.Select(z=>new JObject{["death_operation_id"]=z.DeathOperationId.ToString("D"),
++                        ["active_unix"]=z.ActiveUnixSeconds,["expires_unix"]=z.ExpiresUnixSeconds,["x"]=z.X,["y"]=z.Y,["z"]=z.Z,["radius"]=300})),
++                    ["ban_until_unix"]=until};
++                byte[] audit=Encoding.UTF8.GetBytes(receipt.ToString(Newtonsoft.Json.Formatting.None));
++                var ban=new EntityWrite(banId,"world-ban",existing?.Version??0,1,audit,false,DateTimeOffset.FromUnixTimeSeconds(until));
++                var dead=S2Rules.ProposeDamage(state,S2BodyPart.Head,500);
++                // Обычные corpse/имущество/штраф/задержка/pending NLR и ban входят в ОДИН request.
++                // capturePose=false: candidate уже содержит зафиксированный до await authority snapshot.
++                await RegisterDeathLocked(s,dead,operation,additionalEntities:new[]{ban},resultReceipt:audit,deathUtc:utc,capturePose:false);
++                Say(s,"Нарушение NLR: персонаж погиб; доступ к миру закрыт на4часа");
++            }catch(Exception){Debug.LogError("S2_NLR_PERSIST_FAILED");}finally{s.Busy=false;if(close&&s.Player!=null)Close(s.Player.OwnerClientId,s);}
++        }
++        void RequireNlrSanctionReceipt(WorldTransactionResult prior,Guid account,Guid character,Guid body,Guid operation,Guid corpse,Guid ban)
++        {
++            var receipt=JObject.Parse(new UTF8Encoding(false,true).GetString(prior.Result));
++            long death=(long?)receipt["death_unix"]??0,until=(long?)receipt["ban_until_unix"]??0;
++            if(prior.ActorCharacterId!=character||prior.Characters.Count!=1||prior.Characters[0].Id!=character||
++                !prior.Entities.Any(e=>e.Id==corpse)||!prior.Entities.Any(e=>e.Id==ban)||
++                (string)receipt["kind"]!="S5_NLR_SANCTION_1"||(string)receipt["reason"]!="NLR"||
++                (string)receipt["server_id"]!=worldId.ToString("D")||(string)receipt["account_id"]!=account.ToString("D")||
++                (string)receipt["character_id"]!=character.ToString("D")||(string)receipt["body_id"]!=body.ToString("D")||
++                (string)receipt["operation_id"]!=operation.ToString("D")||(string)receipt["corpse_id"]!=corpse.ToString("D")||
++                death<=0||until!=checked(death+4*60*60))
++                throw new InvalidDataException("S5_NLR_SANCTION_RECEIPT_BINDING");
++        }
++        async Task ReplayNlrSanction(Session s,Guid operation,WorldTransactionResult prior,Guid corpseId)
++        {
++            // Сохранённый receipt — read/adopt, а не новый death proposal/commit/штраф.
++            if(s3Ready){
++                await s3Lane.WaitAsync(lifetime.Token);
++                try{
++                    var accepted=await ReloadS3EventCommit(prior.Characters.Select(c=>c.Id),prior,operation);
++                    AcceptSurvivor(s,accepted.Characters[s.Character],accepted.Versions[s.Character],"Санкция NLR уже сохранена");
++                }finally{s3Lane.Release();}
++            }else{
++                var saved=await store.LoadAsync(worldId,s.Character,lifetime.Token);
++                if(saved==null||saved.Version<prior.Characters[0].Version)throw new InvalidDataException("S5_NLR_SANCTION_CHARACTER_MISSING_OR_OLDER");
++                AcceptSurvivor(s,ExpeditionState.Decode(saved.State),saved.Version,"Санкция NLR уже сохранена");
++            }
++            var corpse=await store.ReadEntityAsync(worldId,corpseId,lifetime.Token);
++            if(corpse!=null&&!corpse.Tombstone&&corpse.ExpiresAt>DateTimeOffset.UtcNow){DecodeStoredCorpse(corpse);corpses[corpseId]=corpse;}
+         }
+         async Task PrepareCharacter(Session session,bool created)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -432,10 +432,14 @@
+         }
+         async Task RegisterDeath(Session s,ExpeditionState candidate,Guid operation)
+         {if(s.Busy||HasQueuedCombat(s)||(s.Closing&&!s.Detached))return;s.Busy=true;try{await RegisterDeathLocked(s,candidate,operation);}catch(Exception){Close(s.Player.OwnerClientId,s);}finally{s.Busy=false;}}
+-        async Task RegisterDeathLocked(Session s,ExpeditionState candidate,Guid operation,S2ActionJob job=null,IList<S3AuthoritativeEvent> events=null)
+-        {
+-            Capture(s,candidate);var proposal=S2LifeRules.ProposeDeath(candidate,operation,S1InventoryCatalog.DeterministicId(operation,"corpse"),DateTimeOffset.UtcNow);
+-            var raw=new WorldTransaction(worldId,s.Character,operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,proposal.Character.Encode())},new[]{new EntityWrite(proposal.Corpse.Id,"corpse",0,S2Corpse.Format,proposal.Corpse.Encode(),false,DateTimeOffset.FromUnixTimeSeconds(proposal.Corpse.ExpiresUnixSeconds))},job==null?Encoding.UTF8.GetBytes("S2_DEATH_REGISTERED"):SurvivalReceipt(job,"Персонаж погиб"));
++        async Task RegisterDeathLocked(Session s,ExpeditionState candidate,Guid operation,S2ActionJob job=null,IList<S3AuthoritativeEvent> events=null,
++            IEnumerable<EntityWrite> additionalEntities=null,byte[] resultReceipt=null,DateTimeOffset? deathUtc=null,bool capturePose=true)
++        {
++            if(capturePose)Capture(s,candidate);
++            var proposal=S2LifeRules.ProposeDeath(candidate,operation,S1InventoryCatalog.DeterministicId(operation,"corpse"),deathUtc??DateTimeOffset.UtcNow);
++            var entities=new[]{new EntityWrite(proposal.Corpse.Id,"corpse",0,S2Corpse.Format,proposal.Corpse.Encode(),false,DateTimeOffset.FromUnixTimeSeconds(proposal.Corpse.ExpiresUnixSeconds))}.Concat(additionalEntities??Array.Empty<EntityWrite>());
++            var receipt=resultReceipt??(job==null?Encoding.UTF8.GetBytes("S2_DEATH_REGISTERED"):SurvivalReceipt(job,"Персонаж погиб"));
++            var raw=new WorldTransaction(worldId,s.Character,operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,proposal.Character.Encode())},entities,receipt);
+             var interrupted=s.SurvivalJob;
+             if(!s3Ready){raw=await PrepareRestoreCorpseScope(raw,proposal.Character);var saved=await CommitWorldDurableAsync(raw,lifetime.Token);AcceptSurvivor(s,proposal.Character,saved.Characters[0].Version,"Персонаж погиб; вещи остались на теле. Возрождение через180с");}
+             else{

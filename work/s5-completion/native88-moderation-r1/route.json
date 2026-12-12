@@ -1,0 +1,181 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v88_nlr_moderation_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "restriction",
+      "kind": "request",
+      "action": "admin-nlr-view",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.nlrRestriction.active": true,
+        "response.detail.nlrRestriction.version": 1
+      }
+    },
+    {
+      "id": "wrongVersion",
+      "kind": "request",
+      "action": "admin-nlr-correct",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947",
+        "version": 2,
+        "banOperation": "7c13010f-0566-500f-6328-4b312269f155",
+        "revision": {
+          "$ref": "restriction.response.detail.nlrRestriction.revision"
+        },
+        "reason": "Снятие тестовой санкции после проверки NLR; смерть, штраф и имущество сохраняются"
+      },
+      "allow_error": true,
+      "timeout": 30,
+      "expect": {
+        "response.error": "Ограничение изменилось. Проверьте его и подтвердите заново"
+      }
+    },
+    {
+      "id": "afterWrongVersion",
+      "kind": "request",
+      "action": "admin-nlr-view",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.nlrRestriction.active": true,
+        "response.detail.nlrRestriction.version": 1
+      }
+    },
+    {
+      "id": "wrongOperation",
+      "kind": "request",
+      "action": "admin-nlr-correct",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947",
+        "version": 1,
+        "banOperation": "bd6d84aa-0668-54aa-a354-019503f7046e",
+        "revision": {
+          "$ref": "restriction.response.detail.nlrRestriction.revision"
+        },
+        "reason": "Снятие тестовой санкции после проверки NLR; смерть, штраф и имущество сохраняются"
+      },
+      "allow_error": true,
+      "timeout": 30,
+      "expect": {
+        "response.error": "Ограничение изменилось. Проверьте его и подтвердите заново"
+      }
+    },
+    {
+      "id": "afterWrongOperation",
+      "kind": "request",
+      "action": "admin-nlr-view",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.nlrRestriction.active": true,
+        "response.detail.nlrRestriction.version": 1
+      }
+    },
+    {
+      "id": "wrongRevision",
+      "kind": "request",
+      "action": "admin-nlr-correct",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947",
+        "version": 1,
+        "banOperation": "7c13010f-0566-500f-6328-4b312269f155",
+        "revision": -1,
+        "reason": "Снятие тестовой санкции после проверки NLR; смерть, штраф и имущество сохраняются"
+      },
+      "allow_error": true,
+      "timeout": 30,
+      "expect": {
+        "response.error": "Данные изменились. Обновите редактор, просмотрите разницу и подтвердите заново"
+      }
+    },
+    {
+      "id": "afterWrongRevision",
+      "kind": "request",
+      "action": "admin-nlr-view",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.nlrRestriction.active": true,
+        "response.detail.nlrRestriction.version": 1
+      }
+    },
+    {
+      "id": "correct",
+      "kind": "request",
+      "action": "admin-nlr-correct",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947",
+        "version": 1,
+        "banOperation": "7c13010f-0566-500f-6328-4b312269f155",
+        "revision": {
+          "$ref": "restriction.response.detail.nlrRestriction.revision"
+        },
+        "reason": "Снятие тестовой санкции после проверки NLR; смерть, штраф и имущество сохраняются"
+      },
+      "operation": "9cc98ef4-2444-53f1-9830-c6756240e8bb",
+      "timeout": 30,
+      "expect": {
+        "response.detail.nlrRestriction.active": false,
+        "response.replayed": false
+      }
+    },
+    {
+      "id": "sameCorrection",
+      "kind": "request",
+      "action": "admin-nlr-correct",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947",
+        "version": 1,
+        "banOperation": "7c13010f-0566-500f-6328-4b312269f155",
+        "revision": {
+          "$ref": "restriction.response.detail.nlrRestriction.revision"
+        },
+        "reason": "Снятие тестовой санкции после проверки NLR; смерть, штраф и имущество сохраняются"
+      },
+      "operation": "9cc98ef4-2444-53f1-9830-c6756240e8bb",
+      "timeout": 30,
+      "expect": {
+        "response.replayed": true
+      }
+    },
+    {
+      "id": "afterCorrection",
+      "kind": "request",
+      "action": "admin-nlr-view",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.nlrRestriction.active": false
+      }
+    },
+    {
+      "id": "view",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

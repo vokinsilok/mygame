@@ -1,0 +1,55 @@
+{
+  "old": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-trace57-hands-audit/Program.cs",
+    "sha256": "e0e3b01e78a95fd42a7df2ca9526675e71182dec0ef3cc1a5260883d2cc65fb1"
+  },
+  "new": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/single-hands-canonical-audit/Program.cs",
+    "sha256": "b9f0fcc9ff58315bd7b95913c1b057d66d7b9cdda2f0c16279d582c6f1f7d31f"
+  },
+  "ordered_replacements": [
+    [
+      " const string R=\"/Users/vokinsilok/DevGame\",P=R+\"/work/s3-t3-stand/stands/t3-load-meshy-r1/private/\",B=P+\"retake-capture-075dd689486245bf8b3398b0a9360eba/\",A=P+\"retake-capture-cf73c9698cbb4a3390a1cf1345246b3e/\";",
+      " const string R=\"/Users/vokinsilok/DevGame\",P=R+\"/work/s3-t3-stand/stands/t3-load-meshy-r1/private/\";static string B,A;"
+    ],
+    [
+      "Need(args.SequenceEqual(new[]{\"--offline-one-hands-replay\"}),\"OFFLINE_ONLY\");",
+      "Need(args.Length==3&&args[0]==\"--offline-one-hands-config\",\"OFFLINE_ONLY\");var config=Read(args[1],args[2]);B=(string)config[\"before_directory\"]+\"/\";A=(string)config[\"after_directory\"]+\"/\";Need(Path.GetDirectoryName(B.TrimEnd('/'))==P.TrimEnd('/')&&Path.GetDirectoryName(A.TrimEnd('/'))==P.TrimEnd('/')&&B!=A,\"OWNED_BEFORE_AFTER_CAPTURE_SCOPE\");"
+    ],
+    [
+      "\"6e98aacda88fba77372b29d98989e8cd8e9a22f58e4a1d3cbfb67db0fca59926\"",
+      "(string)config[\"before_input_sha256\"]"
+    ],
+    [
+      "\"5ad3f7201b98bf93e20430787cbc246baf1608e4847d91fb95a5acdab4a06fd6\"",
+      "(string)config[\"after_input_sha256\"]"
+    ],
+    [
+      "var caseRoot=R+\"/work/s3-t3-load/survival-intent-trace57-r2-staged/case-ae2c876b01474fc2a606cd8d8e3b8931/\";",
+      "Need((string)beforeRaw[\"run_id\"]==(string)afterRaw[\"run_id\"]&&(string)afterRaw[\"run_id\"]==\"bc9ee4be9d0d45328050e01786dadb67\"&&(string)beforeRaw[\"server_id\"]==(string)afterRaw[\"server_id\"]&&(string)afterRaw[\"server_id\"]==\"8c602664-a183-4e3e-8b49-37dc65132e67\",\"OWNED_LOAD_NAMESPACE\");var caseRoot=(string)config[\"case_directory\"]+\"/\";"
+    ],
+    [
+      "\"534b88d625f973339772e7ed99f6526cec051f5564081d3279544883edcc43e5\"",
+      "(string)config[\"hands_terminal_sha256\"]"
+    ],
+    [
+      "\"eced2d4b183cfc35e1cc9c703b4cc02a834182c80d58c41109e1eb4d8ca81a51\"",
+      "(string)config[\"hands_control_sha256\"]"
+    ],
+    [
+      "\"995d0ce144a69ceff1f11b88ed34d2c8a32bae8287a24ec86c121323fcc12a8f\"",
+      "(string)config[\"native_summary_sha256\"]"
+    ],
+    [
+      "Need(uid==Guid.Parse(\"f7c0bb99-4311-48ce-a544-06785c9a5028\"),\"FIXED_ORIGINAL_WATER\");",
+      "Need(uid!=Guid.Empty&&uid.ToString(\"D\")== (string)ctrl[\"item\"]&&(string)ctrl[\"run_id\"]==(string)afterRaw[\"run_id\"]&&(string)ctrl[\"server_id\"]==(string)afterRaw[\"server_id\"]&&(string)ctrl[\"expected_owner\"]==(string)terminal[\"owner_public_id\"]&&(string)terminal[\"run_id\"]==(string)afterRaw[\"run_id\"]&&(string)terminal[\"server_id\"]==(string)afterRaw[\"server_id\"],\"CANONICAL_OWN_SELECTED_WATER_AND_ENVELOPE\");"
+    ],
+    [
+      "var output=new JObject{[\"status\"]=",
+      "var output=new JObject{[\"input_config_sha256\"]=args[2],[\"source_sha256\"]=(string)config[\"audit_source_sha256\"],[\"status\"]="
+    ]
+  ],
+  "full_inverse_exact": true,
+  "same_actual_production_ProposeHands_50_items_bits_weight_Hands_validation_only_parameterized_pinned_inputs": true,
+  "no_SQL_or_gameplay_or_capacitycredit": true
+}

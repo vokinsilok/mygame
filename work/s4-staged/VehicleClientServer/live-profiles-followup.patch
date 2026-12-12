@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleQuotesServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleQuotesServer.cs
+@@ -30,7 +30,7 @@
+         // В source03 одно поле авторских настроек. При слиянии LiveProfiles этот единственный
+         // seam меняется на S4VehicleSettingsFor(work.Realm); snapshot сохраняется на весь work.
+         S4VehicleSettings S4VehicleRequestSettings(S3Work work)
+-            =>work.VehicleRequestSettings??(work.VehicleRequestSettings=s4VehicleSettings);
++            =>work.VehicleRequestSettings??(work.VehicleRequestSettings=S4VehicleSettingsFor(work.Realm));
+         static bool S4VehicleRequiresQuote(S4VehicleCommand command)
+         {
+             switch(command.Action)

@@ -1,0 +1,12 @@
+--- staged-root-v3
++++ staged-root-v4
+@@ -54,8 +54,7 @@
+         }
+         static bool ArrivalEnterUp()
+         {
+-            var keyboard=UnityEngine.InputSystem.Keyboard.current;
+-            return keyboard!=null&&!keyboard.enterKey.isPressed&&!keyboard.numpadEnterKey.isPressed;
++            return !Input.GetKey(KeyCode.Return)&&!Input.GetKey(KeyCode.KeypadEnter);
+         }
+         void PrepareArrivalEnter(bool blocked)
+         {

@@ -1,0 +1,21 @@
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
+@@ -105,6 +105,9 @@
+ #if !UNITY_SERVER
+             if (IsOwner && IsClient)
+             {
++                // При повторном входе сервер может сохранить тело и его защиту от повторов.
++                inputSequence = LastAcceptedInputSequence.Value;
++                nextInput = 0;
+                 ClearDiagnosticInput();
+                 localYaw = Yaw.Value;
+                 var cameraObject = new GameObject("PrototypeOwnedCamera");
+@@ -419,7 +422,7 @@
+             Vector2 move = Vector2.ClampMagnitude(new Vector2(x, z), 1);
+             Vector3 wanted = transform.position + Quaternion.Euler(0, localYaw, 0) * new Vector3(move.x, 0, move.y) * SprintSpeed * 0.05f;
+             if (Streaming == null || !Streaming.IsCollisionReady(wanted, controller.radius + 0.1f)) move = Vector2.zero;
+-            NativeDiagnostics.lastSentSequence = ++inputSequence;
++            NativeDiagnostics.lastSentSequence = unchecked(++inputSequence);
+             NativeDiagnostics.lastSentMove = move;
+             NativeDiagnostics.lastSentAt = now;
+             MoveRpc(inputSequence, move.x, move.y, localYaw, sprint);

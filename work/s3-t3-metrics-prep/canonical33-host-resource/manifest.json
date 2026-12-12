@@ -1,0 +1,38 @@
+{
+  "purpose": "devgame-s3-canonical33-host-resource-staged-packet-v1",
+  "state": "FROZEN_SOURCE_PREPARED_REVIEW_PENDING_NOT_EXECUTED",
+  "execution_ready": false,
+  "canonical_source_count_reported_by_Root": 459,
+  "canonical_source_reported_sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14",
+  "canonical_build_reported_sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e",
+  "canonical_full_binaries_reverified_by_this_task": false,
+  "input_sha256": {
+    "CURRENT.md": "a34e371f5eb6281d65d53710b7e7f7ecec11d86111b26d0b9ce95d6ee321e6ad",
+    "docs/tasks/S3.md": "31de51855dc16ea2d826b45a4fa0f95d7f6621935918f2b90b2a69fb28b2c64a",
+    "docs/DEVELOPMENT_PLAN.md": "3d3f2a449b31b288d66e58ea6898971bc57d16006b1e7601516a248dc9df8829",
+    "tools/s3/load-metrics.py": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+    "work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py": "cf919d8bb604c21f2d0af94467c558e3cb8d662c57e4f5036b87f26c8c4a6ba1"
+  },
+  "files_sha256": {
+    "host-resource.py": "424e28b4ca2d2b90f6be3a82a6349b026bc75a89276e8538f9d32f91730f915d",
+    "binding.pending.json": "c28f9f3ae8be065cc151ef3a635ac3a3ab7211bcb94488a2ddf8f7de10a6bff4",
+    "requirements.json": "adfad6c574c7f0bddbc2f3cf14923432a73b067d6acb8f14c765160b684bd440",
+    "README.md": "42717c6ac8c941845b14b104398388e13ea4c0094a6d2caa8c695769b88ace56"
+  },
+  "collector_lines": 114,
+  "source_checks": [
+    "AST only, no import/execution",
+    "fixed OS-command allowlist iostat/du, no Docker duplication/SQL/network",
+    "CreateNew bounded private outputs",
+    "pending binding readyfalse before OS commands",
+    "same runtime/source/build/observer/self hashes periodically and at end",
+    "owned iostat child stdout/selector always closed, terminate/wait/kill bounded",
+    "optional PG du stdout single summary4K, stderr discarded without file listing; failure explicitly unobserved"
+  ],
+  "actual_execution": [],
+  "tools_capability_probed": false,
+  "no_new_per_PG_physical_IO_gate": true,
+  "performance_thresholds_changed": false,
+  "active_files_written": false,
+  "input_context_documents_are_read_time_refs_not_runtime_pins": true
+}

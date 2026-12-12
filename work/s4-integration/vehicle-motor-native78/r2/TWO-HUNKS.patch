@@ -1,0 +1,22 @@
+--- apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleMotorNativeProbe78.cs
++++ apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleMotorNativeProbe78.cs
+@@ -169,7 +169,7 @@
+             try {
+                 output = Argument("--vehicle78-proof");
+                 if (!Path.IsPathRooted(output) || !Directory.Exists(Path.GetDirectoryName(output)) || File.Exists(output)) throw new InvalidOperationException("VEH78_PROOF_CREATE_ONLY");
+-                if (!server || Application.platform != RuntimePlatform.LinuxPlayer || Entries == null || Entries.Length != 9 || Entries.Select(e => e.Category).Distinct().Count() != 9 || Entries.Any(e => e.Prefab == null)) throw new InvalidOperationException("VEH78_LINUX_SERVER_NINE_REQUIRED");
++                if (!server || Application.platform != RuntimePlatform.LinuxServer || Entries == null || Entries.Length != 9 || Entries.Select(e => e.Category).Distinct().Count() != 9 || Entries.Any(e => e.Prefab == null)) throw new InvalidOperationException("VEH78_LINUX_SERVER_NINE_REQUIRED");
+             } catch (Exception e) { report["fatal"] = Error(e); Finish(false); }
+             if (finished) yield break;
+             for (int n = 0; n < Entries.Length; n++) {
+--- apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4VehicleMotorNativeProbeBuilder78.cs
++++ apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4VehicleMotorNativeProbeBuilder78.cs
+@@ -17,7 +17,7 @@
+ {
+     public static class S4VehicleMotorNativeProbeBuilder78
+     {
+-        const string Folder = "Assets/DevGame/S4/Diagnostics/vehicle-motor-078";
++        const string Folder = "Assets/DevGame/S4/Diagnostics/vehicle-motor-078-r2";
+         const string ScenePath = Folder + "/VehicleMotorNativeProbe78.unity";
+         const string Inputs = "Assets/DevGame/S4/SceneBinding/Editor/VehicleMotorNative78Inputs.json";
+         const string InputsSha = "65df66c48714cc758ee3b60b88760155ad4c87eb758ace3a2400f697920509ef";

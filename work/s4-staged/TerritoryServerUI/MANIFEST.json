@@ -1,0 +1,52 @@
+{
+  "format": "devgame-s4-territory-server-ui-v1.1",
+  "contract": "TERRITORY_UI_1 v1.1",
+  "mode": "source-only",
+  "written": true,
+  "compiled": false,
+  "tested": false,
+  "game_verified": false,
+  "independent_review": false,
+  "applied": false,
+  "parent": "WorldIntegration proposed output",
+  "composition": "COMPOSE_BASELINES.json",
+  "inputs": {
+    "work/s4-staged/TerritoryUI/PROJECTION_ADDITIONS.md": "bdf8c273dd807c8ba143f0ae14fb2a6592db142b4902916808c1f2f4b1b547e2",
+    "work/s4-staged/TerritoryUI/HANDOFF.md": "ae2b8b032b25dc02b7d9f3cfdd156ab01f9cf175c7b0d0dc4079781eb34d703d",
+    "work/s4-staged/WorldIntegration/HANDOFF.md": "1346ed08eaa18c728feda5dd99df59458b7723930c040a574177add10ebb9f1c",
+    "work/s4-staged/WorldIntegration/integration.patch": "2fe3f4d2bd45df0db3071210a5541a354a1b61694d8cb1f8296ff51cf88b33e1",
+    "work/s4-staged/WorldIntegration/PATCH_BASELINES.json": "9950f8ef0e057d9089d24d9018fa286db182302b02593bd070f151144e2df980",
+    "work/s4-staged/WorldIntegration/source/Assets/DevGame/S1/Server/S4TerritoryServer.cs": "30181f419eb34a1fe45b6e4f9c5336e41037794a230d742552ada1661ebe2c46",
+    "work/s4-staged/WorldIntegration/source/Assets/DevGame/S1/Server/S4TerritoryServicesServer.cs": "2f5601141a411fc1c234b3796b484ecfbf3e7cbfeb33b12b85594b9addf03729",
+    "work/s4-staged/Territories/source/Assets/DevGame/S1/Runtime/S4Territories.cs": "7b7cd01aa9414ce9a3017c0a447a5253dc7b87311296275a6516488df17cc1cf",
+    "work/s4-staged/Territories/source/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs": "e2c675e37fe4d0077dce425c8ea0116d889bb9cc33a2cf65a9768d589aec669e",
+    "work/s4-staged/Territories/source/Assets/DevGame/S1/Runtime/S4TerritoryRewards.cs": "203d53c90e0bf74ce9363e38c9c9c49dadfd4b97277334b281179e3391257a1f",
+    "work/s4-staged/Vehicles/source/Assets/DevGame/S1/Runtime/S4VehicleRules.cs": "928f1891bc0be9e5a9565cb97151d99eb57224e2583ecb4b99f39ead5673b265"
+  },
+  "immutable_admission_sha256": "6b05a32bc0477dac84c2b81a6e82839cf6d024cbb45bc21c92a45296c7f471ba",
+  "copy_mapping": {
+    "source/Assets/DevGame/S1/Runtime/S4TerritoryAdmission.cs": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryAdmission.cs",
+    "source/Assets/DevGame/S1/Runtime/S4TerritoryAdmission.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryAdmission.cs.meta",
+    "source/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs",
+    "source/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs.meta",
+    "source/Assets/DevGame/S1/Server/S4TerritoryConfirmationServer.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryConfirmationServer.cs",
+    "source/Assets/DevGame/S1/Server/S4TerritoryConfirmationServer.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryConfirmationServer.cs.meta",
+    "source/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs",
+    "source/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs.meta"
+  },
+  "outputs": {
+    "COMPOSE_BASELINES.json": "26fcb24632d305b77a3d9cb05509ef82519d0e37ea7c0ffed58f807c7e209b12",
+    "HANDOFF.md": "e834cc0c3e7bffecdaf3e3a6eb15911b155968412fdee0ae5c8dc5609cec08f9",
+    "PATCH_BASELINES.json": "c2c11fdc6d09347efe27d3899a0d73215400067ab7e85480f700af9aeb59e7b4",
+    "integration.patch": "0e76debb84959ad155db90563ddc1f1a45b2564050cfbb4582fd0b1c27ec1b35",
+    "prepare_patch.py": "c8939d7605207a9cf9a60e1d7b30d2e2053b3995d83d517c899910feb3f58c4d",
+    "source/Assets/DevGame/S1/Runtime/S4TerritoryAdmission.cs": "6b05a32bc0477dac84c2b81a6e82839cf6d024cbb45bc21c92a45296c7f471ba",
+    "source/Assets/DevGame/S1/Runtime/S4TerritoryAdmission.cs.meta": "a0cfc920409dec92d30ad1e0360048e57f6f108d05cead46ac87479fe52b0804",
+    "source/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs": "d90051a3e2118477697c0e3488d7e6a7e9efd4671387176d72cf970172600e7a",
+    "source/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs.meta": "13bf92c3261d1f6fc8619b96420ad4e535f27d811287fc614eb529274cac577d",
+    "source/Assets/DevGame/S1/Server/S4TerritoryConfirmationServer.cs": "78f63e6c94abacb6ec0cc57d8b99da5432066713486ef2c03ab9e3c04eda83df",
+    "source/Assets/DevGame/S1/Server/S4TerritoryConfirmationServer.cs.meta": "596cdb2d7154df7c01568dc136de2d73090be9fe1705e6cbc87e844c277dad6d",
+    "source/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs": "576c6e16bef370e0664b11942efb657a5b2a640c058839ce3e03c280503aaa6f",
+    "source/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs.meta": "ffa3b5b6bee8cb6213eb8ce6b9e29d7504895f5545506f4b8357391122997f88"
+  }
+}

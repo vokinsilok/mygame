@@ -1,0 +1,376 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs
+@@ -82,9 +82,15 @@
+         }
+         internal static long Utc(DateTimeOffset utc){if(utc.Offset!=TimeSpan.Zero)throw new ArgumentException("Нужно UTC");long now=utc.ToUnixTimeSeconds();if(now<=0||now>253402293719)throw new ArgumentOutOfRangeException(nameof(utc));return now;}
+     }
++    public enum S2CorpseSpace : byte { Unknown=0, Surface=1, Room=2 }
+     public sealed class S2Corpse
+     {
+-        public const int Format=3;
++        public const int Format=4;
++        public static bool SupportsFormat(int value)=>value>=1&&value<=Format;
++        public S2CorpseSpace Space {get;}
++        public Guid WorldId {get;}
++        public Guid RoomId {get;}
++        public bool HasKnownSpace=>Space!=S2CorpseSpace.Unknown;
+         public Guid Id {get;}
+         public Guid OwnerCharacterId {get;}
+         public Guid BodyId {get;}
+@@ -95,12 +101,22 @@
+         public int Appearance {get;} public int SkinTone {get;} public int Hair {get;}
+         private readonly List<S1InventoryItem> items;
+         public IReadOnlyList<S1InventoryItem> Items=>items.AsReadOnly();
+-        internal S2Corpse(Guid id,Guid owner,Guid body,Guid operation,long death,float x,float y,float z,List<S1InventoryItem> inventory,int appearance=0,int skinTone=0,int hair=0){Appearance=appearance;SkinTone=skinTone;Hair=hair;Id=id;OwnerCharacterId=owner;BodyId=body;DeathOperationId=operation;DeathUnixSeconds=death;X=x;Y=y;Z=z;items=inventory;}
++        internal S2Corpse(Guid id,Guid owner,Guid body,Guid operation,long death,float x,float y,float z,List<S1InventoryItem> inventory,int appearance=0,int skinTone=0,int hair=0,S2CorpseSpace space=S2CorpseSpace.Unknown,Guid worldId=default,Guid roomId=default){Space=space;WorldId=worldId;RoomId=roomId;Appearance=appearance;SkinTone=skinTone;Hair=hair;Id=id;OwnerCharacterId=owner;BodyId=body;DeathOperationId=operation;DeathUnixSeconds=death;X=x;Y=y;Z=z;items=inventory;}
+         public void Validate()
+         {
+             if(Id==Guid.Empty||OwnerCharacterId==Guid.Empty||BodyId==Guid.Empty||DeathOperationId==Guid.Empty||DeathUnixSeconds<=0||DeathUnixSeconds>253402293719)throw new InvalidDataException("S2_CORPSE");if(Appearance<0||Appearance>7||SkinTone<0||SkinTone>7||Hair<0||Hair>15)throw new InvalidDataException("S2_CORPSE_APPEARANCE");ExpeditionState.Point(X,Y,Z);
++            if(!Enum.IsDefined(typeof(S2CorpseSpace),Space)||Space==S2CorpseSpace.Unknown&&(WorldId!=Guid.Empty||RoomId!=Guid.Empty)||Space!=S2CorpseSpace.Unknown&&WorldId==Guid.Empty||Space==S2CorpseSpace.Surface&&RoomId!=Guid.Empty||Space==S2CorpseSpace.Room&&RoomId==Guid.Empty)throw new InvalidDataException("S2_CORPSE_SPACE");
+             // Тот же граф предметов/слотов, без живой физиологии и обязательного комплекта.
+             var scratch=new ExpeditionState{CharacterId=OwnerCharacterId,BodyId=BodyId};scratch.ReplaceInventory(items);scratch.ValidateLooseItems();
++        }
++        // Неизменяемые копии сохраняют UID, состояние предметов, исходное время смерти и TTL.
++        public S2Corpse WithSpace(Guid worldId,Guid roomId)
++        {
++            var result=new S2Corpse(Id,OwnerCharacterId,BodyId,DeathOperationId,DeathUnixSeconds,X,Y,Z,items.Select(i=>i.Copy()).ToList(),Appearance,SkinTone,Hair,roomId==Guid.Empty?S2CorpseSpace.Surface:S2CorpseSpace.Room,worldId,roomId);result.Validate();return result;
++        }
++        public S2Corpse WithPosition(float x,float y,float z)
++        {
++            var result=new S2Corpse(Id,OwnerCharacterId,BodyId,DeathOperationId,DeathUnixSeconds,x,y,z,items.Select(i=>i.Copy()).ToList(),Appearance,SkinTone,Hair,Space,WorldId,RoomId);result.Validate();return result;
+         }
+         internal static List<S1InventoryItem> Tree(IReadOnlyList<S1InventoryItem> all,Guid rootId)
+         {
+@@ -109,15 +125,15 @@
+         }
+         public static S2LootProposal ProposeLoot(S2Corpse source,ExpeditionState receiver,Guid itemId,DateTimeOffset utc)
+         {
+-            source.Validate();receiver.Validate();if(S2LifeRules.Utc(utc)>=source.ExpiresUnixSeconds||receiver.Vitals.Life!=S2LifeState.Conscious)throw new InvalidOperationException("Тело недоступно");var tree=Tree(source.Items,itemId);var ids=new HashSet<Guid>(tree.Select(i=>i.Id));var r=receiver.Copy();r.ReceiveTree(tree,itemId);r.Validate();var s=new S2Corpse(source.Id,source.OwnerCharacterId,source.BodyId,source.DeathOperationId,source.DeathUnixSeconds,source.X,source.Y,source.Z,source.items.Where(i=>!ids.Contains(i.Id)).Select(i=>i.Copy()).ToList(),source.Appearance,source.SkinTone,source.Hair);s.Validate();return new S2LootProposal(s,r);
++            source.Validate();receiver.Validate();if(!source.HasKnownSpace)throw new InvalidOperationException("Пространство старого тела ещё не подтверждено администратором мира");if(S2LifeRules.Utc(utc)>=source.ExpiresUnixSeconds||receiver.Vitals.Life!=S2LifeState.Conscious)throw new InvalidOperationException("Тело недоступно");var tree=Tree(source.Items,itemId);var ids=new HashSet<Guid>(tree.Select(i=>i.Id));var r=receiver.Copy();r.ReceiveTree(tree,itemId);r.Validate();var s=new S2Corpse(source.Id,source.OwnerCharacterId,source.BodyId,source.DeathOperationId,source.DeathUnixSeconds,source.X,source.Y,source.Z,source.items.Where(i=>!ids.Contains(i.Id)).Select(i=>i.Copy()).ToList(),source.Appearance,source.SkinTone,source.Hair,source.Space,source.WorldId,source.RoomId);s.Validate();return new S2LootProposal(s,r);
+         }
+         public byte[] Encode()
+         {
+-            Validate();using(var s=new MemoryStream())using(var w=new BinaryWriter(s,Encoding.UTF8,true)){w.Write(Format);foreach(var id in new[]{Id,OwnerCharacterId,BodyId,DeathOperationId})w.Write(id.ToByteArray());w.Write(DeathUnixSeconds);w.Write(X);w.Write(Y);w.Write(Z);w.Write((byte)Appearance);w.Write((byte)SkinTone);w.Write((byte)Hair);w.Write((byte)items.Count);foreach(var i in items){w.Write(i.Id.ToByteArray());w.Write((byte)i.Template);w.Write(i.Quantity);w.Write((byte)i.Slot);w.Write(i.ParentId.ToByteArray());w.Write(i.ChargeSeconds);w.Write(i.H);w.Write(i.M);w.Write(i.WaterMl);w.Write(i.Contaminated);var origin=new UTF8Encoding(false,true).GetBytes(i.Origin);w.Write((byte)origin.Length);w.Write(origin);w.Write((byte)i.BoltState);w.Write((byte)i.ChamberState);}w.Flush();return s.ToArray();}
++            Validate();using(var s=new MemoryStream())using(var w=new BinaryWriter(s,Encoding.UTF8,true)){w.Write(Format);foreach(var id in new[]{Id,OwnerCharacterId,BodyId,DeathOperationId})w.Write(id.ToByteArray());w.Write(DeathUnixSeconds);w.Write(X);w.Write(Y);w.Write(Z);w.Write((byte)Appearance);w.Write((byte)SkinTone);w.Write((byte)Hair);w.Write((byte)items.Count);foreach(var i in items){w.Write(i.Id.ToByteArray());w.Write((byte)i.Template);w.Write(i.Quantity);w.Write((byte)i.Slot);w.Write(i.ParentId.ToByteArray());w.Write(i.ChargeSeconds);w.Write(i.H);w.Write(i.M);w.Write(i.WaterMl);w.Write(i.Contaminated);var origin=new UTF8Encoding(false,true).GetBytes(i.Origin);w.Write((byte)origin.Length);w.Write(origin);w.Write((byte)i.BoltState);w.Write((byte)i.ChamberState);}w.Write((byte)Space);w.Write(WorldId.ToByteArray());w.Write(RoomId.ToByteArray());w.Flush();return s.ToArray();}
+         }
+         public static S2Corpse Decode(byte[] bytes)
+         {
+-            if(bytes==null||bytes.Length<4||bytes.Length>16384)throw new InvalidDataException("S2_CORPSE_LENGTH");try{using(var s=new MemoryStream(bytes,false))using(var r=new BinaryReader(s)){int format=r.ReadInt32();if(format!=1&&format!=2&&format!=Format)throw new InvalidDataException("S2_CORPSE_FORMAT");Guid id=IdFrom(r),owner=IdFrom(r),body=IdFrom(r),op=IdFrom(r);long death=r.ReadInt64();float x=r.ReadSingle(),y=r.ReadSingle(),z=r.ReadSingle();int appearance=format>=2?r.ReadByte():0,skin=format>=2?r.ReadByte():0,hair=format>=2?r.ReadByte():0;int count=r.ReadByte();if(count>64)throw new InvalidDataException("S2_CORPSE_COUNT");var list=new List<S1InventoryItem>();for(int n=0;n<count;n++){var item=new S1InventoryItem{Id=IdFrom(r),Template=(S1ItemTemplate)r.ReadByte(),Quantity=r.ReadInt32(),Slot=(S1ItemSlot)r.ReadByte(),ParentId=IdFrom(r),ChargeSeconds=r.ReadSingle(),H=r.ReadSingle(),M=r.ReadSingle(),WaterMl=r.ReadInt32(),Contaminated=BoolFrom(r)};int len=r.ReadByte();if(len<1||len>64)throw new InvalidDataException("S2_ORIGIN");item.Origin=new UTF8Encoding(false,true).GetString(Exact(r,len));if(format>=3){item.BoltState=(S3BoltState)r.ReadByte();item.ChamberState=(S3ChamberState)r.ReadByte();}list.Add(item);}if(s.Position!=s.Length)throw new InvalidDataException("S2_CORPSE_TRAILING");var result=new S2Corpse(id,owner,body,op,death,x,y,z,list,appearance,skin,hair);result.Validate();return result;}}
++            if(bytes==null||bytes.Length<4||bytes.Length>16384)throw new InvalidDataException("S2_CORPSE_LENGTH");try{using(var s=new MemoryStream(bytes,false))using(var r=new BinaryReader(s)){int format=r.ReadInt32();if(!SupportsFormat(format))throw new InvalidDataException("S2_CORPSE_FORMAT");Guid id=IdFrom(r),owner=IdFrom(r),body=IdFrom(r),op=IdFrom(r);long death=r.ReadInt64();float x=r.ReadSingle(),y=r.ReadSingle(),z=r.ReadSingle();int appearance=format>=2?r.ReadByte():0,skin=format>=2?r.ReadByte():0,hair=format>=2?r.ReadByte():0;int count=r.ReadByte();if(count>64)throw new InvalidDataException("S2_CORPSE_COUNT");var list=new List<S1InventoryItem>();for(int n=0;n<count;n++){var item=new S1InventoryItem{Id=IdFrom(r),Template=(S1ItemTemplate)r.ReadByte(),Quantity=r.ReadInt32(),Slot=(S1ItemSlot)r.ReadByte(),ParentId=IdFrom(r),ChargeSeconds=r.ReadSingle(),H=r.ReadSingle(),M=r.ReadSingle(),WaterMl=r.ReadInt32(),Contaminated=BoolFrom(r)};int len=r.ReadByte();if(len<1||len>64)throw new InvalidDataException("S2_ORIGIN");item.Origin=new UTF8Encoding(false,true).GetString(Exact(r,len));if(format>=3){item.BoltState=(S3BoltState)r.ReadByte();item.ChamberState=(S3ChamberState)r.ReadByte();}list.Add(item);}var space=format>=4?(S2CorpseSpace)r.ReadByte():S2CorpseSpace.Unknown;Guid world=format>=4?IdFrom(r):Guid.Empty,room=format>=4?IdFrom(r):Guid.Empty;if(s.Position!=s.Length)throw new InvalidDataException("S2_CORPSE_TRAILING");var result=new S2Corpse(id,owner,body,op,death,x,y,z,list,appearance,skin,hair,space,world,room);result.Validate();return result;}}
+             catch(EndOfStreamException e){throw new InvalidDataException("S2_CORPSE_TRUNCATED",e);}catch(DecoderFallbackException e){throw new InvalidDataException("S2_CORPSE_ORIGIN",e);}
+         }
+         private static byte[] Exact(BinaryReader r,int count){var b=r.ReadBytes(count);if(b.Length!=count)throw new EndOfStreamException();return b;}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+@@ -106,7 +106,8 @@
+         readonly Dictionary<string,Vector2> scrolls=new Dictionary<string,Vector2>(StringComparer.Ordinal);
+         int tab,auctionMode,auctionDuration=1,groupKind,recruitment,rankPermissions,worldPermissions;
+         string adminLotId="",traderId="",catalogId="",saleItem="",auctionItem="",questItem="",depositItem="",lotId="",runId="",groupId="",rankId="",bunkerId="",equipmentId="",containerId="",storedItem="",pointId="storage-main",destinationId="",adminKey="";
+-        JObject anonymousAuthor;
++        JObject anonymousAuthor,corpseScopePage;
++        string unresolvedCorpse="",resolvedCorpseRoom="";
+         string tradeAction="",quoteTrader="",quoteCatalog="",quoteItem="";
+         int quoteQuantity;
+         float nextView,nextSend;
+@@ -138,7 +139,7 @@
+ #if (DEVELOPMENT_BUILD || UNITY_EDITOR) && !UNITY_SERVER
+             ResetDiagnosticWarningPaints();
+ #endif
+-            network=value;serverId=boundServerId??"";view=new JObject();anonymousAuthor=null;loaded=false;pending=null;deliveries.Clear();paintedWarnings.Clear();transferQuote=null;tradeQuote=null;ClearServiceQuote();ClearDataEditConfirmation();catalogEditorStamp="";questEditorStamp="";objectiveEditorStamp="";nextView=0;
++            network=value;serverId=boundServerId??"";view=new JObject();anonymousAuthor=null;corpseScopePage=null;unresolvedCorpse=resolvedCorpseRoom="";loaded=false;pending=null;deliveries.Clear();paintedWarnings.Clear();transferQuote=null;tradeQuote=null;ClearServiceQuote();ClearDataEditConfirmation();catalogEditorStamp="";questEditorStamp="";objectiveEditorStamp="";nextView=0;
+             ClearS3PrivateViews();privateOwner=null;privateOwnerPublicId="";
+             if(network==null||network.CustomMessagingManager==null||string.IsNullOrEmpty(serverId))return;
+             network.CustomMessagingManager.RegisterNamedMessageHandler("s3-result",(sender,reader)=>{
+@@ -225,6 +226,9 @@
+                     string message=S(incoming,"message");if(message.Length>0)LastMessage=B(V(V(incoming,"detail"),"documents"),"receivedByClient")?"Документы переданы":HumanError(message);
+                     var detail=V(incoming,"detail") as JObject;
+                     if(completed?.Action=="admin-reveal")anonymousAuthor=detail?["anonymous_author"] as JObject;
++                    if(completed?.Action=="admin-corpse-scope-view")corpseScopePage=detail?["corpseScope"] as JObject;
++                    if(completed?.Action=="admin-corpse-scope-resolve"){corpseScopePage=null;unresolvedCorpse="";}
++                    if((I(V(view,"settings"),"rights")&4)==0){corpseScopePage=null;unresolvedCorpse=resolvedCorpseRoom="";}
+                     if(completed?.Action=="service-quote")ReceiveServiceQuote(detail?["service"] as JObject);
+                     else if(completed!=null&&IsPaidService(completed.Action,completed.Args))ClearServiceQuote();
+                     if(completed?.Action=="admin-catalog"||completed?.Action=="admin-quest")ClearDataEditConfirmation();
+@@ -255,7 +259,7 @@
+         }
+         void ClearS3PrivateViews()
+         {
+-            ownerProfile=null;ownerProfileScope="";
++            ownerProfile=null;ownerProfileScope="";corpseScopePage=null;unresolvedCorpse=resolvedCorpseRoom="";
+             receivedDocuments.Clear();receivedDocumentTokens.Clear();documentsRecipient=destinationId="";
+             view["nearbyDocuments"]=new JArray();view["map"]=new JObject();view.Remove("navigation");
+             foreach(var key in new[]{"note-id","note-text","note-x","note-z"})inputs.Remove(key);
+@@ -675,6 +679,34 @@
+             if(Button("note-edit:"+S(note,"id"),"Изменить")){inputs["note-id"]=S(note,"id");inputs["note-text"]=S(note,"text");inputs["note-x"]=F(note,"x").ToString("G",CultureInfo.InvariantCulture);inputs["note-z"]=F(note,"z").ToString("G",CultureInfo.InvariantCulture);checks["note-group"]=group;checks["note-destination"]=B(note,"destination");}
+             if(Button("note-delete:"+S(note,"id"),"Удалить"))Social(group?"DeleteGroupMark":"DeletePersonalNote",new JObject{["mark"]=S(note,"id")});GUILayout.EndHorizontal();
+         }
++        void CorpseScopeAdministration(JToken settings,int rights)
++        {
++            if((rights&4)==0){corpseScopePage=null;return;}
++            if(!Fold("admin-corpse-space","Исходное пространство старого тела"))return;
++            GUILayout.Label("Подтверждайте только установленное исходное пространство смерти. Текущее место владельца и совпадение координат не доказывают его. Вещи и срок исчезновения сохраняются.",body);
++            if(Button("corpse-scope-first","Загрузить первые страницы"))Request("admin-corpse-scope-view",new JObject{["afterCorpses"]="",["afterRooms"]=""});
++            if(corpseScopePage==null)return;
++            var corpse=Choose(Rows(corpseScopePage,"corpses"),ref unresolvedCorpse,c=>S(c,"id")+" · смерть "+Date(N(c,"death")),"corpse-scope-body");
++            string nextBody=S(corpseScopePage,"nextCorpses");
++            if(nextBody.Length>0&&Button("corpse-scope-next-bodies","Следующие тела"))Request("admin-corpse-scope-view",new JObject{["afterCorpses"]=nextBody,["afterRooms"]=S(corpseScopePage,"afterRooms")});
++            if(!checks.ContainsKey("corpse-scope-surface"))checks["corpse-scope-surface"]=true;
++            bool surface=Check("corpse-scope-surface","Исходное пространство — поверхность");
++            JObject room=null;
++            if(!surface){
++                room=Choose(Rows(corpseScopePage,"rooms"),ref resolvedCorpseRoom,r=>S(r,"title")+(B(r,"closed")?" · закрыто":""),"corpse-scope-room");
++                string nextRoom=S(corpseScopePage,"nextRooms");
++                if(nextRoom.Length>0&&Button("corpse-scope-next-rooms","Следующие помещения"))Request("admin-corpse-scope-view",new JObject{["afterCorpses"]=S(corpseScopePage,"afterCorpses"),["afterRooms"]=nextRoom});
++            }
++            if(corpse==null){GUILayout.Label("На этой странице нет старых тел с неизвестным пространством.",body);return;}
++            GUILayout.Label("Тело v"+N(corpse,"version")+" · XYZ "+S(corpse,"x")+", "+S(corpse,"y")+", "+S(corpse,"z")+" · исчезнет "+Date(N(corpse,"expires")),body);
++            string reason=Field("corpse-scope-reason","Основание и источник подтверждения исходного пространства","",256);
++            string destination=surface?"Surface":room==null?"":S(room,"id");
++            bool current=N(settings,"revision")==N(corpseScopePage,"revision");
++            if(!current)GUILayout.Label("Настройки мира изменились. Загрузите страницу заново перед подтверждением.",body);
++            bool confirmed=Check("corpse-scope-confirm:"+S(corpse,"id")+":"+N(corpse,"version")+":"+destination+":"+N(settings,"revision"),"Подтверждаю установленное исходное пространство и запись основания в аудит");
++            if(Button("corpse-scope-resolve","Подтвердить пространство тела",current&&confirmed&&destination.Length>0&&reason.Trim().Length>=3))
++                Request("admin-corpse-scope-resolve",new JObject{["corpse"]=S(corpse,"id"),["version"]=N(corpse,"version"),["revision"]=N(settings,"revision"),["space"]=surface?"Surface":"Room",["room"]=surface?"":destination,["reason"]=reason.Trim()});
++        }
+         void Administration()
+         {
+             var settings=V(view,"settings");int rights=I(settings,"rights");Title("Управление игровым миром");GUILayout.Label("Изменения требуют локального права этого мира и основания. Сервер повторно проверяет права и версию настроек.",body);
+@@ -705,6 +737,7 @@
+                     if(Button("admin-auction-cancel","Отменить с возвратами и аудитом",confirmed))Request("auction-technical-cancel",new JObject{["lot"]=S(lot,"id"),["version"]=N(lot,"version"),["revision"]=N(settings,"revision"),["reason"]=reason.Trim()});
+                 }
+             }
++            CorpseScopeAdministration(settings,rights);
+             if((rights&16)==0)anonymousAuthor=null;
+             else if(Fold("admin-reveal","Раскрытие анонимного автора")){
+                 string reference=Field("admin-reveal-reference","Номер анонимного сообщения","",32),reason=Field("admin-reveal-reason","Основание раскрытия","",256);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
+@@ -77,7 +77,7 @@
+             Guid? entityCursor=null;
+             while(true){
+                 var page=await store.ReadEntitiesPageByKindAsync(worldId,new[]{"harvest","npc-stock","corpse"},entityCursor,128,lifetime.Token);if(page.Count==0)break;
+-                foreach(var record in page){if(record.Kind=="harvest"||record.Kind=="npc-stock")stockAnchors[record.EntityId]=Time.realtimeSinceStartupAsDouble;if(record.Kind=="corpse"&&!record.Tombstone){var body=S2Corpse.Decode(record.Payload);if(body.Id!=record.EntityId)throw new InvalidOperationException("S2_CORPSE_ID");corpses.Add(record.EntityId,record);}entityCursor=record.EntityId;}
++                foreach(var record in page){if(record.Kind=="harvest"||record.Kind=="npc-stock")stockAnchors[record.EntityId]=Time.realtimeSinceStartupAsDouble;if(record.Kind=="corpse"&&!record.Tombstone){var body=DecodeStoredCorpse(record);corpses.Add(record.EntityId,record);}entityCursor=record.EntityId;}
+             }
+             int s3Custody=await CountS3ResourceCustody(field);
+             if(s3Custody>0&&field!=null&&corpses.Values.Any(r=>S2Corpse.Decode(r.Payload).Items.Any(i=>i.Id==field.ItemId)))
+@@ -119,7 +119,7 @@
+                             WorldResourceMutation mutation=null;var resource=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);
+                             Guid operation=S1InventoryCatalog.DeterministicId(body.Id,"expiry");
+                             if(resource!=null&&resource.State==WorldResourceState.Owned&&body.Items.Any(i=>i.Id==resource.ItemId))mutation=WorldResourceMutation.RetireOwned(FieldKey,resource.Generation,resource.ItemId,body.OwnerCharacterId,operation);
+-                            var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,body.OwnerCharacterId,operation,new[]{new CharacterWrite(body.OwnerCharacterId,version,ExpeditionState.Format,state.Encode())},new[]{new EntityWrite(body.Id,"corpse",record.Version,S2Corpse.Format,record.Payload,true,record.ExpiresAt)},Encoding.UTF8.GetBytes("S2_CORPSE_EXPIRED"),mutation),lifetime.Token);
++                            var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,body.OwnerCharacterId,operation,new[]{new CharacterWrite(body.OwnerCharacterId,version,ExpeditionState.Format,state.Encode())},new[]{new EntityWrite(body.Id,"corpse",record.Version,record.FormatVersion,record.Payload,true,record.ExpiresAt)},Encoding.UTF8.GetBytes("S2_CORPSE_EXPIRED"),mutation),lifetime.Token);
+                             if(owner!=null)AcceptSurvivor(owner,state,result.Characters[0].Version,"Тело прежнего персонажа исчезло");corpses.Remove(body.Id);
+                             if(mutation!=null){field=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);BroadcastField();}
+                         }finally{if(owner!=null)owner.Busy=false;}
+@@ -240,7 +240,10 @@
+         }
+         void SendItemInspection(Session s,string corpseId,IReadOnlyList<S1InventoryItem> inventory,ulong? target=null)
+         {
+-            if(S4WorldEnabled&&!target.HasValue)throw new InvalidOperationException("S4_CORPSE_SPACE_MIGRATION_REQUIRED");
++            if(!target.HasValue){
++                if(!Guid.TryParse(corpseId,out var id)||!corpses.TryGetValue(id,out var record))throw new InvalidOperationException("Тело недоступно");
++                var body=DecodeStoredCorpse(record);RequireCorpseAccess(s,record,body);inventory=body.Items;
++            }
+             if(S4WorldEnabled&&target.HasValue&&(!sessions.TryGetValue(target.Value,out var inspected)||S4CharacterSpace(inspected.Character)!=S4CharacterSpace(s.Character)))throw new InvalidOperationException("Персонаж находится в другом помещении");
+             var items=new JArray(inventory.Where(i=>i.ParentId==Guid.Empty).Select(i=>new JObject{["id"]=i.Id.ToString("D"),["name"]=i.Template.ToString(),["quantity"]=i.Quantity}));
+             var payload=new JObject{["corpse_id"]=corpseId,["items"]=items};if(target.HasValue)payload["target_client"]=target.Value;
+@@ -249,26 +252,33 @@
+         }
+         async Task LootCorpse(Session s,S2ActionJob job,ExpeditionState current)
+         {
+-            if(S4WorldEnabled)throw new InvalidOperationException("S4_CORPSE_SPACE_MIGRATION_REQUIRED: вещи сохранены, обыск закрыт до привязки помещения");
+-            if(current.Vitals.Life!=S2LifeState.Conscious||current.Vitals.Sleeping)throw new InvalidOperationException("Обыск сейчас недоступен");
+-            var utc=DateTimeOffset.UtcNow;
+-            var nearby=corpses.Values.Where(r=>!r.Tombstone&&r.ExpiresAt>utc).Select(r=>new{Record=r,Body=S2Corpse.Decode(r.Payload)}).Where(v=>Vector3.Distance(s.Player.transform.position,new Vector3(v.Body.X,v.Body.Y,v.Body.Z))<=2.5f).OrderBy(v=>Vector3.SqrMagnitude(s.Player.transform.position-new Vector3(v.Body.X,v.Body.Y,v.Body.Z)));
+-            if(job.Item==Guid.Empty){
+-                var body=nearby.FirstOrDefault();if(body==null)throw new InvalidOperationException("Рядом нет доступного тела");
+-                SendItemInspection(s,body.Body.Id.ToString("D"),body.Body.Items);return;
+-            }
+-            var chosen=nearby.FirstOrDefault(v=>v.Body.Items.Any(i=>i.Id==job.Item&&i.ParentId==Guid.Empty));if(chosen==null)throw new InvalidOperationException("Предмет недоступен в ближайших телах");
+-            if(!busyEntities.Add(chosen.Body.Id))throw new InvalidOperationException("Тело занято");
+-            try {
+-                var fresh=await store.ReadEntityAsync(worldId,chosen.Body.Id,lifetime.Token);
+-                if(fresh==null||fresh.Tombstone||fresh.ExpiresAt<=utc)throw new InvalidOperationException("Тело исчезло");
+-                var body=S2Corpse.Decode(fresh.Payload);var proposal=S2Corpse.ProposeLoot(body,current,job.Item,utc);
++            // FinishSurvival прочитал сохранённый результат операции до входа в этот метод.
++            RequireNewCorpseLootIntent(s);
++            await s3Lane.WaitAsync(lifetime.Token);
++            Guid locked=Guid.Empty;
++            try{
++                RequireNewCorpseLootIntent(s);
++                var utc=DateTimeOffset.UtcNow;
++                var nearby=corpses.Values.Where(r=>!r.Tombstone&&r.ExpiresAt>utc).Select(r=>new{Record=r,Body=DecodeStoredCorpse(r)})
++                    .Where(v=>SameCorpseSpace(v.Body,s3Realm?.Storage,s.Character)&&Vector3.Distance(s.Player.transform.position,new Vector3(v.Body.X,v.Body.Y,v.Body.Z))<=2.5f)
++                    .OrderBy(v=>Vector3.SqrMagnitude(s.Player.transform.position-new Vector3(v.Body.X,v.Body.Y,v.Body.Z)));
++                var chosen=nearby.FirstOrDefault(v=>job.Item==Guid.Empty||v.Body.Items.Any(i=>i.Id==job.Item&&i.ParentId==Guid.Empty));
++                if(chosen==null)throw new InvalidOperationException("Нет доступного тела или предмета в вашем пространстве. Старому телу может требоваться подтверждение пространства администратором мира");
++                if(!busyEntities.Add(chosen.Body.Id))throw new InvalidOperationException("Тело занято");locked=chosen.Body.Id;
++                var fresh=await store.ReadEntityAsync(worldId,locked,lifetime.Token);if(fresh==null)throw new InvalidOperationException("Тело исчезло");
++                var body=DecodeStoredCorpse(fresh);RequireCorpseAccess(s,fresh,body);
++                corpses[body.Id]=fresh;
++                if(job.Item==Guid.Empty){SendItemInspection(s,body.Id.ToString("D"),body.Items);return;}
++                var proposal=S2Corpse.ProposeLoot(body,current,job.Item,DateTimeOffset.UtcNow);
+                 WorldResourceMutation mutation=null;var resource=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);
+                 if(resource!=null&&resource.State==WorldResourceState.Owned&&proposal.Receiver.Items.Any(i=>i.Id==resource.ItemId)&&!current.Items.Any(i=>i.Id==resource.ItemId))mutation=WorldResourceMutation.TransferOwnership(FieldKey,resource.Generation,resource.ItemId,body.OwnerCharacterId,s.Character);
+-                var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,s.Character,job.Operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,proposal.Receiver.Encode())},new[]{new EntityWrite(body.Id,"corpse",fresh.Version,S2Corpse.Format,proposal.Source.Encode(),false,fresh.ExpiresAt)},SurvivalReceipt(job,"Предмет взят с тела"),mutation),lifetime.Token);
++                RequireCorpseAccess(s,fresh,body);
++                if(s.State.BodyId!=current.BodyId)throw new InvalidOperationException("Тело персонажа изменилось");
++                var request=new WorldTransaction(worldId,s.Character,job.Operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,proposal.Receiver.Encode())},new[]{new EntityWrite(body.Id,"corpse",fresh.Version,S2Corpse.Format,proposal.Source.Encode(),false,fresh.ExpiresAt)},SurvivalReceipt(job,"Предмет взят с тела"),mutation);
++                var result=await CommitWorldDurableAsync(request,lifetime.Token);
+                 AcceptSurvivor(s,proposal.Receiver,result.Characters[0].Version,"Предмет взят с тела");
+                 corpses[body.Id]=await store.ReadEntityAsync(worldId,body.Id,lifetime.Token);if(mutation!=null){field=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);BroadcastField();}
+-            }finally{busyEntities.Remove(chosen.Body.Id);}
++            }finally{if(locked!=Guid.Empty)busyEntities.Remove(locked);s3Lane.Release();}
+         }
+     }
+ }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2ProjectionServer.cs
+@@ -12,20 +12,12 @@
+         void ProjectCorpses()
+         {
+             double now=Time.realtimeSinceStartupAsDouble;if(now<nextCorpseProjection)return;nextCorpseProjection=now+2;
+-            if(S4WorldEnabled)
+-            {
+-                // S2Corpse payload не содержит durable room scope. До CorpseSpace никакого XYZ-only shell leak.
+-                foreach(var pair in sessions)
+-                    if(pair.Value.Player!=null&&!pair.Value.Closing&&!pair.Value.Detached&&game.Network.ConnectedClients.ContainsKey(pair.Key))
+-                        using(var writer=new FastBufferWriter(16,Allocator.Temp)){writer.WriteValueSafe("[]");game.Network.CustomMessagingManager.SendNamedMessage("s2-corpses",pair.Key,writer,NetworkDelivery.ReliableSequenced);}
+-                return;
+-            }
+             var utc=DateTimeOffset.UtcNow;
+-            var visible=corpses.Values.Where(x=>!x.Tombstone&&x.ExpiresAt>utc).Select(x=>S2Corpse.Decode(x.Payload)).ToArray();
++            var visible=corpses.Values.Where(x=>!x.Tombstone&&x.ExpiresAt>utc).Select(DecodeStoredCorpse).ToArray();
+             foreach(var pair in sessions){
+                 var s=pair.Value;if(s.Player==null||s.Detached||s.Closing||!game.Network.ConnectedClients.ContainsKey(pair.Key))continue;
+                 Vector3 position=s.Player.transform.position;
+-                var rows=new JArray(visible.Where(c=>(new Vector3(c.X,c.Y,c.Z)-position).sqrMagnitude<140*140).OrderBy(c=>(new Vector3(c.X,c.Y,c.Z)-position).sqrMagnitude).Take(64).Select(c=>new JObject{["id"]=c.Id.ToString("N"),["x"]=c.X,["y"]=c.Y,["z"]=c.Z,["yaw"]=0,["appearance"]=c.Appearance,["skin"]=c.SkinTone,["hair"]=c.Hair}));
++                var rows=new JArray(visible.Where(c=>SameCorpseSpace(c,s3Realm?.Storage,s.Character)&&(new Vector3(c.X,c.Y,c.Z)-position).sqrMagnitude<140*140).OrderBy(c=>(new Vector3(c.X,c.Y,c.Z)-position).sqrMagnitude).Take(64).Select(c=>new JObject{["id"]=c.Id.ToString("N"),["x"]=c.X,["y"]=c.Y,["z"]=c.Z,["yaw"]=0,["appearance"]=c.Appearance,["skin"]=c.SkinTone,["hair"]=c.Hair}));
+                 string json=rows.ToString(Newtonsoft.Json.Formatting.None);if(json.Length>24000)continue;
+                 using(var writer=new FastBufferWriter(49152,Allocator.Temp)){writer.WriteValueSafe(json);game.Network.CustomMessagingManager.SendNamedMessage("s2-corpses",pair.Key,writer,NetworkDelivery.ReliableFragmentedSequenced);}
+             }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -76,6 +76,12 @@
+         {
+             if (!sessions.TryGetValue(player.OwnerClientId, out var s) || s.Closing || s.State == null || !Guid.TryParse(operation, out var op) || !Guid.TryParse(item, out var uid) || !Enum.IsDefined(typeof(S2Action), action) || (bodyPart<0||bodyPart>(int)S2BodyPart.RightLeg) || s.Authority == null || !s.Authority.IsActive(Time.realtimeSinceStartupAsDouble)) return;
+             var kind = (S2Action)action;
++            // Сохранённый результат обыска читается до изменяемых ограничений входа, управления и пространства.
++            if(kind==S2Action.LootCorpse){
++                if(s.Busy||HasQueuedCombat(s)||op==Guid.Empty||Time.realtimeSinceStartupAsDouble<s.NextIntent)return;
++                s.NextIntent=Time.realtimeSinceStartupAsDouble+.12;
++                _=FinishSurvival(s,new S2ActionJob{Operation=op,Request=op,Action=kind,Item=uid,Target=target,Part=(S2BodyPart)bodyPart,Result=S1InventoryCatalog.DeterministicId(op,"result"),Position=player.transform.position,ExternalDamageRevision=s.ExternalDamageRevision});return;
++            }
+             if(S4WorldEnabled&&(kind==S2Action.ChooseArrival||kind==S2Action.Respawn)){Say(s,"Выберите точку через штатное меню входа мира");return;}
+             if(player.S3ControlBlocked.Value)return;
+             if(kind==S2Action.Purchase){Say(s,"Откройте Мир / RP → Торговля: для новой цены нужно подтверждение");return;}
+@@ -192,6 +198,7 @@
+                 // Повторения intent не запускают доменные эффекты повторно.
+                 var old = await store.LoadWorldOperationAsync(worldId, job.Operation, lifetime.Token);
+                 if (old != null) { Say(s,ValidateSurvivalReceipt(old,s,job));uiReplayed=true;return; }
++                if(job.Action==S2Action.LootCorpse)RequireNewCorpseLootIntent(s);
+                 ExpeditionState next = s.State.Copy(); Capture(s, next); string message = "Сохранено";
+                 switch (job.Action) {
+                     case S2Action.AcceptMission: case S2Action.CompleteMission:
+@@ -328,7 +335,7 @@
+             Capture(s,candidate);var proposal=S2LifeRules.ProposeDeath(candidate,operation,S1InventoryCatalog.DeterministicId(operation,"corpse"),DateTimeOffset.UtcNow);
+             var raw=new WorldTransaction(worldId,s.Character,operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,proposal.Character.Encode())},new[]{new EntityWrite(proposal.Corpse.Id,"corpse",0,S2Corpse.Format,proposal.Corpse.Encode(),false,DateTimeOffset.FromUnixTimeSeconds(proposal.Corpse.ExpiresUnixSeconds))},job==null?Encoding.UTF8.GetBytes("S2_DEATH_REGISTERED"):SurvivalReceipt(job,"Персонаж погиб"));
+             var interrupted=s.SurvivalJob;
+-            if(!s3Ready){var saved=await CommitWorldDurableAsync(raw,lifetime.Token);AcceptSurvivor(s,proposal.Character,saved.Characters[0].Version,"Персонаж погиб; вещи остались на теле. Возрождение через180с");}
++            if(!s3Ready){raw=await PrepareRestoreCorpseScope(raw,proposal.Character);var saved=await CommitWorldDurableAsync(raw,lifetime.Token);AcceptSurvivor(s,proposal.Character,saved.Characters[0].Version,"Персонаж погиб; вещи остались на теле. Возрождение через180с");}
+             else{
+                 var result=await CommitS3EventsAsync(raw,new Dictionary<Guid,ExpeditionState>{{s.Character,proposal.Character}},events??Array.Empty<S3AuthoritativeEvent>(),null,
+                     interrupted!=null&&interrupted.BunkerId!=Guid.Empty?(Action<S3Realm>)(r=>EditS3JobReservation(r,interrupted,false)):null);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -53,6 +53,7 @@
+             public Dictionary<Guid,byte[]> Before=new Dictionary<Guid,byte[]>();
+             public List<Session> Sessions=new List<Session>();
+             public List<Guid> OfflineLocks=new List<Guid>();
++            public List<Guid> CorpseLocks=new List<Guid>();
+             public List<EntityWrite> AdditionalEntities=new List<EntityWrite>();
+             public List<GameObject> Reservations=new List<GameObject>();
+             public List<Guid> S4CollisionPins=new List<Guid>();
+@@ -233,7 +234,7 @@
+                 string intent=S3Hash(request.ToString(Formatting.None));
+                 RejectS3DocumentOperationReuse(operation,action);
+                 var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
+-                if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation);replay["message"]=(string)old["message"];replay["replayed"]=true;if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,replay);return;}
++                if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation);replay["message"]=(string)old["message"];replay["replayed"]=true;if(action=="admin-corpse-scope-resolve")await RefreshResolvedCorpse(S3Id(S3Args(request),"corpse"));if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,replay);return;}
+                 if(action=="show-documents"){ShowS3OwnDocuments(actor,operation,request,intent);return;}
+                 var resolved=await ResolveS3Request(request);
+                 var affected=S3AffectedCharacters(actor.Character,resolved).Append(actor.Character).Distinct().ToArray();
+@@ -283,7 +284,7 @@
+             }catch{UnlockS3Work(work);throw;}
+         }
+         void UnlockS3Work(S3Work work)
+-        {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);AbortS4VehicleWork(work);ProjectS4VehicleSeatsAfterUnlock(work);ReleaseS4WorkPins(work);}
++        {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);foreach(var id in work.CorpseLocks)busyEntities.Remove(id);AbortS4VehicleWork(work);ProjectS4VehicleSeatsAfterUnlock(work);ReleaseS4WorkPins(work);}
+         async Task CommitS3Work(S3Work work,string intent)
+         {
+             ValidateS4VehicleCommit(work);
+@@ -297,7 +298,7 @@
+             for(int i=0;i<S3DocumentNames.Length;i++)if((i==0&&s3WeaponCatalogPending)||s3Versions[S3DocumentNames[i]]==0||S3Json(before[i])!=S3Json(after[i]))entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],s3Versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
+             entities.AddRange(work.AdditionalEntities);
+             var receipt=S3Bytes(new JObject{["kind"]="S3_INTENT_1",["intent"]=intent,["message"]=work.Message});
+-            var request=new WorldTransaction(worldId,work.Actor,work.Operation,characterWrites,entities,receipt,resourceMutation);
++            var request=PrepareCorpseScopes(new WorldTransaction(worldId,work.Actor,work.Operation,characterWrites,entities,receipt,resourceMutation),s3Realm.Storage,work.Characters);
+             var result=await CommitWorldDurableAsync(request,lifetime.Token);
+             work.S4MenuDurableAcknowledged=true; // До публикации/presentation/Complete: durable ACK уже получен.
+             work.S4MenuDurableResult=result;
+@@ -319,6 +320,7 @@
+             CompleteS4TerritoryCommit(work);
+             if(resourceMutation!=null){var r=resourceMutation;var formed=field!=null&&field.Generation==r.ExpectedGeneration?field.PreparedEventId:null;field=new WorldResourceSnapshot(r.Key,r.ExpectedGeneration,r.ExpectedItemId,r.Kind==WorldResourceMutationKind.TransferOwnership?(Guid?)r.NewOwnerCharacterId:r.ExpectedOwnerCharacterId,r.Kind==WorldResourceMutationKind.TransferOwnership?WorldResourceState.Owned:WorldResourceState.Consumed,formed);if(game.Network.IsListening)BroadcastField();}
+             await RefreshS4VehicleCorpsesAfterAck(work);
++            await RefreshResolvedCorpses(work);
+         }
+         void SendS3(Session session,JObject message)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
+@@ -135,6 +135,8 @@
+             ApplyS3Settings(realm);S3Economy.Maintain(realm.Economy,work.Now);
+             if(ApplyS4TerritoryIntent(work,action,args)){foreach(var value in work.Characters.Values)value.Validate();return false;}
+             if(ApplyS4VehicleIntent(work,action,args))return false;
++            if(action=="admin-corpse-scope-view"){ProjectCorpseScopeAdministration(work,args);return true;}
++            if(action=="admin-corpse-scope-resolve"){await ResolveLegacyCorpseScope(work,args);return false;}
+             var progressAccess=ProgressAccess(realm,work.Actor,work.Characters);var society=SocietySettings(realm,work.Characters);
+             switch(action){
+                 case "auction-money":work.Message=S3Auction.CollectMoney(realm.Auction,work.Characters,work.Actor)>0?"Начисление аукциона переведено в кошелёк":"Кошелёк заполнен или ожидающего начисления нет";break;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
+@@ -97,7 +97,7 @@
+                     if(!entities.Any(e=>e.EntityId==S3Entity(S3DocumentNames[i])))entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
+                 entities.AddRange(work.AdditionalEntities);
+                 // Один неизменяемый request на все неопределённые повторы durable helper.
+-                var request=new WorldTransaction(raw.ServerId,raw.ActorCharacterId,raw.OperationId,writes,entities,raw.Result,raw.OptionalResourceMutation,raw.OptionalIdentityWrite);
++                var request=PrepareCorpseScopes(new WorldTransaction(raw.ServerId,raw.ActorCharacterId,raw.OperationId,writes,entities,raw.Result,raw.OptionalResourceMutation,raw.OptionalIdentityWrite),baseline.Storage,work.Characters);
+                 return new S3PreparedEventCommit{Work=work,Request=request};
+             }
+             catch
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
+@@ -93,7 +93,7 @@
+                 foreach(var row in page){var state=ExpeditionState.Decode(row.Snapshot.State);if(state.CharacterId!=row.CharacterId)throw new InvalidDataException("S4_CUSTODY_CHARACTER_IDENTITY");foreach(var item in state.Items.Where(i=>i.Id==uid))found.Add(S4Stored(item));}cursor=page[page.Count-1].CharacterId;}
+             cursor=null;
+             for(;;){var page=await store.ReadEntitiesPageByKindAsync(worldId,new[]{"corpse"},cursor,256,lifetime.Token);if(page.Count==0)break;
+-                foreach(var row in page){if(row.Tombstone)continue;if(row.FormatVersion!=S2Corpse.Format)throw new InvalidDataException("S4_CUSTODY_CORPSE_FORMAT");var corpse=S2Corpse.Decode(row.Payload);foreach(var item in corpse.Items.Where(i=>i.Id==uid))found.Add(S4Stored(item));}cursor=page[page.Count-1].EntityId;}
++                foreach(var row in page){if(row.Tombstone)continue;var corpse=DecodeStoredCorpse(row);foreach(var item in corpse.Items.Where(i=>i.Id==uid))found.Add(S4Stored(item));}cursor=page[page.Count-1].EntityId;}
+             foreach(var item in s3Realm.Storage.Containers.SelectMany(c=>c.Items).Where(i=>i.Id==uid))found.Add(S4ZoneItems.Copy(item));
+             foreach(var item in s3Realm.Auction.Lots.Where(l=>l.Item!=null).SelectMany(l=>l.Item.Items).Where(i=>i.Id==uid))
+                 found.Add(new S3StorageItem{Id=item.Id,ParentId=item.ParentId,Template=item.Template,Slot=item.Slot,Quantity=item.Quantity,WaterMl=item.WaterMl,Origin=item.Origin,ChargeSeconds=item.ChargeSeconds,H=item.H,M=item.M,Contaminated=item.Contaminated,BoltState=item.BoltState,ChamberState=item.ChamberState});
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
+@@ -153,9 +153,8 @@
+                 if(!work.Characters.TryGetValue(corpse.OwnerCharacterId,out var character)||character.Death==null||character.Death.CorpseId!=corpse.Id)return entity;
+                 var death=character.Death;
+                 if(corpse.X==death.X&&corpse.Y==death.Y&&corpse.Z==death.Z)return entity;
+-                var placed=new S2Corpse(corpse.Id,corpse.OwnerCharacterId,corpse.BodyId,corpse.DeathOperationId,corpse.DeathUnixSeconds,
+-                    death.X,death.Y,death.Z,corpse.Items.Select(i=>i.Copy()).ToList(),corpse.Appearance,corpse.SkinTone,corpse.Hair);
+-                return new EntityWrite(entity.EntityId,entity.Kind,entity.ExpectedVersion,entity.FormatVersion,placed.Encode(),false,entity.ExpiresAt);
++                var placed=corpse.WithPosition(death.X,death.Y,death.Z);
++                return new EntityWrite(entity.EntityId,entity.Kind,entity.ExpectedVersion,S2Corpse.Format,placed.Encode(),false,entity.ExpiresAt);
+             }).ToArray();
+             return new WorldTransaction(raw.ServerId,raw.ActorCharacterId,raw.OperationId,raw.Characters,entities,raw.Result,raw.OptionalResourceMutation,raw.OptionalIdentityWrite);
+         }

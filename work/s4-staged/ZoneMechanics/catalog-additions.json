@@ -1,0 +1,96 @@
+{
+  "kind": "Root merge proposals; do not apply before ZonePopulation catalog freeze",
+  "item_ids": [
+    {
+      "id": 80,
+      "identifier": "ArtifactBelt",
+      "name": "Пояс артефактов",
+      "grams": 450,
+      "stack": 1
+    },
+    {
+      "id": 81,
+      "identifier": "RadiationMedicine",
+      "name": "Противорадиационный препарат",
+      "grams": 50,
+      "stack": 5
+    },
+    {
+      "id": 82,
+      "identifier": "PsiMedicine",
+      "name": "Пси-препарат",
+      "grams": 50,
+      "stack": 5
+    },
+    {
+      "id": 83,
+      "identifier": "EmissionProtection",
+      "name": "Защитный костюм выброса",
+      "grams": 6500,
+      "stack": 1,
+      "chargeSeconds": 180,
+      "equipSlot": "Armor"
+    },
+    {
+      "id": 84,
+      "identifier": "PsiProtection",
+      "name": "Пси-защитный шлем",
+      "grams": 1500,
+      "stack": 1,
+      "chargeSeconds": 180,
+      "equipSlot": "Headgear"
+    }
+  ],
+  "slot_ids": [
+    {
+      "id": 13,
+      "identifier": "ArtifactBelt"
+    },
+    {
+      "id": 14,
+      "identifier": "Artifact1"
+    },
+    {
+      "id": 15,
+      "identifier": "Artifact2"
+    },
+    {
+      "id": 16,
+      "identifier": "Artifact3"
+    },
+    {
+      "id": 17,
+      "identifier": "Artifact4"
+    },
+    {
+      "id": 18,
+      "identifier": "Artifact5"
+    },
+    {
+      "id": 19,
+      "identifier": "Artifact6"
+    }
+  ],
+  "file_merges": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+      "instructions": [
+        "Append explicit S1ItemTemplate names =80..84 as above; leave mutant64..79 intact.",
+        "Append explicit S1ItemSlot names=13..19 as above; keep byte encoding.",
+        "UnitGrams add real template cases with grams above; StackLimit medicine81/82=5.",
+        "CarryLimitGrams replace expression by checked((int)Math.Floor((S1InventoryCatalog.BaseCapacityGrams+(items.Any(i=>i.Template==S1ItemTemplate.Backpack && i.Slot==S1ItemSlot.Backpack)?S1InventoryCatalog.BackpackBonusGrams:0)+StrengthCarryBonusGrams)*(1+S4ArtifactCarryFraction))). Do not add weight to passport base before multiplier twice.",
+        "Make ChargeSeconds initialization: special83/84=180; Battery=3600; Artifact=36000; everything else0. Existing save/template factory must preserve actual ChargeSeconds; no recharge/refill of old items."
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs",
+      "instructions": [
+        "In S3ItemTree.Template initialize special gear83/84 ChargeSeconds=180 for new authored unit only. No generic zero→full normalization.",
+        "In existing S3Economy.BuyUnit, after var condition=.2m+.8m*H/100 add: if(item.Template==S1ItemTemplate.Artifact)condition=condition*S3Exact.From(S4ZoneArtifactRules.PriceFactor(item.ChargeSeconds)); Both offered and reverse cap then include actual charge/inert residual10% authored price. Existing S3StoredItem.Stamp binds UID/H/M/charge. NPC artifact row BuyFromPlayer=true, SellToPlayer=false, AcceptDestroyed=true; no NPC mint or recharge. Add real names/templates80..84 after ZonePopulation freeze."
+      ]
+    }
+  ],
+  "authored_not_canonical": [
+    "Item grams and names, special gear180 seconds full-charge, artifact rarity70/25/5, profiles10/15/20%, radiation.01-.04 per second, anomaly damage/stage durations, action impairment.85 are initial content values; canonical boundaries stay unchanged."
+  ]
+}

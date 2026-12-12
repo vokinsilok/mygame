@@ -1,0 +1,39 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs
+@@ -19,7 +19,7 @@
+     // Явный одноразовый repair: без InitializeOnLoad, generation, БД, входа в игру и SaveScene авторских сцен.
+     public static class S4WorldPolishRepair77
+     {
+-        public const string Repair = "Assets/DevGame/S4/OriginalWorld/original-002/Repairs/world-polish-077-r2";
++        public const string Repair = "Assets/DevGame/S4/OriginalWorld/original-002/Repairs/world-polish-077-r3";
+         public const string Runtime = Repair + "/manifest-runtime.json", Full = Repair + "/manifest-navigable.json";
+         public const string Receipt = Repair + "/RECEIPT.json", Measurements = Repair + "/MEASUREMENTS.json";
+         const string ScenePath = "Assets/DevGame/S4/Scenes/ZoneWorld_S4.unity";
+@@ -33,7 +33,7 @@
+         const string AuthorSha = "f2e2aea7a6d90bffd0c0c5a016cf9e5bcc09bbe5b38ae9f1a9f347c6cd1c3bc4";
+         const string TruckId = "2bdcf0f3-f5fa-4bf7-ec11-abd0e666e81f";
+         const string Helper = "Assets/DevGame/S4/Editor/S4WorldPolishRepair77.cs";
+-        const string Preimage = "work/s4-integration/world-polish77-execution-r2/ZoneWorld_S4.before.txt";
++        const string Preimage = "work/s4-integration/world-polish77-execution-r3/ZoneWorld_S4.before.txt";
+         static readonly long[] MainLabelIds = { 1354709262, 1810075397 }; // Основной guide, две стороны; backup z380 исключён.
+         static readonly string[] OldVisual = {
+             "Assets/DevGame/S4/OriginalWorld/original-002/Scenes/surface-19-21-visual.unity",
+@@ -145,7 +145,8 @@
+                             Sources.Add(new JObject { ["path"] = path, ["sha256"] = digest, ["metaSha256"] = meta, ["colliders"] = solids.Length });
+                         }
+                         Need(Sources.Count == 9, "MEASUREMENT_TILE_NEIGHBOURHOOD");
+-                        Scene = SceneManager.CreateScene("S4Polish77Measurement", new CreateSceneParameters(LocalPhysicsMode.Physics3D));
++                        Scene = EditorSceneManager.NewPreviewScene();
++                        Need(Scene.IsValid() && EditorSceneManager.IsPreviewScene(Scene), "MEASUREMENT_PREVIEW_SCENE_SCOPE");
+                         Need(Physics.IsValid() && Physics != UnityEngine.Physics.defaultPhysicsScene, "MEASUREMENT_PHYSICS_SCOPE");
+                         foreach (var collider in colliders) Clone(collider);
+                         UnityEngine.Physics.SyncTransforms();
+@@ -186,7 +187,7 @@
+                 SceneManager.MoveGameObjectToScene(root, Scene); root.transform.SetPositionAndRotation(new Vector3(p.X, p.Y, p.Z) + rotation * (Vector3.up * content.IssueCenterY), rotation);
+                 root.AddComponent<BoxCollider>().size = content.IssueHalfExtents * 2;
+             }
+-            public void Dispose() { if (Scene.IsValid() && Scene.isLoaded) Need(EditorSceneManager.CloseScene(Scene, true), "MEASUREMENT_LOCAL_SCENE_CLOSE_FAILED"); }
++            public void Dispose() { if (Scene.IsValid() && Scene.isLoaded) Need(EditorSceneManager.ClosePreviewScene(Scene), "MEASUREMENT_PREVIEW_SCENE_CLOSE_FAILED"); }
+         }
+         static JObject MeasureTruck(S4VehicleContent content, JObject manifest, JObject full)
+         {

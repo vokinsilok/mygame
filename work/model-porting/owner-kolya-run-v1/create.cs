@@ -1,0 +1,1 @@
+DevGame.VisualSlice.EditorTools.OwnerKolyaRunSample.Create();return true;

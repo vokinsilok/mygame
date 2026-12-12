@@ -1,0 +1,123 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "t4-guide-depot75-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "pause",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 3
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20
+    },
+    {
+      "id": "afterView",
+      "kind": "wait",
+      "seconds": 0.4,
+      "timeout": 3
+    },
+    {
+      "id": "coldQuote",
+      "kind": "request",
+      "action": "service-quote",
+      "args": {
+        "action": "storage",
+        "params": {
+          "command": "Travel",
+          "point": "guide-main",
+          "route": "hub-zastava-depot",
+          "destination": "depot"
+        }
+      },
+      "timeout": 25,
+      "allow_error": true
+    },
+    {
+      "id": "preloadWait",
+      "kind": "wait",
+      "seconds": 2,
+      "timeout": 5
+    },
+    {
+      "id": "quote",
+      "kind": "request",
+      "action": "service-quote",
+      "args": {
+        "action": "storage",
+        "params": {
+          "command": "Travel",
+          "point": "guide-main",
+          "route": "hub-zastava-depot",
+          "destination": "depot"
+        }
+      },
+      "timeout": 25,
+      "expect": {
+        "response.detail.service.Token": {
+          "$exists": true
+        },
+        "response.detail.service.Total": 200
+      }
+    },
+    {
+      "id": "travel",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "Travel",
+        "point": "guide-main",
+        "route": "hub-zastava-depot",
+        "destination": "depot",
+        "token": {
+          "$ref": "quote.response.detail.service.Token"
+        }
+      },
+      "timeout": 25
+    },
+    {
+      "id": "arrivalLoad",
+      "kind": "wait",
+      "seconds": 3,
+      "timeout": 6
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "money": 99793,
+        "current_position.x": {
+          "$gte": 2300
+        },
+        "current_position.z": {
+          "$gte": 3300
+        },
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    },
+    {
+      "id": "depotView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20
+    },
+    {
+      "id": "frame",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

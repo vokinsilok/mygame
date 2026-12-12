@@ -1,0 +1,21 @@
+--- a/work/s3-t3-load/load-clients-activity-v1.py
++++ b/work/s3-t3-load/load-clients-activity-storage-v2.py
+@@ -31,7 +31,7 @@
+ native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v1'
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v2-first-measured'
+ TRAFFIC_LAYOUT_SHA256 = '44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64'
+ TRAFFIC_BOUNDS_SHA256 = 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9'
+ STORAGE_PERIMETER_POSES = {**{i: (-7.5 + i * 1.5, -3.0) for i in range(11)},
+@@ -468,7 +468,8 @@
+             fee = number(quote.get('Fee'))
+             await self.request('bank-transfer', recipient=recipient, amount=1, token=quote['Token'])
+             self.fees += fee
+-        if (measured and self.storage_role and turn % 16 == self.ordinal % 16
++        if (measured and self.storage_role
++                and (self.storage_first_completed_at is None or turn % 16 == self.ordinal % 16)
+                 and self.initial_material and not self.storage_pending):
+             self.service_queue.enqueue(self.ordinal)
+             self.storage_pending = True

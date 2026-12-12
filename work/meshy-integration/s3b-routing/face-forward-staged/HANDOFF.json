@@ -1,0 +1,10 @@
+{
+  "id": "MESHY-S3B-FACE-FORWARD-v2",
+  "status": "written-source-review-requested-not-compiled-not-run",
+  "scope": "Один coherent delta из2файлов, supersedes прежний одиночный8йpacket. Reviewed7 manifest и active/clone не изменяются.",
+  "delta": "S2AvatarCosmetics.TryExplicitBodyForward(root,up,out forward) рекурсивно ищет MeshyBodyForward, включая inactive, исключая Camera/FP ancestors; null→false/out zero. Используется только конечная ненулевая projected marker.forward. FaceForward сначала вызывает helper с Vector3.up; Equipment.FindFaceForward сначала вызывает с собственным up. Вся прежняя fallback-эвристика каждой функции сохранена дословно и не делегируется между ними.",
+  "builderContract": "Один неанимируемый Transform MeshyBodyForward внутри derived model root, его root-space orientation задаётся из bind foot→toe. S2RenderClone копирует Transform. Runtime не вычисляет направление из анимируемого носка.",
+  "limits": "Меняется направление procedural head/hair/preview и ArmorAttach при marker, не анатомия/материалы головы. Это не заявление о реалистичном Meshy-персонаже. NV/RPC/сеть/ownerFP не добавлены. Legacy FaceForward/Equipment fallback сохраняют прежние предпосылки ненулевого root; null-safe именно Try helper.",
+  "validation": "Diff просматривается вручную; source preimage SHA сверяются перед передачей. Компиляция/Unity/Blender/native/тесты не запускались; formal source review main/root обязателен.",
+  "activeOrCloneWrites": []
+}

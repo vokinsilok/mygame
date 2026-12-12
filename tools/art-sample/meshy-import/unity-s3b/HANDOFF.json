@@ -1,0 +1,66 @@
+{
+  "id": "MESHY-S3B-SOURCE-FREEZE-13",
+  "status": "Исходники готовы к guarded promotion и общей canonical client/server сборке. В игре не проверено, владельцем не принято.",
+  "promotion": {
+    "manifest": "tools/art-sample/meshy-import/unity-s3b/PROMOTION.json",
+    "sha256": "b35016e37e1dd5648b3e2545eec8f8419ff35f8e378735327a3471f1effb7b95",
+    "files": 254,
+    "bytes": 549636704,
+    "preimageConflictsAtFreeze": 0,
+    "policy": "Проверить все beforeSHA256/отсутствие новых targets до записи. Переносить только перечисленные payload-файлы; shared package helper — по canonical packages target, не LocalPackages.",
+    "scene": "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity",
+    "canonicalBuild": "Root выбирает новую сцену явно и собирает согласованные client/server с текущими QA fixes. Старый Meshy BuildMac направлен на R4 и для S3B не подходит. Отдельная clone app сборка пропущена по согласованию.",
+    "fullPackageHashes": "tools/art-sample/meshy-import/unity-s3b/SOURCE_HASHES.json"
+  },
+  "changed": [
+    "Одежда MeshyJacket/MeshyTrousers/MeshyBoots на существующих Generic RunSample bones; первый full body разделён только в derived mesh на BodyBase и BaseTorso/BasePants/BaseBoots fallback старого костюма.",
+    "Fitted 6b45/6b47 wrappers используют только LOD0/LOD1; пять существующих Resources иконок Torso/Pants/Boots/ArmorVest/Helmet заменены с сохранением PNG.meta.",
+    "Новая S3_Meshy_S3B сцена наследует R4: АК/FPруки/IK/carrier/crate/Medkit остаются. Отдельный display без collider/network/scripts/новых ID: ПМК-4, канистра, перчатки, шапка и завершающие полевые брюки на вешалке. Late брюки не заменяют Pants5.",
+    "S1Player.prefab изменён ровно одной строкой RemoteCharacterPresentation.profile. GUID e44795bf1f0894c8e84348d8ab007c20 и порядок NetworkBehaviour сохранены; новый profile GUID 9c01f01c59a0d464dbd57c7832e32667.",
+    "Runtime overlay 10 файлов из reviewed7+faceForward2+corpse1: public visibility bits4/8/16, owner equipment preview, MeshyBodyForward Transform marker и fallback corpse outfit. Не изменяет protocol/save/item IDs/action timers.",
+    "BodyBase/BaseTorso/BasePants/BaseBoots компактированы по used vertices: суммарный VB257824→59077; весь набор семи skin136580. Видимые triangles/attributes/bindposes/material slots неизменны."
+  ],
+  "productionSources": {
+    "helpers": "tools/art-sample/meshy-import/unity-s3b/Editor/",
+    "helperCount": 10,
+    "configAndActualCageAnchors": "tools/art-sample/meshy-import/unity-s3b/config/MESHY_S3B_BUILD.json",
+    "sourceSHAAndProvenance": "tools/art-sample/meshy-import/unity-s3b/SOURCE_INPUTS.json",
+    "guard": "Helpers исполняются только в точной isolated work/meshy-integration/PreviewProject. При повторном производстве помещать в Assets/DevGame/S1/Editor существующей DevGame.S1.Editor assembly; не переносить в active Unity.",
+    "bodyFit": "Снимок bind-pose bone TRS, basis исходного BodyRenderer, те же130 bones/rootBone и bindposes. A-pose jacket cage сохраняет UV; веса переносятся barycentric nearest-body-triangle с laterality/anatomy filters, caps jacket.14m/pants&boots.12m. Итог missed0, geodesic fallback0, max bind matrix error0. Garment bounds покрывают исходный animated body.",
+    "derivedMask": "Старый baked vest и выступающий MI_fac_20_00_a neck flap убраны только в derived BodyBase; face material slot сохранён. Neck front/side просмотрены, видимой дыры нет. Raw/full source не меняется.",
+    "fbxUnitBasis": "FBX root unit scale100 сохранён внутри GeometryPose. Импортированные размеры проверялись до/после pose; wrapper не сбрасывает FBX root transform.",
+    "reproductionEntryPoints": [
+      "S3MeshyPreviewBuilder.ImportS3BAndInspect — восемь статических источников и InspectBindSource",
+      "S3BPresentationBuilder.BuildFittedBody/BuildEquipmentWrappers/BuildIcons — actual config; S3BContacts.Run — bind/idle/run/gear front/back/side",
+      "S3MeshyPreviewBuilder.ImportSafePMKAndContacts — safe single LOD0 и двуслойный material remap",
+      "S3BPresentationBuilder.FinalizeSceneAndContract — derived scene и profile-only routing",
+      "S3MeshyPreviewBuilder.FinalizeLateSourcePacket — late display, subset compaction, финальный scene contract/counter"
+    ],
+    "configNote": "После последнего Unity status/calibrationStatus/fitStatus строки обновлены с phaseA/pending на факт Editor просмотра; численные fit/cage/paths не менялись."
+  },
+  "checked": {
+    "unity": "6000.3.27f1 graphics batchmode, job-worker-count2, последний production проход exit0, C# compile без ошибок; не тестовый/игровой прогон",
+    "sceneContract": "340/340 collider records, 6/6 anchors, player prefab reference/GUID, scene NetworkObjects0 и M700 прежние; source R4 scene SHA exact",
+    "skeleton": "1 Animator,130 существующих bones, same bones/rootBone, readable derived meshes; max bind-matrix error0",
+    "visuals": "Actual Editor CONTACTSHEET bind/idle/run/equipment front/back/side, neck front/side, 512px icons и DISPLAY_COUNTER просмотрены; одежда допущена к дальнейшему игровому просмотру координатором, не art acceptance",
+    "pmk4": "Только safe static LOD0. Canonical binary FBX16746tris+522quads=17790 совпадает с Unity17790; near-zero/repeated-index triangles0. Исторический Blender roundtrip17785 сохранён явно как противоречивое наблюдение; причина разницы не установлена. Старые defect/far LOD не включены.",
+    "evidence": "tools/art-sample/meshy-import/unity-s3b/evidence/"
+  },
+  "protectedAndExcluded": [
+    "Active Unity/CURRENT/raw/shared root packages не записывались. Original3 scenes+meta и R4 S3_Meshy scene+meta exact; source body/profile exact.",
+    "Player.meta, DefaultNetworkPrefabs.asset, EditorBuildSettings.asset и пять существующих icon.meta exact. В payload нет Packages/ProjectSettings/LocalPackages/DefaultNetworkPrefabs/source scenes/Editor helpers.",
+    "R2/R3/R4 apps/reports не менялись. Утрата прежнего r2-prePose intermediate JSON уже обозначена, восстановление не предпринималось.",
+    "Private geometry query/receipts и временный S3ServerGeometryReadback excluded. New pending Meshy refs/backpack excluded; freeze13, новых assets не добавлять."
+  ],
+  "limitations": [
+    "Существующая procedural cartoon head остаётся временной. Это не Meshy human, не реализм и не художественная приёмка.",
+    "Новая S3B одежда/equipment/display/иконки ещё не проверены в реальной игре; нужны canonical client/server build и actual показ.",
+    "Снятие/надевание по сети, owner preview, corpse fallback, анимации во всём диапазоне и нагрузка50/soak этим Editor пакетом не доказаны; T3 остаётся HOLD.",
+    "Новых gameplay template IDs/коллизий display/серверных actions/сохранений пакет не создаёт."
+  ],
+  "processesAtHandoff": {"Unity": 0, "Blender": 0, "native": 0},
+  "appBuilt": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "next": "Root: проверить guarded manifest, применить единый source пакет вместе с reviewed runtime overlay/актуальными QA fixes, затем одна canonical client/server сборка и реальный S3 показ. Текущая итерация завершена."
+}

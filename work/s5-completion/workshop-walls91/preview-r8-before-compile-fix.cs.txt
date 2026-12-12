@@ -1,0 +1,109 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace DevGame.S1.Editor
+{
+    // Explicit, isolated Editor rendering only. Never saves a scene, asset or game state.
+    public static class S5WorkshopWallPreview93
+    {
+        public static async void Run()
+        {
+            if(System.Threading.SynchronizationContext.Current==null)throw new InvalidOperationException("S5_WALL_MAIN_CONTEXT_REQUIRED");
+            int mainThread=System.Threading.Thread.CurrentThread.ManagedThreadId;
+            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("S5_WALL_PREVIEW_BATCH_EDIT_ONLY");
+            string repo=Path.GetFullPath(Path.Combine(Application.dataPath,"../../../.."));
+            string output=Path.Combine(repo,"work/s5-completion/workshop-walls91/preview-r8");
+            if(Directory.Exists(output))throw new InvalidOperationException("S5_WALL_PREVIEW_CREATE_ONLY");
+            Directory.CreateDirectory(output);
+            string main="Assets/DevGame/S4/Scenes/ZoneWorld_S4.unity";
+            string root="Assets/DevGame/S4/OriginalWorld/original-002/Repairs/unified-ground-081/Visual/";
+            var paths=new[]{main,root+"surface-15-15-visual.unity",root+"surface-15-16-visual.unity",root+"surface-16-15-visual.unity",root+"surface-16-16-visual.unity"};
+            var pins=paths.ToDictionary(p=>p,p=>Hash(Path.Combine(repo,"apps/unity/DevGame",p)));
+            var scenes=new List<Scene>();RenderTexture texture=null;var frames=new JArray();
+            var quality=(shadows:QualitySettings.shadows,resolution:QualitySettings.shadowResolution,distance:QualitySettings.shadowDistance,cascades:QualitySettings.shadowCascades,splits:QualitySettings.shadowCascade4Split,projection:QualitySettings.shadowProjection,aa:QualitySettings.antiAliasing);
+            string qualityPath=Path.Combine(repo,"apps/unity/DevGame/ProjectSettings/QualitySettings.asset"),qualityHash=Hash(Path.Combine(repo,"apps/unity/DevGame/ProjectSettings/QualitySettings.asset"));
+            Exception failure=null;JObject report=null;var temporaryMaterials=new List<Material>();Texture2D flatNormal=null;
+            try
+            {
+                Scene scene=EditorSceneManager.OpenPreviewScene(main);scenes.Add(scene);
+                foreach(string path in paths.Skip(1))
+                {
+                    Scene tile=EditorSceneManager.OpenPreviewScene(path);scenes.Add(tile);
+                    foreach(var go in tile.GetRootGameObjects())SceneManager.MoveGameObjectToScene(go,scene);
+                }
+                foreach(var behaviour in scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MonoBehaviour>(true)))
+                    if(behaviour!=null)behaviour.enabled=false;
+                var renderers=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MeshRenderer>(true)).ToArray();
+                var textRenderers=renderers.Where(r=>r.GetComponent<TextMesh>()!=null||r.GetComponents<Component>().Any(c=>c!=null&&c.GetType().FullName=="TMPro.TextMeshPro")).Select(r=>(renderer:r,enabled:r.enabled)).ToArray();
+                var plaster=renderers.Where(r=>r.sharedMaterials.Any(m=>m!=null&&m.shader.name=="DevGame/RealismSample/WallWeatheringV5")).Select(r=>(renderer:r,materials:r.sharedMaterials)).ToArray();
+                var plan=JObject.Parse(File.ReadAllText(Path.Combine(repo,"work/s5-completion/workshop-walls91/COPLANAR93.json")));
+                var replacements=plan["meshes"].ToDictionary(x=>(string)x["old"],x=>(string)x["new"]);
+                var meshRows=renderers.Select(r=>r.GetComponent<MeshFilter>()).Where(f=>f!=null&&f.sharedMesh!=null&&replacements.ContainsKey(AssetDatabase.GetAssetPath(f.sharedMesh))).Select(f=>(filter:f,original:f.sharedMesh,repaired:AssetDatabase.LoadAssetAtPath<Mesh>(replacements[AssetDatabase.GetAssetPath(f.sharedMesh)]))).ToArray();
+                if(meshRows.Length!=replacements.Count||meshRows.Any(x=>x.repaired==null))throw new InvalidOperationException("S5_REPAIR_BINDING_COUNT");
+                foreach(var x in meshRows){var m=x.filter.transform.localToWorldMatrix;for(int a=0;a<4;a++)for(int b=0;b<4;b++)if(Mathf.Abs(m[a,b]-(a==b?1:0))>1e-6f)throw new InvalidOperationException("S5_REPAIR_WORLD_TRANSFORM");}
+                var lights=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Light>(true)).ToArray();
+                var original=lights.Select(l=>(light:l,enabled:l.enabled,shadows:l.shadows,bias:l.shadowBias,normal:l.shadowNormalBias)).ToArray();
+                var configured=RenderSettings.sun;
+                var primary=lights.FirstOrDefault(l=>configured!=null&&l.name==configured.name&&l.type==LightType.Directional&&l.enabled&&l.gameObject.activeInHierarchy)??lights.Where(l=>l.type==LightType.Directional&&l.enabled&&l.gameObject.activeInHierarchy).OrderByDescending(l=>l.intensity).FirstOrDefault();
+                var lightReport=JArray.FromObject(original.Select(x=>new{name=x.light.name,enabled=x.enabled,active=x.light.gameObject.activeInHierarchy,type=x.light.type.ToString(),intensity=x.light.intensity,primary=x.light==primary,shadows=x.shadows.ToString(),bias=x.bias,normal=x.normal,rotation=V(x.light.transform.eulerAngles)}));
+                var walls=renderers.Where(r=>r.name.Contains("GEO_Building_BackWall")||r.name.Contains("GEO_Building_RightWall")||r.name.Contains("GEO_Building_GarageLintel")).ToArray();
+                var originalWalls=walls.Where(r=>r.name=="GEO_Building_BackWall"||r.name=="GEO_Building_RightWall"||r.name=="GEO_Building_GarageLintel").Select(r=>(renderer:r,enabled:r.enabled)).ToArray();
+                var wallReport=JArray.FromObject(walls.Select(r=>new{name=r.name,position=V(r.transform.position),rotation=V(r.transform.eulerAngles),scale=V(r.transform.lossyScale),bounds=new{center=V(r.bounds.center),size=V(r.bounds.size)},mesh=AssetDatabase.GetAssetPath(r.GetComponent<MeshFilter>().sharedMesh),materials=r.sharedMaterials.Select(m=>new{path=AssetDatabase.GetAssetPath(m),shader=m.shader.name}),r.receiveShadows,casting=r.shadowCastingMode.ToString()}));
+                var cameraObject=new GameObject("S5 read-only workshop diagnostic camera");SceneManager.MoveGameObjectToScene(cameraObject,scene);
+                var camera=cameraObject.AddComponent<Camera>();camera.scene=scene;camera.fieldOfView=75;camera.nearClipPlane=.05f;camera.farClipPlane=1200;
+                camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.40f,.48f,.60f);camera.allowHDR=true;camera.allowMSAA=true;
+                QualitySettings.shadows=ShadowQuality.All;QualitySettings.shadowResolution=ShadowResolution.VeryHigh;QualitySettings.shadowDistance=70;QualitySettings.shadowCascades=4;QualitySettings.shadowCascade4Split=new Vector3(.10f,.28f,.56f);QualitySettings.shadowProjection=ShadowProjection.StableFit;QualitySettings.antiAliasing=4;
+                texture=new RenderTexture(1600,900,24){antiAliasing=4};texture.Create();camera.targetTexture=texture;
+                foreach(var mode in new[]{"original","coplanar-repaired"})
+                {
+                    foreach(var x in original){x.light.enabled=x.enabled;x.light.shadows=x.shadows;x.light.shadowBias=x.bias;if(x.light.type==LightType.Point){if(mode=="no-point-lights")x.light.enabled=false;if(mode=="no-point-shadows")x.light.shadows=LightShadows.None;if(mode=="point-bias-015")x.light.shadowBias=.15f;}}
+                    foreach(var x in textRenderers)x.renderer.enabled=x.enabled&&mode!="no-world-text";
+                    foreach(var x in originalWalls)x.renderer.enabled=x.enabled&&mode!="no-original-wall-copy";
+                    foreach(var x in meshRows)x.filter.sharedMesh=mode=="coplanar-repaired"?x.repaired:x.original;
+                    if(mode=="no-shadows")foreach(var x in original)x.light.shadows=LightShadows.None;
+                    if(mode=="only-primary-sun")foreach(var x in original)if(x.light.type==LightType.Directional&&x.light!=primary)x.light.enabled=false;
+                    foreach(var view in new[]{"front","right"})
+                    {
+                        camera.transform.position=view=="front"?new Vector3(-1.03630471f,1.91999984f,8.162212f):new Vector3(-1.375f,2.705f,10);
+                        camera.transform.rotation=view=="front"?Quaternion.LookRotation(new Vector3(-.00008156f,.03954046f,-.9992181f)):Quaternion.Euler(0,90,0);
+                        await System.Threading.Tasks.Task.Delay(200);
+                        if(mainThread!=System.Threading.Thread.CurrentThread.ManagedThreadId)throw new InvalidOperationException("S5_WALL_CONTEXT_CHANGED");
+                        camera.Render();var previous=RenderTexture.active;RenderTexture.active=texture;
+                        var pixels=new Texture2D(texture.width,texture.height,TextureFormat.RGB24,false);
+                        try{pixels.ReadPixels(new Rect(0,0,texture.width,texture.height),0,0);pixels.Apply();string file=Path.Combine(output,mode+"-"+view+".png");File.WriteAllBytes(file,pixels.EncodeToPNG());frames.Add(new JObject{["mode"]=mode,["view"]=view,["file"]=file,["sha256"]=Hash(file)});}
+                        finally{RenderTexture.active=previous;UnityEngine.Object.DestroyImmediate(pixels);}
+                    }
+                }
+                foreach(var p in pins)if(Hash(Path.Combine(repo,"apps/unity/DevGame",p.Key))!=p.Value)throw new InvalidOperationException("S5_WALL_SOURCE_SCENE_CHANGED");
+                report=new JObject{["scope"]="ISOLATED_ACTUAL_EDITOR_RENDER_NOT_NATIVE_OR_RUNTIME_CAUSE_PROOF",["graphics"]=SystemInfo.graphicsDeviceType.ToString(),["device"]=SystemInfo.graphicsDeviceName,["wallRendererCount"]=walls.Length,["plasterRendererCount"]=plaster.Length,["wallMaterialCount"]=matte.Count,["originalWallCopies"]=JArray.FromObject(originalWalls.Select(x=>new{name=x.renderer.name,enabled=x.enabled,active=x.renderer.gameObject.activeInHierarchy})),["wallRenderers"]=wallReport,["lights"]=lightReport,["frames"]=frames,["sourceScenePins"]=JObject.FromObject(pins),["sourceScenesUnchanged"]=true,["networkOrDatabaseStarted"]=false,["savedAnySceneOrAsset"]=false,["nativeWeatherLightingExactlyReplayed"]=false,["changedMeshBindingsInPreviewOnly"]=meshRows.Length,["allSelectedMeshTransformsIdentity"]=true,["textRenderers"]=JArray.FromObject(textRenderers.Select(t=>new{name=t.renderer.name,enabled=t.enabled,shader=t.renderer.sharedMaterial!=null?t.renderer.sharedMaterial.shader.name:""}))};
+                Debug.Log("S5_WALL_PREVIEW91_RENDERED_REVIEW_REQUIRED");
+            }
+            catch(Exception e){failure=e;}
+            finally
+            {
+                if(flatNormal!=null)UnityEngine.Object.DestroyImmediate(flatNormal);
+                foreach(var material in temporaryMaterials)if(material!=null)UnityEngine.Object.DestroyImmediate(material);
+                QualitySettings.shadows=quality.shadows;QualitySettings.shadowResolution=quality.resolution;QualitySettings.shadowDistance=quality.distance;QualitySettings.shadowCascades=quality.cascades;QualitySettings.shadowCascade4Split=quality.splits;QualitySettings.shadowProjection=quality.projection;QualitySettings.antiAliasing=quality.aa;
+                if(texture!=null){texture.Release();UnityEngine.Object.DestroyImmediate(texture);}
+                for(int i=scenes.Count-1;i>=0;i--)if(scenes[i].IsValid())EditorSceneManager.ClosePreviewScene(scenes[i]);
+            }
+            try{
+                if(failure!=null)throw failure;
+                if(Hash(qualityPath)!=qualityHash)throw new InvalidOperationException("S5_WALL_QUALITY_RESTORE_BYTES_DIFFER");
+                report["qualitySettingsRestoredExactBytes"]=true;report["waitedBetweenCameraRendersMilliseconds"]=200;
+                File.WriteAllText(Path.Combine(output,"RESULT.json"),report.ToString());EditorApplication.Exit(0);
+            }catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
+        }
+        static JObject V(Vector3 v)=>new JObject{["x"]=v.x,["y"]=v.y,["z"]=v.z};
+        static string Hash(string path){using(var h=SHA256.Create())using(var stream=File.OpenRead(path))return BitConverter.ToString(h.ComputeHash(stream)).Replace("-","").ToLowerInvariant();}
+    }
+}

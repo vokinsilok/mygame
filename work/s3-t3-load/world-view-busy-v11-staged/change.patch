@@ -1,0 +1,36 @@
+--- /Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/load-clients-capture-clock-v10.py
++++ /Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/load-clients-world-view-busy-v11.py
+@@ -31,9 +31,10 @@
+ native = module('s3_load_native', ROOT / 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v10-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock'
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v11-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock-exact-world-view-retry'
+ HOST_CLOCK_MAX_SKEW_SECONDS = 5  # Прежний порог wall/monotonic audit collectors.
+ PARTICIPANT_BUSY_ERROR = 'Участник занят другим действием. Повторите позже'
++WORLD_VIEW_BUSY_ERROR = 'Мир занят. Повторите действие'
+ REQUEST_ATTEMPT_LIMIT = 4
+ REQUEST_RETRY_DELAY_SECONDS = .25
+ REQUEST_LOGICAL_TIMEOUT_SECONDS = 25
+@@ -451,8 +452,11 @@
+                     return full
+                 if full['status'] == 'response_error':
+                     last_error = full
+-                if full['response'].get('error') != PARTICIPANT_BUSY_ERROR:
++                error = full['response'].get('error')
++                if error != PARTICIPANT_BUSY_ERROR and not (action == 'view' and error == WORLD_VIEW_BUSY_ERROR):
+                     raise ValueError('NATIVE_ACTION_FAILED')
++                if error == WORLD_VIEW_BUSY_ERROR:
++                    self.request_busy_counts['world_view_rejections'] += 1
+                 self.request_busy_counts['rejections'] += 1
+                 self.request_busy_actions['rejections'][action] += 1
+                 if self.request_busy_first_rejection is None:
+@@ -762,7 +766,7 @@
+                     'max_backstep_seconds': self.network_clock_backstep_max_seconds,
+                     'first': self.network_clock_backstep_first, 'last': self.network_clock_backstep_last},
+                 'request_busy_retry': {key: self.request_busy_counts[key]
+-                    for key in ('rejections', 'retry_attempts', 'successful_requests')} | {
++                    for key in ('rejections', 'retry_attempts', 'successful_requests', 'world_view_rejections')} | {
+                     'actions': {key: dict(value) for key, value in self.request_busy_actions.items()},
+                     'first_rejection': self.request_busy_first_rejection,
+                     'same_operation_success': self.request_busy_first_success},

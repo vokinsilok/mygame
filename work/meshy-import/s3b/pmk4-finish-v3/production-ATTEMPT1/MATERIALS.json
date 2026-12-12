@@ -1,0 +1,51 @@
+{
+  "fbxAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "globalScale": 1,
+  "materials": [
+    {
+      "fbxMaterialName": "PMK4_RubberBody_M0",
+      "shader": "Standard",
+      "mode": "Opaque",
+      "maps": {
+        "BaseColor": "textures/m000_material-0_BaseColor.png",
+        "Normal": "textures/m000_material-0_Normal.png",
+        "MetallicSmoothness": "textures/m000_material-0_MetallicSmoothness.png",
+        "AO": "textures/m000_material-0_AO.png"
+      },
+      "normalConvention": "OpenGL+Y",
+      "occlusionStrength": 1,
+      "bodyUVPreserved": true
+    },
+    {
+      "fbxMaterialName": "PMK4_ClearVisor_M1",
+      "shader": "Standard",
+      "mode": "Transparent",
+      "colorLinearRGBA": [
+        0.64,
+        0.78,
+        0.83,
+        0.28
+      ],
+      "metallic": 0,
+      "roughness": 0.075,
+      "smoothness": 0.925,
+      "alpha": 0.28,
+      "cull": "Off",
+      "suggestedUnityProperties": {
+        "_Mode": 3,
+        "_SrcBlend": 1,
+        "_DstBlend": 10,
+        "_ZWrite": 0,
+        "renderQueue": 3000,
+        "keyword": "_ALPHAPREMULTIPLY_ON"
+      },
+      "blenderPreviewTransmission": 0.72,
+      "IOR": 1.47,
+      "doubleSided": true,
+      "notes": "Thin smooth display visor. Unity Standard alpha material needs explicit remap; FBX alone cannot encode full transparency policy."
+    }
+  ]
+}

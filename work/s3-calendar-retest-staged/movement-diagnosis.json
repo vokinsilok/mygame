@@ -1,0 +1,233 @@
+{
+  "status": "STATIC_PREPARED_RUNTIME_PENDING",
+  "runtime_verified": false,
+  "failure": {
+    "source_summary_sha256": "7e46cb953bc3d6f2bcc01be079db7954701cf1add040aac174a5598adecab993",
+    "driver_failure": "CHILD_COLLECT_0_FAILED",
+    "sequence": 5,
+    "movement_start": {
+      "x": 1.325,
+      "y": 0.319999963,
+      "z": 10.0
+    },
+    "movement_target": {
+      "x": 10,
+      "z": 10,
+      "tolerance": 0.6
+    },
+    "last_actual_position": {
+      "x": 2.3,
+      "y": 0.319999844,
+      "z": 10.0
+    },
+    "accepted": 442,
+    "rejected": 0,
+    "control_expiry": 1793513533.823443,
+    "failure_sample_time": 1793513533.838,
+    "failure_code": "CONTROL_SEQUENCE_OR_DEADLINE",
+    "collect_RPC_sent": false
+  },
+  "cause": {
+    "collider": "GEO_Building_RightWall Collision",
+    "bounds": {
+      "min_x": 2.68,
+      "max_x": 3,
+      "min_z": 4.15,
+      "max_z": 13.85,
+      "min_y": 0.24,
+      "max_y": 3.88
+    },
+    "stopped_center_x": 2.3,
+    "capsule_radius": 0.35,
+    "skin": 0.03,
+    "wall_min_minus_radius_skin": 2.3,
+    "explanation": "Straight east ray crosses solid right wall; input remains accepted until expired unchanged command is rejected by Poll. Deadline is symptom after blocked movement, not proof of net rejection."
+  },
+  "new_approach": {
+    "interior_aisle_x": 0.625,
+    "first_z": "captured current_position.z (avoid diagonal workbench corner)",
+    "waypoints": [
+      [
+        0.625,
+        "observedZ"
+      ],
+      [
+        0.625,
+        5.2
+      ],
+      [
+        0.5,
+        3.25
+      ],
+      [
+        7.75,
+        3.25
+      ],
+      [
+        7.75,
+        4
+      ],
+      [
+        9.5,
+        5.75
+      ],
+      [
+        9.5,
+        7.75
+      ],
+      [
+        8.5,
+        8.75
+      ],
+      [
+        8.5,
+        9
+      ]
+    ],
+    "legal_stance": [
+      8.5,
+      9
+    ],
+    "production_service_center": [
+      10,
+      0,
+      10
+    ],
+    "production_radius": 3.5,
+    "nominal_horizontal_distance": 1.8027756377319946,
+    "native_nearAuction_boolean_available": false,
+    "actual_near_proof": "root computes 3D distance from final real snapshot <=3.5, same production formula; no proximity bypass"
+  },
+  "new_interior_geometry": {
+    "workbench_max_x": -0.3,
+    "crate_min_x": 1.61,
+    "aisle_center_to_edges": [
+      0.925,
+      0.985
+    ],
+    "radius_skin_tolerance": 0.53,
+    "clearances_after_expansion": [
+      0.395,
+      0.455
+    ],
+    "right_front_pier_min_x": 1.3,
+    "front_pier_clearance_after_expansion": 0.145,
+    "walk_floor_top_y": 0.29,
+    "initial_departure_from_wall_contact": "move west away from physical contact, not a new overlap exemption"
+  },
+  "prior_actual_exterior_waypoints": [
+    {
+      "label": "auction-physical-arrival-waypoint-10",
+      "status": "movement_arrived",
+      "actual": {
+        "x": 0.6037514,
+        "y": 0.187936723,
+        "z": 3.24656844
+      },
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0251.json"
+    },
+    {
+      "label": "auction-physical-arrival-waypoint-11",
+      "status": "movement_arrived",
+      "actual": {
+        "x": 7.619779,
+        "y": 0.0299999118,
+        "z": 3.24997139
+      },
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0253.json"
+    },
+    {
+      "label": "auction-physical-arrival-waypoint-12",
+      "status": "movement_arrived",
+      "actual": {
+        "x": 7.809019,
+        "y": 0.0299999118,
+        "z": 3.86546254
+      },
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0255.json"
+    },
+    {
+      "label": "auction-physical-arrival-waypoint-13",
+      "status": "movement_arrived",
+      "actual": {
+        "x": 9.38287449,
+        "y": 0.0299999118,
+        "z": 5.668134
+      },
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0257.json"
+    },
+    {
+      "label": "auction-physical-arrival-waypoint-14",
+      "status": "movement_arrived",
+      "actual": {
+        "x": 9.49252,
+        "y": 0.0299999118,
+        "z": 7.617051
+      },
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0259.json"
+    },
+    {
+      "label": "auction-physical-arrival-waypoint-15",
+      "status": "movement_arrived",
+      "actual": {
+        "x": 8.609103,
+        "y": 0.07470769,
+        "z": 8.670609
+      },
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0261.json"
+    },
+    {
+      "label": "auction-physical-arrival-waypoint-16",
+      "status": "movement_arrived",
+      "actual": {
+        "x": 8.378263,
+        "y": 0.09449661,
+        "z": 8.97251
+      },
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0263.json"
+    },
+    {
+      "label": "auction-physical-arrival-waypoint-17",
+      "status": "movement_arrived",
+      "actual": {
+        "x": 8.612369,
+        "y": 0.0979616046,
+        "z": 9.025373
+      },
+      "evidence": "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0265.json"
+    }
+  ],
+  "no_mutating_business_RPC_in_route": true,
+  "old_evidence_immutable": true,
+  "owner_authorized_ordinary_new_pose_only": true,
+  "limitations": [
+    "Editor load-sites report certifies local load grid only, not this new interior transit",
+    "New aisle departure and actual actor3 followup remain untested until root native run",
+    "Other calendar collect actor1 arrival pose must be observed in r2; path preserves observedZ instead of blind diagonal",
+    "No nearAuction server boolean exported; compute from actual position under exact production radius"
+  ],
+  "files": {
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/calendar-route-calendar-r1/summary.json": "7e46cb953bc3d6f2bcc01be079db7954701cf1add040aac174a5598adecab993",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-1263f3c6e3794e699a816be63c7c7c80/summary.json": "7dc8332880420b4376b94b27639ccd8602e692e8ca9d29973d4fbd997286c699",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-1263f3c6e3794e699a816be63c7c7c80/control.json": "4a70df0a08af4093790148de5856cfa879628413480c3a29b83d4b3fa5e50735",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-1263f3c6e3794e699a816be63c7c7c80/step-0003.json": "c3b07ead517b8811c40709e592d0b7ac475d0aed5493c8bebdcde97e8f0f326c",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-1263f3c6e3794e699a816be63c7c7c80/step-0004.json": "12d16e1ce04dcbf3a541367d2b34e9864b66cb726aa2e4e8ab14c3a04bb1f1c9",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-1263f3c6e3794e699a816be63c7c7c80/step-0005.json": "a011896399aadaa0caabad7d500cc38d64710e7515866ec5989eada082711d54",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-1263f3c6e3794e699a816be63c7c7c80/status.json": "afdfc63947964897f2b11036c57888dcf55bf78d6e2a5afe6e3ce3066ed52e50",
+    "work/s3-t3-load/load-sites.json": "f52f1d7cca61c0bdcbf440fdf5d94251c75cfce3e7a240264b88f4b4520ebb09",
+    "work/s3-t3-navigation/scene-colliders-south.json": "ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9",
+    "tools/s3/economic-route.py": "0d1935982f31da8feedc51db1a57b9676012b7778f57274f9ca2ed7a0956ff0b",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48",
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "57174c3e25d0e422f1199af7036d874b3cd4503543ad09c34f9ac6c5b60730db",
+    "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0251.json": "804ec5169bc030c929ef413bde6d65ac4d2e23ce9ae7741592074981925312dd",
+    "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0253.json": "a1e3303c0e533e3e1c7b04bbe973762668472362df565fdc4c19f3f9b7e3eba8",
+    "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0255.json": "5363ca965dc58e6203a7fc514d555dc508767cbb58d8305afae1642ee87f28b5",
+    "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0257.json": "8497c56c7a4407195678075e152e285bb3f730eb8c08a108584248b1610160e9",
+    "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0259.json": "cd57b07b724f33301ddd96e6fa03a23160a5266dbc97d1f5d479e478ff3828c2",
+    "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0261.json": "e6343bad2c4d93683e2aca7eadafd6c51f72e1b70c2b20878e1048a61b05f0f3",
+    "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0263.json": "a0b9b345ac5e4ea09551e610dbecfac4098ffefdc7000b87a5621d06ca38e779",
+    "work/s3-t3-stand/stands/t3-r1/private/native-a9c0458e385a4716ad34171211ef47e4/step-0265.json": "b4c2e69053778503ff873a2f73f207e3842eedb447f7f016b78b618e28b5103d",
+    "work/s3-t3-economy/t3-r1-economic-native-r2-eae5eb86c03d/private-steps.json": "8415e32dc677b38c34f21f43a2040892db4a18d80bc6bbe79a791b90c2a6f7b9",
+    "work/s3-t3-economy/t3-r1-economic-native-r2-eae5eb86c03d/summary.json": "11c467dcf999f730debd2fa89dff7c2099b1fdb868a759ede9e0b143fbb93723"
+  }
+}

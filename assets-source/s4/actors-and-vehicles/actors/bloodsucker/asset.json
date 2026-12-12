@@ -1,0 +1,220 @@
+{
+  "kind": "actor",
+  "profile_key": "bloodsucker",
+  "label_ru": "Кровосос",
+  "anatomy": "human",
+  "rig": {
+    "object": "Armature",
+    "bones": [
+      "Root",
+      "Pelvis",
+      "Spine",
+      "Neck",
+      "Head",
+      "UpperArm.L",
+      "Forearm.L",
+      "Hand.L",
+      "UpperArm.R",
+      "Forearm.R",
+      "Hand.R",
+      "WeaponRecoilBone",
+      "Thigh.L",
+      "Shin.L",
+      "Foot.L",
+      "Thigh.R",
+      "Shin.R",
+      "Foot.R"
+    ],
+    "weights": "normalized nearest anatomical segments, max 3 influences; detail groups rigid to anatomical bone",
+    "root_motion": false,
+    "aim_pivot": "AimPivot",
+    "aim_pivot_identity_forward": "+Z in world at bind pose; animated bone child, world LookRotation supported; weapon rigid meshes parented here",
+    "aim_parent_bone": "Head",
+    "recoil_bone": "WeaponRecoilBone"
+  },
+  "clips": [
+    {
+      "name": "Idle",
+      "frames": [
+        1,
+        72
+      ],
+      "fps": 24,
+      "seconds": 2.958,
+      "loop": true,
+      "root_motion": false
+    },
+    {
+      "name": "Walk",
+      "frames": [
+        1,
+        32
+      ],
+      "fps": 24,
+      "seconds": 1.292,
+      "loop": true,
+      "root_motion": false
+    },
+    {
+      "name": "Run",
+      "frames": [
+        1,
+        20
+      ],
+      "fps": 24,
+      "seconds": 0.792,
+      "loop": true,
+      "root_motion": false
+    },
+    {
+      "name": "Attack",
+      "frames": [
+        1,
+        36
+      ],
+      "fps": 24,
+      "seconds": 1.458,
+      "loop": false,
+      "root_motion": false
+    },
+    {
+      "name": "Death",
+      "frames": [
+        1,
+        48
+      ],
+      "fps": 24,
+      "seconds": 1.958,
+      "loop": false,
+      "root_motion": false
+    }
+  ],
+  "collision_recommendation": {
+    "type": "capsule_or_compound_convex",
+    "radius_m": 0.32,
+    "height_m": 1.9,
+    "physics": "kinematic query on server, trigger carcass on client; no NetworkTransform"
+  },
+  "source_method": "original lofted continuous torso, articulated limb chains, voxel welded anatomy, authored profile-specific details; no external meshes",
+  "integration_status": "Blender/FBX осмотрены; Unity импорт, controller, shader, коллизии и игра не проверены",
+  "lods": [
+    {
+      "level": 0,
+      "screen_relative_transition_height": 0.45,
+      "triangles": 15288,
+      "vertices": 7718,
+      "bounds_unity_m": {
+        "min": [
+          -0.47072,
+          0.06731,
+          -0.2326
+        ],
+        "max": [
+          0.47072,
+          1.85671,
+          0.55653
+        ],
+        "size": [
+          0.94144,
+          1.7894,
+          0.78913
+        ]
+      },
+      "meshes": [
+        "Body_LOD0"
+      ]
+    },
+    {
+      "level": 1,
+      "screen_relative_transition_height": 0.16,
+      "triangles": 7644,
+      "vertices": 3896,
+      "bounds_unity_m": {
+        "min": [
+          -0.47072,
+          0.06731,
+          -0.23264
+        ],
+        "max": [
+          0.47072,
+          1.85671,
+          0.55634
+        ],
+        "size": [
+          0.94144,
+          1.7894,
+          0.78898
+        ]
+      },
+      "meshes": [
+        "Body_LOD1"
+      ]
+    },
+    {
+      "level": 2,
+      "screen_relative_transition_height": 0.045,
+      "triangles": 3362,
+      "vertices": 1755,
+      "bounds_unity_m": {
+        "min": [
+          -0.47081,
+          0.06612,
+          -0.23344
+        ],
+        "max": [
+          0.46984,
+          1.8567,
+          0.55597
+        ],
+        "size": [
+          0.94065,
+          1.79058,
+          0.78941
+        ]
+      },
+      "meshes": [
+        "Body_LOD2"
+      ]
+    }
+  ],
+  "export": {
+    "unit": "metre",
+    "scale": 1,
+    "authoring": "Blender X right / -Y forward / Z up",
+    "fbx_axis_forward": "-Z",
+    "fbx_axis_up": "Y",
+    "apply_unit_scale": true,
+    "apply_scale_options": "FBX_SCALE_UNITS",
+    "add_leaf_bones": false,
+    "root_identity": true,
+    "unity_expected": "Y up / +Z forward; verify imported dimensions against bounds_unity_m"
+  },
+  "license": "../../LICENSE.txt",
+  "provenance": "Собственная геометрия/rig/keyframes/пиксели DevGame, 21.11.2026; сторонние ассеты не переносились",
+  "art_status": "рабочий игровой контент для интеграции; художественная и игровая приёмка не выполнены",
+  "generator_source_sha256": "e9232f67e99a15bd2df7d9ec6c9fd9146aea471a7d2799ca279bc8e7a99d1628",
+  "materials": [
+    "Cloth_WornGrey",
+    "Eye_Amber",
+    "Keratin_Bone",
+    "Keratin_Dark",
+    "PallidSkin_PBR",
+    "Tissue_Marrow"
+  ],
+  "files": {
+    "blend": "actors/bloodsucker/bloodsucker.blend",
+    "fbx": "actors/bloodsucker/bloodsucker.fbx",
+    "blend_sha256": "81212fe5a6a4d714d71c10c16fef5194500e260aa9e3315a426dcf0ca28e07eb",
+    "fbx_sha256": "bd67cf489271aac1852d84c83902d120b2d54f9f6898e9ff8ff7fa7db8c517aa"
+  },
+  "preview": "previews/bloodsucker.png",
+  "interchange_inspection": {
+    "source_reopened": true,
+    "fbx_reimported": true,
+    "foreign_roots": 0,
+    "max_dimension_delta_m": 2.3356318474831994e-06,
+    "uv_present": true,
+    "root_identity": true,
+    "report": "../../../work/s4-integration/content-production/export-inspection.json"
+  }
+}

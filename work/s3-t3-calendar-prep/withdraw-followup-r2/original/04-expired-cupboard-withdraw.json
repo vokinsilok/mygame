@@ -1,0 +1,90 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "run_id": "f78798d1c86f419b9a4d4fa711a9a2b3",
+  "route_id": "calendar-r1-withdraw-4-expired-cupboard-withdraw",
+  "steps": [
+    {
+      "id": "arrival",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "before",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "operation": "bae3479d-c049-529b-9b89-d7ab1464b683",
+      "timeout": 25
+    },
+    {
+      "id": "entrance-walk",
+      "kind": "move",
+      "x": -10,
+      "z": 6,
+      "tolerance": 0.6,
+      "timeout": 25
+    },
+    {
+      "id": "enter",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "EnterBunker",
+        "bunker": "e8809aae-6111-9d8d-22b2-9dd1d65c768e",
+        "point": "faction"
+      },
+      "operation": "a8f4abee-aa7b-525b-88a0-baf4a19c6bbf",
+      "timeout": 25
+    },
+    {
+      "id": "cupboard-walk",
+      "kind": "move",
+      "x": 996.0,
+      "z": 6.0,
+      "tolerance": 0.6,
+      "timeout": 25
+    },
+    {
+      "id": "expired-deposit",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "DepositCupboard",
+        "equipment": "1ee73c4d-6bb7-885d-76e5-66720119c085",
+        "item": "3fb08c59-9242-4b1a-92e1-19e328b70230"
+      },
+      "operation": "dd2b3e37-2b2a-55ca-ae4e-6fc1f56d8169",
+      "timeout": 25,
+      "allow_error": true,
+      "expect": {
+        "status": "response_error"
+      }
+    },
+    {
+      "id": "withdraw-exact-uid",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "WithdrawCupboard",
+        "equipment": "1ee73c4d-6bb7-885d-76e5-66720119c085",
+        "item": "2c13ec2f-093a-4637-a061-411b4e158d99"
+      },
+      "operation": "763958bf-17ae-571d-8026-b50bdf55251a",
+      "timeout": 25
+    },
+    {
+      "id": "after",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "operation": "5e6360a3-ced3-5b3e-99ee-10ca98353968",
+      "timeout": 25
+    }
+  ]
+}

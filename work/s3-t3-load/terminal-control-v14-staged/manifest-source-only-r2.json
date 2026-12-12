@@ -1,0 +1,53 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_EXECUTED",
+  "old_v13_sha256": "13c7d65c95fdc2111ae0f7edbcf164121ce1c1c2e7aeb1f17abcf3f4e5334876",
+  "r1_proposal_sha256": "71c1f7e3079faabb41ab38af4e98cda6f2b61c345130031b7a3cb45703e028db",
+  "new_sha256": "a71f81d5c7ab942907aa86e814d04e4ce70e757049ad2a35a582364b12a0f3d7",
+  "r1_to_r2_full_inverse_exact": true,
+  "r1_to_r2_replacements": [
+    [
+      "await asyncio.shield(terminal)",
+      "await self._bounded_control_terminal(terminal, until)"
+    ],
+    [
+      "    async def _await_control_terminal(self, kind, payload, _allow_request_error, until, step):\n",
+      "    async def _bounded_control_terminal(self, terminal, until):\n        done, _ = await asyncio.wait((terminal,), timeout=max(0, until - time.monotonic()))\n        if not done:\n            self._native_control_unusable = True\n            terminal.cancel()  # Отменён только reader/tick task; Native остановит прежний owned cleanup.\n            raise ValueError('NATIVE_COMMAND_DEADLINE')\n        return terminal.result()\n\n    async def _await_control_terminal(self, kind, payload, _allow_request_error, until, step):\n"
+    ],
+    [
+      "        for task in start_tasks:\n            task.cancel()\n        await asyncio.gather(*start_tasks, return_exceptions=True)\n        # Failure/cutoff и measured_end уже заморожены. Даём текущим циклам закончить\n        # custody/return, без нового grant: cycle/idle проверяют stop до claim без await-разрыва.\n        graceful_until = time.monotonic() + 90",
+      "        cleanup_started = time.monotonic()\n        for task in start_tasks:\n            task.cancel()\n        if start_tasks:\n            await asyncio.wait(start_tasks, timeout=10)\n        # Failure/cutoff и measured_end уже заморожены. Все границы ниже абсолютны.\n        # Текущие custody/return завершаются, нового grant после stop нет.\n        graceful_until = cleanup_started + 90"
+    ],
+    [
+      "                for actor in live:\n                    await actor.client.tick()\n                    actor.observe()\n            except Exception as error:\n                failure = failure or safe_error(error)\n                break\n            await asyncio.sleep(.2)",
+      "                for actor in live:\n                    remaining_grace = graceful_until - time.monotonic()\n                    if remaining_grace <= 0:\n                        break\n                    await asyncio.wait_for(actor.client.tick(), remaining_grace)\n                    actor.observe()\n            except Exception as error:\n                failure = failure or safe_error(error)\n                break\n            await asyncio.sleep(min(.2, max(0, graceful_until - time.monotonic())))"
+    ],
+    [
+      "await asyncio.wait(workers, timeout=36)",
+      "await asyncio.wait(workers, timeout=max(0, cleanup_started + 126 - time.monotonic()))"
+    ],
+    [
+      "cleanup = await asyncio.gather(*(asyncio.wait_for(a.client.stop(), 28) for a in actors), return_exceptions=True)",
+      "cleanup = await asyncio.gather(*(asyncio.wait_for(a.client.stop(), max(.01, min(28, cleanup_started + 154 - time.monotonic()))) for a in actors), return_exceptions=True)"
+    ],
+    [
+      "await asyncio.wait(remaining, timeout=10)",
+      "await asyncio.wait(remaining, timeout=max(0, cleanup_started + 164 - time.monotonic()))"
+    ]
+  ],
+  "same_old_terminal_body_verbatim": true,
+  "dispatch_before_firstawait_preserved": true,
+  "terminal_wait_enforces_original_absolute_command_until_including_blocked_tick": true,
+  "whole_cleanup_absolute_budgets": {
+    "startup_cancel_before_seconds": 10,
+    "grace_before_seconds": 90,
+    "worker_terminal_before_seconds": 126,
+    "owned_native_stop_before_seconds": 154,
+    "remaining_reader_join_before_seconds": 164,
+    "unchanged_outer_max_seconds": 180
+  },
+  "same14roles600failure_frozen_before_drain_no_late_credit": true,
+  "source53_CPP_SDK_physics_FIFO1_queue64_caps500_FPS_cadences_unchanged": true,
+  "known14of600_throughput_NOT_solved_by_cleanupfix": true,
+  "tests_actual_extracted_required_before_ready": true,
+  "runtime_or_capacity_PASS": false
+}

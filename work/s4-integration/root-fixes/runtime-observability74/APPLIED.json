@@ -1,0 +1,19 @@
+{
+  "deltas": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4WorldResourceClientBridge.cs",
+      "before": "2cbb9d31ea96387ffffb26061f126566878e985a5ecf68a8b216366e6901bce6",
+      "after": "e5455e35a49ab3884404f231cf83b9389d89d07800f90cc93d728781b998f420",
+      "reason": "private request helper must not collide with Unity Start lifecycle signature",
+      "renamedOccurrences": 8
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "before": "8faf40b132d2e060eeeb18db33b8ae478333456ed2c089c53c5e7bc779341740",
+      "after": "ca45fa4674e33ad09bb1259c100c97c3d2d9bacfc43d38b535845c648f773d8d",
+      "reason": "retain hold/shutdown; controlled errorcode plus bounded stack, no external messages/payload/credentials"
+    }
+  ],
+  "authorityOrGameplayOutcomesChanged": false,
+  "status": "SOURCE_APPLIED_COMPILE_NATIVE_RETEST_PENDING"
+}

@@ -1,0 +1,890 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return new{version=UnityEngine.Application.unityVersion,play=UnityEditor.EditorApplication.isPlaying,scene=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path,dirty=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty,mapping=((UnityEditor.ModelImporter)UnityEditor.AssetImporter.GetAtPath(\"Assets/DevGame/VisualSlice/Content/OwnerKolyaV1/RigCompatibility/HumanoidCandidate.fbx\")).humanDescription.human.Select(h=>new{h.humanName,h.boneName}),bones=UnityEngine.Object.FindFirstObjectByType<UnityEngine.SkinnedMeshRenderer>().bones.Select(b=>new{b.name,parent=b.parent.name,position=b.position.ToString(\"F5\")})};\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "version": "6000.3.27f1",
+        "play": false,
+        "scene": "Assets/DevGame/VisualSlice/Scenes/OwnerKolyaLookdev.unity",
+        "dirty": false,
+        "mapping": [
+          {
+            "humanName": "Hips",
+            "boneName": "jnt_hips"
+          },
+          {
+            "humanName": "LeftUpperLeg",
+            "boneName": "jnt_l_up_leg"
+          },
+          {
+            "humanName": "RightUpperLeg",
+            "boneName": "jnt_r_up_leg"
+          },
+          {
+            "humanName": "LeftLowerLeg",
+            "boneName": "jnt_l_leg"
+          },
+          {
+            "humanName": "RightLowerLeg",
+            "boneName": "jnt_r_leg"
+          },
+          {
+            "humanName": "LeftFoot",
+            "boneName": "jnt_l_foot"
+          },
+          {
+            "humanName": "RightFoot",
+            "boneName": "jnt_r_foot"
+          },
+          {
+            "humanName": "Spine",
+            "boneName": "jnt_spine_01"
+          },
+          {
+            "humanName": "Chest",
+            "boneName": "jnt_spine_02"
+          },
+          {
+            "humanName": "Neck",
+            "boneName": "jnt_neck"
+          },
+          {
+            "humanName": "Head",
+            "boneName": "jnt_head"
+          },
+          {
+            "humanName": "LeftShoulder",
+            "boneName": "jnt_l_shoulder"
+          },
+          {
+            "humanName": "RightShoulder",
+            "boneName": "jnt_r_shoulder"
+          },
+          {
+            "humanName": "LeftUpperArm",
+            "boneName": "jnt_l_arm"
+          },
+          {
+            "humanName": "RightUpperArm",
+            "boneName": "jnt_r_arm"
+          },
+          {
+            "humanName": "LeftLowerArm",
+            "boneName": "jnt_l_fore_arm"
+          },
+          {
+            "humanName": "RightLowerArm",
+            "boneName": "jnt_r_fore_arm"
+          },
+          {
+            "humanName": "LeftHand",
+            "boneName": "jnt_l_hand"
+          },
+          {
+            "humanName": "RightHand",
+            "boneName": "jnt_r_hand"
+          },
+          {
+            "humanName": "LeftToes",
+            "boneName": "jnt_l_toe_base"
+          },
+          {
+            "humanName": "RightToes",
+            "boneName": "jnt_r_toe_base"
+          },
+          {
+            "humanName": "Left Thumb Proximal",
+            "boneName": "jnt_l_hand_thumb_01"
+          },
+          {
+            "humanName": "Left Thumb Intermediate",
+            "boneName": "jnt_l_hand_thumb_02"
+          },
+          {
+            "humanName": "Left Thumb Distal",
+            "boneName": "jnt_l_hand_thumb_03"
+          },
+          {
+            "humanName": "Left Index Proximal",
+            "boneName": "jnt_l_hand_index_meta"
+          },
+          {
+            "humanName": "Left Index Intermediate",
+            "boneName": "jnt_l_hand_index_01"
+          },
+          {
+            "humanName": "Left Index Distal",
+            "boneName": "jnt_l_hand_index_02"
+          },
+          {
+            "humanName": "Left Middle Proximal",
+            "boneName": "jnt_l_hand_middle_meta"
+          },
+          {
+            "humanName": "Left Middle Intermediate",
+            "boneName": "jnt_l_hand_middle_01"
+          },
+          {
+            "humanName": "Left Middle Distal",
+            "boneName": "jnt_l_hand_middle_02"
+          },
+          {
+            "humanName": "Left Ring Proximal",
+            "boneName": "jnt_l_hand_ring_meta"
+          },
+          {
+            "humanName": "Left Ring Intermediate",
+            "boneName": "jnt_l_hand_ring_01"
+          },
+          {
+            "humanName": "Left Ring Distal",
+            "boneName": "jnt_l_hand_ring_02"
+          },
+          {
+            "humanName": "Left Little Proximal",
+            "boneName": "jnt_l_hand_pinky_meta"
+          },
+          {
+            "humanName": "Left Little Intermediate",
+            "boneName": "jnt_l_hand_pinky_01"
+          },
+          {
+            "humanName": "Left Little Distal",
+            "boneName": "jnt_l_hand_pinky_02"
+          },
+          {
+            "humanName": "Right Thumb Proximal",
+            "boneName": "jnt_r_hand_thumb_01"
+          },
+          {
+            "humanName": "Right Thumb Intermediate",
+            "boneName": "jnt_r_hand_thumb_02"
+          },
+          {
+            "humanName": "Right Thumb Distal",
+            "boneName": "jnt_r_hand_thumb_03"
+          },
+          {
+            "humanName": "Right Index Proximal",
+            "boneName": "jnt_r_hand_index_meta"
+          },
+          {
+            "humanName": "Right Index Intermediate",
+            "boneName": "jnt_r_hand_index_01"
+          },
+          {
+            "humanName": "Right Index Distal",
+            "boneName": "jnt_r_hand_index_02"
+          },
+          {
+            "humanName": "Right Middle Proximal",
+            "boneName": "jnt_r_hand_middle_meta"
+          },
+          {
+            "humanName": "Right Middle Intermediate",
+            "boneName": "jnt_r_hand_middle_01"
+          },
+          {
+            "humanName": "Right Middle Distal",
+            "boneName": "jnt_r_hand_middle_02"
+          },
+          {
+            "humanName": "Right Ring Proximal",
+            "boneName": "jnt_r_hand_ring_meta"
+          },
+          {
+            "humanName": "Right Ring Intermediate",
+            "boneName": "jnt_r_hand_ring_01"
+          },
+          {
+            "humanName": "Right Ring Distal",
+            "boneName": "jnt_r_hand_ring_02"
+          },
+          {
+            "humanName": "Right Little Proximal",
+            "boneName": "jnt_r_hand_pinky_meta"
+          },
+          {
+            "humanName": "Right Little Intermediate",
+            "boneName": "jnt_r_hand_pinky_01"
+          },
+          {
+            "humanName": "Right Little Distal",
+            "boneName": "jnt_r_hand_pinky_02"
+          },
+          {
+            "humanName": "UpperChest",
+            "boneName": "jnt_spine_03"
+          }
+        ],
+        "bones": [
+          {
+            "name": "jnt_root",
+            "parent": "SK_VaranBanditsKolaGastroler_Full_Merged",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_hips",
+            "parent": "jnt_root",
+            "position": "(-0.00013, 0.91519, -0.02953)"
+          },
+          {
+            "name": "jnt_spine_01",
+            "parent": "jnt_hips",
+            "position": "(-0.00013, 1.03095, -0.03009)"
+          },
+          {
+            "name": "jnt_spine_02",
+            "parent": "jnt_spine_01",
+            "position": "(-0.00013, 1.17075, -0.02936)"
+          },
+          {
+            "name": "jnt_spine_03",
+            "parent": "jnt_spine_02",
+            "position": "(-0.00015, 1.31678, -0.04059)"
+          },
+          {
+            "name": "jnt_neck",
+            "parent": "jnt_spine_03",
+            "position": "(-0.00018, 1.57105, -0.06147)"
+          },
+          {
+            "name": "jnt_head",
+            "parent": "jnt_neck",
+            "position": "(-0.00015, 1.63116, -0.03984)"
+          },
+          {
+            "name": "FlashLightSocket",
+            "parent": "jnt_head",
+            "position": "(-0.00001, 1.75397, 0.05999)"
+          },
+          {
+            "name": "Flashlight_0",
+            "parent": "jnt_head",
+            "position": "(-0.00011, 1.76110, -0.01457)"
+          },
+          {
+            "name": "Flashlight_1",
+            "parent": "jnt_head",
+            "position": "(-0.00011, 1.76110, -0.01457)"
+          },
+          {
+            "name": "jnt_r_shoulder",
+            "parent": "jnt_spine_03",
+            "position": "(0.06431, 1.47322, -0.08569)"
+          },
+          {
+            "name": "jnt_r_arm",
+            "parent": "jnt_r_shoulder",
+            "position": "(0.19003, 1.46198, -0.09494)"
+          },
+          {
+            "name": "jnt_r_fore_arm",
+            "parent": "jnt_r_arm",
+            "position": "(0.34341, 1.26708, -0.08502)"
+          },
+          {
+            "name": "jnt_r_hand",
+            "parent": "jnt_r_fore_arm",
+            "position": "(0.51193, 1.12030, 0.07589)"
+          },
+          {
+            "name": "jnt_r_hand_thumb_01",
+            "parent": "jnt_r_hand",
+            "position": "(0.51718, 1.12734, 0.10747)"
+          },
+          {
+            "name": "jnt_r_hand_thumb_02",
+            "parent": "jnt_r_hand_thumb_01",
+            "position": "(0.53694, 1.13365, 0.14820)"
+          },
+          {
+            "name": "jnt_r_hand_thumb_03",
+            "parent": "jnt_r_hand_thumb_02",
+            "position": "(0.54700, 1.13216, 0.18125)"
+          },
+          {
+            "name": "jnt_r_hand_index_meta",
+            "parent": "jnt_r_hand",
+            "position": "(0.53775, 1.12528, 0.11034)"
+          },
+          {
+            "name": "jnt_r_hand_index_01",
+            "parent": "jnt_r_hand_index_meta",
+            "position": "(0.58444, 1.10727, 0.13887)"
+          },
+          {
+            "name": "jnt_r_hand_index_02",
+            "parent": "jnt_r_hand_index_01",
+            "position": "(0.61815, 1.09566, 0.15700)"
+          },
+          {
+            "name": "jnt_r_hand_index_03",
+            "parent": "jnt_r_hand_index_02",
+            "position": "(0.63742, 1.08837, 0.16809)"
+          },
+          {
+            "name": "jnt_r_hand_middle_meta",
+            "parent": "jnt_r_hand",
+            "position": "(0.53496, 1.11398, 0.10000)"
+          },
+          {
+            "name": "jnt_r_hand_middle_01",
+            "parent": "jnt_r_hand_middle_meta",
+            "position": "(0.58393, 1.08948, 0.12446)"
+          },
+          {
+            "name": "jnt_r_hand_middle_02",
+            "parent": "jnt_r_hand_middle_01",
+            "position": "(0.61892, 1.07012, 0.14209)"
+          },
+          {
+            "name": "jnt_r_hand_middle_03",
+            "parent": "jnt_r_hand_middle_02",
+            "position": "(0.63888, 1.05611, 0.15589)"
+          },
+          {
+            "name": "jnt_r_hand_ring_meta",
+            "parent": "jnt_r_hand",
+            "position": "(0.53038, 1.10335, 0.09118)"
+          },
+          {
+            "name": "jnt_r_hand_ring_01",
+            "parent": "jnt_r_hand_ring_meta",
+            "position": "(0.57706, 1.07302, 0.11352)"
+          },
+          {
+            "name": "jnt_r_hand_ring_02",
+            "parent": "jnt_r_hand_ring_01",
+            "position": "(0.60605, 1.04964, 0.12740)"
+          },
+          {
+            "name": "jnt_r_hand_ring_03",
+            "parent": "jnt_r_hand_ring_02",
+            "position": "(0.62319, 1.03351, 0.13822)"
+          },
+          {
+            "name": "jnt_r_hand_pinky_meta",
+            "parent": "jnt_r_hand",
+            "position": "(0.52784, 1.08891, 0.08323)"
+          },
+          {
+            "name": "jnt_r_hand_pinky_01",
+            "parent": "jnt_r_hand_pinky_meta",
+            "position": "(0.56623, 1.05286, 0.10045)"
+          },
+          {
+            "name": "jnt_r_hand_pinky_02",
+            "parent": "jnt_r_hand_pinky_01",
+            "position": "(0.58571, 1.03121, 0.11295)"
+          },
+          {
+            "name": "jnt_r_hand_pinky_03",
+            "parent": "jnt_r_hand_pinky_02",
+            "position": "(0.59707, 1.01978, 0.11859)"
+          },
+          {
+            "name": "jnt_r_weapon",
+            "parent": "jnt_r_hand",
+            "position": "(0.51201, 1.12024, 0.07596)"
+          },
+          {
+            "name": "jnt_r_fore_arm_roll",
+            "parent": "jnt_r_fore_arm",
+            "position": "(0.40460, 1.21378, -0.02659)"
+          },
+          {
+            "name": "jnt_r_fore_arm_down",
+            "parent": "jnt_r_fore_arm_roll",
+            "position": "(0.48649, 1.09575, 0.09844)"
+          },
+          {
+            "name": "jnt_r_fore_arm_left",
+            "parent": "jnt_r_fore_arm_roll",
+            "position": "(0.51055, 1.14985, 0.11432)"
+          },
+          {
+            "name": "jnt_r_fore_arm_up",
+            "parent": "jnt_r_fore_arm_roll",
+            "position": "(0.54938, 1.12124, 0.06434)"
+          },
+          {
+            "name": "jnt_r_fore_arm_right",
+            "parent": "jnt_r_fore_arm_roll",
+            "position": "(0.52210, 1.07911, 0.05629)"
+          },
+          {
+            "name": "jnt_r_elbow",
+            "parent": "jnt_r_fore_arm",
+            "position": "(0.34747, 1.25492, -0.10037)"
+          },
+          {
+            "name": "jnt_r_arm_roll",
+            "parent": "jnt_r_arm",
+            "position": "(0.19415, 1.46514, -0.09637)"
+          },
+          {
+            "name": "jnt_r_shoulder_armor",
+            "parent": "jnt_r_shoulder",
+            "position": "(0.16365, 1.46434, -0.09300)"
+          },
+          {
+            "name": "jnt_r_armor",
+            "parent": "jnt_r_shoulder",
+            "position": "(0.21548, 1.50770, -0.09682)"
+          },
+          {
+            "name": "jnt_r_shoulder_roll",
+            "parent": "jnt_r_shoulder",
+            "position": "(0.06479, 1.47318, -0.08573)"
+          },
+          {
+            "name": "jnt_l_shoulder",
+            "parent": "jnt_spine_03",
+            "position": "(-0.06474, 1.47322, -0.08551)"
+          },
+          {
+            "name": "jnt_l_arm",
+            "parent": "jnt_l_shoulder",
+            "position": "(-0.19048, 1.46197, -0.09441)"
+          },
+          {
+            "name": "jnt_l_fore_arm",
+            "parent": "jnt_l_arm",
+            "position": "(-0.34398, 1.26720, -0.08396)"
+          },
+          {
+            "name": "jnt_l_hand",
+            "parent": "jnt_l_fore_arm",
+            "position": "(-0.51197, 1.12152, 0.07850)"
+          },
+          {
+            "name": "jnt_l_hand_thumb_01",
+            "parent": "jnt_l_hand",
+            "position": "(-0.51714, 1.12856, 0.11009)"
+          },
+          {
+            "name": "jnt_l_hand_thumb_02",
+            "parent": "jnt_l_hand_thumb_01",
+            "position": "(-0.53678, 1.13487, 0.15088)"
+          },
+          {
+            "name": "jnt_l_hand_thumb_03",
+            "parent": "jnt_l_hand_thumb_02",
+            "position": "(-0.55089, 1.13251, 0.18236)"
+          },
+          {
+            "name": "jnt_l_hand_index_meta",
+            "parent": "jnt_l_hand",
+            "position": "(-0.53770, 1.12650, 0.11303)"
+          },
+          {
+            "name": "jnt_l_hand_index_01",
+            "parent": "jnt_l_hand_index_meta",
+            "position": "(-0.58470, 1.10754, 0.14039)"
+          },
+          {
+            "name": "jnt_l_hand_index_02",
+            "parent": "jnt_l_hand_index_01",
+            "position": "(-0.61955, 1.09693, 0.15692)"
+          },
+          {
+            "name": "jnt_l_hand_index_03",
+            "parent": "jnt_l_hand_index_02",
+            "position": "(-0.63749, 1.08812, 0.16908)"
+          },
+          {
+            "name": "jnt_l_hand_middle_meta",
+            "parent": "jnt_l_hand",
+            "position": "(-0.53494, 1.11520, 0.10268)"
+          },
+          {
+            "name": "jnt_l_hand_middle_01",
+            "parent": "jnt_l_hand_middle_meta",
+            "position": "(-0.58372, 1.08976, 0.12654)"
+          },
+          {
+            "name": "jnt_l_hand_middle_02",
+            "parent": "jnt_l_hand_middle_01",
+            "position": "(-0.61859, 1.06996, 0.14392)"
+          },
+          {
+            "name": "jnt_l_hand_middle_03",
+            "parent": "jnt_l_hand_middle_02",
+            "position": "(-0.63847, 1.05566, 0.15755)"
+          },
+          {
+            "name": "jnt_l_hand_ring_meta",
+            "parent": "jnt_l_hand",
+            "position": "(-0.53038, 1.10457, 0.09384)"
+          },
+          {
+            "name": "jnt_l_hand_ring_01",
+            "parent": "jnt_l_hand_ring_meta",
+            "position": "(-0.57653, 1.07268, 0.11507)"
+          },
+          {
+            "name": "jnt_l_hand_ring_02",
+            "parent": "jnt_l_hand_ring_01",
+            "position": "(-0.60559, 1.04959, 0.12929)"
+          },
+          {
+            "name": "jnt_l_hand_ring_03",
+            "parent": "jnt_l_hand_ring_02",
+            "position": "(-0.62278, 1.03366, 0.14034)"
+          },
+          {
+            "name": "jnt_l_hand_pinky_meta",
+            "parent": "jnt_l_hand",
+            "position": "(-0.52786, 1.09013, 0.08588)"
+          },
+          {
+            "name": "jnt_l_hand_pinky_01",
+            "parent": "jnt_l_hand_pinky_meta",
+            "position": "(-0.56568, 1.05327, 0.10263)"
+          },
+          {
+            "name": "jnt_l_hand_pinky_02",
+            "parent": "jnt_l_hand_pinky_01",
+            "position": "(-0.58537, 1.03160, 0.11478)"
+          },
+          {
+            "name": "jnt_l_hand_pinky_03",
+            "parent": "jnt_l_hand_pinky_02",
+            "position": "(-0.59683, 1.02017, 0.12022)"
+          },
+          {
+            "name": "jnt_l_weapon",
+            "parent": "jnt_l_hand",
+            "position": "(-0.51199, 1.12024, 0.07739)"
+          },
+          {
+            "name": "LeftHandSocket",
+            "parent": "jnt_l_weapon",
+            "position": "(-0.51199, 1.12024, 0.07739)"
+          },
+          {
+            "name": "jnt_l_fore_arm_roll",
+            "parent": "jnt_l_fore_arm",
+            "position": "(-0.40498, 1.21430, -0.02497)"
+          },
+          {
+            "name": "jnt_l_fore_arm_down",
+            "parent": "jnt_l_fore_arm_roll",
+            "position": "(-0.48641, 1.09572, 0.09978)"
+          },
+          {
+            "name": "jnt_l_fore_arm_left",
+            "parent": "jnt_l_fore_arm_roll",
+            "position": "(-0.51039, 1.14982, 0.11576)"
+          },
+          {
+            "name": "jnt_l_fore_arm_up",
+            "parent": "jnt_l_fore_arm_roll",
+            "position": "(-0.54939, 1.12125, 0.06588)"
+          },
+          {
+            "name": "jnt_l_fore_arm_right",
+            "parent": "jnt_l_fore_arm_roll",
+            "position": "(-0.52215, 1.07911, 0.05773)"
+          },
+          {
+            "name": "jnt_l_elbow",
+            "parent": "jnt_l_fore_arm",
+            "position": "(-0.34814, 1.25497, -0.09923)"
+          },
+          {
+            "name": "jnt_l_arm_roll",
+            "parent": "jnt_l_arm",
+            "position": "(-0.19460, 1.46515, -0.09583)"
+          },
+          {
+            "name": "jnt_l_shoulder_armor",
+            "parent": "jnt_l_shoulder",
+            "position": "(-0.16409, 1.46433, -0.09255)"
+          },
+          {
+            "name": "jnt_l_armor",
+            "parent": "jnt_l_shoulder",
+            "position": "(-0.21594, 1.50769, -0.09621)"
+          },
+          {
+            "name": "jnt_l_shoulder_roll",
+            "parent": "jnt_l_shoulder",
+            "position": "(-0.06522, 1.47318, -0.08555)"
+          },
+          {
+            "name": "DeadBodyPlaceSocket",
+            "parent": "jnt_l_shoulder",
+            "position": "(-0.08809, 1.58009, -0.02052)"
+          },
+          {
+            "name": "jnt_f_spine_bag",
+            "parent": "jnt_spine_03",
+            "position": "(0.00005, 1.34244, 0.10073)"
+          },
+          {
+            "name": "jnt_b_spine_bag",
+            "parent": "jnt_spine_03",
+            "position": "(-0.00036, 1.45685, -0.19104)"
+          },
+          {
+            "name": "MainWeaponCaseSocket",
+            "parent": "jnt_spine_03",
+            "position": "(0.18884, 1.42744, -0.20980)"
+          },
+          {
+            "name": "AIAimingPoint",
+            "parent": "jnt_spine_03",
+            "position": "(-0.00015, 1.31678, -0.04059)"
+          },
+          {
+            "name": "InteractionPointSocket",
+            "parent": "jnt_spine_03",
+            "position": "(-0.00008, 1.32087, 0.00924)"
+          },
+          {
+            "name": "jnt_r_up_leg",
+            "parent": "jnt_hips",
+            "position": "(0.09905, 0.90442, -0.02881)"
+          },
+          {
+            "name": "jnt_r_leg",
+            "parent": "jnt_r_up_leg",
+            "position": "(0.14540, 0.55364, -0.02287)"
+          },
+          {
+            "name": "jnt_r_foot",
+            "parent": "jnt_r_leg",
+            "position": "(0.20467, 0.10461, -0.07212)"
+          },
+          {
+            "name": "jnt_r_toe_base",
+            "parent": "jnt_r_foot",
+            "position": "(0.24567, 0.03383, 0.07027)"
+          },
+          {
+            "name": "foot_rSocket",
+            "parent": "jnt_r_toe_base",
+            "position": "(0.24567, 0.03383, 0.07027)"
+          },
+          {
+            "name": "jnt_r_foot_roll",
+            "parent": "jnt_r_foot",
+            "position": "(0.20296, 0.10585, -0.07163)"
+          },
+          {
+            "name": "jnt_r_knee",
+            "parent": "jnt_r_leg",
+            "position": "(0.14633, 0.54611, 0.04684)"
+          },
+          {
+            "name": "jnt_r_up_leg_roll",
+            "parent": "jnt_r_up_leg",
+            "position": "(0.10166, 0.88460, -0.02846)"
+          },
+          {
+            "name": "jnt_r_leg_bag",
+            "parent": "jnt_r_up_leg",
+            "position": "(0.19844, 0.91754, -0.02881)"
+          },
+          {
+            "name": "jnt_l_up_leg",
+            "parent": "jnt_hips",
+            "position": "(-0.09931, 0.90442, -0.02853)"
+          },
+          {
+            "name": "jnt_l_leg",
+            "parent": "jnt_l_up_leg",
+            "position": "(-0.14561, 0.55363, -0.02260)"
+          },
+          {
+            "name": "jnt_l_foot",
+            "parent": "jnt_l_leg",
+            "position": "(-0.20506, 0.10461, -0.07169)"
+          },
+          {
+            "name": "jnt_l_toe_base",
+            "parent": "jnt_l_foot",
+            "position": "(-0.24607, 0.03383, 0.07070)"
+          },
+          {
+            "name": "foot_lSocket",
+            "parent": "jnt_l_toe_base",
+            "position": "(-0.24607, 0.03383, 0.07070)"
+          },
+          {
+            "name": "jnt_l_foot_roll",
+            "parent": "jnt_l_foot",
+            "position": "(-0.20677, 0.10336, -0.07218)"
+          },
+          {
+            "name": "jnt_l_knee",
+            "parent": "jnt_l_leg",
+            "position": "(-0.14638, 0.54611, 0.04725)"
+          },
+          {
+            "name": "jnt_l_up_leg_roll",
+            "parent": "jnt_l_up_leg",
+            "position": "(-0.10193, 0.88460, -0.02818)"
+          },
+          {
+            "name": "jnt_l_leg_bag",
+            "parent": "jnt_l_up_leg",
+            "position": "(-0.19870, 0.91754, -0.02826)"
+          },
+          {
+            "name": "jnt_l_hips_bag2",
+            "parent": "jnt_hips",
+            "position": "(0.18683, 1.00368, -0.03035)"
+          },
+          {
+            "name": "jnt_l_hips_bag",
+            "parent": "jnt_hips",
+            "position": "(-0.18710, 1.00368, -0.02983)"
+          },
+          {
+            "name": "jnt_f_hips_bag",
+            "parent": "jnt_hips",
+            "position": "(0.00006, 0.99266, 0.10897)"
+          },
+          {
+            "name": "jnt_b_hips_bag",
+            "parent": "jnt_hips",
+            "position": "(-0.00033, 0.99399, -0.16787)"
+          },
+          {
+            "name": "HipRotationSocket",
+            "parent": "jnt_hips",
+            "position": "(-0.00013, 0.91519, -0.02953)"
+          },
+          {
+            "name": "jnt_camera",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "Flashlight_Player",
+            "parent": "jnt_camera",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "dialog_lookat_socket",
+            "parent": "jnt_camera",
+            "position": "(-0.00004, 0.15370, 0.03527)"
+          },
+          {
+            "name": "dialog_eyes_lookat_socket",
+            "parent": "jnt_camera",
+            "position": "(-0.03890, 0.01770, 0.13532)"
+          },
+          {
+            "name": "jnt_weapon",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "GripPointTPP",
+            "parent": "jnt_weapon",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_ik_hand_root",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_ik_hand_gun",
+            "parent": "jnt_ik_hand_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_r_ik_hand",
+            "parent": "jnt_ik_hand_gun",
+            "position": "(0.51193, 1.12030, 0.07589)"
+          },
+          {
+            "name": "jnt_l_ik_hand",
+            "parent": "jnt_ik_hand_gun",
+            "position": "(-0.51197, 1.12152, 0.07850)"
+          },
+          {
+            "name": "jnt_ik_foot_root",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_r_ik_foot",
+            "parent": "jnt_ik_foot_root",
+            "position": "(0.20467, 0.10461, -0.07212)"
+          },
+          {
+            "name": "jnt_l_ik_foot",
+            "parent": "jnt_ik_foot_root",
+            "position": "(-0.20506, 0.10461, -0.07169)"
+          },
+          {
+            "name": "jnt_root_weapon",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_second_weapon",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_unequipped_weapon",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_item",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_unequipped_second",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "PistolHolsterSocket",
+            "parent": "jnt_unequipped_second",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_unequipped_item",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_additional",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          },
+          {
+            "name": "jnt_additional_second",
+            "parent": "jnt_root",
+            "position": "(-0.00004, 0.00370, 0.03527)"
+          }
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

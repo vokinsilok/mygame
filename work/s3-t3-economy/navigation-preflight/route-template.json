@@ -1,0 +1,206 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s3-navigation-preflight-v1",
+  "steps": [
+    {
+      "id": "continue-existing-body",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "south-approach-close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "south-approach-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "south-approach-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "main-doorway-close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "main-doorway-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 5.2,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "main-doorway-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "trader-close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "trader-walk",
+      "kind": "move",
+      "x": -1.5,
+      "z": 6,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "trader-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "registrar-close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "registrar-walk",
+      "kind": "move",
+      "x": 5.5,
+      "z": 9.5,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "storage-close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "storage-walk",
+      "kind": "move",
+      "x": 4,
+      "z": 6,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "shared-room-entrance-close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "shared-room-entrance-walk",
+      "kind": "move",
+      "x": -6,
+      "z": 6,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-room-entrance-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "auction-close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "auction-walk",
+      "kind": "move",
+      "x": 10,
+      "z": 10,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "auction-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "guide-close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "guide-walk",
+      "kind": "move",
+      "x": 8,
+      "z": 4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "guide-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "return-south-close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "return-south-walk",
+      "kind": "move",
+      "x": 0,
+      "z": 2.4,
+      "tolerance": 0.45,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "return-south-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    }
+  ]
+}

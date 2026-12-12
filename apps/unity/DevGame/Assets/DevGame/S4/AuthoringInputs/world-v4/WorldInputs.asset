@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e987bf66c7f135d1abfad5abe94b956, type: 3}
+  m_Name: WorldInputs
+  m_EditorClassIdentifier: DevGame.S4.WorldContent.Editor::DevGame.S4.WorldContent.Editor.S4WorldAuthoringSettings
+  WorldId: 627b1fae-7420-4177-9128-3ad5e7bab657
+  Revision: original-001
+  Seed: 740913
+  HorizontalLayout: {fileID: 4900000, guid: afce988d2670d48549efd29ff59e833a, type: 3}
+  Materials:
+  - Role: terrain
+    Material: {fileID: 2100000, guid: 130e5d21ec3d34ddf92f063cd21fac9c, type: 2}
+    ProvenanceFile: assets-source/s4/world-materials/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  - Role: rock
+    Material: {fileID: 2100000, guid: 130e5d21ec3d34ddf92f063cd21fac9c, type: 2}
+    ProvenanceFile: assets-source/s4/world-materials/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  - Role: forest
+    Material: {fileID: 2100000, guid: 130e5d21ec3d34ddf92f063cd21fac9c, type: 2}
+    ProvenanceFile: assets-source/art-sample/realism-yard-v1/environment/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  - Role: road
+    Material: {fileID: 2100000, guid: abb25c4bc2f064db48ecb0bd866f264c, type: 2}
+    ProvenanceFile: assets-source/art-sample/realism-yard-v1/environment/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  - Role: concrete
+    Material: {fileID: 2100000, guid: b767fa49666fd42ccaafc88e2ffcac80, type: 2}
+    ProvenanceFile: assets-source/art-sample/realism-yard-v1/environment/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  - Role: plaster
+    Material: {fileID: 2100000, guid: 0cbcbd2428e6441108a0f635e2e73ce4, type: 2}
+    ProvenanceFile: assets-source/art-sample/realism-yard-v1/environment/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  - Role: roof
+    Material: {fileID: 2100000, guid: 0c462697403954d4ea75057923e4f02d, type: 2}
+    ProvenanceFile: assets-source/art-sample/realism-yard-v1/environment/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  - Role: steel
+    Material: {fileID: 2100000, guid: 23aa03c6241a143cd9fbb86140dc77b2, type: 2}
+    ProvenanceFile: assets-source/art-sample/realism-yard-v1/environment/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  - Role: timber
+    Material: {fileID: 2100000, guid: 35e7396b8765f4a50a71b7c2d097fc87, type: 2}
+    ProvenanceFile: assets-source/art-sample/realism-yard-v1/environment/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  - Role: water
+    Material: {fileID: 2100000, guid: cbc657e80e89d46b1accc76e6a7bac09, type: 2}
+    ProvenanceFile: work/s4-integration/world-inputs/PROVENANCE.json
+    BaseColorProperty: _MainTex
+    NormalProperty: _BumpMap
+    SurfaceProperty: _MetallicGlossMap
+    TextureMeters: 2
+  Vegetation:
+  - Id: cc0-fir
+    Kind: tree
+    ProvenanceFile: assets-source/art-sample/realism-yard-v1/vegetation-v3/PROVENANCE.json
+    Prefab: {fileID: 1778655730519850570, guid: 0dfd3c04d7b5d4b05b539d92eee05fd5, type: 3}
+    SpacingMeters: 42
+    MinimumScale: 0.8
+    MaximumScale: 1.2
+  - Id: original-rock
+    Kind: rock
+    ProvenanceFile: work/s4-integration/world-inputs/PROVENANCE.json
+    Prefab: {fileID: 2483522538027054793, guid: f953560b856d44c90a99727559ceade7, type: 3}
+    SpacingMeters: 72
+    MinimumScale: 0.6
+    MaximumScale: 1.6
+  VisualOverrides: []
+  LegacyGroundPatch: {fileID: 8987045600850220286, guid: 5701653a235e7426b81905594120e34a, type: 3}
+  LegacyStaticStructures: {fileID: 6975329980230535437, guid: 9074a6c68ec01458cbb830682a9d5d38, type: 3}
+  LegacyGroundRect:
+    serializedVersion: 2
+    x: -50
+    y: -75
+    width: 100
+    height: 535
+  LegacyProvenanceFile: work/s4-integration/world-inputs/PROVENANCE.json
+  ProvenanceFiles:
+  - assets-source/s4/world-materials/PROVENANCE.json
+  - work/s4-integration/world-inputs/PROVENANCE.json
+  - assets-source/art-sample/realism-yard-v1/vegetation-v3/PROVENANCE.json
+  GroundSampleMeters: 5
+  AllowGeometryOnly: 0
+  NavigationArea: 0
+  ExistingEntrypointScenes:
+  - Assets/DevGame/S4/Scenes/ZoneWorld_S4.unity

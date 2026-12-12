@@ -1,0 +1,74 @@
+{
+  "purpose": "devgame-s3-no-fire-shape-viewers-v1",
+  "execution_ready": false,
+  "root_review_and_execution_authorized": true,
+  "viewer_sha256": "a3c4a2fc2f22a5809c47d50a17f12ffdf0fc9ffbeb1de8168887ede5d179b8d0",
+  "run": "t3-visual-corpse-s3b-r1",
+  "run_id": "4ecfdf74f82b4ea8aef81413cc001ef4",
+  "server_id": "627b1fae-7420-4177-9128-3ad5e7bab657",
+  "query_id": "50fd612d-f9c6-46bc-ba15-38054cf1e2a5",
+  "client": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FrozenBuilds/Mac33/DevGameS1.app/Contents/MacOS/DevGameS3",
+  "source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json",
+    "sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14"
+  },
+  "client_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+    "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+  },
+  "compile_witness": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/compile-witness.json",
+    "sha256": "e1a2fa38aa8f24370995a917df40553896c990a31f7109ecd743fce21d316e1c"
+  },
+  "server_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-head-query-staged/linux21-build/server-bundle.json",
+    "sha256": "27ad2424e898132469f3df15f1f9642a8e7a45b83d5643404a8fd79f38685eb9"
+  },
+  "observer_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-head-query-staged/manifest.json",
+    "sha256": "e8f4ad4412ca69e62a0c78ec6dfedf594e0010407ea5415e1b4c3d6fa0214a3c"
+  },
+  "controller_plan": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-head-query-staged/controller-no-fire-ready.json",
+    "sha256": "b5524eaa5217257a207bf7854064e1ae1924603dbbc5b2a75ecf61da6973ec54"
+  },
+  "runtime": null,
+  "preflight": null,
+  "checkpoints": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-visual-corpse-s3b-r1/evidence/949dd73b-82e1-4536-8f5b-67bdc719d6fd-inspect-before-head088-query-shooter2.json",
+      "sha256": "bbe7af9725792fd1e5c09257c54429f4566c5164dfbe27f4a89a74ffa0ee3ef8"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-visual-corpse-s3b-r1/evidence/7665a210-3c36-4140-ad6e-be016e198541-inspect-before-head088-query-victim3.json",
+      "sha256": "77a149506306514f56280a90273e77b1f86399f419fda3b2523b1377ff4f5682"
+    }
+  ],
+  "routes": {
+    "2": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-shape-query-staged/viewer/actor2-readonly.json",
+      "sha256": "51d3cc9ac76fa9e6d2b0e65eb00ccd6bb89189d1a70d5a6d859637f3920a3a4b"
+    },
+    "3": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/physics-shape-query-staged/viewer/actor3-readonly.json",
+      "sha256": "bb87380943b93f9554973029cd62b7d99b9763046e9e74a7bcc0c4715d3cddaa"
+    }
+  },
+  "source_inputs": {
+    "tools/s3/economic-route.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/economic-route.py",
+      "sha256": "0d1935982f31da8feedc51db1a57b9676012b7778f57274f9ca2ed7a0956ff0b"
+    },
+    "tools/s3/gameplay-probe.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/gameplay-probe.py",
+      "sha256": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd"
+    },
+    "tools/s3/isolated-world.py": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/isolated-world.py",
+      "sha256": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3"
+    }
+  },
+  "new_fire_intents": 0,
+  "canonical_default_or_perf_image": false,
+  "required_root_step": "Create new ready binding only after source review and freshness confirmation; do not overwrite this pending file."
+}

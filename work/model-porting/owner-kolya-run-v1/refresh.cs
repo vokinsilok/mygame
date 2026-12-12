@@ -1,0 +1,1 @@
+UnityEditor.AssetDatabase.Refresh();return new{scene=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().path,dirty=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty,play=UnityEditor.EditorApplication.isPlaying};

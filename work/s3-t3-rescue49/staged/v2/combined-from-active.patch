@@ -1,0 +1,61 @@
+--- active/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ v2/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -350,23 +350,33 @@
+             if(kind=="item-action")
+             {
+                 string action=Text(command,"action");
+-                if(!new[]{"Hands","Equip","Use","Sleep","Wake","Gather","CraftBandage"}.Contains(action)||!Enum.TryParse(action,out S2Action itemAction)
++                if(!new[]{"Hands","Equip","Use","Sleep","Wake","Gather","CraftBandage","Aid","Revive"}.Contains(action)||!Enum.TryParse(action,out S2Action itemAction)
+                     ||!Guid.TryParse(Text(command,"operation"),out operation)||operation==Guid.Empty)throw new IOException("ITEM_ACTION_INVALID");
+                 bool production=action=="Gather"||action=="CraftBandage",savedReplay=(bool?)command["saved_replay"]??false;
+                 bool stopAfterPending=(bool?)command["stop_after_pending"]??false;
+                 if(stopAfterPending&&(action!="CraftBandage"||savedReplay))throw new IOException("PENDING_OBSERVATION_REQUIRES_NEW_CRAFT");
+                 ulong sourceTarget=ulong.MaxValue;
++                bool medical=action=="Aid"||action=="Revive";S2BodyPart medicalPart=S2BodyPart.Chest;
++                if(medical){
++                    string targetPublic=Text(command,"target_public_id");int part=(int?)command["part"]??-1;
++                    if(targetPublic.Length<1||targetPublic.Length>64||command["target_client_id"]?.Type!=JTokenType.Integer
++                        ||!ulong.TryParse(command["target_client_id"].ToString(),out sourceTarget)||sourceTarget==ulong.MaxValue||sourceTarget==player.OwnerClientId
++                        ||part<0||part>6)throw new IOException("MEDICAL_TARGET_OR_PART_INVALID");
++                    var patients=FindObjectsByType<S1Player>(FindObjectsSortMode.None).Where(p=>p.IsSpawned&&p.OwnerClientId==sourceTarget&&p.PublicId.Value.ToString()==targetPublic).ToArray();
++                    if(patients.Length!=1)throw new IOException("MEDICAL_ACTUAL_PUBLIC_TARGET_NOT_FOUND");medicalPart=(S2BodyPart)part;
++                }else if(command["target_client_id"]!=null||command["target_public_id"]!=null||command["part"]!=null)throw new IOException("UNEXPECTED_MEDICAL_TARGET_FIELDS");
+                 if(action=="Gather"){int source=(int?)command["source_index"]??-1;if(source<0||source>1||Text(command,"item").Length>0)throw new IOException("GATHER_SOURCE_INVALID");sourceTarget=(ulong)source;}
+                 else if(command["source_index"]!=null||savedReplay&&!production)throw new IOException("PRODUCTION_REPLAY_OR_SOURCE_INVALID");
+                 Guid item=Guid.Empty;if(action!="Wake"&&action!="Sleep"&&action!="Gather"&&(!Guid.TryParse(Text(command,"item"),out item)||item==Guid.Empty))throw new IOException("ITEM_UID_REQUIRED");
+                 if(!submitted){
++                    if(medical){uiBeforeAck=player.LastActionOperation.Value.ToString();if(uiBeforeAck==operation.ToString("D"))throw new IOException("MEDICAL_OLD_ACK_NOT_FRESH_ACTION");}
+                     if(production){
+                         if(player.ActionEnds.Value>0)throw new IOException("PRODUCTION_ACTION_ALREADY_PENDING");
+                         productionBeforeOperation=player.LastActionOperation.Value.ToString();productionBeforeResult=player.LastActionResult.Value;productionTimerSeen=false;productionMaxDuration=0;
+                         bool priorMatches=productionBeforeOperation==operation.ToString("D")&&productionBeforeResult==1;
+                         if(action=="Gather"?savedReplay!=priorMatches:priorMatches)throw new IOException("PRODUCTION_OPERATION_BASELINE_MISMATCH");
+                     }
+-                    wakeWasSleeping=player.Sleeping.Value;submitted=true;nextRequest=Time.unscaledTime+5;player.Request(itemAction,item,target:sourceTarget,operation:operation);status="item_action_submitted";
++                    wakeWasSleeping=player.Sleeping.Value;submitted=true;nextRequest=Time.unscaledTime+5;player.Request(itemAction,item,target:sourceTarget,bodyPart:medicalPart,operation:operation);status="item_action_submitted";
+                 }
+                 if(production&&player.ActionEnds.Value>0){productionTimerSeen=true;productionMaxDuration=Math.Max(productionMaxDuration,player.ActionDuration.Value);}
+                 if(stopAfterPending&&productionTimerSeen&&player.ActionEnds.Value>0){
+@@ -396,7 +406,9 @@
+                             ["owner_nv_before"]=new JObject{["operation"]=productionBeforeOperation,["result"]=(int)productionBeforeResult},["owner_nv_after"]=new JObject{["operation"]=player.LastActionOperation.Value.ToString(),["result"]=(int)player.LastActionResult.Value},["elapsed_seconds"]=Time.realtimeSinceStartupAsDouble-started};
+                         Finish(player.LastActionResult.Value==1?"item_action_confirmed":"item_action_rejected");return;
+                     }
+-                    response=new JObject{["operation"]=operation.ToString("D"),["ack_observed"]=true,["result"]=(int)player.LastActionResult.Value};Finish(player.LastActionResult.Value==1?"item_action_confirmed":"item_action_rejected");return;
++                    response=new JObject{["operation"]=operation.ToString("D"),["ack_observed"]=true,["result"]=(int)player.LastActionResult.Value};
++                    if(medical){response["target_public_id"]=Text(command,"target_public_id");response["target_client_id"]=sourceTarget;response["part"]=(int)medicalPart;response["fresh_owner_ack"]=player.LastActionOperation.Value.ToString()!=uiBeforeAck;}
++                    Finish(player.LastActionResult.Value==1?"item_action_confirmed":"item_action_rejected");return;
+                 }
+                 if(production){
+                     if(action=="CraftBandage"&&savedReplay&&Time.realtimeSinceStartupAsDouble-started>=5){
+@@ -564,6 +576,11 @@
+             if(!Ready())return result;
+             var avatar=player.Avatar;var diagnostic=avatar.NativeDiagnostics;
+             result["owner_network_object_id"]=player.NetworkObjectId;result["avatar_network_object_id"]=avatar.NetworkObjectId;result["detector_active"]=player.DetectorActive.Value;
++            if(full){
++                result["owner_client_id"]=player.OwnerClientId;
++                result["medical"]=new JObject{["shock"]=player.Shock.Value,["pain"]=player.Pain.Value,["body_health"]=new JArray(player.BodyHealth.Select(v=>(JToken)v)),["body_bleeding"]=new JArray(player.BodyBleeding.Select(v=>(JToken)(int)v)),["fractures"]=player.Fractures.Value,["stabilized_fractures"]=player.StabilizedFractures.Value};
++                result["mutant_projection"]=new JObject{["ready"]=game.MutantProjectionReady,["health"]=game.MutantProjectionReady?(JToken)game.MutantProjectedHealth:JValue.CreateNull(),["position"]=game.MutantProjectionReady?(JToken)new JObject{["x"]=game.MutantProjectedPosition.x,["y"]=game.MutantProjectedPosition.y,["z"]=game.MutantProjectedPosition.z}:JValue.CreateNull()};
++            }
+             result["life"]=player.Life.Value;result["arrival_selection_allowed"]=player.ArrivalSelectionAllowed.Value;result["s3_control_blocked"]=player.S3ControlBlocked.Value;
+             result["actor_message"]=player.Message.Value.ToString(); // Получение NV не означает показ на экране.
+             result["money"]=player.Money.Value;result["shots"]=player.Shots.Value;result["level"]=player.Level.Value;result["skills"]=new JObject{["medicine"]=player.MedicineSkill.Value,["repair"]=player.RepairSkill.Value,["crafting"]=player.CraftingSkill.Value};

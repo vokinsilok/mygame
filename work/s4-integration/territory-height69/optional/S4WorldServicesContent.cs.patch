@@ -1,0 +1,33 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldServicesContent.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldServicesContent.cs
+@@ -21,7 +21,7 @@
+         [Serializable] public sealed class Arrival { public string PlaceId; public Vector3 Position; }
+         [Serializable] public sealed class Zone { public string PlaceId, Policy; public Vector3 GroundAnchor; public float RadiusMeters; }
+         [Serializable] sealed class Anchor { public string Id, PlaceId, Kind; public Vector3 Position, Forward; public bool GeometricallyMeasured; }
+-        [Serializable] sealed class Territory { public string Id, Name; public Vector3 GroundAnchor; public Bounds MeasuredBounds; public float RadiusMeters; public int MeasuredGroundSamples; }
++        [Serializable] sealed class Territory { public string Id, PlaceId, Name; public Vector3 GroundAnchor; public Bounds MeasuredBounds; public float RadiusMeters; public int MeasuredGroundSamples; }
+         [Serializable] public sealed class MapPlace
+         {
+             public string Id, Name, MapVisibility; public Vector3 GroundAnchor; public Bounds PhysicalBounds;
+@@ -51,6 +51,21 @@
+             var hubs = new HashSet<string>(view.SafeZones.Select(z => z.PlaceId), StringComparer.Ordinal);
+             if (!hubs.SetEquals(new[] { "zastava", "depot", "station" }) || view.Territories == null || view.Territories.Length != 6 || view.Territories.Any(t => t == null || string.IsNullOrWhiteSpace(t.Id) || string.IsNullOrWhiteSpace(t.Name) || !Finite(t.GroundAnchor) || !Finite(t.MeasuredBounds.center) || !Finite(t.MeasuredBounds.size) || t.MeasuredBounds.size.y <= 0 || !float.IsFinite(t.RadiusMeters) || t.RadiusMeters <= 0 || t.RadiusMeters > 1000 || t.MeasuredGroundSamples < 1) || view.Territories.Select(t => t.Id).Distinct().Count() != 6)
+                 throw new InvalidDataException("S4_WORLD_SIX_MEASURED_TERRITORIES_REQUIRED");
++            // Public measured supports must remain inside the authored vertical capture gate.
++            // This validates content; no position/hidden gameplay information is added to projection.
++            foreach (var territory in view.Territories)
++            {
++                if (string.IsNullOrWhiteSpace(territory.PlaceId) || !view.Places.Any(p => p.Id == territory.PlaceId) || !territory.MeasuredBounds.Contains(territory.GroundAnchor))
++                    throw new InvalidDataException("S4_WORLD_TERRITORY_GROUND_OUTSIDE_MEASURED_BOUNDS:" + territory.Id);
++                var supports = view.Anchors.Where(a => a != null && a.PlaceId == territory.PlaceId &&
++                    (a.Kind == "place-ground" || a.Kind == "search-source-candidate")).ToArray();
++                if (supports.Length == 0 || supports.Any(a => !a.GeometricallyMeasured || !Finite(a.Position)))
++                    throw new InvalidDataException("S4_WORLD_TERRITORY_MEASURED_SUPPORTS_REQUIRED:" + territory.Id);
++                foreach (var support in supports)
++                    if (new Vector2(support.Position.x - territory.GroundAnchor.x, support.Position.z - territory.GroundAnchor.z).sqrMagnitude <= territory.RadiusMeters * territory.RadiusMeters &&
++                        !territory.MeasuredBounds.Contains(support.Position))
++                        throw new InvalidDataException("S4_WORLD_TERRITORY_SUPPORT_OUTSIDE_MEASURED_BOUNDS:" + territory.Id + ":" + support.Id);
++            }
+             var found = view.Anchors.Where(a => a != null && a.Kind != null && a.Kind.StartsWith("service-", StringComparison.Ordinal)).ToArray();
+             if (found.Length != 18 || found.Select(a => a.Id).Distinct().Count() != found.Length || found.Any(a => !a.GeometricallyMeasured || !Finite(a.Position) || !Finite(a.Forward) || !hubs.Contains(a.PlaceId)))
+                 throw new InvalidDataException("S4_WORLD_ALL_HUB_SERVICES_REQUIRED");

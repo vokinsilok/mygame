@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "assetId": "ratnik_trousers",
+  "version": "v1",
+  "status": "staged-not-unity-verified",
+  "model": "source/raw/ratnik_trousers-original.glb",
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Полная длина взрослых брюк от пояса до низа; rig/посадка отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 1.05,
+    "uniformScaleToTarget": 0.5521393032362099,
+    "physicalDimensionsVerified": false
+  },
+  "targetAxes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "left"
+  },
+  "itemMapping": [
+    {
+      "itemType": "Pants",
+      "templateId": 5
+    }
+  ],
+  "materials": "MATERIALS.json",
+  "inspection": "INSPECTION.json",
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "taskId": "01a19774-0194-7625-82f2-4572b33bb3f6",
+    "taskIdConfirmed": true
+  },
+  "sourceFiles": [
+    {
+      "source": "assets-source/meshy/ratnik_trousers/v1/READY.json",
+      "staged": "provenance/READY.json",
+      "sha256": "d6c889b1251483dd954b24b1c11c486f853f3ffba0736f4bf7517b630ef25f7e"
+    },
+    {
+      "source": "assets-source/meshy/ratnik_trousers/v1/PASSPORT.json",
+      "staged": "provenance/PASSPORT.json",
+      "sha256": "15b121284bce1bbab6be6742842d84b544ad94c1c16ce458d5a0bd8c8ef7bf44"
+    },
+    {
+      "source": "assets-source/meshy/ratnik_trousers/v1/raw/ratnik_trousers-original.glb",
+      "staged": "source/raw/ratnik_trousers-original.glb",
+      "sha256": "b51ed40d541bcd66396ab88554d5bf2dbf26aac1fa18efe99eefa1027041aafc"
+    }
+  ],
+  "textureSources": [
+    {
+      "original": "textures/original/glb-image-0.bin",
+      "sha256": "7eaa4a27b766232b2f332038358df447bc5f73ef8c79286fce6c28bfcf3fafa0",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-2.bin",
+      "sha256": "5a4b040fa16df216d9aaa50255f336ee0feb4157a496c0ea9ac73e867258e525",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-1.bin",
+      "sha256": "9e9eda2da1659af192b62b0f5334b733d3d0448bc739d70f2d0377e0dc88fc67",
+      "role": "glTF-image",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "blockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "limitations": [
+    "Геометрия, масштаб, pivot, UV/LOD/коллизии и скрытые поверхности не проверены",
+    "S3ApprovedItemImporter frozen ItemsV2 не читает этот staging manifest без отдельной адаптации",
+    "Alpha metallic-smoothness — данные; не включать alphaIsTransparency для этой карты",
+    "Исходники сохранены; преобразованы только производные PNG, координаты модели не менялись"
+  ]
+}

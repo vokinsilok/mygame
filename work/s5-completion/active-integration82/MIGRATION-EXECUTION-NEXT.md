@@ -1,0 +1,17 @@
+# Actual82 continuation
+
+Coherent triple82 finished: ARM65 339.476s/4127files,Mac82 272.985s/5437files,Windows58 271.687s/5440files. All26436sourcepins unchanged; source f66986d45bd83e698c3efd6a53f741eb4525ea85867f6f75d84846e75ed6bbf4. Fullmanifest5b23ab43b6b1928b6af54362487371744faae8efcd0313dd8295f5e927de6fc2; witnessb0903ae74343f62ed917b22715d17a0b558bd6d2d11e80b1bc5d8b1e541f18f0.
+
+QA25 s5.0.0-dev-qa-r25 signed/verified/selectedlocal.TEST_ONLY. Common-onlyroute run-s5-world82.py --defer-world currentlysession70907; printsS5_ROUTE_READY/worlddeferredtrue. No world/Format7writesyet. Installer82usesnewlauncher36bundle,session4432installinprogress. Waitexit0; validate5437exactFrozenMac82/codesign0 toFILES/SIGNATURE create-only,thenwriteworld-start to70907. WorldReady5 firstcoldRestorewillmigrate50. Immediatelyrun:
+
+python3 work/s5-completion/migration-readers/audit-chamber-migration.py --baseline work/s3-t3-stand/stands/t4-world-migration-r1/evidence/s5-format7-reader-on-unchanged-format6.json --tag s5-coldboot82-format7-migration50
+
+No nativegamebeforeauditpass. AuditstrictlyallowscanonicalK1chamberstate changes, deterministicnewIDs,onecartridgefeed; allotherfullsnapshotfields/money/body/ammo/mass mustexact; globalcharacterUIDuniquenessaddedandpy_compile0. AuditrevisionsealedAUDIT-REVISION.jsonbeforefirstexecution. BackupproofsdetailsinPRE-MIGRATION-READY.json. Backup r2complete; r1incompletekeptTypeErrorTOCcheckfixed.
+
+Aftermigrationauditpass: usework/s5-completion/gameplay-probe82.py(S5/206) andprivate0600routework/s5-completion/routes82/entry-chamber-found-replay.json. Oneclient14steps:arrival,worldcontentalreadyadoptede6e157…,originalfounde760sameargsreplay,noactivation,canonicalK1snapshot/realcapture,OpenBolt,blockedFirewithopenbolt,CloseBolt/realcapture; noshot/ammo consumptionrequested. IDs maybeejecttoexistingstack.AnyunexpectedrejectisNOTpass. Installedentrypointfromlauncher-install82/INSTALL.json.
+
+ActualDocS5NLRwarningadmincorrectionaddedisolatednextsourceonly:work/s5-completion/nlr-correction/manifest.json,4files(3existing+1new),threeoverlay185sourcescompile0; notactivatedduringfrozen82. RuntimeadminUIrequiresModeration,publicIDpreview,currentrevision/recordversion/atomicoriginalreceipt/reason,auditSubject,ban-tombstone+auditonecommit.Noitem/money/bodyrollback.New104dll/pdboutputsretiredwithreceipts.
+
+InstalledoldQA23/80runtime5437files6.337GBretiredafterallfilehashes/process/openfileschecks,currentQA24/81andoriginalQA13kept. Frozen80unusedruntimeprunedwhenfreezing82,15.8GBlogical;metadataretained. Do notrereadoldinstaller80entrytree.CurrentQA25beinginstalled.
+
+FullS5remaining: integrate/admincorrectiongamechecks,NLRdetach/reentry/restartandrealwarningtiming,remainingweapons/classes/modules/ammo/jams/lagcomp/fullmatrix,body512→1000withframeplan/pagebudgetsreview,finalT5.Noautoclaimowneracceptance/Windowsruntime/mass1000/72hpass.Noagents/crosschatmessages.

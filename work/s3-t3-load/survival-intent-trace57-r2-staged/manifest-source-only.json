@@ -1,0 +1,175 @@
+{
+  "status": "SOURCE_ONLY_R2_RUNTIME_INTERFACE_OBSERVATION_NO_SERVER_ASSEMBLY_BACKREFERENCE",
+  "changes": [
+    {
+      "active": {
+        "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+        "sha256": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379"
+      },
+      "staged": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/survival-intent-trace57-r2-staged/S2SurvivalServer.cs",
+        "sha256": "a56ff1c01a4e04c781f520ab1a428667edf9e07bdbc63954fce4387c3e12f11b"
+      },
+      "ordered_replacements": [
+        [
+          "        sealed class S2ActionJob\n",
+          "        static readonly Guid s3QaSurvivalTraceActor=ReadS3QaSurvivalTraceActor();\n        static readonly Guid s3QaSurvivalTraceOperation=ReadS3QaSurvivalTraceOperation();\n        static Guid ReadS3QaSurvivalTraceActor()=>Guid.TryParseExact(Environment.GetEnvironmentVariable(\"DEVGAME_S3_QA_SURVIVAL_TRACE_ACTOR\"),\"D\",out var actor)?actor:Guid.Empty;\n        static int s3QaSurvivalTraceRows;\n        static Guid ReadS3QaSurvivalTraceOperation()\n        {\n            if(s3QaSurvivalTraceActor==Guid.Empty||Environment.GetEnvironmentVariable(\"DEVGAME_SYNTHETIC_TEST\")!=\"1\"||Environment.GetEnvironmentVariable(\"DEVGAME_S3_QA_PURPOSE\")!=\"devgame-s3-qa-v1\"\n                ||Environment.GetEnvironmentVariable(\"DEVGAME_S3_QA_RUN_NAME\")!=\"t3-load-meshy-r1\"\n                ||!Guid.TryParseExact(Environment.GetEnvironmentVariable(\"DEVGAME_S3_QA_RUN_ID\"),\"N\",out var run)||run==Guid.Empty\n                ||!Guid.TryParseExact(Environment.GetEnvironmentVariable(\"DEVGAME_S3_QA_SERVER_ID\"),\"D\",out var server)||server==Guid.Empty||server.ToString(\"D\")==\"75e6925e-44e7-4786-9a25-6cb21ff6f904\"\n                ||!Guid.TryParseExact(Environment.GetEnvironmentVariable(\"DEVGAME_S3_QA_SURVIVAL_TRACE_OPERATION\"),\"D\",out var operation)||operation==Guid.Empty)return Guid.Empty;\n            return operation;\n        }\n        public static void TraceSurvivalQa(string phase,S1Player player,string operation,int action,ulong sender=ulong.MaxValue,string sourceOperation=\"\")\n        {\n            try {\n            if(s3QaSurvivalTraceOperation==Guid.Empty||s3QaSurvivalTraceRows>=256||operation!=s3QaSurvivalTraceOperation.ToString(\"D\")\n                ||action!=(int)S2Action.Hands&&action!=(int)S2Action.Use)return;\n            var dedicated=player==null||player.Game==null?null:player.Game.Dedicated;Session session=null;\n            if(dedicated!=null)dedicated.sessions.TryGetValue(player.OwnerClientId,out session);\n            if(session!=null&&session.Character!=s3QaSurvivalTraceActor)return;\n            double now=Time.realtimeSinceStartupAsDouble;s3QaSurvivalTraceRows++;\n            Debug.Log(\"S3_QA_SURVIVAL_TRACE \"+new JObject{\n                [\"phase\"]=phase,[\"watched_operation\"]=operation,[\"source_operation\"]=sourceOperation.Length==0?JValue.CreateNull():new JValue(sourceOperation),[\"owner_client_id\"]=player==null?JValue.CreateNull():new JValue(player.OwnerClientId),[\"action\"]=action,[\"realtime_seconds\"]=now,[\"frame\"]=Time.frameCount,[\"row\"]=s3QaSurvivalTraceRows,\n                [\"player_server\"]=player!=null&&player.IsServer,[\"game_present\"]=player!=null&&player.Game!=null,\n                [\"sender_matches\"]=sender==ulong.MaxValue||player==null?JValue.CreateNull():new JValue(sender==player.OwnerClientId),\n                [\"avatar_ready\"]=player!=null&&player.Avatar!=null&&player.Avatar.Ready.Value,[\"session_present\"]=session!=null,\n                [\"busy\"]=session!=null&&session.Busy,[\"closing\"]=session!=null&&session.Closing,[\"detached\"]=session!=null&&session.Detached,\n                [\"queued_combat\"]=session!=null&&dedicated.HasQueuedCombat(session),[\"next_intent_remaining_ms\"]=session==null?0:Math.Max(0,session.NextIntent-now)*1000,\n                [\"job_present\"]=session?.SurvivalJob!=null,[\"job_matches\"]=session?.SurvivalJob!=null&&session.SurvivalJob.Request==s3QaSurvivalTraceOperation,\n                [\"ack_matches\"]=player!=null&&player.LastActionOperation.Value.ToString()==operation,[\"ack_result\"]=player==null?0:player.LastActionResult.Value\n            }.ToString(Newtonsoft.Json.Formatting.None));\n            }catch(Exception){ } // QA observation must never change action/authority/job/ACK behavior.\n        }\n        public static void TraceSurvivalCooldownQa(S1Player player,string sourceOperation,bool view)\n        {\n            if(s3QaSurvivalTraceOperation!=Guid.Empty)TraceSurvivalQa(view?\"cooldown-s3-view\":\"cooldown-s3-other\",player,s3QaSurvivalTraceOperation.ToString(\"D\"),(int)S2Action.Hands,sourceOperation:sourceOperation);\n        }\n        sealed class S2ActionJob\n"
+        ],
+        [
+          "                    if (cancelled) { s.SurvivalJob = null;",
+          "                    if (cancelled) { TraceSurvivalQa(\"job-cancelled\",s.Player,job.Request.ToString(\"D\"),(int)job.Action); s.SurvivalJob = null;"
+        ],
+        [
+          "                    else if (now >= job.Due) { s.SurvivalJob = null;",
+          "                    else if (now >= job.Due) { TraceSurvivalQa(\"job-due\",s.Player,job.Request.ToString(\"D\"),(int)job.Action); s.SurvivalJob = null;"
+        ],
+        [
+          "        {\n            if (!sessions.TryGetValue(player.OwnerClientId, out var s)",
+          "        {\n            TraceSurvivalQa(\"intent-entry\",player,operation,action);\n            if (!sessions.TryGetValue(player.OwnerClientId, out var s)"
+        ],
+        [
+          "if(player.S3ControlBlocked.Value)return;",
+          "if(player.S3ControlBlocked.Value){TraceSurvivalQa(\"intent-control-blocked\",player,operation,action);return;}"
+        ],
+        [
+          "if(s.Busy||HasQueuedCombat(s)||op==Guid.Empty||Time.realtimeSinceStartupAsDouble<s.NextIntent)return;",
+          "if(s.Busy||HasQueuedCombat(s)||op==Guid.Empty||Time.realtimeSinceStartupAsDouble<s.NextIntent){TraceSurvivalQa(\"intent-not-admitted\",player,operation,action);return;}"
+        ],
+        [
+          "                job.Due = Time.realtimeSinceStartupAsDouble + duration; s.SurvivalJob = job;",
+          "                job.Due = Time.realtimeSinceStartupAsDouble + duration; s.SurvivalJob = job;TraceSurvivalQa(\"job-started\",player,operation,action);"
+        ],
+        [
+          "        async Task FinishSurvival(Session s, S2ActionJob job)\n        {\n            if (s.Busy || s.Closing) return;",
+          "        async Task FinishSurvival(Session s, S2ActionJob job)\n        {\n            TraceSurvivalQa(\"finish-entry\",s.Player,job.Request.ToString(\"D\"),(int)job.Action);\n            if (s.Busy || s.Closing) {TraceSurvivalQa(\"finish-not-admitted\",s.Player,job.Request.ToString(\"D\"),(int)job.Action);return;}"
+        ],
+        [
+          "                next=await WriteSurvivor(s,next,job.Operation,message,job);",
+          "                TraceSurvivalQa(\"finish-write-start\",s.Player,job.Request.ToString(\"D\"),(int)job.Action);\n                next=await WriteSurvivor(s,next,job.Operation,message,job);\n                TraceSurvivalQa(\"finish-write-complete\",s.Player,job.Request.ToString(\"D\"),(int)job.Action);"
+        ],
+        [
+          "                if(uiRejected||uiReplayed||s.Version>beforeVersion)AckS3UiAction(s,job.Request==Guid.Empty?job.Operation:job.Request,job.Action,uiRejected);",
+          "                if(uiRejected||uiReplayed||s.Version>beforeVersion){TraceSurvivalQa(\"ack-before\",s.Player,job.Request.ToString(\"D\"),(int)job.Action);AckS3UiAction(s,job.Request==Guid.Empty?job.Operation:job.Request,job.Action,uiRejected);TraceSurvivalQa(\"ack-after\",s.Player,job.Request.ToString(\"D\"),(int)job.Action);}"
+        ],
+        [
+          "var dedicated=player==null||player.Game==null?null:player.Game.Dedicated;",
+          "var dedicated=player==null||player.Game==null?null:player.Game.Dedicated as S1Dedicated;"
+        ],
+        [
+          "        public static void TraceSurvivalQa(",
+          "        public void ObserveSurvivalRpc(string phase,S1Player player,string operation,int action,ulong sender)=>TraceSurvivalQa(phase,player,operation,action,sender);\n        public static void TraceSurvivalQa("
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "active": {
+        "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+        "sha256": "45d9ebec809c1d8d9e8d8cdc3c6765c4d22c5e8903e488e3f68bd2c9e3ab5169"
+      },
+      "staged": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/survival-intent-trace57-r2-staged/S1Player.cs",
+        "sha256": "3c1fe1f5edb265bcac9fc69fca822a19153a41f4c52ead7b687d59a2d64a4ba3"
+      },
+      "ordered_replacements": [
+        [
+          "        void SurvivalRpc(FixedString64Bytes operation, int action, FixedString64Bytes item, ulong target, int part, RpcParams rpc = default)\n        {\n            if (!IsServer || rpc.Receive.SenderClientId != OwnerClientId || Game == null || !Avatar.HasServerAuthority()) return;\n            Game.Dedicated?.SurvivalIntent(this, operation.ToString(), action, item.ToString(), target, part);",
+          "        void SurvivalRpc(FixedString64Bytes operation, int action, FixedString64Bytes item, ulong target, int part, RpcParams rpc = default)\n        {\n            Server.S1Dedicated.TraceSurvivalQa(\"rpc-entry\",this,operation.ToString(),action,rpc.Receive.SenderClientId);\n            if (!IsServer || rpc.Receive.SenderClientId != OwnerClientId || Game == null || !Avatar.HasServerAuthority()) {Server.S1Dedicated.TraceSurvivalQa(\"rpc-rejected\",this,operation.ToString(),action,rpc.Receive.SenderClientId);return;}\n            Server.S1Dedicated.TraceSurvivalQa(\"rpc-authorized\",this,operation.ToString(),action,rpc.Receive.SenderClientId);\n            Game.Dedicated?.SurvivalIntent(this, operation.ToString(), action, item.ToString(), target, part);"
+        ],
+        [
+          "Server.S1Dedicated.TraceSurvivalQa(",
+          "Game?.Dedicated?.ObserveSurvivalRpc("
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "active": {
+        "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+        "sha256": "d9a296885c59a69f01e89b5046f175b709e203aa4ade21943beb8b298b8864ad"
+      },
+      "staged": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/survival-intent-trace57-r2-staged/S3GameplayProbe.cs",
+        "sha256": "965400f7350f62f5c94849e700d1a495fe03d7a8a3d2c197689f7dabb26ef0ae"
+      },
+      "ordered_replacements": [
+        [
+          "        static string Env(string name)",
+          "        readonly JArray itemDispatchTrace=new JArray();int itemDispatchTraceDropped;\n        void TraceItemDispatch(string phase)\n        {\n            if((bool?)command?[\"trace_item_dispatch\"]!=true)return;\n            if(itemDispatchTrace.Count>=8){itemDispatchTraceDropped++;return;}\n            itemDispatchTrace.Add(new JObject{[\"phase\"]=phase,[\"sequence\"]=sequence,[\"operation\"]=operation.ToString(\"D\"),\n                [\"realtime_seconds\"]=Time.realtimeSinceStartupAsDouble,[\"unix_seconds\"]=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()/1000d,[\"frame\"]=Time.frameCount,\n                [\"owner_nv_matches\"]=player!=null&&player.LastActionOperation.Value.ToString()==operation.ToString(\"D\"),[\"owner_nv_result\"]=player==null?0:player.LastActionResult.Value});\n        }\n        static string Env(string name)"
+        ],
+        [
+          "            sequence=next;command=incoming;activeWire=wire;",
+          "            if(incoming[\"trace_item_dispatch\"]!=null&&(incoming[\"trace_item_dispatch\"].Type!=JTokenType.Boolean||Text(incoming,\"kind\")!=\"item-action\"||!new[]{\"Hands\",\"Use\"}.Contains(Text(incoming,\"action\"))))throw new IOException(\"ITEM_TRACE_INVALID\");\n            itemDispatchTrace.Clear();itemDispatchTraceDropped=0;\n            sequence=next;command=incoming;activeWire=wire;"
+        ],
+        [
+          "wakeWasSleeping=player.Sleeping.Value;submitted=true;nextRequest=Time.unscaledTime+5;player.Request(itemAction,item,target:sourceTarget,bodyPart:medicalPart,operation:operation);status=\"item_action_submitted\";",
+          "wakeWasSleeping=player.Sleeping.Value;submitted=true;nextRequest=Time.unscaledTime+5;TraceItemDispatch(\"client-dispatch\");player.Request(itemAction,item,target:sourceTarget,bodyPart:medicalPart,operation:operation);status=\"item_action_submitted\";"
+        ],
+        [
+          "                    response=new JObject{[\"operation\"]=operation.ToString(\"D\"),[\"ack_observed\"]=true,[\"result\"]=(int)player.LastActionResult.Value};",
+          "                    TraceItemDispatch(\"client-ack-observed\");\n                    response=new JObject{[\"operation\"]=operation.ToString(\"D\"),[\"ack_observed\"]=true,[\"result\"]=(int)player.LastActionResult.Value};"
+        ],
+        [
+          "                if(Time.unscaledTime>=nextRequest){nextRequest=Time.unscaledTime+5;player.Request(itemAction,item,target:sourceTarget,bodyPart:medicalPart,operation:operation);}return;",
+          "                if(Time.unscaledTime>=nextRequest){nextRequest=Time.unscaledTime+5;TraceItemDispatch(\"client-dispatch\");player.Request(itemAction,item,target:sourceTarget,bodyPart:medicalPart,operation:operation);}return;"
+        ],
+        [
+          "[\"metrics_only\"]=!full};",
+          "[\"metrics_only\"]=!full};\n            if((bool?)command?[\"trace_item_dispatch\"]==true){result[\"qa_item_dispatch_trace\"]=itemDispatchTrace.DeepClone();result[\"qa_item_dispatch_trace_dropped\"]=itemDispatchTraceDropped;}"
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "active": {
+        "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+        "sha256": "4f09fefa0e5fe7ef40cd8a97a4e805e9d22221b19529f08423d44f7625bcba14"
+      },
+      "staged": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/survival-intent-trace57-r2-staged/S3WorldServer.cs",
+        "sha256": "f385682df141932cac732f4539aa472bd76c7fc845b36e15cd8b57c7eaa07bb0"
+      },
+      "ordered_replacements": [
+        [
+          "                    if(s3Queued>=64){S3TimingReject();",
+          "                    TraceSurvivalCooldownQa(session.Player,operation.ToString(\"D\"),(string)request[\"action\"]==\"view\");\n                    if(s3Queued>=64){S3TimingReject();"
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "active": {
+        "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+        "sha256": "b1a75d5c2899f0dae29a4916efc14605a3475596cfd4e418fdcc4b2e9755c15f"
+      },
+      "staged": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/survival-intent-trace57-r2-staged/S1Game.cs",
+        "sha256": "b07393cbec49eceaf8e857c6efadd5cb39ab66036175860b0a6898c170a67399"
+      },
+      "ordered_replacements": [
+        [
+          "        void SurvivalIntent(S1Player player, string operation, int action, string item, ulong target, int bodyPart);",
+          "        void SurvivalIntent(S1Player player, string operation, int action, string item, ulong target, int bodyPart);\n        void ObserveSurvivalRpc(string phase,S1Player player,string operation,int action,ulong sender);"
+        ]
+      ],
+      "full_inverse_exact": true
+    }
+  ],
+  "server_trace_requires_synthetic_QA_nondefault_owned_load_run_and_exact_operation_env": true,
+  "server_max_rows256_per_process": true,
+  "exact_actor_UUID_env_required_and_filters_live_session": true,
+  "shared_cooldown_writer_s3_view_traced_with_distinct_source_operation": true,
+  "client_explicit_control_bool_Hands_Use_only_max8_with_dropcounter": true,
+  "default_trace_off": true,
+  "original_RPC_authority_condition_busy_NextIntent_job_ownership_ACK_effects_5s_retry_25TTL_unchanged": true,
+  "no_native_or_runtime_executed": true,
+  "previous_rejected_source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/survival-intent-trace57-staged/manifest-source-only.json",
+    "sha256": "7529072dc86adc3fffe564c5c875cedd89d1522acd6673aa3ec9e6fc84239fbf"
+  },
+  "r1_source_review_rejected_before_apply_or_build": true,
+  "existing_IS1Dedicated_runtime_interface_one_observer_method_only_one_implementer": true,
+  "server_helper_explicit_safe_cast_to_S1Dedicated": true,
+  "asmdefs_unchanged_no_runtime_to_server_reference": true,
+  "limitation_Game_null_RPC_has_no_interface_observer": true
+}

@@ -1,0 +1,167 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s4_v77_return_replay_garage_purchase_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "settleEntry",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 3.6
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "viewSettled",
+      "kind": "wait",
+      "seconds": 0.4,
+      "timeout": 3.4
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "southEast",
+      "kind": "move",
+      "x": 32,
+      "z": -25,
+      "tolerance": 1.5,
+      "timeout": 30
+    },
+    {
+      "id": "garageApproach",
+      "kind": "move",
+      "x": 42,
+      "z": -12,
+      "tolerance": 1.5,
+      "timeout": 30
+    },
+    {
+      "id": "returnTravelReplay",
+      "kind": "request",
+      "action": "storage",
+      "operation": "c0848618-7688-5f3b-830f-08a730a2cdb8",
+      "args": {
+        "command": "Travel",
+        "point": "guide-station",
+        "route": "hub-station-zastava",
+        "destination": "zastava",
+        "token": "ca53e3a2372bc3cc9ae58b5e5df7a31c97772635f34f8462a06a5754b84b1505"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.replayed": true
+      }
+    },
+    {
+      "id": "stillAtGarage",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "current_position.x": {
+          "$gte": 30
+        }
+      }
+    },
+    {
+      "id": "market",
+      "kind": "request",
+      "action": "vehicle-market",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.type": "vehicle-market"
+      }
+    },
+    {
+      "id": "garageSnapshot",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0
+      }
+    },
+    {
+      "id": "garageFrame",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "kind": "snapshot",
+      "id": "purchase_baseline",
+      "timeout": 10
+    },
+    {
+      "kind": "request",
+      "id": "purchase_quote",
+      "action": "vehicle-buy-quote",
+      "args": {
+        "model": "motorcycle",
+        "station": "s4/zastava/garage",
+        "ownerKind": "Character"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.type": "vehicle-buy-quote",
+        "response.detail.kind": "purchase",
+        "response.detail.costMoney": 40000,
+        "response.detail.token": {
+          "$exists": true
+        },
+        "response.detail.parts.6": {
+          "$exists": true
+        }
+      }
+    },
+    {
+      "kind": "request",
+      "id": "purchase_confirm",
+      "action": "vehicle-buy-confirm",
+      "args": {
+        "token": {
+          "$ref": "purchase_quote.response.detail.token"
+        }
+      },
+      "timeout": 30,
+      "expect": {
+        "response.worldEdit.outcome": "Accepted",
+        "response.detail.vehicleAcquisition.kind": "purchase",
+        "response.detail.vehicleAcquisition.model": "motorcycle",
+        "response.detail.vehicleAcquisition.ownerKind": "Character",
+        "response.detail.vehicleAcquisition.charged": 40000,
+        "response.detail.vehicleAcquisition.vehicle": {
+          "$exists": true
+        }
+      }
+    },
+    {
+      "kind": "snapshot",
+      "id": "purchase_saved",
+      "timeout": 10,
+      "expect": {
+        "money": 59393,
+        "life": 0
+      }
+    },
+    {
+      "kind": "capture",
+      "id": "issued_frame",
+      "timeout": 15
+    }
+  ]
+}

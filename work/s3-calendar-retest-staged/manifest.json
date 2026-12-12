@@ -1,0 +1,65 @@
+{
+  "status": "SOURCE_READY_FOR_INDEPENDENT_REVIEW",
+  "runtime_verified": false,
+  "active_changed": false,
+  "target_count": 6,
+  "targets": {
+    "tools/s3/isolated-world.py": {
+      "before_sha256": "7dd17f547b330eb6f20583b4aa1ba8f68ed67b14200a611d8d4dc27dc79b3087",
+      "after_sha256": "f629a5d364ea541c2ae59c71397b20a7500fb51f1962d134f004dbcacaad18ab"
+    },
+    "tools/s3/run-isolated.py": {
+      "before_sha256": "8712951a2bcf8db3b06b401098ddc9d233f14521fc87e35c0d6f82ffdf34dfc3",
+      "after_sha256": "636af33bda59c20dc85a2571ba6fd8d36648c42a3c46ec29709edffed7a001f3"
+    },
+    "tools/s3/calendar-route.py": {
+      "before_sha256": "d9b5af4e1bd074cd19dec58615a2229753f243b1da125256483e2529a7d25858",
+      "after_sha256": "3a0ead14917afe7bf1d9b1f44d616105ee4a8da24f0e07d9a38de35c0097024d"
+    },
+    "tools/s3/calendar-native.py": {
+      "before_sha256": "6eb2a8ce5beb08fdbb26fe509b51ee2dcfb21bc82540a6ff9cc26f5dbfc20a83",
+      "after_sha256": "eba96a5103c4a16f64e7733b2f8298857ca2f7ef5664b058b8ed18310148c816"
+    },
+    "tools/s3/calendar-materialize.py": {
+      "before_sha256": "0f9401b2590f848fd50c6f57930f05151ad21614cf3e00d3bb9cdf150493735a",
+      "after_sha256": "0933d411fa36c002bdc4d2f428c55767d4560985308377d32485a77bcb0169fb"
+    },
+    "tests/s3/ScenarioFixture/Program.cs": {
+      "before_sha256": "331628fba9ba3e7c857e380f58b5107c4e4e7baad14e90bb83c7034a0663252e",
+      "after_sha256": "669a9953daf224bfd71c68399872d86e55e130db35f07f111be0473644192c10"
+    }
+  },
+  "namespace_extension": "exact explicit t3-calendar-r1/t3-calendar-r2 only; firstprepare/noreset/realUTC/N/D/900s unchanged",
+  "movement_only_manifest_sha256": "ac11e387579043b6bd8400d64c74c3520a19dd610b8f1445fca91f0ce8c6c74a",
+  "source_inspection": "5Python AST parsed + exact inverse delta6files + whole CalendarRun AST unchanged; no tests/runtime imports",
+  "not_verified": [
+    "C# fixture compilation",
+    "new interior movement and actualactor1 pose",
+    "r2 fullretake",
+    "GUI firstpaint retake",
+    "calendar runtime/T3GO"
+  ],
+  "files": {
+    "MOVEMENT.md": "ba956166ec74d7a622830d799f89a790a973df5e61f037cda53fea41e4706cbf",
+    "README.md": "b649dc6a255555d5535368a0d4cf2918d470b2ae07c00dcaaf1cf2a8d22b0d5c",
+    "actor3-before-core.json": "fcb4440a7fa3c0bf31145174fe3904ceb2ac45f0c6e18e57c09bde772168b882",
+    "after/tests/s3/ScenarioFixture/Program.cs": "669a9953daf224bfd71c68399872d86e55e130db35f07f111be0473644192c10",
+    "after/tools/s3/calendar-materialize.py": "0933d411fa36c002bdc4d2f428c55767d4560985308377d32485a77bcb0169fb",
+    "after/tools/s3/calendar-native.py": "eba96a5103c4a16f64e7733b2f8298857ca2f7ef5664b058b8ed18310148c816",
+    "after/tools/s3/calendar-route.py": "3a0ead14917afe7bf1d9b1f44d616105ee4a8da24f0e07d9a38de35c0097024d",
+    "after/tools/s3/isolated-world.py": "f629a5d364ea541c2ae59c71397b20a7500fb51f1962d134f004dbcacaad18ab",
+    "after/tools/s3/run-isolated.py": "636af33bda59c20dc85a2571ba6fd8d36648c42a3c46ec29709edffed7a001f3",
+    "before/tests/s3/ScenarioFixture/Program.cs": "331628fba9ba3e7c857e380f58b5107c4e4e7baad14e90bb83c7034a0663252e",
+    "before/tools/s3/calendar-materialize.py": "0f9401b2590f848fd50c6f57930f05151ad21614cf3e00d3bb9cdf150493735a",
+    "before/tools/s3/calendar-native.py": "6eb2a8ce5beb08fdbb26fe509b51ee2dcfb21bc82540a6ff9cc26f5dbfc20a83",
+    "before/tools/s3/calendar-route.py": "d9b5af4e1bd074cd19dec58615a2229753f243b1da125256483e2529a7d25858",
+    "before/tools/s3/isolated-world.py": "7dd17f547b330eb6f20583b4aa1ba8f68ed67b14200a611d8d4dc27dc79b3087",
+    "before/tools/s3/run-isolated.py": "8712951a2bcf8db3b06b401098ddc9d233f14521fc87e35c0d6f82ffdf34dfc3",
+    "before-sha256.json": "ed21ce2a8c67715b09733d36bb23835ebff7edc854425aa3bde21b23d256b8c5",
+    "changes.patch": "05fdbf8941897ca038ad86333e5ba10de96b6531a632aea5d5550c76d644033f",
+    "movement-diagnosis.json": "8e4dbedcd4bcd07be239c6f1e60392c5128c1d8341f09e701ed554de5ad276b0",
+    "movement-manifest.json": "ac11e387579043b6bd8400d64c74c3520a19dd610b8f1445fca91f0ce8c6c74a",
+    "movement-only-r1-actor3.json": "bf7a3a4d263e0148888ca3e5640909313247a1417c8f42b51593cd96fa23d3d2",
+    "source-review.json": "7c57f458dc9dbb845e39233d13a2a44e75ea2446dcde0d1930d064b0493d4625"
+  }
+}

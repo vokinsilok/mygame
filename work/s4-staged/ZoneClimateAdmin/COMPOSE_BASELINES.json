@@ -1,0 +1,228 @@
+{
+  "format": "DEVGAME_S4_ZONE_CLIMATE_ADMIN_BASELINES_1",
+  "parents": {
+    "WorldHost": {
+      "path": "work/s4-staged/WorldHost/MANIFEST.json",
+      "sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968"
+    },
+    "LiveProfiles": {
+      "path": "work/s4-staged/LiveProfiles/MANIFEST.json",
+      "sha256": "4160498aa73fdb52b5b347cafe6b8050664a70d3bbda03bb643d74322aadc88d"
+    },
+    "Source03": {
+      "path": "work/s4-staged/composed/source-03/COMPOSITION.json",
+      "sha256": "381502ce8398fb5a8d231d2129e4cb066adb30abe696427b5e69d4e7e0c7e611"
+    },
+    "DurableWorldFrames": {
+      "path": "work/s4-staged/DurableWorldFrames/MANIFEST.json",
+      "sha256": "c1c411878cfefec7c232fc115998dfc08743f151ed3647642b687c7c8492da4c"
+    },
+    "ArtifactRestoreDependency": {
+      "path": "work/s4-staged/ArtifactRestore/MANIFEST.json",
+      "sha256": "0404b2afbaf2bf588d26857c9092ee34194d8dc8656ba606ffa66b8532ebc62b"
+    }
+  },
+  "source_only": true,
+  "baseline_inputs_unchanged_when_packaged": true,
+  "targets": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs",
+      "parent": "LiveProfiles 4160498 sibling / S4_SOURCE_02",
+      "source": "work/s4-staged/LiveProfiles/source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs",
+      "before_sha256": "5453d7c3466ce93b9cb60997c864ec26decfe61e29ec354ab0f505db978f4387",
+      "after_sha256": "a9ae795470b91f468c693d08e3034cfc402a094393feaed817cddc8d6246cb97",
+      "before_bytes": 10004,
+      "after_bytes": 10138,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "parent": "LiveProfiles 4160498 sibling / S4_SOURCE_02",
+      "source": "work/s4-staged/LiveProfiles/source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "before_sha256": "522a3c358568fa8020dc6916d528e14f83945978e9442a388376e441296f926f",
+      "after_sha256": "f865f9f2097fd62b0de82649e701c8abb0f9b79fe146d2d31332fc4063e625b1",
+      "before_bytes": 100329,
+      "after_bytes": 109970,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs",
+      "parent": "S4_SOURCE_03 5f410462",
+      "source": "work/s4-staged/composed/source-03/source-overlay/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs",
+      "before_sha256": "0ef692e63ecbb13cdc86a41d7e08c802721e3386605996b7b7bbd890d3296aae",
+      "after_sha256": "202c2346ba35cb38c2455093350c113f2d87cc7d21f4f52f024e5db46e1dbda5",
+      "before_bytes": 14080,
+      "after_bytes": 17551,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4LiveConfiguration.cs",
+      "parent": "LiveProfiles 4160498 sibling / S4_SOURCE_02",
+      "source": "work/s4-staged/LiveProfiles/source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4LiveConfiguration.cs",
+      "before_sha256": "37a775b47918ab98d6df407dba5b284bce26556931cc6e2888438c6b423978cf",
+      "after_sha256": "a07892ebedf43980b1806be02d12ee2db039c909d587b238299f71236099968f",
+      "before_bytes": 16430,
+      "after_bytes": 17121,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4LiveConfiguration.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4LiveConfiguration.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs",
+      "parent": "S4_SOURCE_03 5f410462",
+      "source": "work/s4-staged/composed/source-03/source-overlay/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs",
+      "before_sha256": "bc2f8a91176f8d2826a68770f334315a34730fe49d893717374e423943ae5752",
+      "after_sha256": "7936fb6e918aa63f3310201b5fc800c0cc8f58d8dace07004f33cbb7fbbb3e3a",
+      "before_bytes": 12399,
+      "after_bytes": 13003,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs",
+      "parent": "S4_SOURCE_03 5f410462",
+      "source": "work/s4-staged/composed/source-03/source-overlay/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs",
+      "before_sha256": "01078fddeec37e17e01b5d2319716d64ee5a65a4ba32c226416419766a16a420",
+      "after_sha256": "a30e62a143bf752777ac26efb403bcc9f7adb6599f11710075892a41e83e34df",
+      "before_bytes": 9201,
+      "after_bytes": 10008,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs",
+      "parent": "S4_SOURCE_03 5f410462",
+      "source": "work/s4-staged/composed/source-03/source-overlay/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs",
+      "before_sha256": "5fab695884eada8dfe36b981ed5f9cb18f721f5e6dfadf59c1a7331374bb32d6",
+      "after_sha256": "18712c9bfacef5596f0100f151988b73e179d4e041c2a83d2e978ebde282d542",
+      "before_bytes": 9925,
+      "after_bytes": 11153,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs",
+      "parent": "S4_SOURCE_03 5f410462",
+      "source": "work/s4-staged/composed/source-03/source-overlay/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs",
+      "before_sha256": "ad870f74300fb940d2b6d3308147b802607ff85de9a2e91f1ae9bccff7308117",
+      "after_sha256": "b02f2f82952ac3bb0c132a797348ac6ac22744a9d4477a740d9bd3ab08ad0fe8",
+      "before_bytes": 12046,
+      "after_bytes": 13549,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "parent": "S4_WORLD_HOST_1 63860b35",
+      "source": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "before_sha256": "b2720d7af32e5b1e5a3c53beb4c47a5c817a3a812b9ab6127250a6ab87660b89",
+      "after_sha256": "c82046e1c95a422cd95c77803610dcbe6f7aa423efa42cd6b3975218a6eea7b8",
+      "before_bytes": 37489,
+      "after_bytes": 37599,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "parent": "S4_WORLD_HOST_1 63860b35",
+      "source": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "before_sha256": "203984a7b6a6535657fd6bed4f9cc7796fe40eb6a7c8a7a19b2df6074bb0e52a",
+      "after_sha256": "0ee5ef686b6d138dd99659cc7c56356cf7c1b84b880e626c733b2f4395ce5976",
+      "before_bytes": 13507,
+      "after_bytes": 13538,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "parent": "S4_WORLD_HOST_1 63860b35",
+      "source": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "before_sha256": "a81a7feb25c7c697540afadfbe7de222eeed065e38fe453bd2da71d4f51b8dc8",
+      "after_sha256": "a9a18cab2e193460fb895b2cec246cbb739320446c064b0a181c46848659791f",
+      "before_bytes": 25187,
+      "after_bytes": 25520,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "parent": "LiveProfiles 4160498 sibling / S4_SOURCE_02",
+      "source": "work/s4-staged/LiveProfiles/source/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "before_sha256": "b46a7b5f91f1469302658be4e64606b542ff3fcc1455fbeca5c8e6015142955e",
+      "after_sha256": "15c0e9ab6a93baa77294acc4cf60e638e8af65b3ca157b8f7828e6ecf695096e",
+      "before_bytes": 33564,
+      "after_bytes": 33909,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "parent": "S4_WORLD_HOST_1 63860b35",
+      "source": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "before_sha256": "8b88d8cf6cb30fcfc1fdc50e18c8cc76f4053951d9e31d801e885714f881864e",
+      "after_sha256": "e82ff0d6d96af81f1e8623e2cb647d4d9fd0861b99b9d85653613dcf6dd1ac6a",
+      "before_bytes": 27766,
+      "after_bytes": 28500,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs",
+      "parent": "S4_WORLD_HOST_1 63860b35",
+      "source": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs",
+      "before_sha256": "886857caa1be8b1a1a85ccc3a1359b96bf18642ef0a98bf23835b7b15f7e8ad8",
+      "after_sha256": "f30c275c60741716242d176e8f7deaaff47e1ea50cc083228346fccfbba73471",
+      "before_bytes": 2787,
+      "after_bytes": 2874,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4LiveConfigurationServer.cs",
+      "parent": "LiveProfiles 4160498 sibling / S4_SOURCE_02",
+      "source": "work/s4-staged/LiveProfiles/source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4LiveConfigurationServer.cs",
+      "before_sha256": "3e0d55c9367896e015b05cf265a7dcb9346118ebe135137972333e79a68a9a61",
+      "after_sha256": "3f2fffd48c2e0212ddc61a878b14bb642af6b6f5f1800a2255c124d990775cb0",
+      "before_bytes": 4321,
+      "after_bytes": 4738,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Server/S4LiveConfigurationServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4LiveConfigurationServer.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "parent": "S4_WORLD_HOST_1 63860b35",
+      "source": "work/s4-staged/WorldHost/source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "before_sha256": "38954680e84f336270f1e85065777281cc3009ddf3db5c66304650e59baea15b",
+      "after_sha256": "23239e995521630e584b1c98b374390268b54a4d3ee4c8b1c9afc0939a9e84de",
+      "before_bytes": 26688,
+      "after_bytes": 27521,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs",
+      "parent": "S4_WORLD_HOST_1 63860b35",
+      "source": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs",
+      "before_sha256": "fb52812b5375dccfce0425372877bf8d4512dbd831f880ba082af013180f5318",
+      "after_sha256": "80ed84bd433e2879ebc099d087fa18fc8c0ead6a1f53b0fb40a9838334ee5128",
+      "before_bytes": 19372,
+      "after_bytes": 19509,
+      "baseline_copy": "baseline/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs"
+    }
+  ],
+  "manual_merge_required": [
+    "DurableWorldFrames RunS4WorldTick body + our optional gateHeld/conditional acquire-release and WatchS4WorldEdit",
+    "WorldLifecycle/Main bootstrap before RestoreS4WorldHost reconfigure",
+    "Root timing43 S3World/Commands/Projection/Calendar/S2Survival overlaps; do not overwrite active files",
+    "Main ZoneUI+LiveProfiles S3Hud combined editor"
+  ],
+  "new_files_only": {
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneClimateConfiguration.cs": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneClimateConfiguration.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneClimateConfiguration.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneClimateConfiguration.cs.meta",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneClimateAdministrationServer.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneClimateAdministrationServer.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneClimateAdministrationServer.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneClimateAdministrationServer.cs.meta"
+  }
+}

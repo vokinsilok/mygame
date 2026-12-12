@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs
+@@ -226,7 +226,7 @@
+             var result=new List<S4FoundVehicleDefinition>();var evidence=new JArray();int i=0,groundIndex=0;
+             foreach(var definition in vehicles.OrderBy(v=>v.ModelId,StringComparer.Ordinal))
+             {
+-                S4VehiclePose pose=null;var category=Category(definition);string place=category==S4VehicleCategory.Helicopter?"helipad":new[]{"farm","sawmill","warehouses","gas-station","village","factory","rail-crossing"}[groundIndex++%7];
++                S4VehiclePose pose=null;var category=Category(definition);string place=category==S4VehicleCategory.Helicopter?"helipad":category==S4VehicleCategory.Boat?"measured-water-triangle":new[]{"farm","sawmill","warehouses","gas-station","village","factory","rail-crossing"}[groundIndex++%7];
+                 if(category==S4VehicleCategory.Boat)
+                 {
+                     foreach(var region in water.Where(w=>w.HasWater))

@@ -1,0 +1,93 @@
+{
+  "purpose": "SOURCE_ONLY_ATOMIC_AWAKE_RESOURCES_V10_CANDIDATE40",
+  "state": "SOURCE_REVIEW_PENDING",
+  "source_review_accepted": false,
+  "execution_ready": false,
+  "actual_execution": false,
+  "write_scope": "/Users/vokinsilok/DevGame/work/s3-t3-load/atomic-awake-resource-phase-staged",
+  "preimage_sha256": "2a89d9892eade4a47d50bf282aa86aa8385310de65f041898924970865478310",
+  "runner": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/atomic-awake-resource-phase-staged/run_atomic_awake_phase.py",
+    "sha256": "ef26f516320933b95b5f4e96a0746938445f1f38690710265b2886947a699246"
+  },
+  "files_sha256": {
+    "README.md": "a8194578b1dccff2a66f01af4f14ddfc48411ff0dda4ab2f843f39e9fcbbd2c7",
+    "inverse.json": "ed2c546b4c97f2d772dea98ea0885e726a292471326cfaaab74bc6160b998ebd",
+    "inverse.patch": "c2ebac6e01aa2fe22dd6e5f45e27c8c3cf4af418ff1c40ff774cfd1bf0d6d68b",
+    "run_atomic_awake_phase.py": "ef26f516320933b95b5f4e96a0746938445f1f38690710265b2886947a699246",
+    "run_atomic_awake_phase.root-draft.py": "2a89d9892eade4a47d50bf282aa86aa8385310de65f041898924970865478310",
+    "source.patch": "ae4052bc7a1ce18acf3848d8fee0da4dd73a473ca29807d85f9caa20b7cd07f6"
+  },
+  "immutable_source_and_executable_inputs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-retake-staged/load-material-r4-v10-clock-common-rate2-candidate40.py",
+      "sha256": "478f658b2ac7b3206b0ead11b3a30903136c9fd67b1a6d2efab13fd5cbf7f14f"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/dockerstats-observer-candidate40.py",
+      "sha256": "70b4e6d36876391ded2e832174605bd05939665587866fa1f47b55552d9933ae"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-bound-host-resource-candidate40-v2-interrupt.py",
+      "sha256": "462d409ddb045cecea55a4067fdf2c580d5ebcd5e83712ff526eb0614a8bd06b"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/observe-thread-cpu-candidate40.py",
+      "sha256": "cd2debb15f0d707047dc10509ace027ab7d2b311e2f9c17f98a71d95ae87198a"
+    },
+    {
+      "path": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+      "sha256": "50298e5fa54e018a9950794d4625a82ba7f2b04a6ef272dc4d26f89a2176072b"
+    },
+    {
+      "path": "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "sha256": "7e88b9ef7a5a85fb92d48752d6bcc6d6dba725dd046be8103ecf32010904f583"
+    }
+  ],
+  "main_seconds": 1380,
+  "cleanup_max_seconds": 180,
+  "resource_seconds": 1320,
+  "cumulative_clock_jump_threshold_seconds": 5,
+  "both_wall_monotonic_deadlines": true,
+  "cleanup_signal": "SIGINT_AFTER_OWN_PID_UID_LSTART_ARGV_SOURCE_AUDIT_ONLY",
+  "escalation": false,
+  "new_outer_once_filename": "load-material-r4-v10-clock-common-rate2-candidate40-started.once.json",
+  "new_config_single_attempt_marker": true,
+  "required_before_traffic": [
+    "docker and host new pinned binding",
+    "both first complete JSONL rows",
+    "both alive",
+    "neither has summary",
+    "live inhibitor",
+    "all input pins",
+    "new V10 once absent"
+  ],
+  "required_before_success": [
+    "traffic exit0",
+    "docker exit0/COLLECTED",
+    "host exit0/RAW_COLLECTED_REVIEW_REQUIRED",
+    "final pins and both clocks",
+    "owned children ended or fail/manual"
+  ],
+  "optional_thread_diagnostic": true,
+  "source_only_verification": {
+    "external_byte_hashes_exact": true,
+    "forward_patch_byte_exact": true,
+    "inverse_patch_byte_exact": true,
+    "python_imported": false,
+    "python_compiled": false,
+    "python_executed": false,
+    "collectors_or_services_or_tests_or_SQL_executed": false
+  },
+  "root_pending": [
+    "source review",
+    "physical readiness",
+    "new private600 explicit config/SHA and phase_source pin",
+    "new V10 READY manifest",
+    "fresh material/runtime/baseline/live preflight references",
+    "actual run and resource profile review",
+    "separate postload durable audit"
+  ],
+  "private_bindings_in_packet": false,
+  "game50_or_T3_PASS": false
+}

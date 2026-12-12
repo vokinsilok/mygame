@@ -1,0 +1,128 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v88_fists_b_r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "handsSettle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 4
+    },
+    {
+      "id": "freeHands",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_template": 0,
+        "melee_motion.owner_rig_ready": true,
+        "melee_motion.owner_visible": true
+      }
+    },
+    {
+      "id": "walk1",
+      "kind": "move",
+      "x": 156.556257,
+      "z": 93.1920175,
+      "tolerance": 0.3,
+      "sprint": true,
+      "timeout": 30
+    },
+    {
+      "id": "walk2",
+      "kind": "move",
+      "x": 188.370838,
+      "z": 95.461345,
+      "tolerance": 0.3,
+      "sprint": true,
+      "timeout": 30
+    },
+    {
+      "id": "walk3",
+      "kind": "move",
+      "x": 220.185419,
+      "z": 97.7306725,
+      "tolerance": 0.3,
+      "sprint": true,
+      "timeout": 30
+    },
+    {
+      "id": "walk4",
+      "kind": "move",
+      "x": 252.0,
+      "z": 100.0,
+      "tolerance": 0.3,
+      "sprint": true,
+      "timeout": 30
+    },
+    {
+      "id": "face",
+      "kind": "move",
+      "x": 250,
+      "z": 100,
+      "tolerance": 0.05,
+      "timeout": 10
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "weapon_template": 0,
+        "melee_motion.owner_visible": true
+      }
+    },
+    {
+      "id": "afterHit",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "hit-done",
+        "seconds": 300
+      },
+      "expect": {
+        "life": 0,
+        "medical.body_health.2": {
+          "$lte": 68
+        }
+      }
+    },
+    {
+      "id": "hitView",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "afterReplay",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "replay-done",
+        "seconds": 300
+      },
+      "expect": {
+        "life": 0,
+        "medical.body_health.2": {
+          "$lte": 68
+        }
+      }
+    },
+    {
+      "id": "remoteView",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

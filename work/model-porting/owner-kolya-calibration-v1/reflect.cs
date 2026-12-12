@@ -1,0 +1,1 @@
+var t=typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.AvatarSetupTool");return new{found=t!=null,methods=t?.GetMethods(System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Where(m=>m.Name.Contains("Pose")||m.Name.Contains("Human")||m.Name.Contains("Skeleton")).Select(m=>m.ToString())};

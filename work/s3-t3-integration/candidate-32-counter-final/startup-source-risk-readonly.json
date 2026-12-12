@@ -1,0 +1,37 @@
+{
+  "status": "READONLY_SOURCE_RISK_NOT_ACTUAL_GUI_FAILURE",
+  "actual_QA_cold": "native-f99860a2df7a48ceb18e938f88ffb104",
+  "actual_observed_timing_seconds": {
+    "bootstrap_sent": 0.0876,
+    "pre_stop": 12.0202,
+    "pre_stop_stdout_lines": 0,
+    "pre_stop_pongs": 0,
+    "pre_stop_lease_present": false,
+    "first_stdout": 12.1058,
+    "first_valid_catalog": 15.1045,
+    "first_valid_pong": 15.1126,
+    "late_pong_batch_count": 12
+  },
+  "source_findings": [
+    "S1Window46-47 uses S1GameBridge.StartVerified. S1GameBridge46-53 sets lastPong before Process.Start;94-96 checks age>10 every2s before first valid IPC; no separate startup grace in this S3GUI path.",
+    "S1Game.Start initializes pipe138-147; Update155-161 handles bootstrap/catalog/pong; no first-valid IPC until main Update.",
+    "QA NativeClient constructor timer precedes login/catalog/spawn;12s watchdog stops before first valid packet. C#probe30s afterscene and Actor25s do not provide startup grace before scene.",
+    "60s in GUI plan is acceptance/admission limit, not implemented launcher startup guard. Raw stdout or late pong batch do not prove game readiness.",
+    "Inline awaited Catalog HTTP10 in bridge reader could stall pong processing separately, not cause of PRE0 cold case."
+  ],
+  "cause_unestablished": [
+    "Unity loading delay",
+    "Metal or assets",
+    "focus",
+    "nonce race"
+  ],
+  "future_only_if_actual_GUI_failure": "Stage AwaitingBootstrap with explicit bounded startup deadline under agreed admission contract; maintain runtime pong10/QA12/command30/whole600. Preserve process exit/EOF, nonce, actual readiness and cleanup. No speculative source patch or cap expansion.",
+  "source_hashes": {
+    "apps/launcher/DevGame.Launcher/S1GameBridge.cs": "100e554dfeba51160d106774b8e078a9b72dc83875acaeb5a76a2be548abeb6e",
+    "apps/launcher/DevGame.Launcher/S1Window.cs": "55730c0341e4a44626a34898d829a7485becdc542a0b993532efb0ef16564361",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs": "381fea17dac8f5e8460b8c5e80542f61c1ed38ff34ec1991406072f79e8182e6",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd"
+  },
+  "apps_or_tests_run_for_this_analysis": false,
+  "current_source_or_caps_changed": false
+}

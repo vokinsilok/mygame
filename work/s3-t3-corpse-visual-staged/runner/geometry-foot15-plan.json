@@ -1,0 +1,59 @@
+{
+  "purpose": "devgame-s3-corpse-static-foot15-proposal-before-any-geometry-run",
+  "state": "STAGED_NOT_EXECUTED_REVIEW_PENDING",
+  "base_source_sha256": "6476dfc1388026a32a705dae692ddbae0515d0829b9f812ca55823b278b03381",
+  "after_source_sha256": "3cc5827fd7c321102d73a2a272e66d20753118b03d6c8d01f0034753cfd35b74",
+  "only_change": "Two role foot min/max boxes use existing allowed maximum1.5m XZ span instead1.0m, before actual namespace/geometry/shot. Runtime .5m coldContinue guard, actualpair2..5m, protectedtrader12, aimfreshage3/skew1, cap1, masks/rays/wholeairAABB are unchanged.",
+  "why": "Observed ordinarymove finalstop overshoot about0.5m makes previous halfwidth.5 borderline. Whole cleared air envelope already includes both extendedfootbox-derived shoulder/baseMuzzle/origin/head endpoints; actualendpoint inair guard remains mandatory, no boundingthresholdchangedafterFAIL.",
+  "foot_boxes": {
+    "2": {
+      "min": [
+        10.75,
+        0,
+        -8.75
+      ],
+      "max": [
+        12.25,
+        0.08,
+        -7.25
+      ]
+    },
+    "3": {
+      "min": [
+        8.25,
+        0,
+        -8.75
+      ],
+      "max": [
+        9.75,
+        0.08,
+        -7.25
+      ]
+    }
+  },
+  "unchanged_air_envelope": {
+    "min": [
+      8.25,
+      0.1,
+      -9.25
+    ],
+    "max": [
+      12.75,
+      2.75,
+      -6.75
+    ]
+  },
+  "target_transient_source": "apps/unity/DevGame/Assets/DevGame/S1/Editor/CorpseStaticGeometry33QA.cs",
+  "transient_absent_before_stage_required": true,
+  "full459_before_after_cleanup_exact_required": true,
+  "source459_sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14",
+  "build_manifest_sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e",
+  "explicit_nominal_inputs_from_actual47_standing_snapshot": {
+    "eyeY": 1.62999988,
+    "capsule_height": 1.8,
+    "yaw_planned": 270
+  },
+  "scene_or_asset_save_allowed": false,
+  "new_namespace_created": false,
+  "no_native_or_SQL_or_Editor_executed": true
+}

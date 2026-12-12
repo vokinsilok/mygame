@@ -1,0 +1,893 @@
+[
+  {
+    "id": "01-login",
+    "title": "Вход в лаунчер",
+    "family": "аккаунт",
+    "template": "auth",
+    "requirements": [
+      "ACC"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "02-register",
+    "title": "Регистрация",
+    "family": "аккаунт",
+    "template": "auth",
+    "requirements": [
+      "ACC"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "03-recovery",
+    "title": "Восстановление доступа",
+    "family": "аккаунт",
+    "template": "auth",
+    "requirements": [
+      "ACC"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "04-update",
+    "title": "Доставка и обновление",
+    "family": "лаунчер",
+    "template": "hub",
+    "requirements": [
+      "LCH"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "05-servers",
+    "title": "Серверы и очередь",
+    "family": "главное меню игры",
+    "template": "hub",
+    "requirements": [
+      "LCH",
+      "ACC"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "06-snapshot",
+    "title": "Последний снимок персонажа",
+    "family": "лаунчер",
+    "template": "inspect",
+    "requirements": [
+      "SNP"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "07-create-character",
+    "title": "Создание персонажа",
+    "family": "персонаж",
+    "template": "inspect",
+    "requirements": [
+      "CHR"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "08-main",
+    "title": "Главное меню и пауза",
+    "family": "игра",
+    "template": "hub",
+    "requirements": [
+      "LCH",
+      "CHR"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "09-hud",
+    "title": "HUD / взаимодействие / голос",
+    "family": "игровой мир",
+    "template": "hud",
+    "requirements": [
+      "COM",
+      "NAV",
+      "CHR"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "10-inventory",
+    "title": "Снаряжение",
+    "family": "имущество",
+    "template": "workbench",
+    "requirements": [
+      "INV"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "11-inspection",
+    "title": "Осмотр оружия и модули",
+    "family": "имущество",
+    "template": "inspect",
+    "requirements": [
+      "INV",
+      "WPN"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "12-health",
+    "title": "Здоровье и помощь",
+    "family": "состояние персонажа",
+    "template": "inspect",
+    "requirements": [
+      "HP"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "13-unconscious",
+    "title": "Без сознания",
+    "family": "состояние персонажа",
+    "template": "hud",
+    "requirements": [
+      "HP",
+      "LIF"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "14-respawn",
+    "title": "Смерть / возрождение / NLR",
+    "family": "жизнь персонажа",
+    "template": "map",
+    "requirements": [
+      "DTH",
+      "SPN",
+      "NLR"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "15-trader",
+    "title": "Торговец",
+    "family": "экономика",
+    "template": "workbench",
+    "requirements": [
+      "TRD"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "16-trade-quote",
+    "title": "Покупка / подтверждение котировки",
+    "family": "экономика",
+    "template": "document",
+    "requirements": [
+      "TRD"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "17-dialogue",
+    "title": "Диалог NPC",
+    "family": "взаимодействие",
+    "template": "document",
+    "requirements": [
+      "QST",
+      "TRD",
+      "TRV"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "18-quests",
+    "title": "Журнал заданий",
+    "family": "прогресс",
+    "template": "document",
+    "requirements": [
+      "QST"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "19-rewards",
+    "title": "Награды к получению",
+    "family": "прогресс",
+    "template": "workbench",
+    "requirements": [
+      "QST"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "20-skills",
+    "title": "Навыки и репутация",
+    "family": "прогресс",
+    "template": "document",
+    "requirements": [
+      "PRO",
+      "REP"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "21-map",
+    "title": "Карта и заметки",
+    "family": "навигация",
+    "template": "map",
+    "requirements": [
+      "NAV"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "22-contacts",
+    "title": "Контакты и сообщения",
+    "family": "общение",
+    "template": "document",
+    "requirements": [
+      "COM"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "23-bank",
+    "title": "Банк и перевод",
+    "family": "экономика",
+    "template": "document",
+    "requirements": [
+      "ECO"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "24-group",
+    "title": "Группа и состав",
+    "family": "объединения",
+    "template": "document",
+    "requirements": [
+      "GRP"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "25-ranks",
+    "title": "Ранги и отдельные права",
+    "family": "объединения",
+    "template": "admin",
+    "requirements": [
+      "GRP"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "26-treasury",
+    "title": "Казна и общие метки",
+    "family": "объединения",
+    "template": "map",
+    "requirements": [
+      "GRP",
+      "NAV"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "27-territories",
+    "title": "Территории и расписание",
+    "family": "территории",
+    "template": "map",
+    "requirements": [
+      "TER"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "28-capture",
+    "title": "Захват территории / ход боя",
+    "family": "территории",
+    "template": "hud",
+    "requirements": [
+      "TER"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "29-bunker",
+    "title": "Бункер и оснащение",
+    "family": "имущество",
+    "template": "inspect",
+    "requirements": [
+      "BUN"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "30-storage",
+    "title": "Хранилища и шкафы",
+    "family": "имущество",
+    "template": "workbench",
+    "requirements": [
+      "BUN",
+      "GRP"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "31-guide",
+    "title": "Проводник и условия перехода",
+    "family": "перемещение",
+    "template": "map",
+    "requirements": [
+      "TRV"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "32-auction",
+    "title": "Аукцион / каталог",
+    "family": "экономика",
+    "template": "workbench",
+    "requirements": [
+      "AUC"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "33-lot",
+    "title": "Лот и ставка",
+    "family": "экономика",
+    "template": "document",
+    "requirements": [
+      "AUC"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "34-new-lot",
+    "title": "Выставление лота",
+    "family": "экономика",
+    "template": "inspect",
+    "requirements": [
+      "AUC"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "35-claim-warning",
+    "title": "Выдача и предупреждение хранения",
+    "family": "экономика",
+    "template": "hud",
+    "requirements": [
+      "AUC"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "36-craft-repair",
+    "title": "Ремонт / состояние H и M",
+    "family": "работа",
+    "template": "workbench",
+    "requirements": [
+      "CRA",
+      "REP"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "37-vehicles",
+    "title": "Транспорт и гараж",
+    "family": "транспорт",
+    "template": "inspect",
+    "requirements": [
+      "VEH"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "38-settings",
+    "title": "Настройки и управление",
+    "family": "игра",
+    "template": "admin",
+    "requirements": [
+      "CHR",
+      "COM"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "39-global-admin",
+    "title": "Глобальное управление",
+    "family": "администрирование",
+    "template": "admin",
+    "requirements": [
+      "ACC",
+      "ADM",
+      "LCH"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "40-server-admin",
+    "title": "Управление миром / аудит / различие",
+    "family": "администрирование",
+    "template": "admin",
+    "requirements": [
+      "ADM"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "41-states",
+    "title": "Состояния и опасные подтверждения",
+    "family": "общие компоненты",
+    "template": "document",
+    "requirements": [
+      "ART",
+      "ACC",
+      "TRD",
+      "AUC",
+      "ADM"
+    ],
+    "flow": "Вход → просмотр → явное намерение / подтверждение → ожидание ответа",
+    "states": [
+      "ready",
+      "loading",
+      "pending",
+      "error",
+      "empty",
+      "stale",
+      "denied",
+      "full"
+    ]
+  },
+  {
+    "id": "42-capture-result",
+    "title": "Результат территориального боя",
+    "family": "территории",
+    "template": "document",
+    "requirements": [
+      "TER"
+    ],
+    "flow": "Просмотр результата или хода → допустимое намерение → ожидание",
+    "states": [
+      "ready",
+      "pending",
+      "error",
+      "denied"
+    ]
+  },
+  {
+    "id": "43-crafting",
+    "title": "Изготовление / ход работы",
+    "family": "работа",
+    "template": "workbench",
+    "requirements": [
+      "CRA"
+    ],
+    "flow": "Просмотр результата или хода → допустимое намерение → ожидание",
+    "states": [
+      "ready",
+      "pending",
+      "error",
+      "denied"
+    ]
+  },
+  {
+    "id": "44-sale-quote",
+    "title": "Продажа / возврат непринятых частей",
+    "family": "экономика",
+    "template": "document",
+    "requirements": [
+      "TRD"
+    ],
+    "flow": "Продажа → состав продаваемых/возвращаемых частей → новое согласие → ожидание",
+    "states": [
+      "ready",
+      "pending",
+      "error",
+      "stale",
+      "full",
+      "denied"
+    ]
+  }
+]

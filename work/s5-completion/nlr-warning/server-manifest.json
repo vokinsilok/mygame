@@ -1,0 +1,45 @@
+{
+  "status": "STAGED_COMPILED_OVERLAY_NOT_ACTIVE_NATIVE_OR_GAME",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5NlrWarning.cs",
+      "beforeSha256": null,
+      "proposedSha256": "47ae976d84dac0c01905fc5a5407774fd49d3cb93a3126a159478c2d0994a14c",
+      "base": "create new source"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "beforeSha256": "600987e876c8c1755d19c53fd7c19fb0240bbcac1c83ed058da3ec0f900db02c",
+      "proposedSha256": "66781b182cae303faa4b95ff2cda09e815d5bd5e8ee34ae125a983bc02a4aa40",
+      "base": "integration82 proposal"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs",
+      "beforeSha256": "54aac9da5846a6d244278d5b91effdf7b6b7822938ec5c7341dbe19c8b193f85",
+      "proposedSha256": "defcd09916ffa682f3765203ad73eb6df7d82b6b4ddece67730b9dc930fd67d0",
+      "base": "integration82 proposal"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S5NlrWarningsServer.cs",
+      "beforeSha256": null,
+      "proposedSha256": "0384ef20b216741a6e46317286e544ef89e722fc4e06bffe17e29ba6eba0f44c",
+      "base": "create new source"
+    }
+  ],
+  "pureDomainChecks": 134,
+  "overlayProofSha256": "86bf251f5371b55fbdc44a5d6a4782be00bc719eda009c8f2ff5aa57bbe410ac",
+  "storage": "world entity Format1; no new character/corpse format",
+  "deadline": "original Unix ms, ten seconds across reentry/disconnect/restart",
+  "serverBehavior": [
+    "atomic start/clear with captured pose and S3 durable acknowledgement",
+    "cold boot and admission restore original warning",
+    "detached-body check precedes Closing skip; retirement waits for active warning resolution",
+    "atomic sanction now includes warning tombstone, ordinary death/corpse/fee/delay/pending NLR/world-ban4h",
+    "cold restore may sanction only before network listen and S3 ready; live path keeps ticket/world/account checks"
+  ],
+  "remaining": [
+    "runtime/gameplay coverage",
+    "audited admin correction"
+  ],
+  "activeSourceWritten": false
+}

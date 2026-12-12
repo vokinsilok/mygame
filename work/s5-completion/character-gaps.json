@@ -1,0 +1,518 @@
+{
+  "schema": "devgame.s5.character-gaps.v1",
+  "inspected_on": "2026-12-09",
+  "task": "Адресное сопоставление CHR/HP/LIF/DTH/SPN/NLR с текущим source",
+  "specification": "docs/spec/04-character-life.md",
+  "mode": "inspect-only",
+  "assessment_limit": "present-source означает найденный связанный путь реализации в исходниках, а не завершённую полную игру, принятую сборку или runtime PASS. Presets, enum и отдельный неинтегрированный модуль не считаются полной реализацией.",
+  "constraints_observed": {
+    "mutations": [
+      "work/s5-completion/character-gaps.json"
+    ],
+    "not_run": [
+      "tests",
+      "Unity",
+      "сервисы",
+      "native",
+      "SQL-запросы",
+      "загрузки"
+    ],
+    "ignored": [
+      "отменённые AGENTS.md и профили",
+      "Library",
+      "bin",
+      "obj",
+      "FrozenBuilds",
+      "исторические логи"
+    ],
+    "evidence": "Принятых адресных character/life evidence в прочитанном CURRENT.md не указано; доказательства runtime не исследовались и не заявляются.",
+    "current_fact": "CURRENT.md:3 сообщает, что S4/T4 ещё не завершён и новой согласованной сборки78 нет.",
+    "inspection_scope": [
+      "docs/spec/04-character-life.md",
+      "CURRENT.md",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2*.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S2*.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S3AvailabilityServer.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs",
+      "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2AvatarCosmetics.cs",
+      "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/TexturedAvatarHead.cs",
+      "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3OwnerMapTexture.cs",
+      "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar*.cs",
+      "packages/com.devgame.world/Runtime/Server/WorldIdentity.cs",
+      "packages/com.devgame.world/Runtime/Server/PostgreSqlWorldIdentities.cs"
+    ],
+    "exclusions": "Работа root по78 ground/motor/recovery не оценивалась и не менялась. V01 vitals встречается как отдельный исходник; ссылки на него из S1 и prototype runtime не найдены, поэтому он не засчитан за активную реализацию."
+  },
+  "status_definitions": {
+    "present-source": "В текущем runtime/server source найден связанный путь основного поведения ID; игровая/визуальная приёмка этим не подтверждается.",
+    "partial-source": "Часть ID реализована, но ниже указан конкретный разрыв до требования полной игры.",
+    "not-found": "Нужное поведение не найдено в указанной области адресного поиска; это не утверждение о любом файле репозитория."
+  },
+  "requirements": [
+    {
+      "id": "CHR-001",
+      "status": "present-source",
+      "found": "Owner first-person camera; переназначение, чувствительность обзора/прицеливания и размер текста; серверные позы, наклоны, прыжок, перелезание, лестницы, плавание. Вес/ноги меняют скорость, руки — устойчивость, выносливость ограничивает спринт и расходуется прыжком/перелезанием. Готовность анимаций/всех world volumes и предсказуемость управления require runtime evidence.",
+      "source_refs": [
+        "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs:115",
+        "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs:135",
+        "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs:175",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Controls.cs:58",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2SettingsPanel.cs:27",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs:168"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "CHR-002",
+      "status": "partial-source",
+      "found": "Есть позывной/биография и preview с8формами лица,8тонами кожи,16индексами волос. Активный identity/serializer/сетевой RPC не несёт пол/вариант тела, допустимое телосложение или растительность лица; ресурс головы явно Male.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs:10",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs:25",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs:204",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs:206",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs:216",
+        "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2AvatarCosmetics.cs:11",
+        "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/TexturedAvatarHead.cs:10"
+      ],
+      "gap_ids": [
+        "C5-CHAR-01"
+      ]
+    },
+    {
+      "id": "CHR-003",
+      "status": "partial-source",
+      "found": "Фильтр позывного, биография256, immutable public ID, server-scoped регистронезависимое связывание, плата/подтверждение и идемпотентный receipt присутствуют. Надпись «у оператора» не подкреплена проверкой места/оператора на серверном пути ConfigureProfile→SaveProfile. Административный архив в проверенном character/life пути не найден; свободного пересоздания этот путь не предоставляет.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs:12",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs:17",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs:34",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs:209",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:206",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:220",
+        "packages/com.devgame.world/Runtime/Server/WorldIdentity.cs:15",
+        "packages/com.devgame.world/Runtime/Server/PostgreSqlWorldIdentities.cs:51"
+      ],
+      "gap_ids": [
+        "C5-CHAR-02"
+      ]
+    },
+    {
+      "id": "HP-001",
+      "status": "present-source",
+      "found": "Семь частей тела, кровь/шок/боль/потребности/болезни/кровотечения/переломы хранятся и сериализуются. Сервер определяет часть попадания и источник combat operation; голова/грудь/кровь вызывают смерть, ноги/руки имеют разные последствия.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs:6",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs:18",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs:31",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs:43",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:74",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs:46",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs:58",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs:169"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "HP-002",
+      "status": "present-source",
+      "found": "Полевые расходники, стабилизация перелома, снятие боли/шока, антисептик, стационарное полное лечение с навыком10/40 либо qualified NPC. Материал и результат попадают в общий commit; сервер проверяет длительность/дистанцию/прерывание до завершения.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:64",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs:42",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs:53",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:84",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:188",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:339",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:345"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "HP-003",
+      "status": "present-source",
+      "found": "Сознание не возвращается само; нужные кровь/шок/отсутствие кровотечений и другой медик проверяются reanimation proposal. Бессознательный не движется, доступен для обыска; таймер бессознательности сериализован, GiveUp после180с проходит через обычную регистрацию смерти, UI требует подтверждения.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs:44",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs:31",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:79",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:102",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs:92",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:321",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs:187",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs:168"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "HP-004",
+      "status": "partial-source",
+      "found": "Еда/вода и инфекции работают; S4 передаёт климат и укрытие от дождя в единственный physiology tick. Явный безопасный сон и пробуждение другим есть. Но мокрота является общим scalar тела, без свойств/состояния надетой одежды; усталость лишь копится/уменьшается во сне и отображается, не влияя на выживание/действия.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:23",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:87",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:90",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs:70",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs:83",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:286",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs:153",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs:156",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs:140"
+      ],
+      "gap_ids": [
+        "C5-CHAR-03"
+      ]
+    },
+    {
+      "id": "LIF-001",
+      "status": "present-source",
+      "found": "Общий Close для отключения оставляет detached тело на120с, отнимает управление и сохраняет исходный deadline; StepSurvival продолжает симуляцию до FreezeDetached. S4 adapter захватывает detached тело только до deadline; после save/despawn нет последующего physiology tick. Календарные серверные подсистемы существуют отдельно.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:693",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:81",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:39",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs:21",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs:162"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "LIF-002",
+      "status": "present-source",
+      "found": "В пределах запуска HashSet arrivalChosenThisRun закрывает повторный выбор; detached admission принимает существующее состояние/тело. После запуска доступен Continue или общий spawn selection; живому персонажу kit не применяется. ReserveS3Point проверяет безопасную соседнюю точку. Runtime сохранность/переподключение не заявляются проверенными.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:70",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:203",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:263",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:43",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:48",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:58",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:64"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "DTH-001",
+      "status": "present-source",
+      "found": "Обычная смерть копирует character, выносит весь item graph в corpse, очищает live inventory и сохраняется с corpse в одном WorldTransaction. Таймер corpse календарный3600с; restore вызывает expiry до открытия мира. Смена тела не создаёт заново навыки/личность; S3 прогресс и общественные данные не сбрасываются этим путём.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:68",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:99",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:126",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:435",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:75",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:111"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "DTH-002",
+      "status": "partial-source",
+      "found": "Для обычной смерти delay180с считается от новой death registration; respawn создаёт S2Vitals заново, сохраняя character progress, и отдельно разрешает point/kit с proof нового тела. Санкция NLR пока не создаёт смерть, поэтому этот обязательный вариант не получает delay/reset/new body по общему пути.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:71",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:73",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:244",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:250",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:47",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:51"
+      ],
+      "gap_ids": [
+        "C5-CHAR-06"
+      ]
+    },
+    {
+      "id": "DTH-003",
+      "status": "partial-source",
+      "found": "Обычная death proposal однократно уменьшает текущий Money на Money/20, запрещает повторную регистрацию того же BodyId; аукционный Hold уже вычитает escrow из Money. Санкция NLR этот путь обходит и штраф не списывает.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:70",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:71",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Auction.cs:240",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:51"
+      ],
+      "gap_ids": [
+        "C5-CHAR-06"
+      ]
+    },
+    {
+      "id": "SPN-001",
+      "status": "present-source",
+      "found": "Есть декларативные AND внутри clause/OR между Alternatives, prepared eligibility по группе/уровню/квестам/репутации/праву, права purchase/reward/admin/group quest/territory. Источник групповой точки не привязан только к бункеру. Наличие перечисления не является единственным основанием: есть ResolveSelection/Purchase/Grant и серверная привязка текущих данных.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:12",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:29",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:171",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:219",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:230",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:27",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryServicesServer.cs:92"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "SPN-002",
+      "status": "present-source",
+      "found": "Покупка проверяет supply access и текущие условия; продление использует max(now,oldEnd)+duration, фиксирует конец. Reward фиксирует конец от завершения задания; групповое право бессрочно до revoke source; территория проверяет владельца/бой.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:186",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:198",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:219",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:239",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:35",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryServicesServer.cs:79"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "SPN-003",
+      "status": "present-source",
+      "found": "Point и kit имеют независимый fallback; сервер повторно разрешает выбор, перебирает стартовые альтернативы, резервирует геометрию/NLR и оставляет в меню при отсутствии безопасной позиции. Bunker сохраняет interior visit/outside; kit даётся только новому телу.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs:171",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:54",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:57",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:62",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs:64",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3AvailabilityServer.cs:270"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "NLR-001",
+      "status": "partial-source",
+      "found": "Death сохраняет ожидание активации; ProposeRespawn добавляет зону только в момент нового тела. Предыдущие зоны сохраняются и истекают по UTC, сериализуются. Однако owner map не проектирует последнюю смерть/активные границы/остаток времени.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:55",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:71",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:76",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs:194",
+        "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3OwnerMapTexture.cs:40"
+      ],
+      "gap_ids": [
+        "C5-CHAR-04"
+      ]
+    },
+    {
+      "id": "NLR-002",
+      "status": "partial-source",
+      "found": "Есть server sphere any(active zones), единый session entry timer, предупреждение10с и account/world-local ban4ч: Session.Character берётся из account_id, ключ ban хранится в worldId. Пересечение зон не сбрасывает один timer. Но detached Closing пропускается NLR scheduler, reconnect не переносит NlrEnteredAt; countdown UI не передаётся, санкционная смерть отсутствует.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:45",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:171",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:185",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:203",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:353",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:55"
+      ],
+      "gap_ids": [
+        "C5-CHAR-05",
+        "C5-CHAR-06"
+      ]
+    },
+    {
+      "id": "NLR-003",
+      "status": "partial-source",
+      "found": "BanNlr сохраняет исходное живое state и world-ban, затем вызывает Close. Нет ProposeDamage/ProposeDeath/RegisterDeathLocked, поэтому не создаются обычный corpse, штраф, delay и следующая pending NLR. Receipt содержит только строки NLR/S2_NLR_BAN_4H без зоны, позиций и времени начала предупреждения.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:51",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:435",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:68"
+      ],
+      "gap_ids": [
+        "C5-CHAR-06"
+      ]
+    },
+    {
+      "id": "NLR-004",
+      "status": "partial-source",
+      "found": "Штатные spawn/travel/storage exits и выдача транспорта уже проверяют NLR; эти guards сохранять. Не найден механизм возврата к последней допустимой позиции с отдельным authority reason при непредвиденном server relocation, а также отдельное audited действие снятия ошибочной санкции.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3AvailabilityServer.cs:255",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3AvailabilityServer.cs:270",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs:193",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs:519",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:45",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs:68"
+      ],
+      "gap_ids": [
+        "C5-CHAR-07"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "C5-CHAR-01",
+      "requirement_ids": [
+        "CHR-002"
+      ],
+      "status": "partial-source",
+      "priority": "full-game",
+      "title": "Полный редактор внешности и два совместимых варианта тела",
+      "observed": "Активная модель Identity содержит только Appearance/SkinTone/Hair; экран изменяет три индекса, cosmetics деформирует лицо и выбирает голову/волосы. TexturedAvatarHead.ResourcePath указывает HeadsV1/Male.",
+      "missing": "Нет выбора мужского/женского варианта тела, допустимого телосложения и растительности лица, нет связанной адаптации экипировки под несколько тел в этом пути. Текущие8/8/16вариантов не доказывают полноценный редактор полной игры.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs:10",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs:206",
+        "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/TexturedAvatarHead.cs:10"
+      ],
+      "preserve": "Сохранить текущие face/skin/hair профили, preview, item/character UID, ограничения skeleton/hitbox и paid identity flow."
+    },
+    {
+      "gap_id": "C5-CHAR-02",
+      "requirement_ids": [
+        "CHR-003"
+      ],
+      "status": "not-found",
+      "priority": "correctness",
+      "title": "Авторитетная привязка платной смены профиля к оператору",
+      "observed": "ConfigureProfile проверяет session/authority/ranges/throttle; SaveProfile прямо вызывает ProposeIdentityChange и commit. Координаты/оператор/доступ к услуге на этом пути не проверяются; UI лишь обещает «у оператора».",
+      "missing": "Нужен server-side prepared operator proximity/access guard перед новой платной операцией и повторная проверка в момент её применения. Старый receipt должен возвращаться без повторного списания.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:206",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:212",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs:209"
+      ],
+      "preserve": "Существующие уникальность позывного, неизменность public ID, receipt binding и плату не переписывать."
+    },
+    {
+      "gap_id": "C5-CHAR-03",
+      "requirement_ids": [
+        "HP-004"
+      ],
+      "status": "partial-source",
+      "priority": "full-game",
+      "title": "Одежда, намокание и сон должны иметь последствия для выживания",
+      "observed": "Температура зависит от ambient/body Wetness/artifact resistance; надетая одежда не входит S2Environment/формулу. Fatigue меняется в ProposeTick, сериализуется и отображается; других потребителей Fatigue в активном S1/prototype runtime не найдено.",
+      "missing": "Нужны серверные свойства/состояние надетой одежды для защиты/намокания/высыхания и определённое игровое последствие накопленной усталости, ради которого сон нужен для выживания. Это расширение существующего единственного physiology tick, не новая параллельная физиология.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:23",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:87",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:90",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs:153",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs:155"
+      ],
+      "preserve": "Офлайн freeze, существующие инфекции/порции еды/воды, sleep/wake и единый S4 body/world commit."
+    },
+    {
+      "gap_id": "C5-CHAR-04",
+      "requirement_ids": [
+        "NLR-001"
+      ],
+      "status": "not-found",
+      "priority": "required-ui",
+      "title": "Личная карта смерти и NLR",
+      "observed": "S3ProjectMap выдаёт notes/groupMarks/members/places; S3OwnerMapTexture рисует именно эти наборы. Путь не получает Death/NlrZones.",
+      "missing": "Owner-only проекция последней смерти и всех активных запретов с границей/остатком времени, затем отображение существующей картой без раскрытия чужих смертей.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs:194",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs:210",
+        "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3OwnerMapTexture.cs:40"
+      ],
+      "preserve": "Существующую owner-authorised projection, budgets/страницы, права на объекты и карты."
+    },
+    {
+      "gap_id": "C5-CHAR-05",
+      "requirement_ids": [
+        "NLR-002"
+      ],
+      "status": "partial-source",
+      "priority": "correctness",
+      "title": "Непрерывное предупреждение NLR для симулируемого тела",
+      "observed": "NlrEnteredAt живёт только в Session; main loop пропускает Closing. Close оставляет тело120с, но новый admission переносит state/version/player, не entry timestamp. CheckNlr отправляет лишь однократное текстовое предупреждение, без countdown state.",
+      "missing": "Сохранить предупреждение/entry origin через detached simulation и warm reentry; проверять все симулируемые тела по их авторитетной позиции, включая транспорт/комнаты; дать клиенту непрерывный серверный deadline. Выход из всех зон снимает timer, пересечение зон его не сбрасывает. HP-003 здесь не считается отсутствующим — проблема именно связанного NLR во время отключения.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:34",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:203",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:353",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:695",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:45"
+      ],
+      "preserve": "any(active sphere), мировые координаты,4ч world-local срок и отсутствие иммунитета detached тела."
+    },
+    {
+      "gap_id": "C5-CHAR-06",
+      "requirement_ids": [
+        "NLR-002",
+        "NLR-003",
+        "DTH-002",
+        "DTH-003"
+      ],
+      "status": "partial-source",
+      "priority": "critical-contract",
+      "title": "Санкция NLR должна быть обычной смертью с подробным durable audit",
+      "observed": "BanNlr пишет тот же живой state + world-ban4ч и закрывает session. Вызова обычной death pipeline нет. Payload/receipt — строки NLR/S2_NLR_BAN_4H.",
+      "missing": "В одной устойчивой идемпотентной операции провести sanctioned death через существующую death proposal, corpse с обычным TTL/вещами, штраф от free Money, новый death delay/pending activation и account/server ban; сохранить нарушенные зоны, позиции, серверное время warning и ban reason/until. Не удалять corpse отдельным коротким TTL.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:51",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs:435",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:68",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:99"
+      ],
+      "preserve": "Повтор операции не повторяет штраф/тело; body/character/item UID и S3 прогресс сохраняются, escrow не входит Money."
+    },
+    {
+      "gap_id": "C5-CHAR-07",
+      "requirement_ids": [
+        "NLR-004"
+      ],
+      "status": "partial-source",
+      "priority": "required-authority",
+      "title": "Возврат после ошибочного server relocation и исправление санкции",
+      "observed": "Есть prevention guards у spawn/travel/storage/vehicle issuance; CheckNlr различает только inside/outside, не происхождение перемещения. В checked S3Administration есть roles/config/money audit, но NLR correction action не найден.",
+      "missing": "Нужна последняя допустимая авторитетная позиция и узкий server relocation reason, чтобы исправлять непредвиденный server-forced вход без санкции и с журналом; отдельно — уполномоченное снятие ошибочной санкции с основанием/audit. Клиентский input/чит не должен получать это исключение.",
+      "source_refs": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:45",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S3AvailabilityServer.cs:270",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs:193",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs:68"
+      ],
+      "preserve": "Существующие spawn/travel/vehicle NLR guards и отсутствие глобальной whitelist территории войны."
+    }
+  ],
+  "recommended_first_implementation_scope": {
+    "title": "Замкнуть NLR warning→санкционная смерть на существующей life pipeline",
+    "gap_ids": [
+      "C5-CHAR-05",
+      "C5-CHAR-06"
+    ],
+    "purpose": "Сначала убрать подтверждённый разрыв имущества/штрафа/смерти и обход предупреждения отключением. Редактор/одежду/карту оставить следующими отдельными scope.",
+    "changes": [
+      "Ввести маленькое authority-owned состояние одного предупреждения NLR на текущее тело: совпадающие зоны, начало/deadline и authoritative позиции; переносить при warm adoption и продолжать до исходного срока detached simulation.",
+      "Заменить содержимое BanNlr общим sanctioned-death transaction, повторно используя S2LifeRules.ProposeDeath и S3-compatible commit path. Включить world-ban и подробный receipt/audit в тот же durable write; не создавать вторую систему смерти.",
+      "Зафиксировать operation/body binding, чтобы повтор одного события возвращал сохранённый результат. Не генерировать новую death operation на каждый повтор уже достигнутого deadline.",
+      "Передать owner-only warning deadline в существующую проекцию для непрерывного UI countdown; map/телосложение/новые медицинские каталоги сюда не входят."
+    ],
+    "likely_files": [
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs"
+    ],
+    "future_acceptance_not_run": "После реализации требуется обычный runtime сценарий: вход/выход/пересечение зон, warning→disconnect→reentry, санкционная смерть, corpse/loot/TTL, однократный штраф, новый death delay/NLR activation и локальный4ч ban. Сейчас таких прогонов не было."
+  },
+  "compatibility_risks": [
+    "S2Identity и corpse сохраняют ровно Appearance/SkinTone/Hair, профиль RPC тоже фиксирован. Body/sex/facial-hair расширение требует versioned format migration/defaults и согласованных client/server/content; нельзя просто расширить byte enum и назвать редактор завершённым.",
+    "Death/corpse и S3 world events используют durable atomic transaction и receipt/body binding; наивный вызов RegisterDeathLocked, затем отдельный ban оставит crash window. Нужно расширить transaction composition, сохраняя S3 события, room/corpse scope и escrow semantics.",
+    "Session.Character сейчас является account_id из admission, ban локален через worldId. При будущей отдельной character identity нельзя случайно сузить account ban до одного пересоздаваемого персонажа или распространить его на другие server_id.",
+    "NLR warning timer на monotonic clock нельзя бездумно сериализовать как realtimeSinceStartupAsDouble; для reload нужен определённый durable deadline/clock contract. Preserve исходный120с logout deadline и offline physiology freeze.",
+    "S4 владеет единственным physiology tick: clothing/fatigue нужно добавлять в этот путь и формат save, а не включать V01/S2 tick параллельно.",
+    "Карта персональных death/NLR должна оставаться owner-only и укладываться в существующие projection budgets; group/private map data не должно раскрывать чужие смерти.",
+    "Два тела редактора должны сохранять допустимый hitbox/рост, rig, экипировку, first-person camera/руки и corpse appearance. Масштабирование visual без согласования collision даёт боевое преимущество."
+  ],
+  "counts": {
+    "requirements": 19,
+    "gaps": 7
+  },
+  "conclusion": "Системы движения, медицины, обычной смерти, переподключения и spawn access уже есть в source; переписывать их не требуется. До полной главы04 остаются перечисленные семь разрывов и отдельная runtime/визуальная приёмка на согласованной сборке."
+}

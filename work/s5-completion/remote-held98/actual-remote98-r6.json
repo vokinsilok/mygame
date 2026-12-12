@@ -1,0 +1,290 @@
+{
+  "status": "FAILED",
+  "error": "System.InvalidOperationException: S4_WORLD_PROP_NOT_PUBLISHED\n  at DevGame.S1.S4WorldPropReplica.Accept (System.Int64 sourceGeneration, DevGame.S1.S4WorldPropStage accepted, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation, UnityEngine.Vector3 velocity, UnityEngine.Vector3 angularVelocity) [0x001ab] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropReplica.cs:55 \n  at DevGame.QA.S5RemoteWeaponCheck98.Changed (UnityEditor.PlayModeStateChange state) [0x00dd8] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/QAReadiness98/S5RemoteWeaponCheck98.cs:127 ",
+  "checks": [
+    {
+      "case": "empty_isolated_scene",
+      "passed": true
+    },
+    {
+      "case": "real_ephemeral_host_started",
+      "passed": true
+    },
+    {
+      "case": "S1_spawn_installs_remote_projection",
+      "passed": true
+    },
+    {
+      "case": "physical_body_without_input_ready",
+      "passed": true
+    },
+    {
+      "case": "rules_select_actual_held_K1",
+      "passed": true
+    },
+    {
+      "case": "rules_do_not_mutate_saved_bytes",
+      "passed": true
+    },
+    {
+      "case": "sleeping_has_no_public_held_firearm",
+      "passed": true
+    },
+    {
+      "case": "unconscious_has_no_public_held_firearm",
+      "passed": true
+    },
+    {
+      "case": "dead_has_no_public_held_firearm",
+      "passed": true
+    },
+    {
+      "case": "invalid_combined_bits_decode_to_none",
+      "passed": true
+    },
+    {
+      "case": "K1_visible_with_ready_false",
+      "passed": true
+    },
+    {
+      "case": "K1_render_only_no_gameplay_or_FP_arms",
+      "passed": true
+    },
+    {
+      "case": "K1_all_bones_and_world_geometry_layer_bound",
+      "passed": true
+    },
+    {
+      "case": "K1_both_hands_reach_grips",
+      "passed": true
+    },
+    {
+      "case": "M700_visible_with_ready_false",
+      "passed": true
+    },
+    {
+      "case": "M700_render_only_no_gameplay_or_FP_arms",
+      "passed": true
+    },
+    {
+      "case": "M700_all_bones_and_world_geometry_layer_bound",
+      "passed": true
+    },
+    {
+      "case": "M700_both_hands_reach_grips",
+      "passed": true
+    },
+    {
+      "case": "all_grips_within_25mm",
+      "passed": true
+    },
+    {
+      "case": "unequip_hides_weapon_immediately",
+      "passed": true
+    },
+    {
+      "case": "death_hides_weapon_and_body",
+      "passed": true
+    },
+    {
+      "case": "living_model_rebinds_after_body_recreation",
+      "passed": true
+    },
+    {
+      "case": "owner_does_not_get_duplicate_third_person_weapon",
+      "passed": true
+    },
+    {
+      "case": "despawn_hides_weapon",
+      "passed": true
+    },
+    {
+      "case": "no_authoritative_root_movement",
+      "passed": true
+    },
+    {
+      "case": "inactive_asset_holder_never_booted_game_or_store",
+      "passed": true
+    }
+  ],
+  "grips": [
+    {
+      "template": "K1",
+      "rightErrorMetres": 3.36552716E-06,
+      "leftErrorMetres": 6.365779E-08,
+      "rightLocal": {
+        "x": 0.0157359987,
+        "y": 0.00178229809,
+        "z": 0.191275433
+      },
+      "leftLocal": {
+        "x": -0.0500000864,
+        "y": 5.96046448E-08,
+        "z": 0.53
+      },
+      "rightTarget": {
+        "x": 0.16,
+        "y": 1.32,
+        "z": 0.1
+      },
+      "leftTarget": {
+        "x": -0.0354892462,
+        "y": 1.21363342,
+        "z": 0.363683224
+      },
+      "eye": {
+        "x": 0.0,
+        "y": 1.6,
+        "z": 0.0
+      },
+      "bones": [
+        {
+          "name": "jnt_l_arm",
+          "position": {
+            "x": -0.192833081,
+            "y": 1.3719734,
+            "z": -0.09440988
+          }
+        },
+        {
+          "name": "jnt_l_fore_arm",
+          "position": {
+            "x": -0.171949431,
+            "y": 1.27148,
+            "z": 0.131580532
+          }
+        },
+        {
+          "name": "jnt_l_hand",
+          "position": {
+            "x": -0.0354892239,
+            "y": 1.21363342,
+            "z": 0.363683283
+          }
+        },
+        {
+          "name": "jnt_r_arm",
+          "position": {
+            "x": 0.1876846,
+            "y": 1.37197483,
+            "z": -0.0949434638
+          }
+        },
+        {
+          "name": "jnt_r_fore_arm",
+          "position": {
+            "x": 0.3913982,
+            "y": 1.24607027,
+            "z": -0.0297178775
+          }
+        },
+        {
+          "name": "jnt_r_hand",
+          "position": {
+            "x": 0.159998491,
+            "y": 1.32000124,
+            "z": 0.09999724
+          }
+        }
+      ]
+    },
+    {
+      "template": "M700",
+      "rightErrorMetres": 3.35755931E-06,
+      "leftErrorMetres": 1.63404E-07,
+      "rightLocal": {
+        "x": 0.194000036,
+        "y": -0.164999992,
+        "z": 0.299999952
+      },
+      "leftLocal": {
+        "x": 0.0600000471,
+        "y": -0.230000034,
+        "z": 0.615
+      },
+      "rightTarget": {
+        "x": 0.160000026,
+        "y": 1.32,
+        "z": 0.100000024
+      },
+      "leftTarget": {
+        "x": -0.0795656443,
+        "y": 1.160841,
+        "z": 0.296679229
+      },
+      "eye": {
+        "x": 0.0,
+        "y": 1.6,
+        "z": 0.0
+      },
+      "bones": [
+        {
+          "name": "jnt_l_arm",
+          "position": {
+            "x": -0.192833081,
+            "y": 1.3719734,
+            "z": -0.09440988
+          }
+        },
+        {
+          "name": "jnt_l_fore_arm",
+          "position": {
+            "x": -0.258165866,
+            "y": 1.23099577,
+            "z": 0.09914558
+          }
+        },
+        {
+          "name": "jnt_l_hand",
+          "position": {
+            "x": -0.07956558,
+            "y": 1.16084087,
+            "z": 0.296679318
+          }
+        },
+        {
+          "name": "jnt_r_arm",
+          "position": {
+            "x": 0.1876846,
+            "y": 1.37197483,
+            "z": -0.0949434638
+          }
+        },
+        {
+          "name": "jnt_r_fore_arm",
+          "position": {
+            "x": 0.3913981,
+            "y": 1.24607027,
+            "z": -0.0297179371
+          }
+        },
+        {
+          "name": "jnt_r_hand",
+          "position": {
+            "x": 0.15999864,
+            "y": 1.32000124,
+            "z": 0.09999721
+          }
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "label": "K1-front98-r6",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/remote-held98/K1-front98-r6.png"
+    },
+    {
+      "label": "K1-side98-r6",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/remote-held98/K1-side98-r6.png"
+    },
+    {
+      "label": "M700-front98-r6",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/remote-held98/M700-front98-r6.png"
+    },
+    {
+      "label": "M700-side98-r6",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/remote-held98/M700-side98-r6.png"
+    }
+  ]
+}

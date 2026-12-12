@@ -1,0 +1,48 @@
+--- before/Program.cs
++++ Program.cs
+@@ -9,8 +9,6 @@
+ static class RetakeDecoder
+ {
+     const int Cap=2*1024*1024;
+-    const string Run="af7112888c5d475180f010240963802a",World="b70abf8f-b532-4226-a60b-ed3d4200edce";
+-    const string PopulationSha="2335698b6e6cd89044d89b147207fdab8b9aa6ab4641742a33eb846aeab5f9e2";
+     const string FixtureSha="debaf6f2753f4bd1b9ef03e52be45219b17182ea551624b88badc27e7cf32507",JsonSha="7292d3eb508652d14726749dd27094f2d481aeccf2db6427b62f68a71460897e";
+     static readonly Stopwatch Clock=Stopwatch.StartNew();
+     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);if(Clock.Elapsed.TotalSeconds>=30)throw new TimeoutException("OFFLINE_DECODE30_TIMEOUT");}
+@@ -19,16 +17,22 @@
+     static byte[] Hex(JToken? t,int maximum){string s=(string?)t??"";Need(s.Length>0&&s.Length<=maximum*2&&s.Length%2==0,"BOUNDED_HEX");return Convert.FromHexString(s);}
+     static string Bits(float value){Need(float.IsFinite(value),"FINITE_SINGLE");return BitConverter.SingleToInt32Bits(value).ToString("x8");}
+     static JToken Typed(object value)=>JToken.FromObject(value);
+-    public static async Task<int> Main()
++    public static async Task<int> Main(string[] args)
+     {
+         try{
++            Need(args.Length==8&&args[0]=="--run"&&args[2]=="--expected-run-id"&&args[4]=="--expected-server"&&args[6]=="--population-sha256","EXACT_FRESH_CLI8_NAMED_FLAGS");
++            string RunName=args[1],Run=args[3],World=args[5],PopulationSha=args[7];
++            Need(RunName is "t3-load-meshy-r1" or "t3-soak-meshy-r1","FRESH_RUN_ALLOWLIST");
++            Need(Regex.IsMatch(Run,@"\A[0-9a-f]{32}\z")&&Run!="00000000000000000000000000000000","EXPECTED_RUN_ID32");
++            Need(Guid.TryParseExact(World,"D",out var worldId)&&worldId!=Guid.Empty&&worldId.ToString("D")==World,"EXPECTED_SERVER_UUID");
++            Need(Regex.IsMatch(PopulationSha,@"\A[0-9a-f]{64}\z"),"EXPECTED_POPULATION_SHA256");
+             Need(Hash(File.ReadAllBytes(typeof(ExpeditionState).Assembly.Location))==FixtureSha&&Hash(File.ReadAllBytes(typeof(JsonConvert).Assembly.Location))==JsonSha,"EXACT_LOADED_OLD_PRODUCTION_DECODERS");
+             using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(30));using var input=Console.OpenStandardInput();using var memory=new MemoryStream();var buffer=new byte[8192];
+             while(true){int count=await input.ReadAsync(buffer,deadline.Token);if(count==0)break;Need(memory.Length+count<=Cap,"INPUT2M");memory.Write(buffer,0,count);}
+             byte[] raw=memory.ToArray();using var text=new StringReader(new UTF8Encoding(false,true).GetString(raw));using var reader=new JsonTextReader(text){MaxDepth=64};var b=JObject.Load(reader);Need(!reader.Read(),"ONE_INPUT_JSON_OBJECT");
+             Need((string?)b["purpose"]=="devgame-s3-load-retake-decoder-input-v1"&&(string?)b["run_id"]==Run&&(string?)b["server_id"]==World,"FIXED_CURRENT_LOAD_NAMESPACE");
+             byte[] population=Convert.FromBase64String((string?)b["population_base64"]??"");Need(population.Length<=262144&&Hash(population)==PopulationSha,"EXACT_SEALED_CURRENT_POPULATION");var pop=JObject.Parse(Encoding.UTF8.GetString(population));var accounts=(JArray)pop["accounts"]!;
+-            Need((string?)pop["run_id"]==Run&&(string?)pop["server_id"]==World&&(bool?)pop["seeded"]==true&&accounts.Count==50&&accounts.Select((r,i)=>(int?)r["ordinal"]==i).All(x=>x),"SEALED_POPULATION50_ORDINALS");
++            Need((string?)pop["run"]==RunName&&(string?)pop["run_id"]==Run&&(string?)pop["server_id"]==World&&(bool?)pop["seeded"]==true&&accounts.Count==50&&accounts.Select((r,i)=>(int?)r["ordinal"]==i).All(x=>x),"SEALED_POPULATION50_ORDINALS");
+             var ids=accounts.Select(r=>Id(r["account_id"])).ToArray();Need(ids.Distinct().Count()==50,"POPULATION50_IDS_UNIQUE");var c=(JObject)b["world_capture"]!;var marker=c["marker"]!;
+             Need((string?)c["default_transaction_read_only"]=="on"&&(string?)c["transaction_read_only"]=="on"&&(string?)c["isolation"]=="repeatable read"&&(string?)c["database"]=="s3qa_"+Run+"_world"&&(string?)c["role"]==(string?)c["database"]&&(string?)marker["purpose"]=="devgame-s3-qa-v1"&&Id(marker["run_id"])==Guid.ParseExact(Run,"N")&&(string?)marker["server_id"]==World&&(string?)marker["database_kind"]=="world","SUPPLIED_CAPTURE_READONLY_ROLE_MARKER_METADATA");
+             var rows=(JArray)c["characters"]!;Need(rows.Count==50&&rows.Select(r=>Id(r["character_id"])).ToHashSet().SetEquals(ids),"ACTUAL50_CHARACTER_ROWS_ID_SET");var pr=c["progress"]!;
+--- before/RetakeBaselineDecoder.csproj
++++ FreshBaselineDecoder.csproj
+@@ -1,7 +1,7 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+-  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><NuGetAudit>false</NuGetAudit><EnableDefaultCompileItems>false</EnableDefaultCompileItems><OutputPath>/Users/vokinsilok/DevGame/work/s3-t3-load/retake-baseline-decoder/cache/Release/</OutputPath></PropertyGroup>
++  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><NuGetAudit>false</NuGetAudit><EnableDefaultCompileItems>false</EnableDefaultCompileItems><AssemblyName>FreshBaselineDecoder</AssemblyName><OutputPath>/Users/vokinsilok/DevGame/work/s3-t3-load/fresh-baseline-decoder-staged/cache/Release/</OutputPath></PropertyGroup>
+   <ItemGroup>
+-    <Compile Include="/Users/vokinsilok/DevGame/work/s3-t3-load/retake-baseline-decoder/Program.cs" />
++    <Compile Include="/Users/vokinsilok/DevGame/work/s3-t3-load/fresh-baseline-decoder-staged/Program.cs" />
+     <Reference Include="ScenarioFixture"><HintPath>/Users/vokinsilok/DevGame/tests/s3/ScenarioFixture/bin/Release/net10.0/ScenarioFixture.dll</HintPath><Private>true</Private></Reference>
+     <Reference Include="Newtonsoft.Json"><HintPath>/Users/vokinsilok/DevGame/tests/s3/ScenarioFixture/bin/Release/net10.0/Newtonsoft.Json.dll</HintPath><Private>true</Private></Reference>
+   </ItemGroup>

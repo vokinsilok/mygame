@@ -1,0 +1,25 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs
+@@ -66,11 +66,13 @@
+         {
+             if(s4LiveVehicles.ContainsKey(vehicle.Id))throw new InvalidOperationException("S4_VEHICLE_DUPLICATE_MOTOR");
+             var definition=s4VehicleContent.Resolve(vehicle.ModelId);definition.Validate(s4VehicleSettings.Models.Single(m=>m.Id==vehicle.ModelId));
++            var ballistic=definition.Prefab.GetComponent<S4VehicleBallisticRig>()??throw new InvalidOperationException("S4_VEHICLE_BALLISTIC_BINDING_REQUIRED");
++            ballistic.Validate(s4VehicleSettings.Models.Single(m=>m.Id==vehicle.ModelId));
+             var p=vehicle.Pose;Vector3 position=new Vector3(p.X,p.Y,p.Z);
+             if(!s4VehicleStreaming.IsCollisionReady(position,definition.IssueHalfExtents.magnitude+1))throw new InvalidOperationException("S4_VEHICLE_COLLISION_NOT_READY");
+             var obj=Instantiate(definition.Prefab,position,Quaternion.Euler(p.Pitch,p.Yaw,p.Roll));
+             var live=new S4LiveVehicle{Id=vehicle.Id,Content=definition,Object=obj,Body=obj.GetComponent<Rigidbody>(),Network=obj.GetComponent<NetworkObject>(),
+-                Motor=obj.GetComponent<S4VehicleServerMotor>(),Replica=obj.GetComponent<S4VehicleReplica>(),Frozen=true};
++                Motor=obj.GetComponent<S4VehicleServerMotor>(),Replica=obj.GetComponent<S4VehicleReplica>(),BallisticRig=obj.GetComponent<S4VehicleBallisticRig>(),Frozen=true};
+             live.Body.isKinematic=true;live.Network.SpawnWithObservers=false;live.Network.CheckObjectVisibility=peer=>S4VehicleObserver(vehicle.Id,peer);
+             live.Replica.ServerSeatLost+=EnqueueS4VehicleSeatLoss;s4LiveVehicles.Add(vehicle.Id,live);
+         }
+@@ -209,6 +211,7 @@
+         }
+         Task StageS4VehicleCollisionDamage(S3Work work,S4CollisionContact contact,string fingerprint)
+         {
++            if(contact.Ballistic!=null){StageS4VehicleBallisticDamage(work,contact,fingerprint);return Task.CompletedTask;}
+             var fleet=work.Realm.Vehicles;
+             foreach(var target in contact.Vehicles())
+             {

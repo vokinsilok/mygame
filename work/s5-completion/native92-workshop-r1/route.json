@@ -1,0 +1,86 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v92_workshop_point_shadows_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "timeout": 30,
+      "choice": 0
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "timeout": 20,
+      "menu": "close"
+    },
+    {
+      "id": "settle",
+      "kind": "wait",
+      "timeout": 20,
+      "seconds": 0.4
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 30,
+        "weapon_bolt": 1,
+        "weapon_chamber": 3,
+        "workshop_lights.0.shadow_bias": 0.15,
+        "workshop_lights.1.shadow_bias": 0.15,
+        "workshop_lights.2": {
+          "$exists": false
+        },
+        "workshop_scene": "ZoneWorld_S4",
+        "game_root_scene": "DontDestroyOnLoad"
+      }
+    },
+    {
+      "id": "front",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "turnRightByMoving",
+      "kind": "move",
+      "timeout": 10,
+      "x": -0.5363047000000001,
+      "z": 8.162212,
+      "tolerance": 0.08
+    },
+    {
+      "id": "settleRight",
+      "kind": "wait",
+      "timeout": 20,
+      "seconds": 0.3
+    },
+    {
+      "id": "right",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 30,
+        "weapon_bolt": 1,
+        "weapon_chamber": 3,
+        "workshop_lights.0.shadow_bias": 0.15,
+        "workshop_lights.1.shadow_bias": 0.15,
+        "workshop_lights.2": {
+          "$exists": false
+        },
+        "workshop_scene": "ZoneWorld_S4",
+        "game_root_scene": "DontDestroyOnLoad"
+      }
+    }
+  ]
+}

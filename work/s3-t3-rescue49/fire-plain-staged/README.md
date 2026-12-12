@@ -1,0 +1,11 @@
+Tiny QA-only расширение существующего kind=fire. Before active add847aa…; Root применяет guarded after только после того же review и собирает один canonical Mac27 вместе с R4. Strict weapon-action, CONTROL_OVERLAPPED, server/faulttrace/NGO/domain, scene/models/metadata/full-metrics не менялись. V4 actual shot/NPC damage и V5 FAILED_SOURCE runner не переписаны.
+
+Optional `aim:{x,y,z}` — ровно3 координаты, finite sqrMagnitude0.9..1.1, как existing weapon-action; без aim используется прежний camera.forward. Только обычный player.Request(ExpeditionAction.Fire,aim,operation), ни одной записи Shots/LastWeapon NV/NPC HP.
+
+Optional `owner_nv_commit:true`: перед Request старый owner LastWeaponOperation обязан отличаться от нового operation UUID. Успех требует actual LastWeaponOperation==UUID/result1 одновременно с Shots=before+1. Ответ fire_commit_observed содержит owner_NV_observed:true/owner_NV_result:1; ack_observed остаётсяfalse (это NV commit observation, не raw trace/wire ACK). Matching result2 даёт complete fire_commit_rejected, shot_commit_observed:false. Несовпадающие NV/неправильный delta ждут bounded command expiry, не PASS; extra shots — прежний explicit error.
+
+Без owner_nv_commit сохраняется прежний count-only успех и прежний response. Новый режим не читает faulttrace и не требует включения fault/trace env. Unity command остаётся незавершённым до собственного success/reject/expiry; Python cancel не разрешает highersequence и CONTROL_OVERLAPPED не обходится.
+
+Root runner после нового actual client/helper/bundle SHA rebind посылает обычный guarded owner envelope с payload `{"kind":"fire","operation":"<FRESH_UUID>","owner_nv_commit":true,"aim":{"x":0,"y":0,"z":1}}`, где aim рассчитывается по actual NPC pose/standing eye; пример z1 не готовая баллистическая команда. Percommand≤30с, no old op replay. Реальный NPC health drop остаётся отдельным обязательным readback; shot commit сам не доказывает попадание/убийство.
+
+Здесь только source/preimage/diff inspection. No compile/Unity/native/SQL/services. Whole-file (DEVELOPMENT_BUILD||UNITY_EDITOR)&&!UNITY_SERVER guard сохраняется. C# compile/runtime pending root; при отказе/timeout сохранять actual evidence, не cancel/resequence retry ради success.

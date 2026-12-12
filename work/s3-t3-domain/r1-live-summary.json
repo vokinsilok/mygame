@@ -1,0 +1,83 @@
+{
+  "status": "PASS pure R1/R2 retest; T3 partial, not GO",
+  "checksLatestUnique": 58,
+  "scenariosLatest": [
+    {
+      "name": "administration-rights-audit",
+      "status": "PASS",
+      "checks": 5,
+      "evidence": "r1-live/results.json"
+    },
+    {
+      "name": "cupboard-membership",
+      "status": "PASS",
+      "checks": 8,
+      "evidence": "r1-live/results.json"
+    },
+    {
+      "name": "live-invalid-changes",
+      "status": "PASS",
+      "checks": 13,
+      "evidence": "r1-live/results.json"
+    },
+    {
+      "name": "auction-technical-cancel-bids",
+      "status": "PASS",
+      "checks": 5,
+      "evidence": "r1-live/results.json"
+    },
+    {
+      "name": "live-service-eligibility",
+      "status": "PASS",
+      "checks": 5,
+      "evidence": "r1-live-retest/results.json"
+    },
+    {
+      "name": "live-cupboard-capacity",
+      "status": "PASS",
+      "checks": 7,
+      "evidence": "r1-live-retest/results.json"
+    },
+    {
+      "name": "live-issued-durations",
+      "status": "PASS",
+      "checks": 7,
+      "evidence": "r1-live-retest/results.json"
+    },
+    {
+      "name": "live-legacy-defaults",
+      "status": "PASS",
+      "checks": 3,
+      "evidence": "r1-live-retest/results.json"
+    },
+    {
+      "name": "live-metadata-integrity",
+      "status": "PASS",
+      "checks": 5,
+      "evidence": "r1-live-retest/results.json"
+    }
+  ],
+  "newUniqueChecks": 45,
+  "regressionChecks": 13,
+  "baselineChecksNotRepeated": 136,
+  "metadata": {
+    "legacy": 17,
+    "new": 71,
+    "total": 88,
+    "entryBudget": 256
+  },
+  "defect": {
+    "id": "T3-DOM-003",
+    "description": "Deep copy Newtonsoft Auto дополнял nonempty defaults, faction/faction отвергал профиль; ApplySociety/Storage/Spawn недоступны",
+    "first": "r1-live/results.json",
+    "fix": "ObjectCreationHandling.Replace в S3LiveConfiguration.Copy<T>",
+    "retest": "r1-live-retest/results.json"
+  },
+  "excluded": [
+    "server hook publication",
+    "trusted access refresh from dedicated",
+    "UI stale quote",
+    "durable restart/backup",
+    "native gameplay/load/soak"
+  ]
+}

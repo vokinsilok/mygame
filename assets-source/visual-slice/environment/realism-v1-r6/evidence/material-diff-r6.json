@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "baseline": "immutable realism-v1-r5/materials-r2.json",
+  "registry": "materials-r6.json",
+  "unchanged_prior_material_names": [
+    "Facade_DryPlaster",
+    "Facade_DampPlaster",
+    "Concrete_Plinth",
+    "Weathered_WindowTimber",
+    "Oxidized_PaintedSteel",
+    "Damp_LeafLitter",
+    "Aged_WindowPutty",
+    "Dark_WeatherSeal",
+    "Bare_SteelFastener",
+    "Dusty_WindowGlass",
+    "Unlit_InteriorBackdrop",
+    "Facade_BakedPhotographicPlaster",
+    "Bucket_AgedPaint_r2"
+  ],
+  "prior_fields_equal": true,
+  "added_materials": {
+    "Bucket_GalvanizedPaint_r6": {
+      "shader": "Standard",
+      "asset_source": "rusty_metal_02",
+      "base_color_tint": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.84,
+      "roughness_fallback": 0.5,
+      "normal_strength": 0.6,
+      "tile_m": 1,
+      "maps": {
+        "BaseColor": "textures/Bucket_Construction_r6_BaseColor.png",
+        "Normal": "textures/Bucket_Construction_r6_Normal.png",
+        "Roughness": "textures/Bucket_Construction_r6_Roughness.png",
+        "AO": "textures/Bucket_Construction_r6_AO.png",
+        "MetallicSmoothness": "textures/Bucket_Construction_r6_MetallicSmoothness.png"
+      },
+      "alpha_mode": "Opaque",
+      "metallic_channel": "R",
+      "smoothness_channel": "A",
+      "srgb": {
+        "BaseColor": true,
+        "Normal": false,
+        "AO": false,
+        "MetallicSmoothness": false
+      },
+      "adaptation": "Фото-микрофактура CC0 rusty_metal_02; новая оцинкованная основа/выцветшая краска и локальные маски коррозии по конструкции. Развёртка атласная, дополнительный tiling не применять."
+    },
+    "Bucket_BareZinc_r6": {
+      "shader": "Standard",
+      "asset_source": null,
+      "base_color_tint": [
+        0.4,
+        0.435,
+        0.42,
+        1
+      ],
+      "metallic": 0.82,
+      "roughness_fallback": 0.36,
+      "normal_strength": 0,
+      "tile_m": 1,
+      "maps": {
+        "MetallicSmoothness": "textures/Bucket_BareZinc_r6_MetallicSmoothness.png"
+      },
+      "alpha_mode": "Opaque",
+      "metallic_channel": "R",
+      "smoothness_channel": "A",
+      "srgb": {
+        "BaseColor": true,
+        "MetallicSmoothness": false
+      }
+    }
+  },
+  "changed_inherited_texture_files": [],
+  "new_map_sha256": {
+    "textures/Bucket_Construction_r6_BaseColor.png": "c98d331ec9e2f0267ef092be8763fb271859470120595be1fefe37bcd6d6edcf",
+    "textures/Bucket_Construction_r6_Normal.png": "134694fdb34d287203a044d8e3c9769bf33445b3b6e3d1a8d443903a8acbfb10",
+    "textures/Bucket_Construction_r6_Roughness.png": "34b96a2053b5046c622cc9b35c221628b01ae7c53d74e013346ab258841282ce",
+    "textures/Bucket_Construction_r6_AO.png": "2938a49584342b3b49b69efd7cb001ab45bc22da10c575c925e5d154419751e3",
+    "textures/Bucket_Construction_r6_MetallicSmoothness.png": "49c7bc36ad7de5656285f62640ad9c5ac87a07d5a76d67c1e23a9841e0b338e3",
+    "textures/Bucket_BareZinc_r6_MetallicSmoothness.png": "4f7b2e663122ac59077597d2edf2bd0bf80a775b58531d4c170dd22b8dc6aa34"
+  },
+  "bucket_old_materials": [
+    "Bucket_AgedPaint_r2",
+    "Bare_SteelFastener",
+    "Weathered_WindowTimber"
+  ],
+  "bucket_new_materials": [
+    "Bucket_BareZinc_r6",
+    "Bucket_GalvanizedPaint_r6",
+    "Weathered_WindowTimber"
+  ],
+  "glass_unchanged": {
+    "shader": "Standard",
+    "asset_source": null,
+    "base_color_tint": [
+      0.86,
+      0.92,
+      0.88,
+      1
+    ],
+    "metallic": 0,
+    "roughness_fallback": 0.12,
+    "normal_strength": 0.65,
+    "tile_m": 1,
+    "maps": {
+      "MetallicSmoothness": "textures/Dusty_WindowGlass_MetallicSmoothness.png"
+    },
+    "alpha_mode": "Transparent",
+    "glass_preview_physics": "Cycles transmission/IOR; Standard transparent approximation requires Unity verification",
+    "metallic_channel": "R",
+    "smoothness_channel": "A",
+    "srgb": {
+      "BaseColor": true,
+      "Normal": false,
+      "AO": false,
+      "MetallicSmoothness": false
+    },
+    "standard_rendering_mode": 3,
+    "standard_alpha": 0.0
+  },
+  "final_material_correction_mesh_sha256_before": "fb0fa984f99232e020cc773648dd5e818c8eb1ff8b727cff6bfeb3e758ce3e64",
+  "final_material_correction_mesh_sha256_after": "fb0fa984f99232e020cc773648dd5e818c8eb1ff8b727cff6bfeb3e758ce3e64",
+  "mesh_changed_during_material_correction": false,
+  "description": "Реестр расширен двумя material slots ведра; исходные13 slots r5 и все49PNG/13packed maps сохранены побайтно. Новые6PNG:5атласных2K и1однотонная16×16 packed карта крепежа. Стекло Standard alpha0 и smoothness≈0.88 наследуются без изменений."
+}

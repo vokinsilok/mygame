@@ -1,0 +1,90 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_APPLIED",
+  "base_source_manifest_sha256": "289ab7f290cc0b95367ce17055c53b59ad6ae8facaff9a9deb8b684101808de1",
+  "ui_original_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-ui-coherence-v2-staged/MANIFEST.json",
+    "sha256": "015b00f6b828cdc6986020b8b42912e1e952b422a7118d3ceb48020cd3301209",
+    "prior_review": "docs/slices/S3/T3-REVIEW.md:1292"
+  },
+  "boot_status_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/boot-status62-staged/manifest-source-only.json",
+    "sha256": "4d163438372e2c6531ddaa44246182e393d4579e82439a78f9debefb6dc88ed5"
+  },
+  "changes": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs",
+      "before_sha256": "c70068557cef90e0c49e52e25712a5fbacc9d24f0f692ce5e6f8b2d937b369cf",
+      "after_sha256": "c2c340a880d15745421fc3d191b8061994904ed31cb6258ccec8e374d7881d52",
+      "staged_path": "/Users/vokinsilok/DevGame/work/s3-ui-coherence-v2-staged/proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs",
+      "operation": "modify"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "before_sha256": "82111810f73bbde1ef823d5b32b0b8a7eeee02270260288bcf13ebde0b8b9f4a",
+      "after_sha256": "93d20054288043100a6d058c2235111c9b201529db143b596833eee246ff6f90",
+      "staged_path": "/Users/vokinsilok/DevGame/work/s3-ui-coherence-v2-staged/proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "operation": "modify"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LegacyGuiTheme.cs",
+      "before_sha256": null,
+      "after_sha256": "d46fef02ebcc818870df07f248dd2bd383464da11e6063f96d809c18d03ad572",
+      "staged_path": "/Users/vokinsilok/DevGame/work/s3-ui-coherence-v2-staged/proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LegacyGuiTheme.cs",
+      "operation": "add"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LegacyGuiTheme.cs.meta",
+      "before_sha256": null,
+      "after_sha256": "d94f5518df8858c8fba4db40ae4ab0caeae619e330492ac5f1c82abdf7d7ed15",
+      "staged_path": "/Users/vokinsilok/DevGame/work/s3-ui-coherence-v2-staged/proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LegacyGuiTheme.cs.meta",
+      "operation": "add"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before_sha256": "965400f7350f62f5c94849e700d1a495fe03d7a8a3d2c197689f7dabb26ef0ae",
+      "after_sha256": "fa9027ddd44077dc03a2ce67d98f866d2c627aecaba5787ffcf8f84ef4de4109",
+      "staged_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/boot-status62-staged/S3GameplayProbe.cs",
+      "operation": "modify"
+    }
+  ],
+  "readonly_reference_bindings": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2HudNavigation.cs",
+      "sha256": "cdf4ddbb09f199c259cb87f4c077c3dd9773e1e69e2dbfa98bb8c079e24a2013",
+      "current_sha256": "cdf4ddbb09f199c259cb87f4c077c3dd9773e1e69e2dbfa98bb8c079e24a2013",
+      "drift": false
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3SpawnPanel.cs",
+      "sha256": "2c5db6c35eb8ce7fd22c50622a36e726d5c691c815d3d63474573348952b1f5c",
+      "current_sha256": "2c5db6c35eb8ce7fd22c50622a36e726d5c691c815d3d63474573348952b1f5c",
+      "drift": false
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "sha256": "b40659930b31ece4a8f219998376fe2aec6705ae77236803a88f6da83c4ada10",
+      "current_sha256": "5d66e5fc2bcf29fd8615d33923155c6e21d518505bbf506f1a6cb9fbf9672489",
+      "drift": true
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/GameplayPresentation.cs",
+      "sha256": "019d68e8c53c2280a9a91c121d521f66593890dac77617929f00e3c62d422549",
+      "current_sha256": "019d68e8c53c2280a9a91c121d521f66593890dac77617929f00e3c62d422549",
+      "drift": false
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/PresentationTheme.cs",
+      "sha256": "d632e94b20363d88015698630f3de12d71ba6245513f18cfc979795733558c8b",
+      "current_sha256": "d632e94b20363d88015698630f3de12d71ba6245513f18cfc979795733558c8b",
+      "drift": false
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/ApprovedUi.cs",
+      "sha256": "11b2a555a8e9f7e3e539ef535ef0c230d29054ad448a52cc639b8f2c37eaab0b",
+      "current_sha256": "11b2a555a8e9f7e3e539ef535ef0c230d29054ad448a52cc639b8f2c37eaab0b",
+      "drift": false
+    }
+  ],
+  "readonly_drift_note": "Единственное отличие S3GameplayPresentationAdapter — уже принятая Nullpolicy53; этот пакет его не меняет. Старый UI manifest сохранён.",
+  "not_runtime_visual_or_capacity_PASS": true
+}

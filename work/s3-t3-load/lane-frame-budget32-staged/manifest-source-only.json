@@ -1,0 +1,22 @@
+{
+  "status": "SOURCE_ONLY_PRIVATE_PUMP_POLICY32_EXPERIMENT_REVIEW_PENDING_NOT_APPLIED",
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+  "before_sha256": "4f09fefa0e5fe7ef40cd8a97a4e805e9d22221b19529f08423d44f7625bcba14",
+  "after_sha256": "1b71cfd63cf8d6154d8865913848e60eec2f29a85e2389618569b2984772c22d",
+  "meta_sha256": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af",
+  "full_inverse_exact": true,
+  "replacements": [
+    [
+      "frameBudgetTicks=Math.Max(1,frequency/125); // 8 ms на добавленную передачу queued owners за кадр.",
+      "frameBudgetTicks=Math.Max(1,frequency/125*4); // 32 ms queued work на кадр; один owner может превысить бюджет."
+    ]
+  ],
+  "old_shared_frame_soft_budget_ms": 8,
+  "new_shared_frame_soft_budget_ms": 32,
+  "frequency_floor_before_multiply_no_long_overflow": true,
+  "one_owner_can_overshoot_budget": true,
+  "shared_frame_FIFO_cancel_default_events_counter_cleanup_authority_unchanged": true,
+  "physics_targetFPS60_traffic_queue64_acceptance500ms_and_all_gates_unchanged": true,
+  "hypothesis_only_not_CPU_or_sole_queue_cause_proof": true,
+  "runtime_capacity_PASS": false
+}

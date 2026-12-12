@@ -1,0 +1,97 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs
+@@ -2,6 +2,7 @@
+ using System.Collections.Generic;
+ using System.Linq;
+ using System.Text;
++using System.Threading;
+ using System.Threading.Tasks;
+ using DevGame.World.Server;
+ using Newtonsoft.Json;
+@@ -34,12 +35,12 @@
+         Guid S3EventReceiptId(Guid eventId) => S1InventoryCatalog.DeterministicId(eventId,"s3-event-receipt");
+ 
+         // Вызывать под s3Lane ДО ApplyEvent. ExpectedVersion0 дополнительно защищает от другого writer.
+-        async Task VerifyS3EventUnclaimedAsync(Guid eventId)
++        async Task VerifyS3EventUnclaimedAsync(Guid eventId,S3Realm baseline=null,CancellationToken? preparationToken=null)
+         {
+             if(eventId==Guid.Empty)throw new InvalidOperationException("S3_EVENT_ID_REQUIRED");
+-            var claim=await store.ReadEntityAsync(worldId,S3EventReceiptId(eventId),lifetime.Token);
++            var claim=await store.ReadEntityAsync(worldId,S3EventReceiptId(eventId),preparationToken??lifetime.Token);
+             if(claim!=null){ValidateS3EventClaim(claim);throw new InvalidOperationException("S3_EVENT_ALREADY_COMMITTED");}
+-            if(s3Realm.Progress.ProcessedEvents.Contains(eventId))throw new InvalidOperationException("S3_EVENT_ALREADY_PROCESSED");
++            if((baseline??s3Realm).Progress.ProcessedEvents.Contains(eventId))throw new InvalidOperationException("S3_EVENT_ALREADY_PROCESSED");
+         }
+         static void ValidateS3EventClaim(WorldEntityRecord claim)
+         {
+@@ -54,10 +55,12 @@
+ 
+         // Только внутри того же WorldTransaction, прежде сравнения/сериализации Realm.Documents.
+         // reservedEntitySlots — исходные entity writes, ещё не включённые в AdditionalEntities.
+-        async Task PrepareS3History(S3Work work,int reservedEntitySlots=0)
++        async Task PrepareS3History(S3Work work,int reservedEntitySlots=0,S3Realm baseline=null,
++            CancellationToken? preparationToken=null,ISet<Guid> stagedEventClaims=null)
+         {
+             if(work==null||work.Realm==null||work.Operation==Guid.Empty||work.Now<=0||reservedEntitySlots<0)throw new InvalidOperationException("S3_HISTORY_INPUT");
+-            foreach(var id in work.Realm.Progress.ProcessedEvents.Except(s3Realm.Progress.ProcessedEvents))
++            baseline=baseline??s3Realm;
++            foreach(var id in work.Realm.Progress.ProcessedEvents.Except(baseline.Progress.ProcessedEvents))
+                 if(!work.AdditionalEntities.Any(x=>x.EntityId==S3EventReceiptId(id)&&x.Kind=="s3-event-receipt"))throw new InvalidOperationException("S3_EVENT_RECEIPT_REQUIRED");
+             var budget=new S3HistoryBudget{Remaining=Math.Max(0,Math.Min(S3HistoryMaximumWrites,WorldTransaction.MaximumEntities-S3DocumentNames.Length-reservedEntitySlots-work.AdditionalEntities.Count))};
+             var progress=work.Realm.Progress;
+@@ -65,10 +68,10 @@
+             // При выдаче/удалении lot.Item обнуляется. Сохраняем UID-дерево ДО потери его runtime-копии,
+             // независимо от того, остаётся ли terminal lot в последних 200 записях интерфейса.
+             var custody=work.Realm.Auction.Lots.Where(l=>(l.Status==S3AuctionStatus.Issued||l.Status==S3AuctionStatus.Deleted)&&
+-                s3Realm.Auction.Lots.Any(old=>old.Id==l.Id&&old.Item!=null)).OrderBy(l=>l.Id).ToArray();
+-            var savedCustody=StageS3History(work,"auction-custody",custody,l=>new { Lot=l,Item=s3Realm.Auction.Lots.Single(old=>old.Id==l.Id).Item },budget);
++                baseline.Auction.Lots.Any(old=>old.Id==l.Id&&old.Item!=null)).OrderBy(l=>l.Id).ToArray();
++            var savedCustody=StageS3History(work,"auction-custody",custody,l=>new { Lot=l,Item=baseline.Auction.Lots.Single(old=>old.Id==l.Id).Item },budget);
+             if(savedCustody.Count!=custody.Length)throw new InvalidOperationException("S3_HISTORY_CUSTODY_BUDGET");
+-            ArchiveS3DestroyedProvenance(work,budget);
++            ArchiveS3DestroyedProvenance(work,budget,baseline);
+ 
+             var oldLots=work.Realm.Auction.Lots.Where(l=>l.Status==S3AuctionStatus.Issued||l.Status==S3AuctionStatus.Deleted)
+                 .OrderBy(l=>l.SettledUnixSeconds).ThenBy(l=>l.Id).ToArray();
+@@ -92,19 +95,19 @@
+ 
+             // Операции дополнительно защищены корневым durable operation ledger. Их cache ID тоже архивируем.
+             int removeOperations=Math.Max(0,progress.ProcessedOperations.Count-S3HistoryCacheIds);
+-            var oldOperations=progress.ProcessedOperations.OrderBy(id=>s3Realm.Progress.ProcessedOperations.Contains(id)?0:1).ThenBy(id=>id).Take(removeOperations);
++            var oldOperations=progress.ProcessedOperations.OrderBy(id=>baseline.Progress.ProcessedOperations.Contains(id)?0:1).ThenBy(id=>id).Take(removeOperations);
+             foreach(var id in StageS3History(work,"operations",oldOperations,id=>id,budget))progress.ProcessedOperations.Remove(id);
+ 
+             var pins=S3ProgressRules.PinnedProcessedEvents(progress);
+             int removeEvents=Math.Max(0,progress.ProcessedEvents.Count-Math.Max(S3HistoryCacheIds,pins.Count));
+-            var evictable=progress.ProcessedEvents.Where(id=>!pins.Contains(id)).OrderBy(id=>s3Realm.Progress.ProcessedEvents.Contains(id)?0:1).ThenBy(id=>id).Take(removeEvents).ToArray();
++            var evictable=progress.ProcessedEvents.Where(id=>!pins.Contains(id)).OrderBy(id=>baseline.Progress.ProcessedEvents.Contains(id)?0:1).ThenBy(id=>id).Take(removeEvents).ToArray();
+             var proved=new List<Guid>();
+             // Ограниченный bootstrap прежних cache-only событий: не выкидываем ID без durable claim.
+             foreach(var id in evictable.Take(128)){
+                 if(budget.Remaining<1)break;
+                 var receiptId=S3EventReceiptId(id);
+-                if(!work.AdditionalEntities.Any(x=>x.EntityId==receiptId)){
+-                    var claim=await store.ReadEntityAsync(worldId,receiptId,lifetime.Token);
++                if(!work.AdditionalEntities.Any(x=>x.EntityId==receiptId)&&!(stagedEventClaims?.Contains(receiptId)??false)){
++                    var claim=await store.ReadEntityAsync(worldId,receiptId,preparationToken??lifetime.Token);
+                     if(claim!=null)ValidateS3EventClaim(claim);
+                     else{
+                         if(budget.Remaining<2)break; // Один слот оставляем записи самого списка архивированных ID.
+@@ -124,7 +127,7 @@
+         // Отсутствие UID среди загруженных characters само по себе ничего не доказывает.
+         // Источники ограничены успешной NPC-продажей и уничтожением истёкшего custody лота.
+         // Перенос владельцу/storage/auction и Issued сохраняют исходное доказательство.
+-        void ArchiveS3DestroyedProvenance(S3Work work,S3HistoryBudget budget)
++        void ArchiveS3DestroyedProvenance(S3Work work,S3HistoryBudget budget,S3Realm baseline)
+         {
+             var sources=new List<S3DestroyedProvenanceSource>();
+             if((string)(work.Request?["action"])=="shop-sell"){
+@@ -136,7 +139,7 @@
+                     sources.Add(new S3DestroyedProvenanceSource{SourceId=root,Reason="npc-sale",Item=item});
+             }
+             foreach(var lot in work.Realm.Auction.Lots.Where(l=>l.Status==S3AuctionStatus.Deleted)){
+-                var before=s3Realm.Auction.Lots.SingleOrDefault(old=>old.Id==lot.Id);
++                var before=baseline.Auction.Lots.SingleOrDefault(old=>old.Id==lot.Id);
+                 if(before?.Item==null)continue;
+                 if(lot.Item!=null||before.Status!=S3AuctionStatus.Active&&before.Status!=S3AuctionStatus.Pending)
+                     throw new InvalidOperationException("S3_HISTORY_DELETED_CUSTODY_STATE");

@@ -1,0 +1,108 @@
+{
+  "assetId": "wool_hat",
+  "status": "phase-a-staged-waiting-blender-ack",
+  "itemMapping": [],
+  "request": "work/meshy-import/s3b/requests/wool_hat-v1.json",
+  "staging": "work/meshy-import/s3b/staged/wool_hat-v1",
+  "source": {
+    "path": "assets-source/meshy/wool_hat/v1/raw/wool_hat-original.glb",
+    "sha256": "29967319376c55bc36a3336cacb1f07cce8b9cc67526f3c4b641092523c20442"
+  },
+  "meshCount": 1,
+  "primitiveCount": 1,
+  "materialCount": 1,
+  "skins": 0,
+  "animations": 0,
+  "nodeTransformsIdentity": true,
+  "boundsGLTFSource": {
+    "min": [
+      -0.8127220273017883,
+      -0.8393210172653198,
+      -0.949862003326416
+    ],
+    "max": [
+      0.8115270137786865,
+      0.8416889905929565,
+      0.9495289921760559
+    ],
+    "size": [
+      1.6242490410804749,
+      1.6810100078582764,
+      1.899390995502472
+    ]
+  },
+  "topology": {
+    "vertices": 3412649,
+    "triangles": 6679190,
+    "edges": 10091427,
+    "connectedComponentsIncludingUVSplits": 412,
+    "boundaryEdgesIncludingUVSplits": 145284,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 3339571,
+    "exactDuplicatePositions": 73078,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "textureSources": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "eef48f93876a4e74cde24fa17803597a978d00d034b682f6554dba95ddf61902"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "9e35749eb11abd72b9c3611153c2af805128e5b0085f709d04f2a1288216666a"
+    },
+    {
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "75675e4b6c8a090dfb3ac55a577229f460ab075145a8b32d50c1af31a20a02f6"
+    }
+  ],
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Высота взрослой вязаной шапки; размер головы и fit отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.23,
+    "uniformScaleToTarget": 0.1368225048779073,
+    "physicalDimensionsVerified": false
+  },
+  "scaledSourceXYZMetersIfApplied": [
+    0.22223382234616954,
+    0.23000000000000004,
+    0.2598794337471902
+  ],
+  "futureLodBudgets": [
+    20000,
+    7000,
+    2000
+  ],
+  "futureNormalMode": "smooth",
+  "wearableRigFitVerified": false,
+  "staticUseOnlyUntilRigFit": true,
+  "notInCurrentCatalog": true,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "materialDoubleSided": [
+    true
+  ],
+  "limitations": [
+    "Только static icon/held/world подготовка; носимость/скининг/анимация не подтверждены.",
+    "Точные topology после metric weld и качество LOD проверяются только после отдельного ACK Blender.",
+    "ПМК-4: прозрачный визор не гарантирован материалом generated opaque.",
+    "Нет нового ItemTemplate/ID; пустой mapping означает будущую семью/реквизит."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "purpose": "devgame-s3-finalcases-typed-before-v1",
+  "state": "SOURCE_READY_BEFORE_ONLY_NOT_COMPILED_OR_EXECUTED",
+  "input_sha256": {
+    "work/s3-t3-finalcases/typed-staged/before-v1/Capture.cs": "b4f074c1bb25158f37ee449fb09257d926a8b84f5b73334cb6854d7074420c33",
+    "work/s3-t3-finalcases/typed-staged/before-v1/Program.cs": "926339ba524808ad53c3af5c4ba91d074b75bd8512c2dbb3a802f363144e52e4",
+    "work/s3-t3-finalcases/typed-staged/before-v1/TypedFinalCases.Before.csproj": "f860983b85b466af1912480d599e037d37422207d5ceae73ee734f031af6e7ef",
+    "work/s3-t3-finalcases/typed-staged/before-v1/NuGet.Config": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+    "work/s3-t3-finalcases/typed-staged/before-v1/README.md": "080ed0a86195c17e8ffda755e2a0ff1c8fd251cd0efad5df54d2010f917c8b06",
+    "work/s3-t3-finalcases/typed-staged/readback.py": "5da83a5c8deaab723585dc00b04eff8fb728aca843823cf574035d33fcdb9cd4",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "tools/s3/isolated-world.py": "f629a5d364ea541c2ae59c71397b20a7500fb51f1962d134f004dbcacaad18ab",
+    "work/s3-t3-finalcases/private/bindings.json": "a908e30c6a83b4839df96803c02e60f036994d7bfc24117c35267afd29be837d",
+    "work/s3-t3-finalcases/manifest.json": "6f7088d8faab249c370cd85b221c4ee11697868bba5493980ad357f965dafe0c",
+    "tests/s3/ScenarioFixture/bin/Release/net10.0/ScenarioFixture.dll": "debaf6f2753f4bd1b9ef03e52be45219b17182ea551624b88badc27e7cf32507",
+    "tests/s3/ScenarioFixture/bin/Release/net10.0/Npgsql.dll": "e2bcafe1660fe4543fe9dfcabed972ec8d32259e5ea8009462ce1de23c7034c2",
+    "tests/s3/ScenarioFixture/bin/Release/net10.0/Newtonsoft.Json.dll": "7292d3eb508652d14726749dd27094f2d481aeccf2db6427b62f68a71460897e",
+    "work/s3-t3-stand/stands/t3-r1/evidence/dabe7187-5baa-4e15-91eb-123a16e4c056-inspect-final-cases-beforeprep-11.json": "9a82a6c269ed61983153c957e335cd887b2c389405202c1b5725840421238c9d",
+    "work/s3-t3-stand/stands/t3-r1/evidence/98d570ff-e1c6-487a-a80b-ad5de4b0c9a9-inspect-final-cases-beforeprep-3.json": "a2a0939d40e3773e7ed7a37d1d6219b3d65a9755391e34f1bb5aaa829a594789",
+    "work/s3-t3-stand/stands/t3-r1/evidence/6a08dc9a-a465-4fc7-b744-8f27e909b429-inspect-final-cases-beforeprep-1.json": "66d9b156d047b56ecaee0843fa556a63c073c2c80c17871d386d80955737633a",
+    "work/s3-t3-stand/stands/t3-r1/evidence/04141f7a-feb3-4bfe-bfcb-222429bfcadd-inspect-final-cases-beforeprep-12.json": "6f1ef8d2ef2c1a91317a8a8dcf2aef6b38400ec027aa81e0c04e1942ac272856",
+    "work/s3-t3-stand/stands/t3-r1/evidence/1f108037-e6e6-41f2-92bc-cc8a0e0d6784-inspect-final-cases-beforeprep-10.json": "955d352d087ee05022d367d9d21d4edbe298e689fe00ecf73f3c2b172c97840a",
+    "work/s3-t3-stand/stands/t3-r1/evidence/inspect-world-final-cases-beforeprep.json": "549ddc35c3fc750ce619c99de07227a50ff6cdf67ddc24cc2233750d30e7b119",
+    "work/s3-t3-stand/stands/t3-r1/evidence/9a0a3f0b-4baf-44df-b11b-f5a61914be69-inspect-final-cases-beforeprep-2.json": "9740e3d309ea4cee2b067130de7700d8a075a5e41d80495f48497a175bcc4a55"
+  },
+  "decoder_sha256": {
+    "ScenarioFixture.dll": "debaf6f2753f4bd1b9ef03e52be45219b17182ea551624b88badc27e7cf32507",
+    "Npgsql.dll": "e2bcafe1660fe4543fe9dfcabed972ec8d32259e5ea8009462ce1de23c7034c2",
+    "Newtonsoft.Json.dll": "7292d3eb508652d14726749dd27094f2d481aeccf2db6427b62f68a71460897e"
+  },
+  "lines": {
+    "CSharp": 140,
+    "Python": 124
+  },
+  "checks": {
+    "python_ast": "PASS",
+    "xml_parse": "PASS",
+    "safe_help": "PASS",
+    "no_execute_reject_before_env_connection": "PASS",
+    "csharp_source_inspection": "SELECT/store-read APIs only; root compiler/reviewer pending",
+    "compile_executed": false,
+    "sql_http_apps_services_executed": false,
+    "credentials_private_keys_read": false
+  },
+  "binary_pin": "root actual helper SHA required after cache build; actually loaded decoders compared",
+  "limits": {
+    "actors": [
+      1,
+      2,
+      3,
+      10,
+      11,
+      12
+    ],
+    "documents": 7,
+    "ledger_rows": 4096,
+    "history_rows": 1024,
+    "helper_seconds": 120,
+    "wrapper_seconds": 150
+  },
+  "after_implementation": "separate after-v2 source-link; no after PASS yet",
+  "native_preflight": "external root full956/GameAssembly13/source88/buildexit0 before first mutation; bootstrap SHA alone insufficient"
+}

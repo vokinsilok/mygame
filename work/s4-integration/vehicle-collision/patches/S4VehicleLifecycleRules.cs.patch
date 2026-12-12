@@ -1,0 +1,32 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs
+@@ -194,6 +194,29 @@
+             if(!Operational(state,vehicle,Model(settings,vehicle.ModelId)))vehicle.EngineOn=false;
+             state.Receipts.Add(new S4VehicleReceipt{OperationId=operation,VehicleId=vehicleId,Fingerprint=fingerprint,Message="Серверный урон транспорта сохранён"});Validate(state,settings);return displaced;
+         }
++        // Контакт уже захвачен сервером; текущая physics boundary сохранена caller в том же clone.
++        // Не проигрывать старую pose/time через ApplyDamage: другие контакты могли уже сдвинуть clock.
++        public static List<Guid> ApplyCollisionDamage(S4VehicleState state,Guid operation,Guid vehicleId,Guid bodyPartId,
++            float amount,string contactFingerprint,S4VehicleSettings settings)
++        {
++            Validate(state,settings);
++            if(operation==Guid.Empty||bodyPartId==Guid.Empty||!Finite(amount)||amount<=0||amount>100||
++                string.IsNullOrEmpty(contactFingerprint)||contactFingerprint.Length!=64)Fail("DAMAGE","Некорректный immutable контакт");
++            string fingerprint=Hash("S4_COLLISION_DAMAGE_1:"+contactFingerprint+":"+vehicleId.ToString("D")+":"+bodyPartId.ToString("D")+":"+amount.ToString("R",CultureInfo.InvariantCulture));
++            var previous=state.Receipts.SingleOrDefault(x=>x.OperationId==operation);
++            if(previous!=null){if(previous.ActorId!=Guid.Empty||previous.Fingerprint!=fingerprint)Fail("REPLAY","Иной контакт использует OperationId");return new List<Guid>();}
++            var vehicle=Vehicle(state,vehicleId);RequireWorld(vehicle);var body=Part(state,bodyPartId);
++            if(body.HolderId!=vehicleId||body.Location!=S4VehiclePartLocation.Installed||body.Kind!=S4VehiclePartKind.Body)Fail("DAMAGE","Корпус контакта уже заменён");
++            body.Health=Math.Max(0,body.Health-amount);var displaced=new List<Guid>();
++            if(body.Health<=0&&!vehicle.Wreck)
++            {
++                vehicle.Wreck=true;vehicle.EngineOn=false;vehicle.Lock=S4VehicleLock.Open;vehicle.LockRevision=checked(vehicle.LockRevision+1);vehicle.IssueReservationId=Guid.Empty;
++                foreach(var seat in vehicle.Seats){if(seat.CharacterId!=Guid.Empty)displaced.Add(seat.CharacterId);seat.CharacterId=seat.BodyId=Guid.Empty;}
++            }
++            CancelVehicleWork(state,vehicleId);if(!Operational(state,vehicle,Model(settings,vehicle.ModelId)))vehicle.EngineOn=false;
++            state.Receipts.Add(new S4VehicleReceipt{OperationId=operation,VehicleId=vehicleId,Fingerprint=fingerprint,Message="Столкновение транспорта сохранено"});
++            Validate(state,settings);return displaced;
++        }
+         static string PoseKey(S4VehiclePose pose)=>string.Join(",",new[]{pose.X,pose.Y,pose.Z,pose.Yaw,pose.Pitch,pose.Roll}.Select(x=>x.ToString("R",CultureInfo.InvariantCulture)));
+         static string Hash(string input){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(input))).Replace("-","").ToLowerInvariant();}
+     }

@@ -1,0 +1,11 @@
+{
+  "status": "FAILED_BEFORE_NATIVE_NO_ONCE_RESERVED",
+  "old_reader_sha256": "9fefa9fc9b608de0eb8c6c587a09a5f63f84e947b3a12c5935e8b022c8f769dc",
+  "matching_historical_runtime_files": [
+    "runtime-20261103-105735-4ae60853-2.json",
+    "runtime-20261103-105735-4ae60853-3.json"
+  ],
+  "old_failure": "len(matches)==1 after samecontrollerrestart reused containername/owner/image",
+  "addressed_fix": "NEW reader requires alive world/common PID + actual docker command name/image + exact stdoutFD1 world-log; original full container/source/build/default guards preserved",
+  "new_reader_sha256": "a50ba71f41ae1d5e471358f56d175bfe7f57f7ee4db67a6871e4bb61960c9e19"
+}

@@ -1,0 +1,168 @@
+{
+  "package": "S4 Vehicles source-only",
+  "created_utc": "2026-11-07T07:09:59.047932+00:00",
+  "write_scope": "work/s4-staged/Vehicles",
+  "status": "written_not_compiled_not_tested_not_game_verified",
+  "source_sha256": "8d11b22aa861794528ae132e0d2ec4268aed3f70b986fc13dfcc68060cd84a2a",
+  "pin_policy": "SHA input snapshots taken at packaging. Recheck strict runtime contracts before promotion; CURRENT/task are changing coordination context, not active-build promotion authorization.",
+  "inputs": [
+    {
+      "path": "CURRENT.md",
+      "purpose": "context_only",
+      "sha256": "f5911bc773dbc8171f9956b00ed161225f807455bdcc02f3bfa5f85430787dce",
+      "bytes": 12421
+    },
+    {
+      "path": "docs/tasks/S4.md",
+      "purpose": "context_only",
+      "sha256": "5e29bd7316aa591c70eb3375922347dd42b808535a19819a3819c6928bd8ac7a",
+      "bytes": 5124
+    },
+    {
+      "path": "agents/game/AGENTS.md",
+      "purpose": "instructions",
+      "sha256": "94ab49cc6db39b05c392503bdfec30af90842a32e37799b398f14f099bc177e4",
+      "bytes": 1809
+    },
+    {
+      "path": "docs/spec/12-vehicles.md",
+      "purpose": "VEH-001..004",
+      "sha256": "c30f3b50c3c5a2d7a6a9621370e6cdb080bff2d0931dccebfc64466152a64e93",
+      "bytes": 4334
+    },
+    {
+      "path": "docs/spec/18-balance.md",
+      "purpose": "BAL-010/034/035/068/069",
+      "sha256": "48f33877a79e685ffa68ef6575b88016a67eac59dfd00d5fff0db2213105aad9",
+      "bytes": 35926
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs",
+      "purpose": "ExpeditionState",
+      "sha256": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+      "bytes": 10261
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+      "purpose": "S1InventoryItem/catalog/weight",
+      "sha256": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+      "bytes": 11687
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "purpose": "ValidateLooseItems graph",
+      "sha256": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5",
+      "bytes": 6357
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "purpose": "Tree/ReceiveTree/RemoveTree",
+      "sha256": "c89f800ec65b0046b924f5af41578640d71634daabcb84855d5cfff07bdda860",
+      "bytes": 13955
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs",
+      "purpose": "RepairXp/skill/reward",
+      "sha256": "15af2f02e23af4970d434c008e28cb5e1093ea85175fba72fbc377872a62a439",
+      "bytes": 9168
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs",
+      "purpose": "S3StorageItem",
+      "sha256": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+      "bytes": 57835
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs",
+      "purpose": "rank/treasury/group XP",
+      "sha256": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a",
+      "bytes": 45089
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "purpose": "realm clone + single durable commit",
+      "sha256": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+      "bytes": 24306
+    }
+  ],
+  "outputs": [
+    {
+      "path": "HANDOFF.md",
+      "sha256": "ba85ce1c2093f327674bd87fe2ea3245f77b7c3a31b85ee46937db7280f1c1d0",
+      "bytes": 18373
+    },
+    {
+      "path": "STATIC_STRUCTURE.json",
+      "sha256": "cd10c7db35be6af99e72e6ab303b9fa5abd84f1e67047a90e86480479afa04d3",
+      "bytes": 1174
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs",
+      "sha256": "b09adf1623059052b0f4210871425ab21b89611063675fe8224fd8a342c79d11",
+      "bytes": 22246
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs.meta",
+      "sha256": "254ca86e95dd369e1538fdc3f3ef47fe77999c2546f630faf723dc08fdcdd22a",
+      "bytes": 60
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleRules.cs",
+      "sha256": "928f1891bc0be9e5a9565cb97151d99eb57224e2583ecb4b99f39ead5673b265",
+      "bytes": 26965
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleRules.cs.meta",
+      "sha256": "933912357fd70b424116351d1651f21baf9077e6a78849c31f2df8d3a47e7fea",
+      "bytes": 60
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs",
+      "sha256": "aca45b28d868e36d36979e88d6c63db175d9c44d6d27d3043423e181ee51304b",
+      "bytes": 17346
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs.meta",
+      "sha256": "206a593c1d0301fffdf1ddc16a2a7ad70a41287480ceb1bef32264ffc629ec48",
+      "bytes": 60
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs",
+      "sha256": "dcfadd5f80743639db75b320b939c752f29a2a384a2457e300fd24f337a485c4",
+      "bytes": 19998
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs.meta",
+      "sha256": "e0b514af75df1e1a326e8161b851f96fda023aa25c9cc1b0ac225c3b5acae635",
+      "bytes": 60
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4Vehicles.cs",
+      "sha256": "a42140bb540879787183c48bcbe13fa4aabab14b4b998179b0ce7724d9ae0a16",
+      "bytes": 12116
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4Vehicles.cs.meta",
+      "sha256": "901a631b958f2cdeaa753216405ae58a176defc199b6f0d919cb3a5593ac708c",
+      "bytes": 60
+    }
+  ],
+  "checks": {
+    "lexical_structure_only": true,
+    "compile": "not_run",
+    "tests": "not_run",
+    "unity_import": "not_run",
+    "gameplay": "not_run",
+    "independent_review": "not_run"
+  },
+  "active_sources_promoted": false,
+  "persistent_worlds_modified": false,
+  "pending": [
+    "Unity physics/seat/first-person/interest integration",
+    "shared realm/version/receipt/persistence integration",
+    "authored content and physical garage/workshop/reservation geometry",
+    "all carry/death/loot/expiry custody hooks",
+    "T4 independent review/builds/gameplay/load evidence"
+  ],
+  "orientation": "meters; finite normalized Unity Euler Yaw [0,360), Pitch/Roll [-180,180); trusted physics only"
+}

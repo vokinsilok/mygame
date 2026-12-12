@@ -1,0 +1,57 @@
+{
+  "purpose": "devgame-s3-rescue49-v5-source-blocked-checkpoint",
+  "recorded_utc": "2026-11-01T16:05:18.142914+00:00",
+  "status": "SOURCE_BLOCKED_DO_NOT_EXECUTE",
+  "runtime_verdict_claimed": false,
+  "v5_executed": false,
+  "frozen_artifacts": {
+    "rescue49-v5.py": "8a6fc8085732483c7acfea04452c2ea5092b06038503ce1f43cfbf7f007348fd",
+    "manifest-v5.json": "2c474eb3bd31495a8397b63e2fec0e9679f179b3b9b9e409a059e08fdbd23bc9",
+    "README-v5.md": "28168bbe1316d0cfe62611ef9d8621d201dbea412b780f131a49f71931ea7ba8"
+  },
+  "blocker": {
+    "reported_by": "same T3 reviewer; root acknowledged",
+    "code": "CONTROL_OVERLAPPED",
+    "cause": "Cancelling Python Actor.command task does not complete Unity command. Strict weapon-action remains complete=false until missing optional weapon trace; higher-sequence snapshot is rejected by unchanged Poll overlap guard.",
+    "source_references": [
+      "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs:182",
+      "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs:300",
+      "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs:333"
+    ],
+    "do_not_work_around_overlap_guard": true
+  },
+  "preserved_actual_prefix": {
+    "last_actual_case": "v4 real purchase+first shot; macro FAILED helper trace wait",
+    "doctor48_checkpoint_sha256": "af6f8afe03debfdbc6f8c338a4e7dbddc3f970a658f59c5ee2141af32cee7fc5",
+    "doctor48_typed_link_sha256": "a00e802349f5f2f404c9a1b344a3dc7de1c254c7dbba243ef92945f4881e371c",
+    "doctor48_money": 9985,
+    "doctor48_uid_count": 19,
+    "owned_sedative_quantity": 3,
+    "prior_actual_shots": 1,
+    "mutant_checkpoint_sha256": "d75180158682a9236e5ae0802e47756624d0778e6482435589adc2605244ffdf",
+    "mutant_health": 36.68674850463867,
+    "patient49_checkpoint_sha256": "4f27f308601b4d4721e1f3de0c944567ad14b3897ba4807ac4843a0cfc352d7b",
+    "patient49_booted_in_rescue": false,
+    "no_shopping_or_firstshot_replay": true
+  },
+  "next_dependencies": {
+    "hook_writer": "root/comms",
+    "requested_hook": "Existing kind fire: optional normalized aim, explicit owner_nv_commit mode; own fresh operation/result1/shots+1 finishes fire_commit_observed, no raw trace claim. Strict weapon-action and CONTROL_OVERLAPPED guards retained.",
+    "requires_same_review": true,
+    "requires_new_canonical_build": "Mac27 after reviewed minimal R4 presentation and QA hook",
+    "helper_sha256": null,
+    "source_manifest_sha256": null,
+    "client_executable_sha256": null,
+    "full_build_manifest_sha256": null,
+    "explicit_runtime_binding_required": true,
+    "runtime_reference_only": "root23227/f136 was live when instruction received; no live probe here",
+    "v6_written": false,
+    "v6_instruction": "Wait actual hook/source/build pins; then only addressed fire-function/binding rework, no Python cancellation, no reset/reshop/timeout increase"
+  },
+  "permissions_observed": {
+    "only_this_new_record_written": true,
+    "frozen_v5_modified": false,
+    "native_HTTP_SQL_services_compile_executed": false,
+    "goal_or_automation_created": false
+  }
+}

@@ -1,0 +1,129 @@
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
+@@ -13,6 +13,8 @@
+         public float ServerRunSpeed { get; set; } = WalkSpeed;
+         public float ServerSprintSpeed { get; set; } = SprintSpeed;
+         public bool ServerMovementAllowed { get; set; } = true;
++        // Scoped server snapshot cut: сохраняет gravity/input/motion state без нового шага.
++        public bool ServerCaptureSuspended { get; set; }
+         public bool ServerIsMoving { get; private set; }
+         public float ServerHorizontalSpeed { get; private set; }
+         public float WeaponInstability { get; set; } = 1;
+@@ -20,7 +22,7 @@
+         public void ApplyWeaponKick(float amount)
+         {
+ #if !UNITY_SERVER
+-            if(IsOwner&&float.IsFinite(amount))pitch=Mathf.Clamp(pitch-Mathf.Clamp(amount,0,8),-85,85);
++            if(IsOwner&&float.IsFinite(amount)){if(VehicleSeated.Value)ApplyVehicleSeatKick(amount);else pitch=Mathf.Clamp(pitch-Mathf.Clamp(amount,0,8),-85,85);}
+ #endif
+         }
+         public bool ServerIsSprinting { get; private set; }
+@@ -28,10 +30,10 @@
+         public const float InteractionDistance = 2.5f;
+         public readonly NetworkVariable<Vector3> Position = new NetworkVariable<Vector3>();
+         public readonly NetworkVariable<float> Yaw = new NetworkVariable<float>();
+-        public readonly NetworkVariable<float> Health = new NetworkVariable<float>(100);
+-        public readonly NetworkVariable<bool> InDanger = new NetworkVariable<bool>();
++        public readonly NetworkVariable<float> Health = new NetworkVariable<float>(100, NetworkVariableReadPermission.Owner);
++        public readonly NetworkVariable<bool> InDanger = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Owner);
+         public readonly NetworkVariable<bool> Ready = new NetworkVariable<bool>();
+-        public readonly NetworkVariable<FixedString128Bytes> Status = new NetworkVariable<FixedString128Bytes>();
++        public readonly NetworkVariable<FixedString128Bytes> Status = new NetworkVariable<FixedString128Bytes>(default, NetworkVariableReadPermission.Owner);
+         public readonly NetworkVariable<uint> LastAcceptedInputSequence = new NetworkVariable<uint>(0, NetworkVariableReadPermission.Owner);
+         public readonly NetworkVariable<uint> RejectedInputCount = new NetworkVariable<uint>(0, NetworkVariableReadPermission.Owner);
+         public NetworkList<InventoryEntry> Inventory;
+@@ -122,10 +124,12 @@
+                 Cursor.visible = false;
+             }
+ #endif
++            VehicleSeatNetworkSpawn();
+         }
+ 
+         public override void OnNetworkDespawn()
+         {
++            VehicleSeatNetworkDespawn();
+             controller.enabled = false;
+             vitals?.Suspend();
+             vitals=null;
+@@ -149,6 +153,7 @@
+         public void SetServerState(Vector3 position, float health)
+         {
+             if (!IsServer) throw new InvalidOperationException("PROTO_SERVER_REQUIRED");
++            ClearVehicleSeatForRestore();
+             controller.enabled = false;
+             ResetLocomotion();
+             transform.position = position;
+@@ -177,7 +182,7 @@
+         [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable, InvokePermission = RpcInvokePermission.Owner)]
+         private void MoveRpc(uint sequence, float x, float z, float yaw, bool sprint, RpcParams rpc = default)
+         {
+-            if (!IsServer || rpc.Receive.SenderClientId != OwnerClientId || !HasServerAuthority()) return;
++            if (!IsServer || rpc.Receive.SenderClientId != OwnerClientId || !HasServerAuthority() || VehicleSeated.Value || vehicleExitPending || Time.realtimeSinceStartupAsDouble < vehicleWalkingAllowedAfter) return;
+             if (inputGate.TryAccept(new MovementIntent(sequence, x, z, yaw, sprint), Time.realtimeSinceStartupAsDouble))
+                 LastAcceptedInputSequence.Value = sequence;
+             else RejectedInputCount.Value++;
+@@ -205,6 +210,7 @@
+         private bool HasLeaseAuthority()
+         {
+             if (IsServer && Authority != null && Authority.IsActive(Time.realtimeSinceStartupAsDouble)) return true;
++            InvalidateServerVehicleSeat("lease");
+             Ready.Value = false;
+             controller.enabled = false;
+             return false;
+@@ -213,15 +219,17 @@
+         public void DetachServerBody()
+         {
+             if (!IsServer) throw new InvalidOperationException("PROTO_SERVER_REQUIRED");
++            InvalidateServerVehicleSeat("disconnect");
+             // Lease больше не даёт управление, но живое оставленное тело остаётся целью мировой физики.
+             restorePending=false;Ready.Value=false;locomotionVelocity=Vector3.zero;verticalSpeed=0;
+             serverLadder=null;vaulting=false;ServerIsMoving=false;ServerIsSprinting=false;
+-            controller.enabled=Health.Value>0;
++            controller.enabled=Health.Value>0&&!vehicleExitPending;
+         }
+ 
+         public void StopServerSimulation()
+         {
+             if (!IsServer) throw new InvalidOperationException("PROTO_SERVER_REQUIRED");
++            InvalidateServerVehicleSeat("simulation-stop");
+             restorePending = false;
+             Ready.Value = false;
+             controller.enabled = false;
+@@ -269,17 +277,19 @@
+ 
+         private void FixedUpdate()
+         {
+-            if (!IsSpawned || !IsServer) return;
++            if (!IsSpawned || !IsServer || ServerCaptureSuspended) return;
+             ServerHorizontalSpeed = 0;
+             if ((!Ready.Value && !restorePending) || !HasLeaseAuthority() || Streaming == null)
+             { vitals?.Suspend();return; }
+             if (Health.Value <= 0)
+             {
++                InvalidateServerVehicleSeat("death");
+                 // Сохранённое мёртвое тело доступно для respawn RPC, но не оставляет невидимую стоячую капсулу.
+                 controller.enabled = false; ServerIsMoving = false; ServerIsSprinting = false;
+                 if (restorePending) CompleteRestore();
+                 return;
+             }
++            if (AdvanceVehicleSeat(Time.fixedDeltaTime)) return;
+             float delta = Time.fixedDeltaTime;
+             Vector3 horizontal = Vector3.zero;
+             bool sprintRequested=false;
+@@ -368,7 +378,7 @@
+         private void Update()
+         {
+             if (!IsSpawned) return;
+-            if (!IsServer)
++            if (!IsServer && !VehicleSeated.Value)
+             {
+                 transform.position = Vector3.Lerp(transform.position, Position.Value, 1 - Mathf.Exp(-18 * Time.deltaTime));
+                 transform.rotation = Quaternion.Euler(0, Yaw.Value, 0);
+@@ -378,6 +388,7 @@
+             double now = Time.realtimeSinceStartupAsDouble;
+             if ((diagnosticInput || diagnosticRaw) && now >= diagnosticExpires) ClearDiagnosticInput();
+             CaptureNativeDiagnostics(now);
++            if (VehicleSeated.Value) { UpdateVehicleSeatLook(); return; }
+             if (diagnosticRaw) { NativeDiagnostics.source = "raw-diagnostic"; return; }
+             if (!presentationBlocked && presentationChangedFrame != Time.frameCount && Application.isFocused && Input.GetKeyDown(KeyCode.Escape))
+             {

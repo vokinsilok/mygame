@@ -1,0 +1,66 @@
+{
+  "schema": "devgame-isolated-source-packet-v1",
+  "packet": "S4-resource-placement-fix39",
+  "status": "RELEASE_SOURCE_ONLY_NOT_COMPILED_OR_PRODUCED",
+  "targetCount": 3,
+  "sourceSetSha256": "186fad2ede9bdacd8bd97850afe8028002a85071d316c1e982a8e53650309be8",
+  "sourceSetDefinition": "SHA256(sorted target + TAB + afterSha256 + LF UTF-8)",
+  "inputs": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/manifest-navigation-prepared.json",
+      "sha256": "70bf8a68f5b73e4e2ecf4774c9aac2e8189ceade4f654c04aa17a9064c50ad3c"
+    },
+    {
+      "path": "work/s4-integration/resource-support38-survey.json",
+      "sha256": "e8b635f51e5142ff5899ee0163c26f988afe5a419511a2a6e35ad9431fdfd8a9"
+    }
+  ],
+  "targets": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/WorldResources/Editor/S4AttachWorldResources.cs",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S4/WorldResources/Editor/S4AttachWorldResources.cs",
+      "beforeSha256": "d81e677b63c8b8494f74b6c70d0365d8b377f40d1eef7aaf817b4f9007233cb9",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S4/WorldResources/Editor/S4AttachWorldResources.cs",
+      "afterSha256": "659a55f865afdd74b16fc7df04d85b8702fcb1f754f18391e00aa60eb6a24fd3",
+      "patch": "patches/S4AttachWorldResources.cs.patch",
+      "patchSha256": "ac36f0f426b8a7a036eb98679db51e376ef5bfc9d31a3732da6cb4fd9adedfaa",
+      "metaTarget": "apps/unity/DevGame/Assets/DevGame/S4/WorldResources/Editor/S4AttachWorldResources.cs.meta",
+      "metaBeforeSha256": "df0e3dc7759c07284e6dfceccf154103a0ac9a2a830092a2c6aaa5eb2df8cf22",
+      "metaAfterSha256": "df0e3dc7759c07284e6dfceccf154103a0ac9a2a830092a2c6aaa5eb2df8cf22",
+      "metaAction": "preserve-exact-no-write"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldResourceMarker.cs",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldResourceMarker.cs",
+      "beforeSha256": "92162472de5d28bf5c4359462137be47b68c6a50d6db1f789b00e91355202a77",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldResourceMarker.cs",
+      "afterSha256": "a85f3dc2aeb753bfcba649bf47941964c9d8b203cf9b4666d1827b1f7728d1e4",
+      "patch": "patches/S4WorldResourceMarker.cs.patch",
+      "patchSha256": "74309c0ba3cb174052a4368dbfcf4af54333d733a976f80a00f2c4ed241455ec",
+      "metaTarget": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldResourceMarker.cs.meta",
+      "metaBeforeSha256": "cc99dee321ed3935484f6e98d17149b097025d73deeee656e600f122fb78b07d",
+      "metaAfterSha256": "cc99dee321ed3935484f6e98d17149b097025d73deeee656e600f122fb78b07d",
+      "metaAction": "preserve-exact-no-write"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldResourcesServer.cs",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldResourcesServer.cs",
+      "beforeSha256": "ceeb29b06cb7e5cae922614cae7b58cb0d8ebe3b8fb46160cbda225c669f2228",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldResourcesServer.cs",
+      "afterSha256": "bfc9ec4cbcee909118e79f6a8e9b829c946b3b6acf37d2ec3cd6f9fcea7897c9",
+      "patch": "patches/S4WorldResourcesServer.cs.patch",
+      "patchSha256": "a421196b68a45aec5d147af51ec5d092dc1d14416a257daadc18e14466eca5b3",
+      "metaTarget": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldResourcesServer.cs.meta",
+      "metaBeforeSha256": "1f74a6fd1d321532a680d9bfc53dd32119ffaaebe0bf769c5e57dd2c4a7f2304",
+      "metaAfterSha256": "1f74a6fd1d321532a680d9bfc53dd32119ffaaebe0bf769c5e57dd2c4a7f2304",
+      "metaAction": "preserve-exact-no-write"
+    }
+  ],
+  "preservedInSource": [
+    "S4AttachWorldResources.SurveySupport byte-exact",
+    "S4WorldResourcesServer outside NearS4Resource byte-exact",
+    "all 3 meta byte-exact"
+  ],
+  "execution": "No active writes; no Editor/Unity/build/tests/services/DB; Root owns guarded integration and T4",
+  "handoffSha256": "76700f67b44d20fd3c6bfaf1b561ebead2434da0d5e58529b3a4c4a7a0b5dccf"
+}

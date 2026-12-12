@@ -1,0 +1,65 @@
+{
+  "purpose": "devgame-s3-owned-launch-physics-readonly-diagnostic-source-v1",
+  "state": "SOURCE_READY_NOT_APPLIED_NOT_COMPILED_NOT_EXECUTABLE",
+  "execution_ready": false,
+  "new_intent_authorized": false,
+  "current_accepted_shot_cap_consumed": true,
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs",
+  "before_sha256": "cc7bef2fac7743a70fa3c8c8a749a72b893af2c9f929689deb3983a2a3cdf802",
+  "after_sha256": "d2ea1288110eda081f70c59a5a09c47743f960c26a384f2ca98d222df41d39f6",
+  "combined_patch_sha256": "caae5aa045add24875547deb4564042c8dd28192c96b59960ac2577f5b7cbbec",
+  "README_sha256": "ded0b75e797cab545396bbd0c811531aaa454604e49900805d357e0de2085731",
+  "only_target_file_changed": true,
+  "canonical459_unchanged": true,
+  "QAfile_outside_canonical459": true,
+  "source_manifest_sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14",
+  "Mac33_unchanged": true,
+  "added_lines": 61,
+  "checks": {
+    "reverse_remove_two_UNITY_SERVER_blocks_byte_exact": true,
+    "client_preprocessed_code_unchanged": true,
+    "no_new_using_or_assembly_reference": true,
+    "default_new_flag_absent_no_query_or_emit": true,
+    "existing_fault_path_unchanged": true,
+    "fault_flag1_disables_diagnostic": true,
+    "readonly_reflection_no_SetValue_or_Invoke": true,
+    "no_SyncTransforms_Move_SetActive_store_save_RPC_health_AI": true,
+    "one_ray_actual_round_velocity_max_metres": 5,
+    "round_bound": 64,
+    "session_bound": 50,
+    "diagnostic_rows_max": 1,
+    "JSON_with_prefix_bytes_max": 16384,
+    "field_strings_chars_max": 128,
+    "exceptions_cannot_block_normal_Launch": true,
+    "runtime_or_compiler_validation": false
+  },
+  "fixed_scope": {
+    "run_name": "t3-visual-corpse-s3b-r1",
+    "role_ordinals": [
+      2,
+      3
+    ],
+    "own_character_hash_guard_prefix": "s3-qa-physics-v1:<run32>:<character-D>",
+    "public_trace_ids_hashed": true,
+    "diagnostic_flag": "DEVGAME_S3_QA_PHYSICS_DIAGNOSTIC",
+    "fault_flag_must_be_absent_or_0": "DEVGAME_S3_QA_WEAPON_FAULT",
+    "expected_profile": "s3.0.0-dev",
+    "protocol": 204
+  },
+  "pending": {
+    "post_miss_typed_baseline": null,
+    "future_exact_operation": null,
+    "future_reviewed_intent_plan": null,
+    "temporary_owned_Linux_build_manifest": null,
+    "actual_trace": null
+  },
+  "input_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs": "cc7bef2fac7743a70fa3c8c8a749a72b893af2c9f929689deb3983a2a3cdf802",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "45d9ebec809c1d8d9e8d8cdc3c6765c4d22c5e8903e488e3f68bd2c9e3ab5169",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs": "4c5691732377a5bf10143f3d304328096e7d5f0c71e1aae934444ecfc22a752d",
+    "work/s3-t3-corpse-visual-staged/runner/current-rejected-fire-saved-link.json": "67e93b6c5a76374278cbcae923e03538e0709c6a942259d0e26eed0ece8e4009",
+    "work/s3-t3-corpse-visual-staged/runner/runs/corpse-two-cd37c7c1d6ad43ad8ac15749967bec32/summary.json": "cd00b5924d739a4dbf1a7ff5e2b8e12c435b04ab5851fd6ab82e9148ba49fe19",
+    "work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14"
+  }
+}

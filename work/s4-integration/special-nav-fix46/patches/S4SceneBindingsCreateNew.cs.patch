@@ -1,0 +1,56 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs
+@@ -19,7 +19,7 @@
+ {
+     public static partial class S4SceneBindingsCreateNew
+     {
+-        const string RuntimeManifest=Root+"/manifest-runtime.json";
++        const string RuntimeManifest=Root+"/Repairs/special-nav-046/manifest-runtime.json";
+         static Dictionary<string,S4WorldSourcePin> evidencePins;
+         static readonly string[] DenPlaces={"farm","sawmill","quarry","rail-crossing","pump","warehouses","substation","water-tower","checkpoint","relay","laboratory","camp","chapel","factory","village","ravine"};
+         [MenuItem("DevGame/S4/Scene/3 CreateNew derivative scene bindings")]
+@@ -31,7 +31,7 @@
+             var manifest=Read(RuntimeManifest);Require(File.Exists(Full(Root+"/manifest-decorated.json")),"S4_SCENE_DECORATION_REQUIRED");
+             Require(!string.IsNullOrEmpty(manifest.EvidenceManifest)&&!string.IsNullOrEmpty(manifest.EvidenceManifestSha256),"S4_SCENE_RUNTIME_EVIDENCE_REFERENCE");Pin(Full(manifest.EvidenceManifest),manifest.EvidenceManifestSha256);
+             var evidence=Read(manifest.EvidenceManifest);evidencePins=evidence.SourcePins.ToDictionary(p=>p.Path,StringComparer.Ordinal);
+-            Require(evidence.NavigationSourceCatalog==SpecialServices+"/navigation-source-catalog.json","S4_SCENE_NAVIGATION_DECORATION_INPUT");Pin(Full(evidence.NavigationSourceCatalog),evidence.NavigationSourceCatalogSha256);
++            Require(evidence.NavigationSourceCatalog==Root+"/Repairs/special-nav-046/navigation-source-catalog.json","S4_SCENE_NAVIGATION_DECORATION_INPUT");Pin(Full(evidence.NavigationSourceCatalog),evidence.NavigationSourceCatalogSha256);
+             var roles=S4ActorVehicleCreateNew.ReadPopulationBindings();var vehicles=S4ActorVehicleCreateNew.ReadVehicleBindings();Require(roles.Length==16&&vehicles.Length==9,"S4_SCENE_BINDER_MATRIX25");
+             Require(manifest.BuildScenes.Contains(SceneTarget),"S4_SCENE_MANIFEST_BUILD_SCENE");
+             var scratch=Begin(SceneOutput);Scene derivative=default;var receipt=new JObject{{"schema","devgame-s4-scene-bindings-v1"},{"world",S4SceneAuthoringShared.World},{"manifest",RuntimeManifest},{"manifestSha256",manifestSha},{"sourceSceneSha256",SourceSha},{"stubSha256",StubSha},{"binderOutput",S4ActorVehicleCreateNew.Output}};
+@@ -113,13 +113,32 @@
+         sealed class NavigationLease:IDisposable
+         {
+             readonly List<NavMeshDataInstance> handles=new List<NavMeshDataInstance>();
++            readonly List<NavMeshData> dataReferences=new List<NavMeshData>();
+             internal NavigationLease(S4OriginalWorldManifest m,Vector3 position)
+             {
+-                try{GuardNoOtherNavigation();var tile=Tile(m,position);foreach(var t in m.Surface.Tiles.Where(t=>Mathf.Abs(t.X-tile.X)<=1&&Mathf.Abs(t.Z-tile.Z)<=1))
+-                {string path=Root+"/NavigationData/"+t.Id+".asset";PinProduced(path);var data=AssetDatabase.LoadAssetAtPath<NavMeshData>(path);Require(data!=null,"S4_SCENE_NAV_DATA:"+path);var handle=NavMesh.AddNavMeshData(data,Vector3.zero,Quaternion.identity);Require(handle.valid,"S4_SCENE_NAV_HANDLE");handles.Add(handle);}}
++                try
++                {
++                    GuardNoOtherNavigation();var tile=Tile(m,position);
++                    foreach(var t in m.Surface.Tiles.Where(t=>Mathf.Abs(t.X-tile.X)<=1&&Mathf.Abs(t.Z-tile.Z)<=1))
++                    {
++                        PinProduced(t.CollisionScene);var scene=SceneManager.GetSceneByPath(t.CollisionScene);bool opened=!scene.isLoaded;var active=SceneManager.GetActiveScene();
++                        if(opened)scene=EditorSceneManager.OpenScene(t.CollisionScene,OpenSceneMode.Additive);
++                        try
++                        {
++                            Require(!scene.isDirty,"S4_SCENE_DIRTY_NAVIGATION_SOURCE:"+t.Id);var markers=Components<S4SurfaceTileContent>(scene).ToArray();
++                            Require(markers.Length==1&&markers[0].TileId==t.Id&&markers[0].Role==S4SurfaceTileRole.Collision,"S4_SCENE_NAVIGATION_MARKER:"+t.Id);
++                            var marker=markers[0];var data=marker.Navigation;string path=data==null?null:AssetDatabase.GetAssetPath(data);
++                            Require(!string.IsNullOrEmpty(path)&&evidencePins.TryGetValue(path,out var pin)&&pin.Role=="generated-navigation-data","S4_SCENE_SERIALIZED_NAVIGATION_PIN:"+t.Id);
++                            PinProduced(path);Require(evidencePins.TryGetValue(path+".meta",out var meta)&&meta.Role=="generated-navigation-data-meta","S4_SCENE_NAVIGATION_META_PIN:"+t.Id);PinProduced(path+".meta");
++                            Require(marker.NavigationPosition==Vector3.zero&&Quaternion.Angle(marker.NavigationRotation,Quaternion.identity)<=.001f,"S4_SCENE_NAVIGATION_WORLD_SPACE:"+t.Id);
++                            dataReferences.Add(data);var handle=NavMesh.AddNavMeshData(data,marker.NavigationPosition,marker.NavigationRotation);Require(handle.valid,"S4_SCENE_NAV_HANDLE");handles.Add(handle);
++                        }
++                        finally{if(opened&&scene.isLoaded)EditorSceneManager.CloseScene(scene,true);if(active.IsValid()&&active.isLoaded)SceneManager.SetActiveScene(active);}
++                    }
++                }
+                 catch{Dispose();throw;}
+             }
+-            public void Dispose(){foreach(var h in handles)if(h.valid)h.Remove();handles.Clear();}
++            public void Dispose(){foreach(var h in handles)if(h.valid)h.Remove();handles.Clear();dataReferences.Clear();}
+         }
+         static S4PopulationDenBinding[] CreateDens(Transform game,S4OriginalWorldManifest m,S4PopulationRoleBinding[] roles,JObject receipt)
+         {

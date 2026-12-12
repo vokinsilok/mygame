@@ -1,0 +1,140 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "t4-online-observer73-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25,
+      "expect": {
+        "response.server": "627b1fae-7420-4177-9128-3ad5e7bab657"
+      }
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 20
+    },
+    {
+      "id": "observe1",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe2",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe3",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe4",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe5",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe6",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe7",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe8",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe9",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe10",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe11",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe12",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe13",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe14",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe15",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe16",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe17",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "observe18",
+      "kind": "wait",
+      "seconds": 24,
+      "timeout": 27
+    },
+    {
+      "id": "after",
+      "kind": "snapshot",
+      "timeout": 20
+    }
+  ]
+}

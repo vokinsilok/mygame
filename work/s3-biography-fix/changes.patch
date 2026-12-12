@@ -1,0 +1,151 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs
+@@ -24,6 +24,25 @@
+         string callsign = "", biography = "";
+         int appearance, skin, hair;
+         bool profileLoaded, profileConfirm, giveUpConfirm;
++        S1Player profileOwner;
++        S3Hud profileSource;
++        string profilePublicId="",profileScope="";
++        void ResetProfileEditor(){profileLoaded=false;profileConfirm=false;callsign=biography="";appearance=skin=hair=0;}
++        void TrackProfileOwner(S1Player player)
++        {
++            var source=Game!=null?Game.GetComponent<S3Hud>():null;
++            string publicId=player?.PublicId.Value.ToString()??"",scope=source!=null?source.OwnerProfileScope(player):"";
++            if(ReferenceEquals(player,profileOwner)&&ReferenceEquals(source,profileSource)&&publicId==profilePublicId&&scope==profileScope)return;
++            ResetProfileEditor();profileOwner=player;profileSource=source;profilePublicId=publicId;profileScope=scope;
++        }
++        void HydrateProfile(S1Player player)
++        {
++            TrackProfileOwner(player);if(profileLoaded||profileSource==null||profileScope.Length==0)return;
++            var profile=profileSource.ReadOwnerProfile(player,profileScope);if(profile==null)return;
++            callsign=(string)profile["callsign"];biography=(string)profile["biography"];
++            appearance=(int)profile["appearance"];skin=(int)profile["skin"];hair=(int)profile["hair"];
++            profileConfirm=false;profileLoaded=true;
++        }
+         S1Player confirmationPlayer;int confirmationLife=int.MinValue;
+         void TrackConfirmationEpisode(S1Player player){int life=player==null?int.MinValue:player.Life.Value;if(confirmationPlayer!=player||confirmationLife!=life){giveUpConfirm=false;confirmationPlayer=player;confirmationLife=life;}}
+         void ResetMenu(){giveUpConfirm=false;navigation.Reset();}
+@@ -42,7 +61,7 @@
+         void Update()
+         {
+ #if !UNITY_SERVER
+-            var player=Game?.LocalPlayer;TrackConfirmationEpisode(player);if(player==null)return;
++            var player=Game?.LocalPlayer;TrackProfileOwner(player);TrackConfirmationEpisode(player);if(player==null)return;
+             if(player.ArrivalSelectionAllowed.Value&&Game.GetComponent<S3Hud>()?.ReadSection("spawns")==null&&Application.isFocused){if(Input.GetKeyDown(KeyCode.Return))player.Request(S2Action.ChooseArrival,target:0);if(Input.GetKeyDown(KeyCode.Alpha1))player.Request(S2Action.ChooseArrival,target:1);if(Input.GetKeyDown(KeyCode.Alpha2))player.Request(S2Action.ChooseArrival,target:2);}
+             if(Game.Presentation?.IsActive!=true&&Application.isFocused&&!KeyCapture&&Input.GetKeyDown(S2Controls.Current.Inventory)&&(!Open||!S2HudNavigation.EditingText)){Open=!Open;ResetMenu();player.Avatar.SetPresentationBlocked(Open||Game.S3Blocking);}
+             player.Avatar.SetPresentationBlocked(Open||player.ArrivalSelectionAllowed.Value||Game.S3Blocking||(Game.Presentation?.BlocksInput??false));
+@@ -56,7 +75,7 @@
+         }
+         void OnGUI()
+         {
+-            var p=Game?.LocalPlayer;TrackConfirmationEpisode(p);if(p==null)return;
++            var p=Game?.LocalPlayer;TrackProfileOwner(p);TrackConfirmationEpisode(p);if(p==null)return;
+             GUI.skin.label.fontSize=S2Controls.Current.FontSize;GUI.skin.button.fontSize=S2Controls.Current.FontSize;
+             if(Game.Presentation?.IsActive!=true)GUI.Label(new Rect(520,20,700,32),"Сытость "+p.Hunger.Value.ToString("F0")+" · Вода "+p.Thirst.Value.ToString("F0")+" · Выносливость "+p.Stamina.Value.ToString("F0")+"/"+p.StaminaMaximum.Value.ToString("F0")+" · Кровь "+p.Blood.Value.ToString("F0")+" мл");
+             if(p.ActionEnds.Value>Game.Network.ServerTime.Time)GUI.Label(new Rect(520,52,600,30),"Действие: осталось "+(p.ActionEnds.Value-Game.Network.ServerTime.Time).ToString("F1")+" с · бег, травма или смена действия прерывают");
+@@ -169,9 +188,11 @@
+                 Game.GetComponent<S3SpawnPanel>()?.DrawPurchases();
+             }else if(tab==6){S2SettingsPanel.Draw(p,Game);
+             }else{
+-                if(!profileLoaded){callsign=p.Callsign.Value.ToString();appearance=p.Appearance.Value;skin=p.SkinTone.Value;hair=p.Hair.Value;profileLoaded=true;}
++                HydrateProfile(p);
+                 GUILayout.BeginHorizontal();GUILayout.BeginVertical(GUILayout.Width(width*.55f));
+                 GUILayout.Label("Публичный ID: "+p.PublicId.Value.ToString());
++                if(!profileLoaded)GUILayout.Label("Полные данные профиля пока недоступны. Сохранение станет доступно после их загрузки.");
++                bool profileEnabled=GUI.enabled;GUI.enabled=profileEnabled&&profileLoaded;
+                 GUILayout.Label("Позывной");GUI.SetNextControlName("S2TextCallsign");callsign=GUILayout.TextField(callsign,24);if(S2HudNavigation.Button("Редактировать позывной"))GUI.FocusControl("S2TextCallsign");
+                 GUILayout.Label("Биография");GUI.SetNextControlName("S2TextBiography");biography=GUILayout.TextArea(biography,256);if(S2HudNavigation.Button("Редактировать биографию"))GUI.FocusControl("S2TextBiography");
+                 GUILayout.Label("Вариант лица: "+appearance);appearance=S2HudNavigation.IntSlider(appearance,0,7,"Лицо");
+@@ -179,12 +200,12 @@
+                 GUILayout.Label("Вариант волос: "+hair);hair=S2HudNavigation.IntSlider(hair,0,15,"Причёска");
+                 GUILayout.Label("Первое оформление бесплатно. Последующие изменения: позывной500 ₽, внешность1000 ₽, раз в7дней у оператора. ID и прогресс сохраняются.");
+                 profileConfirm=S2HudNavigation.Toggle(profileConfirm,"Подтверждаю выбранные изменения и указанную игровую плату");
+-                bool profileEnabled=GUI.enabled;GUI.enabled=profileEnabled&&profileConfirm;
+-                if(S2HudNavigation.Button("Сохранить профиль у оператора")) {p.RequestProfile(callsign,biography,appearance,skin,hair);profileConfirm=false;}
++                GUI.enabled=profileEnabled&&profileLoaded&&profileConfirm;
++                if(S2HudNavigation.Button("Сохранить профиль у оператора")) {TrackProfileOwner(p);if(profileLoaded&&profileConfirm){p.RequestProfile(callsign,biography,appearance,skin,hair);profileConfirm=false;}}
+                 GUI.enabled=profileEnabled;
+                 GUILayout.EndVertical();
+                 var preview=Game.GetComponent<S2PresentationController>()?.Preview;
+-                if(preview!=null){preview.ShowPreview(appearance,skin,hair);if(preview.Texture!=null)GUILayout.Box(preview.Texture,GUILayout.Width(280),GUILayout.Height(340));}
++                if(preview!=null){if(profileLoaded){preview.ShowPreview(appearance,skin,hair);if(preview.Texture!=null)GUILayout.Box(preview.Texture,GUILayout.Width(280),GUILayout.Height(340));}else preview.HidePreview();}
+                 GUILayout.EndHorizontal();
+             }
+             GUILayout.EndScrollView();GUILayout.EndArea();
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+@@ -25,6 +25,8 @@
+         JObject view=new JObject(),transferQuote,tradeQuote,serviceQuote;
+         readonly JArray receivedDocuments=new JArray();
+         readonly Queue<string> receivedDocumentTokens=new Queue<string>();
++        JObject ownerProfile;
++        string ownerProfileScope="";
+         S1Player privateOwner;
+         string privateOwnerPublicId="",navigationScope="",documentsRecipient="",clientProjectionContext=Guid.NewGuid().ToString("N");
+         long navigationEpoch;
+@@ -197,6 +199,7 @@
+                 // Unsolicited delivery не завершает чужой pending и не меняет mandatory warnings.
+                 if(S(incoming,"type")=="documents-offer"){ReceiveS3OwnDocuments(incoming);return;}
+                 if(S(incoming,"type")=="navigation-update"){ReceiveS3Navigation(incoming);return;}
++                ReceiveS3OwnerProfile(incoming);
+                 FilterS3Navigation(incoming);
+                 Guid.TryParse(S(incoming,"operation"),out var op);Pending completed=null;
+                 if(pending!=null&&pending.Operation==op){completed=pending;pending=null;}
+@@ -251,6 +254,7 @@
+         }
+         void ClearS3PrivateViews()
+         {
++            ownerProfile=null;ownerProfileScope="";
+             receivedDocuments.Clear();receivedDocumentTokens.Clear();documentsRecipient=destinationId="";
+             view["nearbyDocuments"]=new JArray();view["map"]=new JObject();view.Remove("navigation");
+             foreach(var key in new[]{"note-id","note-text","note-x","note-z"})inputs.Remove(key);
+@@ -262,6 +266,35 @@
+             string publicId=owner?.PublicId.Value.ToString()??"";
+             if(ReferenceEquals(owner,privateOwner)&&publicId==privateOwnerPublicId)return;
+             privateOwner=owner;privateOwnerPublicId=publicId;ClearS3PrivateViews();
++        }
++        public string OwnerProfileScope(S1Player owner)
++        {
++            ObserveS3PrivateOwner();
++            if(owner==null||!ReferenceEquals(owner,privateOwner)||!owner.IsOwner||!owner.IsSpawned||privateOwnerPublicId.Length==0||
++                network==null||!network.IsConnectedClient||string.IsNullOrEmpty(serverId))return "";
++            return serverId+":"+clientProjectionContext+":"+privateOwnerPublicId;
++        }
++        public JObject ReadOwnerProfile(S1Player owner,string expectedScope)
++        {
++            string current=OwnerProfileScope(owner);
++            return current.Length>0&&current==expectedScope&&ownerProfileScope==current&&ownerProfile!=null?(JObject)ownerProfile.DeepClone():null;
++        }
++        void ReceiveS3OwnerProfile(JObject incoming)
++        {
++            var self=incoming["self"] as JObject;var profile=self?["profile"] as JObject;
++            // Приватный снимок хранится отдельно: stale self не попадёт с biography в общий view.
++            self?.Remove("profile");
++            string scope=OwnerProfileScope(privateOwner);
++            if(scope.Length==0||S(incoming,"server")!=serverId||S(self,"publicId")!=privateOwnerPublicId||
++                profile==null||profile.Count!=6||profile["clientContext"]?.Type!=JTokenType.String||S(profile,"clientContext")!=clientProjectionContext||
++                profile["callsign"]?.Type!=JTokenType.String||profile["biography"]?.Type!=JTokenType.String||
++                profile["appearance"]?.Type!=JTokenType.Integer||profile["skin"]?.Type!=JTokenType.Integer||profile["hair"]?.Type!=JTokenType.Integer)return;
++            string callsign=S(profile,"callsign"),biography=S(profile,"biography");
++            if(callsign.Length<3||callsign.Length>24||biography.Length>256||
++                (callsign+biography).Any(c=>char.IsControl(c)||char.GetUnicodeCategory(c)==UnicodeCategory.Format)||
++                N(profile,"appearance",-1)<0||N(profile,"appearance",-1)>7||N(profile,"skin",-1)<0||N(profile,"skin",-1)>7||
++                N(profile,"hair",-1)<0||N(profile,"hair",-1)>15)return;
++            ownerProfile=(JObject)profile.DeepClone();ownerProfileScope=scope;
+         }
+         bool FilterS3Navigation(JObject incoming)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
+@@ -52,6 +52,10 @@
+                 },budget);
+                 long reserved=realm.Auction.Lots.Where(l=>l.Status==S3AuctionStatus.Active&&!l.EscrowsReleased&&l.Escrows.ContainsKey(actor.Character)).Sum(l=>(long)l.Escrows[actor.Character]);
+                 reply["self"]=new JObject{["publicId"]=S3ProjectionText(self.PublicCharacterId,96),["callsign"]=S3ProjectionText(self.Identity.Callsign,48),["money"]=self.Money,["level"]=S3ProgressRules.GeneralLevel(self.Skills.GeneralXp),["reserved"]=reserved,["pendingAuctionCredit"]=realm.Auction.PendingCredits.TryGetValue(actor.Character,out var pendingCredit)?pendingCredit:0};
++                string profileContext=S3ClientProjectionContext(actor);
++                if(profileContext.Length>0)reply["self"]["profile"]=new JObject{["clientContext"]=profileContext,
++                    ["callsign"]=self.Identity.Callsign,["biography"]=self.Identity.Biography,["appearance"]=(int)self.Identity.Appearance,
++                    ["skin"]=(int)self.Identity.SkinTone,["hair"]=(int)self.Identity.Hair};
+                 reply["group"]=S3ProjectGroup(group,actor.Character,now,budget);
+                 reply["map"]=S3ProjectMap(realm,actor.Character,group,now,budget);
+                 reply["navigation"]=S3NavigationEnvelope(actor);

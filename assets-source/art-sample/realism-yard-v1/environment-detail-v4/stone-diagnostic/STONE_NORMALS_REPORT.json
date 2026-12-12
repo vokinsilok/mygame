@@ -1,0 +1,919 @@
+{
+  "sourceFBX": "assets-source/art-sample/realism-yard-v1/environment/export/RealismYard_v1.fbx",
+  "sourceFBX_SHA256": "a5dd2e5ee7a215d57aeae86f744463435fc6b7237e28a308558f86bf9baca2b6",
+  "sourceScriptSHA256": "013703917141db59656c1a980871e107e140f98b3b155c6c868c6dbc9c3d2c4b",
+  "inspectedNativeFrame": "work/art-sample/native-v4-r1/02-workshop.png",
+  "nativeFrameSHA256": "b3260d7a03b776f1a4de06ba94e6219df04bccba2346a02c82fcb879e82c3c6d",
+  "finding": "Все пять граней, геометрические треугольники и импортированные custom normals каждого гравийного камня направлены внутрь. reversed(f) вместе с U=(X,-Z,H) переворачивает уже наружный шаблон. Tint материала не является первопричиной чёрных осколков.",
+  "method": "Связная компонента = один камень; внутренняя точка = среднее его восьми вершин. dot(normal, faceCenter-stoneCenter)<0 доказывает направление внутрь для каждой грани/треугольника. Corner normals проверены независимо. Открытое дно погружено в грунт; дно не добавлялось.",
+  "before": [
+    {
+      "name": "GEO_Ground_GravelScatter_0",
+      "vertices": 1944,
+      "faces": 1215,
+      "triangles": 2430,
+      "stones": 243,
+      "everyStoneAllFacesInward": true,
+      "everyStoneAllFacesOutward": false,
+      "everyStoneAllTrianglesInward": true,
+      "everyStoneAllTrianglesOutward": false,
+      "inwardFaces": 1215,
+      "outwardFaces": 0,
+      "inwardTriangles": 2430,
+      "outwardTriangles": 0,
+      "faceOutwardDot_m_range": [
+        -0.03903763188282028,
+        -0.005168027328181779
+      ],
+      "triangleOutwardDot_m_range": [
+        -0.04518114423563979,
+        -0.00595284735027235
+      ],
+      "storedPolygonNormalRadialDot_range": [
+        -0.9820357738062739,
+        -0.7404694394208491
+      ],
+      "importedCornerNormalRadialDot_range": [
+        -0.982038218062371,
+        -0.7404668042436242
+      ],
+      "nearHorizontalNormalWorldZ_range": [
+        -0.9894449710845947,
+        -0.989443838596344
+      ],
+      "stoneVertexCounts": [
+        8
+      ],
+      "stoneFaceCounts": [
+        5
+      ],
+      "hasCustomNormals": true,
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.6292068494294654e-07,
+          0.0
+        ],
+        [
+          0.0,
+          -1.6292068494294654e-07,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundsWorldXYZ_m": [
+        [
+          -14.959776878356934,
+          15.002177238464355
+        ],
+        [
+          -14.856932640075684,
+          14.485002517700195
+        ],
+        [
+          -0.03500235825777054,
+          0.016822990030050278
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Ground_Pebble_0",
+          "diffuseColor": [
+            0.12999999523162842,
+            0.14000000059604645,
+            0.11999999731779099,
+            1.0
+          ],
+          "principledBaseColor": [
+            0.12999999523162842,
+            0.14000000059604645,
+            0.11999999731779099,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GEO_Ground_GravelScatter_1",
+      "vertices": 1976,
+      "faces": 1235,
+      "triangles": 2470,
+      "stones": 247,
+      "everyStoneAllFacesInward": true,
+      "everyStoneAllFacesOutward": false,
+      "everyStoneAllTrianglesInward": true,
+      "everyStoneAllTrianglesOutward": false,
+      "inwardFaces": 1235,
+      "outwardFaces": 0,
+      "inwardTriangles": 2470,
+      "outwardTriangles": 0,
+      "faceOutwardDot_m_range": [
+        -0.03950356150744483,
+        -0.005182292905374197
+      ],
+      "triangleOutwardDot_m_range": [
+        -0.04572002656949081,
+        -0.005969690275378525
+      ],
+      "storedPolygonNormalRadialDot_range": [
+        -0.9820360550656915,
+        -0.740477008279413
+      ],
+      "importedCornerNormalRadialDot_range": [
+        -0.9820372592657804,
+        -0.7404659083113074
+      ],
+      "nearHorizontalNormalWorldZ_range": [
+        -0.9894450306892395,
+        -0.9894430637359619
+      ],
+      "stoneVertexCounts": [
+        8
+      ],
+      "stoneFaceCounts": [
+        5
+      ],
+      "hasCustomNormals": true,
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.6292068494294654e-07,
+          0.0
+        ],
+        [
+          0.0,
+          -1.6292068494294654e-07,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundsWorldXYZ_m": [
+        [
+          -15.050687789916992,
+          15.038060188293457
+        ],
+        [
+          -14.882884979248047,
+          15.02484130859375
+        ],
+        [
+          -0.0350024476647377,
+          0.017441529780626297
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Ground_Pebble_1",
+          "diffuseColor": [
+            0.20000000298023224,
+            0.20499999821186066,
+            0.18000000715255737,
+            1.0
+          ],
+          "principledBaseColor": [
+            0.20000000298023224,
+            0.20499999821186066,
+            0.18000000715255737,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GEO_Ground_GravelScatter_2",
+      "vertices": 2032,
+      "faces": 1270,
+      "triangles": 2540,
+      "stones": 254,
+      "everyStoneAllFacesInward": true,
+      "everyStoneAllFacesOutward": false,
+      "everyStoneAllTrianglesInward": true,
+      "everyStoneAllTrianglesOutward": false,
+      "inwardFaces": 1270,
+      "outwardFaces": 0,
+      "inwardTriangles": 2540,
+      "outwardTriangles": 0,
+      "faceOutwardDot_m_range": [
+        -0.03949614177690819,
+        -0.005175597842026036
+      ],
+      "triangleOutwardDot_m_range": [
+        -0.045710545058939456,
+        -0.0059617013757815585
+      ],
+      "storedPolygonNormalRadialDot_range": [
+        -0.9820579462684691,
+        -0.740474671125412
+      ],
+      "importedCornerNormalRadialDot_range": [
+        -0.9820529250428081,
+        -0.7404721127822995
+      ],
+      "nearHorizontalNormalWorldZ_range": [
+        -0.9894450306892395,
+        -0.989443302154541
+      ],
+      "stoneVertexCounts": [
+        8
+      ],
+      "stoneFaceCounts": [
+        5
+      ],
+      "hasCustomNormals": true,
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.6292068494294654e-07,
+          0.0
+        ],
+        [
+          0.0,
+          -1.6292068494294654e-07,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundsWorldXYZ_m": [
+        [
+          -14.963976860046387,
+          14.933055877685547
+        ],
+        [
+          -15.013318061828613,
+          15.020317077636719
+        ],
+        [
+          -0.0350024476647377,
+          0.017428690567612648
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Ground_Pebble_2",
+          "diffuseColor": [
+            0.28999999165534973,
+            0.27000001072883606,
+            0.2199999988079071,
+            1.0
+          ],
+          "principledBaseColor": [
+            0.28999999165534973,
+            0.27000001072883606,
+            0.2199999988079071,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "corrected": [
+    {
+      "name": "GEO_Ground_GravelScatter_0",
+      "vertices": 1944,
+      "faces": 1215,
+      "triangles": 2430,
+      "stones": 243,
+      "everyStoneAllFacesInward": false,
+      "everyStoneAllFacesOutward": true,
+      "everyStoneAllTrianglesInward": false,
+      "everyStoneAllTrianglesOutward": true,
+      "inwardFaces": 0,
+      "outwardFaces": 1215,
+      "inwardTriangles": 0,
+      "outwardTriangles": 2430,
+      "faceOutwardDot_m_range": [
+        0.005168027328181779,
+        0.03903837321558967
+      ],
+      "triangleOutwardDot_m_range": [
+        0.005952844090643339,
+        0.04518114423563979
+      ],
+      "storedPolygonNormalRadialDot_range": [
+        0.7404695404693484,
+        0.9820361230522394
+      ],
+      "importedCornerNormalRadialDot_range": [
+        0.7404660196043551,
+        0.9820387135259807
+      ],
+      "nearHorizontalNormalWorldZ_range": [
+        0.989443838596344,
+        0.9894449710845947
+      ],
+      "stoneVertexCounts": [
+        8
+      ],
+      "stoneFaceCounts": [
+        5
+      ],
+      "hasCustomNormals": false,
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.6292068494294654e-07,
+          0.0
+        ],
+        [
+          0.0,
+          -1.6292068494294654e-07,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundsWorldXYZ_m": [
+        [
+          -14.959776878356934,
+          15.002177238464355
+        ],
+        [
+          -14.856932640075684,
+          14.485002517700195
+        ],
+        [
+          -0.03500235825777054,
+          0.016822990030050278
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Ground_Pebble_0",
+          "diffuseColor": [
+            0.12999999523162842,
+            0.14000000059604645,
+            0.11999999731779099,
+            1.0
+          ],
+          "principledBaseColor": [
+            0.12999999523162842,
+            0.14000000059604645,
+            0.11999999731779099,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GEO_Ground_GravelScatter_1",
+      "vertices": 1976,
+      "faces": 1235,
+      "triangles": 2470,
+      "stones": 247,
+      "everyStoneAllFacesInward": false,
+      "everyStoneAllFacesOutward": true,
+      "everyStoneAllTrianglesInward": false,
+      "everyStoneAllTrianglesOutward": true,
+      "inwardFaces": 0,
+      "outwardFaces": 1235,
+      "inwardTriangles": 0,
+      "outwardTriangles": 2470,
+      "faceOutwardDot_m_range": [
+        0.005182292905374197,
+        0.03950356037239544
+      ],
+      "triangleOutwardDot_m_range": [
+        0.005969650577753782,
+        0.04572002656949081
+      ],
+      "storedPolygonNormalRadialDot_range": [
+        0.7404776061885059,
+        0.9820440039038658
+      ],
+      "importedCornerNormalRadialDot_range": [
+        0.7404745747335255,
+        0.9820450670085847
+      ],
+      "nearHorizontalNormalWorldZ_range": [
+        0.9894430637359619,
+        0.9894450306892395
+      ],
+      "stoneVertexCounts": [
+        8
+      ],
+      "stoneFaceCounts": [
+        5
+      ],
+      "hasCustomNormals": false,
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.6292068494294654e-07,
+          0.0
+        ],
+        [
+          0.0,
+          -1.6292068494294654e-07,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundsWorldXYZ_m": [
+        [
+          -15.050687789916992,
+          15.038060188293457
+        ],
+        [
+          -14.882884979248047,
+          15.02484130859375
+        ],
+        [
+          -0.0350024476647377,
+          0.017441529780626297
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Ground_Pebble_1",
+          "diffuseColor": [
+            0.20000000298023224,
+            0.20499999821186066,
+            0.18000000715255737,
+            1.0
+          ],
+          "principledBaseColor": [
+            0.20000000298023224,
+            0.20499999821186066,
+            0.18000000715255737,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GEO_Ground_GravelScatter_2",
+      "vertices": 2032,
+      "faces": 1270,
+      "triangles": 2540,
+      "stones": 254,
+      "everyStoneAllFacesInward": false,
+      "everyStoneAllFacesOutward": true,
+      "everyStoneAllTrianglesInward": false,
+      "everyStoneAllTrianglesOutward": true,
+      "inwardFaces": 0,
+      "outwardFaces": 1270,
+      "inwardTriangles": 0,
+      "outwardTriangles": 2540,
+      "faceOutwardDot_m_range": [
+        0.005175601567316335,
+        0.03949614294106141
+      ],
+      "triangleOutwardDot_m_range": [
+        0.0059617013757815585,
+        0.04571054296345034
+      ],
+      "storedPolygonNormalRadialDot_range": [
+        0.7404737677425146,
+        0.982057886198163
+      ],
+      "importedCornerNormalRadialDot_range": [
+        0.7404747260734439,
+        0.9820527993142605
+      ],
+      "nearHorizontalNormalWorldZ_range": [
+        0.989443302154541,
+        0.9894450306892395
+      ],
+      "stoneVertexCounts": [
+        8
+      ],
+      "stoneFaceCounts": [
+        5
+      ],
+      "hasCustomNormals": false,
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          1.6292068494294654e-07,
+          0.0
+        ],
+        [
+          0.0,
+          -1.6292068494294654e-07,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundsWorldXYZ_m": [
+        [
+          -14.963976860046387,
+          14.933055877685547
+        ],
+        [
+          -15.013318061828613,
+          15.020317077636719
+        ],
+        [
+          -0.0350024476647377,
+          0.017428690567612648
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Ground_Pebble_2",
+          "diffuseColor": [
+            0.28999999165534973,
+            0.27000001072883606,
+            0.2199999988079071,
+            1.0
+          ],
+          "principledBaseColor": [
+            0.28999999165534973,
+            0.27000001072883606,
+            0.2199999988079071,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "exportReimport": [
+    {
+      "name": "GEO_Ground_GravelScatter_0",
+      "vertices": 1944,
+      "faces": 1215,
+      "triangles": 2430,
+      "stones": 243,
+      "everyStoneAllFacesInward": false,
+      "everyStoneAllFacesOutward": true,
+      "everyStoneAllTrianglesInward": false,
+      "everyStoneAllTrianglesOutward": true,
+      "inwardFaces": 0,
+      "outwardFaces": 1215,
+      "inwardTriangles": 0,
+      "outwardTriangles": 2430,
+      "faceOutwardDot_m_range": [
+        0.005168029219930759,
+        0.03903837356483564
+      ],
+      "triangleOutwardDot_m_range": [
+        0.0059528470592340454,
+        0.04518114602050782
+      ],
+      "storedPolygonNormalRadialDot_range": [
+        0.74046945059672,
+        0.9820362464524806
+      ],
+      "importedCornerNormalRadialDot_range": [
+        0.7404658705927432,
+        0.9820387782528996
+      ],
+      "nearHorizontalNormalWorldZ_range": [
+        0.9894438982009888,
+        0.98944491147995
+      ],
+      "stoneVertexCounts": [
+        8
+      ],
+      "stoneFaceCounts": [
+        5
+      ],
+      "hasCustomNormals": true,
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          2.821299744937278e-07,
+          0.0
+        ],
+        [
+          0.0,
+          -2.821299744937278e-07,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundsWorldXYZ_m": [
+        [
+          -14.959776878356934,
+          15.002177238464355
+        ],
+        [
+          -14.856932640075684,
+          14.485002517700195
+        ],
+        [
+          -0.035004086792469025,
+          0.016824347898364067
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Ground_Pebble_0.001",
+          "diffuseColor": [
+            0.12999999523162842,
+            0.14000000059604645,
+            0.11999999731779099,
+            1.0
+          ],
+          "principledBaseColor": [
+            0.12999999523162842,
+            0.14000000059604645,
+            0.11999999731779099,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GEO_Ground_GravelScatter_1",
+      "vertices": 1976,
+      "faces": 1235,
+      "triangles": 2470,
+      "stones": 247,
+      "everyStoneAllFacesInward": false,
+      "everyStoneAllFacesOutward": true,
+      "everyStoneAllTrianglesInward": false,
+      "everyStoneAllTrianglesOutward": true,
+      "inwardFaces": 0,
+      "outwardFaces": 1235,
+      "inwardTriangles": 0,
+      "outwardTriangles": 2470,
+      "faceOutwardDot_m_range": [
+        0.005182291537494166,
+        0.0395035601395648
+      ],
+      "triangleOutwardDot_m_range": [
+        0.005969650286715478,
+        0.045720025793270835
+      ],
+      "storedPolygonNormalRadialDot_range": [
+        0.7404777249321342,
+        0.9820440686307847
+      ],
+      "importedCornerNormalRadialDot_range": [
+        0.740474711637944,
+        0.9820451312698424
+      ],
+      "nearHorizontalNormalWorldZ_range": [
+        0.9894431233406067,
+        0.9894450902938843
+      ],
+      "stoneVertexCounts": [
+        8
+      ],
+      "stoneFaceCounts": [
+        5
+      ],
+      "hasCustomNormals": true,
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          2.821299744937278e-07,
+          0.0
+        ],
+        [
+          0.0,
+          -2.821299744937278e-07,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundsWorldXYZ_m": [
+        [
+          -15.050687789916992,
+          15.038060188293457
+        ],
+        [
+          -14.882884979248047,
+          15.02484130859375
+        ],
+        [
+          -0.03500423952937126,
+          0.017443060874938965
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Ground_Pebble_1.001",
+          "diffuseColor": [
+            0.20000000298023224,
+            0.20499999821186066,
+            0.18000000715255737,
+            1.0
+          ],
+          "principledBaseColor": [
+            0.20000000298023224,
+            0.20499999821186066,
+            0.18000000715255737,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GEO_Ground_GravelScatter_2",
+      "vertices": 2032,
+      "faces": 1270,
+      "triangles": 2540,
+      "stones": 254,
+      "everyStoneAllFacesInward": false,
+      "everyStoneAllFacesOutward": true,
+      "everyStoneAllTrianglesInward": false,
+      "everyStoneAllTrianglesOutward": true,
+      "inwardFaces": 0,
+      "outwardFaces": 1270,
+      "inwardTriangles": 0,
+      "outwardTriangles": 2540,
+      "faceOutwardDot_m_range": [
+        0.00517559926447575,
+        0.03949614099110477
+      ],
+      "triangleOutwardDot_m_range": [
+        0.005961703005596064,
+        0.045710538643084275
+      ],
+      "storedPolygonNormalRadialDot_range": [
+        0.7404737127944827,
+        0.9820578312501311
+      ],
+      "importedCornerNormalRadialDot_range": [
+        0.7404747307300568,
+        0.9820527443662286
+      ],
+      "nearHorizontalNormalWorldZ_range": [
+        0.9894433617591858,
+        0.9894449710845947
+      ],
+      "stoneVertexCounts": [
+        8
+      ],
+      "stoneFaceCounts": [
+        5
+      ],
+      "hasCustomNormals": true,
+      "matrixWorld": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          2.821299744937278e-07,
+          0.0
+        ],
+        [
+          0.0,
+          -2.821299744937278e-07,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "boundsWorldXYZ_m": [
+        [
+          -14.963976860046387,
+          14.933055877685547
+        ],
+        [
+          -15.013318061828613,
+          15.020317077636719
+        ],
+        [
+          -0.03500423952937126,
+          0.01742856204509735
+        ]
+      ],
+      "materials": [
+        {
+          "name": "Ground_Pebble_2.001",
+          "diffuseColor": [
+            0.28999999165534973,
+            0.27000001072883606,
+            0.2199999988079071,
+            1.0
+          ],
+          "principledBaseColor": [
+            0.28999999165534973,
+            0.27000001072883606,
+            0.2199999988079071,
+            1.0
+          ]
+        }
+      ]
+    }
+  ],
+  "overlay": {
+    "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/stone-diagnostic/GravelScatter_OutwardNormals_v1.fbx",
+    "bytes": 546876,
+    "sha256": "92387bc569feec95f69bdcfbe70d1d64c51c03a58f091e0aca3533762676abce",
+    "replaceNodes": [
+      "GEO_Ground_GravelScatter_0",
+      "GEO_Ground_GravelScatter_1",
+      "GEO_Ground_GravelScatter_2"
+    ],
+    "change": "Перевёрнут winding существующих пяти граней каждого камня и очищены ошибочные custom normals. Vertex positions, face/vertex UV, transforms и материалы при правке сохранены. При добавлении overlay отключить прежние три узла."
+  },
+  "elapsedSeconds": 3.606,
+  "checks": "Анализ фактического frozen FBX + export/reimport только малого исправленного overlay; рендер/Unity/gameplay/полные тесты не запускались."
+}

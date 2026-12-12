@@ -1,0 +1,33 @@
+{
+  "id": "MESHY-TEST-INPUTS-2026-11-01-v1",
+  "dateMoscow": "2026-11-01",
+  "tool": "built-in image_gen.imagegen",
+  "artifactType": "2D reference images for owner-run Image-to-3D test",
+  "approvedGameAssets": false,
+  "generated3D": false,
+  "unityVerified": false,
+  "items": [
+    {
+      "id": "crate",
+      "file": "metal-crate-v1.png",
+      "imageGenerationPrompt": "Use case: product-mockup. Create a photorealistic reference image for Image-to-3D reconstruction of ONE ORIGINAL simple utilitarian storage crate for a realistic survival game. A CLOSED rectangular olive-drab painted STEEL storage box, approximately 60 cm wide, 36 cm deep, 32 cm tall. Straight manufactured edges with small rounded bevels, rigid lid with a continuous clear horizontal seam, TWO simple chunky closed draw latches on the FRONT, a single sturdy folding carry handle centered on the RIGHT side. Simple believable construction, matte worn olive paint with restrained edge scratches and a few small rust spots; broad flat panels and convincing solid thickness. The crate is empty-looking but closed; all parts attached, no loose objects. Full object entirely visible, centered and filling about 78% of a square canvas, front-right three-quarter view at slightly elevated eye level showing front, right side and lid. Near-orthographic 70-100mm product photography, no wide angle distortion. Seamless pure very light neutral gray background; soft even studio illumination; minimal faint contact shadow only, no visible floor plane, no pedestal, no scenery, no cinematic color grade or depth of field. Crisp readable surfaces and silhouette, realistic fine material detail. NO labels, NO writing, NO symbols, NO logos, NO watermark, NO dimensions or arrows. Single view, not a collage, not a contact sheet, no extra objects. This is a buildable ordinary metal crate, not sci-fi, not a game UI icon.",
+      "meshyPrompt": "Reconstruct the pictured closed olive metal crate as one standalone game prop. Preserve its proportions, lid seams, and two front latches. Use realistic PBR materials. Keep unseen surfaces simple; add no text, logos, contents, or extra fittings."
+    },
+    {
+      "id": "backpack",
+      "file": "olive-backpack-v1.png",
+      "imageGenerationPrompt": "Use case: product-mockup. Create a photorealistic reference image for Image-to-3D reconstruction of ONE ORIGINAL modest utilitarian olive-drab hiking backpack for a realistic survival game. Approximately 25 liter size with a compact upright rounded rectangular volume, coarse matte woven olive nylon, a large main zippered compartment, ONE large front zippered pouch, TWO small symmetrical side pockets and a simple short top grab handle. Sensible robust construction with only a few clearly readable large seams, real fabric thickness, restrained wrinkles and light natural wear. Two padded shoulder straps attached at the back, arranged close to the pack and barely peeking from behind instead of looping in front. Zippers closed, all compartments shut. NO attached gear, NO hanging objects, NO loose dangling straps, NO mesh lattice, NO complicated MOLLE grid, NO excessive straps, NO camouflage, NO logos, NO patches, NO labels, NO text, NO watermark. Backpack fully visible centered in a square canvas, fills around 80% of frame, FRONT-RIGHT THREE-QUARTER view showing front and right side, slight elevation, near orthographic product photography using 85mm perspective. Isolated on a seamless pure very light neutral gray background, soft even studio illumination, neutral natural color and little faint contact shadow only. No visible floor plane, no mannequin, no person, no environment, no pedestal, no props, no depth of field. Crisp geometry, convincing real woven textile rather than smooth clay or painterly details. Single object, single view, not a collage, no exploded parts.",
+      "meshyPrompt": "Reconstruct the pictured olive hiking backpack as one standalone game prop. Preserve its silhouette, pocket arrangement, straps, and fabric folds. Use realistic PBR materials. Keep unseen surfaces simple and consistent. Add no logos, extra pockets, dangling accessories, or invented stitching."
+    }
+  ],
+  "reviewCriteria": [
+    "Силуэт и пропорции соответствуют исходнику.",
+    "Проверить обратную сторону, ручки и лямки вращением 3D.",
+    "Световые блики и тени должны зависеть от освещения, металл и ткань должны выглядеть по-разному."
+  ],
+  "notes": [
+    "Один PNG на одну генерацию, не объединять два разных предмета.",
+    "Исходники — собственная генерация, не модели из Tarkov/DayZ.",
+    "Физические размеры изображения не задают автоматически масштаб экспортированного 3D."
+  ]
+}

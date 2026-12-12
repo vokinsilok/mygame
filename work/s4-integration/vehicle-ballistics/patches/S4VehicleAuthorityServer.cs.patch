@@ -1,0 +1,71 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
+@@ -21,6 +21,7 @@
+             public NetworkObject Network;
+             public S4VehicleServerMotor Motor;
+             public S4VehicleReplica Replica;
++            public S4VehicleBallisticRig BallisticRig;
+             public S4VehiclePhysicsSample Latest;
+             public long PoseRevision=1, LastAccounting=-1,LastCheckpoint=-1;
+             public double FuelMl, FluidMl;
+@@ -97,28 +98,35 @@
+         sealed class S4CollisionContact
+         {
+             public readonly Guid Id,World,Boot,Epoch,Coordinator;
+-            public readonly long SimulationMilliseconds,UnixSeconds;
++            public readonly long SimulationMilliseconds,UnixSeconds,AcceptedOrder;
+             public readonly double FixedTime,Joules;
+             public readonly string Space;
+             public readonly S4ContactPoint Impulse,RelativeVelocity,Point,Normal;
+             public readonly S4ContactVehicle First,Second;
+             public readonly S4ContactCharacter Pedestrian;
++            public readonly S4VehicleBallisticImpact Ballistic;
+             // Внешний неидентифицированный dynamic body не объявляется AI/окружением по догадке.
+             public readonly bool KnownEnvironment,NonPlayerActor,Sealed;
+             public readonly IReadOnlyList<Guid> ResolutionContacts;
+-            public S4CollisionContact(Guid id,Guid world,Guid boot,Guid coordinator,S4VehicleCollisionSample raw,S4ContactVehicle first,S4ContactVehicle second,S4ContactCharacter pedestrian,bool environment,bool nonPlayerActor)
+-            {Id=id;World=world;Boot=boot;Epoch=raw.RuntimeEpoch;Coordinator=coordinator;SimulationMilliseconds=raw.SimulationMilliseconds;
++            public S4CollisionContact(Guid id,Guid world,Guid boot,Guid coordinator,S4VehicleCollisionSample raw,S4ContactVehicle first,S4ContactVehicle second,S4ContactCharacter pedestrian,bool environment,bool nonPlayerActor,long order)
++            {AcceptedOrder=order;Id=id;World=world;Boot=boot;Epoch=raw.RuntimeEpoch;Coordinator=coordinator;SimulationMilliseconds=raw.SimulationMilliseconds;
+                 UnixSeconds=DateTimeOffset.UtcNow.ToUnixTimeSeconds();FixedTime=raw.FixedTime;Joules=.5d*Math.Abs(Vector3.Dot(raw.ImpulseNewtonSeconds,raw.RelativeVelocityMetresPerSecond));
+                 Space=S4InterestIndex.Surface;Impulse=new S4ContactPoint(raw.ImpulseNewtonSeconds);RelativeVelocity=new S4ContactPoint(raw.RelativeVelocityMetresPerSecond);
+                 Point=new S4ContactPoint(raw.ContactPoint);Normal=new S4ContactPoint(raw.ContactNormal);First=first;Second=second;Pedestrian=pedestrian;KnownEnvironment=environment;NonPlayerActor=nonPlayerActor;ResolutionContacts=Array.AsReadOnly(Array.Empty<Guid>());}
+             public S4CollisionContact(S4CollisionContact source,S4MotionCause first,S4MotionCause second,IEnumerable<Guid> resolution)
+-            {Id=source.Id;World=source.World;Boot=source.Boot;Epoch=source.Epoch;Coordinator=source.Coordinator;SimulationMilliseconds=source.SimulationMilliseconds;
++            {AcceptedOrder=source.AcceptedOrder;Id=source.Id;World=source.World;Boot=source.Boot;Epoch=source.Epoch;Coordinator=source.Coordinator;SimulationMilliseconds=source.SimulationMilliseconds;
+                 UnixSeconds=source.UnixSeconds;FixedTime=source.FixedTime;Joules=source.Joules;Space=source.Space;Impulse=source.Impulse;RelativeVelocity=source.RelativeVelocity;Point=source.Point;Normal=source.Normal;
+                 First=new S4ContactVehicle(source.First,first);Second=source.Second==null?null:new S4ContactVehicle(source.Second,second);Pedestrian=source.Pedestrian;
+-                KnownEnvironment=source.KnownEnvironment;NonPlayerActor=source.NonPlayerActor;Sealed=true;ResolutionContacts=Array.AsReadOnly(resolution.OrderBy(id=>id).ToArray());}
++                KnownEnvironment=source.KnownEnvironment;NonPlayerActor=source.NonPlayerActor;Ballistic=source.Ballistic;Sealed=true;ResolutionContacts=Array.AsReadOnly(resolution.OrderBy(id=>id).ToArray());}
++            public S4CollisionContact(Guid id,Guid world,Guid boot,Guid epoch,Guid coordinator,long at,string space,S4ContactVehicle target,S4VehicleBallisticImpact ballistic,Vector3 point,Vector3 normal,long order)
++            {AcceptedOrder=order;Id=id;World=world;Boot=boot;Epoch=epoch;Coordinator=coordinator;SimulationMilliseconds=at;UnixSeconds=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
++                FixedTime=Time.fixedTimeAsDouble;Joules=ballistic.AbsorbedJoules;Space=space;First=target;Ballistic=ballistic;Point=new S4ContactPoint(point);Normal=new S4ContactPoint(normal);
++                Sealed=true;ResolutionContacts=Array.AsReadOnly(Array.Empty<Guid>());}
+             public IEnumerable<S4ContactVehicle> Vehicles(){yield return First;if(Second!=null)yield return Second;}
+-            public IEnumerable<S4ContactCharacter> Characters()=>Vehicles().SelectMany(v=>v.Occupants).Concat(Pedestrian==null?Array.Empty<S4ContactCharacter>():new[]{Pedestrian});
+-        }
++            public IEnumerable<S4ContactCharacter> Characters()=>Vehicles().SelectMany(v=>v.Occupants).Where(c=>Ballistic?.Rider==null||c.Body!=Ballistic.Rider.Body)
++                .Concat(Pedestrian==null?Array.Empty<S4ContactCharacter>():new[]{Pedestrian}).Concat(Ballistic?.Rider==null?Array.Empty<S4ContactCharacter>():new[]{Ballistic.Rider});
++        }
++        long s4VehicleImpactSequence;
+         readonly Dictionary<Guid,S4CollisionContact> s4PendingVehicleContacts=new Dictionary<Guid,S4CollisionContact>();
+         bool HasS4VehicleContact(Guid vehicle)=>s4PendingVehicleContacts.Values.Any(c=>c.First.Vehicle==vehicle||c.Second?.Vehicle==vehicle);
+         readonly Dictionary<Guid,S4LiveVehicle> s4LiveVehicles=new Dictionary<Guid,S4LiveVehicle>();
+@@ -177,7 +185,7 @@
+             {driver=identity;character=current.State;}
+             bool blocked=runtime.Frozen||stopping||vehicle.Seats.Any(s=>s.CharacterId!=Guid.Empty&&
+                 (s4VehicleReconcileCharacters.Contains(s.CharacterId)||s4VehicleSessions.TryGetValue(s.CharacterId,out var occupant)&&(occupant.Busy||occupant.Freezing||HasQueuedCombat(occupant))));
+-            long combat=0;foreach(var occupant in vehicle.Seats)if(s4VehicleSessions.TryGetValue(occupant.CharacterId,out var live))combat=Math.Max(combat,Math.Max(0,live.State.CombatUntilUnixSeconds-120));
++            long combat=vehicle.LastCombatUnixSeconds;foreach(var occupant in vehicle.Seats)if(s4VehicleSessions.TryGetValue(occupant.CharacterId,out var live))combat=Math.Max(combat,Math.Max(0,live.State.CombatUntilUnixSeconds-120));
+             frame=new S4VehiclePhysicsFrame{State=s3Realm.Vehicles,Vehicle=vehicle,Society=s3Realm.Society,Settings=s4VehicleSettings,
+                 Driver=driver,DriverCharacter=character,SimulationMilliseconds=S4VehicleNow,UnixSeconds=DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+                 LastCombatUnixSeconds=combat,RestoreRevision=runtime.PoseRevision,TransactionPaused=blocked};return true;
+@@ -347,7 +355,7 @@
+             {QuarantineS4VehicleCollision();throw new InvalidOperationException("S4_COLLISION_BACKLOG");}
+             var first=CaptureS4ContactVehicle(live);var second=other==null?null:CaptureS4ContactVehicle(other);
+             if(other!=null&&other.Id.CompareTo(live.Id)<0){var swap=first;first=second;second=swap;}
+-            var contact=new S4CollisionContact(id,worldId,s4WorldBoot,s4WorldCoordinator,sample,first,second,pedestrian,environment,nonPlayerActor);
++            var contact=new S4CollisionContact(id,worldId,s4WorldBoot,s4WorldCoordinator,sample,first,second,pedestrian,environment,nonPlayerActor,checked(++s4VehicleImpactSequence));
+             if(!double.IsFinite(contact.Joules))throw new InvalidOperationException("S4_COLLISION_ENERGY");
+             if(live.Motor.TryCaptureTrustedSample(out var fresh))((IS4VehiclePhysicsAuthority)this).PublishPhysics(fresh);
+             if(other!=null&&other.Motor.TryCaptureTrustedSample(out var otherFresh))((IS4VehiclePhysicsAuthority)this).PublishPhysics(otherFresh);

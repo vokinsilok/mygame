@@ -1,0 +1,82 @@
+{
+  "state": "SCOPED_ACTUAL_RESTORE_AND_WARM_RECONNECT_PASS",
+  "builds": {
+    "mac": 23,
+    "linux": 10,
+    "windows_compiled": 4,
+    "ngo": 204
+  },
+  "mac_executable_sha256": "f27b06e9e4c56df6e3b554d66cbb59a705d2bbe0e00298c37046407b7e0d195d",
+  "cold": {
+    "directory": "work/s3-t3-stand/stands/t3-r1/private/native-2f9e98fe59c2474dbbfa17b02b423aa5",
+    "seconds": 9.87,
+    "steps": 9,
+    "first_ready_pose": {
+      "x": 0.625,
+      "y": 0.3199998,
+      "z": 10.0
+    },
+    "avatar_ready": true,
+    "final_input": {
+      "source": "diagnostic",
+      "sent": 102,
+      "accepted": 101,
+      "rejected": 0,
+      "server_time": 27.216616740239164
+    }
+  },
+  "warm_reconnect": {
+    "directory": "work/s3-t3-stand/stands/t3-r1/private/native-56b7d0a3f4a64e2a9a0cd72f8a8ba4e6",
+    "seconds": 4.509,
+    "steps": 6,
+    "same_public_id": true,
+    "first_input": {
+      "source": "gated",
+      "sent": 106,
+      "accepted": 105,
+      "rejected": 0,
+      "server_time": 61.09983341642966
+    },
+    "final_input": {
+      "source": "diagnostic",
+      "sent": 159,
+      "accepted": 159,
+      "rejected": 0,
+      "server_time": 64.4086468670455
+    }
+  },
+  "readonly": {
+    "read_only_inspection": true,
+    "format": 6,
+    "checks": {
+      "character_id": true,
+      "body_id": true,
+      "public_id": true,
+      "money": true,
+      "general_xp": true,
+      "skills": true,
+      "items": true
+    },
+    "item_count": 18,
+    "money": 100000,
+    "all_passed": true,
+    "before_position": {
+      "x": 0.625,
+      "y": 0.25410563,
+      "z": 10.0
+    },
+    "after_position": {
+      "x": -1.961457,
+      "y": 0.18953085,
+      "z": 3.2575455
+    },
+    "after_sha256": "0590e9bbadd0719084b0850cdc23d45249597d26d6d2853956d42a9e946f7341",
+    "runtime_movement_requires_separate_native_evidence": true
+  },
+  "limits": [
+    "initial saved Y .09 was not reset/retested",
+    "ceiling/occupied/too-high/lease matrix not run",
+    "Windows runtime not run"
+  ],
+  "t3_go": false
+}

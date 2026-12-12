@@ -1,0 +1,22 @@
+{
+  "status": "proposed-not-applied-not-tested",
+  "purpose": "Настоящее обычное объявление и захват в T4 без ожидания 24ч, без подмены UTC/результата",
+  "permission": "S3WorldPermission.World",
+  "admin_action": "admin-change",
+  "revision": "fresh-current-value-for-each-change",
+  "reason": "T4: реальный игровой захват по разрешённому тестовому профилю",
+  "preparation_ms_unchanged": 1500000,
+  "updates_in_order": [
+    {"key": "territory.lead.seconds", "value": 0, "bal_initial": 86400},
+    {"key": "territory.window.start", "value": 0, "bal_initial": 1080},
+    {"key": "territory.window.end", "value": 1440, "bal_initial": 1380},
+    {"key": "territory.declaration.fee", "value": 0, "bal_initial": 3000},
+    {"key": "territory.rest.seconds", "value": 0, "bal_initial": 86400},
+    {"key": "territory.battle.seconds", "value": 180, "bal_initial": 2700},
+    {"key": "territory.progress.maximum", "value": 1, "bal_initial": 100},
+    {"key": "territory.progress.rate", "value": 1, "bal_initial": 0.2},
+    {"key": "territory.reward.zone.rate", "value": 1, "bal_initial": 0.1},
+    {"key": "territory.reward.minimum", "value": 1, "bal_initial": 100}
+  ],
+  "preserve": "Ход времени, состояние и результаты мировых операций, UID, деньги, once и старые FAIL не изменять/не стирать"
+}

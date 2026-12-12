@@ -1,0 +1,10 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs
+@@ -81,6 +81,7 @@
+     [Serializable] public sealed class S3SocietyGroup
+     {
+         public Guid Id, LeaderId, InitialRankId;
++        public Guid MainTraderId; // S4: только серверное назначение администрацией; Guid.Empty — услуги нет.
+         public S3SocietyKind Kind;
+         public string Name="", Tag="";
+         public S3SocietyRecruitment Recruitment;

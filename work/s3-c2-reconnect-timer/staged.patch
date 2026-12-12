@@ -1,0 +1,15 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -642,7 +642,11 @@
+         {
+             if(s.Closing)return;var closingJob=s.SurvivalJob;s.Closing=true;s.Authority?.Revoke();s.Pending=null;s.SurvivalJob=null;
+             if(s.Player!=null&&s.State!=null){s.Detached=true;s.VulnerableUntil=Time.realtimeSinceStartupAsDouble+120;}
+-            if(s.Player!=null){s.Player.Avatar.DetachServerBody();var networkObject=s.Player.GetComponent<NetworkObject>();networkObject.DontDestroyWithOwner=true;if(networkObject.IsSpawned)networkObject.RemoveOwnership();}
++            if(s.Player!=null){
++                // The revoked admission has no live jobs; a warm reconnect may reuse this detached body.
++                s.Player.ActionEnds.Value=0;s.Player.ActionDuration.Value=0;s.Player.WeaponAction.Value=-1;
++                s.Player.Avatar.DetachServerBody();var networkObject=s.Player.GetComponent<NetworkObject>();networkObject.DontDestroyWithOwner=true;if(networkObject.IsSpawned)networkObject.RemoveOwnership();
++            }
+             while((s.Busy||HasQueuedCombat(s))&&!lifetime.IsCancellationRequested)await Task.Delay(25);
+             if(s.State!=null&&!lifetime.IsCancellationRequested){
+                 if(s.State.Craft!=null||closingJob!=null)await CancelSurvivalJob(s,closingJob);

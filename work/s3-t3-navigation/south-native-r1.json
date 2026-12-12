@@ -1,0 +1,133 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "south-material-approaches-r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "entry-ready",
+      "kind": "snapshot",
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "garage-front",
+      "kind": "move",
+      "x": 0.5,
+      "z": 8.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "yard-front",
+      "kind": "move",
+      "x": 0.5,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "cloth-stance",
+      "kind": "move",
+      "x": -8,
+      "z": -10,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "gate-north",
+      "kind": "move",
+      "x": 8,
+      "z": -10,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "metal-stance",
+      "kind": "move",
+      "x": 8,
+      "z": -13.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "gate-return",
+      "kind": "move",
+      "x": 8,
+      "z": -10,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "yard-return",
+      "kind": "move",
+      "x": 0.5,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    }
+  ]
+}

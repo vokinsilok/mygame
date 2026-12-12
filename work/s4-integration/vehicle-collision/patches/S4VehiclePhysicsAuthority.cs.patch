@@ -1,0 +1,45 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehiclePhysicsAuthority.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehiclePhysicsAuthority.cs
+@@ -14,6 +14,7 @@
+     public sealed class S4VehicleDriverIdentity
+     {
+         public Guid CharacterId, BodyId, SessionId;
++        public string Admission;
+         public ulong SenderClientId;
+         public double LeaseExpiresMonotonicSeconds;
+     }
+@@ -52,7 +53,8 @@
+         public Vector3 LinearVelocityMetresPerSecond, AngularVelocityRadiansPerSecond;
+         public Guid ControlGeneration;
+         public ulong LastAcceptedSequence;
+-        public bool Powered;
++        public long PhysicsContinuity;
++        public bool Powered, ActiveControl;
+         public S4VehicleMotorStatus MotorStatus;
+         // Наблюдение для authored расхода, не выдуманный расход топлива/урон.
+         public float Throttle, Collective;
+@@ -60,10 +62,12 @@
+     public struct S4VehicleCollisionSample
+     {
+         public Guid ServerId, RuntimeEpoch, VehicleId;
+-        public long SimulationMilliseconds;
++        public long SimulationMilliseconds, RestoreRevision;
++        public double FixedTime;
++        public ulong ContactSequence;
+         public Vector3 ImpulseNewtonSeconds, RelativeVelocityMetresPerSecond;
+         public Vector3 ContactPoint, ContactNormal;
+-        public int ContactCount, OtherColliderInstanceId;
++        public int ContactCount;
+     }
+     public enum S4VehicleMotorStatus { Unbound, InvalidEquipment, MissingAuthority, Paused, Stored, AwaitingRestore, StreamingPending, WaterUnavailable, ClockFault, Simulating }
+ 
+@@ -78,6 +82,8 @@
+         // Только обновление runtime observation/cache. Сохранение — общей мировой транзакцией позже.
+         void PublishPhysics(S4VehiclePhysicsSample sample);
+         // Root сопоставляет collision с реальными узлами и вызывает существующий ApplyDamage в clone.
+-        void PublishCollision(S4VehicleCollisionSample sample);
++        void PublishCollision(S4VehicleCollisionSample sample,Collider actualOtherCollider);
++        // Вызывается только после всех motor fences, до принятия intent. Не сетевой payload.
++        bool TryAcceptControlCause(Guid vehicleId,S4VehicleControlIntent intent,S4VehicleDriverIdentity sender);
+     }
+ }

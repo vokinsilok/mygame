@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-07",
+  "status": "written-source-only-not-integrated-not-compiled-not-tested-not-game-not-owner-accepted",
+  "parent": "S4_WORLD_HOST_1",
+  "parent_manifest_sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968",
+  "scope": "work/s4-staged/DurableWorldFrames/ only",
+  "completed_cut": "real S4 world lifecycle immutable sealed full-frame request plan, bounded32 body batches, cursor/receipt, early restart recovery before all restore writers, final shared clock,10s watchdog",
+  "active_files_modified": false,
+  "parent_or_source03_modified": false,
+  "database_or_saved_state_accessed": false,
+  "runtime_processes_started": [],
+  "compilation_or_tests_run": [],
+  "next": [
+    "Main guarded composition/rebase only after final T3 freeze/resource GO",
+    "T4 independent review and compile of exact final composition",
+    "T4 crash/unknown/restart/dose/custody/coordinator/cursor/full-recipient checks",
+    "Resolve admission50/100slot external seam and prove combatdrain/no starvation/QoS",
+    "T4 real100->250->500, heap/store latency/retention/load and8h soak"
+  ],
+  "limits": [
+    "planned body budget512 source bound includes retained+admitting; no claim1000; requires WorldLifecycle pre-admission consumer",
+    "continuous combat/busy debt over10s yields honest HOLD;10s frame watchdog quarantines unknown pending until restart",
+    "192MiB sealed plan budget and existing4MiB aggregate documents unchanged; no recipients truncated",
+    "parent admission50 and100 spawn slots unchanged",
+    "body timer shards/cursor/operation retention not profiled",
+    "all remaining parent S4 seams still remain"
+  ],
+  "read_next": [
+    "HANDOFF.md",
+    "COMPOSE_BASELINES.json",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs"
+  ],
+  "composition_dependency": {
+    "owner": "Main + WorldLifecycle",
+    "api": "S4Dedicated partial private const int S4DurableWorldMaximumBodies=512",
+    "required_consumer": "CanAdmitS4Body uses min(config,512), counts active+admitting+retained, same-body reconnect replaces one retained slot",
+    "not_in_this_patch": "conditional admission500/default<=1000 transport and authored spawn/ready"
+  }
+}

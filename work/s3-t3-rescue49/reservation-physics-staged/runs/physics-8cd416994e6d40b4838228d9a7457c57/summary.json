@@ -1,0 +1,69 @@
+{
+  "purpose": "s3-reservation-editor-physics-regression",
+  "scope": "actual ReserveS3Point and reservation-only UnlockS3Work; not cold Continue/runtime/load",
+  "before_sha256": {
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity.meta": "d6564fd7e04a80a56207c98bba3e494fbe2e9e78b8964f5f84f3b316c0d6a322",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity.meta": "e56694a3db5c9bb620dcb9971d6aaccadb6907417f1bd97656f3132a7f5adc2b",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity.meta": "34c7dcec0f21b4d34e1effe15e1f7924ca9a4b422305f2fb83c8aa685f895ead",
+    "Assets/DevGame/S1/Server/S3CalendarServer.cs": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311",
+    "Assets/DevGame/S1/Editor/S3ReservationPhysicsRegression.cs": "42dab2d303c19cc234dc0668b315042eed30aff65acf6b0b8c7541efedf5e691",
+    "Assets/DevGame/S1/Editor/S3ReservationPhysicsRegression.cs.meta": "fb31902e2909be8331a1b3d2bb7a4204543ac5c0613aa0dcab015d030604abc0"
+  },
+  "candidate_sha256": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311",
+  "unity_version": "6000.3.27f1",
+  "boot_called": false,
+  "network_spawn_invoked": false,
+  "cleanup_sessions_cleared_before_unlock": true,
+  "owner_before": {
+    "x": 0.0,
+    "y": 0.03,
+    "z": 0.0
+  },
+  "owner_after_gravity_move": {
+    "x": 0.0,
+    "y": 0.03,
+    "z": 0.0
+  },
+  "other_blocked": {
+    "x": 0.6999999,
+    "y": 0.07999995,
+    "z": 0.0
+  },
+  "other_after_unlock": {
+    "x": -1.30000007,
+    "y": 0.07999995,
+    "z": 0.0
+  },
+  "loaded_server_assembly": "DevGame.S1.Server, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+  "checks": [
+    "owner pair only",
+    "owner gravity move XZ stable",
+    "default query sees reservation",
+    "other blocked",
+    "production Unlock disables/query cleanup",
+    "other crosses after cleanup"
+  ],
+  "status": "SCOPED_PHYSICS_PASS_RUNTIME_DESTROY_UNVERIFIED",
+  "temporary_scene_closed": true,
+  "after_sha256": {
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity.meta": "d6564fd7e04a80a56207c98bba3e494fbe2e9e78b8964f5f84f3b316c0d6a322",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity.meta": "e56694a3db5c9bb620dcb9971d6aaccadb6907417f1bd97656f3132a7f5adc2b",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity.meta": "34c7dcec0f21b4d34e1effe15e1f7924ca9a4b422305f2fb83c8aa685f895ead",
+    "Assets/DevGame/S1/Server/S3CalendarServer.cs": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311",
+    "Assets/DevGame/S1/Editor/S3ReservationPhysicsRegression.cs": "42dab2d303c19cc234dc0668b315042eed30aff65acf6b0b8c7541efedf5e691",
+    "Assets/DevGame/S1/Editor/S3ReservationPhysicsRegression.cs.meta": "fb31902e2909be8331a1b3d2bb7a4204543ac5c0613aa0dcab015d030604abc0"
+  },
+  "expected_editor_boundary": [
+    "Destroy may not be called from edit mode! Use DestroyImmediate instead.\nDestroying an object in edit mode destroys it permanently."
+  ],
+  "unexpected_editor_errors": [],
+  "editor_log_overflow": false,
+  "runtime_destroy_verified": false,
+  "elapsed_seconds": 0.0383369
+}

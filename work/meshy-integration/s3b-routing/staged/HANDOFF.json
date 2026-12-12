@@ -1,0 +1,26 @@
+{
+  "id": "MESHY-S3B-RUNTIME-STAGED-v1",
+  "status": "written-not-compiled-not-run",
+  "manifest": "MANIFEST.json",
+  "diff": "PATCH.diff",
+  "scope": "7 staged файла: Core helper+meta, S1Player, RemoteCharacterPresentation, S2CharacterPreview, S2.Content.asmdef, S3GameplayPresentationAdapter. Active/clone/profile/prefab/skin не изменены.",
+  "deltas": [
+    "S1Player.Project добавляет Torso4/Pants8/Boots16 к прежним Armor1/Helmet2 из тех же equipped Template+Slot. Список/порядок/доступ NetworkVariable, RPC, saveformat и IDs не меняются; наружу уходят только видимые clothing bits, без Inventory/UID.",
+    "EquippedClothingVisibility в нижнем DevGame.Prototype.Core переключает только точные имена MeshyJacket/MeshyTrousers/MeshyBoots и BaseTorso/BasePants/BaseBoots. Bit присутствует → Meshy on/Base off; отсутствует → Base on/Meshy off. При отсутствующем Meshy renderer Base остаётся видимым. Неизвестные renderer нетронуты.",
+    "S1Player передаёт int только чужому RemoteCharacterPresentation. Helper применяется после EnableRenderers в обоих remote motion путях; Owner/FP не получает новую обработку. Нет обхода всех renderer под actor.",
+    "S2CharacterPreview.ConfigureEquipment принимает templates+flags, держит собственную EquipmentPresentation и помечает preview dirty при flags/templates change. Одежда и прежний Apply(Armor/Helmet) применяются к isolated model до bounds/camera.Render; flags входят в inventory stamp. Удаление preview очищает собственные equipment instances."
+  ],
+  "assemblies": "Core→Netcode/Collections без S2/V01; V01 и S1 уже→Core. Единственная новая reference S2.Content→Core. S3.Presentation уже→S2.Content. Цикла/обратного V01→S2 вызова нет.",
+  "builderContract": [
+    "Точные renderer имена и обе fallback-пары обязателен результат derived builder. BodyBase/head/hands не переименовывать в BaseTorso, полный исходный skin оставить первым. Clothing meshes readable; их LOD/skin/bind подготавливает builder.",
+    "Armor/Helmet остаются нынешними S2EquipmentPresentation templates и Attach сокетами; для preview используются те же scene fields. Новое тело/профиль здесь не назначаются."
+  ],
+  "risksAndRequiredReview": [
+    "Обязательны root review и coherent client+dedicated-server rebuild: только клиентская сборка не начнёт выдавать новые bits. ProtocolVersion/версии автоматически не менялись.",
+    "Не проверены C# compilation/Unity/native, реальные renderer имена/fit/skin/LOD, hide/show при одежде/броне/шлеме и owner FP. Адресно проверить два клиента, flags on/off и inventory preview без изменения appearance.",
+    "No-bit означает прежний base outfit, не новую модель без одежды. Старый build без новых renderer продолжает показывать прежний вид."
+  ],
+  "woolHat": "assets-source/meshy/wool_hat/v1/READY.json уже существует: source_available_for_import_review, unityVerified=false. Это поправляет старый read-only checkpoint; wool_hat не имеет32templateId и остаётся подписанным неинтерактивным реквизитом.",
+  "validation": "Вручную просмотрен unified diff; в конце сверены source preimage SHA и staged SHA. Компилятор, тесты, Unity/Blender/native/сервисы/SQL/API не запускались. Независимый review оставлен root.",
+  "activeWrites": []
+}

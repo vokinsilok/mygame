@@ -1,0 +1,21 @@
+{
+  "purpose": "ROOT_QA_PROPORTIONAL_MOVE_APPROACH_SOURCE",
+  "status": "WRITTEN_SOURCE_REVIEW_BUILD_PENDING",
+  "product_file": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+  "before_sha256": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639",
+  "after_sha256": "3a797572732b0da3bf2af77bbe5bf4a025bd4695fceb4fa5393d715c7a8b37fa",
+  "before_meta_sha256": "d124094127fc4ef7bf8f63183370b7abc9c5906b9bb12df80c17fbe54f37369d",
+  "literal_before": "                player.Avatar.SetDiagnosticInput(Vector2.up,Mathf.Repeat(Mathf.Atan2(delta.x,delta.z)*Mathf.Rad2Deg,360),(bool?)command[\"sprint\"]??false);status=\"network_movement_input\";return;",
+  "literal_after": "                // Обычный аналоговый ввод замедляет подход к точке при задержке сетевой позиции.\n                // Порог прибытия, срок команды и серверная физика остаются прежними.\n                float amount=Mathf.Clamp01(delta.magnitude/4f);\n                player.Avatar.SetDiagnosticInput(Vector2.up*amount,Mathf.Repeat(Mathf.Atan2(delta.x,delta.z)*Mathf.Rad2Deg,360),(bool?)command[\"sprint\"]??false);status=\"network_movement_input\";return;",
+  "inverse_byte_exact": true,
+  "diagnostic_only_development_and_not_server": true,
+  "normal_intent_and_physics_unchanged": true,
+  "network_protocol_unchanged": 204,
+  "arrival_tolerance_or_command_deadline_changed": false,
+  "capacity_PASS": false,
+  "files": {
+    "S3GameplayProbe.before.cs": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639",
+    "S3GameplayProbe.after.cs": "3a797572732b0da3bf2af77bbe5bf4a025bd4695fceb4fa5393d715c7a8b37fa",
+    "change.patch": "1b5622a2c3c21e03923ffad0ae1c693db96877fd18ca48712b0a7182e387f897"
+  }
+}

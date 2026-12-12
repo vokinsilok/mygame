@@ -1,0 +1,55 @@
+--- a/tools/s3/gameplay-probe.py
++++ b/work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py
+@@ -18,7 +18,7 @@
+ import uuid
+ 
+ sys.dont_write_bytecode = True
+-ROOT = Path(__file__).resolve().parents[2]
++ROOT = Path(__file__).resolve().parents[3]
+ PURPOSE = 'devgame-s3-qa-v1'
+ PROFILE = 's3.0.0-dev'
+ COMMON = 'http://127.0.0.1:5280'
+@@ -236,7 +236,7 @@
+         if getattr(self.args, 'probe_metrics_only', False):
+             command += ['--s3-probe-metrics-only']
+         if self.args.headless:
+-            command += ['-batchmode', '-nographics']
++            command += ['-batchmode', '-nographics', '-job-worker-count', '1']
+         self.proc = await asyncio.create_subprocess_exec(*command, stdin=asyncio.subprocess.PIPE,
+             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, env=env,
+             cwd=str(self.args.client.parent), limit=LIMIT + 1)
+--- a/tools/s3/run-isolated.py
++++ b/work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py
+@@ -19,7 +19,7 @@
+ import urllib.request
+ import uuid
+ 
+-ROOT = Path(__file__).resolve().parents[2]
++ROOT = Path(__file__).resolve().parents[3]
+ spec = importlib.util.spec_from_file_location('s3_isolated', ROOT / 'tools/s3/isolated-world.py')
+ isolated = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(isolated)
+@@ -238,7 +238,7 @@
+                             '--label', 'devgame.s3.owner=' + self.owner, '--cap-drop', 'ALL',
+                             '--security-opt', 'no-new-privileges', '--read-only', '--tmpfs', '/tmp:rw,nosuid,size=256m',
+                             '--publish', '127.0.0.1:7977:7777/udp', '--env-file', str(private),
+-                            '--mount', 'type=bind,src=' + str(BUILD) + ',dst=/game,readonly', self.image, '--s1-server']
++                            '--mount', 'type=bind,src=' + str(BUILD) + ',dst=/game,readonly', self.image, '--s1-server', '-job-worker-count', '2']
+         if self.weapon_fault is not None:
+             command += ['--s3-qa-weapon-fault', self.weapon_fault['fire_operation']]
+         try:
+--- a/work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py
++++ b/work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py
+@@ -28,10 +28,10 @@
+     return result
+ 
+ 
+-native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')
++native = module('s3_load_native', ROOT / 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v8-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock'
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment'
+ PARTICIPANT_BUSY_ERROR = 'Участник занят другим действием. Повторите позже'
+ REQUEST_ATTEMPT_LIMIT = 4
+ REQUEST_RETRY_DELAY_SECONDS = .25

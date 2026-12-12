@@ -1,0 +1,17 @@
+# SKY-SAMPLE-v1-r1 — обратимый движущийся образец
+
+23.10.2026. GAME-020/ART, neutral client rendering; server_id=v01-zone только synthetic подпись. Реальный native Unity sample, Built-in/6000.3.27f1/Metal. Статус фактических проверок и freeze — work/v01/sky-sample/r1/HANDOFF.md. Визуальное решение awaiting-owner; независимый graphics review/QA pending. В карту и текущую игру не интегрировано.
+
+Отдельная сцена Assets/DevGame/SkySampleV1/SkyObservation.unity, собственные shader/materials/512²density field, процедурная нейтральная дальняя геометрия и контрольные светлая/тёмная поверхности, опора/тень/укрытие, мишени100/500/1000м. Старые SettlementSky/terrain/сцены/персонажи не заменены.
+
+Два тонких текстурных слоя на1200/3800м проецируются по мировым координатам. Интегрируется ветер, сохраняется offset при переходе; медленная эволюция формы независима от транспорта. Repeat/mips/linear texture, поле12/17км; sample не обещает отсутствия периодичности на любом времени/дистанции. У горизонта слой растворяется в haze. Объёма/вида внутри, локальных cloud shadows и отдельного ослабления прямого света каждой облачной тенью нет: есть глобальное weather dimming. Нельзя выдавать за HDRP volumetric или готовое небо всей карты.
+
+Солнце — низкопорядковая модель [NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF), без рефракции. Дата/координаты из контрольного примера [SPA, appendix](https://www.nlr.gov/docs/fy08osti/34302.pdf), но сам SPA не реализован и его точность не заявляется; выбранное время показа22UTC — собственная тестовая настройка. Луна — иллюстративная круговая траектория/фаза, не эфемерида; синтетические звёзды вращаются вокруг небесного полюса тестовой широты независимо от cloudUV, не карта созвездий. Эти параметры не определяют канон мира.
+
+Calm: первые30с обычное время1×, затем сутки720× при облаках1×; native исходник непрерывен, смена ускорения подписана в экспорте. Windy:60с1×, после20с наблюдатель поднимается2→150м; это камера, не вертолёт/streaming QA. Transition:64с1×, плавное смешение8→52с, без сброса cloud phase. Есть дополнительные native ракурсы shelter/500м/zenith/horizon и baseline/sample профиль одинаковой сцены. Источники кадров+реальные timestamps сохранены; ffmpeg переводит переменную частоту захвата в30FPS дублированием, не ускорением видео. Clean и подписанные варианты доступны. Звук не реализован/не прослушан, так и подписан.
+
+Движение света, интенсивность, ambient и fog следуют sample clock/weather; дневной ambient ночью уменьшается. Reflection disabled, GI/reflection update каждый кадр не вызываются. Это локальный preview anchor, не server clock, time correction/reconnect, weather DTO или persistent configuration. Networking и сохранение фазы после настоящего reconnect — следующая отдельная интеграция.
+
+Source noise generator, тестовые конфигурации, исходники и паспорт в assets-source/visual-slice/sky/sky-sample-v1; инструменты tools/v01/sky-sample, source check tests/v01/sky-sample. GPU/CPU/память и ограничения измерений — measurements.json точного native build; Mac замер не Windows60FPS acceptance. Dedicated build неприменим: shared/server/network изменений нет. Production pipeline/Packages/ProjectSettings не меняются.
+
+Перед массовым применением root показывает три видео владельцу по agents/VISUAL_APPROVAL.md и сохраняет явное решение. Молчание и технический pass не являются согласием; sample не закрывает всю GAME-020.

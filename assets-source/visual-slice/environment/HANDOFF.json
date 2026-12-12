@@ -1,0 +1,1193 @@
+{
+  "schema_version": 1,
+  "package": "VIS-002-environment",
+  "version": "ENVIRONMENT-KIT-1.0.0",
+  "state": "stable-export; Unity integration/review/QA/owner acceptance pending",
+  "component": "Zone/sample artistic content",
+  "backend": "N/A",
+  "server_id": "N/A for asset production; prototype-zone for integration only",
+  "approved_direction": {
+    "path": "assets-source/visual-proposals/VIS-DIR-001/v1/environment-eye-level.png",
+    "sha256": "74cf4eb8a6237ee46448373a46725c2d5c845f4d1caa26b0ce9153b8775138b7",
+    "scope": "direction only"
+  },
+  "path_base": "assets-source/visual-slice/environment; all listed paths relative to this package root",
+  "units": "metres",
+  "up_axis": "+Y",
+  "forward_axis": "house facade -Z; road length Z",
+  "handedness": "right-handed vertex coordinates / OBJ outward winding; Unity importer orientation must be checked",
+  "scale_import": 1.0,
+  "source": "v1/source/build_environment.py",
+  "material_registry": "v1/materials.json",
+  "wavefront_mtl": "v1/materials.mtl",
+  "asset_index": [
+    {
+      "id": "cottage_ivory",
+      "category": "architecture",
+      "lods": [
+        {
+          "path": "v1/models/cottage_ivory_LOD0.obj",
+          "vertices": 13378,
+          "faces": 3331,
+          "triangles": 6716,
+          "materials": [
+            "BrickOld",
+            "FoundationStone",
+            "GlassDusty",
+            "IronRust",
+            "PaintIvory",
+            "PaintTeal",
+            "PlasterIvory",
+            "SlateWeathered",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -5.042116921017152,
+            0.0,
+            -4.745
+          ],
+          "bounds_max": [
+            4.9,
+            6.025,
+            4.005
+          ],
+          "size_m": [
+            9.942116921017153,
+            6.025,
+            8.75
+          ]
+        },
+        {
+          "path": "v1/models/cottage_ivory_LOD1.obj",
+          "vertices": 4318,
+          "faces": 1066,
+          "triangles": 2186,
+          "materials": [
+            "BrickOld",
+            "FoundationStone",
+            "GlassDusty",
+            "IronRust",
+            "PaintIvory",
+            "PaintTeal",
+            "PlasterIvory",
+            "SlateWeathered",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -5.042116921017152,
+            0.0,
+            -4.745
+          ],
+          "bounds_max": [
+            4.9,
+            6.025,
+            4.005
+          ],
+          "size_m": [
+            9.942116921017153,
+            6.025,
+            8.75
+          ]
+        }
+      ],
+      "collision": {
+        "path": "v1/models/cottage_ivory_COL.obj",
+        "vertices": 192,
+        "faces": 48,
+        "triangles": 96,
+        "materials": [
+          "FoundationStone",
+          "WoodDark"
+        ],
+        "bounds_min": [
+          -4.63,
+          0.0,
+          -4.745
+        ],
+        "bounds_max": [
+          4.63,
+          3.35,
+          3.73
+        ],
+        "size_m": [
+          9.26,
+          3.35,
+          8.475
+        ]
+      },
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.18,
+        "LOD1_screen_relative_height": 0.025,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "static non-convex MeshCollider from *_COL only; renderer disabled"
+    },
+    {
+      "id": "cottage_sage",
+      "category": "architecture",
+      "lods": [
+        {
+          "path": "v1/models/cottage_sage_LOD0.obj",
+          "vertices": 15522,
+          "faces": 3867,
+          "triangles": 7788,
+          "materials": [
+            "BrickOld",
+            "FoundationStone",
+            "GlassDusty",
+            "IronRust",
+            "PaintIvory",
+            "PaintTeal",
+            "PlasterSage",
+            "RoofOxide",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -5.642116921017152,
+            0.0,
+            -4.545
+          ],
+          "bounds_max": [
+            5.5,
+            6.035,
+            3.805
+          ],
+          "size_m": [
+            11.142116921017152,
+            6.035,
+            8.35
+          ]
+        },
+        {
+          "path": "v1/models/cottage_sage_LOD1.obj",
+          "vertices": 4382,
+          "faces": 1082,
+          "triangles": 2218,
+          "materials": [
+            "BrickOld",
+            "FoundationStone",
+            "GlassDusty",
+            "IronRust",
+            "PaintIvory",
+            "PaintTeal",
+            "PlasterSage",
+            "RoofOxide",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -5.642116921017152,
+            0.0,
+            -4.545
+          ],
+          "bounds_max": [
+            5.5,
+            6.035,
+            3.805
+          ],
+          "size_m": [
+            11.142116921017152,
+            6.035,
+            8.35
+          ]
+        }
+      ],
+      "collision": {
+        "path": "v1/models/cottage_sage_COL.obj",
+        "vertices": 192,
+        "faces": 48,
+        "triangles": 96,
+        "materials": [
+          "FoundationStone",
+          "WoodDark"
+        ],
+        "bounds_min": [
+          -5.2299999999999995,
+          0.0,
+          -4.545
+        ],
+        "bounds_max": [
+          5.2299999999999995,
+          3.45,
+          3.53
+        ],
+        "size_m": [
+          10.459999999999999,
+          3.45,
+          8.075
+        ]
+      },
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.18,
+        "LOD1_screen_relative_height": 0.025,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "static non-convex MeshCollider from *_COL only; renderer disabled"
+    },
+    {
+      "id": "cottage_clay",
+      "category": "architecture",
+      "lods": [
+        {
+          "path": "v1/models/cottage_clay_LOD0.obj",
+          "vertices": 11714,
+          "faces": 2915,
+          "triangles": 5884,
+          "materials": [
+            "BrickOld",
+            "FoundationStone",
+            "GlassDusty",
+            "IronRust",
+            "PaintTeal",
+            "PlasterClay",
+            "SlateWeathered",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -4.142116921017153,
+            0.0,
+            -4.145
+          ],
+          "bounds_max": [
+            4.0,
+            5.615,
+            3.4050000000000002
+          ],
+          "size_m": [
+            8.142116921017152,
+            5.615,
+            7.55
+          ]
+        },
+        {
+          "path": "v1/models/cottage_clay_LOD1.obj",
+          "vertices": 4222,
+          "faces": 1042,
+          "triangles": 2138,
+          "materials": [
+            "BrickOld",
+            "FoundationStone",
+            "GlassDusty",
+            "IronRust",
+            "PaintTeal",
+            "PlasterClay",
+            "SlateWeathered",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -4.142116921017153,
+            0.0,
+            -4.145
+          ],
+          "bounds_max": [
+            4.0,
+            5.615,
+            3.4050000000000002
+          ],
+          "size_m": [
+            8.142116921017152,
+            5.615,
+            7.55
+          ]
+        }
+      ],
+      "collision": {
+        "path": "v1/models/cottage_clay_COL.obj",
+        "vertices": 192,
+        "faces": 48,
+        "triangles": 96,
+        "materials": [
+          "FoundationStone",
+          "WoodDark"
+        ],
+        "bounds_min": [
+          -3.73,
+          0.0,
+          -4.145
+        ],
+        "bounds_max": [
+          3.73,
+          3.15,
+          3.13
+        ],
+        "size_m": [
+          7.46,
+          3.15,
+          7.2749999999999995
+        ]
+      },
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.18,
+        "LOD1_screen_relative_height": 0.025,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "static non-convex MeshCollider from *_COL only; renderer disabled"
+    },
+    {
+      "id": "fence_picket_4m",
+      "category": "fence",
+      "lods": [
+        {
+          "path": "v1/models/fence_picket_4m_LOD0.obj",
+          "vertices": 1829,
+          "faces": 463,
+          "triangles": 903,
+          "materials": [
+            "IronRust",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -2.1,
+            0.0,
+            -0.1
+          ],
+          "bounds_max": [
+            2.1,
+            1.66,
+            0.12000000000000001
+          ],
+          "size_m": [
+            4.2,
+            1.66,
+            0.22000000000000003
+          ]
+        },
+        {
+          "path": "v1/models/fence_picket_4m_LOD1.obj",
+          "vertices": 725,
+          "faces": 187,
+          "triangles": 351,
+          "materials": [
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -2.1,
+            0.0,
+            -0.1
+          ],
+          "bounds_max": [
+            2.1,
+            1.66,
+            0.12000000000000001
+          ],
+          "size_m": [
+            4.2,
+            1.66,
+            0.22000000000000003
+          ]
+        }
+      ],
+      "collision": {
+        "path": "v1/models/fence_picket_4m_COL.obj",
+        "vertices": 24,
+        "faces": 6,
+        "triangles": 12,
+        "materials": [
+          "WoodDark"
+        ],
+        "bounds_min": [
+          -2.085,
+          0.0,
+          -0.1
+        ],
+        "bounds_max": [
+          2.085,
+          1.66,
+          0.1
+        ],
+        "size_m": [
+          4.17,
+          1.66,
+          0.2
+        ]
+      },
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.09,
+        "LOD1_screen_relative_height": 0.015,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "static non-convex MeshCollider from *_COL only; renderer disabled"
+    },
+    {
+      "id": "gate_closed_34m",
+      "category": "fence",
+      "lods": [
+        {
+          "path": "v1/models/gate_closed_34m_LOD0.obj",
+          "vertices": 2072,
+          "faces": 524,
+          "triangles": 1024,
+          "materials": [
+            "IronRust",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -1.8,
+            0.0,
+            -0.16
+          ],
+          "bounds_max": [
+            1.8,
+            1.66,
+            0.17750000000000002
+          ],
+          "size_m": [
+            3.6,
+            1.66,
+            0.3375
+          ]
+        },
+        {
+          "path": "v1/models/gate_closed_34m_LOD1.obj",
+          "vertices": 920,
+          "faces": 236,
+          "triangles": 448,
+          "materials": [
+            "IronRust",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -1.8,
+            0.0,
+            -0.16
+          ],
+          "bounds_max": [
+            1.8,
+            1.66,
+            0.17750000000000002
+          ],
+          "size_m": [
+            3.6,
+            1.66,
+            0.3375
+          ]
+        }
+      ],
+      "collision": {
+        "path": "v1/models/gate_closed_34m_COL.obj",
+        "vertices": 24,
+        "faces": 6,
+        "triangles": 12,
+        "materials": [
+          "WoodDark"
+        ],
+        "bounds_min": [
+          -1.785,
+          0.0,
+          -0.1
+        ],
+        "bounds_max": [
+          1.785,
+          1.66,
+          0.1
+        ],
+        "size_m": [
+          3.57,
+          1.66,
+          0.2
+        ]
+      },
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.09,
+        "LOD1_screen_relative_height": 0.015,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "static non-convex MeshCollider from *_COL only; renderer disabled"
+    },
+    {
+      "id": "shed_timber",
+      "category": "architecture",
+      "lods": [
+        {
+          "path": "v1/models/shed_timber_LOD0.obj",
+          "vertices": 5448,
+          "faces": 1360,
+          "triangles": 2728,
+          "materials": [
+            "FoundationStone",
+            "RoofOxide",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -2.0,
+            0.0,
+            -1.73
+          ],
+          "bounds_max": [
+            2.0,
+            3.0149999999999997,
+            1.73
+          ],
+          "size_m": [
+            4.0,
+            3.0149999999999997,
+            3.46
+          ]
+        },
+        {
+          "path": "v1/models/shed_timber_LOD1.obj",
+          "vertices": 968,
+          "faces": 240,
+          "triangles": 488,
+          "materials": [
+            "FoundationStone",
+            "RoofOxide",
+            "WoodDark",
+            "WoodGrey"
+          ],
+          "bounds_min": [
+            -2.0,
+            0.0,
+            -1.73
+          ],
+          "bounds_max": [
+            2.0,
+            3.0149999999999997,
+            1.73
+          ],
+          "size_m": [
+            4.0,
+            3.0149999999999997,
+            3.46
+          ]
+        }
+      ],
+      "collision": {
+        "path": "v1/models/shed_timber_COL.obj",
+        "vertices": 24,
+        "faces": 6,
+        "triangles": 12,
+        "materials": [
+          "WoodDark"
+        ],
+        "bounds_min": [
+          -1.85,
+          0.0,
+          -1.55
+        ],
+        "bounds_max": [
+          1.85,
+          2.3,
+          1.55
+        ],
+        "size_m": [
+          3.7,
+          2.3,
+          3.1
+        ]
+      },
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.18,
+        "LOD1_screen_relative_height": 0.025,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "static non-convex MeshCollider from *_COL only; renderer disabled"
+    },
+    {
+      "id": "woodpile",
+      "category": "prop",
+      "lods": [
+        {
+          "path": "v1/models/woodpile_LOD0.obj",
+          "vertices": 864,
+          "faces": 144,
+          "triangles": 576,
+          "materials": [
+            "BarkDark",
+            "LogEnd"
+          ],
+          "bounds_min": [
+            -0.649332798284876,
+            -0.006664046249658551,
+            -0.7240990924286428
+          ],
+          "bounds_max": [
+            0.642020366179575,
+            0.8889289290399156,
+            0.7107617158044713
+          ],
+          "size_m": [
+            1.291353164464451,
+            0.8955929752895742,
+            1.4348608082331142
+          ]
+        },
+        {
+          "path": "v1/models/woodpile_LOD1.obj",
+          "vertices": 594,
+          "faces": 99,
+          "triangles": 396,
+          "materials": [
+            "BarkDark",
+            "LogEnd"
+          ],
+          "bounds_min": [
+            -0.649332798284876,
+            -0.002485430645954495,
+            -0.7240990924286428
+          ],
+          "bounds_max": [
+            0.6274607728754108,
+            0.8851949698523599,
+            0.7107617158044713
+          ],
+          "size_m": [
+            1.2767935711602867,
+            0.8876804004983144,
+            1.4348608082331142
+          ]
+        }
+      ],
+      "collision": {
+        "path": "v1/models/woodpile_COL.obj",
+        "vertices": 24,
+        "faces": 6,
+        "triangles": 12,
+        "materials": [
+          "WoodDark"
+        ],
+        "bounds_min": [
+          -0.7,
+          0.0,
+          -0.675
+        ],
+        "bounds_max": [
+          0.7,
+          0.85,
+          0.675
+        ],
+        "size_m": [
+          1.4,
+          0.85,
+          1.35
+        ]
+      },
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.09,
+        "LOD1_screen_relative_height": 0.015,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "static non-convex MeshCollider from *_COL only; renderer disabled"
+    },
+    {
+      "id": "road_asphalt_12m",
+      "category": "road",
+      "lods": [
+        {
+          "path": "v1/models/road_asphalt_12m_LOD0.obj",
+          "vertices": 32,
+          "faces": 8,
+          "triangles": 16,
+          "materials": [
+            "AsphaltPatched",
+            "GravelShoulder"
+          ],
+          "bounds_min": [
+            -4.4,
+            -0.025,
+            -6.0
+          ],
+          "bounds_max": [
+            4.4,
+            0.105,
+            6.0
+          ],
+          "size_m": [
+            8.8,
+            0.13,
+            12.0
+          ]
+        },
+        {
+          "path": "v1/models/road_asphalt_12m_LOD1.obj",
+          "vertices": 32,
+          "faces": 8,
+          "triangles": 16,
+          "materials": [
+            "AsphaltPatched",
+            "GravelShoulder"
+          ],
+          "bounds_min": [
+            -4.4,
+            -0.025,
+            -6.0
+          ],
+          "bounds_max": [
+            4.4,
+            0.105,
+            6.0
+          ],
+          "size_m": [
+            8.8,
+            0.13,
+            12.0
+          ]
+        }
+      ],
+      "collision": null,
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.09,
+        "LOD1_screen_relative_height": 0.015,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "none: растительность декоративная; road uses existing terrain collision"
+    },
+    {
+      "id": "utility_pole",
+      "category": "prop",
+      "lods": [
+        {
+          "path": "v1/models/utility_pole_LOD0.obj",
+          "vertices": 552,
+          "faces": 114,
+          "triangles": 324,
+          "materials": [
+            "FoundationStone",
+            "IronRust",
+            "PaintIvory"
+          ],
+          "bounds_min": [
+            -0.725,
+            0.0,
+            -0.1
+          ],
+          "bounds_max": [
+            0.725,
+            6.7,
+            0.1
+          ],
+          "size_m": [
+            1.45,
+            6.7,
+            0.2
+          ]
+        },
+        {
+          "path": "v1/models/utility_pole_LOD1.obj",
+          "vertices": 552,
+          "faces": 114,
+          "triangles": 324,
+          "materials": [
+            "FoundationStone",
+            "IronRust",
+            "PaintIvory"
+          ],
+          "bounds_min": [
+            -0.725,
+            0.0,
+            -0.1
+          ],
+          "bounds_max": [
+            0.725,
+            6.7,
+            0.1
+          ],
+          "size_m": [
+            1.45,
+            6.7,
+            0.2
+          ]
+        }
+      ],
+      "collision": {
+        "path": "v1/models/utility_pole_COL.obj",
+        "vertices": 24,
+        "faces": 6,
+        "triangles": 12,
+        "materials": [
+          "WoodDark"
+        ],
+        "bounds_min": [
+          -0.11,
+          0.0,
+          -0.11
+        ],
+        "bounds_max": [
+          0.11,
+          6.7,
+          0.11
+        ],
+        "size_m": [
+          0.22,
+          6.7,
+          0.22
+        ]
+      },
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.09,
+        "LOD1_screen_relative_height": 0.015,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "static non-convex MeshCollider from *_COL only; renderer disabled"
+    },
+    {
+      "id": "birch_young",
+      "category": "tree",
+      "lods": [
+        {
+          "path": "v1/models/birch_young_LOD0.obj",
+          "vertices": 88818,
+          "faces": 29073,
+          "triangles": 30672,
+          "materials": [
+            "BarkDark",
+            "BirchBark",
+            "LeafBirch",
+            "LeafLight"
+          ],
+          "bounds_min": [
+            -3.0937134896701832,
+            -0.002999400179940021,
+            -3.120171594888755
+          ],
+          "bounds_max": [
+            3.746753884363787,
+            10.05877365726127,
+            3.0935192310871757
+          ],
+          "size_m": [
+            6.84046737403397,
+            10.06177305744121,
+            6.213690825975931
+          ]
+        },
+        {
+          "path": "v1/models/birch_young_LOD1.obj",
+          "vertices": 26448,
+          "faces": 8450,
+          "triangles": 9548,
+          "materials": [
+            "BarkDark",
+            "BirchBark",
+            "LeafBirch",
+            "LeafLight"
+          ],
+          "bounds_min": [
+            -2.952021467076314,
+            -0.002999400179940021,
+            -3.0776671016803565
+          ],
+          "bounds_max": [
+            3.630276069952521,
+            10.169348246105832,
+            2.9940400115164825
+          ],
+          "size_m": [
+            6.582297537028834,
+            10.172347646285772,
+            6.0717071131968385
+          ]
+        }
+      ],
+      "collision": {
+        "path": "v1/models/birch_young_COL.obj",
+        "vertices": 48,
+        "faces": 10,
+        "triangles": 28,
+        "materials": [
+          "BarkDark"
+        ],
+        "bounds_min": [
+          -0.16990563418645627,
+          -0.005663521139548542,
+          -0.17
+        ],
+        "bounds_max": [
+          0.21993338883749852,
+          3.0039977796279165,
+          0.17
+        ],
+        "size_m": [
+          0.3898390230239548,
+          3.009661300767465,
+          0.34
+        ]
+      },
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.09,
+        "LOD1_screen_relative_height": 0.015,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "static non-convex MeshCollider from *_COL only; renderer disabled"
+    },
+    {
+      "id": "shrub_wild",
+      "category": "shrub",
+      "lods": [
+        {
+          "path": "v1/models/shrub_wild_LOD0.obj",
+          "vertices": 29796,
+          "faces": 9750,
+          "triangles": 10296,
+          "materials": [
+            "BarkDark",
+            "LeafShrub"
+          ],
+          "bounds_min": [
+            -1.493251573367845,
+            -0.01400033014652277,
+            -1.2097338632872738
+          ],
+          "bounds_max": [
+            1.0659138060304805,
+            2.1066381770458054,
+            1.1337452532837284
+          ],
+          "size_m": [
+            2.5591653793983253,
+            2.120638507192328,
+            2.343479116571002
+          ]
+        },
+        {
+          "path": "v1/models/shrub_wild_LOD1.obj",
+          "vertices": 8544,
+          "faces": 2736,
+          "triangles": 3072,
+          "materials": [
+            "BarkDark",
+            "LeafShrub"
+          ],
+          "bounds_min": [
+            -1.2962613944991328,
+            -0.013181189857411929,
+            -1.14722175323302
+          ],
+          "bounds_max": [
+            1.1539884834470755,
+            2.107321203791836,
+            0.9592153594182659
+          ],
+          "size_m": [
+            2.4502498779462085,
+            2.120502393649248,
+            2.1064371126512857
+          ]
+        }
+      ],
+      "collision": null,
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.09,
+        "LOD1_screen_relative_height": 0.015,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "none: растительность декоративная; road uses existing terrain collision"
+    },
+    {
+      "id": "grass_verge",
+      "category": "grass",
+      "lods": [
+        {
+          "path": "v1/models/grass_verge_LOD0.obj",
+          "vertices": 2570,
+          "faces": 668,
+          "triangles": 1234,
+          "materials": [
+            "GrassDry",
+            "GrassGreen"
+          ],
+          "bounds_min": [
+            -0.6929003292500308,
+            -0.0005787253254880832,
+            -0.7456697214852911
+          ],
+          "bounds_max": [
+            0.6478805389991473,
+            0.8144002247898268,
+            0.7080930657228428
+          ],
+          "size_m": [
+            1.340780868249178,
+            0.8149789501153148,
+            1.453762787208134
+          ]
+        },
+        {
+          "path": "v1/models/grass_verge_LOD1.obj",
+          "vertices": 400,
+          "faces": 80,
+          "triangles": 240,
+          "materials": [
+            "GrassDry",
+            "GrassGreen"
+          ],
+          "bounds_min": [
+            -0.6929003292500308,
+            0,
+            -0.6695613890641956
+          ],
+          "bounds_max": [
+            0.5934120033845328,
+            0.6424012663977952,
+            0.7080930657228428
+          ],
+          "size_m": [
+            1.2863123326345636,
+            0.6424012663977952,
+            1.3776544547870384
+          ]
+        }
+      ],
+      "collision": null,
+      "pivot": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "description": "ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z"
+      },
+      "lod_proposal": {
+        "LOD0_screen_relative_height": 0.09,
+        "LOD1_screen_relative_height": 0.015,
+        "cull_screen_relative_height": 0.008,
+        "status": "не проверено в Unity, подобрать интегратору по фактическому кадру"
+      },
+      "collision_policy": "none: растительность декоративная; road uses existing terrain collision"
+    }
+  ],
+  "placement_proposal": "v1/assembly-placement-proposal.json",
+  "standard_import": {
+    "shader": "Standard (Builtin)",
+    "normal_texture_type": "NormalMap",
+    "normal_map_convention": "OpenGL +Y",
+    "base_color_srgb": true,
+    "metallic_smoothness_srgb": false,
+    "metallic_channel": "R",
+    "smoothness_channel": "A",
+    "normal_scale": 0.35,
+    "texture_wrap": "Repeat",
+    "mesh_normals": "Import",
+    "mesh_tangents": "Calculate MikkTSpace",
+    "generate_lightmap_uvs": "enable for static architecture if baked lighting used; UV0 supplied, UV2 not authored",
+    "mtl_only": "MTL carries albedo and legacy bump references; full PBR from materials.json must be bound by Unity integrator",
+    "submesh_material_budget": "houses 10/11 materials, vegetation2/3; needs actual batching/profile, no performance claim"
+  },
+  "checks": {
+    "actual_export_validation": "work/visual-slice-environment/export-validation.json",
+    "actual_blender_preview": "work/visual-slice-environment/environment-kit-v1-preview.png",
+    "blender_preview_is_not_unity": true,
+    "unity_import": "not-verified, next owner Unity integrator",
+    "independent_review": "pending, assigned by curator",
+    "owner_acceptance": "awaiting-owner after actual Unity screenshots",
+    "actual_blender_import_report": "work/visual-slice-environment/blender-import-report.json",
+    "editable_blender_preview_scene": "work/visual-slice-environment/environment-kit-v1-preview.blend"
+  },
+  "limitations": [
+    "Static exterior-only houses with closed doors/windows, no interior or door interaction.",
+    "House collision is simplified shell/foundation/entry steps; eaves/chimney/roof are visual-only and require decision if climbing is later implemented.",
+    "Vegetation is double-sided geometric leaves/blades with static branches; no wind/season shader/plant interaction.",
+    "Road mesh is an overlay asset; existing terrain remains authoritative, integration must avoid Z-fighting/floating edges and adapt to existing profile.",
+    "No actual Unity scale/collision/LOD/performance/light/night/fog acceptance performed by this author.",
+    "Authoring preview assembly is an illustrative composition, not approved geography."
+  ]
+}

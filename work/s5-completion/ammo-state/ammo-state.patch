@@ -1,0 +1,13 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
+@@ -147,8 +147,9 @@
+         {
+             Validate();var spare=items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Magazine&&i.ParentId==Guid.Empty&&i.Slot==S1ItemSlot.Storage)??throw new InvalidOperationException("Нет запасного магазина");var target=AmmoFor(spare);
+             if(target.Quantity>=30)throw new InvalidOperationException("Запасной магазин полон");
+-            var source=items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Ammo && i.ParentId==Guid.Empty && i.Quantity>0 && i.Origin==target.Origin);
++            var source=items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Ammo && i.ParentId==Guid.Empty && i.Quantity>0 && (target.Quantity==0||i.Origin==target.Origin&&i.H==target.H&&i.M==target.M));
+             if(source==null)throw new InvalidOperationException("Нет совместимых свободных патронов");
++            if(target.Quantity==0){target.Origin=source.Origin;target.H=source.H;target.M=source.M;}
+             source.Quantity--;target.Quantity++;if(source.Quantity==0)items.Remove(source);
+         }
+         public void ConsumeDetectorCharge(float seconds)

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "package": "REALISM-ENV-001",
+  "version": "1.0.0-r5",
+  "status": "stable-author-material-fix / narrow-retest-pending / awaiting-owner / Unity-not-verified",
+  "component": "Художественный эталон качества Zone/sample",
+  "backend": "N/A",
+  "server_id": "N/A",
+  "scope": "Один фасадный узел3×3м с окном/цоколем и одно близкое ведро; грунт только для контекста",
+  "source": "source/REALISM-ENV-001_r5.blend",
+  "source_recipes": [
+    "source/create_realism.py",
+    "source/finalize_realism_r2.py",
+    "source/finalize_realism_r3.py",
+    "source/fix_endcap_uv_r4.py",
+    "source/reimport_uv_r4.py"
+  ],
+  "exports": [
+    "export/r5/Bucket_32cm.obj",
+    "export/r5/Context_Ground.obj",
+    "export/r5/Facade_Window_3m.obj"
+  ],
+  "geometry_index": "geometry-r5.json",
+  "units": "metres",
+  "source_up_axis": "+Z",
+  "export_up_axis": "+Y",
+  "source_front": "-Y",
+  "export_front": "+Z",
+  "import_scale": 1,
+  "pivot": {
+    "shared_assembly_origin": [
+      0,
+      0,
+      0
+    ],
+    "description": "Общий локальный origin — центр фасада на уровне основания; все части уже размещены в этой системе, импортировать вместе с нулевой трансформацией",
+    "bucket_base_centre_in_export_m": [
+      -0.99,
+      0.012,
+      0.49
+    ],
+    "bucket_is_not_centered_standalone_prop": true
+  },
+  "material_registry": "materials-r2.json",
+  "material_binding_schema": "Объект по точным именам material slots; maps.BaseColor/Normal/AO/MetallicSmoothness и scalar tint/normal_strength/metallic/roughness_fallback; standard_alpha отдельно задаёт _Color.a. Все пути карт относительно корня пакета.",
+  "standard_binding_guide": "source/STANDARD_BINDING.md",
+  "standard_channels": {
+    "BaseColor": "sRGB включён",
+    "Normal": "OpenGL +Y; импорт TextureType NormalMap",
+    "AO": "sRGB выключен; Standard читает канал G",
+    "MetallicSmoothness": "sRGB выключен; R metallic, A smoothness=1−roughness, G/B0",
+    "tiling": "Метрический масштаб уже записан в UV0; material tiling оставить1,1",
+    "glass": "Dusty_WindowGlass: Transparent mode3, standard_alpha0.0→_Color.a; roughness0.12→MetallicSmoothness A224/255≈0.88. Эти параметры независимы. Cycles transmission1/IOR1.52/Alpha1 сохранены, Standard не является полной физической рефракцией."
+  },
+  "provenance": "vendor/resource-provenance.json",
+  "passport": "PASSPORT.md",
+  "proof_views": {
+    "prop_actual_import": "previews/REALISM-ENV-001_prop_r4.png",
+    "bucket_base_normal_bound_inspection": "previews/REALISM-ENV-001_bucket-base-uv_r4.png",
+    "pipe_end_normal_bound_inspection": "previews/REALISM-ENV-001_pipe-end-uv_r4.png",
+    "facade_close_unchanged_from_r3": "previews/REALISM-ENV-001_close_r2.png"
+  },
+  "author_evidence": [
+    "evidence/export-validation-r3.json",
+    "evidence/blender-validation-r3.json",
+    "evidence/standard-packed-validation.json",
+    "evidence/uv-only-diff-r4.json",
+    "evidence/blender-reimport-r4.json",
+    "evidence/uv-patch-operation.json",
+    "evidence/glass-consistency-r5.json",
+    "evidence/material-only-diff-r5.json",
+    "evidence/glass-regression-r5.log",
+    "evidence/tangent-diagnostic-report.json",
+    "evidence/unity-alpha-calibration-reference.json"
+  ],
+  "author_checks": {
+    "actual_blender_obj_reimport_r5": true,
+    "actual_obj_material_slots_bound_to_source_r5": 80,
+    "actual_obj_missing_material_bindings_r5": 0,
+    "actual_obj_triangles_r5": 32674,
+    "glass_old_producer_mismatch_reproduced": true,
+    "glass_effective_shader_registry_roughness_r5": 0.12,
+    "glass_packed_pixels_checked_r5": 256,
+    "glass_packed_A_byte_r5": 224,
+    "glass_standard_alpha_r5": 0.0,
+    "mesh_uv_normals_source_blend_unchanged_from_r4": true,
+    "other_48_PNG_unchanged_from_r4": true,
+    "inherited_checks": "r3:49PNG/31vendor maps/13packed maps; r4:actual import/normal-bound cap renders/UV-only diff. В r5 повторён узкий glass regression и actual import3OBJ; остальные карты побайтно прежние.",
+    "unity_import_r5": "not-verified",
+    "independent_review_r5": "narrow-retest-pending",
+    "owner_acceptance": "awaiting-owner"
+  },
+  "collision": "Не подготовлены в рамках этого эталона качества",
+  "lod": "Не подготовлены в рамках этого эталона качества",
+  "limitations": [
+    "Статический внешний фрагмент; нет игрового интерьера/взаимодействия с окном.",
+    "Коллизии/LOD/UV2/игровой бюджет производительности не подготовлены; это эталон качества, не готовый игровой prefab.",
+    "Контекстный грунт — фотофактура с небольшим mesh displacement, не игровая растительность.",
+    "Калибровка alpha0 относится только к Unity Standard Transparent/Fresnel; физическая рефракция не реализована. Она не меняет A MetallicSmoothness или Blender transmission/IOR.",
+    "Два Unity tangent corner отклоняются на длинных узких треугольниках2мм фаски. UV/Jacobian валидны; вероятна потеря углового веса float32/Mikk, внутренний Unity-код не трассировался. Geometry/UV в r5 не менялись.",
+    "Исторические source/export/PNG r1–r4 сохранены; активный экспорт только export/r5 по этому handoff.",
+    "Нового Unity/GUI/игрового прогона r5 автор не выполнял; независимый retest и owner approval ожидаются.",
+    "Правка не разрешает массово оформлять карту или менять terrain/physics."
+  ],
+  "source_recipe_notes": "Унаследованные рецепты r1–r4 — история изготовления. В r5 исправлены glass effective roughness в create_realism.py и canonical standard_alpha/MTL writer в finalize_realism_r2.py. Исходник .blend не пересоздавался и побайтно равен r4; не запускать исторические генераторы поверх frozen-пакета.",
+  "glass_effective_parameters": {
+    "roughness_fallback": 0.12,
+    "standard_alpha": 0.0,
+    "standard_alpha_property": "_Color.a",
+    "metallic_smoothness_A_byte": 224,
+    "metallic_smoothness_A": 0.8784313725490196,
+    "smoothness_target": 0.88,
+    "metallic_R": 0,
+    "cycles_transmission": 1,
+    "cycles_ior": 1.52,
+    "cycles_alpha": 1,
+    "external_renderer_calibration_reference": "evidence/unity-alpha-calibration-reference.json"
+  },
+  "proof_view_notes": "PNG унаследованы из r2–r4 и показывают прежнее физическое стекло/геометрию Blender. r5 меняет передачу материала Unity Standard; нового рендера/Unity-прогона r5 автор не заявляет.",
+  "inherited_uv_correction_r4": {
+    "issue": "VIS-QA-REALISM-ENV-001",
+    "baseline": "Неизменяемая r3 в ../realism-v1",
+    "baseline_manifest_sha256": "6b67f5d53218b5bbfb16cecf7bf63a4b4174c5c0a79c655d7ee49167ac6b796e",
+    "changed": "Только planar UV:124tri cap-поверхностей Bucket_320mm и48tri торцов Downpipe_90mm; source изменяет два n-gons и24 quads",
+    "unchanged": "Все строки v/vn, порядок и vertex-normal индексы faces, число треугольников/bounds/materials и resolved UV остальных поверхностей прежние; context OBJ побайтно совпадает",
+    "not_targeted": "400 degenerateUVtri однотонного крепежа без пространственных карт намеренно сохранены",
+    "uv_serialization": "Новые vt отделяют cap-чарты явным швом; индексы vt остальных faces сдвигаются, но resolved UV значения не меняются"
+  },
+  "correction": {
+    "baseline": "Неизменяемая r4 в ../realism-v1-r4",
+    "baseline_manifest_sha256": "0014776b673c097c67176ab2a74429aeebe9cac27f0f7b9664648e5bcca939fe",
+    "changed": "Только Dusty_WindowGlass: producer/registry roughness0.75→эффективная0.12; packed smoothness A64→224; canonical standard_alpha0.0 вместо standard_base_alpha0.24; соответствующий MTL d0.0 и binding guide.",
+    "unchanged": "Все3 OBJ, вся геометрия/UV/normal/topology/bounds/32674tri, source .blend, остальные48PNG/12packed maps, vendor/права и прочие материалы побайтно прежние.",
+    "exact_diff": "evidence/material-only-diff-r5.json",
+    "regression": "evidence/glass-consistency-r5.json",
+    "not_targeted": "Tangent-наблюдение2 corner не стало поводом менять mesh;400 UV-degenerate tri однотонного крепежа без spatial maps не затронуты."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "assetId": "fp_female_bare_arms",
+  "version": "v1",
+  "taskId": "01a19842-c71a-756f-aa36-da6f03be5389",
+  "geometryTaskId": null,
+  "dateMoscow": "2026-11-01",
+  "source": "Официальный Meshy CLI/API; оригинальный экспорт без изменения масштаба",
+  "sourceFileName": "model.glb",
+  "reportedCredits": 35,
+  "license": {
+    "selectionObservedAtSubmission": null,
+    "accountTierObserved": "Premium",
+    "sourceTerms": "https://www.meshy.ai/terms-of-use",
+    "note": "Premium подтверждён на аккаунте; частное владение платных результатов по официальной справке, отдельного license-переключателя API нет.",
+    "ownershipHelp": "https://help.meshy.ai/en/articles/10137554-what-is-the-ownership-of-the-generated-models"
+  },
+  "gltfAsset": {
+    "generator": "pygltflib@v1.16.5",
+    "version": "2.0"
+  },
+  "meshes": 1,
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 1.0,
+        "roughnessFactor": 1.0,
+        "baseColorTexture": {
+          "index": 0,
+          "texCoord": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1,
+          "texCoord": 0
+        }
+      },
+      "normalTexture": {
+        "index": 2,
+        "texCoord": 0
+      },
+      "alphaMode": "OPAQUE",
+      "doubleSided": true
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 1,
+      "source": 1
+    },
+    {
+      "sampler": 2,
+      "source": 2
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/jpeg",
+      "bufferView": 4
+    },
+    {
+      "mimeType": "image/jpeg",
+      "bufferView": 5
+    },
+    {
+      "mimeType": "image/jpeg",
+      "bufferView": 6
+    }
+  ],
+  "files": [
+    {
+      "path": "raw/fp_female_bare_arms-original.glb",
+      "bytes": 23355124,
+      "sha256": "4cbea59c18468af8d1d64587d32ec4462a0620ff4481d0b52c7944deff9fd145"
+    },
+    {
+      "path": "textures/embedded-00.jpg",
+      "bytes": 10755612,
+      "sha256": "1eddf8443873a129d4a5162604259049573e39f2b8fbe51a1d8b7c39e7a0239a"
+    },
+    {
+      "path": "textures/embedded-01.jpg",
+      "bytes": 913571,
+      "sha256": "b002ce40a9091f5e6c00da6bb04c5b8f2d577ae9d645a2a2d995c58922dd21a9"
+    },
+    {
+      "path": "textures/embedded-02.jpg",
+      "bytes": 7653206,
+      "sha256": "e3965bf89f6d1316228abbfb71b1a92bbdb15908bff40c1904813e06c1191681"
+    },
+    {
+      "path": "previews/texture_0_base_color.png",
+      "bytes": 23435612,
+      "sha256": "7036175887feebd403f63ef133b7588b9526f49d3a3ac3d6f8d5ae2e14943469"
+    },
+    {
+      "path": "previews/texture_0_metallic.png",
+      "bytes": 47772,
+      "sha256": "a3c48e1a60c54596d53630f5763920103a3e27e5038e36e426ee71ef4a3ecf97"
+    },
+    {
+      "path": "previews/texture_0_normal.png",
+      "bytes": 18249054,
+      "sha256": "a4fe1c70e1085f197daf11893a03aa3f7f36350b6d8c32fd80593d213793f8ad"
+    },
+    {
+      "path": "previews/texture_0_roughness.png",
+      "bytes": 914214,
+      "sha256": "eb708ee3877573d0727a63be49f1948ebe6e18f1e3fdbac4bcd82e5cbcc7e48c"
+    },
+    {
+      "path": "previews/thumbnail.png",
+      "bytes": 60233,
+      "sha256": "8ef49714605648f6abaa3ca2a48f96a13d5916c2f120c8f2505395c42fd618a7"
+    }
+  ],
+  "validation": {
+    "glbHeaderLengthChunks": true,
+    "sha256": true,
+    "unityVerified": false
+  },
+  "limitations": [
+    "High-poly источник: требуются масштаб/pivot/LOD/коллизии и игровой просмотр",
+    "Изображения извлечены без перекодирования; связи карт в materials/textures/images",
+    "До игрового импорта разделить пару на самостоятельные компоненты рук; единый парный highpoly не готовый FP-asset.",
+    "Установить анатомические Left/Right по кистям, не по стороне PNG; проверить/исправить пальцы, зеркальность, скрытые поверхности и мосты.",
+    "Сделать retopology/FP-rig/скиннинг, затем проверить хваты и анимации; автоматический humanoidrig на пару не запускать.",
+    "Дополнительный vendor-экспорт в VENDOR-FBX.json; соответствие геометрии с GLB и импорт в игру требуют проверки.",
+    "Vendor FBX+4PBR сохранены; скелет/скиннинг отсутствуют, игровой импорт не проверен."
+  ],
+  "additionalVendorExport": "VENDOR-FBX.json",
+  "rigStatus": "not_rigged"
+}

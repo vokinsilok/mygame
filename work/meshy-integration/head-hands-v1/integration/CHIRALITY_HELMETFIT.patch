@@ -1,0 +1,168 @@
+--- a/Assets/DevGame/S1/Editor/S3HeadHandsV1Builder.cs
++++ b/Assets/DevGame/S1/Editor/S3HeadHandsV1Builder.cs
+@@ -25,7 +25,7 @@
+         static readonly S1ItemTemplate[] Medicines = { S1ItemTemplate.Saline, S1ItemTemplate.Sedative, S1ItemTemplate.Splint, S1ItemTemplate.Painkiller, S1ItemTemplate.Antiseptic, S1ItemTemplate.Enterosorbent, S1ItemTemplate.Antibiotic };
+ 
+         [Serializable] public sealed class FileInput { public string source, sha256; }
+-        [Serializable] public sealed class MeshInput { public string source, sha256, meshName; }
++        [Serializable] public sealed class MeshInput { public string source, sha256, meshName; public bool reflectX; }
+         [Serializable] public sealed class PbrInput
+         {
+             public string name;
+@@ -42,6 +42,11 @@
+         {
+             public string template, sourcePrefab, sourceSHA256;
+             public Pose leftPose = new Pose(), rightPose = new Pose();
++        }
++        [Serializable] public sealed class HelmetFit
++        {
++            public float upOffset;
++            public float[] scale = { 1, 1, 1 };
+         }
+         [Serializable] public sealed class Settings
+         {
+@@ -50,6 +55,7 @@
+             public MeshInput[] headLods, leftLods, rightLods;
+             public PbrInput[] headMaterials, leftMaterials, rightMaterials;
+             public HeldInput[] held;
++            public HelmetFit helmetFit;
+             public float[] headLodTransitions = { .10f, .035f, 0 };
+             public float[] handLodTransitions = { .55f, .22f, 0 };
+         }
+@@ -65,6 +71,21 @@
+             public string asset;
+             public int vertices, triangles, materialSlots;
+             public Vector3 boundsCenter, boundsSize;
++        }
++        [Serializable] sealed class MeshImportReceipt
++        {
++            public string source, sourceSHA256, meshName, importedAsset;
++            public int lod;
++            public int[] trianglesPerSubmesh;
++            public bool reflectX;
++            public float importedMatrixDeterminant, bakedMatrixDeterminant;
++            public Vector3 boundsCenter, boundsSize;
++        }
++        [Serializable] sealed class HelmetFitReceipt
++        {
++            public string originalTemplate, originalSHA256, fittedTemplate;
++            public float upOffset;
++            public Vector3 scale, prefabBoundsCenter, prefabBoundsSize;
+         }
+         [Serializable] sealed class Receipt
+         {
+@@ -74,6 +95,8 @@
+             public List<FileHash> generated = new List<FileHash>();
+             public List<HeldReceipt> held = new List<HeldReceipt>();
+             public List<MeshReceipt> meshes = new List<MeshReceipt>();
++            public List<MeshImportReceipt> meshImports = new List<MeshImportReceipt>();
++            public HelmetFitReceipt helmetFit;
+             public int headLods = 3, hairShapesPerLod = 8, leftLods = 3, rightLods = 3;
+             public float maxHairDisplacementMeters = .02f;
+             public bool inGameVerified, ownerAccepted;
+@@ -145,6 +168,8 @@
+             var presentations = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<S2PresentationController>(true)).ToArray();
+             if (presentations.Length != 1) throw new InvalidOperationException("HEAD_HANDS_EXPECT_ONE_PRESENTATION");
+             var presentation = presentations[0];
++            var originalHelmet = presentation.Helmet;
++            if (config.helmetFit != null) presentation.Helmet = SaveFittedHelmet(originalHelmet, config.helmetFit, state);
+             var fallbacks = new[] { presentation.Food, presentation.Water, presentation.Bandage, presentation.Medkit, presentation.RepairKit, presentation.Radio };
+             var replaced = new HashSet<S1ItemTemplate>(HeldTemplates.Concat(Medicines));
+             var retained = (presentation.HeldPrefabOverrides ?? Array.Empty<S2PresentationController.HeldPrefabOverride>())
+@@ -163,6 +188,7 @@
+             presentation.HeldPrefabOverrides = entries.ToArray();
+             if (!fallbacks.SequenceEqual(new[] { presentation.Food, presentation.Water, presentation.Bandage, presentation.Medkit, presentation.RepairKit, presentation.Radio }))
+                 throw new InvalidOperationException("HEAD_HANDS_FALLBACK_CHANGED");
++            if (config.helmetFit == null && presentation.Helmet != originalHelmet) throw new InvalidOperationException("HEAD_HANDS_ORIGINAL_HELMET_CHANGED");
+             VerifyProtected(state);
+             EditorUtility.SetDirty(presentation);
+             if (!EditorSceneManager.SaveScene(scene, config.outputScene)) throw new IOException("HEAD_HANDS_SCENE_SAVE");
+@@ -193,6 +219,12 @@
+             RequireLods(config.headLods); RequireLods(config.leftLods); RequireLods(config.rightLods);
+             RequireMaterials(config.headMaterials, true); RequireMaterials(config.leftMaterials, false); RequireMaterials(config.rightMaterials, false);
+             RequireTransitions(config.headLodTransitions); RequireTransitions(config.handLodTransitions);
++            if (config.helmetFit != null)
++            {
++                var fit = config.helmetFit; Vector3 scale = Vector(fit.scale);
++                if (!Finite(fit.upOffset) || Mathf.Abs(fit.upOffset) > .20f || scale.x < .5f || scale.x > 1.5f || scale.y < .5f || scale.y > 1.5f || scale.z < .5f || scale.z > 1.5f)
++                    throw new InvalidDataException("HEAD_HANDS_HELMET_FIT_RANGE");
++            }
+             if (config.held == null || config.held.Length != HeldTemplates.Length) throw new InvalidDataException("HEAD_HANDS_EXPECT_FIVE_HELD");
+             var templates = new HashSet<S1ItemTemplate>();
+             foreach (var held in config.held)
+@@ -367,7 +399,9 @@
+                 throw new InvalidDataException("HEAD_HANDS_MESH_DATA " + path);
+             var mesh = Object.Instantiate(source);
+             // FBX-root conversion is included: every generated mesh stores metres in an identity transform.
+-            Matrix4x4 matrix = selectedFilter.transform.localToWorldMatrix; Matrix4x4 normalMatrix = matrix.inverse.transpose;
++            Matrix4x4 importedMatrix = selectedFilter.transform.localToWorldMatrix;
++            Matrix4x4 matrix = input.reflectX ? Matrix4x4.Scale(new Vector3(-1, 1, 1)) * importedMatrix : importedMatrix;
++            Matrix4x4 normalMatrix = matrix.inverse.transpose;
+             var vertices = source.vertices; var normals = source.normals; var tangents = source.tangents;
+             for (int i = 0; i < vertices.Length; i++)
+             {
+@@ -388,7 +422,9 @@
+                     for (int i = 0; i < triangles.Length; i += 3) { int swap = triangles[i]; triangles[i] = triangles[i + 1]; triangles[i + 1] = swap; }
+                     mesh.SetTriangles(triangles, slot, false);
+                 }
+-            mesh.RecalculateBounds(); return mesh;
++            mesh.RecalculateBounds();
++            state.receipt.meshImports.Add(new MeshImportReceipt { source = input.source, sourceSHA256 = input.sha256, meshName = input.meshName, importedAsset = path, lod = lod, trianglesPerSubmesh = Enumerable.Range(0, mesh.subMeshCount).Select(slot => (int)mesh.GetIndexCount(slot) / 3).ToArray(), reflectX = input.reflectX, importedMatrixDeterminant = importedMatrix.determinant, bakedMatrixDeterminant = matrix.determinant, boundsCenter = mesh.bounds.center, boundsSize = mesh.bounds.size });
++            return mesh;
+         }
+         static void RequireSlots(Mesh mesh, Material[] materials)
+         {
+@@ -543,6 +579,30 @@
+             state.generated.Add(target);
+             return AssetDatabase.LoadAssetAtPath<GameObject>(target) ?? throw new InvalidOperationException("HEAD_HANDS_GENERATED_HELD_MISSING");
+         }
++        static GameObject SaveFittedHelmet(GameObject template, HelmetFit fit, BuildState state)
++        {
++            if (template == null) throw new InvalidOperationException("HEAD_HANDS_ORIGINAL_HELMET_MISSING");
++            string source = AssetDatabase.GetAssetPath(template);
++            RequireAssetPath(source, ".prefab");
++            if (source.StartsWith(Root + "/", StringComparison.Ordinal)) throw new InvalidOperationException("HEAD_HANDS_FITTED_HELMET_CANNOT_BE_SOURCE");
++            string sourceHash = Hash(source); Protect(state, source, sourceHash);
++            string target = Root + "/Generated/Equipment/FittedHelmet.prefab";
++            EnsureFolder(Root + "/Generated/Equipment");
++            var root = new GameObject("FittedHelmet") { layer = template.layer };
++            try
++            {
++                // Новый identity wrapper; исходный template остаётся вложенным prefab без Apply/Save.
++                var child = (GameObject)PrefabUtility.InstantiatePrefab(template, root.transform);
++                child.transform.localPosition += Vector3.up * fit.upOffset;
++                child.transform.localScale = Vector3.Scale(child.transform.localScale, Vector(fit.scale));
++                var bounds = S2RenderClone.Bounds(root);
++                if (PrefabUtility.SaveAsPrefabAsset(root, target) == null) throw new IOException("HEAD_HANDS_FITTED_HELMET_SAVE");
++                state.receipt.helmetFit = new HelmetFitReceipt { originalTemplate = source, originalSHA256 = sourceHash, fittedTemplate = target, upOffset = fit.upOffset, scale = Vector(fit.scale), prefabBoundsCenter = bounds.center, prefabBoundsSize = bounds.size };
++            }
++            finally { Object.DestroyImmediate(root); }
++            state.generated.Add(target);
++            return AssetDatabase.LoadAssetAtPath<GameObject>(target) ?? throw new InvalidOperationException("HEAD_HANDS_FITTED_HELMET_MISSING");
++        }
+         static void AddArm(Transform anchor, string name, Mesh[] meshes, Material[] materials, Pose pose, float[] transitions)
+         {
+             var root = new GameObject(name) { layer = anchor.gameObject.layer }; root.transform.SetParent(anchor, false);
+--- a/Assets/DevGame/S1/Editor/S3HeadHandsV1Preview.cs
++++ b/Assets/DevGame/S1/Editor/S3HeadHandsV1Preview.cs
+@@ -31,6 +31,8 @@
+             public string status = "editor-production-contact-sheet; not game verification";
+             public bool completed, inGameVerified, ownerAccepted;
+             public Vector3 templateBoundsCenter, templateBoundsSize, templateHeadBonePosition;
++            public string helmetTemplate;
++            public Vector3 helmetBoundsCenter, helmetBoundsSize;
+             public List<Frame> frames = new List<Frame>();
+             public List<string> errors = new List<string>();
+         }
+@@ -109,7 +111,10 @@
+                 var helmet = S2RenderClone.Create(helmetTemplate, bone);
+                 helmet.transform.position = bone.position + up * .065f; helmet.transform.rotation = Quaternion.LookRotation(-forward, up); helmet.transform.localScale = CounterScale(bone.lossyScale);
+                 HideLowerTemplateLods(helmet); visual.SetHairCovered(true);
+-                bounds.Encapsulate(S2RenderClone.Bounds(helmet));
++                var helmetBounds = S2RenderClone.Bounds(helmet);
++                report.helmetTemplate = AssetDatabase.GetAssetPath(helmetTemplate);
++                report.helmetBoundsCenter = helmetBounds.center; report.helmetBoundsSize = helmetBounds.size;
++                bounds.Encapsulate(helmetBounds);
+                 FrameHead(camera, bounds, forward, up); Capture(camera, sheet, report, output, "head-helmet-front.png", "helmet base hair front", -1, bounds);
+                 FrameHead(camera, bounds, Vector3.Cross(up, forward).normalized, up); Capture(camera, sheet, report, output, "head-helmet-side.png", "helmet base hair side", -1, bounds);
+                 Object.DestroyImmediate(body);

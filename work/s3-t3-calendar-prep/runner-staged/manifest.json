@@ -1,0 +1,32 @@
+{
+  "state": "STAGED_ONLY",
+  "date": "2026-10-31",
+  "new_file": "tools/s3/calendar-route.py",
+  "before_sha256": null,
+  "after_sha256": "d9b5af4e1bd074cd19dec58615a2229753f243b1da125256483e2529a7d25858",
+  "patch_sha256": "58aa8cf404c33d1e59ea466a756d3f536a522450f6c5434997b0c65def63894c",
+  "runtime_tested": false,
+  "native_pass": false,
+  "full_t3_complete": false,
+  "inputs": "inputsSHA.json",
+  "requires_review_and_coherent_build": true,
+  "limits": {
+    "cutoff": "seed N+900 actual UTC + monotonic guard",
+    "work_cutoff": "N+860",
+    "native_ipc_seconds": 30,
+    "inspect_cli_seconds": 30,
+    "materializer_seconds": 20,
+    "native_leg_including_cleanup_seconds": 210,
+    "phase_ack_seconds": 60,
+    "stdout": "at most1 note per60 seconds"
+  },
+  "cleanup": "Only own native handles/groups/leases; bounded attempt to restart own stopped world after D+160; never stop root controller/PG/Docker; failed data retained",
+  "unverified": [
+    "All executable runtime cases",
+    "UI framebuffer visual review",
+    "Automatic warning-delivered operation receipt ID is not exported by existing typed inspect",
+    "Full extra86400 expiry",
+    "Other42 actor persistent UID census / Windows / load / soak / backup"
+  ],
+  "active_paths_written": []
+}

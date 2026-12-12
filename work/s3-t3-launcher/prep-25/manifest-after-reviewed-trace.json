@@ -1,0 +1,166 @@
+{
+  "purpose": "devgame-s3-launcher-qa-prep-mac25-v1",
+  "state": "SOURCE_READY_NO_RELEASE_INSTALL_GUI_PASS",
+  "prepared_utc": "2026-11-01T10:21:23.245360+00:00",
+  "prerequisites": [
+    "full calendar completed by root with actual evidence",
+    "same T3 reviewer approval",
+    "all source/build/public before pins unchanged",
+    "existing signer derive-public equality by root before publisher",
+    "QA ports free or one matching owned t3-r1 controller"
+  ],
+  "planned": {
+    "qa_root": "/Users/vokinsilok/DevGame-local-s3-qa/releases",
+    "release_id": "s3.0.0-dev-qa-macos-r4",
+    "sequence": 4,
+    "channel": "TEST_ONLY",
+    "packaging_arch": "universal2",
+    "gui_native_arch": "arm64",
+    "source": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Builds/S1/macOS",
+    "entrypoint": "DevGameS1.app/Contents/MacOS/DevGameS3",
+    "python": "/private/tmp/devgame-s3-release-py312/bin/python",
+    "private_key_path": "/Users/vokinsilok/DevGame-local-s1/signing.pem",
+    "public_key_id": "s1-local-dev-01cf683821f6223e",
+    "public_pem_sha256": "671177bdd8203ab81b94f128bda2a931995ba7815538417dd08b5d337b690040",
+    "fresh_data_root": "/Users/vokinsilok/DevGame-local-s3-qa/launcher-mac25-r1",
+    "run": "t3-r1",
+    "ordinal": 49,
+    "credential_path_only": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/client-49.json",
+    "common_origin": "http://127.0.0.1:5280",
+    "world_loopback_port": 7977,
+    "coordinator_command": "python3 tools/s3/run-isolated.py up --run t3-r1"
+  },
+  "immutable_public_inputs": {
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-25/BUILD_HASHES.json": "49bc554648637dc6898c54f9fdd0192162a5f178ba75761b84fa9ca9af052840",
+    "/Users/vokinsilok/DevGame/work/s3-start/launcher-handoff.md": "ee4a1eb8fb1b640b23db8262be84d8fdb21b0ffc20947aa02383daa94f9723ae",
+    "/Users/vokinsilok/DevGame/work/s3-start/launcher-normal-witness-before-qa.json": "6705bdc15c3b5ad3732724b811335294a2033294bea174e5086ba4d75cc86d3d",
+    "/Users/vokinsilok/DevGame/work/s3-start/release-runtime-dependencies.log": "aae2a7446e09f481959e342b49544d30fed82324206023cf590ed844071ab9d3",
+    "/Users/vokinsilok/DevGame/apps/common-server/package-s1.py": "e4713b86d28ec6ea64f0780f9ca4b4f0078d2fbaab91db3c83caee485e792e25",
+    "/Users/vokinsilok/DevGame/apps/common-server/S1ReleaseEndpoints.cs": "97dcd640b03c4d781a749101ad62181e8ad77ab1129e3dd74447ef413704d783",
+    "/Users/vokinsilok/DevGame/apps/launcher/tools/package-macos.py": "2b5255bc85d7547daa47d1f7d7d6564a18f039e5a8a47dbff97855f7b5aca7a6",
+    "/Users/vokinsilok/DevGame/tools/s3/isolated-world.py": "f629a5d364ea541c2ae59c71397b20a7500fb51f1962d134f004dbcacaad18ab",
+    "/Users/vokinsilok/DevGame/tools/s3/run-isolated.py": "6ee6ccdb29e9029697348b95a4ed7af9f922226b261a21a03ac5159575069735",
+    "/Users/vokinsilok/DevGame/tools/release-delivery/release_delivery.py": "a99e952bc8d7c2b097ce75f4956e3d9bc821e136928f0afdfe0c60d85c453dd1",
+    "/Users/vokinsilok/DevGame/tools/release-delivery/requirements.lock": "d82ab8678de28f5c759e8a74de24776ee7169fddb3dd76517c2215b2154efb27",
+    "/Users/vokinsilok/DevGame/apps/unity/DevGame/Packages/packages-lock.json": "300fefd1e83c9f252ef9eef1278babb611ae116a46e569a7dbeb7b01c479e97d",
+    "/Users/vokinsilok/DevGame/apps/unity/DevGame/Builds/S1/macOS/s3-build.json": "8bdd821bfac4d71c45ed71aaddcd29475a4daa039a7ea8849855e6ea3c9b6f76",
+    "/Users/vokinsilok/DevGame/apps/unity/DevGame/Builds/S1/macOS/DevGameS1.app/Contents/Info.plist": "7bd30dcb165f0f8110b2058c6d79f16942e0dab5c084272d6f02e47c8dd26858",
+    "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Microphone.cs": "70d1f6f2bdc5a2e2c22ce8bdbf11ff452cdab4a455c400cf74b07f1adb8c250b",
+    "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Communication.cs": "d2720f6d3d68099e2d1fa1571ed7a05941ef15c96971e79c2147b369ba4d536e",
+    "/Users/vokinsilok/DevGame/apps/launcher/DevGame.Launcher/S1ReleaseInstaller.cs": "ca689bd675518a84e0c6d33ff15e798a86b2911613e5b333aaa4f94b8bbaabee",
+    "/Users/vokinsilok/DevGame/apps/launcher/DevGame.Launcher/S1GameBridge.cs": "100e554dfeba51160d106774b8e078a9b72dc83875acaeb5a76a2be548abeb6e",
+    "/Users/vokinsilok/DevGame/apps/launcher/DevGame.Launcher/S1Window.cs": "55730c0341e4a44626a34898d829a7485becdc542a0b993532efb0ef16564361",
+    "/Users/vokinsilok/DevGame/apps/launcher/DevGame.Launcher/S1PlatformClient.cs": "1f8a19fd67ca477e9ec1ab1a7bb24bab1552a7cca341b4d4d174ac915d12ff44",
+    "/Users/vokinsilok/DevGame/apps/launcher/DevGame.Launcher/ReleaseManifest.cs": "7295a50df2d30b25d9f2dc80ebfccc805b272dc5bd02e1bd3301b03762b2e9ec",
+    "/Users/vokinsilok/DevGame/apps/launcher/DevGame.Launcher/InstallStore.cs": "c1ffa811a23d0930d40126ff2d5196f151f4828c620d4cb224f5cb0578e4b506",
+    "/Users/vokinsilok/DevGame/apps/launcher/DevGame.Launcher/InstallDurability.cs": "866f250b4c6a2864bfa298c04a750bc9ab5fddfe08bd0f4094e4e68aa1f2b006",
+    "/Users/vokinsilok/DevGame/apps/launcher/DevGame.Launcher/Program.cs": "342f79748155b3e0e59cdd3e18ce06b65e5d2dcbe2c3329efb818dbff1b40c47",
+    "/Users/vokinsilok/DevGame/apps/launcher/Builds/S3/DevGameLauncher.app/Contents/Info.plist": "c9700fd7ac83e686ce6c2b735dcea03629d2a46719fcd2a87db679725b75929b",
+    "/Users/vokinsilok/DevGame/apps/launcher/Builds/S3/DevGameLauncher.app/Contents/MacOS/DevGame.Launcher": "101054601bf4825e70afa1cdb1012111e5dbe269df97537f1dc562909c32ec9e",
+    "/Users/vokinsilok/DevGame/apps/launcher/Builds/S3/DevGameLauncher.app/Contents/MacOS/DevGame.Launcher.dll": "28c5f6f1b3c64b77faa8b28de59aeecdcc5c89093df9ec891c60960b5e70827b",
+    "/Users/vokinsilok/DevGame/apps/launcher/Builds/S3/DevGameLauncher.app/Contents/MacOS/DevGame.Launcher.deps.json": "032d28bcd02493e8b8e6ff60773c89af0c7586016e0901b34da1d3cc3313f57e",
+    "/Users/vokinsilok/DevGame/apps/launcher/Builds/S3/DevGameLauncher.app/Contents/MacOS/DevGame.Launcher.runtimeconfig.json": "f8bd1713a3691d58eb332a71675f129385b91e852b66e7b6761cae1f34d4efd2"
+  },
+  "qa_public_before": {
+    "/Users/vokinsilok/DevGame-local-s3-qa/releases/selected.json": "94955d5e63f1d6daf7a76442601f968dc09b512806610857c392859b5494b6db",
+    "/Users/vokinsilok/DevGame-local-s3-qa/releases/dev-trust.json": "1f496a40fe6ea02582a2050ece91c657dd15db05c68cd96358a241562ef67574",
+    "/Users/vokinsilok/DevGame-local-s3-qa/releases/s3.0.0-dev-qa-macos-r3/manifest.json": "edbcc66412fc684bdaabf6a91e168bd05249b1dcf839329118dd3971fd687872"
+  },
+  "normal_preservation": {
+    "/Users/vokinsilok/DevGame-local-s1/releases/selected.json": "6353fd03a528a62daf87952e61de69b457700121c9564420ef3841cf538cfb19",
+    "/Users/vokinsilok/DevGame-local-s1/releases/dev-trust.json": "e5acfd18f5bd08cebb11b429c80147834826bf8e1d408c4310e93aeb3c4e2241",
+    "/Users/vokinsilok/DevGame-local-s1/releases/s2.0.2-dev-macos-r6/manifest.json": "4e7423135fb5282621c86ae7d492244e15335bf406351efd08429233f20494d1",
+    "/Users/vokinsilok/DevGame-local-s1/releases/s2.0.2-dev-macos-r6/macos-universal2-client.tar": "78f574ec3f49f29f303c1257e644753741cc231e5639b77078140438d3242ff9"
+  },
+  "normal_install_marker_witness": {
+    "/Users/vokinsilok/Library/Application Support/DevGame/S1/installed-client/state.json": {
+      "exists": true,
+      "sha256": "7f4cf68002a822204f4f0fc494a0d0b58459b0b63728daf90f9b53915df91764",
+      "mode": "0o644",
+      "size": 413
+    },
+    "/Users/vokinsilok/Library/Application Support/DevGame/S1/installed-client/committed.json": {
+      "exists": true,
+      "sha256": "7f4cf68002a822204f4f0fc494a0d0b58459b0b63728daf90f9b53915df91764",
+      "mode": "0o644",
+      "size": 413
+    },
+    "/Users/vokinsilok/Library/Application Support/DevGame/S1/installed-client/initialized": {
+      "exists": true,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+      "mode": "0o644",
+      "size": 1
+    },
+    "/Users/vokinsilok/Library/Application Support/DevGame/S1/installed-client/pending.json": {
+      "exists": false
+    },
+    "/Users/vokinsilok/Library/Application Support/DevGame/S1/installed-client/ready.json": {
+      "exists": true,
+      "sha256": "7f4cf68002a822204f4f0fc494a0d0b58459b0b63728daf90f9b53915df91764",
+      "mode": "0o644",
+      "size": 413
+    }
+  },
+  "existing_signer_metadata_only": {
+    "path": "/Users/vokinsilok/DevGame-local-s1/signing.pem",
+    "mode": "0600",
+    "uid": 501,
+    "device": 16777231,
+    "inode": 53700980,
+    "size": 2484,
+    "mtime_ns": 1793185360936175928,
+    "nlink": 1,
+    "contents_read": false,
+    "private_sha256_collected": false
+  },
+  "mac25": {
+    "file_count": 311,
+    "all_files_match_candidate": true,
+    "inventory_sha256": "d05f612c7dda6f676903024aac6d00df6eac114c29eb417fcd2c60ce856f846c",
+    "executable_sha256": "f6c1cdb61d2451068e24cdd0400fedfbce52cd09adb209046a32378182e4b052",
+    "architectures_observed": [
+      "x86_64",
+      "arm64"
+    ],
+    "ngo": 204,
+    "character_format": 6,
+    "corpse_format": 3
+  },
+  "launcher_bundle": {
+    "path": "/Users/vokinsilok/DevGame/apps/launcher/Builds/S3/DevGameLauncher.app",
+    "files": 76,
+    "inventory_sha256": "11d95f741c6f8580dcf9d0c0f6f4302122407e413ef417ca2a2a197687127712",
+    "repackaged_here": false
+  },
+  "verification": {
+    "candidate_manifest_sha256": "49bc554648637dc6898c54f9fdd0192162a5f178ba75761b84fa9ca9af052840",
+    "marker_executable_sha_match": true,
+    "normal_historical_installer_witness_match": true,
+    "old_qa_signature_public_verified": true,
+    "old_qa_descriptor_payload_digest_match": true,
+    "old_qa_public_key_id_derived_match": true,
+    "signing_runtime_imports": {
+      "python": "3.12.13",
+      "cryptography": "50.0.2",
+      "cffi": "2.1.1",
+      "pycparser": "3.12"
+    },
+    "private_key_read": false,
+    "credentials_read": false,
+    "runtime_http_gui_executed": false,
+    "packager_executed": false,
+    "release_or_trust_written": false,
+    "active_source_changed": false,
+    "windows_runtime_excluded_by_owner": true,
+    "readme_python_blocks_ast": "PASS",
+    "readme_python_blocks_count": 4,
+    "readme_public_preflight_executed_readonly": "PASS",
+    "new_release_postcheck_schema_matches_production": "PASS",
+    "new_release_postcheck_executed": false,
+    "signer_guard_executed": false,
+    "gui_command_executed": false
+  },
+  "deliverables": {
+    "README.md": "e6fedea41c102fe8f3ab6a8ac8d152b09c3e1799d3e2bec2ff4406b183247390"
+  }
+}

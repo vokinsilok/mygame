@@ -1,0 +1,72 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_APPLIED",
+  "target": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+  "before": "b40659930b31ece4a8f219998376fe2aec6705ae77236803a88f6da83c4ada10",
+  "after": "5d66e5fc2bcf29fd8615d33923155c6e21d518505bbf506f1a6cb9fbf9672489",
+  "meta": "1219d7690bb8e6340893ba80c04a0e505975392c587c1548d87f51ecb7206790",
+  "replacements": [
+    [
+      "if (!current.IsDedicated && current.GetComponent<S3GameplayPresentationAdapter>() == null)",
+      "if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null && !current.IsDedicated && current.GetComponent<S3GameplayPresentationAdapter>() == null)"
+    ],
+    [
+      "if (game == null || game.IsDedicated) { enabled = false; return; }",
+      "if (game == null || game.IsDedicated || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) { enabled = false; return; }"
+    ]
+  ],
+  "full_inverse_exact": true,
+  "normal_graphics_entire_rest_of_class_byte_exact": true,
+  "current_source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-52-inventory-validation/source-pins.json",
+    "sha256": "1c5ab4571b502cdf7d4705ae41bdf217edd0093f4e5e1897fa38b9d42ea5dde3"
+  },
+  "source587_unchanged_at_staging": true,
+  "current52_native_menu0": {
+    "summary": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/native-19eeae3a59cc45a78a2b99b25c77d2fc/summary.json",
+      "sha256": "00913bfec21c120bdf930c37605d3f771e2168bb17d600478567ad81fe3831a0"
+    },
+    "last12_ordinary_snapshots_passed": true,
+    "step13": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/native-19eeae3a59cc45a78a2b99b25c77d2fc/step-0013.json",
+      "sha256": "a709af6928d84a4f86f7e183ee0a4c0f6f74492e29c941db308947cab5c2656b"
+    },
+    "actual_graphics_device": "Null",
+    "status": "PROBE_INTERNAL_ERROR",
+    "scope": "Actual Null graphics and attempted inventory-menu PROBE_INTERNAL_ERROR retained. Generic error does not locate exception or independently prove completed UI initialization; source Start lacks a Null guard. Not a graphical game/UI/GPU PASS or CPU cause proof."
+  },
+  "cohost_observations_not_causality": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/Root52-owned-cpu-observations-not-causality-r1.json",
+    "sha256": "1c4032dace99d49cb1d3025c6339817aceb4dd063f487daafb834571d477a218"
+  },
+  "only_behavior_delta": "No approved uGUI adapter attach or Start initialization with actual Null graphics. S3Hud transport/response store/native probe/NGO/physics/input intent/server authority/FPS/view/request cadence unchanged. Pre-attached authored component Start guard also applies. Graphical UI path source unchanged.",
+  "production_or_author_scene_or_saved_data_mutated": false,
+  "new_source_file_count": 587,
+  "source52_to53_change_count": 1,
+  "source41_to53_delta_count": 14,
+  "source41_to53_delta": [
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3SpawnPanel.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+    "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs"
+  ],
+  "required_after_source_ready": [
+    "ordinaryremaining22+parkedRO beforeapply",
+    "coherentMac53Windows31Linux38 compile0",
+    "nativeactualNull menu reports presentation_unavailable with owner snapshot/view/normalmovement preserved",
+    "graphicalUI finalgamecheck remains pending; headless is not GUI/GPU PASS",
+    "capacityretake with original50/30/600 and1320 requirements; no blind52repeat"
+  ],
+  "capacity_or_causal_CPU_improvement_proved": false,
+  "metadata_scope_qualification": "V1 gate inference was too strong for generic PROBE_INTERNAL_ERROR; only metadata qualified before source review, proposed2guards and all input/source hashes unchanged."
+}

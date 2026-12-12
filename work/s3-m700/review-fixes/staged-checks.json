@@ -1,0 +1,45 @@
+{
+  "mode": "source-reasoning-only-no-compilation-or-runtime",
+  "paths": [
+    {
+      "case": "same_pending_same_payload",
+      "expected": "Synchronous return before Resolve/Busy/lookup; no second timer."
+    },
+    {
+      "case": "same_pending_changed_payload",
+      "expected": "Synchronous rejection, original Pending preserved."
+    },
+    {
+      "case": "other_nonfire_during_pending_cancelled_while_lookup",
+      "expected": "Prior receipt can replay; if absent, pendingAtEntry blocks creation of a new timer."
+    },
+    {
+      "case": "new_fire_during_pending",
+      "expected": "After prior receipt lookup, fresh mutable checks and cancellation of still-existing Pending; no resurrection of original operation."
+    },
+    {
+      "case": "saved_receipt_after_hands_sleep_move",
+      "expected": "Actor+semantic payload checked; saved success before mutable prerequisites, no timer or proposal."
+    },
+    {
+      "case": "revoke_during_lane_or_event_history_prepare",
+      "expected": "preDispatchGuard false immediately before first send; no commit and no launch."
+    },
+    {
+      "case": "response_lost_after_real_commit_then_revoke",
+      "expected": "Exact request retry continues without another guard; own confirmed work and full durable versions accepted; CommitAttempted true; one launch despite missing owner ACK."
+    },
+    {
+      "case": "ordinary_prior_receipt_replay",
+      "expected": "CommitAttempted false; no new launch."
+    },
+    {
+      "case": "session_replacement_while_lookup",
+      "expected": "Identity/window recheck fails; no new mutation or ACK to replacement owner."
+    },
+    {
+      "case": "other_event_callsites",
+      "expected": "Optional guard defaults null; no added lifecycle guard or signature changes required at their callsites."
+    }
+  ]
+}

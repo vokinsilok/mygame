@@ -1,0 +1,55 @@
+{
+  "status": "WORKING_SET_INVENTORY_VALIDATION_AND_LANE_ROLLBACK_REVIEWED_APPLIED",
+  "source_files": 587,
+  "promotion_sha256": "edc231fc19e64356596b8788b0e3d01ec31ae8f89714b8309231fd9a9d846912",
+  "promotion_manifest": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-validation-hotpath-staged/manifest-review-v1.json",
+  "independent_source_review_accepted": true,
+  "reviewer": "/root/s3_t3_review_resume",
+  "review_basis": "Explicit edc231fc SOURCE-READY message, not performance or capacity PASS",
+  "review_document_sha256_at_apply": "781e7df651e3f3e99e5a0eb7bbee224088b08c02442014ad853f1401f593f0d4",
+  "changes": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "before": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5",
+      "after": "4538527fb0c3f89c492d20876ffb1e51ba8d22c4b28096f7d24318d97b20ffed",
+      "meta": "3408462f25174bb83812b189ded462f97d83de6c7da6335482466fb6ed4b3985",
+      "replacements": [
+        [
+          "var ids=new Dictionary<Guid,S1InventoryItem>();var slots=new HashSet<S1ItemSlot>();",
+          "var ids=new Dictionary<Guid,S1InventoryItem>();var slots=new HashSet<S1ItemSlot>();var originUtf8=new UTF8Encoding(false,true);"
+        ],
+        [
+          "!Enum.IsDefined(typeof(S1ItemSlot),item.Slot)",
+          "(byte)item.Slot>(byte)S1ItemSlot.Chamber"
+        ],
+        [
+          "new UTF8Encoding(false,true).GetByteCount(item.Origin)",
+          "originUtf8.GetByteCount(item.Origin)"
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "before": "1b71cfd63cf8d6154d8865913848e60eec2f29a85e2389618569b2984772c22d",
+      "after": "4f09fefa0e5fe7ef40cd8a97a4e805e9d22221b19529f08423d44f7625bcba14",
+      "meta": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af",
+      "replacements": [
+        [
+          "frameBudgetTicks=Math.Max(1,frequency/125*4); // 32 ms queued work на кадр; один owner может превысить бюджет.",
+          "frameBudgetTicks=Math.Max(1,frequency/125); // 8 ms на добавленную передачу queued owners за кадр."
+        ]
+      ],
+      "full_inverse_exact": true,
+      "exact_known8ms_rollback": true
+    }
+  ],
+  "other585_sources_exact": true,
+  "all_meta_and_scenes_exact": true,
+  "latest_parked50_assessment": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/retake-capture-7c5a4e6e28c24bd3a7a05eb6074d0ab8/baseline-assessment.json",
+    "sha256": "4fa149f2e10e9cb6600c1e78ce48c5bb15ac042f4ed2db631f38531ec4717fb1"
+  },
+  "acceptance_caps_physics_cadences_authority_unchanged": true,
+  "Unity_runtime_or_capacity_PASS": false
+}

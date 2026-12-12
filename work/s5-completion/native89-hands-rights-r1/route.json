@@ -1,0 +1,149 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v89_hands_rights_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 100007
+      }
+    },
+    {
+      "id": "noModeratorView",
+      "kind": "request",
+      "action": "admin-nlr-view",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947"
+      },
+      "allow_error": true,
+      "timeout": 30,
+      "expect": {
+        "response.error": "Нет локального права модерации"
+      }
+    },
+    {
+      "id": "noModeratorCorrection",
+      "kind": "request",
+      "action": "admin-nlr-correct",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947",
+        "version": 2,
+        "banOperation": "7c13010f-0566-500f-6328-4b312269f155",
+        "revision": 6,
+        "reason": "Проверка отсутствия права модерации у обычного живого QA-персонажа"
+      },
+      "allow_error": true,
+      "timeout": 30,
+      "expect": {
+        "response.error": "Нет локального права изменять эти подготовленные данные"
+      }
+    },
+    {
+      "id": "inventory",
+      "kind": "menu",
+      "menu": "inventory",
+      "timeout": 5
+    },
+    {
+      "id": "selectRifle",
+      "kind": "ui-button",
+      "button_name": "item:704b0216-04c5-40f0-8445-3297c5cd75a8",
+      "label": "Карабин К-1",
+      "timeout": 10
+    },
+    {
+      "id": "stow",
+      "kind": "ui-button",
+      "button_name": "action:StowHands",
+      "label": "Убрать из рук",
+      "expect_ack": true,
+      "timeout": 20
+    },
+    {
+      "id": "closeInventory",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "handsSettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 3
+    },
+    {
+      "id": "guard",
+      "kind": "capture",
+      "timeout": 15,
+      "expect": {
+        "weapon_template": 0,
+        "melee_motion.owner_rig_ready": true,
+        "melee_motion.owner_visible": true
+      }
+    },
+    {
+      "id": "airPunch",
+      "kind": "item-action",
+      "action": "Melee",
+      "melee_owner_commit": true,
+      "allow_error": true,
+      "timeout": 15,
+      "expect": {
+        "response.result": 2,
+        "response.fresh_owner_ack": true,
+        "response.impact_commit_owner_result": false
+      }
+    },
+    {
+      "id": "strikeFrame",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "strikeSettle",
+      "kind": "wait",
+      "seconds": 0.12,
+      "timeout": 3
+    },
+    {
+      "id": "lateFrame",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "guardSettle",
+      "kind": "wait",
+      "seconds": 0.7,
+      "timeout": 3
+    },
+    {
+      "id": "recoveredGuard",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "after",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 100007
+      }
+    }
+  ]
+}

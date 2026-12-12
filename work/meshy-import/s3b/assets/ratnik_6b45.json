@@ -1,0 +1,113 @@
+{
+  "assetId": "ratnik_6b45",
+  "status": "phase-a-staged-waiting-blender-ack",
+  "itemMapping": [
+    {
+      "itemType": "ArmorVest",
+      "templateId": 28
+    }
+  ],
+  "request": "work/meshy-import/s3b/requests/ratnik_6b45-v1.json",
+  "staging": "work/meshy-import/s3b/staged/ratnik_6b45-v1",
+  "source": {
+    "path": "assets-source/meshy/ratnik_6b45/v1/raw/ratnik_6b45-original.glb",
+    "sha256": "430de3e3a74ea935e592f6863de6085ce470af1cdbc4881f52e912a7bd3f7f46"
+  },
+  "meshCount": 1,
+  "primitiveCount": 1,
+  "materialCount": 1,
+  "skins": 0,
+  "animations": 0,
+  "nodeTransformsIdentity": true,
+  "boundsGLTFSource": {
+    "min": [
+      -0.8124189972877502,
+      -0.9515529870986938,
+      -0.49660998582839966
+    ],
+    "max": [
+      0.8123509883880615,
+      0.9505770206451416,
+      0.49508199095726013
+    ],
+    "size": [
+      1.6247699856758118,
+      1.9021300077438354,
+      0.9916919767856598
+    ]
+  },
+  "topology": {
+    "vertices": 671450,
+    "triangles": 1249786,
+    "edges": 1920006,
+    "connectedComponentsIncludingUVSplits": 1230,
+    "boundaryEdgesIncludingUVSplits": 90654,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 624713,
+    "exactDuplicatePositions": 46737,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "textureSources": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "21ebb9b5849400cd1d9b48662ee843507599441cdf32b19c7c4927ffa19aa9c5"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "deb4e49d814cbab45e2573506bbb3706c09686faaf4ec53a60cc36f57b2e3481"
+    },
+    {
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "a90c0b41a520088ebec07b332e932c956d529d4963c4d02afb90441b810e5dba"
+    }
+  ],
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Высота собранного бронежилета включая воротник/паховую панель; fit отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.8,
+    "uniformScaleToTarget": 0.4205811362751699,
+    "physicalDimensionsVerified": false
+  },
+  "scaledSourceXYZMetersIfApplied": [
+    0.6833476067613244,
+    0.8,
+    0.4170869384314822
+  ],
+  "futureLodBudgets": [
+    30000,
+    10000,
+    3000
+  ],
+  "futureNormalMode": "mixed",
+  "wearableRigFitVerified": false,
+  "staticUseOnlyUntilRigFit": true,
+  "notInCurrentCatalog": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "materialDoubleSided": [
+    true
+  ],
+  "limitations": [
+    "Только static icon/held/world подготовка; носимость/скининг/анимация не подтверждены.",
+    "Точные topology после metric weld и качество LOD проверяются только после отдельного ACK Blender.",
+    "ПМК-4: прозрачный визор не гарантирован материалом generated opaque.",
+    "Нет нового ItemTemplate/ID; пустой mapping означает будущую семью/реквизит."
+  ]
+}

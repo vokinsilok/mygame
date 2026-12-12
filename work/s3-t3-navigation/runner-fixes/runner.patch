@@ -1,0 +1,236 @@
+--- before/tools/s3/economic-route.py
++++ after/tools/s3/economic-route.py
+@@ -26,6 +26,17 @@
+ spec.loader.exec_module(native)
+ PURPOSE = native.PURPOSE
+ NGO_PROTOCOL = 204
++# Фиксированные наземные пути из scene157/v3 и завершённого native-маршрута v4.
++# Обратные/составные участки ещё требуют функционального прогона; коллизии не меняются.
++SURFACE_FRONT_TRADER = ((.5, 3.25), (-1, 4.75), (-1, 5), (-1.25, 5.25), (-1.25, 5.5), (-1.5, 5.75), (-1.5, 6))
++SURFACE_FRONT_REGISTRAR = ((.5, 3.25), (7.75, 3.25), (7.75, 4), (7.75, 5.5), (7.25, 6), (6.5, 6), (6.5, 7.75), (7.25, 8.5), (7.25, 8.75), (7.5, 9))
++SURFACE_REGISTRAR_STORAGE = ((7.5, 9), (7.25, 8.75), (7.25, 8.5), (6.5, 7.75), (6.5, 7), (6.25, 6.75), (6.25, 6.5), (6, 6.25), (6, 6))
++SURFACE_STORAGE_FRONT = ((6, 6), (7.25, 6), (7.75, 5.5), (7.75, 3.25), (.5, 3.25))
++SURFACE_BENCH_FRONT = ((-2.5, 6.5), (.5, 3.5), (.5, 3.25))
++SURFACE_TRADER_BENCH = ((-1.5, 6), (-1.75, 6.25), (-2.25, 6.25), (-2.5, 6.5))
++SURFACE_SHARED_BENCH = ((-5.5, 5.5), (-4.5, 5.5), (-4.25, 5.75), (-4, 5.75), (-3.75, 6), (-3.5, 6), (-3.25, 6.25), (-2.75, 6.25), (-2.5, 6.5))
++SURFACE_FRONT_AUCTION = ((.5, 3.25), (7.75, 3.25), (7.75, 4), (9.5, 5.75), (9.5, 7.75), (8.5, 8.75), (8.5, 9))
++SURFACE_AUCTION_GUIDE = ((11.5, 9), (9.5, 7), (9.5, 5.75), (8, 4.25), (8, 4))
+ OUTPUT = ROOT / 'work/s3-t3-economy'
+ PHASES = ('npc', 'bank', 'quests', 'group', 'group-quests', 'storage', 'r1', 'r2', 'r4')
+ DEPENDENCIES = (
+@@ -288,10 +299,10 @@
+     async def refresh(self, label='view'):
+         return await self.request('view', {}, label + '-view-' + str(self.sequence + 1))
+ 
+-    async def move(self, x, z, label):
++    async def move(self, x, z, label, *, tolerance=.15):
+         close = await self.command({'kind': 'menu', 'menu': 'close'}, label + '-close')
+         require(close.get('status') == 'presentation_hook_invoked', 'MOVEMENT_MENU_NOT_CLOSED')
+-        result = await self.command({'kind': 'move', 'x': x, 'z': z, 'tolerance': .45, 'sprint': False}, label)
++        result = await self.command({'kind': 'move', 'x': x, 'z': z, 'tolerance': tolerance, 'sprint': False}, label)
+         require(result.get('status') == 'movement_arrived', 'NATIVE_REAL_MOVEMENT_NOT_ARRIVED')
+         position = result.get('current_position', {})
+         require(math.hypot(position.get('x', 1e8) - x, position.get('z', 1e8) - z) <= .75,
+@@ -306,6 +317,10 @@
+             self.route.check(True, 'REAL_NETWORK_MOVEMENT')
+         else:
+             self.route.check(True, 'MOVEMENT_ALREADY_AT_TARGET')
++
++    async def walk(self, points, label):
++        for index, (x, z) in enumerate(points):
++            await self.move(x, z, label + '-waypoint-' + str(index), tolerance=.15)
+ 
+     async def paid(self, action, parameters, label):
+         quote = await self.request('service-quote', {'action': action, 'params': parameters}, label + '-quote')
+@@ -428,6 +443,8 @@
+         actor = self.actors[1]
+         for ordinal, point in [(1, (-1.5, 6)), (2, (1.5, 6)), (3, (0, 8))]:
+             # В одобренной сцене вход в мастерскую проверен native-показом по x=0.
++            if ordinal == 1:
++                await self.actors[ordinal].walk(SURFACE_FRONT_TRADER[::-1], 'trader-known-front-clear')
+             await self.actors[ordinal].move(0, 2.4, 'trader-south-approach')
+             await self.actors[ordinal].move(0, 5.2, 'trader-doorway')
+             await self.actors[ordinal].move(*point, 'trader-arrival')
+@@ -520,7 +537,7 @@
+ 
+     async def phase_group(self):
+         leader, member = self.actors[1], self.actors[2]
+-        await leader.move(5.5, 9.5, 'registrar-arrival')
++        await leader.walk(SURFACE_FRONT_TRADER[::-1] + SURFACE_FRONT_REGISTRAR[1:], 'registrar-arrival')
+         suffix = hashlib.sha256((self.values['run_id'] + self.args.route_id).encode()).hexdigest()[:8]
+         parameters = {'command': 'Create', 'kind': 'Squad', 'name': 'Караван ' + suffix, 'tag': 'К' + suffix}
+         before = money(leader.view)
+@@ -550,7 +567,7 @@
+ 
+     async def phase_group_quests(self):
+         leader, member = self.actors[1], self.actors[2]
+-        await leader.move(-1.5, 6, 'group-quest-trader')
++        await leader.walk(SURFACE_FRONT_REGISTRAR[::-1] + SURFACE_FRONT_TRADER[1:], 'group-quest-trader')
+         await leader.request('quest-accept', {'quest': 'zastava-group-materials', 'group': True}, 'group-quest-accept')
+         run = find(leader.view.get('runs', []), lambda row: row.get('group') is True and row.get('status') == 0,
+                    'GROUP_QUEST_RUN_MISSING')['id']
+@@ -566,7 +583,7 @@
+         await self.claims(leader, 'group-leader-reward'); await self.claims(member, 'group-member-reward')
+ 
+     async def enter(self, actor, bunker, label):
+-        await actor.move(-6, 6 + (actor.ordinal - 1) * 1.5, label + '-shared-entrance')
++        await actor.move(*((-5.5, 5.5) if actor.ordinal == 1 else (-4, 5.5)), label + '-shared-entrance')
+         await actor.request('storage', {'command': 'EnterBunker', 'bunker': bunker, 'point': 'shared'}, label + '-enter')
+         await actor.refresh(label + '-geometry')
+         room = find(actor.view.get('rooms', []), lambda row: row.get('Id') == bunker, 'VISITED_ROOM_GEOMETRY_UNAVAILABLE')
+@@ -574,17 +591,18 @@
+         require(all(type(origin.get(axis)) in (float, int) and math.isfinite(origin[axis]) for axis in ('X', 'Y', 'Z')),
+                 'VISITED_ROOM_ORIGIN_INVALID')
+         self.check(any(row['id'] == bunker and row.get('inside') for row in actor.view.get('bunkers', [])), 'ACTUAL_BUNKER_ENTRY')
+-        await actor.move(origin['X'] + (1.5 if actor.ordinal == 1 else -1.5), origin['Z'] + 2, label + '-clear-interior-entry')
++        await actor.move(origin['X'] + (1.5 if actor.ordinal == 1 else -1.5), origin['Z'] + 2, label + '-clear-interior-entry', tolerance=.45)
+         return origin
+ 
+     async def exit_room(self, actor, origin, label):
+-        await actor.move(origin['X'] + (0 if actor.ordinal == 1 else 1), origin['Z'], label + '-walk-to-exit')
++        await actor.move(origin['X'] + (1.5 if actor.ordinal == 1 else -1.5), origin['Z'] + 2, label + '-central-front-before-exit', tolerance=.45)
++        await actor.move(origin['X'] + (0 if actor.ordinal == 1 else 1), origin['Z'], label + '-walk-to-exit', tolerance=.45)
+         await actor.request('storage', {'command': 'ExitBunker'}, label + '-exit')
+         self.check(not any(row.get('inside') for row in actor.view.get('bunkers', [])), 'ACTUAL_BUNKER_EXIT')
+ 
+     async def phase_storage(self):
+         actor = self.actors[1]
+-        await actor.move(4, 6, 'personal-storage-point')
++        await actor.walk(SURFACE_FRONT_TRADER[::-1] + SURFACE_FRONT_REGISTRAR[1:] + SURFACE_REGISTRAR_STORAGE[1:], 'personal-storage-point')
+         await actor.refresh('personal-storage-baseline')
+         chosen = item(actor.view, 17)
+         uid, quantity, before = chosen['id'], chosen['quantity'], ids(actor.view)
+@@ -594,7 +612,7 @@
+                    'PERSONAL_DEPOSIT_UID_READBACK')
+         await actor.request('storage', {'command': 'WithdrawPersonal', 'point': 'storage-main', 'item': uid}, 'personal-withdraw')
+         self.check(ids(actor.view) == before, 'PERSONAL_WITHDRAW_SAME_UID_SET')
+-        await actor.move(-6, 6, 'personal-bunker-purchase-point')
++        await actor.walk(SURFACE_STORAGE_FRONT + SURFACE_BENCH_FRONT[::-1][1:] + SURFACE_SHARED_BENCH[::-1][1:], 'personal-bunker-purchase-point')
+         reply, quote = await actor.paid('storage', {'command': 'BuyPersonalBunker', 'point': 'shared'}, 'personal-bunker-buy')
+         personal = find(reply.get('bunkers', []), lambda row: row.get('title') == 'Личный бункер', 'PERSONAL_BUNKER_MISSING')['id']
+         self.check(quote['Personal'] > 0, 'PERSONAL_BUNKER_PRICE_EXPLICIT')
+@@ -605,14 +623,15 @@
+         self.group_room = find(actor.view.get('bunkers', []), lambda row: row.get('title', '').startswith('Бункер отряда'),
+                                'GROUP_BUNKER_MISSING')['id']
+         self.origin = await self.enter(actor, self.group_room, 'group-room-owner')
++        await self.actors[2].walk(((0, 5.2), (.5, 3.25)) + SURFACE_BENCH_FRONT[::-1][1:] + SURFACE_SHARED_BENCH[::-1][1:] + ((-4, 5.5),), 'group-room-member-surface')
+         self.member_origin = await self.enter(self.actors[2], self.group_room, 'group-room-member')
+         reply, _ = await actor.paid('storage', {'command': 'BuyEquipment', 'kind': 'Cupboard', 'permanent': False}, 'cupboard-buy')
+         self.cupboard = find(reply.get('equipment', []), lambda row: row.get('kind') == 'Cupboard' and row.get('owned'),
+                              'OWNED_CUPBOARD_MISSING')['id']
+         await actor.request('storage', {'command': 'PlaceEquipment', 'equipment': self.cupboard, 'bunker': self.group_room, 'slot': 0},
+                             'cupboard-place')
+-        await actor.move(self.origin['X'] - 2.8, self.origin['Z'] + 5, 'cupboard-owner-approach')
+-        await self.actors[2].move(self.origin['X'] - 4.8, self.origin['Z'] + 6, 'cupboard-member-approach')
++        await actor.move(self.origin['X'] - 2.8, self.origin['Z'] + 5, 'cupboard-owner-approach', tolerance=.45)
++        await self.actors[2].move(self.origin['X'] - 5.2, self.origin['Z'] + 5, 'cupboard-member-approach', tolerance=.45)
+ 
+     async def phase_r1(self):
+         actor, member = self.actors[1], self.actors[2]
+@@ -684,20 +703,24 @@
+         await member.request('society', {'command': 'AcceptInvitation', 'group': self.group}, 'r1-renew-consent')
+         if not any(row.get('id') == self.group_room and row.get('inside') for row in member.view.get('bunkers', [])):
+             self.member_origin = await self.enter(member, self.group_room, 'r1-rejoined-member')
+-            await member.move(self.origin['X'] - 4.8, self.origin['Z'] + 6, 'r1-rejoined-cupboard-approach')
++            await member.move(self.origin['X'] - 5.2, self.origin['Z'] + 5, 'r1-rejoined-cupboard-approach', tolerance=.45)
+         await member.request('storage', {'command': 'WithdrawCupboard', 'equipment': self.cupboard, 'item': uid}, 'r1-restored-member-withdraw')
+         self.check(uid in ids(member.view), 'R1_MEMBER_RESTORED_ACTUAL_SHARED_WITHDRAW')
+         await member.request('storage', deposit, 'r1-member-return-shared-item')
+         await actor.request('storage', {'command': 'WithdrawCupboard', 'equipment': self.cupboard, 'item': uid}, 'r1-owner-withdraw-shared-item')
+         self.check(uid in ids(actor.view), 'R1_SHARED_UID_RETURNED_BY_GAMEPLAY')
+         await self.exit_room(member, self.member_origin, 'r1-member-room')
+-        await member.move(-3, 6, 'r1-member-clear-outside')
++        await member.move(-4, 5.5, 'r1-member-clear-outside')
+         await self.exit_room(actor, self.origin, 'r1-owner-room')
+ 
+     async def phase_r2(self):
+         seller, first, second, owner = (self.actors[index] for index in (1, 2, 3, 0))
+-        for actor, point in ((seller, (8.5, 10)), (first, (11.5, 10)), (second, (10, 11.5))):
+-            await actor.move(*point, 'auction-physical-arrival')
++        # Дальние места занимаются первыми, чтобы клиенты не перекрывали общий подход.
++        for actor, approach, point in (
++                (second, ((0, 5.2), (.5, 3.25)) + SURFACE_FRONT_AUCTION[1:], (11.5, 9)),
++                (first, ((-4, 5.5),) + SURFACE_SHARED_BENCH[3:] + SURFACE_BENCH_FRONT[1:] + SURFACE_FRONT_AUCTION[1:], (10, 9)),
++                (seller, SURFACE_SHARED_BENCH + SURFACE_BENCH_FRONT[1:] + SURFACE_FRONT_AUCTION[1:], (8.5, 9))):
++            await actor.walk(approach + (point,), 'auction-physical-arrival')
+             await actor.refresh('auction-before')
+         weapons = [row for row in inventory(seller.view) if row.get('template') in (1, 30)
+                    and row.get('parent') == str(uuid.UUID(int=0))]
+@@ -796,10 +819,10 @@
+     async def phase_r4(self):
+         actor = self.actors[3]
+         # Два остальных QA игрока уходят с направления выстрела; command=move остаётся сетевым вводом.
+-        await self.actors[1].move(-2, 6, 'r4-peer-one-away-from-shot')
+-        await self.actors[2].move(2, 6, 'r4-peer-two-away-from-shot')
+-        await actor.move(6, 4, 'r4-guide-south-approach')
+-        await actor.move(8, 4, 'r4-east-facing-guide-range')
++        await self.actors[1].walk(SURFACE_FRONT_AUCTION[::-1] + ((0, 2.4), (-2, 2.4)), 'r4-peer-one-away-from-shot')
++        await self.actors[2].walk(((8.5, 9),) + SURFACE_FRONT_AUCTION[::-1][1:] + ((2, 2.4),), 'r4-peer-two-away-from-shot')
++        await actor.walk(SURFACE_AUCTION_GUIDE, 'r4-guide-south-approach')
++        await actor.move(8.75, 4, 'r4-east-facing-guide-range')
+         original = await self.setting('guide.combat.seconds')
+         await self.admin_change('guide.combat.seconds', 60, 'r4-period60')
+         await actor.refresh('r4-before-fire')
+@@ -832,8 +855,8 @@
+         await self.r4_travel(actor, 'guide-main', 'camp-road', 'backup', 'r4-after60-travel')
+         await actor.move(8, 380, 'r4-backup-guide-approach')
+         await self.r4_travel(actor, 'guide-backup', 'road-camp', 'main', 'r4-return-main')
+-        await actor.move(6, 4, 'r4-late-main-approach')
+-        await actor.move(8, 4, 'r4-late-guide-position')
++        await actor.walk(((0, 5.2), (.5, 3.25), (7.75, 3.25), (8, 4)), 'r4-late-main-approach')
++        await actor.move(8.75, 4, 'r4-late-guide-position')
+         late_offer = await actor.request('service-quote', {'action': 'storage', 'params': {'command': 'Travel',
+             'point': 'guide-main', 'route': 'camp-road', 'destination': 'backup'}}, 'r4-pre-late-extension-quote')
+         late_token = late_offer.get('detail', {}).get('service', {}).get('Token')
+--- before/tools/s3/provenance-route.py
++++ after/tools/s3/provenance-route.py
+@@ -94,7 +94,7 @@
+ 
+     async def sell_crafted_result(self, uid):
+         a = self.actor
+-        await a.move(-1.5, 6, 'crafted-bandage-trader')
++        await a.walk(economy.SURFACE_TRADER_BENCH[::-1], 'crafted-bandage-trader')
+         await a.refresh('crafted-bandage-sale-before')
+         trader = economy.find(a.view.get('traders', []), lambda row: row.get('near')
+                               and row.get('name') == 'Торговец заставы', 'CRAFT_RESULT_TRADER_NOT_NEAR')['id']
+@@ -118,8 +118,7 @@
+         a = self.actor
+         cloth = await self.gather(0, 'gather-interrupted-craft-cloth', active_run)
+         await self.services('interrupted-craft-return')
+-        await a.move(0, 8, 'C2-workbench-aisle')
+-        await a.move(-4, 8, 'C2-workbench-position')
++        await a.walk(economy.SURFACE_TRADER_BENCH, 'C2-workbench-position')
+         await a.refresh('C2-before-reservation')
+         before = core(a.view); owner = a.owner
+         C2 = self.operation(a.ordinal, 'C2-interrupted-bandage')
+@@ -136,7 +135,7 @@
+         self.check(a.owner == owner, 'C2_RECONNECTED_SAME_PUBLIC_ID')
+         await a.refresh('C2-after-reconnect-prepared')
+         self.check(core(a.view) == before and quantity(a.view, cloth) == 2, 'C2_CANCELLED_RESERVATION_PRESERVED_EXACT_CLOTH_AND_UIDS')
+-        await self.outside('C2-replay-away-from-workbench')
++        await self.outside('C2-replay-away-from-workbench', from_workbench=True)
+         rejected = await self.intent('CraftBandage', 'C2-reservation-only-replay-reject', uid=cloth,
+                                      operation=C2, replay=True, result=2)
+         await a.refresh('C2-after-rejected-replay')
+@@ -150,8 +149,9 @@
+         native.write_private(self.evidence / 'private-C2-interrupted.json',
+                              {'before': before, 'after': core(a.view), 'contract': self.interrupted_craft})
+ 
+-    async def outside(self, label):
+-        await self.actor.move(0, 5.2, label + '-inner-door')
++    async def outside(self, label, *, from_workbench=False):
++        points = economy.SURFACE_BENCH_FRONT if from_workbench else economy.SURFACE_FRONT_TRADER[::-1]
++        await self.actor.walk(points, label + '-garage-front')
+         await self.actor.move(0, 2.4, label + '-outer-door')
+ 
+     async def services(self, label):
+@@ -263,8 +263,7 @@
+         metal_b = await self.gather(1, 'gather-workshop-metal-b', workshop)
+         craft_cloth = await self.gather(0, 'gather-craft-cloth', workshop)
+         await self.services('workshop-return')
+-        await a.move(0, 8, 'workbench-inner-aisle')
+-        await a.move(-4, 8, 'workbench-position')
++        await a.walk(economy.SURFACE_TRADER_BENCH, 'workbench-position')
+         await a.refresh('craft-before')
+         before_craft = core(a.view)
+         craft_op = self.operation(a.ordinal, 'craft-bandage')

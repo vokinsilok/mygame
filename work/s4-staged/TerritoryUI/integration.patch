@@ -1,0 +1,99 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
+@@ -21,6 +21,8 @@
+         S3Hud transport;
+         GameplayPresentation gameplay;
+         CommercePresentation commerce;
++        TerritoryPresentation territoryView;
++        S4TerritoryPresentationBridge territoryBridge;
+         TMP_FontAsset font;
+         DevGame.S2.Content.S2CharacterPreview characterPreview;
+         readonly S3OwnerMapTexture ownerMap = new S3OwnerMapTexture();
+@@ -82,7 +84,7 @@
+         }
+ 
+         public bool IsActive => initialized && isActiveAndEnabled && game != null && game.LocalPlayer != null;
+-        bool HasModal => initialized && (gameplay.HasModal || commerce.IsOpen);
++        bool HasModal => initialized && (gameplay.HasModal || commerce.IsOpen || (territoryBridge?.IsOpen ?? false));
+         bool Capturing => S2SettingsPanel.IsCapturing || (game?.CommunicationOverlay?.IsCapturing ?? false);
+         public bool IsTextEditing
+         {
+@@ -125,6 +127,12 @@
+                 gameplay.Initialize(font);
+                 commerce = canvasRoot.AddComponent<CommercePresentation>();
+                 commerce.Initialize((RectTransform)canvasRoot.transform, font);
++                territoryView = canvasRoot.AddComponent<TerritoryPresentation>();
++                territoryView.Initialize((RectTransform)canvasRoot.transform, font);
++                territoryBridge = canvasRoot.AddComponent<S4TerritoryPresentationBridge>();
++                territoryBridge.Initialize(game, territoryView);
++                territoryView.CloseRequested += CloseAll;
++                territoryView.ModalChanged += ModalChanged;
+                 gameplay.ItemRequested += ItemRequested;
+                 gameplay.TradeConfirmed += ConfirmTrade;
+                 gameplay.RefreshRequested += RefreshRequested;
+@@ -213,7 +221,8 @@
+                 CloseAll();
+             if (Application.isFocused && !Capturing)
+             {
+-                if (Input.GetKeyDown(KeyCode.Escape) && HasModal) CloseAll();
++                if (Input.GetKeyDown(KeyCode.Escape) && HasModal)
++                { if (!(territoryBridge?.IsOpen == true && territoryBridge.Back())) CloseAll(); }
+                 else if (!IsTextEditing && Input.GetKeyDown(KeyCode.F8)) OpenLegacy();
+                 else if (!IsTextEditing && Input.GetKeyDown(S2Controls.Current.Inventory))
+                 { if (HasModal) CloseAll(); else ShowInventory(); }
+@@ -269,6 +278,13 @@
+             game.GetComponent<S2Hud>()?.Close();
+             commerce.ShowCatalog(BuildCatalog());
+             transport?.Request("view", new JObject());
++        }
++        public void ShowTerritories()
++        {
++            if (!IsActive || Capturing || game.LocalPlayer.ArrivalSelectionAllowed.Value || game.LocalPlayer.S3ControlBlocked.Value || game.S3Blocking) return;
++            CloseViews();
++            game.GetComponent<S2Hud>()?.Close();
++            territoryBridge?.Show();
+         }
+         public void CloseAll()
+         {
+@@ -290,6 +306,7 @@
+             quoteVisible = false;
+             gameplay.CloseAll();
+             commerce.Close();
++            territoryBridge?.Close();
+         }
+         void OpenLegacy()
+         {
+@@ -403,6 +420,7 @@
+         }
+         string StateDenied()
+         {
++            if (territoryBridge?.HasPendingMutation == true) return "Дождитесь подтверждения действия с территорией";
+             if (actor.Life.Value != (int)S2LifeState.Conscious) return "Персонаж не в сознании";
+             if (actor.Sleeping.Value) return "Сначала проснитесь";
+             if (actor.ArrivalSelectionAllowed.Value) return "Сначала выберите вход в мир";
+@@ -749,19 +767,21 @@
+             rect.SetParent(canvasRoot.transform, false); rect.anchorMin = new Vector2(.52f, .945f); rect.anchorMax = new Vector2(.965f, .995f); rect.offsetMin = rect.offsetMax = Vector2.zero;
+             NavigationButton(rect, "Снаряжение", 0, ShowInventory);
+             NavigationButton(rect, "Торговля", 1, ShowTradeCatalog);
+-            NavigationButton(rect, "Другие действия · F8", 2, OpenLegacy);
++            NavigationButton(rect, "Территории", 2, ShowTerritories);
++            NavigationButton(rect, "Другие действия · F8", 3, OpenLegacy);
+         }
+         void NavigationButton(RectTransform parent, string label, int column, Action clicked)
+         {
+             var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
+             var rect = (RectTransform)go.transform; rect.SetParent(parent, false);
+-            rect.anchorMin = new Vector2(column / 3f, 0); rect.anchorMax = new Vector2((column + 1) / 3f, 1);
++            rect.anchorMin = new Vector2(column / 4f, 0); rect.anchorMax = new Vector2((column + 1) / 4f, 1);
+             rect.offsetMin = new Vector2(3, 3); rect.offsetMax = new Vector2(-3, -3);
+-            go.GetComponent<Image>().color = new Color(.10f, .13f, .14f, .98f);
++            go.GetComponent<Image>().color = PresentationTheme.Raised;
++            go.AddComponent<ApprovedFocusRing>();
+             go.GetComponent<Button>().onClick.AddListener(() => clicked());
+             var text = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+             var tr = (RectTransform)text.transform; tr.SetParent(rect, false); tr.anchorMin = Vector2.zero; tr.anchorMax = Vector2.one; tr.offsetMin = tr.offsetMax = Vector2.zero;
+-            var tmp = text.GetComponent<TextMeshProUGUI>(); tmp.font = font; tmp.text = label; tmp.fontSize = 18; tmp.alignment = TextAlignmentOptions.Center; tmp.raycastTarget = false;
++            var tmp = text.GetComponent<TextMeshProUGUI>(); tmp.richText = false; tmp.font = font; tmp.text = label; tmp.fontSize = 18; tmp.alignment = TextAlignmentOptions.Center; tmp.raycastTarget = false;
+         }
+         static JToken Field(JToken token, string key) => (token as JObject)?[key];
+         static string Text(JToken token, string key) => Field(token, key)?.Type == JTokenType.Null ? "" : (string)Field(token, key) ?? "";

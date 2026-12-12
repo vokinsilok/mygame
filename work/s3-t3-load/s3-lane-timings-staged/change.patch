@@ -1,0 +1,247 @@
+--- a/S3WorldServer.cs
++++ b/S3WorldServer.cs
+@@ -36,6 +36,39 @@
+         bool s3Ready,s3MaintenanceRunning,s3WeaponCatalogPending;
+         double s3NextMaintenance;
+         int s3Queued;
++
++        // Ограниченные замеры времени: без аргументов запросов, идентификаторов и сохранённых данных.
++        enum S3TimingPart { RequestWait,RequestHold,Lookup,Resolve,LockWork,Apply,Commit,CalendarWait,CalendarHold,CalendarMaintain,PlayedCheckpoint,EventsWait,EventsHold,Projection,Spawns,Inventory,Availability,SendSerialize,SendDispatch,Navigation,PoseSave,Survival,StepS3,Count }
++        [Serializable] sealed class S3TimingRow { public string name;public long count;public double elapsed_ms_total,elapsed_ms_max; }
++        [Serializable] sealed class S3TimingReport {
++            public bool valid;public int queue_current,queue_max;public long queue_rejected,serialized_json_chars,serialized_json_utf8_bytes;
++            public string lane_owner;public double lane_current_age_ms;public S3TimingRow[] parts;
++        }
++        readonly long[] s3TimingCounts=new long[(int)S3TimingPart.Count],s3TimingTicks=new long[(int)S3TimingPart.Count],s3TimingMaxTicks=new long[(int)S3TimingPart.Count];
++        bool s3TimingValid=true;int s3TimingQueueMax,s3TimingOwner=-1;long s3TimingRejected,s3TimingJsonChars,s3TimingUtf8Bytes,s3TimingOwnedAt;
++        static long S3TimingBegin()=>System.Diagnostics.Stopwatch.GetTimestamp();
++        void S3TimingEnd(S3TimingPart part,long began) {
++            try { long ticks=S3TimingBegin()-began;if(ticks<0){s3TimingValid=false;return;}int i=(int)part;
++                unchecked{s3TimingCounts[i]++;s3TimingTicks[i]+=ticks;}if(ticks>s3TimingMaxTicks[i])s3TimingMaxTicks[i]=ticks;
++            }catch(Exception){s3TimingValid=false;}
++        }
++        void S3TimingOwn(S3TimingPart part,long began){s3TimingOwner=(int)part;s3TimingOwnedAt=began;}
++        void S3TimingRelease(S3TimingPart part,long began){S3TimingEnd(part,began);s3TimingOwner=-1;s3TimingOwnedAt=0;}
++        void S3TimingReject(){unchecked{s3TimingRejected++;}}
++        void S3TimingQueue(){if(s3Queued>s3TimingQueueMax)s3TimingQueueMax=s3Queued;}
++        void S3TimingJson(int chars,int bytes){unchecked{s3TimingJsonChars+=chars;s3TimingUtf8Bytes+=bytes;}}
++        S3TimingReport CaptureS3Timing() {
++            try {
++                double ms=1000d/System.Diagnostics.Stopwatch.Frequency;
++                var report=new S3TimingReport{valid=s3TimingValid,queue_current=s3Queued,queue_max=Math.Max(s3Queued,s3TimingQueueMax),queue_rejected=s3TimingRejected,
++                    serialized_json_chars=s3TimingJsonChars,serialized_json_utf8_bytes=s3TimingUtf8Bytes,
++                    lane_owner=s3TimingOwner<0?"":((S3TimingPart)s3TimingOwner).ToString(),lane_current_age_ms=s3TimingOwnedAt==0?0:Math.Max(0,(S3TimingBegin()-s3TimingOwnedAt)*ms),
++                    parts=new S3TimingRow[(int)S3TimingPart.Count]};
++                for(int i=0;i<report.parts.Length;i++){report.parts[i]=new S3TimingRow{name=((S3TimingPart)i).ToString(),count=s3TimingCounts[i],elapsed_ms_total=s3TimingTicks[i]*ms,elapsed_ms_max=s3TimingMaxTicks[i]*ms};s3TimingCounts[i]=s3TimingTicks[i]=s3TimingMaxTicks[i]=0;}
++                s3TimingQueueMax=s3Queued;s3TimingRejected=s3TimingJsonChars=s3TimingUtf8Bytes=0;return report;
++            }catch(Exception){s3TimingValid=false;return null;}
++        }
++
+         sealed class S3Work
+         {
+             public Guid Actor,Operation;
+@@ -180,17 +213,18 @@
+ #endif
+                         return;
+                     }
+-                    if(s3Queued>=64){SendS3(session,new JObject{["operation"]=operation.ToString("D"),["error"]="Мир занят. Повторите действие"});return;}
++                    if(s3Queued>=64){S3TimingReject();SendS3(session,new JObject{["operation"]=operation.ToString("D"),["error"]="Мир занят. Повторите действие"});return;}
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+                     ObserveS3AuctionRace(session,operation,request,"enqueue");
+ #endif
+-                    s3Queued++;_ = RunS3Request(session,operation,request);
++                    s3Queued++;S3TimingQueue();_ = RunS3Request(session,operation,request);
+                 }catch(Exception){SendS3(session,new JObject{["error"]="Недопустимая команда"});}
+             });
+         }
+         async Task RunS3Request(Session actor,Guid operation,JObject request)
+         {
+-            await s3Lane.WaitAsync(lifetime.Token);
++            long timingWait=S3TimingBegin();await s3Lane.WaitAsync(lifetime.Token);S3TimingEnd(S3TimingPart.RequestWait,timingWait);
++            long timingHold=S3TimingBegin();S3TimingOwn(S3TimingPart.RequestHold,timingHold);
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+             ObserveS3AuctionRace(actor,operation,request,"lane_start");
+ #endif
+@@ -202,16 +236,16 @@
+                 if(action=="view"){BindS3ClientProjection(actor,request);SendS3(actor,ProjectS3(actor,operation));return;}
+                 string intent=S3Hash(request.ToString(Formatting.None));
+                 RejectS3DocumentOperationReuse(operation,action);
+-                var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
++                long timingStage=S3TimingBegin();var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);S3TimingEnd(S3TimingPart.Lookup,timingStage);
+                 if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation);replay["message"]=(string)old["message"];replay["replayed"]=true;if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,replay);return;}
+                 if(action=="show-documents"){ShowS3OwnDocuments(actor,operation,request,intent);return;}
+-                var resolved=await ResolveS3Request(request);
++                timingStage=S3TimingBegin();var resolved=await ResolveS3Request(request);S3TimingEnd(S3TimingPart.Resolve,timingStage);
+                 var affected=S3AffectedCharacters(actor.Character,resolved).Append(actor.Character).Distinct().ToArray();
+-                work=await LockS3Work(actor.Character,operation,resolved,affected);
+-                bool readOnly=await ApplyS3Command(work);
++                timingStage=S3TimingBegin();work=await LockS3Work(actor.Character,operation,resolved,affected);S3TimingEnd(S3TimingPart.LockWork,timingStage);
++                timingStage=S3TimingBegin();bool readOnly=await ApplyS3Command(work);S3TimingEnd(S3TimingPart.Apply,timingStage);
+                 if(!readOnly){
+                     if(actor.Closing||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))throw new InvalidOperationException("Сессия завершена до подтверждения");
+-                    await CommitS3Work(work,intent);
++                    timingStage=S3TimingBegin();await CommitS3Work(work,intent);S3TimingEnd(S3TimingPart.Commit,timingStage);
+                 }
+                 var reply=ProjectS3(actor,operation);if(work.Detail["transfer"] is JObject transfer){transfer.Remove("SenderId");transfer.Remove("RecipientId");}if(work.Detail["trade"] is JObject trade)trade.Remove("ActorId");reply["detail"]=work.Detail;reply["message"]=work.Message;SendS3(actor,reply);
+             }catch(InvalidOperationException e){SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["error"]=e.Message});}
+@@ -222,7 +256,7 @@
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+                 ObserveS3AuctionRace(actor,operation,request,"terminal");
+ #endif
+-                UnlockS3Work(work);s3Lane.Release();s3Queued--;}
++                UnlockS3Work(work);S3TimingRelease(S3TimingPart.RequestHold,timingHold);s3Lane.Release();s3Queued--;}
+         }
+         async Task<S3Work> LockS3Work(Guid actor,Guid operation,JObject request,IEnumerable<Guid> affected)
+         {
+@@ -284,9 +318,9 @@
+         {
+             if(session?.Player==null||session.Closing||!game.Network.IsListening)return;
+             SanitizeS3CommunicationReply(session,message);
+-            message["server"]=serverId;string json=message.ToString(Formatting.None);int size=Encoding.UTF8.GetByteCount(json)*2+32;
++            long timingSerialize=S3TimingBegin();message["server"]=serverId;string json=message.ToString(Formatting.None);int utf8Bytes=Encoding.UTF8.GetByteCount(json);int size=utf8Bytes*2+32;S3TimingJson(json.Length,utf8Bytes);S3TimingEnd(S3TimingPart.SendSerialize,timingSerialize);
+             if(size>512000){Debug.LogWarning("S3_PROJECTION_LIMIT");return;}
+-            using(var writer=new FastBufferWriter(size,Allocator.Temp)){writer.WriteValueSafe(json);game.Network.CustomMessagingManager.SendNamedMessage("s3-result",session.Player.OwnerClientId,writer,NetworkDelivery.ReliableFragmentedSequenced);}
++            long timingDispatch=S3TimingBegin();try{using(var writer=new FastBufferWriter(size,Allocator.Temp)){writer.WriteValueSafe(json);game.Network.CustomMessagingManager.SendNamedMessage("s3-result",session.Player.OwnerClientId,writer,NetworkDelivery.ReliableFragmentedSequenced);}}finally{S3TimingEnd(S3TimingPart.SendDispatch,timingDispatch);}
+         }
+     }
+ }
+--- a/S3ProjectionServer.cs
++++ b/S3ProjectionServer.cs
+@@ -25,7 +25,7 @@
+         }
+         JObject ProjectS3(Session actor,Guid operation)
+         {
+-            var reply=S3ProjectionEnvelope(operation);
++            long timingProjection=S3TimingBegin();var reply=S3ProjectionEnvelope(operation);
+             try
+             {
+                 var realm=s3Realm;
+@@ -114,10 +114,10 @@
+                 S3ProjectProgress(reply,realm,self,group,now,budget);
+                 S3ProjectAdministration(reply,realm,actor.Character,budget);
+                 reply["dataEditors"]=ProjectS3DataEditors(actor);
+-                reply["spawns"]=ProjectS3Spawns(actor);
+-                reply["inventory"]=ProjectS3Inventory(actor);
++                long timingPart=S3TimingBegin();reply["spawns"]=ProjectS3Spawns(actor);S3TimingEnd(S3TimingPart.Spawns,timingPart);
++                timingPart=S3TimingBegin();reply["inventory"]=ProjectS3Inventory(actor);S3TimingEnd(S3TimingPart.Inventory,timingPart);
+                 reply["auctionTerms"]=new JObject{["listingFeePercent"]=realm.Auction.Settings.ListingFeePercent,["saleFeePercent"]=realm.Auction.Settings.SaleFeePercent,["bidStepPercent"]=realm.Auction.Settings.BidStepPercent,["durations"]=JArray.FromObject(realm.Auction.Settings.DurationsSeconds),["maximumActiveLots"]=realm.Auction.Settings.MaximumActiveLots};
+-                var availability=ProjectS3Availability(actor);reply["groupAvailability"]=availability["group"];reply["storageAvailability"]=availability["storage"];
++                timingPart=S3TimingBegin();var availability=ProjectS3Availability(actor);S3TimingEnd(S3TimingPart.Availability,timingPart);reply["groupAvailability"]=availability["group"];reply["storageAvailability"]=availability["storage"];
+                 reply["message"]="Сведения обновлены";
+                 if(Encoding.UTF8.GetByteCount(reply.ToString(Formatting.None))>240000)return S3ProjectionError(operation,"Сведения слишком объёмны. Повторите обновление");
+                 return reply;
+@@ -126,7 +126,7 @@
+             {
+                 // A projection never sends source exceptions, persisted documents or partial unrestricted DTOs.
+                 return S3ProjectionError(operation,"Сведения временно недоступны. Повторите обновление");
+-            }
++            }finally{S3TimingEnd(S3TimingPart.Projection,timingProjection);}
+         }
+         JObject S3ProjectionEnvelope(Guid operation)
+         {
+--- a/S3CalendarServer.cs
++++ b/S3CalendarServer.cs
+@@ -111,11 +111,12 @@
+         }
+         async Task RunS3Calendar()
+         {
+-            await s3Lane.WaitAsync(lifetime.Token);
+-            try{if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count>0)await SettleOneS3Lot();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0)await MaintainS3Calendar(true);await CheckpointS3PlayedTime();}
++            long timingWait=S3TimingBegin();await s3Lane.WaitAsync(lifetime.Token);S3TimingEnd(S3TimingPart.CalendarWait,timingWait);
++            long timingHold=S3TimingBegin();S3TimingOwn(S3TimingPart.CalendarHold,timingHold);
++            try{if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count>0)await SettleOneS3Lot();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0){long timingPart=S3TimingBegin();await MaintainS3Calendar(true);S3TimingEnd(S3TimingPart.CalendarMaintain,timingPart);}long timingPlayed=S3TimingBegin();await CheckpointS3PlayedTime();S3TimingEnd(S3TimingPart.PlayedCheckpoint,timingPlayed);}
+             catch(OperationCanceledException){}
+             catch(Exception e){Debug.LogWarning("S3_CALENDAR_PENDING "+e.GetType().Name);}
+-            finally{s3MaintenanceRunning=false;s3Lane.Release();}
++            finally{s3MaintenanceRunning=false;S3TimingRelease(S3TimingPart.CalendarHold,timingHold);s3Lane.Release();}
+         }
+         async Task MaintainS3Calendar(bool live)
+         {
+--- a/S3EventsServer.cs
++++ b/S3EventsServer.cs
+@@ -26,7 +26,8 @@
+             IDictionary<Guid,ExpeditionState> poststates,IList<S3AuthoritativeEvent> events,
+             IDictionary<Guid,ExpeditionState> consumedBefore=null,Action<S3Realm> edit=null,Func<bool> preDispatchGuard=null)
+         {
+-            await s3Lane.WaitAsync(lifetime.Token);
++            long timingWait=S3TimingBegin();await s3Lane.WaitAsync(lifetime.Token);S3TimingEnd(S3TimingPart.EventsWait,timingWait);
++            long timingHold=S3TimingBegin();S3TimingOwn(S3TimingPart.EventsHold,timingHold);
+             try{
+                 if(!s3Ready||s3Realm==null)throw new InvalidOperationException("S3_EVENT_WORLD_NOT_READY");
+                 var prior=await store.LoadWorldOperationAsync(worldId,raw.OperationId,lifetime.Token);
+@@ -68,7 +69,7 @@
+                 s3Realm=work.Realm;s3WeaponCatalogPending=false;
+                 foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
+                 return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
+-            }finally{s3Lane.Release();}
++            }finally{S3TimingRelease(S3TimingPart.EventsHold,timingHold);s3Lane.Release();}
+         }
+ 
+         async Task<S3EventCommitResult> ReloadS3EventCommit(IEnumerable<Guid> characters)
+--- a/S3ClockServer.cs
++++ b/S3ClockServer.cs
+@@ -13,13 +13,13 @@
+         void SendS3Navigation()
+         {
+             double real=Time.realtimeSinceStartupAsDouble;if(real<s3NextNavigation)return;s3NextNavigation=real+1;
+-            ExpireS3DocumentDeliveries();
++            long timingNavigation=S3TimingBegin();try{ExpireS3DocumentDeliveries();
+             long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+             foreach(var session in sessions.Values.Where(s=>s.Player!=null&&s.State!=null&&!s.Detached&&!s.Closing&&s.Authority!=null&&s.Authority.IsActive(real))){
+                 var group=S3SocietyRules.Membership(s3Realm.Society,session.Character);
+                 var map=S3ProjectMap(s3Realm,session.Character,group,now,new S3ProjectionBudget(24000));
+                 SendS3(session,new JObject{["type"]="navigation-update",["map"]=map,["navigation"]=S3NavigationEnvelope(session)});
+-            }
++            }}finally{S3TimingEnd(S3TimingPart.Navigation,timingNavigation);}
+         }
+         async Task CheckpointS3PlayedTime()
+         {
+--- a/S1Dedicated.cs
++++ b/S1Dedicated.cs
+@@ -329,8 +329,8 @@
+                 { s.NextSave = now + 2; _ = SavePose(pair.Key, s); }
+             }
+             if (File.Exists(Path.Combine(Path.GetTempPath(), "devgame-s1.stop"))) { _ = Shutdown(); return; }
+-            StepSurvival();
+-            StepS3();
++            long timingStep=S3TimingBegin();StepSurvival();S3TimingEnd(S3TimingPart.Survival,timingStep);
++            timingStep=S3TimingBegin();StepS3();S3TimingEnd(S3TimingPart.StepS3,timingStep);
+             StepProjectiles();
+             StepMutant();
+         }
+@@ -355,7 +355,7 @@
+         }
+         async Task<bool> SavePose(ulong client, Session s)
+         {
+-            s.Busy = true;
++            long timingPose=S3TimingBegin();s.Busy = true;
+             try {
+                 var next = s.State.Copy(); Capture(s, next);
+                 if (!s.SimulationDirty && next.X == s.State.X && next.Y == s.State.Y && next.Z == s.State.Z && next.Health == s.State.Health && next.DetectorChargeSeconds == s.State.DetectorChargeSeconds) return true;
+@@ -368,7 +368,7 @@
+                 return true;
+             }
+             catch (Exception) { Close(client, s); return false; }
+-            finally { s.Busy = false; }
++            finally { s.Busy = false;S3TimingEnd(S3TimingPart.PoseSave,timingPose); }
+         }
+         public void Intent(S1Player player, string operation, int action, Vector3 aim)
+         {
+--- a/S2RuntimeMetricsServer.cs
++++ b/S2RuntimeMetricsServer.cs
+@@ -70,13 +70,14 @@
+ #if UNITY_SERVER
+                 gc_collections=observedGcCollections,gc_counter_readable=!gcCounterFailed&&observedGcCollections>=0,gc_progress_observed=gcProgressObserved,
+ #endif
+-                working_set_bytes=workingSet}));
++                working_set_bytes=workingSet,s3=CaptureS3Timing()}));
+         }
+         [Serializable] sealed class WorldMetrics
+         {
+ #if UNITY_SERVER
+             public int gc_collections;public bool gc_counter_readable,gc_progress_observed;
+ #endif
++            public S3TimingReport s3;
+             public string purpose,run_id,server_id,version;public int protocol;public double unix_seconds;public long managed_bytes;
+             public double elapsed_seconds;public int updates,connected_sessions,simulated_bodies;public long network_ticks,working_set_bytes;
+             public float update_cpu_ms_p95,update_cpu_ms_p99,frame_interval_ms_p95,frame_interval_ms_p99;

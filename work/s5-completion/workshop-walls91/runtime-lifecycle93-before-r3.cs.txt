@@ -1,0 +1,57 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace DevGame.S1.Editor
+{
+    [InitializeOnLoad]
+    public static class S5WorkshopWallLifecycle93
+    {
+        const string Key="DevGame.S5.WallLifecycle93";
+        static S5WorkshopWallLifecycle93(){EditorApplication.playModeStateChanged+=Changed;}
+        static string Output=>Path.GetFullPath(Path.Combine(Application.dataPath,"../../../../work/s5-completion/workshop-walls91/runtime-lifecycle93.json"));
+        public static void Run()
+        {
+            if(!Application.isBatchMode||EditorApplication.isPlayingOrWillChangePlaymode||File.Exists(Output)||Array.IndexOf(Environment.GetCommandLineArgs(),"--s5-wall-lifecycle-qa")<0)throw new InvalidOperationException("S5_WALL_LIFECYCLE_EXPLICIT_BATCH_ONLY");
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);SessionState.SetInt(Key,1);EditorApplication.EnterPlaymode();
+        }
+        static void Changed(PlayModeStateChange state)
+        {
+            int stage=SessionState.GetInt(Key,0);if(stage==0)return;
+            if(state==PlayModeStateChange.EnteredPlayMode&&stage==1)
+            {
+                try
+                {
+                    string root="Assets/DevGame/S4/OriginalWorld/original-002/Repairs/unified-ground-081/Visual/";
+                    var scenes=new[]{"surface-15-16-visual","surface-16-16-visual"}.Select(n=>EditorSceneManager.LoadSceneInPlayMode(root+n+".unity",new LoadSceneParameters(LoadSceneMode.Additive))).ToArray();
+                    var filters=scenes.SelectMany(s=>s.GetRootGameObjects()).SelectMany(r=>r.GetComponentsInChildren<MeshFilter>(true)).Where(f=>f.sharedMesh!=null).ToArray();
+                    var originals=filters.ToDictionary(f=>f,f=>f.sharedMesh);
+                    var materials=filters.Where(f=>f.GetComponent<MeshRenderer>()!=null).ToDictionary(f=>f,f=>f.GetComponent<MeshRenderer>().sharedMaterials);
+                    var node=new GameObject("S5 isolated wall lifecycle");var profile=node.AddComponent<S3ApprovedRenderProfile>();
+                    var apply=typeof(S3ApprovedRenderProfile).GetMethod("ApplyWorkshopWalls",BindingFlags.Instance|BindingFlags.NonPublic);
+                    foreach(var scene in scenes)apply.Invoke(profile,new object[]{scene});
+                    File.WriteAllText(Output+".diagnostic-r2.json",new JObject{["scenes"]=JArray.FromObject(scenes.Select(x=>new{name=x.name,loaded=x.isLoaded,roots=x.rootCount})),["appliedCount"]=profile.WorkshopWallRepairCount,["resources"]=Resources.LoadAll<Mesh>("S5WorkshopWalls93").Length,["filters"]=JArray.FromObject(filters.Where(f=>f.name.Contains("Front")||f.name.Contains("BackWall")||f.name.Contains("LeftWall")||f.name.Contains("RightWall")||f.name.Contains("Lintel")).Select(f=>new{scene=f.gameObject.scene.name,node=f.name,mesh=f.sharedMesh.name,vertices=f.sharedMesh.vertexCount,indices=f.sharedMesh.GetIndexCount(0),matrix=f.transform.localToWorldMatrix.ToString()}))}.ToString());
+                    var changed=filters.Where(f=>f.sharedMesh!=originals[f]).ToArray();if(profile.WorkshopWallRepairCount!=10||changed.Length!=10)throw new InvalidOperationException("S5_WALL_APPLY_COUNT");
+                    // Attach real test colliders to the original geometry, then repeat the presentation change.
+                    profile.enabled=false;foreach(var f in filters)if(f.sharedMesh!=originals[f])throw new InvalidOperationException("S5_WALL_DISABLE_RESTORE");
+                    var colliders=changed.Select(f=>{var c=f.gameObject.AddComponent<MeshCollider>();c.sharedMesh=originals[f];return c;}).ToArray();
+                    profile.enabled=true;foreach(var scene in scenes)apply.Invoke(profile,new object[]{scene});
+                    if(profile.WorkshopWallRepairCount!=10||colliders.Any(c=>c.sharedMesh!=originals[c.GetComponent<MeshFilter>()]))throw new InvalidOperationException("S5_WALL_COLLIDER_CHANGED");
+                    if(materials.Any(x=>!x.Key.GetComponent<MeshRenderer>().sharedMaterials.SequenceEqual(x.Value)))throw new InvalidOperationException("S5_WALL_MATERIAL_CHANGED");
+                    profile.enabled=false;if(profile.WorkshopWallRepairCount!=0||filters.Any(f=>f.sharedMesh!=originals[f]))throw new InvalidOperationException("S5_WALL_SECOND_DISABLE_RESTORE");
+                    if(Unity.Netcode.NetworkManager.Singleton!=null||UnityEngine.Object.FindFirstObjectByType<S1Game>()!=null)throw new InvalidOperationException("S5_WALL_GAME_MUST_NOT_START");
+                    File.WriteAllText(Output,new JObject{["status"]="ACTUAL_EDITOR_PLAY_RESOURCE_BINDING_DISABLE_REAPPLY_AND_COLLIDER_PRESERVATION_PASS",["sceneNames"]=JArray.FromObject(scenes.Select(s=>s.name)),["actualMeshFiltersReplaced"]=changed.Length,["resourcesLoadedThroughProductionCode"]=true,["twoDisableRestores"]=true,["realTestMeshCollidersUnchanged"]=colliders.Length,["allMaterialsUnchanged"]=true,["networkStarted"]=false,["savedSceneOrGameData"]=false}.ToString());SessionState.SetInt(Key,2);
+                }
+                catch(Exception e){Debug.LogException(e);File.WriteAllText(Output,new JObject{["status"]="FAILED",["error"]=e.ToString()}.ToString());SessionState.SetInt(Key,3);}
+                EditorApplication.ExitPlaymode();
+            }
+            else if(state==PlayModeStateChange.EnteredEditMode&&stage>=2){SessionState.EraseInt(Key);EditorApplication.Exit(stage==2?0:1);}
+        }
+    }
+}

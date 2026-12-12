@@ -1,0 +1,84 @@
+{
+  "purpose": "devgame-s3-no-fire-readonly-shape-query-source-v1",
+  "state": "SOURCE_READY_NOT_APPLIED_NOT_COMPILED_NO_RUNTIME_OR_INTENT_AUTHORIZATION",
+  "execution_ready": false,
+  "new_fire_authorized": false,
+  "accepted_shots_prior": 2,
+  "ammo_preserved": [
+    58,
+    60
+  ],
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs",
+  "before_sha256": "cc7bef2fac7743a70fa3c8c8a749a72b893af2c9f929689deb3983a2a3cdf802",
+  "after_sha256": "6a68f7a2d93ef72f0dff4bd2946858ba275fd4f8f157e006afd5b4473179807c",
+  "patch_sha256": "5438a3c70c94951e27cb7fa83f765c053da3b5b99ba6acd6f4a8e673d334b65e",
+  "README_sha256": "9fb9f79475ca64e869e9fd5aa0a4eeea80318ba374bd1806e2e86005a11f797d",
+  "outside_canonical459": true,
+  "source459_sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14",
+  "added_lines": 96,
+  "source_checks": {
+    "two_UNITY_SERVER_blocks_remove_byte_exact": true,
+    "client_preprocessed_source_unchanged": true,
+    "existing_fault_functions_and_state_unchanged": true,
+    "no_new_GO_MonoBehaviour_or_gameplay_invocation": true,
+    "reflection_fixed_field_reads_only": true,
+    "no_SetValue_Invoke_SyncTransforms_Simulate_Move_SetActive_or_store_writes": true,
+    "one_existing_AfterStoreSuccess_hook_catch_preserves_normal_return": true,
+    "SavePose_is_NOT_trigger": true,
+    "natural_played_time_world_commit_is_trigger": true,
+    "caller_no_ConfigureAwait_false": true,
+    "actual_hook_thread_unknown_until_row": true
+  },
+  "bounds": {
+    "posted_callbacks_max": 3,
+    "pending_callbacks_max": 1,
+    "natural_commit_spacing_ms_min": 2000,
+    "rows_max": 3,
+    "row_with_prefix_bytes_max": 16384,
+    "string_chars_max": 128,
+    "sessions_max": 50,
+    "ray_sets_per_row": 3,
+    "query_variants_per_ray": 3,
+    "ray_metres_max": 5,
+    "overlap_queries_per_row": 2,
+    "overlap_capacity": 16,
+    "overlap_radius": 0.05
+  },
+  "gate": {
+    "query_flag": "DEVGAME_S3_QA_SHAPE_QUERY=1",
+    "actor_env": "DEVGAME_S3_QA_SHAPE_ACTOR",
+    "target_env": "DEVGAME_S3_QA_SHAPE_TARGET",
+    "query_id_env": "DEVGAME_S3_QA_SHAPE_QUERY_ID",
+    "arg": "--s3-qa-shape-query <exact canonical query UUID>",
+    "fixed_run_name": "t3-visual-corpse-s3b-r1",
+    "both_existing_weapon_fault_and_launch_diagnostic_flags": "absent or 0",
+    "requires_Unity_main_context": true,
+    "both_roles_full_healthy_live": true,
+    "actor2_must_be_natural_played_time_actor": true,
+    "boot_actor2_before_actor3_recommended": true
+  },
+  "future_binding": {
+    "query_id": null,
+    "temporary_Linux20_artifact": null,
+    "runtime": null,
+    "no_fire_native_route": null,
+    "actual_diagnostic_rows": null
+  },
+  "input_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs": "cc7bef2fac7743a70fa3c8c8a749a72b893af2c9f929689deb3983a2a3cdf802",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs": "a8a9146f9d34b5766edf6789e552ac363fde7b039d20061587a4b78b1a2120df",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs": "dc7e32b21fcf90dcafb93a0d639045be80ff6f1826933fe5a9916cb73f861f30",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs": "4c5691732377a5bf10143f3d304328096e7d5f0c71e1aae934444ecfc22a752d",
+    "work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14"
+  },
+  "not_checked": [
+    "compilation",
+    "runtime callback/context",
+    "actual query results",
+    "SQL",
+    "native",
+    "art or T3 acceptance"
+  ]
+}

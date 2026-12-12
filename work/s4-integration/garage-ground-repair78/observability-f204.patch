@@ -1,0 +1,80 @@
+--- checkpoint02e/S4GarageGroundRepair78.cs
++++ proposed/S4GarageGroundRepair78.cs
+@@ -44,6 +44,12 @@
+         static string Digest(byte[] bytes) { using var h = SHA256.Create(); return string.Concat(h.ComputeHash(bytes).Select(b => b.ToString("x2"))); }
+         static string Hash(string p) => Digest(File.ReadAllBytes(Disk(p)));
+         static string Read(string p) => File.ReadAllText(Disk(p), Encoding.UTF8);
++        static string SafeCode(Exception error)
++        {
++            if(error==null)return null;var pending=new Queue<Exception>();pending.Enqueue(error);int count=0;
++            while(pending.Count>0&&count++<32){var e=pending.Dequeue();var match=Regex.Match(e.Message??"",@"\bS4_GROUND78_[A-Z0-9_]+\b");if(match.Success)return match.Value;if(e is AggregateException aggregate)foreach(var inner in aggregate.InnerExceptions)pending.Enqueue(inner);else if(e.InnerException!=null)pending.Enqueue(e.InnerException);var old=Regex.Match(e.Message??"",@"\bS4_POLISH77_[A-Z0-9_]+\b");if(old.Success)return "S4_GROUND78_UPSTREAM_"+old.Value;}
++            return "S4_GROUND78_UNCLASSIFIED";
++        }
+         static void Create(string p, string text) { Directory.CreateDirectory(Path.GetDirectoryName(Disk(p))); using var f = new FileStream(Disk(p), FileMode.CreateNew, FileAccess.Write); var b = new UTF8Encoding(false).GetBytes(text); f.Write(b, 0, b.Length); }
+         static void Json(string p, JObject v) => Create(p, v.ToString() + "\n");
+         static JObject Vec(Vector3 v) => new JObject { ["x"] = v.x, ["y"] = v.y, ["z"] = v.z };
+@@ -74,7 +80,8 @@
+         struct Triangle
+         {
+             public Vector3 A, B, C; public Vector2 Min, Max; public bool Ground;
+-            public Triangle(Vector3 a, Vector3 b, Vector3 c, bool ground) { A = a; B = b; C = c; Ground = ground; Min = new Vector2(Mathf.Min(a.x,b.x,c.x),Mathf.Min(a.z,b.z,c.z)); Max = new Vector2(Mathf.Max(a.x,b.x,c.x),Mathf.Max(a.z,b.z,c.z)); }
++            public string MeshPath, MeshGuid; public int Index; public ulong GoFileId;
++            public Triangle(Vector3 a, Vector3 b, Vector3 c, bool ground) { A = a; B = b; C = c; Ground = ground; Min = new Vector2(Mathf.Min(a.x,b.x,c.x),Mathf.Min(a.z,b.z,c.z)); Max = new Vector2(Mathf.Max(a.x,b.x,c.x),Mathf.Max(a.z,b.z,c.z)); MeshPath=null;MeshGuid=null;Index=-1;GoFileId=0; }
+             public float CrossY => Vector3.Cross(B-A,C-A).y;
+             public float Y(Vector2 p) { float d = Cross2(XZ(B-A),XZ(C-A)); Need(Mathf.Abs(d) > .00000001f, "DEGENERATE_XZ"); float u = Cross2(p-XZ(A),XZ(C-A))/d, v = Cross2(XZ(B-A),p-XZ(A))/d; return A.y + (B.y-A.y)*u + (C.y-A.y)*v; }
+         }
+@@ -95,10 +102,10 @@
+         }
+         static double Area(List<Vector2> p) { double a=0; for(int i=0;i<p.Count;i++)a+=(double)p[i].x*p[(i+1)%p.Count].y-(double)p[(i+1)%p.Count].x*p[i].y;return Math.Abs(a)*.5; }
+         static bool Identity(Matrix4x4 m) { for(int i=0;i<16;i++)if(Mathf.Abs(m[i]-Matrix4x4.identity[i])> .000001f)return false;return true; }
+-        static List<Triangle> Triangles(Mesh mesh, Matrix4x4 matrix, bool ground, Bounds footprint)
+-        {
+-            Need(mesh != null && mesh.isReadable, "READABLE_MESH"); var v=mesh.vertices; var ix=mesh.triangles; var list=new List<Triangle>();
+-            for(int n=0;n<ix.Length;n+=3) { var t=new Triangle(matrix.MultiplyPoint3x4(v[ix[n]]),matrix.MultiplyPoint3x4(v[ix[n+1]]),matrix.MultiplyPoint3x4(v[ix[n+2]]),ground); if(t.CrossY<=.00000001f || t.Max.x<footprint.min.x || t.Min.x>footprint.max.x || t.Max.y<footprint.min.z || t.Min.y>footprint.max.z)continue; list.Add(t); } return list;
++        static List<Triangle> Triangles(Mesh mesh, Matrix4x4 matrix, bool ground, Bounds footprint, ulong goFileId=0)
++        {
++            Need(mesh != null && mesh.isReadable, "READABLE_MESH"); var v=mesh.vertices; var ix=mesh.triangles; var list=new List<Triangle>();string path=AssetDatabase.GetAssetPath(mesh),guid=AssetDatabase.AssetPathToGUID(path);
++            for(int n=0;n<ix.Length;n+=3) { var t=new Triangle(matrix.MultiplyPoint3x4(v[ix[n]]),matrix.MultiplyPoint3x4(v[ix[n+1]]),matrix.MultiplyPoint3x4(v[ix[n+2]]),ground){Index=n/3,MeshPath=path,MeshGuid=guid,GoFileId=goFileId}; if(t.CrossY<=.00000001f || t.Max.x<footprint.min.x || t.Min.x>footprint.max.x || t.Max.y<footprint.min.z || t.Min.y>footprint.max.z)continue; list.Add(t); } return list;
+         }
+         static long Cell(int x,int z) => ((long)x<<32)^(uint)z;
+         static IEnumerable<long> Cells(Triangle t) { for(int x=Mathf.FloorToInt(t.Min.x/4);x<=Mathf.FloorToInt(t.Max.x/4);x++)for(int z=Mathf.FloorToInt(t.Min.y/4);z<=Mathf.FloorToInt(t.Max.y/4);z++)yield return Cell(x,z); }
+@@ -118,7 +125,7 @@
+                     else if(lo < -PlaneEpsilon && hi > PlaneEpsilon){crossing++;kind="crossing";if(!b.Ground)ambiguous++;}
+                     else if(Mathf.Min(Mathf.Abs(lo),Mathf.Abs(hi))<NearPlaneEpsilon){near++;kind="near-coplanar-or-touch";if(!b.Ground)ambiguous++;}
+                     else{separated++;closest=Mathf.Min(closest,Mathf.Min(Mathf.Abs(lo),Mathf.Abs(hi)));continue;}
+-                    if(examples.Count<8)examples.Add(new JObject{["kind"]=kind,["allowlistedGround"]=b.Ground,["overlapArea"]=overlap,["minDepthDifference"]=lo,["maxDepthDifference"]=hi});
++                    if(examples.Count<8)examples.Add(new JObject{["kind"]=kind,["allowlistedGround"]=b.Ground,["supportTriangleIndex"]=a.Index,["supportMeshPath"]=a.MeshPath,["supportMeshGuid"]=a.MeshGuid,["visualTriangleIndex"]=b.Index,["visualMeshPath"]=b.MeshPath,["visualMeshGuid"]=b.MeshGuid,["visualGoFileId"]=b.GoFileId,["overlapArea"]=overlap,["minDepthDifference"]=lo,["maxDepthDifference"]=hi});
+                 }
+             }
+             return new JObject{["candidatePairs"]=pairs,["coplanarPairAreaNotUnion"]=area,["coplanarPairs"]=coplanar,["nearCoplanarOrTouchPairs"]=near,["crossingPairs"]=crossing,["ambiguousNonGroundPairs"]=ambiguous,["separatedPairs"]=separated,["minimumSeparatedDepth"]=float.IsPositiveInfinity(closest)?JValue.CreateNull():new JValue(closest),["examples"]=examples,["requiresReview"]=coplanar!=0||near!=0||crossing!=0||ambiguous!=0};
+@@ -144,10 +151,10 @@
+                 {
+                     var ms=AssetDatabase.LoadAssetAtPath<Mesh>((string)row["path"]);long id=(long)row["goFileId"];var f=filters.Single(x=>GlobalObjectId.GetGlobalObjectIdSlow(x.gameObject).targetObjectId==(ulong)id);var renderer=f.GetComponent<MeshRenderer>();
+                     Need(f.sharedMesh==ms&&f.gameObject.name==(string)row["sceneObjectName"]&&renderer!=null&&renderer.enabled&&f.gameObject.activeInHierarchy&&Identity(f.transform.localToWorldMatrix),"EXACT_GROUND_ALLOWLIST_OBJECT");
+-                    selected.Add((string)row["guid"]);ground.AddRange(Triangles(ms,Matrix4x4.identity,true,new Bounds(new Vector3(0,0,180),new Vector3(100,2048,560))));
++                    selected.Add((string)row["guid"]);ground.AddRange(Triangles(ms,Matrix4x4.identity,true,new Bounds(new Vector3(0,0,180),new Vector3(100,2048,560)),(ulong)id));
+                 }
+                 var groundGuids=new HashSet<string>(((JArray)target["groundAllowlist"]).Select(x=>(string)x["guid"]),StringComparer.Ordinal);
+-                foreach(var f in filters){var rr=f.GetComponent<MeshRenderer>();if(rr==null||!rr.enabled||!f.gameObject.activeInHierarchy||f.sharedMesh==null)continue;var rb=rr.bounds;bool isGround=groundGuids.Contains(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(f.sharedMesh)));if(rb.max.x<bounds.min.x||rb.min.x>bounds.max.x||rb.max.z<bounds.min.z||rb.min.z>bounds.max.z||!isGround&&(rb.min.y>bounds.max.y+NearPlaneEpsilon||rb.max.y<bounds.min.y-NearPlaneEpsilon))continue;all.AddRange(Triangles(f.sharedMesh,f.transform.localToWorldMatrix,isGround,bounds));}
++                foreach(var f in filters){var rr=f.GetComponent<MeshRenderer>();if(rr==null||!rr.enabled||!f.gameObject.activeInHierarchy||f.sharedMesh==null)continue;var rb=rr.bounds;bool isGround=groundGuids.Contains(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(f.sharedMesh)));if(rb.max.x<bounds.min.x||rb.min.x>bounds.max.x||rb.max.z<bounds.min.z||rb.min.z>bounds.max.z||!isGround&&(rb.min.y>bounds.max.y+NearPlaneEpsilon||rb.max.y<bounds.min.y-NearPlaneEpsilon))continue;all.AddRange(Triangles(f.sharedMesh,f.transform.localToWorldMatrix,isGround,bounds,GlobalObjectId.GetGlobalObjectIdSlow(f.gameObject).targetObjectId));}
+                 var probes=new JArray();var holes=new[]{new Vector2(41.045536f,-13.1289091f),new Vector2(44.2742695f,-9.3111506f),new Vector2(47.503003f,-5.4933921f),new Vector2(40.5f,-12.5f)};
+                 var points=new List<(string,Vector2)>();if((string)target["id"]=="surface-16-15"){for(int i=0;i<holes.Length;i++)points.Add(("old-hole-"+i,holes[i]));foreach(float x in new[]{-.25f,.25f})foreach(float z in new[]{-.25f,.25f})points.Add(("hole-width-corner",holes[0]+new Vector2(x,z)));points.Add(("terrain-return",new Vector2(50.7317365f,-1.6756336f)));}
+                 string tile=(string)target["id"];points.Add(("quarter",new Vector2(tile=="surface-15-15"||tile=="surface-15-16"?-24:24,tile.EndsWith("-15",StringComparison.Ordinal)?-37:11)));
+@@ -174,7 +181,7 @@
+                 LoadInputs(true);Need(Hash(Preimage)==SceneSha,"UNCHANGED_MAIN_PREIMAGE");
+             }
+             catch(Exception e){failure=e;}
+-            Json(Census,new JObject{["schema"]="devgame-s4-garage-ground-preflight078-v1",["status"]=failure==null?"MEASURED_EDITOR_NOT_GAME_PASS":"INCOMPLETE_NOT_GAME_PASS",["errorType"]=failure?.GetType().Name,["helperSha256"]=Hash(Helper),["inputsSha256"]=InputsSha,["sceneBeforeSha256"]=SceneSha,["authorSaved"]=false,["DBAccessed"]=false,["collisionSources"]=sources,["targetCount"]=rows.Count,["targets"]=rows,["requiresReview"]=failure!=null||rows.Count!=4||rows.Any(t=>(bool)t["overlap"]["requiresReview"])});
++            Json(Census,new JObject{["schema"]="devgame-s4-garage-ground-preflight078-v1",["status"]=failure==null?"MEASURED_EDITOR_NOT_GAME_PASS":"INCOMPLETE_NOT_GAME_PASS",["errorType"]=failure?.GetType().Name,["errorCode"]=SafeCode(failure),["helperSha256"]=Hash(Helper),["inputsSha256"]=InputsSha,["sceneBeforeSha256"]=SceneSha,["sceneCurrentSha256"]=Hash(ScenePath),["authorSaved"]=false,["DBAccessed"]=false,["collisionSources"]=sources,["targetCount"]=rows.Count,["targets"]=rows,["requiresReview"]=failure!=null||rows.Count!=4||rows.Any(t=>(bool)t["overlap"]["requiresReview"])});
+             if(failure!=null)throw new InvalidDataException("S4_GROUND78_PREFLIGHT_INCOMPLETE",failure);Debug.Log("S4_GROUND78_PREFLIGHT_MEASURED_REVIEW_REQUIRED:"+rows.Any(t=>(bool)t["overlap"]["requiresReview"]));
+         }
+         static string MainText(string before,string guid,string hash)
+@@ -207,7 +214,7 @@
+                 string guid=AssetDatabase.AssetPathToGUID(Runtime),after=MainText(Read(Preimage),guid,Hash(Runtime));Need(Regex.IsMatch(guid,"^[0-9a-f]{32}$"),"RUNTIME_GUID");string tmp=ScenePath+".ground78.tmp";Create(tmp,after);File.Replace(Disk(tmp),Disk(ScenePath),null);AssetDatabase.ImportAsset(ScenePath,ImportAssetOptions.ForceSynchronousImport);
+                 Json(Receipt,new JObject{["schema"]="devgame-s4-garage-ground078-v1",["status"]="REPAIRED_EDITOR_NOT_GAME_PASS",["helperSha256"]=Hash(Helper),["inputsSha256"]=InputsSha,["preflightSha256"]=Hash(Census),["sceneBeforeSha256"]=SceneSha,["sceneAfterSha256"]=Hash(ScenePath),["runtimeSha256"]=Hash(Runtime),["fullSha256"]=Hash(Full),["runtimeGuid"]=guid,["runtimeMetaSha256"]=Hash(Runtime+".meta"),["fullMetaSha256"]=Hash(Full+".meta"),["addedRenderers"]=4,["authorSaved"]=false,["DBAccessed"]=false,["allowedMainFields"]=new JArray("bootstrap.OriginalManifest","bootstrap.ExpectedManifestSha256"),["visuals"]=rows});ValidateForBuild(Runtime);Debug.Log("S4_GROUND78_REPAIRED_EDITOR_NOT_GAME_PASS");
+             }
+-            catch(Exception e){if(!File.Exists(Disk(Repair+"/FAILED.json")))Json(Repair+"/FAILED.json",new JObject{["status"]="FAILED_OR_PARTIAL_NOT_GAME_PASS",["errorType"]=e.GetType().Name,["sceneCurrentSha256"]=Hash(ScenePath),["preimageSha256"]=Hash(Preimage),["rerun"]="refused; preserve outputs and inspect"});throw;}
++            catch(Exception e){if(!File.Exists(Disk(Repair+"/FAILED.json")))Json(Repair+"/FAILED.json",new JObject{["status"]="FAILED_OR_PARTIAL_NOT_GAME_PASS",["errorType"]=e.GetType().Name,["errorCode"]=SafeCode(e),["sceneCurrentSha256"]=Hash(ScenePath),["preimageSha256"]=Hash(Preimage),["rerun"]="refused; preserve outputs and inspect"});throw;}
+         }
+         // Returns the historically accepted polish receipt for the unchanged host→height→77 chain.
+         public static JObject ValidateForBuild(string manifest)

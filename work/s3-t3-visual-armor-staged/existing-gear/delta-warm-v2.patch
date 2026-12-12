@@ -1,0 +1,49 @@
+--- gear-two.py
++++ gear-two-warm-v2.py
+@@ -100,6 +100,17 @@
+     need(len(server_build['files'])==counts['server_full_bundle_files'] and server_build['files'].get(server['game_assembly_relative_path'])==server['game_assembly_sha256'],'EXPLICIT_SERVER_FULL_BUNDLE_REFERENCE')
+     prior=own['prior_durable_proof'];need(own['input_sha256'].get(prior)=='ae3a9ceadc2924de360f3f486e998a129421fbff5330e119a750f75c303152c1','EXACT_PRIOR_PURCHASE_DURABLE_PROOF')
+     saved=json.loads((ROOT/prior).read_text());need(saved['status']=='SCOPED_ARMOR_TYPED_RECEIPTS_PASS_REVIEW_PENDING' and saved['full_progress_normalized_exact'] is True and saved['spent']==280 and saved['new_UIDs']==own['owned_gear_UIDs'] and len(saved['receipts'])==8,'PRIOR_DURABLE_TWO_GEAR_OWNERSHIP')
++    cold=own['prior_first_cold'];need(all(type(cold.get(k)) is str and cold[k] in own['input_sha256'] for k in ('summary','session_check','typed_link')),'PINNED_ZERO_STEP_COLD_FAILURE_AND_TYPED_LINK')
++    need(own['input_sha256'][cold['summary']]=='40821f7e35885f8a505f7a546409bc8725109f3d31f7a0f2087d33319c7ed2b1' and own['input_sha256'][cold['session_check']]=='8d3bed16d2c96f36e46a39bda513acde603b3da1db083a722ef34b5593cf682e','EXACT_FIRST_COLD_AND_OWN_STOPPED_CHECK')
++    failed=json.loads((ROOT/cold['summary']).read_text());stopped=json.loads((ROOT/cold['session_check']).read_text());typed=json.loads((ROOT/cold['typed_link']).read_text())
++    need(failed['status']=='FAILED' and failed['failure']=='NATIVE_HEARTBEAT_TIMEOUT' and failed['proof']==[] and failed['cleanup_errors']==['OWN_NATIVE_CLEANUP_NOT_CONFIRMED_47'] and all(failed[k]==0 for k in ('new_purchases','new_shots','medical_actions','new_corpses')),'PRIOR_COLD_FAIL_NOT_CLEAN_NO_ACTIONS')
++    need(failed['actors']==[{'ordinal':47,'native':{'pongs':0,'lease_cleanup_confirmed':False,'native_exit_code':-15}},{'ordinal':48,'native':None}],'PRIOR47_ZERO_PONG_TERMINATED_48_NOT_BOOTED')
++    prior_case=(ROOT/cold['summary']).parent;need(prior_case==HERE/'runs/gear-two-e1bf9906f55c4b41a3a55894caa4cba8' and all(not (prior_case/name).exists() and not (prior_case/name).is_symlink() for name in ('private-steps.json','gear-evidence.json','gear-progress.json')),'EXACT_ABSENT_COMPLETED_INDEX_AND_PHASE_EVIDENCE')
++    need(stopped==dict(purpose='devgame-s3-existinggear33-cold-own-session-check',ordinal=47,run_id='a41a03de27c14e63abf94e4d750808a8',server_id='157bec0d-ed45-49be-9d32-196f3fa8b555',readOnlySessionCheck=True,sessionPresent=True,state='stopped',loggedOut=True,lease_issue_or_revoke_performed=False,native_started_by_this_check=False),'FRESH_OWN_STOPPED_LOGOUT_SEPARATE_NOT_RELABELED_NATIVE_CLEAN')
++    cp47=own['checkpoints']['47'];anchor47=own['identity_anchors']['47'];need(cp47 in own['input_sha256'] and anchor47 in own['input_sha256'],'PINNED_CURRENT_AND_POSTBUY_CP47')
++    current_cp=json.loads((ROOT/cp47).read_text());anchor_cp=json.loads((ROOT/anchor47).read_text());x=current_cp['result']['snapshot'];y=anchor_cp['result']['snapshot']
++    need(current_cp['run_id']==anchor_cp['run_id']=='a41a03de27c14e63abf94e4d750808a8' and current_cp['server_id']==anchor_cp['server_id']=='157bec0d-ed45-49be-9d32-196f3fa8b555' and current_cp['result']['readonly_inspection'] is True and set(x)==set(y) and all(x[k]==y[k] for k in x if k not in ('position','hunger','thirst','fatigue')),'BEFORE_IMPORT_CURRENT47_SAME_FULL_BODY_ITEMS_ORIGIN_WALLET_XP_AMMO')
++    need(typed.get('purpose')=='devgame-s3-existinggear33-cold-no-actions-typed-link-v1' and typed.get('run_id')==current_cp['run_id'] and typed.get('server_id')==current_cp['server_id'] and typed.get('prior_summary_sha256')==own['input_sha256'][cold['summary']] and typed.get('current_checkpoint_sha256')==own['input_sha256'][cp47] and typed.get('same_body_full_items_wallet_health_ammo_xp_skills') is True,'ROOT_TYPED_ZERO_ACTION_LINK')
+     e=module('visual_economy',ROOT/'tools/s3/economic-route.py');n=e.native
+     metrics=module('visual_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('visual_phase',ROOT/'work/s3-t3-visual-two-client-staged/clothing-phases.py')
+     armor=module('armor_phase',HERE/'phase.py')
+@@ -146,7 +157,7 @@
+     lock=os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     try:
+         route.live();need(telemetry.sample(time.monotonic())['authoritative_online']==0,'FRESH_ZERO_BEFORE_BOTH_NATIVE')
+-        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/armor-existing-gear-47-48-v1-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
++        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/armor-existing-gear-47-48-warm-v2-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
+         loop=asyncio.get_running_loop()
+         for sig in (signal.SIGINT,signal.SIGTERM):loop.add_signal_handler(sig,route.interrupted.set)
+         heartbeat=asyncio.create_task(route.heartbeat())
+--- read-gear.py
++++ read-gear-warm-v2.py
+@@ -80,7 +80,7 @@
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute-owned-readonly',action='store_true')
+     for name in ('inputs','inputs-sha256','manifest-sha256','output'):p.add_argument('--'+name,required=True)
+     a=p.parse_args();need(a.execute_owned_readonly,'ROOT_READONLY_FLAG')
+-    m=read({'path':str(HERE/'reader-manifest.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
++    m=read({'path':str(HERE/'reader-manifest-warm-v2.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
+     need(m.get('runner_source_pins_bound') is True and all(type(m['source_sha256'].get(n)) is str and re.fullmatch('[0-9a-f]{64}',m['source_sha256'][n]) for n in m['required_runner_source_paths']),'REVIEWED_EXISTING_GEAR_SOURCE_PINS_PENDING')
+     b=read({'path':a.inputs,'sha256':a.inputs_sha256});need(b.get('execution_ready') is True and b['run_id']==RUN and b['server_id']==SERVER,'REVIEWED_INPUTS_PENDING')
+     signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('READONLY60')));signal.alarm(60)
+@@ -91,7 +91,7 @@
+     need(runtime['run']=='t3-r1' and runtime['run_id']==RUN and runtime['server_id']==SERVER and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(k.startswith('qa_') and v for k,v in runtime.items()),'DEFAULT_OWN_RUNTIME')
+     summary=read(b['native_summary']);phase=read(b['gear_evidence']);index=read(b['native_index'])
+     case=Path(b['native_summary']['path']).parent;bound=read(b['case_binding'])
+-    need(case.parent==HERE/'runs' and re.fullmatch('gear-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('gear_evidence','native_index','case_binding')) and bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['source_sha256']['work/s3-t3-visual-armor-staged/existing-gear/gear-two.py'],'ACTUAL_CASE_SOURCE_RUNTIME_LINK')
++    need(case.parent==HERE/'runs' and re.fullmatch('gear-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('gear_evidence','native_index','case_binding')) and bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['source_sha256']['work/s3-t3-visual-armor-staged/existing-gear/gear-two-warm-v2.py'],'ACTUAL_CASE_SOURCE_RUNTIME_LINK')
+     need(summary['status']=='NATIVE_EXISTING_GEAR_TYPED_ART_REVIEW_PENDING' and summary['failure'] is None and not summary['cleanup_errors'] and summary['elapsed_seconds']<=600,'NATIVE_COMPLETE_CLEAN')
+     need(summary['new_shots']==summary['medical_actions']==summary['new_corpses']==0,'NO_FIRE_MEDICAL_CORPSE')
+     need({r['ordinal'] for r in summary['actors']}=={47,48} and all(r['native']['native_exit_code']==0 and r['native']['lease_cleanup_confirmed'] is True for r in summary['actors']),'BOTH_OWN_LEASES_CLOSED')

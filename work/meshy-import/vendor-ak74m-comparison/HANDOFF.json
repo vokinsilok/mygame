@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-01",
+  "status": "same-source-confirmed-freeze-unchanged",
+  "summary": "work/meshy-import/vendor-ak74m-comparison/SUMMARY.json",
+  "details": "work/meshy-import/vendor-ak74m-comparison/COMPARISON.json",
+  "sameSourceProof": {
+    "trianglesEach": 335696,
+    "cornersEach": 1007088,
+    "positionMaxErrorAfterAxisUnit": 0,
+    "normalMaxErrorAfterAxisMapping": 0,
+    "uvMaxErrorAfterVFlip": 0
+  },
+  "topology": {
+    "glb": {
+      "vertices": 195189,
+      "components": 2004,
+      "boundaryEdges": 50674
+    },
+    "vendorFBX": {
+      "controlVertices": 167802,
+      "components": 1,
+      "boundaryEdges": 0,
+      "nonManifoldEdgesMoreThanTwoFaces": 0
+    }
+  },
+  "decision": "Текущие native-proven R2/R4 и freeze не менять. Следующий отдельный артпакет использует vendor FBX как исходник LOD вместо decimation UV-split GLB.",
+  "limitations": "Хеши/размеры текстур проверены; pixel equality, художественная оценка и Unity/import/native проверка не выполнялись.",
+  "rawUnchanged": true,
+  "activeProjectChanged": false,
+  "processesActive": false,
+  "networkOrAPIUsed": false
+}

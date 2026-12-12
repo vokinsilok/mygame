@@ -1,0 +1,94 @@
+{
+  "status": "OFFLINE_REQUEST_SOURCE_REGRESSION_PASS",
+  "checks": [
+    {
+      "case": "old_world_view_fails",
+      "expected_result": "NATIVE_ACTION_FAILED",
+      "calls": 1,
+      "same_operation_args_new_sequences": true,
+      "timeouts_decrease_within_original25": true,
+      "busy": {},
+      "terminal_retained": true
+    },
+    {
+      "case": "new_world_view_success",
+      "expected_result": "SUCCESS_ONCE",
+      "calls": 2,
+      "same_operation_args_new_sequences": true,
+      "timeouts_decrease_within_original25": true,
+      "busy": {
+        "world_view_rejections": 1,
+        "rejections": 1,
+        "retry_attempts": 1,
+        "successful_requests": 1
+      },
+      "terminal_retained": false
+    },
+    {
+      "case": "nonview_world_still_fails",
+      "expected_result": "NATIVE_ACTION_FAILED",
+      "calls": 1,
+      "same_operation_args_new_sequences": true,
+      "timeouts_decrease_within_original25": true,
+      "busy": {},
+      "terminal_retained": true
+    },
+    {
+      "case": "other_error_still_fails",
+      "expected_result": "NATIVE_ACTION_FAILED",
+      "calls": 1,
+      "same_operation_args_new_sequences": true,
+      "timeouts_decrease_within_original25": true,
+      "busy": {},
+      "terminal_retained": true
+    },
+    {
+      "case": "world_four_maximum",
+      "expected_result": "NATIVE_ACTION_FAILED",
+      "calls": 4,
+      "same_operation_args_new_sequences": true,
+      "timeouts_decrease_within_original25": true,
+      "busy": {
+        "world_view_rejections": 4,
+        "rejections": 4,
+        "retry_attempts": 3
+      },
+      "terminal_retained": true
+    },
+    {
+      "case": "participant_retry_unchanged",
+      "expected_result": "SUCCESS_ONCE",
+      "calls": 2,
+      "same_operation_args_new_sequences": true,
+      "timeouts_decrease_within_original25": true,
+      "busy": {
+        "rejections": 1,
+        "retry_attempts": 1,
+        "successful_requests": 1
+      },
+      "terminal_retained": false
+    },
+    {
+      "case": "world_original_deadline",
+      "expected_result": "NATIVE_COMMAND_DEADLINE",
+      "calls": 1,
+      "same_operation_args_new_sequences": true,
+      "timeouts_decrease_within_original25": true,
+      "busy": {
+        "world_view_rejections": 1,
+        "rejections": 1
+      },
+      "terminal_retained": true
+    }
+  ],
+  "source_pins": {
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/load-clients-capture-clock-v10.py": "017c524be71d50f038144868e1480bb0e5f2557cf7986dc0514ab7f70a8880db",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/load-clients-lease-confirmation-v12.py": "744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b",
+    "/Users/vokinsilok/DevGame/tools/s3/isolated-world.py": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "/Users/vokinsilok/DevGame/tools/s3/load-metrics.py": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271"
+  },
+  "controlled_replies_and_clock": true,
+  "native_ctor_process_network_SQL_or_game_actions": false,
+  "queue_capacity_or_50_or_T3_PASS": false
+}

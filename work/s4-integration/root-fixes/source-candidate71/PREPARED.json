@@ -1,0 +1,35 @@
+{
+  "readinessBeforeSha256": "f3911f601aba007c7e2a37cbae3535178cfdd8c67e11d9591572c239f95132e1",
+  "readinessAfterSha256": "f856c09ea00b680d16ff28981339f321804f94ff42cc39e4e60881e49aa0c9d1",
+  "build71Sha256": "4e1e5681c27f8ca55d86c980fbc9162a3a6e9b0328a39cb15066e1e8222cb11b",
+  "scripts": [
+    {
+      "path": "work/s4-integration/package-local-release.py",
+      "beforeSha256": "87ac9510e953d74131ed1568fcc0e92616a99eb8e438f18d5e83eac2d816a1e5",
+      "afterSha256": "77501f90dfedd0e8c428e73466f1dca9f289a4107b343fbf674ffcfccad6384c"
+    },
+    {
+      "path": "work/s4-integration/run-s4-world.py",
+      "beforeSha256": "423108c055fb22055b5a18e92bf567150e89b21a74405aae801bb3188df22949",
+      "afterSha256": "778a241cf4ee0f3fdab1bc488a274a1e86f59e51ee911962d7ea11f5e021fae1"
+    },
+    {
+      "path": "work/s4-integration/open-launcher.py",
+      "beforeSha256": "011c58617f74e5005f6d8120df3006afe8856f4c74945b7a9d5412a9636f6826",
+      "afterSha256": "d9e97c3022eaf5865051aae515a25c7e0779972689f387a86e2a972e1d72f2ee"
+    }
+  ],
+  "requiredBeforeFreeze": [
+    "guardedHostBinding71",
+    "sceneHashReceiptChainInReadiness",
+    "realcontent/lifecyclePlayproof",
+    "updatePublicManifestDigestAfterFinish71"
+  ],
+  "newLabels": [
+    "Mac71",
+    "Windows47",
+    "LinuxARM64r54",
+    "QA16"
+  ],
+  "executed": false
+}

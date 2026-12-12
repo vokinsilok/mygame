@@ -1,0 +1,103 @@
+{
+  "schema": "devgame-capture-clock-v10-source-v1",
+  "status": "SOURCE_ONLY_REVIEW_PENDING_OFFLINE_NOT_EXECUTED",
+  "driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/load-clients-capture-clock-v10.py",
+    "sha256": "017c524be71d50f038144868e1480bb0e5f2557cf7986dc0514ab7f70a8880db"
+  },
+  "runner": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/offline-capture-clock-regression.py",
+    "sha256": "bc6aa13c09a0282aeaea68b73dd750e83714f9ef587462fd76f6e8cb08934104"
+  },
+  "donor": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py",
+    "sha256": "d481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73"
+  },
+  "files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/before-V9-driver.py",
+      "bytes": 78488,
+      "sha256": "d481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/load-clients-capture-clock-v10.py",
+      "bytes": 81812,
+      "sha256": "017c524be71d50f038144868e1480bb0e5f2557cf7986dc0514ab7f70a8880db"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/offline-capture-clock-regression.py",
+      "bytes": 9344,
+      "sha256": "bc6aa13c09a0282aeaea68b73dd750e83714f9ef587462fd76f6e8cb08934104"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/capture-clock-v10.patch",
+      "bytes": 11311,
+      "sha256": "cd0e40f7d4c38fff84ea64ae9f31f08819c4b425d8888ad073167a13f7d4d778"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/inverse-manifest.json",
+      "bytes": 11461,
+      "sha256": "f12009eeb5d6d6af326ee406ec1045eaa4d54511cb1a2b48233bb697ae47b28f"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/README.md",
+      "bytes": 4885,
+      "sha256": "c7c9c88ca5e53dddc509ee4e9caf19627949e532b614ce4ad2a2cff4b84b5204"
+    }
+  ],
+  "literal_replacements": 10,
+  "inverse_byte_exact": true,
+  "trace": {
+    "summary_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-r1-20261105-182152-0c90d932/summary.json",
+    "summary_sha256": "10baed7d8c8d4ed9f35784ec4d1360bf182568587f3c01593f996da055b6d028",
+    "ordinal": 18,
+    "before": {
+      "capture_unix": 1793892191.065,
+      "accepted": 260,
+      "frame": 1077,
+      "server_time": 547.7677374983455
+    },
+    "after": {
+      "capture_unix": 1793892191.759,
+      "accepted": 273,
+      "frame": 1115,
+      "server_time": 547.1498368576355
+    },
+    "identity_stable_observed": true,
+    "identities_not_copied": true,
+    "historical_receipt_timestamps_available": false
+  },
+  "clock_contract": {
+    "input_hz": "accepted_delta / host_monotonic_receipt_span of new frames",
+    "window_seconds": 60,
+    "host_wall_mono_threshold_seconds": 5,
+    "sample_future_freshness_seconds": -0.5,
+    "anchors_reset": false,
+    "accepted_and_frame_regressions_fatal": true,
+    "server_clock": "finite nonnegative raw diagnostic, bounded count/max/first/last",
+    "history_max_points": 128,
+    "repeated_or_stale_frame_progress": false
+  },
+  "unchanged": {
+    "SDK_d1fc": true,
+    "route_5155": true,
+    "V9_driver_d481": true,
+    "Unity40": true,
+    "common_R2": true,
+    "active50_cluster30": true,
+    "min_input_hz5": true,
+    "stage20_ramp420": true,
+    "measure240_600_28800": true,
+    "FIFO_storage14": true,
+    "precision008": true,
+    "all_gameplay_physics_timers_deadlines_and_resource_caps": true
+  },
+  "official_ngo_source": "https://raw.githubusercontent.com/Unity-Technologies/com.unity.netcode.gameobjects/v2.13.3/com.unity.netcode.gameobjects/Runtime/Timing/NetworkTimeSystem.cs",
+  "source_review_accepted": false,
+  "compile_parse_import_or_exec_performed": false,
+  "offline_regression_executed": false,
+  "offline_result": null,
+  "runtime_or_network_or_services_or_sql_executed": false,
+  "actual50_pass": false,
+  "root_bindings": null
+}

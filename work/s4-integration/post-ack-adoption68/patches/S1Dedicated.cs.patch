@@ -1,0 +1,74 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -25,6 +25,7 @@
+             public Guid Character;
+             public int SpawnSlot;
+             public ExpeditionState State;
++            public S3AcknowledgedState Acknowledged;
+             public long Version;
+             public S1Player Player;
+             public AuthorityWindow Authority;
+@@ -387,12 +388,15 @@
+         }
+         async Task<bool> SavePose(ulong client, Session s)
+         {
++            // Подтверждённое state/version нельзя сохранить поверх старой физической позиции после failed publication.
++            if(s3AcknowledgementQuarantined)return false;
+             long timingPose=S3TimingBegin();s.Busy = true;
+             try {
+                 var next = s.State.Copy(); Capture(s, next);
+                 if (!s.SimulationDirty && next.X == s.State.X && next.Y == s.State.Y && next.Z == s.State.Z && next.Health == s.State.Health && next.DetectorChargeSeconds == s.State.DetectorChargeSeconds) return true;
+                 var result = await CommitCharacterDurableAsync(new CharacterCommit(worldId, s.Character, Guid.NewGuid(), s.Version,
+                     ExpeditionState.Format, next.Encode(), Array.Empty<byte>()), lifetime.Token);
++                if(s3AcknowledgementQuarantined)return false; // In-flight store request уже был отправлен; старую physical projection не публикуем.
+                 s.State = next; s.Version = result.Version; s.NextSnapshot = 0; s.SimulationDirty = false;
+                 s.DetectorChargedAt = s.CapturedAt;
+                 if (next.DetectorChargeSeconds <= 0) s.Detector = false;
+@@ -554,27 +558,32 @@
+                 }else if(action==ExpeditionAction.Fire)events.Add(ResultEvent(operation,next,S3ProgressEventKind.WorldAction,S3Skill.None,1,"fire"));
+                 if(!IntentSessionActive(s,requestPlayer,requestClient,requestAuthority))return;
+                 var result=await CommitS3EventsAsync(new WorldTransaction(worldId,s.Character,operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,next.Encode())},Array.Empty<EntityWrite>(),Receipt(action,aim,message),resourceChange),new Dictionary<Guid,ExpeditionState>{{s.Character,next}},events,preDispatchGuard:()=>IntentSessionActive(s,requestPlayer,requestClient,requestAuthority));
+-                next=result.Characters[s.Character];s.State = next; s.Version = result.Versions[s.Character]; s.NextSnapshot = 0; s.SimulationDirty = false;
+-                s.DetectorChargedAt = s.CapturedAt;
+-                if (next.DetectorChargeSeconds <= 0) s.Detector = false;
+-                // Receipt уже был исключён до proposal; CommitAttempted означает подтверждённый
+-                // исход отправленного здесь immutable request, в том числе после потерянного DB response.
+-                // Accepted выстрел не отменяется последующим disconnect/revoke: pose/profile/protection захвачены до I/O.
+-                if(action==ExpeditionAction.Fire&&result.CommitAttempted){
+-                    Shoot(shotOrigin,shotAim,current.CharacterId,operation,shotProtected,shotProfile,current.BodyId);
+-                    if(requestPlayer!=null)requestPlayer.Shots.Value=shotSequence;
+-                }
+-                if(IntentSessionActive(s,requestPlayer,requestClient,requestAuthority)){requestPlayer.DetectorActive.Value=s.Detector;requestPlayer.Project(next,requestPlayer.Message.Value.ToString());}
+-                if(resourceChange!=null){field=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);BroadcastField();}
+-                if(IntentSessionActive(s,requestPlayer,requestClient,requestAuthority)){requestPlayer.Project(next,message);AckWeapon(s,operation,false);}
+-            }
++                try
++                {
++                    next=result.Characters[s.Character];
++                    if(!IsS3AcknowledgedAcceptance(s,next,result.Versions[s.Character]))throw new InvalidOperationException("S3_ACK_EXECUTE_ADOPTION_MISSING");
++                    // Receipt уже был исключён до proposal; CommitAttempted означает подтверждённый
++                    // исход отправленного здесь immutable request, в том числе после потерянного DB response.
++                    // Accepted выстрел не отменяется последующим disconnect/revoke: pose/profile/protection захвачены до I/O.
++                    if(action==ExpeditionAction.Fire&&result.CommitAttempted){
++                        Shoot(shotOrigin,shotAim,current.CharacterId,operation,shotProtected,shotProfile,current.BodyId);
++                        if(requestPlayer!=null)requestPlayer.Shots.Value=shotSequence;
++                    }
++                    if(IntentSessionActive(s,requestPlayer,requestClient,requestAuthority)){requestPlayer.DetectorActive.Value=s.Detector;requestPlayer.Project(next,requestPlayer.Message.Value.ToString());}
++                    if(resourceChange!=null){field=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);BroadcastField();}
++                    if(!IsS3AcknowledgedAcceptance(s,next,result.Versions[s.Character]))throw new InvalidOperationException("S3_ACK_EXECUTE_ADOPTION_MISSING");
++                    if(IntentSessionActive(s,requestPlayer,requestClient,requestAuthority)){requestPlayer.Project(next,message);AckWeapon(s,operation,false);}
++                }
++                catch(Exception error){QuarantineS3Acknowledgement(operation,error);throw new S3CommittedRecoveryRequired(operation,result.Replayed,error);}
++            }
++            catch(S3CommittedRecoveryRequired error){Debug.LogError("S1_ACTION_COMMITTED_RECOVERY_REQUIRED "+error.Operation.ToString("D"));}
+             catch (System.Data.DBConcurrencyException exception) when (exception.Message == "WORLD_RESOURCE_CONFLICT") {
+                 try { field = await store.LoadResourceAsync(worldId, FieldKey, lifetime.Token); BroadcastField(); } catch (Exception) { }
+                 if (s.Player != null) s.Player.Message.Value = new FixedString512Bytes("Артефакт уже забрал другой игрок");
+             }
+             catch(InvalidOperationException exception){if(IntentSessionActive(s,requestPlayer,requestClient,requestAuthority)){AckWeapon(s,operation,true);Say(s,exception.Message);}}
+             catch(Exception){Close(requestClient,s);}
+-            finally { s.Busy = false; }
++            finally { if(!s3AcknowledgementQuarantined)s.Busy = false; }
+         }
+         static byte[] Receipt(ExpeditionAction action,Vector3 aim,string message)=>S3WeaponReceipt.Encode(action,aim.x,aim.y,aim.z,message);
+         static string ReadReceipt(byte[] bytes,ExpeditionAction action,Vector3 aim)=>S3WeaponReceipt.Read(bytes,action,aim.x,aim.y,aim.z);

@@ -1,0 +1,71 @@
+{
+  "status": "SOURCE_ONLY_READONLY_VIEW_AND_GAMEPLAY_INTENT_THROTTLE_FIX",
+  "changes": [
+    {
+      "active": {
+        "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+        "sha256": "41e4699cd7727cf7808dadcd344b4eb2a8fbe28e39df1a4c776452bca38f0fe0"
+      },
+      "staged": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-survival-throttle58-staged/S1Dedicated.cs",
+        "sha256": "3936997d2cc5ff81edad79a87aeddf28da7152068e52d30b03d862caa6f9268b"
+      },
+      "ordered_replacements": [
+        [
+          "public double LastSimulation, NextSimulationSave, NextIntent, RadioTransmitUntil,",
+          "public double LastSimulation, NextSimulationSave, NextIntent, NextS3Message, RadioTransmitUntil,"
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "active": {
+        "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+        "sha256": "f385682df141932cac732f4539aa472bd76c7fc845b36e15cd8b57c7eaa07bb0"
+      },
+      "staged": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-survival-throttle58-staged/S3WorldServer.cs",
+        "sha256": "952e056474c4f0bb5e0785bd24c8bc61819ed5140fb5b86b7e516af8baa22129"
+      },
+      "ordered_replacements": [
+        [
+          "if(reader.Length-reader.Position>32768||Time.realtimeSinceStartupAsDouble<session.NextIntent)return;\n                session.NextIntent=Time.realtimeSinceStartupAsDouble+.15;",
+          "if(reader.Length-reader.Position>32768||Time.realtimeSinceStartupAsDouble<session.NextS3Message)return;\n                session.NextS3Message=Time.realtimeSinceStartupAsDouble+.15;"
+        ],
+        [
+          "                    TraceSurvivalCooldownQa(session.Player,operation.ToString(\"D\"),(string)request[\"action\"]==\"view\");",
+          "                    if((string)request[\"action\"]!=\"view\"){\n                        if(Time.realtimeSinceStartupAsDouble<session.NextIntent)return;\n                        session.NextIntent=Time.realtimeSinceStartupAsDouble+.15;\n                    }\n                    TraceSurvivalCooldownQa(session.Player,operation.ToString(\"D\"),(string)request[\"action\"]==\"view\");"
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "active": {
+        "path": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+        "sha256": "a56ff1c01a4e04c781f520ab1a428667edf9e07bdbc63954fce4387c3e12f11b"
+      },
+      "staged": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/view-survival-throttle58-staged/S2SurvivalServer.cs",
+        "sha256": "8a48871b2015339b34ba638757a1da470295d2809f5dddc0028f246406ac7120"
+      },
+      "ordered_replacements": [
+        [
+          "[\"next_intent_remaining_ms\"]=session==null?0:Math.Max(0,session.NextIntent-now)*1000,",
+          "[\"next_intent_remaining_ms\"]=session==null?0:Math.Max(0,session.NextIntent-now)*1000,[\"next_s3_message_remaining_ms\"]=session==null?0:Math.Max(0,session.NextS3Message-now)*1000,"
+        ]
+      ],
+      "full_inverse_exact": true
+    }
+  ],
+  "actual_repro": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/survival-intent-trace57-r2-staged/case-ae2c876b01474fc2a606cd8d8e3b8931/trace-analysis.json",
+    "sha256": "e15e0661493213c1a3ea2c5c71de8e3c3c5dc67ee86946397c663790afa77ace"
+  },
+  "S3_message_coarse150ms_still_before_JSON_parse_for_valid_and_malformed": true,
+  "nonview_S3_retains_original_shared_NextIntent_guard_and150ms_write_budget": true,
+  "view_does_not_read_or_write_shared_NextIntent": true,
+  "S2_Busy_rate120ms_job_effects_RPC_authority_retry5_TTL25_unchanged": true,
+  "no_new_persistent_or_network_fields_protocol204_formats6_3_unchanged": true,
+  "diagnostic_logger_only_adds_coarse_budget_remaining_field": true,
+  "not_applied_compiled_or_runtime_tested": true
+}

@@ -1,0 +1,123 @@
+--- a/work/s3-t3-visual-two-client-staged/runner/visual-two-v2.py
++++ b/work/s3-t3-visual-armor-staged/runner/armor-two.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Only guarded ordinary 47/48 clothing visual route; no purchase, medical, weapon or corpse intent."""
++"""Only guarded ordinary Armor buyer47/observer48; budget350, no medical/weapon/corpse intent."""
+ import argparse
+ import asyncio
+ import fcntl
+@@ -64,6 +64,7 @@
+     own=json.loads(args.binding_manifest.read_text())
+     need(sha(Path(__file__))==args.driver_sha256==own['driver_sha256'],'EXPLICIT_REVIEWED_DRIVER')
+     need(own.get('execution_ready') is True and own.get('canonical_rebind_pending') is False and own.get('runtime_rebind_pending') is False,'STAGED_NOT_EXECUTABLE_NEW_CANONICAL_PENDING')
++    need(own.get('clothing_boundary_accepted') is True and own.get('authorized_budget')==350,'REVIEWED_CLOTHING_BOUNDARY_AND_FIXED_BUDGET_REQUIRED')
+     counts=own['expected_counts'];need(all(type(counts.get(k)) is int and counts[k]>0 for k in ('source_files','full_bundle_files','server_full_bundle_files')),'EXACT_REVIEWED_COUNTS')
+     need(type(own['build_key']) is str and args.build_key==own['build_key'],'EXACT_NEW_BUILD_KEY')
+     pins={}
+@@ -99,6 +100,7 @@
+     need(len(server_build['files'])==counts['server_full_bundle_files'] and server_build['files'].get(server['game_assembly_relative_path'])==server['game_assembly_sha256'],'EXPLICIT_SERVER_FULL_BUNDLE_REFERENCE')
+     e=module('visual_economy',ROOT/'tools/s3/economic-route.py');n=e.native
+     metrics=module('visual_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('visual_phase',ROOT/'work/s3-t3-visual-two-client-staged/clothing-phases.py')
++    armor=module('armor_phase',ROOT/'work/s3-t3-visual-armor-staged/runner/armor-phase.py')
+     values=n.isolated.load('t3-r1');population=n.read_private(n.isolated.run_path('t3-r1')/'private/population.json');runtime=n.read_private(args.runtime)
+     need(values['ready'] is True and population['seeded'] is True and values['run_id']==population['run_id']==runtime['run_id']
+          and values['server']==population['server_id']==runtime['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204
+@@ -110,11 +112,11 @@
+          and pre['world_log']==runtime['world_log'] and pre['default_fault_trace_off'] is True and pre['source'+str(counts['source_files'])+'_exact'] is True
+          and pre['server'+str(counts['server_full_bundle_files'])+'_exact'] is True and pre['authoritative_online_before_native']==0,'ROOT_ACTUAL_SERVER_SOURCE_RUNTIME_OUTER_GUARD')
+     await asyncio.to_thread(n.owned_common_preflight,values)
+-    output=HERE/'runs'/('visual-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
++    output=HERE/'runs'/('armor-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
+     def save(name,data):
+         raw=json.dumps(data,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'PRIVATE_SUMMARY64K');n.isolated.private_write(output/name,raw)
+     args.client=args.client.absolute();args.headless=False;args.probe_metrics_only=False;args.probe_command_limit=600;args.probe_status_interval=.2
+-    args.route_id='visual-two-'+uuid.uuid4().hex;args.seconds=600
++    args.route_id='armor-two-'+uuid.uuid4().hex;args.seconds=600
+     telemetry=metrics.WorldLogMetrics(Path(runtime['world_log']),values)
+     class Visual(e.Route):
+         def __init__(self):
+@@ -128,22 +130,21 @@
+     route=Visual();checkpoints={};baseline={};proof=[];failure=None;cleanup=[];phase_result=None
+     for i in (47,48):
+         cp_path=own['checkpoints'][str(i)];need(cp_path in own['input_sha256'],'EXPLICIT_PINNED_CHECKPOINT_NO_LATEST')
+-        if i==48:need(own['input_sha256'][cp_path]=='355d8996504515b448fa642b23cbdbb95c27238cb453cac7a07535281bece8cb','FIXED_ACCEPTED_POST_CLINICAL48_BASELINE')
+         cp=n.read_private(ROOT/cp_path);s=cp['result']['snapshot'];row=e.find(population['accounts'],lambda r:r.get('ordinal')==i,'FIXED_ROLE')
+         need(cp['run_id']==values['run_id'] and cp['server_id']==values['server'] and cp['result']['readonly_inspection'] is True
+              and row['world_owner'] is False and row['account_id']!=values['owner_account'] and row['account_id']==s['character_id']
+              and s['health']==100 and s['blood_ml']==5000 and s['life']=='Conscious','SEALED_ORDINARY_HEALTHY_BASELINE')
+-        if i==47:
+-            anchor_path=own['baseline47_identity_anchor'];need(own['input_sha256'].get(anchor_path)=='f337aab499e599ab87fe6e4aec249746c03c2df174056cc8749328e7f0118d5e','SEALED_HISTORICAL47_IDENTITY_ANCHOR')
+-            anchor=n.read_private(ROOT/anchor_path)['result']['snapshot']
+-            need(all(s[k]==anchor[k] for k in ('character_id','body_id','public_id','money','health','life','blood_ml','ammunition'))
+-                 and sorted(s['items'],key=lambda x:x['uid'])==sorted(anchor['items'],key=lambda x:x['uid']),'EXPLICIT_NEW47_CHECKPOINT_SAME_BODY_ALL_TYPED_ITEMS_WALLET')
++        anchor_path=own['identity_anchors'][str(i)];anchor_hash={47:'f337aab499e599ab87fe6e4aec249746c03c2df174056cc8749328e7f0118d5e',48:'355d8996504515b448fa642b23cbdbb95c27238cb453cac7a07535281bece8cb'}[i]
++        need(own['input_sha256'].get(anchor_path)==anchor_hash,'SEALED_ORDINARY_IDENTITY_ANCHOR')
++        anchor=n.read_private(ROOT/anchor_path)['result']['snapshot']
++        need(all(s[k]==anchor[k] for k in ('character_id','body_id','public_id','money','health','life','blood_ml','ammunition'))
++             and sorted(s['items'],key=lambda x:x['uid'])==sorted(anchor['items'],key=lambda x:x['uid']),'EXPLICIT_NEW_CHECKPOINT_SAME_BODY_ALL_TYPED_ITEMS_WALLET')
+         checkpoints[i]=s;credential=n.read_private(n.isolated.run_path('t3-r1')/f'private/client-{i:02}.json',2048)
+         route.actors[i]=e.Actor(route,i,row,credential)
+     lock=os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     try:
+         route.live();need(telemetry.sample(time.monotonic())['authoritative_online']==0,'FRESH_ZERO_BEFORE_BOTH_NATIVE')
+-        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/visual-two-clothing-v2-framing-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
++        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/armor-two-buyer47-v1-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
+         loop=asyncio.get_running_loop()
+         for sig in (signal.SIGINT,signal.SIGTERM):loop.add_signal_handler(sig,route.interrupted.set)
+         heartbeat=asyncio.create_task(route.heartbeat())
+@@ -154,30 +155,15 @@
+                 cam=s.get('owner_aim_projection',{});need(all(type(cam.get(k)) is dict and all(type(cam[k].get(x)) in (int,float) and math.isfinite(cam[k][x]) for x in ('x','y','z')) for k in ('camera_position','camera_forward')),'ACTUAL_OWNER_CAMERA_PROJECTION')
+                 await a.refresh('sealed-initial-inventory');need(item_core(e.inventory(a.view))==item_core(checkpoints[i]['items'],True) and e.money(a.view)==checkpoints[i]['money'],'INITIAL_ALL_NATIVE_VISIBLE_UID_FIELDS_MONEY')
+                 baseline[i]=phase.fields(e,a)
+-            for i,points in ((47,((8,2.5),(9,-1),(9,.2))),(48,((8,2.5),(9,5.5),(9,4)))):
+-                for index,(x,z) in enumerate(points):await route.actors[i].move(x,z,'ordinary-clear-view-'+str(i)+'-'+str(index))
+-            await asyncio.sleep(.75);route.live()
+-            parked={i:await route.actors[i].command({'kind':'snapshot'},'actual-distinct-parking') for i in (47,48)}
+-            for s in parked.values():
+-                phase.health(s);need(-.1<=s['current_position']['y']<=.45 and distance(s['current_position'],{'x':0,'y':0,'z':6})<=12,'REAL_FREE_GROUND_SAFE_TRADER')
+-            need(2.5<=distance(parked[47]['current_position'],parked[48]['current_position'])<=5,'TWO_DISTINCT_SAFE_STANCES')
++            phase_result=await armor.run_phase(e,route,phase,checkpoints,own)
+             for i in (47,48):
+-                camera=parked[i]['owner_aim_projection'];peer=parked[48 if i==47 else 47]['current_position']
+-                delta=[peer[k]+(1.2 if k=='y' else 0)-camera['camera_position'][k] for k in ('x','y','z')]
+-                length=math.sqrt(sum(x*x for x in delta));dot=sum(delta[j]*camera['camera_forward'][k] for j,k in enumerate(('x','y','z')))/length
+-                need(math.isfinite(dot) and dot>=.85,'ACTUAL_OWNER_CAMERA_FACES_PEER_AFTER_ORDINARY_WALK')
+-                proof.append({'actor':i,'ordinary_camera_peer_dot':dot,'framing_pixels_review_pending':True})
+-            config={'execution_ready':True,'post_clinical48_reviewed':own['post_clinical48_reviewed'],'new_purchases_allowed':False,
+-                    'owner_public_ids':{str(i):checkpoints[i]['public_id'] for i in (47,48)},'expected_uids':{str(i):[x['uid'] for x in checkpoints[i]['items']] for i in (47,48)}}
+-            phase_result=await phase.clothing_phases(e,route,config)
+-            captures=[x['capture'] for x in phase_result['proof'] if 'capture' in x]
+-            need(len(captures)==24 and all(c.get('avatar_camera_present') is True and c.get('graphics_device')=='Metal' and type(c.get('focused_at_capture')) is bool for c in captures),'24_ACTUAL_OWNER_CAMERA_METAL_PNGS')
+-            for i in (47,48):
+-                a=route.actors[i];await a.refresh('final-complete-old-UID-state');s=await a.command({'kind':'snapshot'},'final-owner-no-injury');phase.health(s)
+-                need(phase.fields(e,a)==baseline[i] and item_core(e.inventory(a.view))==item_core(checkpoints[i]['items'],True)
+-                     and e.money(a.view)==checkpoints[i]['money'] and sum(x['quantity'] for x in e.inventory(a.view) if x['template'] in (3,32))==checkpoints[i]['ammunition']
+-                     and s['clothing_projection']['owner_equipment_flags']==28,'FINAL_UID_SLOTS_FIELDS_MONEY_AMMO_FLAGS28_EXACT')
+-                proof.append({'actor':i,'same_visible_UID_fields':True,'wallet_ammo_flags28_restored':True,'final_position':s['current_position'],'persistent_bodyID_and_Origin_typed_after':'ROOT_REQUIRED'})
++                a=route.actors[i];await a.refresh('final-exact-UID-state');sample=await a.command({'kind':'snapshot'},'final-owner-no-injury');phase.health(sample)
++                actual=item_core(e.inventory(a.view));old=item_core(checkpoints[i]['items'],True)
++                need({u:actual[u] for u in old}==old and sum(x['quantity'] for x in e.inventory(a.view) if x['template'] in (3,32))==checkpoints[i]['ammunition']
++                     and sample['clothing_projection']['owner_equipment_flags']==28,'FINAL_OLD_UID_FIELDS_SLOTS_AMMO_FLAGS28_EXACT')
++                need(e.money(a.view)==checkpoints[i]['money']-(phase_result['spent'] if i==47 else 0),'FINAL_EXACT_PERSONAL_WALLET')
++                need(set(actual)==set(old)|(set(phase_result['new_UIDs'].values()) if i==47 else set()),'ONLY_TWO_LEGITIMATE_BUYER_NEW_UIDS')
++                proof.append({'actor':i,'old_native_visible_fields_ammo_flags28_exact':True,'final_position':sample['current_position'],'Body_Origin_XP_receipts':'ROOT_TYPED_REQUIRED'})
+         except Exception as error:failure=e.code(error)
+         finally:
+             route.interrupted.set();heartbeat.cancel();await asyncio.gather(heartbeat,return_exceptions=True)
+@@ -188,11 +174,11 @@
+             except Exception:failure=failure or 'FINAL_SOURCE_FULLAPP_INPUT_DRIFT'
+             if time.monotonic()-started>600:failure=failure or 'TOTAL600_WITH_CLEANUP'
+             save('binding.json',{'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'inputs':own['input_sha256'],'source_manifest_sha256':args.source_manifest_sha256,'full_source_count':len(sources),'full_app_count':len(files),'runtime_sha256':args.runtime_sha256,'full_build_manifest_sha256':args.client_build_manifest_sha256,'helper_sha256':args.helper_sha256})
+-            if phase_result is not None:save('clothing-evidence.json',phase_result)
+-            save('summary.json',{'status':'NATIVE_CLOTHING_TYPED_ART_REVIEW_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,
+-                 'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()], 'new_purchases':0,'new_shots':0,'medical_actions':0,'new_corpses':0,'armor_helmet_corpse':'SEPARATE_PENDING_GATES','all_art_or_T3_PASS':False})
++            if phase_result is not None:save('armor-evidence.json',phase_result)
++            save('summary.json',{'status':'NATIVE_ARMOR_TYPED_ART_REVIEW_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,
++                 'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()], 'new_purchases':len(phase_result['new_UIDs']) if phase_result else 'SEE_PRIVATE_PROGRESS','new_shots':0,'medical_actions':0,'new_corpses':0,'corpse':'SEPARATE_PENDING_GATE','typed_XP':'TRADE_PLUS10_GENERAL_TRADING_ROOT_PROOF_REQUIRED','all_art_or_T3_PASS':False})
+     finally:fcntl.flock(lock,fcntl.LOCK_UN);os.close(lock)
+-    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_CLOTHING_TYPED_ART_REVIEW_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
++    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_ARMOR_TYPED_ART_REVIEW_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
+ 
+ 
+ def main():

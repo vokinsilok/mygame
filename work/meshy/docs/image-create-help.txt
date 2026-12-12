@@ -1,0 +1,71 @@
+Usage: meshy-cli image-to-3d create [options]
+
+Create an image-to-3d task
+
+Options:
+  --image-url <src>            reference image; http(s) URL or local file path
+  --input-task-id <id>         alternative to --image-url: a SUCCEEDED
+                               text-to-image or image-to-image task whose output
+                               becomes the source image
+  --model-type <kind>          standard (default; meshy-7.1 full-detail
+                               generation) | smart-topology (component-aware
+                               low-poly: clean topology, separated parts;
+                               meshy-t2.5 by default) (choices: "standard",
+                               "smart-topology")
+  --ai-model <model>           smart-topology only: meshy-t2.5 (default;
+                               polycount up to 30000) | meshy-t2 (choices:
+                               "meshy-t2", "meshy-t2.5")
+  --target-polycount <n>       smart-topology only: target triangle count —
+                               meshy-t2 100-15000 (default: 10000), meshy-t2.5
+                               100-30000 (default: the API's 15000). For
+                               standard outputs use remesh
+  --geometry-resolution <res>  standard mode only: standard (default) | 2k | 4k
+                               — the Ultra geometry pass at 2048³ / 4096³ for
+                               finer surface detail (needs meshy-7.1 / latest,
+                               the default; billed on top of the mesh) (choices:
+                               "standard", "2k", "4k")
+  --should-texture <bool>      generate textures (default: true; false gives an
+                               untextured draft mesh — texture it later with
+                               retexture)
+  --enable-pbr <bool>          generate normal/metallic/roughness maps, plus an
+                               emission map on meshy-6 below 8k (default: true,
+                               so game-engine imports carry the full map set)
+  --texture-prompt <text>      text guidance for texturing (max 800 chars)
+  --texture-resolution <res>   base color texture size (default: 4k) (choices:
+                               "2k", "4k", "8k")
+  --pose-mode <pose>           a-pose | t-pose pre-pose characters for rigging;
+                               auto (default) lets the model decide (choices:
+                               "a-pose", "t-pose", "auto")
+  --image-enhancement <bool>   optimize the input image before processing
+                               (default: true)
+  --remove-lighting <bool>     strip baked lighting from the base color; the API
+                               applies it on meshy-6 only (--data
+                               '{"ai_model":"meshy-6"}') — the default Meshy 7.1
+                               does not use it and smart-topology refuses it
+  --target-formats <csv>       glb,obj,fbx,stl,usdz,3mf (default: glb)
+  -o, --output <path>          save the finished task's files: a directory gets
+                               the model / images / thumbnail + meta.json, a
+                               file path (car.glb) the one file of that format;
+                               stdout keeps the envelope and adds
+                               result.downloads
+  --all-assets                 with -o <dir>: also save texture maps, the rig's
+                               bundled walking/running clips, FBX copies and the
+                               pre-remesh model (skipped by default, listed in
+                               result.downloads.skipped)
+  --save-json <file>           save the full task JSON as received (never
+                               overwrites)
+  --include-raw                include the untouched task response under
+                               result.task.raw
+  --data <json>                raw JSON payload (or @file.json); merges with
+                               flags (flags win)
+  --async                      submit once and return the task id immediately
+                               (no polling); query later with `get`, `wait` or
+                               `stream` (default: false)
+  --timeout <seconds>          max seconds to poll in sync mode; the task keeps
+                               running after it (resume with `wait`; the API
+                               advises allowing up to 60 min) (default: "600")
+  --operation-id <id>          local journal id for this submission; repeating
+                               it returns the recorded outcome instead of
+                               submitting again (local record only, not a server
+                               idempotency key)
+  -h, --help                   display help for command

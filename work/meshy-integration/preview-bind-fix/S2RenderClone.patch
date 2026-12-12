@@ -1,0 +1,21 @@
+--- a/Assets/DevGame/S2/Content/Runtime/S2RenderClone.cs
++++ b/Assets/DevGame/S2/Content/Runtime/S2RenderClone.cs
+@@ -33,13 +33,15 @@
+                 var skin = source.GetComponent<SkinnedMeshRenderer>();
+                 if (skin != null)
+                 {
+-                    var renderer = destination.AddComponent<SkinnedMeshRenderer>(); renderer.sharedMesh = skin.sharedMesh;
+-                    renderer.sharedMaterials = skin.sharedMaterials; renderer.localBounds = skin.localBounds;
+-                    renderer.quality = skin.quality; renderer.updateWhenOffscreen = true;
++                    var renderer = destination.AddComponent<SkinnedMeshRenderer>();
+                     var bones = new Transform[skin.bones.Length];
+                     for (int i=0;i<bones.Length;i++) if (skin.bones[i] != null && map.TryGetValue(skin.bones[i],out var bone)) bones[i]=bone;
+                     renderer.bones=bones;
+                     if (skin.rootBone != null && map.TryGetValue(skin.rootBone,out var rootBone)) renderer.rootBone=rootBone;
++                    // localBounds может немедленно запустить skinning: сначала назначаем полный bone binding.
++                    renderer.sharedMesh = skin.sharedMesh;
++                    renderer.sharedMaterials = skin.sharedMaterials; renderer.localBounds = skin.localBounds;
++                    renderer.quality = skin.quality; renderer.updateWhenOffscreen = true;
+                     for (int i=0;i<skin.sharedMesh.blendShapeCount;i++) renderer.SetBlendShapeWeight(i,skin.GetBlendShapeWeight(i));
+                 }
+             }

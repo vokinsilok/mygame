@@ -1,0 +1,51 @@
+{
+  "state": "STAGED_ONLY",
+  "run": "t3-calendar-r1",
+  "initial_profile": "calendar-offline-v1",
+  "native_runtime_pass": false,
+  "full_t3_complete": false,
+  "maximum_runtime_seconds": 900,
+  "per_command_maximum_seconds": 30,
+  "clock": {
+    "source": "actual DateTimeOffset.UtcNow captured once at firstprepare",
+    "primary_deadline": "D=N+180",
+    "secondary_unsold_deadline": "D+150",
+    "host_server_system_time_override": false,
+    "default_duration_or_storage_settings_changed": false
+  },
+  "actors": {
+    "0": "synthetic world owner / ordinary bank funding from initial wallet",
+    "1": "seller; offline until after settlement/restart readback",
+    "2": "losing bidder escrow100; offline settlement refund",
+    "3": "winner escrow150; offline settlement and exact UID collect/replay",
+    "4": "faction leader, treasury0 / own wallet0 / cupboard owner",
+    "5": "faction member, saved visit / real rendering room warning observer",
+    "6": "personal room / own wallet0 / cupboard owner",
+    "7": "offline recipient of historical sold lot; mandatory warning on first post-D login"
+  },
+  "checkpoints": [
+    {"id":"initial-readback","time":"before D","evidence":"private seed receipt + readonly inspect-world + character inspect","require":"active escrow100/150; paid/lease endsD; visits invalid0; exact contents UID; history declared synthetic"},
+    {"id":"live-room-render","time":"launch render5 at D-60; observe through D+30","evidence":"focused rendered native snapshots/framebuffers, UTC; semantic actualRepaint/Say gap remains","require":"access closes at expiry; visible warning30sec; safe exit only after InvalidSince+30"},
+    {"id":"offline-settlement","time":"D..D+35","evidence":"readonly saved auction/characters","require":"seller+150-Fee(150,5)=142; loser+100; winner no extra debit; primary Sold/Pending with stable settlement operation"},
+    {"id":"shutdown","time":"after render5 cleanup, D+35..D+120; mandatory before D+140","evidence":"owned controller world-stop completed + stopped-before-outage readback","require":"primary settled; unsold still Active; rent debts2000/500; contents retained"},
+    {"id":"startup-catch-up","time":"at or after D+160, bounded READY wait","evidence":"owned controller world-start + after-restart readback","require":"secondary lot Expired/Pending; no listing refund; no repeated primary credits; fixed debts/UID unchanged"},
+    {"id":"native-collect-refund","time":"after startup readback","materialize_phase":"collect","require":"real auction movement, same UID delivered once; same op replay=true; new stale op rejects; exact offline wallet deltas"},
+    {"id":"insufficient-rent","materialize_phase":"rent-recovery","require":"quote denial4/6 for funds/treasury, unchanged money/debt/paid; root reads exact private error"},
+    {"id":"rent-recovery","materialize_phase":"rent-recovery","require":"bank-transfer0→4=4000,0→6=1000 with fees; treasury deposit4000; RenewRent debt+new period; debt0; new end actual confirmation+604800"},
+    {"id":"retained-cupboard-withdraw","materialize_phase":"withdraw","require":"renewed room entered normally; expired cupboard rejects deposit but returns exact original Cloth UID6; same equipment lease/owner; contents now empty"},
+    {"id":"mandatory-warning-delivery","status":"TRANSPORT_GAP","require":"render7 before first actualRepaint; s3_control_blocked=true; exact warning-key repaint + framebuffer + production warning-delivered durable receipt; disconnect-before-delivery remains pending; reconnect/restart never rearms delivered timestamp"}
+  ],
+  "not_verified": [
+    "C# compile and real firstprepare against new databases",
+    "Any native or integrated runtime assertion",
+    "actualRepaint semantic warning delivery",
+    "Full default86400 extra-storage deletion after real runtime delivery",
+    "Windows / mixed platform / 50 active / 30 cluster / load / soak / backup restore"
+  ],
+  "cleanup": {
+    "native": "only created processes; revoke own leases; logout; verify summaries/exits",
+    "controller": "quit own calendar controller; owned world/common STOPPED",
+    "retain": "new databases and all private0700/0600 evidence, including failures",
+    "never": "reset/reseed/clock override/data rollback/stop pre-existing PostgreSQL or Docker"
+  }
+}

@@ -1,0 +1,22 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs
+@@ -4,7 +4,7 @@
+ {
+     public sealed partial class S1Dedicated
+     {
+-        static bool S3UiItemAction(S2Action action)=>action==S2Action.Hands||action==S2Action.Equip||action==S2Action.Use||action==S2Action.Gather||action==S2Action.CraftBandage;
++        static bool S3UiItemAction(S2Action action)=>action==S2Action.Hands||action==S2Action.Equip||action==S2Action.Use||action==S2Action.Gather||action==S2Action.CraftBandage||action==S2Action.Aid||action==S2Action.Revive;
+         static void AckS3UiAction(Session session,Guid operation,S2Action action,bool rejected)
+         {
+             if(!S3UiItemAction(action)||session.Player==null||operation==Guid.Empty)return;
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -441,7 +441,7 @@
+                     }
+                     return; // One real production intent, no automatic retry or synthetic completion.
+                 }
+-                if(Time.unscaledTime>=nextRequest){nextRequest=Time.unscaledTime+5;player.Request(itemAction,item,operation:operation);}return;
++                if(Time.unscaledTime>=nextRequest){nextRequest=Time.unscaledTime+5;player.Request(itemAction,item,target:sourceTarget,bodyPart:medicalPart,operation:operation);}return;
+             }
+             if(kind=="menu")
+             {

@@ -1,0 +1,20 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs
+@@ -70,7 +70,7 @@
+         }
+         public static ExpeditionState EquipBelt(ExpeditionState current,Guid uid,bool equip=true)
+         {
+-            current.Validate();RequireConscious(current);var c=current.Copy();var belt=c.Items.SingleOrDefault(i=>i.Id==uid&&i.Template==S4ZoneItems.Belt)??throw new InvalidOperationException("S4_BELT_MISSING");if(belt.ParentId!=Guid.Empty||belt.H<=0)throw new InvalidOperationException("S4_BELT_UNAVAILABLE");
++            current.Validate();RequireConscious(current);var c=current.Copy();var belt=c.Items.SingleOrDefault(i=>i.Id==uid&&i.Template==S4ZoneItems.Belt)??throw new InvalidOperationException("S4_BELT_MISSING");if(belt.ParentId!=Guid.Empty||(equip&&belt.H<=0)||c.Craft!=null)throw new InvalidOperationException("S4_BELT_UNAVAILABLE");
+             foreach(var old in c.Items.Where(i=>i.Template==S4ZoneItems.Belt&&i.Slot==S4ZoneItems.BeltSlot))old.Slot=S1ItemSlot.Storage;
+             foreach(var item in c.Items.Where(i=>S4ZoneItems.ActiveSlot(i.Slot))){item.Slot=S1ItemSlot.Storage;item.ParentId=Guid.Empty;}
+             belt.Slot=equip?S4ZoneItems.BeltSlot:S1ItemSlot.Storage;c.Validate();return c;
+@@ -78,7 +78,7 @@
+         public static ExpeditionState EquipProtection(ExpeditionState current,Guid uid,bool equip)
+         {
+             current.Validate();RequireConscious(current);var c=current.Copy();var item=c.Items.SingleOrDefault(i=>i.Id==uid&&(i.Template==S4ZoneItems.EmissionProtection||i.Template==S4ZoneItems.PsiProtection))??throw new InvalidOperationException("S4_PROTECTION_ITEM_MISSING");
+-            if(item.ParentId!=Guid.Empty||item.H<=0||c.Craft!=null)throw new InvalidOperationException("S4_PROTECTION_ITEM_UNAVAILABLE");var slot=item.Template==S4ZoneItems.EmissionProtection?S1ItemSlot.Armor:S1ItemSlot.Headgear;
++            if(item.ParentId!=Guid.Empty||(equip&&item.H<=0)||c.Craft!=null)throw new InvalidOperationException("S4_PROTECTION_ITEM_UNAVAILABLE");var slot=item.Template==S4ZoneItems.EmissionProtection?S1ItemSlot.Armor:S1ItemSlot.Headgear;
+             if(equip&&c.Items.Any(i=>i.Id!=uid&&i.Slot==slot))throw new InvalidOperationException("S4_PROTECTION_SLOT_OCCUPIED");item.Slot=equip?slot:S1ItemSlot.Storage;c.Validate();return c;
+         }
+         public static S4ZoneCharacterProposal Medicine(S4ZoneState current,ExpeditionState character,Guid uid,bool psi)

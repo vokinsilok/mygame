@@ -1,0 +1,113 @@
+{
+  "assetId": "combat_boots",
+  "status": "phase-a-staged-waiting-blender-ack",
+  "itemMapping": [
+    {
+      "itemType": "Boots",
+      "templateId": 6
+    }
+  ],
+  "request": "work/meshy-import/s3b/requests/combat_boots-v1.json",
+  "staging": "work/meshy-import/s3b/staged/combat_boots-v1",
+  "source": {
+    "path": "assets-source/meshy/combat_boots/v1/raw/combat_boots-original.glb",
+    "sha256": "f3a4dd6fdd12618f8ca67e376691675df507b286f4d9414e21c9ac895204403b"
+  },
+  "meshCount": 1,
+  "primitiveCount": 1,
+  "materialCount": 1,
+  "skins": 0,
+  "animations": 0,
+  "nodeTransformsIdentity": true,
+  "boundsGLTFSource": {
+    "min": [
+      -0.874550998210907,
+      -0.7484449744224548,
+      -0.9522910118103027
+    ],
+    "max": [
+      0.8762289881706238,
+      0.7529429793357849,
+      0.95067298412323
+    ],
+    "size": [
+      1.7507799863815308,
+      1.5013879537582397,
+      1.9029639959335327
+    ]
+  },
+  "topology": {
+    "vertices": 649422,
+    "triangles": 1224012,
+    "edges": 1872632,
+    "connectedComponentsIncludingUVSplits": 802,
+    "boundaryEdgesIncludingUVSplits": 73228,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 611918,
+    "exactDuplicatePositions": 37504,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "textureSources": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "3a18b2c5f1daa4b182f4cb26ba5ac5e20d1ea9cd041eed165beefe30c8b3fb0a"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "5da745aa88778c24f707e2a9d382d32809142e071c6b02a8084b11cd1dde0708"
+    },
+    {
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "32bb66468b21f916918fdd16cc32037b5e8335f71dc87302d6b4423bf476552e"
+    }
+  ],
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Высота пары ботинок; размер/длина стопы и пригодность пары требуют fit.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.28,
+    "uniformScaleToTarget": 0.18649410320571075,
+    "physicalDimensionsVerified": false
+  },
+  "scaledSourceXYZMetersIfApplied": [
+    0.32651014347073004,
+    0.28,
+    0.35489156385438
+  ],
+  "futureLodBudgets": [
+    25000,
+    9000,
+    2500
+  ],
+  "futureNormalMode": "mixed",
+  "wearableRigFitVerified": false,
+  "staticUseOnlyUntilRigFit": true,
+  "notInCurrentCatalog": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "materialDoubleSided": [
+    true
+  ],
+  "limitations": [
+    "Только static icon/held/world подготовка; носимость/скининг/анимация не подтверждены.",
+    "Точные topology после metric weld и качество LOD проверяются только после отдельного ACK Blender.",
+    "ПМК-4: прозрачный визор не гарантирован материалом generated opaque.",
+    "Нет нового ItemTemplate/ID; пустой mapping означает будущую семью/реквизит."
+  ]
+}

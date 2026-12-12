@@ -1,0 +1,39 @@
+{
+  "status": "STAGED_DOMAIN_CHECKS_AND_OVERLAY_COMPILE_PASS_NOT_ACTIVE_NATIVE_OR_GAME",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs",
+      "beforeSha256": "7d7a4f219f88795fd6e9215b6fba1a16d7c9c73341a06fb4449ef567b276842a",
+      "proposedSha256": "20559fb06457e0c2c4b4bcb8e5cce07f0d84eaf6a81957af5401da95c5cb570d"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "beforeSha256": "8a31cc279485730d0ea96ed9d30f19c9ea52e0f3bb21644368c6ddd4ea6e1d58",
+      "proposedSha256": "b50abab417dfea77860a8a325451f5a39464487da553da28cf9cef34d7f9209b"
+    }
+  ],
+  "scope": "existing K1/M700 client recoil from owner projected pose/load/item H/M/arm condition; no projectile/damage/save/RPC/NV/schema changes",
+  "limitations": [
+    "not all weapon classes",
+    "BAL tuning requires gameplay",
+    "coalesced confirmations use current complete owner projection in LateUpdate; max64 counted and max8deg per frame",
+    "no automatic return to aim; existing manual pitch control retained"
+  ],
+  "checks": {
+    "pureDomain": 38,
+    "logSha256": "4e23dd55e762f9b262d5449da8184489506d6cbbf2c4b54b0018d8cea35410e7",
+    "overlayResultSha256": "dc1928c6a03d48ea8dff25194db9dc8f2ca8379633cdb503334bc8a9a2c2b555",
+    "firstCompileAttempts": [
+      {
+        "attempt": 1,
+        "error": "missing exact WorldAdoptionData DTO dependency in old isolated project"
+      },
+      {
+        "attempt": 2,
+        "error": "missing exact WorldSpaceName dependency in old isolated project"
+      }
+    ],
+    "finalCompileAttempt": 3,
+    "sourceFragmentsVerified": true
+  }
+}

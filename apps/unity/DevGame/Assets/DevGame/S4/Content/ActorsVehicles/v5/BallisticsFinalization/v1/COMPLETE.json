@@ -1,0 +1,909 @@
+{
+  "schema": "devgame-s4-ballistic-finalization-v1",
+  "sourceIndex": "Assets/DevGame/S4/Content/ActorsVehicles/v5/binding-index.json",
+  "sourceIndexSha256": "59d4cd1c1021ac5ebb4323f3e399651c02fda091d970d4b8d479cadb75ce9c34",
+  "originalCompleteSha256": "28b305fe9b11b148219bda19c7fc9236f75ecffffebc8e86ec3701bc76b0c98e",
+  "runtimeDtoSha256": "e42755809e44a81125902cc19bd83beaaf207e2db4e9ad586e84cb66266e1872",
+  "prefabs": [
+    {
+      "model": "bicycle",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/bicycle.prefab",
+      "beforeSha256": "ca00b23b4b0c9e72ec218ca5825f85e86e6a776c079ca46594f5c7a394165851",
+      "afterSha256": "cabcc7630793e8c12b8023815e64fe4c4795b63258089756fa4a37f6737a9d28",
+      "queryCount": 22,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/bicycle/FrameTube/Ballistic_body",
+            "Visual/bicycle/FrameTube.001/Ballistic_body",
+            "Visual/bicycle/FrameTube.002/Ballistic_body",
+            "Visual/bicycle/FrameTube.003/Ballistic_body",
+            "Visual/bicycle/FrameTube.004/Ballistic_body",
+            "Visual/bicycle/FrameTube.005/Ballistic_body",
+            "Visual/bicycle/Fork/Ballistic_body",
+            "Visual/bicycle/Fork.001/Ballistic_body",
+            "Visual/bicycle/Saddle/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "wheel-0",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bicycle/WheelAnchor_00/Wheel_00/Ballistic_wheel-0"
+          ]
+        },
+        {
+          "slot": "wheel-1",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bicycle/WheelAnchor_01/Wheel_01/Ballistic_wheel-1"
+          ]
+        }
+      ],
+      "seats": 1,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 0.74021017551422119,
+          "z": 0.0
+        },
+        "m_Extent": {
+          "x": 0.63957870006561279,
+          "y": 1.0297889709472656,
+          "z": 1.2995786666870117
+        }
+      }
+    },
+    {
+      "model": "boat",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/boat.prefab",
+      "beforeSha256": "05333b15bbb9be5ab24520b426681851090c1c742efef42f4ae6d12eb7d4ab5f",
+      "afterSha256": "48814179f41ee227dad1275d215c76ffa225e7265d3c4dcf1454729050259f7a",
+      "queryCount": 59,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 1800.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/boat/Hull/Ballistic_body",
+            "Visual/boat/CockpitFloor/Ballistic_body",
+            "Visual/boat/Gunwale/Ballistic_body",
+            "Visual/boat/Gunwale.001/Ballistic_body",
+            "Visual/boat/Foredeck/Ballistic_body",
+            "Visual/boat/Windshield/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "engine",
+          "energyJoulesPerHp": 450.0,
+          "minimumPenetration": 12.0,
+          "queryPaths": [
+            "Visual/boat/OutboardCowling/Ballistic_engine"
+          ]
+        },
+        {
+          "slot": "battery",
+          "energyJoulesPerHp": 200.0,
+          "minimumPenetration": 6.0,
+          "queryPaths": [
+            "Visual/boat/BatteryCase/Ballistic_battery"
+          ]
+        },
+        {
+          "slot": "fuel",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fuel_at_FuelService/PartVolume"
+          ]
+        },
+        {
+          "slot": "fluid",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fluid_at_FluidService/PartVolume"
+          ]
+        },
+        {
+          "slot": "propulsor",
+          "energyJoulesPerHp": 240.0,
+          "minimumPenetration": 5.0,
+          "queryPaths": [
+            "Visual/boat/OutboardLeg/Ballistic_propulsor",
+            "Visual/boat/PropellerShaft/Ballistic_propulsor",
+            "Visual/boat/PropellerPivot/PropellerBlade_0/Ballistic_propulsor",
+            "Visual/boat/PropellerPivot/PropellerBlade_1/Ballistic_propulsor",
+            "Visual/boat/PropellerPivot/PropellerBlade_2/Ballistic_propulsor"
+          ]
+        }
+      ],
+      "seats": 4,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 0.62502497434616089,
+          "z": -0.068769931793212891
+        },
+        "m_Extent": {
+          "x": 0.99997299909591675,
+          "y": 0.88497418165206909,
+          "z": 2.541229248046875
+        }
+      }
+    },
+    {
+      "model": "bus",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/bus.prefab",
+      "beforeSha256": "80d530d4a97c43c2fcbc1636907100d842221c510496e333ad29b1c58b231628",
+      "afterSha256": "d9790284a413f92a12665bf2b4f3748f052b847d74cb2ceb330bcdc745329cad",
+      "queryCount": 293,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 4000.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/bus/Chassis/Ballistic_body",
+            "Visual/bus/Sill/Ballistic_body",
+            "Visual/bus/Sill.001/Ballistic_body",
+            "Visual/bus/CabinFloor/Ballistic_body",
+            "Visual/bus/Roof/Ballistic_body",
+            "Visual/bus/DoorL/Ballistic_body",
+            "Visual/bus/DoorR/Ballistic_body",
+            "Visual/bus/WindowPillar/Ballistic_body",
+            "Visual/bus/WindowPillar.001/Ballistic_body",
+            "Visual/bus/WindowPillar.002/Ballistic_body",
+            "Visual/bus/SideGlass/Ballistic_body",
+            "Visual/bus/WindowPillar.003/Ballistic_body",
+            "Visual/bus/WindowPillar.004/Ballistic_body",
+            "Visual/bus/WindowPillar.005/Ballistic_body",
+            "Visual/bus/SideGlass.001/Ballistic_body",
+            "Visual/bus/Windscreen/Ballistic_body",
+            "Visual/bus/RearGlass/Ballistic_body",
+            "Visual/bus/PassengerDoor/Ballistic_body",
+            "Visual/bus/PassengerDoor.001/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "wheel-0",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bus/WheelAnchor_00/Wheel_00/Ballistic_wheel-0"
+          ]
+        },
+        {
+          "slot": "wheel-1",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bus/WheelAnchor_01/Wheel_01/Ballistic_wheel-1"
+          ]
+        },
+        {
+          "slot": "wheel-2",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bus/WheelAnchor_02/Wheel_02/Ballistic_wheel-2"
+          ]
+        },
+        {
+          "slot": "wheel-3",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bus/WheelAnchor_03/Wheel_03/Ballistic_wheel-3"
+          ]
+        },
+        {
+          "slot": "wheel-4",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bus/WheelAnchor_04/Wheel_04/Ballistic_wheel-4"
+          ]
+        },
+        {
+          "slot": "wheel-5",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bus/WheelAnchor_05/Wheel_05/Ballistic_wheel-5"
+          ]
+        },
+        {
+          "slot": "engine",
+          "energyJoulesPerHp": 450.0,
+          "minimumPenetration": 12.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_engine_at_EngineService/PartVolume"
+          ]
+        },
+        {
+          "slot": "battery",
+          "energyJoulesPerHp": 200.0,
+          "minimumPenetration": 6.0,
+          "queryPaths": [
+            "Visual/bus/BatteryCase/Ballistic_battery"
+          ]
+        },
+        {
+          "slot": "fuel",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fuel_at_FuelService/PartVolume"
+          ]
+        },
+        {
+          "slot": "fluid",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fluid_at_FluidService/PartVolume"
+          ]
+        }
+      ],
+      "seats": 24,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 1.3154674768447876,
+          "z": -0.094657421112060547
+        },
+        "m_Extent": {
+          "x": 2.160064697265625,
+          "y": 1.809532642364502,
+          "z": 4.3489069938659668
+        }
+      }
+    },
+    {
+      "model": "car",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/car.prefab",
+      "beforeSha256": "5d03bb2d80d5f473694b1437355221f8cb96a1ce07fe0b127a4ad672693361c2",
+      "afterSha256": "1b3486a0c39a3dc9f110fff631e40d19e8b1601bbcd4ea89764cd348366254b5",
+      "queryCount": 71,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 2000.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/car/Chassis/Ballistic_body",
+            "Visual/car/Sill/Ballistic_body",
+            "Visual/car/Sill.001/Ballistic_body",
+            "Visual/car/CabinFloor/Ballistic_body",
+            "Visual/car/Roof/Ballistic_body",
+            "Visual/car/WindowPillar/Ballistic_body",
+            "Visual/car/WindowPillar.001/Ballistic_body",
+            "Visual/car/WindowPillar.002/Ballistic_body",
+            "Visual/car/SideGlass/Ballistic_body",
+            "Visual/car/WindowPillar.003/Ballistic_body",
+            "Visual/car/WindowPillar.004/Ballistic_body",
+            "Visual/car/WindowPillar.005/Ballistic_body",
+            "Visual/car/SideGlass.001/Ballistic_body",
+            "Visual/car/Windscreen/Ballistic_body",
+            "Visual/car/RearGlass/Ballistic_body",
+            "Visual/car/Bonnet/Ballistic_body",
+            "Visual/car/BootLid/Ballistic_body",
+            "Visual/car/BodySidePanel/Ballistic_body",
+            "Visual/car/BodySidePanel.001/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "wheel-0",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/car/WheelAnchor_00/Wheel_00/Ballistic_wheel-0"
+          ]
+        },
+        {
+          "slot": "wheel-1",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/car/WheelAnchor_01/Wheel_01/Ballistic_wheel-1"
+          ]
+        },
+        {
+          "slot": "wheel-2",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/car/WheelAnchor_02/Wheel_02/Ballistic_wheel-2"
+          ]
+        },
+        {
+          "slot": "wheel-3",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/car/WheelAnchor_03/Wheel_03/Ballistic_wheel-3"
+          ]
+        },
+        {
+          "slot": "engine",
+          "energyJoulesPerHp": 450.0,
+          "minimumPenetration": 12.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_engine_at_EngineService/PartVolume"
+          ]
+        },
+        {
+          "slot": "battery",
+          "energyJoulesPerHp": 200.0,
+          "minimumPenetration": 6.0,
+          "queryPaths": [
+            "Visual/car/BatteryCase/Ballistic_battery"
+          ]
+        },
+        {
+          "slot": "fuel",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fuel_at_FuelService/PartVolume"
+          ]
+        },
+        {
+          "slot": "fluid",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fluid_at_FluidService/PartVolume"
+          ]
+        }
+      ],
+      "seats": 4,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 0.58074289560317993,
+          "z": 0.0
+        },
+        "m_Extent": {
+          "x": 1.5191140174865723,
+          "y": 0.964257001876831,
+          "z": 2.0099997520446777
+        }
+      }
+    },
+    {
+      "model": "helicopter",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/helicopter.prefab",
+      "beforeSha256": "9ca20b5df9bf66d3f8b8232beafa26dd5604d4aee41696a3acaee844f67e6ada",
+      "afterSha256": "fe8b7dbc1c84bb08ed68d5ea178bc3cac2808087cc2289d496d6363776da0db7",
+      "queryCount": 91,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 3000.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/helicopter/LowerFuselage/Ballistic_body",
+            "Visual/helicopter/CabinRoof/Ballistic_body",
+            "Visual/helicopter/BubbleWindshield/Ballistic_body",
+            "Visual/helicopter/PilotSideGlass/Ballistic_body",
+            "Visual/helicopter/CabinSideGlass/Ballistic_body",
+            "Visual/helicopter/LandingSkid/Ballistic_body",
+            "Visual/helicopter/BubbleWindshield.001/Ballistic_body",
+            "Visual/helicopter/PilotSideGlass.001/Ballistic_body",
+            "Visual/helicopter/CabinSideGlass.001/Ballistic_body",
+            "Visual/helicopter/LandingSkid.001/Ballistic_body",
+            "Visual/helicopter/TailBoom/Ballistic_body",
+            "Visual/helicopter/TailFin/Ballistic_body",
+            "Visual/helicopter/Tailplane/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "engine",
+          "energyJoulesPerHp": 450.0,
+          "minimumPenetration": 12.0,
+          "queryPaths": [
+            "Visual/helicopter/EngineHousing/Ballistic_engine"
+          ]
+        },
+        {
+          "slot": "battery",
+          "energyJoulesPerHp": 200.0,
+          "minimumPenetration": 6.0,
+          "queryPaths": [
+            "Visual/helicopter/BatteryCase/Ballistic_battery"
+          ]
+        },
+        {
+          "slot": "fuel",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fuel_at_FuelService/PartVolume"
+          ]
+        },
+        {
+          "slot": "fluid",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fluid_at_FluidService/PartVolume"
+          ]
+        },
+        {
+          "slot": "rotor",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 8.0,
+          "queryPaths": [
+            "Visual/helicopter/MainRotorMast/Ballistic_rotor",
+            "Visual/helicopter/MainRotorPivot/MainRotorHub/Ballistic_rotor",
+            "Visual/helicopter/MainRotorPivot/MainRotorBlade_0/Ballistic_rotor",
+            "Visual/helicopter/TailRotorPivot/TailRotorBlade_0/Ballistic_rotor",
+            "Visual/helicopter/MainRotorPivot/MainRotorBlade_1/Ballistic_rotor",
+            "Visual/helicopter/TailRotorPivot/TailRotorBlade_1/Ballistic_rotor",
+            "Visual/helicopter/MainRotorPivot/MainRotorBlade_2/Ballistic_rotor",
+            "Visual/helicopter/MainRotorPivot/MainRotorBlade_3/Ballistic_rotor"
+          ]
+        }
+      ],
+      "seats": 6,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 1.7924995422363281,
+          "z": -0.28000068664550781
+        },
+        "m_Extent": {
+          "x": 6.7882242202758789,
+          "y": 1.6374998092651367,
+          "z": 6.7882232666015625
+        }
+      }
+    },
+    {
+      "model": "motorcycle",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/motorcycle.prefab",
+      "beforeSha256": "2b0c6ba1df8bc8115311e7e552bb9e71194a9bd2f83e82da10d60aec9281ba96",
+      "afterSha256": "2222315f41a1d73ca2ff5b8b34c39385ef4f51a0d30a85a8e951d11b015f667d",
+      "queryCount": 37,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 700.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/motorcycle/FrameTube/Ballistic_body",
+            "Visual/motorcycle/FrameTube.001/Ballistic_body",
+            "Visual/motorcycle/FrameTube.002/Ballistic_body",
+            "Visual/motorcycle/FrameTube.003/Ballistic_body",
+            "Visual/motorcycle/FrameTube.004/Ballistic_body",
+            "Visual/motorcycle/FrameTube.005/Ballistic_body",
+            "Visual/motorcycle/Fork/Ballistic_body",
+            "Visual/motorcycle/Fork.001/Ballistic_body",
+            "Visual/motorcycle/Saddle/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "wheel-0",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/motorcycle/WheelAnchor_00/Wheel_00/Ballistic_wheel-0"
+          ]
+        },
+        {
+          "slot": "wheel-1",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/motorcycle/WheelAnchor_01/Wheel_01/Ballistic_wheel-1"
+          ]
+        },
+        {
+          "slot": "engine",
+          "energyJoulesPerHp": 450.0,
+          "minimumPenetration": 12.0,
+          "queryPaths": [
+            "Visual/motorcycle/EngineBlock/Ballistic_engine"
+          ]
+        },
+        {
+          "slot": "battery",
+          "energyJoulesPerHp": 200.0,
+          "minimumPenetration": 6.0,
+          "queryPaths": [
+            "Visual/motorcycle/BatteryCase/Ballistic_battery"
+          ]
+        },
+        {
+          "slot": "fuel",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "Visual/motorcycle/FuelTank/Ballistic_fuel"
+          ]
+        },
+        {
+          "slot": "fluid",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fluid_at_FluidService/PartVolume"
+          ]
+        }
+      ],
+      "seats": 2,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 0.71993184089660645,
+          "z": 1.1920928955078125E-07
+        },
+        "m_Extent": {
+          "x": 0.6701352596282959,
+          "y": 1.0500671863555908,
+          "z": 1.3301353454589844
+        }
+      }
+    },
+    {
+      "model": "offroad",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/offroad.prefab",
+      "beforeSha256": "c52a16cd46c888551082bcf32e484df6a9e7abcc7a55d0994f0e54c82dff2128",
+      "afterSha256": "948b4424dc4c1fc2fe3fe79ef35ff093afc03fac2a1557c8e01ab528e4497960",
+      "queryCount": 81,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 3000.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/offroad/Chassis/Ballistic_body",
+            "Visual/offroad/Sill/Ballistic_body",
+            "Visual/offroad/Sill.001/Ballistic_body",
+            "Visual/offroad/CabinFloor/Ballistic_body",
+            "Visual/offroad/Roof/Ballistic_body",
+            "Visual/offroad/DoorL/Ballistic_body",
+            "Visual/offroad/DoorR/Ballistic_body",
+            "Visual/offroad/WindowPillar/Ballistic_body",
+            "Visual/offroad/WindowPillar.001/Ballistic_body",
+            "Visual/offroad/WindowPillar.002/Ballistic_body",
+            "Visual/offroad/SideGlass/Ballistic_body",
+            "Visual/offroad/WindowPillar.003/Ballistic_body",
+            "Visual/offroad/WindowPillar.004/Ballistic_body",
+            "Visual/offroad/WindowPillar.005/Ballistic_body",
+            "Visual/offroad/SideGlass.001/Ballistic_body",
+            "Visual/offroad/Windscreen/Ballistic_body",
+            "Visual/offroad/RearGlass/Ballistic_body",
+            "Visual/offroad/Bonnet/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "wheel-0",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/offroad/WheelAnchor_00/Wheel_00/Ballistic_wheel-0"
+          ]
+        },
+        {
+          "slot": "wheel-1",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/offroad/WheelAnchor_01/Wheel_01/Ballistic_wheel-1"
+          ]
+        },
+        {
+          "slot": "wheel-2",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/offroad/WheelAnchor_02/Wheel_02/Ballistic_wheel-2"
+          ]
+        },
+        {
+          "slot": "wheel-3",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/offroad/WheelAnchor_03/Wheel_03/Ballistic_wheel-3"
+          ]
+        },
+        {
+          "slot": "engine",
+          "energyJoulesPerHp": 450.0,
+          "minimumPenetration": 12.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_engine_at_EngineService/PartVolume"
+          ]
+        },
+        {
+          "slot": "battery",
+          "energyJoulesPerHp": 200.0,
+          "minimumPenetration": 6.0,
+          "queryPaths": [
+            "Visual/offroad/BatteryCase/Ballistic_battery"
+          ]
+        },
+        {
+          "slot": "fuel",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fuel_at_FuelService/PartVolume"
+          ]
+        },
+        {
+          "slot": "fluid",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fluid_at_FluidService/PartVolume"
+          ]
+        }
+      ],
+      "seats": 5,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 0.739811360836029,
+          "z": 0.021249771118164063
+        },
+        "m_Extent": {
+          "x": 1.8177775144577026,
+          "y": 1.2551888227462769,
+          "z": 2.2116270065307617
+        }
+      }
+    },
+    {
+      "model": "quad",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/quad.prefab",
+      "beforeSha256": "a1df691a4079716f91e8fd65ed5909b4311e09134d7ec39b1915ad39b15899b8",
+      "afterSha256": "d83f9484bd14ec4d25d78bcb15ea7ff4a6f7241b5c29acdae017081201d83f10",
+      "queryCount": 39,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 850.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/quad/FrameTube/Ballistic_body",
+            "Visual/quad/FrameTube.001/Ballistic_body",
+            "Visual/quad/FrameTube.002/Ballistic_body",
+            "Visual/quad/FrameTube.003/Ballistic_body",
+            "Visual/quad/FrameTube.004/Ballistic_body",
+            "Visual/quad/FrameTube.005/Ballistic_body",
+            "Visual/quad/Fork/Ballistic_body",
+            "Visual/quad/Fork.001/Ballistic_body",
+            "Visual/quad/Saddle/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "wheel-0",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/quad/WheelAnchor_00/Wheel_00/Ballistic_wheel-0"
+          ]
+        },
+        {
+          "slot": "wheel-1",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/quad/WheelAnchor_01/Wheel_01/Ballistic_wheel-1"
+          ]
+        },
+        {
+          "slot": "wheel-2",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/quad/WheelAnchor_02/Wheel_02/Ballistic_wheel-2"
+          ]
+        },
+        {
+          "slot": "wheel-3",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/quad/WheelAnchor_03/Wheel_03/Ballistic_wheel-3"
+          ]
+        },
+        {
+          "slot": "engine",
+          "energyJoulesPerHp": 450.0,
+          "minimumPenetration": 12.0,
+          "queryPaths": [
+            "Visual/quad/EngineBlock/Ballistic_engine"
+          ]
+        },
+        {
+          "slot": "battery",
+          "energyJoulesPerHp": 200.0,
+          "minimumPenetration": 6.0,
+          "queryPaths": [
+            "Visual/quad/BatteryCase/Ballistic_battery"
+          ]
+        },
+        {
+          "slot": "fuel",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "Visual/quad/FuelTank/Ballistic_fuel"
+          ]
+        },
+        {
+          "slot": "fluid",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fluid_at_FluidService/PartVolume"
+          ]
+        }
+      ],
+      "seats": 2,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 0.69983291625976563,
+          "z": -1.1920928955078125E-07
+        },
+        "m_Extent": {
+          "x": 1.2103335857391357,
+          "y": 1.0701664686203003,
+          "z": 1.3203333616256714
+        }
+      }
+    },
+    {
+      "model": "truck",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/truck.prefab",
+      "beforeSha256": "7f92ad8d62dd5bee0a3fd847b17aa7d7de98390ac32c7ab36a995ec76927c9b5",
+      "afterSha256": "1795531dcf50ef309a60b0821d4bd76c68f331f7ba9ce161c753a5be7a12bc9b",
+      "queryCount": 72,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 4500.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/truck/Chassis/Ballistic_body",
+            "Visual/truck/Sill/Ballistic_body",
+            "Visual/truck/Sill.001/Ballistic_body",
+            "Visual/truck/CabinFloor/Ballistic_body",
+            "Visual/truck/Roof/Ballistic_body",
+            "Visual/truck/DoorL/Ballistic_body",
+            "Visual/truck/DoorR/Ballistic_body",
+            "Visual/truck/WindowPillar/Ballistic_body",
+            "Visual/truck/WindowPillar.001/Ballistic_body",
+            "Visual/truck/WindowPillar.002/Ballistic_body",
+            "Visual/truck/SideGlass/Ballistic_body",
+            "Visual/truck/WindowPillar.003/Ballistic_body",
+            "Visual/truck/WindowPillar.004/Ballistic_body",
+            "Visual/truck/WindowPillar.005/Ballistic_body",
+            "Visual/truck/SideGlass.001/Ballistic_body",
+            "Visual/truck/Windscreen/Ballistic_body",
+            "Visual/truck/RearGlass/Ballistic_body",
+            "Visual/truck/FlatbedFloor/Ballistic_body",
+            "Visual/truck/FlatbedSide/Ballistic_body",
+            "Visual/truck/CargoStake/Ballistic_body",
+            "Visual/truck/CargoStake.001/Ballistic_body",
+            "Visual/truck/CargoStake.002/Ballistic_body",
+            "Visual/truck/CargoStake.003/Ballistic_body",
+            "Visual/truck/FlatbedSide.001/Ballistic_body",
+            "Visual/truck/CargoStake.004/Ballistic_body",
+            "Visual/truck/CargoStake.005/Ballistic_body",
+            "Visual/truck/CargoStake.006/Ballistic_body",
+            "Visual/truck/CargoStake.007/Ballistic_body",
+            "Visual/truck/Tailgate/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "wheel-0",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/truck/WheelAnchor_00/Wheel_00/Ballistic_wheel-0"
+          ]
+        },
+        {
+          "slot": "wheel-1",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/truck/WheelAnchor_01/Wheel_01/Ballistic_wheel-1"
+          ]
+        },
+        {
+          "slot": "wheel-2",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/truck/WheelAnchor_02/Wheel_02/Ballistic_wheel-2"
+          ]
+        },
+        {
+          "slot": "wheel-3",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/truck/WheelAnchor_03/Wheel_03/Ballistic_wheel-3"
+          ]
+        },
+        {
+          "slot": "wheel-4",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/truck/WheelAnchor_04/Wheel_04/Ballistic_wheel-4"
+          ]
+        },
+        {
+          "slot": "wheel-5",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/truck/WheelAnchor_05/Wheel_05/Ballistic_wheel-5"
+          ]
+        },
+        {
+          "slot": "engine",
+          "energyJoulesPerHp": 450.0,
+          "minimumPenetration": 12.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_engine_at_EngineService/PartVolume"
+          ]
+        },
+        {
+          "slot": "battery",
+          "energyJoulesPerHp": 200.0,
+          "minimumPenetration": 6.0,
+          "queryPaths": [
+            "Visual/truck/BatteryCase/Ballistic_battery"
+          ]
+        },
+        {
+          "slot": "fuel",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fuel_at_FuelService/PartVolume"
+          ]
+        },
+        {
+          "slot": "fluid",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 3.0,
+          "queryPaths": [
+            "BallisticSemanticQueries/Semantic_fluid_at_FluidService/PartVolume"
+          ]
+        }
+      ],
+      "seats": 3,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 0.98265498876571655,
+          "z": -0.10199999809265137
+        },
+        "m_Extent": {
+          "x": 2.0456898212432861,
+          "y": 1.4923449754714966,
+          "z": 3.4036896228790283
+        }
+      }
+    }
+  ],
+  "status": "Editor authoring complete; no game/bullet/art PASS"
+}

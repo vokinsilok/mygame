@@ -1,0 +1,148 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v98_actor1_visibility_r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "stepBackForFacing",
+      "kind": "move",
+      "x": 99.8,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "faceTarget",
+      "kind": "move",
+      "x": 100.2,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "bothReady",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "b-ready",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "k1OwnerView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "k1ObservedGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "b-k1-seen",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "takeM700",
+      "kind": "item-action",
+      "action": "Hands",
+      "item": "efc0e131-2f14-c725-be7c-ccd1627891b7",
+      "operation": "6d796057-6fa0-50de-ab17-c3c8746c5759",
+      "timeout": 25,
+      "expect": {
+        "response.ack_observed": true,
+        "response.result": 1,
+        "shots": 0
+      }
+    },
+    {
+      "id": "m700Ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 30,
+        "shots": 0
+      }
+    },
+    {
+      "id": "m700ObservedGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "b-m700-seen",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "m700OwnerView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "restoreK1",
+      "kind": "item-action",
+      "action": "Hands",
+      "item": "704b0216-04c5-40f0-8445-3297c5cd75a8",
+      "operation": "99623a8d-1a27-5460-9fee-40f021a74627",
+      "timeout": 25,
+      "expect": {
+        "response.ack_observed": true,
+        "response.result": 1,
+        "shots": 0
+      }
+    },
+    {
+      "id": "k1Restored",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 1,
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "shots": 0
+      }
+    },
+    {
+      "id": "restoreObservedGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "b-restored",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "finalView",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

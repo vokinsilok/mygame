@@ -1,0 +1,62 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_APPLIED_COMPILED_OR_GAME_TESTED",
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3SpawnPanel.cs",
+  "before_sha256": "5353bd5bcc204423b04f443710f2c4d9ad4e5f7d7b9081d117352332eef890bd",
+  "after_sha256": "48cea171c5117d7e32302a46525f38200acb19ba5634e1f2b50875f93cad11e8",
+  "meta_path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3SpawnPanel.cs.meta",
+  "meta_sha256_unchanged": "5d037aeb752cc9657a110bb799de0a7757b63c98c0cc02b726dc82320544c66c",
+  "v1_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-arrival-input-staged/MANIFEST.json",
+    "sha256": "7f9c7ac0809981437bf9c0526714404b56a812b0c349eb4864c97ae75cf9170d"
+  },
+  "v1_after_sha256": "39d1503b3a07373ff2225ce3a5a036990aeb278ef588fd916ca655fe1bdf2aa8",
+  "v1_to_v2_literal_pairs": [
+    [
+      "        int arrivalNavigationTab;",
+      "        int arrivalNavigationTab;\n        bool arrivalEnterArmed,arrivalEnterMustSeeKeyUp;"
+    ],
+    [
+      "            arrivalNavigation.Begin(ref arrivalNavigationTab,ref arrivalScroll,height-20,keyCapture);",
+      "            PrepareArrivalEnter(keyCapture||Game.S3Blocking);\n            arrivalNavigation.Begin(ref arrivalNavigationTab,ref arrivalScroll,height-20,keyCapture);"
+    ],
+    [
+      "                GUILayout.Label(\"↑↓ — выбор · Enter — действие · \"+arrivalNavigation.FocusHint,small);",
+      "                GUILayout.Label(arrivalEnterMustSeeKeyUp?\"После возврата в окно: нажмите и отпустите Enter, затем подтвердите снова.\":\"↑↓ — выбор · Enter — действие · \"+arrivalNavigation.FocusHint,small);"
+    ],
+    [
+      "        void ResetArrivalNavigation(){if(ReferenceEquals(arrivalOwner,null))return;arrivalNavigation.Reset();arrivalOwner=null;}",
+      "        static bool ArrivalEnterUp()\n        {\n            var keyboard=UnityEngine.InputSystem.Keyboard.current;\n            return keyboard!=null&&!keyboard.enterKey.isPressed&&!keyboard.numpadEnterKey.isPressed;\n        }\n        void PrepareArrivalEnter(bool blocked)\n        {\n            var e=Event.current;bool enter=e!=null&&(e.keyCode==KeyCode.Return||e.keyCode==KeyCode.KeypadEnter);\n            // После потери фокуса device-neutral не доказывает release: нужен настоящий KeyUp в этом окне.\n            if(enter&&e.rawType==EventType.KeyUp&&ArrivalEnterUp())arrivalEnterMustSeeKeyUp=false;\n            if(blocked||arrivalEnterMustSeeKeyUp)arrivalEnterArmed=false;\n            else if(ArrivalEnterUp()&&e!=null&&(e.type==EventType.Layout||e.type==EventType.Repaint||enter&&e.rawType==EventType.KeyUp))arrivalEnterArmed=true;\n            // Capture получает свои клавиши; блокируется только Enter arrival, мышь и стрелки остаются штатными.\n            if(!blocked&&!arrivalEnterArmed&&enter&&e.type==EventType.KeyDown)e.Use();\n        }\n        void ResetArrivalNavigation()\n        {\n            if(ReferenceEquals(arrivalOwner,null))return;\n            if(!Application.isFocused)arrivalEnterMustSeeKeyUp=true;\n            arrivalEnterArmed=false;arrivalNavigation.Reset();arrivalOwner=null;\n        }"
+    ]
+  ],
+  "v1_to_v2_inverse_exact": true,
+  "files": {
+    "proposed/S3SpawnPanel.cs": "48cea171c5117d7e32302a46525f38200acb19ba5634e1f2b50875f93cad11e8",
+    "S3SpawnPanel.patch": "0e460712323c185ac9e9d5f177c109082c3eac622dd24c05bba0495978c27ce7",
+    "v2-to-v3.patch": "b8edd29e71bad14b163cf9faa3821b167acc2787fe6079de9f090c0ec4603d8c"
+  },
+  "focus_recovery_tradeoff": "Only recovery after an owned arrival loses focus requires a KeyUp event in the returned window. A fresh Enter after release outside may first be consumed; the UI says press/release then confirm again. Initialarrival arms on focused neutralLayout/Repaint, no forced extra activation.",
+  "P2_guard": "owner/capture/BlocksControl Reset disarms until focused neutral with both Enter keys up; unfocus adds strict KeyUp requirement to resist InputSystem device reset; preBegin consumes only unarmed Enter KeyDown, preserving capture/mouse/arrows.",
+  "existing_pending_server_intent_authority_pose_Ready_saved_state_unchanged": true,
+  "Unity_InputSystem_read_only_no_injection_or_new_framework": true,
+  "execution_or_active_mutation": false,
+  "v2_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-arrival-input-root-v2-staged/MANIFEST.json",
+    "sha256": "589da8973f420e260199f599d5684415e1561a812a03a0144068a55571fd3dbb"
+  },
+  "v2_to_v3_literal_pairs": [
+    [
+      "            var e=Event.current;bool enter=e!=null&&(e.keyCode==KeyCode.Return||e.keyCode==KeyCode.KeypadEnter);",
+      "            var e=Event.current;bool enter=e!=null&&(e.keyCode==KeyCode.Return||e.keyCode==KeyCode.KeypadEnter);\n            if(!Application.isFocused){arrivalEnterMustSeeKeyUp=true;arrivalEnterArmed=false;}"
+    ],
+    [
+      "            if(enter&&e.rawType==EventType.KeyUp&&ArrivalEnterUp())arrivalEnterMustSeeKeyUp=false;",
+      "            if(Application.isFocused&&enter&&e.rawType==EventType.KeyUp&&ArrivalEnterUp())arrivalEnterMustSeeKeyUp=false;"
+    ],
+    [
+      "        void OnDisable(){ResetArrivalNavigation();}",
+      "        void OnApplicationFocus(bool focused)\n        {\n            if(focused||ReferenceEquals(arrivalOwner,null))return;\n            arrivalEnterMustSeeKeyUp=true;arrivalEnterArmed=false;ResetArrivalNavigation();\n        }\n        void OnDisable(){ResetArrivalNavigation();}"
+    ]
+  ],
+  "v2_to_v3_inverse_exact": true,
+  "P2_unfocus_edges": "callback false disarms ownedarrival even if loss/regain occurs between Update; first unfocused Draw also setsMustSee; onlyfocused rawKeyUp+bothkeysup clears. Initial focusedarrival unchanged."
+}

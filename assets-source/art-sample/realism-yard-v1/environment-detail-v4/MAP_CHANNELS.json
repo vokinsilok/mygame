@@ -1,0 +1,703 @@
+{
+  "status": "source-data control passed; Unity/import/game not run",
+  "allPhotoMapsNative2048": true,
+  "allDielectricMS_R0_A1minusRoughness": true,
+  "macro": {
+    "macroTexture": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Yard_MacroColor_512.png",
+    "macroMaskTexture": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Yard_MacroWetness_512.png",
+    "dimensions": [
+      512,
+      512
+    ],
+    "worldBoundsXZ_m": [
+      -16,
+      -16,
+      16,
+      16
+    ],
+    "pixelMeters": 0.0625,
+    "macroMeanLinearRGB": [
+      0.21275413721500666,
+      0.20900994787514213,
+      0.2042044154723421
+    ],
+    "macroMeanLinearScalar": 0.20865616685416363,
+    "macroEncoding": "sRGB color; shader divides linear sampled RGB by spatial mean",
+    "wetnessEncoding": "Linear RGBA; R=G=B=0, A=wetness; opaque color has no wetness alpha",
+    "routes": "paired shallow 9m approach ruts and three authored 3–6m damp patches; no geometry displacement"
+  },
+  "textures": [
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Concrete_Rough_AO.png",
+      "bytes": 4571387,
+      "sha256": "aece259b0a98255ef1253c98212cbcfb14979800efbfdd44efebd028d72302b4",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          50,
+          252
+        ],
+        "G": [
+          50,
+          252
+        ],
+        "B": [
+          50,
+          252
+        ]
+      },
+      "meanSRGB8": [
+        194.89247131347656,
+        194.89247131347656,
+        194.89247131347656
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Concrete_Rough_BaseColor.png",
+      "bytes": 8865657,
+      "sha256": "9ba7aa0c07b550d991bb64907c30c4643e61236d3c06d717c215b3e0c747354c",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          31,
+          255
+        ],
+        "G": [
+          23,
+          255
+        ],
+        "B": [
+          8,
+          248
+        ]
+      },
+      "meanSRGB8": [
+        184.33504557609558,
+        181.0257921218872,
+        156.30817699432373
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Concrete_Rough_MetallicSmoothness.png",
+      "bytes": 3338623,
+      "sha256": "e5913eed530a03d19aa74c1a245fbbb6790344e8fa776c34fa1e1f3039c8a73e",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          0,
+          0
+        ],
+        "G": [
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "A": [
+          12,
+          62
+        ]
+      },
+      "meanSRGB8": [
+        0.0,
+        0.0,
+        0.0,
+        40.41042995452881
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Concrete_Rough_Normal.png",
+      "bytes": 23850159,
+      "sha256": "1200234476b95161bda8deff98015b9308bce10da0f76edb9fc3e9e750c1fe40",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 16,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          0,
+          251
+        ],
+        "G": [
+          2,
+          252
+        ],
+        "B": [
+          143,
+          255
+        ]
+      },
+      "meanSRGB8": [
+        127.01046466827393,
+        126.9967668056488,
+        234.7517693042755
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Concrete_Rough_Roughness.png",
+      "bytes": 2426891,
+      "sha256": "c64fc01288d52badff6d39df27bf09e8afc6b18bfb01b1dc96c918b84247426a",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "L": [
+          193,
+          243
+        ]
+      },
+      "meanSRGB8": [
+        214.5895700454712
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Ground_CompactedGrayGravel_AO.png",
+      "bytes": 6050253,
+      "sha256": "f117722a59eb34dcb1f5bf45a0c54066d88ad92f616bac6192f1a47d1278ae2a",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          33,
+          255
+        ],
+        "G": [
+          33,
+          255
+        ],
+        "B": [
+          33,
+          255
+        ]
+      },
+      "meanSRGB8": [
+        210.16167402267456,
+        210.16167402267456,
+        210.16167402267456
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Ground_CompactedGrayGravel_BaseColor.png",
+      "bytes": 7025988,
+      "sha256": "f062e1fe26284e2de333a98e45694593683b1be2ea5c8f2da05bf32e47743cb0",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          32,
+          163
+        ],
+        "G": [
+          31,
+          160
+        ],
+        "B": [
+          30,
+          155
+        ]
+      },
+      "meanSRGB8": [
+        100.6652283668518,
+        97.4134795665741,
+        93.31839108467102
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Ground_CompactedGrayGravel_MetallicSmoothness.png",
+      "bytes": 2776720,
+      "sha256": "a7fac8570e0352c1e6633d11992ab60676fe15d860084c4b1cbeaadb7ca82435",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          0,
+          0
+        ],
+        "G": [
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "A": [
+          20,
+          46
+        ]
+      },
+      "meanSRGB8": [
+        0.0,
+        0.0,
+        0.0,
+        35.99730944633484
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Ground_CompactedGrayGravel_Normal.png",
+      "bytes": 24390891,
+      "sha256": "d34752206a73fecd42725075332c83d6ea76f3901243826045929f46f68fd054",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 16,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          1,
+          255
+        ],
+        "G": [
+          0,
+          255
+        ],
+        "B": [
+          133,
+          255
+        ]
+      },
+      "meanSRGB8": [
+        126.08246779441833,
+        125.68848919868469,
+        220.1558964252472
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Ground_CompactedGrayGravel_Roughness.png",
+      "bytes": 2032430,
+      "sha256": "62518c257031a3f5538671adb83ac31443730d9767b2d19f62cb57c6167a0a3b",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "L": [
+          209,
+          235
+        ]
+      },
+      "meanSRGB8": [
+        219.00269055366516
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_RedBrick_AO.png",
+      "bytes": 4173521,
+      "sha256": "571802f35c4e01ab39b52a8f1d1b59f3d5b26659556aa38915513bacee1e2a2c",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          4,
+          255
+        ],
+        "G": [
+          4,
+          255
+        ],
+        "B": [
+          4,
+          255
+        ]
+      },
+      "meanSRGB8": [
+        236.5517601966858,
+        236.5517601966858,
+        236.5517601966858
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_RedBrick_BaseColor.png",
+      "bytes": 6880458,
+      "sha256": "2e5f69860a2f9e2fa06062907345ac9f1651dea522606f04bef6ea4e13bd287c",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          59,
+          225
+        ],
+        "G": [
+          39,
+          203
+        ],
+        "B": [
+          21,
+          198
+        ]
+      },
+      "meanSRGB8": [
+        142.15243554115295,
+        102.79125237464905,
+        80.38673615455627
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_RedBrick_MetallicSmoothness.png",
+      "bytes": 909587,
+      "sha256": "73283ea440a1747f2c6250ca44bc0221473395c2c6b349168472c27967a6d6e4",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          0,
+          0
+        ],
+        "G": [
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          32
+        ]
+      },
+      "meanSRGB8": [
+        0.0,
+        0.0,
+        0.0,
+        19.5897696018219
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_RedBrick_Normal.png",
+      "bytes": 8907641,
+      "sha256": "e3ca21654988c8ee348fff4a71ccd57fce35073d6898902f185c1f86799e9ae1",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          8,
+          241
+        ],
+        "G": [
+          5,
+          253
+        ],
+        "B": [
+          150,
+          255
+        ]
+      },
+      "meanSRGB8": [
+        128.51462960243225,
+        128.6797935962677,
+        249.94782137870789
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_RedBrick_Roughness.png",
+      "bytes": 675569,
+      "sha256": "9592c900476b3fa388ffd81572863b7617a511615b05b58f21f563ecf898e7e0",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "L": [
+          223,
+          255
+        ]
+      },
+      "meanSRGB8": [
+        235.4102303981781
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_WornPlaster_AO.png",
+      "bytes": 2602830,
+      "sha256": "675b54cc12bc6100aa60a1fb4a28f6971de1aeb37c1cf25d6edef3508bd8a3f8",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          0,
+          255
+        ],
+        "G": [
+          0,
+          255
+        ],
+        "B": [
+          0,
+          255
+        ]
+      },
+      "meanSRGB8": [
+        246.17943000793457,
+        246.17943000793457,
+        246.17943000793457
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_WornPlaster_BaseColor.png",
+      "bytes": 6504401,
+      "sha256": "134d2752e7f26126996d19c6900bc5ef721fb74090c0bd3c6d71e402f9bf734c",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          0,
+          231
+        ],
+        "G": [
+          1,
+          224
+        ],
+        "B": [
+          0,
+          205
+        ]
+      },
+      "meanSRGB8": [
+        117.14539885520935,
+        108.23283886909485,
+        91.85568571090698
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_WornPlaster_MetallicSmoothness.png",
+      "bytes": 1806682,
+      "sha256": "f40b877bfeb94207cb489864b19a850520e3876c857724b03ac40b2cb23d1744",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          0,
+          0
+        ],
+        "G": [
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "A": [
+          0,
+          41
+        ]
+      },
+      "meanSRGB8": [
+        0.0,
+        0.0,
+        0.0,
+        7.303593635559082
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_WornPlaster_Normal.png",
+      "bytes": 17391121,
+      "sha256": "a4790e2ddcd39fea8cb4cd737bd6d0d4ed9c6995d7b299d54a7e13d84e90fb15",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 16,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          0,
+          255
+        ],
+        "G": [
+          5,
+          250
+        ],
+        "B": [
+          106,
+          255
+        ]
+      },
+      "meanSRGB8": [
+        127.76853084564209,
+        127.21011281013489,
+        253.25326824188232
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Wall_WornPlaster_Roughness.png",
+      "bytes": 1310619,
+      "sha256": "9e1c24d09b48ed69d904a4a89973843702310a7ae09fa9c83ec0358c66b4b694",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "L": [
+          214,
+          255
+        ]
+      },
+      "meanSRGB8": [
+        247.69640636444092
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Yard_MacroColor_512.png",
+      "bytes": 24224,
+      "sha256": "8d6815b5a7208e6e36b9afb0a2f6d3891dd4006ec12f85319da998f2b87640db",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          113,
+          131
+        ],
+        "G": [
+          112,
+          130
+        ],
+        "B": [
+          111,
+          129
+        ]
+      },
+      "meanSRGB8": [
+        127.10934448242188,
+        126.06899642944336,
+        124.71742630004883
+      ]
+    },
+    {
+      "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/textures/Yard_MacroWetness_512.png",
+      "bytes": 17179,
+      "sha256": "e5c79531029968fce958d6af7a75e7f06303fb5c25db41a5dcec54c1c6654d32",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "pngSampleBitDepth": 8,
+      "rangesUnit": "Pillow decoded uint8; original normal PNG bytes preserved",
+      "channelRanges": {
+        "R": [
+          0,
+          0
+        ],
+        "G": [
+          0,
+          0
+        ],
+        "B": [
+          0,
+          0
+        ],
+        "A": [
+          9,
+          199
+        ]
+      },
+      "meanSRGB8": [
+        0.0,
+        0.0,
+        0.0,
+        15.930530548095703
+      ]
+    }
+  ],
+  "sourceGenerator": {
+    "file": "assets-source/art-sample/realism-yard-v1/environment-detail-v4/source/build_materials.py",
+    "bytes": 14553,
+    "sha256": "02246872f05c05076e3ea5adfb33c6385bf691bd83f5039d84f9c01a2e6990a8"
+  }
+}

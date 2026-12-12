@@ -1,0 +1,140 @@
+{
+  "schema": "devgame-t4-domain51-results-v1",
+  "synthetic": true,
+  "existingSaveRead": false,
+  "resourceSignature": "e1af3b9ed972ae14c8358e08a827d1aa59d04e863d109aa9919d5cbc1cede2c0",
+  "manifestSha256": "a9c17faf057db826f3fb40bd29a9b1e419fee16c177999e3b6aa24d634e141ab",
+  "scenarios": [
+    {
+      "id": "R01",
+      "name": "actual51 measured manifest binding + deterministic source/item UIDs",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "R02",
+      "name": "partial stock preserves remaining UID; one refill per working period",
+      "status": "PASS",
+      "assertions": 5
+    },
+    {
+      "id": "R03",
+      "name": "large working-clock jump gives one bounded refill, no backlog batches",
+      "status": "PASS",
+      "assertions": 2
+    },
+    {
+      "id": "R04",
+      "name": "two actors same revision/UID: one winner, stale/replay no second credit",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "R05",
+      "name": "weight and 64-item refusal preserve stock/actor",
+      "status": "PASS",
+      "assertions": 5
+    },
+    {
+      "id": "R06",
+      "name": "content/clock mismatch rejected; JSON residual quantities preserved",
+      "status": "PASS",
+      "assertions": 4
+    },
+    {
+      "id": "V01",
+      "name": "factory complete exact slots and installed custody UIDs",
+      "status": "FAIL",
+      "assertions": 0,
+      "error": "System.InvalidOperationException: S4_VEHICLE_PART_STATE: Повреждён сохраняемый узел\n   at DevGame.S1.S4VehicleRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 281\n   at DevGame.S1.S4VehicleRules.Validate(S4VehicleState state, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs:line 76\n   at DevGame.S1.S4VehicleRules.RegisterWorldVehicle(S4VehicleState state, S4Vehicle vehicle, IEnumerable`1 parts, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs:line 73\n   at Program.VF..ctor() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 38\n   at Program.<>c.<VehicleCases>b__21_0() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 47\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    },
+    {
+      "id": "V02",
+      "name": "personal/group leader/rank/character rights do not bleed",
+      "status": "FAIL",
+      "assertions": 0,
+      "error": "System.InvalidOperationException: S4_VEHICLE_PART_STATE: Повреждён сохраняемый узел\n   at DevGame.S1.S4VehicleRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 281\n   at DevGame.S1.S4VehicleRules.Validate(S4VehicleState state, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs:line 76\n   at DevGame.S1.S4VehicleRules.RegisterWorldVehicle(S4VehicleState state, S4Vehicle vehicle, IEnumerable`1 parts, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs:line 73\n   at Program.VF..ctor() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 38\n   at Program.<>c.<VehicleCases>b__21_1() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 48\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    },
+    {
+      "id": "V03",
+      "name": "driver/engine needs exact operational installed nodes",
+      "status": "FAIL",
+      "assertions": 0,
+      "error": "System.InvalidOperationException: S4_VEHICLE_PART_STATE: Повреждён сохраняемый узел\n   at DevGame.S1.S4VehicleRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 281\n   at DevGame.S1.S4VehicleRules.Validate(S4VehicleState state, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs:line 76\n   at DevGame.S1.S4VehicleRules.RegisterWorldVehicle(S4VehicleState state, S4Vehicle vehicle, IEnumerable`1 parts, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs:line 73\n   at Program.VF..ctor() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 38\n   at Program.<>c.<VehicleCases>b__21_2() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 49\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    },
+    {
+      "id": "V04",
+      "name": "garage blocked by combat and live passengers",
+      "status": "FAIL",
+      "assertions": 0,
+      "error": "System.InvalidOperationException: S4_VEHICLE_PART_STATE: Повреждён сохраняемый узел\n   at DevGame.S1.S4VehicleRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 281\n   at DevGame.S1.S4VehicleRules.Validate(S4VehicleState state, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs:line 76\n   at DevGame.S1.S4VehicleRules.RegisterWorldVehicle(S4VehicleState state, S4Vehicle vehicle, IEnumerable`1 parts, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs:line 73\n   at Program.VF..ctor() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 38\n   at Program.<>c.<VehicleCases>b__21_3() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 50\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    },
+    {
+      "id": "V05",
+      "name": "garage issue uses current reservation; preserves same vehicle/parts",
+      "status": "FAIL",
+      "assertions": 0,
+      "error": "System.InvalidOperationException: S4_VEHICLE_PART_STATE: Повреждён сохраняемый узел\n   at DevGame.S1.S4VehicleRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 281\n   at DevGame.S1.S4VehicleRules.Validate(S4VehicleState state, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs:line 76\n   at DevGame.S1.S4VehicleRules.RegisterWorldVehicle(S4VehicleState state, S4Vehicle vehicle, IEnumerable`1 parts, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs:line 73\n   at Program.VF..ctor() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 38\n   at Program.<>c.<VehicleCases>b__21_4() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 51\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    },
+    {
+      "id": "V06",
+      "name": "repair quote matches charged completion; no new installed UID",
+      "status": "FAIL",
+      "assertions": 0,
+      "error": "System.InvalidOperationException: S4_VEHICLE_PART_STATE: Повреждён сохраняемый узел\n   at DevGame.S1.S4VehicleRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 281\n   at DevGame.S1.S4VehicleRules.Validate(S4VehicleState state, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs:line 76\n   at DevGame.S1.S4VehicleRules.RegisterWorldVehicle(S4VehicleState state, S4Vehicle vehicle, IEnumerable`1 parts, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs:line 73\n   at Program.VF..ctor() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 38\n   at Program.<>c.<VehicleCases>b__21_5() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 52\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    },
+    {
+      "id": "V07",
+      "name": "work stale part/body/continuity and engine field service refuse",
+      "status": "FAIL",
+      "assertions": 0,
+      "error": "System.InvalidOperationException: S4_VEHICLE_PART_STATE: Повреждён сохраняемый узел\n   at DevGame.S1.S4VehicleRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 281\n   at DevGame.S1.S4VehicleRules.Validate(S4VehicleState state, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs:line 76\n   at DevGame.S1.S4VehicleRules.RegisterWorldVehicle(S4VehicleState state, S4Vehicle vehicle, IEnumerable`1 parts, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs:line 73\n   at Program.VF..ctor() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 38\n   at Program.<>c.<VehicleCases>b__21_6() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 53\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    },
+    {
+      "id": "V08",
+      "name": "operation replay/fingerprint conflict and restart ownership/custody",
+      "status": "FAIL",
+      "assertions": 0,
+      "error": "System.InvalidOperationException: S4_VEHICLE_PART_STATE: Повреждён сохраняемый узел\n   at DevGame.S1.S4VehicleRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs:line 281\n   at DevGame.S1.S4VehicleRules.Validate(S4VehicleState state, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs:line 76\n   at DevGame.S1.S4VehicleRules.RegisterWorldVehicle(S4VehicleState state, S4Vehicle vehicle, IEnumerable`1 parts, S4VehicleSettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs:line 73\n   at Program.VF..ctor() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 38\n   at Program.<>c.<VehicleCases>b__21_7() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 54\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    },
+    {
+      "id": "T01",
+      "name": "admin/attack permissions, declaration replay and private progress",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "T02",
+      "name": "25min live preparation; restart JSON suspends without offline timer drain",
+      "status": "FAIL",
+      "assertions": 2,
+      "error": "System.InvalidOperationException: S4_TERRITORY_WINDOWS: Окна пересекаются\n   at DevGame.S1.S4TerritoryRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs:line 575\n   at DevGame.S1.S4TerritoryRules.ValidateDefinition(S4TerritoryDefinition t) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs:line 479\n   at DevGame.S1.S4TerritoryRules.Validate(S4TerritoryState s, S3SocietyState society) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs:line 496\n   at DevGame.S1.S4TerritoryRules.Apply(S4TerritoryState state, S3SocietyState society, S3ProgressState progress, S3StorageState storage, IDictionary`2 characters, Guid actor, Guid operation, S4TerritoryCommand command, S4TerritoryContext context, S4TerritorySettings settings) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs:line 47\n   at Program.TF.Apply(Guid actor, S4TerritoryCommand command, S4TerritoryContext context, Guid operation) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 67\n   at Program.<>c.<TerritoryCases>b__23_1() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 76\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    },
+    {
+      "id": "T03",
+      "name": "living/connected/foot participants alone earn progress and timer",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "T04",
+      "name": "membership boundary changes side without rewriting earlier contribution",
+      "status": "PASS",
+      "assertions": 3
+    },
+    {
+      "id": "T05",
+      "name": "running owner override refused; capture owns territory and survives JSON",
+      "status": "FAIL",
+      "assertions": 3,
+      "error": "System.InvalidOperationException: S4_TERRITORY_WINDOWS: Окна пересекаются\n   at DevGame.S1.S4TerritoryRules.Fail(String code, String message) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs:line 575\n   at DevGame.S1.S4TerritoryRules.ValidateDefinition(S4TerritoryDefinition t) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs:line 479\n   at DevGame.S1.S4TerritoryRules.Validate(S4TerritoryState s, S3SocietyState society) in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs:line 496\n   at Program.<>c.<TerritoryCases>b__23_4() in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 79\n   at Program.Case(String id, String name, Action action) in /Users/vokinsilok/DevGame/work/s4-integration/t4-domain51/Program.cs:line 17"
+    }
+  ],
+  "assertions": 37,
+  "notVerified": [
+    "Unity physics/nav/actual observations",
+    "server quote-token confirmation/admission/deadline wrapper",
+    "durable WorldTransaction/DB atomicity/crash recovery",
+    "real gameplay/native multi-client/visual art"
+  ]
+}

@@ -1,0 +1,108 @@
+--- apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleMotorNativeProbe78.cs
++++ apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleMotorNativeProbe78.cs
+@@ -106,7 +106,8 @@
+             };
+             checks["hullsIntact"] = hulls != null && hulls.All(c => c != null && c.enabled && !c.isTrigger && c.attachedRigidbody == body);
+             checks["seatsIntact"] = seats != null && seats.All(t => t != null && t.IsChildOf(motor.transform) && Finite(t.position));
+-            checks["wheelsIntact"] = wheels != null && wheels.All(w => w != null && w.Collider != null && w.Collider.gameObject.activeInHierarchy && w.Collider.attachedRigidbody == body);
++            // Объясняющая ветка нового predicate; actual private методы ниже — основной результат.
++            checks["wheelHierarchyAndEnabledAttachmentIntactExplainer"] = wheels != null && wheels.All(w => w != null && w.Collider != null && w.Collider.gameObject.activeInHierarchy && w.Collider.GetComponentInParent<Rigidbody>() == body && (!w.Collider.enabled || w.Collider.attachedRigidbody == body));
+             checks["boatForcePointsIntact"] = p != null && (p.Category != S4VehicleCategory.Boat || body != null && propeller != null && propeller.IsChildOf(motor.transform) && Finite(propeller.position) && Vector3.Distance(propeller.position, body.position) <= p.CollisionEnvelopeMetres && buoyancy != null && buoyancy.All(b => b != null && b.Point != null && b.Point.IsChildOf(motor.transform) && Finite(b.Point.position) && Vector3.Distance(b.Point.position, body.position) <= p.CollisionEnvelopeMetres && Finite(b.CubicMetres) && b.CubicMetres > 0 && Finite(b.FullSubmersionMetres) && b.FullSubmersionMetres > 0));
+             checks["helicopterRotorIntact"] = p != null && (p.Category != S4VehicleCategory.Helicopter || body != null && rotor != null && rotor.IsChildOf(motor.transform) && Finite(rotor.position) && Vector3.Distance(rotor.position, body.position) <= p.CollisionEnvelopeMetres);
+             row["firstGateAndEquipmentChecks"] = checks;
+@@ -119,7 +120,7 @@
+             row["hulls"] = hulls == null ? null : new JArray(hulls.Select(c => {
+                 var r = Ref(c); if (c == null) return r;
+                 r["enabled"] = c.enabled; r["activeHierarchy"] = c.gameObject.activeInHierarchy; r["isTrigger"] = c.isTrigger;
+-                r["attachedRigidbodyPresent"] = c.attachedRigidbody != null; r["attachedRigidbodyMatchesBody"] = c.attachedRigidbody == body;
++                r["attachedRigidbodyPresent"] = c.attachedRigidbody != null; r["attachedRigidbodyMatchesBody"] = c.attachedRigidbody == body; r["nearestRigidbodyMatchesBody"] = c.GetComponentInParent<Rigidbody>() == body; r["enabledAttachmentRequirementSatisfied"] = !c.enabled || c.attachedRigidbody == body;
+                 r["boundsCenter"] = V(c.bounds.center); r["boundsExtents"] = V(c.bounds.extents);
+                 r["dynamicTypeAllowed"] = !(c is WheelCollider) && (!(c is MeshCollider mesh) || mesh.convex) && (c is BoxCollider || c is SphereCollider || c is CapsuleCollider || c is MeshCollider);
+                 if (body != null && p != null) { float distance = Vector3.Distance(c.bounds.center, body.position) + c.bounds.extents.magnitude; r["envelopeDistance"] = distance; r["insideEnvelope"] = distance <= p.CollisionEnvelopeMetres; }
+@@ -130,7 +131,7 @@
+                 var r = Ref(w.Collider); r["rigPresent"] = true; r["slot"] = w.SlotId; r["slotNonempty"] = !string.IsNullOrWhiteSpace(w.SlotId); r["driven"] = w.Driven; r["steering"] = w.Steering;
+                 var c = w.Collider; if (c == null) return r;
+                 r["enabledObservedNotEquipmentPredicate"] = c.enabled; r["activeHierarchy"] = c.gameObject.activeInHierarchy;
+-                r["attachedRigidbodyPresent"] = c.attachedRigidbody != null; r["attachedRigidbodyMatchesBody"] = c.attachedRigidbody == body;
++                r["attachedRigidbodyPresent"] = c.attachedRigidbody != null; r["attachedRigidbodyMatchesBody"] = c.attachedRigidbody == body; r["nearestRigidbodyMatchesBody"] = c.GetComponentInParent<Rigidbody>() == body; r["enabledAttachmentRequirementSatisfied"] = !c.enabled || c.attachedRigidbody == body;
+                 r["radius"] = c.radius; r["radiusFinitePositive"] = Finite(c.radius) && c.radius > 0;
+                 r["suspensionDistance"] = c.suspensionDistance; r["suspensionFiniteNonnegative"] = Finite(c.suspensionDistance) && c.suspensionDistance >= 0;
+                 r["worldCenter"] = V(c.transform.TransformPoint(c.center));
+@@ -154,6 +155,37 @@
+             r["childOfMotor"] = t.IsChildOf(root); r["position"] = V(t.position); r["positionFinite"] = Finite(t.position);
+             if (body != null && p != null) { float distance = Vector3.Distance(t.position, body.position); r["distanceToBody"] = distance; r["insideEnvelope"] = distance <= p.CollisionEnvelopeMetres; }
+             return r;
++        }
++        static bool ValidationAccepted(JToken sample) => (bool?)sample?["actualValidateEquipment"]?["accepted"] == true && (bool?)sample?["actualEquipmentIntact"]?["returnValue"] == true && (bool?)sample?["profile"]?["actualValidateAccepted"] == true;
++        static bool EquipmentRejected(JToken sample) => (bool?)sample?["actualValidateEquipment"]?["accepted"] == false && (bool?)sample?["actualEquipmentIntact"]?["returnValue"] == false && (string)sample?["actualValidateEquipment"]?["error"] == "InvalidOperationException:S4_MOTOR_AUTHORED_EQUIPMENT";
++        sealed class ColliderState
++        {
++            readonly Collider collider; readonly Transform parent; readonly Vector3 position, scale; readonly Quaternion rotation; readonly bool enabled, active;
++            public ColliderState(Collider c) { collider = c; parent = c.transform.parent; position = c.transform.localPosition; rotation = c.transform.localRotation; scale = c.transform.localScale; enabled = c.enabled; active = c.gameObject.activeSelf; }
++            public void Restore() { collider.transform.SetParent(parent, false); collider.transform.localPosition = position; collider.transform.localRotation = rotation; collider.transform.localScale = scale; collider.enabled = enabled; collider.gameObject.SetActive(active); }
++            public bool Exact => collider.transform.parent == parent && collider.transform.localPosition.Equals(position) && collider.transform.localRotation.Equals(rotation) && collider.transform.localScale.Equals(scale) && collider.enabled == enabled && collider.gameObject.activeSelf == active;
++        }
++        JObject NegativeControl(Entry entry, GameObject instance, Collider collider, string name, Action mutation, Action cleanup = null)
++        {
++            var saved = new ColliderState(collider); var r = new JObject { { "control", name }, { "noFrameOrSimulation", true }, { "before", Sample(entry, instance, name + "-before") } };
++            try { mutation(); r["mutated"] = Sample(entry, instance, name + "-mutated"); }
++            finally { saved.Restore(); cleanup?.Invoke(); Physics.SyncTransforms(); r["restoredExact"] = saved.Exact; r["restored"] = Sample(entry, instance, name + "-restored"); }
++            r["contractAccepted"] = ValidationAccepted(r["before"]) && EquipmentRejected(r["mutated"]) && (bool)r["restoredExact"] && ValidationAccepted(r["restored"]); return r;
++        }
++        JArray NegativeControls(Entry entry, GameObject instance)
++        {
++            var motor = instance.GetComponent<S4VehicleServerMotor>(); var rigs = Field<S4VehicleWheelRig[]>(motor, "wheels"); var hulls = Field<Collider[]>(motor, "hullColliders"); var result = new JArray();
++            if (rigs.Length > 0) {
++                var wheel = rigs[0].Collider; GameObject foreign = null;
++                result.Add(NegativeControl(entry, instance, wheel, "disabled-wheel-foreign-nearest-body", () => {
++                    foreign = new GameObject("Vehicle78R3-owned-foreign-body-control"); foreign.transform.SetParent(instance.transform, false);
++                    var foreignBody = foreign.AddComponent<Rigidbody>(); foreignBody.isKinematic = true; foreignBody.useGravity = false; foreignBody.detectCollisions = false;
++                    wheel.enabled = false; wheel.transform.SetParent(foreign.transform, true);
++                }, () => { if (foreign != null) Destroy(foreign); }));
++                result.Add(NegativeControl(entry, instance, wheel, "inactive-wheel-object", () => wheel.gameObject.SetActive(false)));
++            }
++            result.Add(NegativeControl(entry, instance, hulls[0], "disabled-hull", () => hulls[0].enabled = false));
++            return result;
+         }
+         void Capture(Entry e, GameObject instance, JArray samples, string stage)
+         { try { samples.Add(Sample(e, instance, stage)); } catch (Exception ex) { samples.Add(new JObject { { "stage", stage }, { "observationComplete", false }, { "error", Error(ex) } }); } }
+@@ -197,6 +229,7 @@
+                         r["wheelEnabledFlagsRestoredExact"] = colliders.Select(c => c.enabled).SequenceEqual(enabledBefore);
+                     }
+                     Capture(e, instance, toggle, "same-instance-wheels-original-enabled-flags-restored");
++                    try { r["negativeControls"] = NegativeControls(e, instance); } catch (Exception ex) { r["negativeControlError"] = Error(ex); }
+                     Destroy(instance); owned.Remove(instance); yield return null;
+                 }
+                 // Отдельный lifecycle control: inactive parent задерживает Awake. Никакой fleet/UID/BindServer.
+@@ -215,8 +248,14 @@
+                 if (parent != null) { Destroy(parent); owned.Remove(parent); } yield return null;
+             }
+             bool complete = vehicles.Count == 9 && vehicles.Cast<JObject>().All(r => r["prefabAsset"] != null && r["normalInstantiate"] is JArray a && a.Count == 3 && a.All(v => (bool?)v["observationComplete"] == true) && r["inactiveParentLifecycleControl"] is JArray b && b.Count == 4 && b.All(v => (bool?)v["observationComplete"] == true) && r["wheelEnabledControl"] is JArray c && c.Count == 3 && c.All(v => (bool?)v["observationComplete"] == true) && (bool?)r["wheelEnabledFlagsRestoredExact"] == true);
++            bool regressionAccepted = vehicles.Count == 9 && vehicles.Cast<JObject>().All(r =>
++                r["normalInstantiate"] is JArray a && a.Count == 3 && a.All(ValidationAccepted) &&
++                r["wheelEnabledControl"] is JArray b && b.Count == 3 && b.All(ValidationAccepted) &&
++                r["inactiveParentLifecycleControl"] is JArray c && c.Count == 4 && EquipmentRejected(c[0]) && c.Skip(1).All(ValidationAccepted) &&
++                r["negativeControls"] is JArray n && n.Count == ((string)r["category"] == "Boat" || (string)r["category"] == "Helicopter" ? 1 : 3) && n.All(v => (bool?)v["contractAccepted"] == true));
++            report["regressionAccepted"] = regressionAccepted;
+             report["ownedInstancesDestroyed"] = owned.Count == 0 && Object.FindObjectsByType<S4VehicleServerMotor>(FindObjectsSortMode.None).Length == 0;
+-            Finish(complete && (bool)report["ownedInstancesDestroyed"]);
++            Finish(complete && regressionAccepted && (bool)report["ownedInstancesDestroyed"]);
+         }
+         void Update() { if (!finished && clock.IsRunning && clock.Elapsed.TotalSeconds > 20) { report["fatal"] = "VEH78_INTERNAL_DEADLINE"; Finish(false); } }
+         void Finish(bool valid)
+--- apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4VehicleMotorNativeProbeBuilder78.cs
++++ apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4VehicleMotorNativeProbeBuilder78.cs
+@@ -17,10 +17,10 @@
+ {
+     public static class S4VehicleMotorNativeProbeBuilder78
+     {
+-        const string Folder = "Assets/DevGame/S4/Diagnostics/vehicle-motor-078-r2";
++        const string Folder = "Assets/DevGame/S4/Diagnostics/vehicle-motor-078-r3";
+         const string ScenePath = Folder + "/VehicleMotorNativeProbe78.unity";
+-        const string Inputs = "Assets/DevGame/S4/SceneBinding/Editor/VehicleMotorNative78Inputs.json";
+-        const string InputsSha = "65df66c48714cc758ee3b60b88760155ad4c87eb758ace3a2400f697920509ef";
++        const string Inputs = "Assets/DevGame/S4/SceneBinding/Editor/VehicleMotorNative78R3Inputs.json";
++        const string InputsSha = "dbe1e582914e9efbade1d65f9962896492a87e68cd8ab768718b92b64414df08";
+         static string Project => Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+         static string Full(string p) => Path.GetFullPath(Path.Combine(Project, p));
+         static void Require(bool ok, string code) { if (!ok) throw new InvalidDataException("VEH78_" + code); }

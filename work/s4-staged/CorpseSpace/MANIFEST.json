@@ -1,0 +1,187 @@
+{
+  "format": "devgame-s4-source-packet-v1",
+  "packet": "S4_CORPSE_SPACE_1",
+  "status": "written-source-only-not-integrated-not-compiled-not-tested-not-game",
+  "parents": [
+    {
+      "packet": "WorldLifecycle",
+      "path": "work/s4-staged/WorldLifecycle/MANIFEST.json",
+      "sha256": "ce5ae8b7a07fd01361e616e1db1d1c259055158c525c689064bf17958ade1092"
+    },
+    {
+      "packet": "DurableWorldFrames",
+      "path": "work/s4-staged/DurableWorldFrames/MANIFEST.json",
+      "sha256": "c1c411878cfefec7c232fc115998dfc08743f151ed3647642b687c7c8492da4c"
+    },
+    {
+      "packet": "WorldHost",
+      "path": "work/s4-staged/WorldHost/MANIFEST.json",
+      "sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968"
+    },
+    {
+      "packet": "VehicleAuthority",
+      "path": "work/s4-staged/VehicleAuthority/MANIFEST.json",
+      "sha256": "43c19113fa2befeaa359fd87225e02ec824b5ada11f59a36a861c38c22e048be"
+    }
+  ],
+  "existing_targets": 10,
+  "new_csharp_files": 1,
+  "copy_mapping": {
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CorpseSpaceServer.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CorpseSpaceServer.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CorpseSpaceServer.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CorpseSpaceServer.cs.meta"
+  },
+  "outputs": [
+    {
+      "path": "CHECKPOINT.json",
+      "sha256": "7e9f5cf573802f7c003443d112c24c547e477cedb29dff670e96843665588b6d"
+    },
+    {
+      "path": "COMPOSE_BASELINES.json",
+      "sha256": "b5381cda1b95ac315672bee154612ee19d0c5d8f244622c73616c24947c57e7d"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "8dded54a91ef892d6cbaaed29daacd371cee4380e8d052462c0b2f5af0a556b7"
+    },
+    {
+      "path": "finalize_packet.py",
+      "sha256": "d79e37dfe69bda1347850971648a3b83ec3703cffe1d129e231e4fa2d8b35927"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "sha256": "c89f800ec65b0046b924f5af41578640d71634daabcb84855d5cfff07bdda860"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs.meta",
+      "sha256": "b7a3d01af7580c9fedc5d06e586ca37ca9912019ea6731aadda20a34e837b40d"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "sha256": "9bd4c82a1690479bd7765fba96b73104bb2479cad1dd285ad85e68da30eb7a4d"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs.meta",
+      "sha256": "db122a7a722515cd3ae30e41255c79286972dfdd0287e3820dd8e96291a9eeb4"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs",
+      "sha256": "be709d7f1365255702c90c695fb4d3422e98cb869b740bc761295d0165d59cf6"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs.meta",
+      "sha256": "e75997695d2cd99d3a497b717c7da47d18284bcc34c2a546f38d9388453dc5aa"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S2ProjectionServer.cs",
+      "sha256": "66de27ea05983e5435ae1161d5d8bf21e1384830207e1b6d7935fd390873da23"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S2ProjectionServer.cs.meta",
+      "sha256": "719333abee114523169cc838f25dbd951b81d707de43e58295130b2af0d56784"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "sha256": "79b9075278b78512d654e0e4791a767f294124da7287929daf51c3583a5dd76a"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs.meta",
+      "sha256": "cf43e5a2bd5bfd67b1d1ffc0bf5627f28362a9e832c4aae7e373a55c8d6286a5"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "sha256": "a81a7feb25c7c697540afadfbe7de222eeed065e38fe453bd2da71d4f51b8dc8"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs.meta",
+      "sha256": "2b94254fd3abdbb8cb933f059a03446dcfe0e11715d7348f2a8fe1378ff56a3d"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "sha256": "61e0ac98b4810ff5f114b2073ae58d57506c103fe4af14345ee798352e13bc43"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs.meta",
+      "sha256": "a837134ece4ccfa3f8f2be5388c3f0100cf0dd880bd758d1712b348c11535838"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "sha256": "cc5859c3ee0d0d833e7b124cf72b77941878e52ba9bf51d68c6a165a0054c17c"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs.meta",
+      "sha256": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs",
+      "sha256": "051b32cdf360fd5783a5338054a2fa102c34e49b1099fb484a88557973e790d7"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs.meta",
+      "sha256": "4b3bfab09f63f348c27d433bfad9f8d4071631933f1c79439c0d1de432b06198"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "sha256": "2e76b00fed5369a50fa8b4fd8a32dcab675ca25e4ab77f5430ab8c050208766c"
+    },
+    {
+      "path": "frozen-baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs.meta",
+      "sha256": "458b351e89dee2d81f340c5c75ddf9b18b02dd2fe9dbbea2063197a180f1938d"
+    },
+    {
+      "path": "integration.patch",
+      "sha256": "cb2fbddc4a8cccd02041e948c8c38440111d127ccc4bb33fdda6c91692a6ddb5"
+    },
+    {
+      "path": "prepare_sources.py",
+      "sha256": "df2694bac4e4461ef78aa1952fc44b33e3541f7dce00d3406638fb5d2e774b6d"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "sha256": "285ad13961615be2237af9b750122b4a3fa437c4c418a6832024d6dba0b808ad"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "sha256": "0241034823c4e548f4ed56b66108eb2ec224d6b5d785f7a3240f67c1f9b92923"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs",
+      "sha256": "d08288b0341c43714d9c79c20ba3c8c96f69709b534b97d3e0ddd64b9b2060bc"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2ProjectionServer.cs",
+      "sha256": "1cfa8c38b588ccdb2169fe2883293b6c75856e56cacd6a85a0e14fe80ef83bb8"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "sha256": "9821b6ca02155564d197671b0111d4c115df76c66448801a1370a7de9d8105f1"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "sha256": "c72b19b8cefb1ca4685d603a8a47f73a6cdf057d1f6f460d7b44e90be3768149"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "sha256": "464e52a8e30fc4277b4f0618566767028e1037b8f55f39480eac6ddd6c1f136e"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "sha256": "a9908ed7a2370d8c3c467dc64ae6040246d66c366d36e277008624f5f16d52be"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs",
+      "sha256": "5505fab1adfbd6da8f418181ee6980fe5f26bba99e0489a32bf4f85eb7ae7954"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "sha256": "6ea35166f90a2fed546f00b0bdd965bc410f88d53ae0b497f0edea568f48fe22"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CorpseSpaceServer.cs",
+      "sha256": "84d14e0cc86ff79c00a078599d9ac5c8ae4a37e300aac3bdcaa27ae9d97d4fba"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CorpseSpaceServer.cs.meta",
+      "sha256": "163207e4ae5112faf99cfed17d2063a6031bea5f7331f11768e8d7e622401548"
+    }
+  ]
+}

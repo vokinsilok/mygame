@@ -1,0 +1,76 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_native100_p9_restore_r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "timeout": 25,
+      "choice": 0
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "money": 10736,
+        "shots": 0,
+        "weapon_template": 33
+      }
+    },
+    {
+      "id": "inventory",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "inventory"
+    },
+    {
+      "id": "selectK1",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "item:704b0216-04c5-40f0-8445-3297c5cd75a8",
+      "label": "К1",
+      "expect_ack": false
+    },
+    {
+      "id": "restoreK1",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "action:TakeInHands",
+      "label": "Взять в руки",
+      "expect_ack": true
+    },
+    {
+      "id": "closeInventory",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "restored",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "money": 10736,
+        "shots": 0,
+        "weapon_template": 1,
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "p9_projection.owner_ready": false
+      }
+    },
+    {
+      "id": "restoredView",
+      "kind": "capture",
+      "timeout": 25
+    }
+  ]
+}

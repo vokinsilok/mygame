@@ -1,0 +1,11 @@
+--- before/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs
++++ after/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs
+@@ -84,7 +84,7 @@
+             if(EditorApplication.isPlayingOrWillChangePlaymode||Path.GetFullPath(Application.dataPath)!=Project+"/Assets")
+                 throw new InvalidOperationException("S3_NAV_EXACT_EDITOR_PROJECT_REQUIRED");
+             for(int i=0;i<SceneManager.sceneCount;i++)if(SceneManager.GetSceneAt(i).isDirty)throw new InvalidOperationException("S3_NAV_DIRTY_SCENE");
+-            string output=Path.Combine(Repository,"work/s3-t3-load/load-sites-s3b-r2.json");
++            string output=Path.Combine(Repository,"work/s3-t3-load/load-sites-s3b-r3.json");
+             if(File.Exists(output)||Directory.Exists(output))throw new IOException("S3_NAV_OUTPUT_EXISTS");
+             var before=Hashes();var passed=new List<object>();var failed=new List<object>();
+             try

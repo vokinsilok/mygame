@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Readonly Root proof for the explicit current Mac33/Linux18 smoke measurement stand."""
+from pathlib import Path
+import argparse
+import hashlib
+import importlib.util
+import json
+import re
+import subprocess
+import time
+
+ROOT=Path(__file__).resolve().parents[3];OUT=Path(__file__).resolve().parent
+def sha(path):
+ with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def mod(name,path):
+ s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
+p=argparse.ArgumentParser();p.add_argument('name');a=p.parse_args();assert re.fullmatch(r'[a-z0-9-]{1,64}',a.name)
+iso=mod('pre33_iso',ROOT/'tools/s3/isolated-world.py');met=mod('pre33_met',ROOT/'tools/s3/load-metrics.py');v=iso.load('t3-load-meshy-smoke1')
+ids=subprocess.run(['docker','ps','--filter','label=devgame.s3.run='+v['run_id'],'--filter','label=devgame.s3.qa='+iso.PURPOSE,'--format','{{.ID}}'],check=True,capture_output=True,text=True,timeout=5).stdout.split();assert len(ids)==1
+raw=subprocess.run(['docker','inspect','--format','{{json .Id}} {{json .Name}} {{json .Config.Image}} {{json .Config.Labels}} {{json .State}}',ids[0]],check=True,capture_output=True,text=True,timeout=5).stdout.strip();dec=json.JSONDecoder();parts=[]
+while raw:
+ x,end=dec.raw_decode(raw);parts.append(x);raw=raw[end:].lstrip()
+cid,name,image,labels,state=parts
+assert state['Running'] and labels['devgame.s3.qa']==iso.PURPOSE and labels['devgame.s3.run']==v['run_id']
+matches=[]
+for path in iso.run_path('t3-load-meshy-smoke1').glob('runtime-*.json'):
+ r=json.loads(path.read_text())
+ if r['world_container']==name.lstrip('/') and r['world_owner']==labels['devgame.s3.owner'] and r['world_image']==image and r['run_id']==v['run_id']:matches.append((path,r))
+assert len(matches)==1;rp,r=matches[0]
+assert r['server_id']==v['server'] and r['profile']=='s3.0.0-dev' and r['protocol_revision']==204 and not any(k.startswith('qa_') and val for k,val in r.items())
+sp=ROOT/'work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json';bp=ROOT/'work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json'
+assert sha(sp)=='41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14'
+assert sha(bp)=='9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e'
+sources=json.loads(sp.read_text());assert len(sources)==459 and all(sha(ROOT/k)==h for k,h in sources.items())
+server=json.loads(bp.read_text())['builds']['LinuxARM64r18'];active=ROOT/'apps/unity/DevGame/Builds/S1/linux-arm64'
+assert not any(p.is_symlink() for p in active.rglob('*'))
+files={str(p.relative_to(active)):sha(p) for p in sorted(active.rglob('*')) if p.is_file()}
+assert len(files)==956 and files==server['files']
+sample=met.WorldLogMetrics(Path(r['world_log']),v).sample(time.monotonic());assert sample['authoritative_online']==0
+d={'status':'ACTUAL_DEFAULT_LINUX18_ROOT_PREFLIGHT','runtime_path':str(rp),'runtime_sha256':sha(rp),'world_pid':r['world_pid'],'common_pid':r['common_pid'],
+ 'world_log':r['world_log'],'live_container_id':cid,'started_at':state['StartedAt'],'run_id':r['run_id'],'server_id':r['server_id'],
+ 'selected_by':'exact live container label+name+owner+image+run, not latest filename','default_fault_trace_off':True,'source459_exact':True,'server956_exact':True,
+ 'source_manifest_sha256':sha(sp),'server_game_assembly_sha256':server['game_assembly_sha256'],'build_manifest_sha256':sha(bp),'authoritative_online_before_native':0,'reader_source_sha256':sha(Path(__file__))}
+dest=OUT/(a.name+'.json')
+with dest.open('x') as f:json.dump(d,f,ensure_ascii=False,indent=2);f.write('\n')
+print(json.dumps({'proof':str(dest),'sha256':sha(dest),**{k:d[k] for k in ['runtime_path','runtime_sha256','world_pid','common_pid','live_container_id']}}))

@@ -1,0 +1,15 @@
+01.11.2026. **STAGED, адресный Editor retest PASS; canonical native/build retest остаётся у root.**
+
+Причина production inventory-preview доказана: семь `Bones do not match bindpose.` возникают в `S2RenderClone.Create` на `renderer.localBounds`, до назначения `bones`. Полный native stack: `Renderer::SetLocalAABB → set_localBounds → Create:38 → S2CharacterPreview.ShowPreview:44`. Это порядок установки renderer, повреждение исходных assets не обнаружено.
+
+Минимальная правка переносит существующие `bones/rootBone` перед `sharedMesh`, затем сохраняет прежние materials/bounds/quality/updateWhenOffscreen/blendshape. Семантика active/enabled, неизвестных bone mappings, RestoreBindPose, owner FP/network/physics не меняется. `S2CharacterPreview` не изменён. Active source не записан.
+
+Для guarded promotion: `PROMOTION.json`, preimage `preimage/S2RenderClone.cs`, payload `staged/Assets/DevGame/S2/Content/Runtime/S2RenderClone.cs`, diff `S2RenderClone.patch`. Before SHA `35dc85211c0d00616f40cdbc8c0e76c06a09cd43a92c7de822cd744b021780a7`; after `6759b56298a28311eec695fa2ceb016cbb46cf0a2f96d7b33dfe9658d45e78ef`. PROMOTION SHA `bf399d1655af1ac084491c20e91d9a1185cedef6d5749365011bf3e83764130d`.
+
+Проверка в собственном `PreviewProject`, Unity6000.3.27f1/Metal, `-batchmode -job-worker-count 2`: PlayMode actual `Configure/ConfigureEquipment → ShowPreview → Create/RestoreBindPose/MakeRestPose → RT`. Before: семь ошибок, 12 кадров, полный stack/phase/bone paths в `before/diagnostic.json` и `before/Editor.log`. After: 12 отдельных игровых кадров, восемь подряд одинаковых PNG после первого warmup, затем flags31/0/28. Route errors/exceptions0, whole-log Bones0. `after/frame-08-flags28.png`, `frame-09-flags31.png`, `frame-10-flags0.png`, `frame-11-flags28.png` просмотрены: одежда/экипировка/fallback корректно переключаются. Весь stable rendered output совпадает с before по flags. Предыдущий clean toggling-run сохранён в `after-toggle/`.
+
+Все семь source/clone SMR: bones=bindposes130, null0/outside0/readable; относительные bone paths совпадают; Animator source1/renderclone0. `protected-before.json` и `protected-after.json` идентичны:294 файла S3B и сцен без изменений; новые13 assets не пересобирались.
+
+Ограничения явно сохранены: Unity QuickSearch startup `ArgumentOutOfRangeException` есть в полном логе до `S3B_PREVIEW_BIND_ROUTE_BEGIN`; это не blanket clean-Editor PASS. Первый attempt с сорванным startup delayCall сохранён, TERM143; успешные прогоны exit0. Native/appbuild/Blender/API/SQL/сейвы/акторы не использованы. Unity завершён. Точная сводка — `SUMMARY.json`, SHA всех evidence — `PINS.json`.
+
+Повторить адресный after: из DevGame задать `S3B_PREVIEW_BIND_OUTPUT=/Users/vokinsilok/DevGame/work/meshy-integration/preview-bind-fix/after` и запустить Unity6000.3.27f1 с `-batchmode -projectPath /Users/vokinsilok/DevGame/work/meshy-integration/PreviewProject -job-worker-count 2 -executeMethod DevGame.S1.Editor.S3BPreviewBindProbe.Begin -logFile <новый путь>`. Существующие evidence перед повтором сохранить.

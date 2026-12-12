@@ -1,0 +1,54 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "t4-bank-observer75-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20
+    },
+    {
+      "id": "online1",
+      "kind": "wait",
+      "seconds": 28,
+      "timeout": 29
+    },
+    {
+      "id": "online2",
+      "kind": "wait",
+      "seconds": 28,
+      "timeout": 29
+    },
+    {
+      "id": "online3",
+      "kind": "wait",
+      "seconds": 28,
+      "timeout": 29
+    },
+    {
+      "id": "online4",
+      "kind": "wait",
+      "seconds": 28,
+      "timeout": 29
+    },
+    {
+      "id": "online5",
+      "kind": "wait",
+      "seconds": 28,
+      "timeout": 29
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 20
+    }
+  ]
+}

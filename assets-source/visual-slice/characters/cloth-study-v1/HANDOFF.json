@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "task": "CLOTH-STUDY-001",
+  "version": "1.0.0",
+  "component": "character garment R&D / исследование формы ткани",
+  "contour": "N/A",
+  "server_id": "N/A",
+  "status": "frozen-rd-visual-fail / not-for-unity-production",
+  "visual_result": "fail",
+  "for_unity_production": false,
+  "owner_approval": false,
+  "scope": "Два ограниченных offline cloth-опыта на одной quad-оболочке куртки. Воротник/карман/чистые швы не достроены поверх проваленной основы.",
+  "source": "source/CLOTH-STUDY-001-source.blend",
+  "pattern": "source/CLOTH-STUDY-001-pattern.blend",
+  "simulated_raw": "source/CLOTH-STUDY-001-simulated.blend",
+  "first_attempt_sources": [
+    "source/attempt1-CLOTH-STUDY-001-pattern.blend",
+    "source/attempt1-CLOTH-STUDY-001-simulated.blend"
+  ],
+  "source_recipes": [
+    "source/prepare_cloth.py",
+    "source/solve_cloth.py",
+    "source/package_negative_result.py"
+  ],
+  "recipes_warning": "Снимки рецептов для анализа. Не запускать повторно поверх frozen; третья симуляция не назначена.",
+  "exports": [
+    "export/CLOTH-STUDY-001-visual-fail.obj",
+    "export/CLOTH-STUDY-001-visual-fail.mtl",
+    "export/CLOTH-STUDY-001-visual-fail.fbx"
+  ],
+  "material_registry": "materials.json",
+  "binding_guide": "STANDARD_BINDING.md",
+  "provenance": "PROVENANCE.json",
+  "geometry": "geometry.json",
+  "passport": "PASSPORT.md",
+  "units": "metres",
+  "source_up_axis": "+Z",
+  "export_up_axis": "+Y",
+  "source_front": "-Y",
+  "export_front": "+Z",
+  "import_scale": 1,
+  "pivot_description": "Общий origin персонажа r3; верх одежды уже находится на высоте≈1.05–1.60м, не центрирован как отдельный prop.",
+  "offline_physics_only": true,
+  "cloth_runs": 2,
+  "addressed_corrections": 1,
+  "third_run": false,
+  "run1_result": "Острые зубцы по границам/груди,12vertices insidebody>2мм, минимум−11.916мм. Визуальный fail.",
+  "run2_result": "Столкновения стабилизированы: measured nearestbody min≈6мм/inside>2мм0; максимальное перемещение≈29.6мм, среднее≈5.67мм. Но острые границы/заломы сохранились: визуальный fail.",
+  "raw_to_final_changes": {
+    "surface_outer_vertex_max_error_m": 0.0,
+    "solidify_thickness_inward_m": 0.0014,
+    "added_rim_faces": 304,
+    "rim_UV": "Только новые торцы получили planar UV; внешняя raw-поверхность не сглажена/не sculpted.",
+    "material": "Назначен фото-PBR, но отдельный clay proof оставляет дефекты видимыми."
+  },
+  "final_mesh_triangles": 20328,
+  "study_export_budget_triangles": 25000,
+  "actual_OBJ_reimport": true,
+  "actual_FBX_reimport": false,
+  "source_reopened": true,
+  "missing_OBJ_material_bindings": 0,
+  "technical_evidence": [
+    "evidence/cloth-simulation.json",
+    "evidence/prepared-pattern.json",
+    "evidence/reimport-negative-result.json",
+    "evidence/technical-validation.json",
+    "evidence/source-reopen.json",
+    "evidence/attempt1-cloth-simulation.json",
+    "evidence/attempt1-author-assessment.json",
+    "evidence/attempt1-prepared-pattern.json"
+  ],
+  "final_views": [
+    "previews/CLOTH-STUDY-001-clay-three-quarter.png",
+    "previews/CLOTH-STUDY-001-fabric-three-quarter.png",
+    "previews/CLOTH-STUDY-001-fabric-front.png"
+  ],
+  "history_views": [
+    "previews/attempt1-raw-fail.png",
+    "previews/attempt2-raw-fail.png"
+  ],
+  "interpretation": "Анатомическая helper-оболочка с прибавкой и pin-границами не стала корректным кроем. Изменение solver/коллизий убрало проникновения, но не решило форму ткани. Точную долю topology/rest-pattern/constraint причин отдельно не изолировали; это не утверждение о невозможности Cloth в Blender.",
+  "limits": [
+    "Не использовать как production input Unity; это воспроизводимый отрицательный опыт.",
+    "Нет качественного воротника/кармана/швов, rig/skinning/LOD/UV2/игровой физики или принятого avatar.",
+    "Transient cloth cache не обещается переносимым: фиксированы editable RAW и EXPORT meshes, исходные settings/guide/pattern сохранены.",
+    "Материал/рост плотности не замаскировали дефекты; clay-кадр намеренно сохраняет их видимость.",
+    "Unity/GUI/скан головы/чужие исходники/старые frozen-пакеты не изменялись.",
+    "Границы следующего исследования требуют отдельного назначения; дальнейшая полировка не выполняется."
+  ]
+}

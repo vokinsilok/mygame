@@ -1,0 +1,404 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs
+@@ -7,7 +7,7 @@
+ {
+     public sealed partial class ExpeditionState
+     {
+-        public const int Format=6;
++        public const int Format=7, MaximumInventoryNodes=128, MaximumSaveBytes=65536;
+         public int SourceFormat { get; private set; }=Format;
+         public bool NeedsMigration => SourceFormat!=Format;
+         public Guid CharacterId;
+@@ -20,11 +20,11 @@
+         public static ExpeditionState Create(Guid characterId,float x,float y,float z)
+         {
+             var state=new ExpeditionState {CharacterId=characterId,BodyId=Guid.NewGuid(),Money=500,X=x,Y=y,Z=z};
+-            state.Identity=S2Identity.Create(characterId);state.Populate(Guid.NewGuid(),Guid.NewGuid(),Guid.Empty,60);state.items.First(i=>i.Template==S1ItemTemplate.Rifle).Slot=S1ItemSlot.Hands;state.Validate();return state;
++            state.Identity=S2Identity.Create(characterId);state.Populate(Guid.NewGuid(),Guid.NewGuid(),Guid.Empty,60);state.items.First(i=>i.Template==S1ItemTemplate.Rifle).Slot=S1ItemSlot.Hands;state=state.ProposeChamberMigration();state.Validate();return state;
+         }
+         public byte[] Encode()
+         {
+-            Validate();
++            Validate();if(NeedsChamberMigration)throw new InvalidDataException("S5_CHAMBER_MIGRATION_REQUIRED");
+             using(var stream=new MemoryStream())
+             using(var writer=new BinaryWriter(stream,Encoding.UTF8,true))
+             {
+@@ -41,7 +41,7 @@
+         }
+         public static ExpeditionState Decode(byte[] bytes)
+         {
+-            if(bytes==null||bytes.Length<4||bytes.Length>16384)throw new InvalidDataException("S1_SAVE_LENGTH");
++            if(bytes==null||bytes.Length<4||bytes.Length>MaximumSaveBytes)throw new InvalidDataException("S1_SAVE_LENGTH");
+             try
+             {
+                 using(var stream=new MemoryStream(bytes,false))
+@@ -58,10 +58,10 @@
+                         if(rifle==Guid.Empty||detector==Guid.Empty||ammo<0||ammo>1000)throw new InvalidDataException("S1_LEGACY_INVARIANT");
+                         state.Populate(rifle,detector,artifact,ammo);
+                     }
+-                    else if(format==2||format==3||format==4||format==5||format==Format)
++                    else if(format==2||format==3||format==4||format==5||format==6||format==Format)
+                     {
+                         state=new ExpeditionState {SourceFormat=format,CharacterId=ReadId(reader),Money=reader.ReadInt32(),Quest=reader.ReadInt32(),StashTaken=ReadBool(reader),X=reader.ReadSingle(),Y=reader.ReadSingle(),Z=reader.ReadSingle(),Health=reader.ReadSingle()};
+-                        int count=reader.ReadInt32();if(count<0||count>64)throw new InvalidDataException("S1_ITEM_COUNT");
++                        int count=reader.ReadInt32();if(count<0||count>(format>=7?MaximumInventoryNodes:64))throw new InvalidDataException("S1_ITEM_COUNT");
+                         for(int i=0;i<count;i++)
+                         {
+                             var item=new S1InventoryItem {Id=ReadId(reader),Template=(S1ItemTemplate)reader.ReadByte(),Quantity=reader.ReadInt32(),Slot=(S1ItemSlot)reader.ReadByte(),ParentId=ReadId(reader),ChargeSeconds=reader.ReadSingle()};
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
+@@ -93,7 +93,7 @@
+         public Guid ArtifactId => items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Artifact)?.Id ?? Guid.Empty;
+         public int Ammunition => items.Where(i=>i.Template==S1ItemTemplate.Ammo).Sum(i=>i.Quantity);
+         public int LoadedAmmo => LoadedMagazine()==null?0:AmmoFor(LoadedMagazine()).Quantity;
+-        public int SpareAmmo => Ammunition-LoadedAmmo;
++        public int SpareAmmo => Ammunition-LoadedAmmo-items.Where(i=>i.Template==S1ItemTemplate.Ammo&&i.Slot==S1ItemSlot.Chamber).Sum(i=>i.Quantity);
+         public int LooseAmmo => items.Where(i=>i.Template==S1ItemTemplate.Ammo && i.ParentId==Guid.Empty).Sum(i=>i.Quantity);
+         public float DetectorChargeSeconds => items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Battery&&i.ParentId==DetectorId)?.ChargeSeconds??0;
+         public int WeightGrams => items.Sum(i=>checked(i.Template==S1ItemTemplate.Water?100*i.Quantity+i.WaterMl:S1InventoryCatalog.UnitGrams(i.Template)*i.Quantity));
+@@ -135,13 +135,25 @@
+         internal void RemoveArtifact(){Guid id=ArtifactId;items.RemoveAll(i=>i.Id==id);}
+         internal void FireLoadedRound()
+         {
+-            var loaded=LoadedMagazine()??throw new InvalidOperationException("Нет оружия с магазином");var ammo=AmmoFor(loaded); if(ammo.Quantity<=0)throw new InvalidOperationException("Магазин пуст; смените магазин");ammo.Quantity--;
++            var gun=HeldFirearm;
++            if(gun==null||gun.Template!=S1ItemTemplate.Rifle||gun.H<=0)throw new InvalidOperationException("Возьмите исправный K1 в руки");
++            var chamber=FirearmChamberAmmo(gun.Id);
++            if(gun.BoltState!=S3BoltState.Closed||gun.ChamberState!=S3ChamberState.Live||chamber.Quantity!=1)
++                throw new InvalidOperationException("Нет патрона в закрытом патроннике; передёрните затвор");
++            chamber.Quantity=0;gun.ChamberState=S3ChamberState.Empty;
++            var rounds=FirearmMagazineAmmo(gun.Id);
++            if(rounds!=null&&rounds.Quantity>0){rounds.Quantity--;chamber.Quantity=1;chamber.Origin=rounds.Origin;chamber.H=rounds.H;chamber.M=rounds.M;gun.ChamberState=S3ChamberState.Live;}
+         }
+         public void SwapMagazine()
+         {
+-            Validate(); var loaded=LoadedMagazine()??throw new InvalidOperationException("Нет оружия с магазином"); var spare=items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Magazine && i.ParentId==Guid.Empty&&i.Slot==S1ItemSlot.Storage)??throw new InvalidOperationException("Нет запасного магазина");
++            Validate();var gun=HeldFirearm;
++            if(gun==null||gun.Template!=S1ItemTemplate.Rifle||gun.H<=0)throw new InvalidOperationException("Возьмите исправный K1 в руки");
++            var loaded=items.SingleOrDefault(i=>i.Template==S1ItemTemplate.Magazine&&i.ParentId==gun.Id);var spare=items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Magazine && i.ParentId==Guid.Empty&&i.Slot==S1ItemSlot.Storage)??throw new InvalidOperationException("Нет запасного магазина");
+             if(AmmoFor(spare).Quantity==0)throw new InvalidOperationException("Запасной магазин пуст");
+-            loaded.ParentId=Guid.Empty;loaded.Slot=S1ItemSlot.Storage;spare.ParentId=RifleId;spare.Slot=S1ItemSlot.Attachment;
++            // The spare vacates one storage slot; the old magazine occupies that same slot.
++            // No new node, implicit drop, or chamber mutation is involved.
++            if(loaded!=null){loaded.ParentId=Guid.Empty;loaded.Slot=S1ItemSlot.Storage;}
++            spare.ParentId=gun.Id;spare.Slot=S1ItemSlot.Attachment;
+         }
+         public void LoadSpareOneRound()
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs
+@@ -49,17 +49,65 @@
+         public int ActiveMagazineCapacity=>HeldFirearm==null?0:S3WeaponCatalog.Profile(HeldFirearm.Template).Capacity;
+         public int ActiveAmmunition=>HeldFirearm==null?0:items.Where(i=>i.Template==S3WeaponCatalog.Profile(HeldFirearm.Template).Ammunition).Sum(i=>i.Quantity);
+         public int ActiveLooseAmmo=>HeldFirearm==null?0:items.Where(i=>i.Template==S3WeaponCatalog.Profile(HeldFirearm.Template).Ammunition&&i.ParentId==Guid.Empty).Sum(i=>i.Quantity);
+-        public int ActiveLoadedAmmo=>HeldFirearm==null?0:HeldFirearm.Template==S1ItemTemplate.Rifle?LoadedAmmo:M700MagazineAmmo(HeldFirearm.Id).Quantity;
++        public int ActiveLoadedAmmo=>HeldFirearm==null?0:FirearmMagazineAmmo(HeldFirearm.Id)?.Quantity??0;
+         internal S1InventoryItem M700Magazine(Guid weapon)=>items.Single(i=>i.Template==S1ItemTemplate.M700FixedMagazine&&i.ParentId==weapon);
+         internal S1InventoryItem M700MagazineAmmo(Guid weapon){var id=M700Magazine(weapon).Id;return items.Single(i=>i.Template==S1ItemTemplate.Ammo308&&i.ParentId==id);}
+         internal S1InventoryItem M700ChamberAmmo(Guid weapon)=>items.Single(i=>i.Template==S1ItemTemplate.Ammo308&&i.ParentId==weapon&&i.Slot==S1ItemSlot.Chamber);
++        internal S1InventoryItem FirearmMagazineAmmo(Guid weapon)
++        {
++            var w=items.Single(i=>i.Id==weapon&&S3WeaponCatalog.IsFirearm(i.Template));
++            var magazine=items.SingleOrDefault(i=>i.ParentId==weapon&&i.Slot==S1ItemSlot.Attachment&&
++                i.Template==(w.Template==S1ItemTemplate.M700?S1ItemTemplate.M700FixedMagazine:S1ItemTemplate.Magazine));
++            return magazine==null?null:items.Single(i=>i.ParentId==magazine.Id&&S3WeaponCatalog.IsAmmo(i.Template));
++        }
++        internal S1InventoryItem FirearmChamberAmmo(Guid weapon)=>items.Single(i=>i.ParentId==weapon&&i.Slot==S1ItemSlot.Chamber);
++        public bool NeedsChamberMigration=>items.Any(i=>i.Template==S1ItemTemplate.Rifle&&i.BoltState==S3BoltState.None&&i.ChamberState==S3ChamberState.None);
++        public ExpeditionState ProposeChamberMigration()
++        {
++            Validate();var n=Copy();n.items=CanonicalChamberItems(items);
++            n.Validate();if(n.WeightGrams!=WeightGrams||n.Ammunition!=Ammunition)throw new InvalidDataException("S5_CHAMBER_CONSERVATION");
++            return n;
++        }
++        // Pure copy proposal, also used by legacy tree receive and authored spawn factories.
++        internal static List<S1InventoryItem> CanonicalChamberItems(IEnumerable<S1InventoryItem> source)
++        {
++            var list=source.Select(i=>i.Copy()).ToList();var scratch=new ExpeditionState();scratch.ReplaceInventory(list);scratch.ValidateLooseItems();
++            var legacy=list.Where(i=>i.Template==S1ItemTemplate.Rifle&&i.BoltState==S3BoltState.None&&i.ChamberState==S3ChamberState.None).ToArray();
++            if(list.Count+legacy.Length>MaximumInventoryNodes)throw new InvalidOperationException("Недостаточно места для патронника");
++            var ids=new HashSet<Guid>(list.Select(i=>i.Id));
++            foreach(var gun in legacy)
++                if(!ids.Add(S1InventoryCatalog.DeterministicId(gun.Id,"k1-chamber-ammo-v1")))throw new InvalidDataException("S5_CHAMBER_UID_COLLISION");
++            foreach(var gun in legacy)
++            {
++                var magazine=list.SingleOrDefault(i=>i.ParentId==gun.Id&&i.Template==S1ItemTemplate.Magazine);
++                var rounds=magazine==null?null:list.Single(i=>i.ParentId==magazine.Id&&i.Template==S1ItemTemplate.Ammo);
++                bool feed=rounds!=null&&rounds.Quantity>0;
++                list.Add(new S1InventoryItem{Id=S1InventoryCatalog.DeterministicId(gun.Id,"k1-chamber-ammo-v1"),ParentId=gun.Id,
++                    Template=S1ItemTemplate.Ammo,Slot=S1ItemSlot.Chamber,Quantity=feed?1:0,
++                    Origin=feed?rounds.Origin:gun.Origin,H=feed?rounds.H:gun.H,M=feed?rounds.M:gun.M});
++                if(feed)rounds.Quantity--;
++                gun.BoltState=S3BoltState.Closed;gun.ChamberState=feed?S3ChamberState.Live:S3ChamberState.Empty;
++            }
++            scratch.ReplaceInventory(list);scratch.ValidateLooseItems();return list;
++        }
+         private void ValidateWeapons()
+         {
+             foreach(var item in items)
+             {
+-                if(item.Template!=S1ItemTemplate.M700&&(item.BoltState!=S3BoltState.None||item.ChamberState!=S3ChamberState.None))throw new InvalidDataException("S3_WEAPON_STATE_TEMPLATE");
++                if(!S3WeaponCatalog.IsFirearm(item.Template)&&(item.BoltState!=S3BoltState.None||item.ChamberState!=S3ChamberState.None))throw new InvalidDataException("S3_WEAPON_STATE_TEMPLATE");
+                 if(item.Template==S1ItemTemplate.M700FixedMagazine&&(item.ParentId==Guid.Empty||item.Slot!=S1ItemSlot.Attachment))throw new InvalidDataException("S3_FIXED_MAGAZINE_PARENT");
+-                if(item.Slot==S1ItemSlot.Chamber&&(item.Template!=S1ItemTemplate.Ammo308||item.Quantity>1))throw new InvalidDataException("S3_CHAMBER_CONTENT");
++                if(item.Slot==S1ItemSlot.Chamber&&(!S3WeaponCatalog.IsAmmo(item.Template)||item.Quantity>1))throw new InvalidDataException("S3_CHAMBER_CONTENT");
++            }
++            foreach(var weapon in items.Where(i=>i.Template==S1ItemTemplate.Rifle))
++            {
++                var chambers=items.Where(i=>i.ParentId==weapon.Id&&i.Slot==S1ItemSlot.Chamber).ToArray();
++                bool legacy=weapon.BoltState==S3BoltState.None&&weapon.ChamberState==S3ChamberState.None&&chambers.Length==0;
++                if(legacy)continue; // Read-only legacy trees in corpses/storage; migrate explicitly on receive.
++                if((weapon.BoltState!=S3BoltState.Closed&&weapon.BoltState!=S3BoltState.Open)||
++                    weapon.ChamberState<S3ChamberState.Empty||weapon.ChamberState>S3ChamberState.Spent||chambers.Length!=1||
++                    chambers[0].Quantity!=(weapon.ChamberState==S3ChamberState.Live?1:0)||
++                    weapon.BoltState==S3BoltState.Open&&weapon.ChamberState==S3ChamberState.Spent)
++                    throw new InvalidDataException("S5_K1_CHAMBER_STATE");
+             }
+             foreach(var weapon in items.Where(i=>i.Template==S1ItemTemplate.M700))
+             {
+@@ -77,33 +125,35 @@
+         static S1InventoryItem Require(ExpeditionState n)
+         {
+             if(n.Vitals.Life!=S2LifeState.Conscious||n.Vitals.Sleeping||n.Health<=0)throw new InvalidOperationException("Персонаж не может обращаться с оружием");
+-            var weapon=n.HeldFirearm;if(weapon==null||weapon.Template!=S1ItemTemplate.M700||weapon.H<=0)throw new InvalidOperationException("Возьмите исправную M700 в руки");return weapon;
++            var weapon=n.HeldFirearm;if(weapon==null||!S3WeaponCatalog.IsFirearm(weapon.Template)||weapon.H<=0)throw new InvalidOperationException("Возьмите исправное огнестрельное оружие в руки");return weapon;
+         }
+         public static ExpeditionState Propose(ExpeditionState current,ExpeditionAction action,Guid operation)
+         {
+-            current.Validate();if(operation==Guid.Empty)throw new ArgumentException("Нужен ID операции оружия");var n=current.Copy();var w=Require(n);var magazine=n.M700MagazineAmmo(w.Id);var chamber=n.M700ChamberAmmo(w.Id);
++            current.Validate();if(operation==Guid.Empty)throw new ArgumentException("Нужен ID операции оружия");var n=current.Copy();var w=Require(n);var magazine=n.FirearmMagazineAmmo(w.Id);var chamber=n.FirearmChamberAmmo(w.Id);var ammoType=S3WeaponCatalog.Profile(w.Template).Ammunition;
+             switch(action)
+             {
+                 case ExpeditionAction.OpenBolt:
+                     if(w.BoltState!=S3BoltState.Closed)throw new InvalidOperationException("Затвор уже открыт");
+                     if(w.ChamberState==S3ChamberState.Live)
+                     {
+-                        var loose=n.Items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Ammo308&&i.ParentId==Guid.Empty&&i.Origin==chamber.Origin&&i.H==chamber.H&&i.M==chamber.M&&i.Quantity<60);
++                        var loose=n.Items.FirstOrDefault(i=>i.Template==ammoType&&i.ParentId==Guid.Empty&&i.Origin==chamber.Origin&&i.H==chamber.H&&i.M==chamber.M&&i.Quantity<60);
+                         if(loose!=null)loose.Quantity++;
+-                        else{if(n.Items.Count>=64)throw new InvalidOperationException("Нет места для извлечённого патрона");n.S3AppendWeaponItem(new S1InventoryItem{Id=S1InventoryCatalog.DeterministicId(operation,"m700-ejected-round"),Template=S1ItemTemplate.Ammo308,Slot=S1ItemSlot.Storage,Quantity=1,Origin=chamber.Origin,H=chamber.H,M=chamber.M});}
++                        else{if(n.Items.Count>=ExpeditionState.MaximumInventoryNodes)throw new InvalidOperationException("Нет места для извлечённого патрона");n.S3AppendWeaponItem(new S1InventoryItem{Id=S1InventoryCatalog.DeterministicId(operation,"m700-ejected-round"),Template=ammoType,Slot=S1ItemSlot.Storage,Quantity=1,Origin=chamber.Origin,H=chamber.H,M=chamber.M});}
+                     }
+                     chamber.Quantity=0;w.ChamberState=S3ChamberState.Empty;w.BoltState=S3BoltState.Open;break;
+                 case ExpeditionAction.CloseBolt:
+                     if(w.BoltState!=S3BoltState.Open)throw new InvalidOperationException("Затвор уже закрыт");
+-                    if(chamber.Quantity==0&&magazine.Quantity>0){magazine.Quantity--;chamber.Quantity=1;chamber.Origin=magazine.Origin;chamber.H=magazine.H;chamber.M=magazine.M;w.ChamberState=S3ChamberState.Live;}else w.ChamberState=chamber.Quantity==1?S3ChamberState.Live:S3ChamberState.Empty;
++                    if(chamber.Quantity==0&&magazine!=null&&magazine.Quantity>0){magazine.Quantity--;chamber.Quantity=1;chamber.Origin=magazine.Origin;chamber.H=magazine.H;chamber.M=magazine.M;w.ChamberState=S3ChamberState.Live;}else w.ChamberState=chamber.Quantity==1?S3ChamberState.Live:S3ChamberState.Empty;
+                     w.BoltState=S3BoltState.Closed;break;
+                 case ExpeditionAction.LoadFixedRound:
++                    if(w.Template!=S1ItemTemplate.M700)throw new InvalidOperationException("У этого оружия съёмный магазин");
+                     if(w.BoltState!=S3BoltState.Open)throw new InvalidOperationException("Откройте затвор M700");
+                     if(magazine.Quantity>=S3WeaponCatalog.M700Capacity&&chamber.Quantity!=0)throw new InvalidOperationException("Магазин и патронник M700 полны");
+                     var source=n.Items.FirstOrDefault(i=>i.Template==S1ItemTemplate.Ammo308&&i.ParentId==Guid.Empty&&i.Quantity>0&&(magazine.Quantity>=S3WeaponCatalog.M700Capacity||magazine.Quantity==0||i.Origin==magazine.Origin&&i.H==magazine.H&&i.M==magazine.M));
+                     if(source==null)throw new InvalidOperationException("Нет совместимых свободных патронов .308");
+                     if(magazine.Quantity==S3WeaponCatalog.M700Capacity){chamber.Origin=source.Origin;chamber.H=source.H;chamber.M=source.M;chamber.Quantity=1;w.ChamberState=S3ChamberState.Live;}else{magazine.Origin=source.Origin;magazine.H=source.H;magazine.M=source.M;magazine.Quantity++;}source.Quantity--;if(source.Quantity==0)n.S3RemoveWeaponItem(source.Id);break;
+                 case ExpeditionAction.Fire:
++                    if(w.Template==S1ItemTemplate.Rifle){n.FireLoadedRound();break;}
+                     if(w.BoltState!=S3BoltState.Closed||w.ChamberState!=S3ChamberState.Live||chamber.Quantity!=1)throw new InvalidOperationException("M700: нужен патрон в закрытом патроннике; передёрните затвор");
+                     chamber.Quantity=0;w.ChamberState=S3ChamberState.Spent;break;
+                 default:throw new InvalidOperationException("Это действие недоступно для M700");
+@@ -111,7 +161,7 @@
+             n.Validate();return n;
+         }
+         public static bool IsM700Action(ExpeditionAction a)=>a==ExpeditionAction.OpenBolt||a==ExpeditionAction.CloseBolt||a==ExpeditionAction.LoadFixedRound;
+-        public static string Message(ExpeditionAction a)=>a==ExpeditionAction.OpenBolt?"Затвор M700 открыт":a==ExpeditionAction.CloseBolt?"Затвор M700 закрыт":a==ExpeditionAction.LoadFixedRound?"Патрон .308 снаряжён":"Выстрел M700";
++        public static string Message(ExpeditionAction a)=>a==ExpeditionAction.OpenBolt?"Затвор открыт":a==ExpeditionAction.CloseBolt?"Затвор закрыт":a==ExpeditionAction.LoadFixedRound?"Патрон .308 снаряжён":"Выстрел";
+     }
+     public sealed partial class ExpeditionState
+     {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs
+@@ -10,7 +10,7 @@
+     {
+         private void ValidateInventory()
+         {
+-            if(items==null||items.Count>64)throw new InvalidDataException("S1_ITEM_COUNT");
++            if(items==null||items.Count>MaximumInventoryNodes)throw new InvalidDataException("S1_ITEM_COUNT");
+             var ids=new Dictionary<Guid,S1InventoryItem>();var slots=new HashSet<S1ItemSlot>();var originUtf8=new UTF8Encoding(false,true);
+             foreach(var item in items)
+             {
+@@ -33,7 +33,7 @@
+                 if(S4ZoneItems.ActiveSlot(item.Slot))
+                 {if(item.Template!=S1ItemTemplate.Artifact||!ids.TryGetValue(item.ParentId,out var beltParent)||beltParent.Template!=S4ZoneItems.Belt)throw new InvalidDataException("S4_ARTIFACT_BELT_PARENT");}
+                 else if(item.Slot==S1ItemSlot.Chamber)
+-                {if(!ids.TryGetValue(item.ParentId,out var chamberParent)||chamberParent.Template!=S1ItemTemplate.M700||item.Template!=S1ItemTemplate.Ammo308)throw new InvalidDataException("S3_CHAMBER_PARENT");}
++                {if(!ids.TryGetValue(item.ParentId,out var chamberParent)||!S3WeaponCatalog.IsFirearm(chamberParent.Template)||item.Template!=S3WeaponCatalog.Profile(chamberParent.Template).Ammunition)throw new InvalidDataException("S3_CHAMBER_PARENT");}
+                 else if(item.Slot==S1ItemSlot.Attachment)
+                 {
+                     if(!ids.TryGetValue(item.ParentId,out var parent)||!AttachmentAllowed(item.Template,parent.Template))throw new InvalidDataException("S1_ATTACHMENT");
+@@ -55,7 +55,7 @@
+             foreach(var artifactCase in items.Where(i=>i.Template==S1ItemTemplate.ArtifactCase))
+                 if(items.Count(i=>i.ParentId==artifactCase.Id)>1)throw new InvalidDataException("S1_CASE_CONTENT");
+             foreach(var rifle in items.Where(i=>i.Template==S1ItemTemplate.Rifle))
+-                if(items.Count(i=>i.ParentId==rifle.Id)>1)throw new InvalidDataException("S1_RIFLE_MAGAZINES");
++                if(items.Count(i=>i.ParentId==rifle.Id&&i.Slot!=S1ItemSlot.Chamber)>1)throw new InvalidDataException("S1_RIFLE_MAGAZINES");
+             // Перевес сам по себе валиден: вещи не исчезают при снятии рюкзака/снижении лимита.
+             ValidateWeapons();_=WeightGrams;_=CarryLimitGrams;
+         }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs
+@@ -40,7 +40,12 @@
+         internal void ClearAllItems(){items.Clear();Craft=null;RadioActive=false;RadioItemId=Guid.Empty;}
+         internal void ReceiveTree(IEnumerable<S1InventoryItem> tree,Guid rootId)
+         {
+-            RequireAdditionAllowed();foreach(var item in tree){if(items.Any(i=>i.Id==item.Id))throw new InvalidOperationException("Повтор UID предмета");var copy=item.Copy();if(copy.Id==rootId){copy.ParentId=Guid.Empty;copy.Slot=S1ItemSlot.Storage;}items.Add(copy);}RequireAdditionAllowed();
++            RequireAdditionAllowed();var incoming=tree.Select(i=>i.Copy()).ToList();
++            var root=incoming.SingleOrDefault(i=>i.Id==rootId)??throw new InvalidOperationException("Предмет не найден");root.ParentId=Guid.Empty;root.Slot=S1ItemSlot.Storage;
++            incoming=CanonicalChamberItems(incoming);
++            if(items.Count+incoming.Count>MaximumInventoryNodes||incoming.Any(i=>items.Any(old=>old.Id==i.Id)))throw new InvalidOperationException("Нет места или повтор UID предмета");
++            var proposal=Copy();proposal.items.AddRange(incoming);proposal.ValidateLooseItems();proposal.RequireAdditionAllowed();
++            items=proposal.items;
+         }
+         internal void RemoveTree(HashSet<Guid> ids){if(Craft!=null&&ids.Contains(Craft.IngredientId))throw new InvalidOperationException("Ресурс закреплён");items.RemoveAll(i=>ids.Contains(i.Id));if(ids.Contains(RadioItemId)){RadioActive=false;RadioItemId=Guid.Empty;}}
+         internal void ValidateLooseItems(){ValidateInventory();}
+@@ -61,7 +66,7 @@
+         {
+             BodyId=ReadId(r);if(ReadBool(r))Death=new S2DeathRecord{OperationId=ReadId(r),CorpseId=ReadId(r),BodyId=ReadId(r),DeathUnixSeconds=r.ReadInt64(),RespawnAvailableUnixSeconds=r.ReadInt64(),X=r.ReadSingle(),Y=r.ReadSingle(),Z=r.ReadSingle()};int count=r.ReadByte();if(count>64)throw new InvalidDataException("S2_NLR_COUNT");for(int i=0;i<count;i++)NlrZones.Add(new S2NlrZone{DeathOperationId=ReadId(r),ActiveUnixSeconds=r.ReadInt64(),ExpiresUnixSeconds=r.ReadInt64(),X=r.ReadSingle(),Y=r.ReadSingle(),Z=r.ReadSingle()});
+         }
+-        internal void NewBodyItems(Guid newBodyId){BodyId=newBodyId;Populate(S1InventoryCatalog.DeterministicId(newBodyId,"rifle"),S1InventoryCatalog.DeterministicId(newBodyId,"detector"),Guid.Empty,60);items.First(i=>i.Template==S1ItemTemplate.Rifle).Slot=S1ItemSlot.Hands;}
++        internal void NewBodyItems(Guid newBodyId){BodyId=newBodyId;Populate(S1InventoryCatalog.DeterministicId(newBodyId,"rifle"),S1InventoryCatalog.DeterministicId(newBodyId,"detector"),Guid.Empty,60);items=CanonicalChamberItems(items);items.First(i=>i.Template==S1ItemTemplate.Rifle).Slot=S1ItemSlot.Hands;}
+     }
+     public static class S2LifeRules
+     {
+@@ -85,7 +90,7 @@
+     public enum S2CorpseSpace : byte { Unknown=0, Surface=1, Room=2 }
+     public sealed class S2Corpse
+     {
+-        public const int Format=4;
++        public const int Format=5;
+         public static bool SupportsFormat(int value)=>value>=1&&value<=Format;
+         public S2CorpseSpace Space {get;}
+         public Guid WorldId {get;}
+@@ -133,7 +138,7 @@
+         }
+         public static S2Corpse Decode(byte[] bytes)
+         {
+-            if(bytes==null||bytes.Length<4||bytes.Length>16384)throw new InvalidDataException("S2_CORPSE_LENGTH");try{using(var s=new MemoryStream(bytes,false))using(var r=new BinaryReader(s)){int format=r.ReadInt32();if(!SupportsFormat(format))throw new InvalidDataException("S2_CORPSE_FORMAT");Guid id=IdFrom(r),owner=IdFrom(r),body=IdFrom(r),op=IdFrom(r);long death=r.ReadInt64();float x=r.ReadSingle(),y=r.ReadSingle(),z=r.ReadSingle();int appearance=format>=2?r.ReadByte():0,skin=format>=2?r.ReadByte():0,hair=format>=2?r.ReadByte():0;int count=r.ReadByte();if(count>64)throw new InvalidDataException("S2_CORPSE_COUNT");var list=new List<S1InventoryItem>();for(int n=0;n<count;n++){var item=new S1InventoryItem{Id=IdFrom(r),Template=(S1ItemTemplate)r.ReadByte(),Quantity=r.ReadInt32(),Slot=(S1ItemSlot)r.ReadByte(),ParentId=IdFrom(r),ChargeSeconds=r.ReadSingle(),H=r.ReadSingle(),M=r.ReadSingle(),WaterMl=r.ReadInt32(),Contaminated=BoolFrom(r)};int len=r.ReadByte();if(len<1||len>64)throw new InvalidDataException("S2_ORIGIN");item.Origin=new UTF8Encoding(false,true).GetString(Exact(r,len));if(format>=3){item.BoltState=(S3BoltState)r.ReadByte();item.ChamberState=(S3ChamberState)r.ReadByte();}list.Add(item);}var space=format>=4?(S2CorpseSpace)r.ReadByte():S2CorpseSpace.Unknown;Guid world=format>=4?IdFrom(r):Guid.Empty,room=format>=4?IdFrom(r):Guid.Empty;if(s.Position!=s.Length)throw new InvalidDataException("S2_CORPSE_TRAILING");var result=new S2Corpse(id,owner,body,op,death,x,y,z,list,appearance,skin,hair,space,world,room);result.Validate();return result;}}
++            if(bytes==null||bytes.Length<4||bytes.Length>ExpeditionState.MaximumSaveBytes)throw new InvalidDataException("S2_CORPSE_LENGTH");try{using(var s=new MemoryStream(bytes,false))using(var r=new BinaryReader(s)){int format=r.ReadInt32();if(!SupportsFormat(format))throw new InvalidDataException("S2_CORPSE_FORMAT");Guid id=IdFrom(r),owner=IdFrom(r),body=IdFrom(r),op=IdFrom(r);long death=r.ReadInt64();float x=r.ReadSingle(),y=r.ReadSingle(),z=r.ReadSingle();int appearance=format>=2?r.ReadByte():0,skin=format>=2?r.ReadByte():0,hair=format>=2?r.ReadByte():0;int count=r.ReadByte();if(count>(format>=5?ExpeditionState.MaximumInventoryNodes:64))throw new InvalidDataException("S2_CORPSE_COUNT");var list=new List<S1InventoryItem>();for(int n=0;n<count;n++){var item=new S1InventoryItem{Id=IdFrom(r),Template=(S1ItemTemplate)r.ReadByte(),Quantity=r.ReadInt32(),Slot=(S1ItemSlot)r.ReadByte(),ParentId=IdFrom(r),ChargeSeconds=r.ReadSingle(),H=r.ReadSingle(),M=r.ReadSingle(),WaterMl=r.ReadInt32(),Contaminated=BoolFrom(r)};int len=r.ReadByte();if(len<1||len>64)throw new InvalidDataException("S2_ORIGIN");item.Origin=new UTF8Encoding(false,true).GetString(Exact(r,len));if(format>=3){item.BoltState=(S3BoltState)r.ReadByte();item.ChamberState=(S3ChamberState)r.ReadByte();}list.Add(item);}var space=format>=4?(S2CorpseSpace)r.ReadByte():S2CorpseSpace.Unknown;Guid world=format>=4?IdFrom(r):Guid.Empty,room=format>=4?IdFrom(r):Guid.Empty;if(s.Position!=s.Length)throw new InvalidDataException("S2_CORPSE_TRAILING");var result=new S2Corpse(id,owner,body,op,death,x,y,z,list,appearance,skin,hair,space,world,room);result.Validate();return result;}}
+             catch(EndOfStreamException e){throw new InvalidDataException("S2_CORPSE_TRUNCATED",e);}catch(DecoderFallbackException e){throw new InvalidDataException("S2_CORPSE_ORIGIN",e);}
+         }
+         private static byte[] Exact(BinaryReader r,int count){var b=r.ReadBytes(count);if(b.Length!=count)throw new EndOfStreamException();return b;}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs
+@@ -208,7 +208,7 @@
+         public S3ItemTree Copy()=>new S3ItemTree{RootId=RootId,Items=Items.Select(i=>i.Copy()).ToList()};
+         public void Validate()
+         {
+-            if(RootId==Guid.Empty||Items==null||Items.Count<1||Items.Count>64||Items.Any(i=>i==null)||Items.Count(i=>i.Id==RootId)!=1)throw new InvalidDataException("S3_ITEM_TREE");
++            if(RootId==Guid.Empty||Items==null||Items.Count<1||Items.Count>ExpeditionState.MaximumInventoryNodes||Items.Any(i=>i==null)||Items.Count(i=>i.Id==RootId)!=1)throw new InvalidDataException("S3_ITEM_TREE");
+             var scratch=new ExpeditionState();scratch.ReplaceInventory(Items.Select(i=>i.ToItem()));scratch.ValidateLooseItems();
+             var root=Items.Single(i=>i.Id==RootId);if(root.ParentId!=Guid.Empty)throw new InvalidDataException("S3_ITEM_TREE_ROOT");
+             var visited=new HashSet<Guid>{RootId};bool changed=true;while(changed){changed=false;foreach(var item in Items)if(visited.Contains(item.ParentId)&&visited.Add(item.Id))changed=true;}
+@@ -220,6 +220,11 @@
+             Guid id=S1InventoryCatalog.DeterministicId(operation,"s3-npc:"+role);
+             var root=new S3StoredItem{Id=id,Template=template,Quantity=quantity,Slot=S1ItemSlot.Storage,Origin="npc",H=100,M=100,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(template),WaterMl=template==S1ItemTemplate.Water?quantity*1000:0};
+             var tree=new S3ItemTree{RootId=id,Items=new List<S3StoredItem>{root}};
++            if(template==S1ItemTemplate.Rifle)
++            {
++                root.BoltState=S3BoltState.Closed;root.ChamberState=S3ChamberState.Empty;
++                tree.Items.Add(new S3StoredItem{Id=S1InventoryCatalog.DeterministicId(id,"k1-chamber-ammo-v1"),ParentId=id,Template=S1ItemTemplate.Ammo,Slot=S1ItemSlot.Chamber,Quantity=0,H=100,M=100,Origin="npc"});
++            }
+             if(template==S1ItemTemplate.M700)
+             {
+                 root.BoltState=S3BoltState.Closed;root.ChamberState=S3ChamberState.Empty;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs
+@@ -292,7 +292,7 @@
+                 Guid parent=Guid.Empty;if(!string.IsNullOrEmpty(i.ParentKey)&&!ids.TryGetValue(i.ParentKey,out parent))Fail("KIT_TREE","Не найден родитель вещи комплекта");
+                 result.Add(new S1InventoryItem{Id=ids[i.Key],ParentId=parent,Template=i.Template,Slot=i.Slot,Quantity=i.Quantity,WaterMl=i.WaterMl,H=i.H,M=i.M,ChargeSeconds=i.ChargeSeconds,Contaminated=i.Contaminated,Origin=i.Origin});
+             }
+-            return result;
++            return ExpeditionState.CanonicalChamberItems(result);
+         }
+         public static string InventoryFingerprint(ExpeditionState state)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
+@@ -134,8 +134,9 @@
+         {
+             var state=session.State;
+             var identity=await store.ReadIdentityByCharacterAsync(worldId,session.Character,lifetime.Token);
+-            if(!created&&!state.NeedsMigration&&state.Craft==null&&identity!=null){await RestoreUnregisteredDeath(session);return;}
++            if(!created&&!state.NeedsMigration&&!state.NeedsChamberMigration&&state.Craft==null&&identity!=null){await RestoreUnregisteredDeath(session);return;}
+             if(state.Craft!=null)state=S2Rules.CancelCraft(state,state.Craft.Id);
++            state=state.ProposeChamberMigration();
+             Guid operation=created?S1InventoryCatalog.DeterministicId(session.Character,"s2-first-create"):Guid.NewGuid();
+             var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,session.Character,operation,new[]{new CharacterWrite(session.Character,session.Version,ExpeditionState.Format,state.Encode())},Array.Empty<EntityWrite>(),Encoding.UTF8.GetBytes(created?"STARTER_ISSUED":"S2_PRE_ADMISSION_MIGRATION_CRAFT_CANCELLED"),null,new WorldIdentityWrite(session.Character,state.Identity.Callsign,state.PublicCharacterId)),lifetime.Token);
+             session.Version=result.Characters[0].Version;session.State=ExpeditionState.Decode(state.Encode());await RestoreUnregisteredDeath(session);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -516,15 +516,16 @@
+                     }
+                     s.NextFire = Time.realtimeSinceStartupAsDouble + .22 * Math.Min(2,s.State.Vitals.ArmStabilityMultiplier());
+                 }
++                if(kind==ExpeditionAction.ReloadMagazine&&(s.State.HeldFirearm==null||s.State.HeldFirearm.Template!=S1ItemTemplate.Rifle)){AckWeapon(s,id,true);Say(s,"Возьмите исправный K1 в руки");return;}
+                 double duration = S3WeaponRules.IsM700Action(kind)?(kind==ExpeditionAction.LoadFixedRound?S3WeaponCatalog.LoadRoundSeconds:S3WeaponCatalog.BoltSeconds):kind == ExpeditionAction.SearchStash ? 5 : kind == ExpeditionAction.ReloadMagazine ? 3 : kind == ExpeditionAction.LoadSpareRound ? .8 : 0;
+                 if (duration > 0) {
+                     if (s.Detector) { player.Message.Value = new FixedString512Bytes("Сначала уберите детектор");AckWeapon(s,id,true); return; }
+-                    if(S3WeaponRules.IsM700Action(kind)&&(s.State.HeldFirearm?.Template!=S1ItemTemplate.M700||s.State.HeldFirearm.H<=0)){AckWeapon(s,id,true);Say(s,"Возьмите исправную M700 в руки");return;}
++                    if(S3WeaponRules.IsM700Action(kind)&&(s.State.HeldFirearm==null||!S3WeaponCatalog.IsFirearm(s.State.HeldFirearm.Template)||s.State.HeldFirearm.H<=0||kind==ExpeditionAction.LoadFixedRound&&s.State.HeldFirearm.Template!=S1ItemTemplate.M700)){AckWeapon(s,id,true);Say(s,"Возьмите совместимое исправное оружие в руки");return;}
+                     player.WeaponAiming.Value=false;
+                     s.Pending = new PendingAction { Operation = id, Action = kind, Position = player.transform.position, ExternalDamageRevision = s.ExternalDamageRevision,
+-                        Aim = aim, Due = Time.realtimeSinceStartupAsDouble + duration,Weapon=S3WeaponRules.IsM700Action(kind)?s.State.HeldFirearmId:Guid.Empty,WeaponStamp=S3WeaponRules.IsM700Action(kind)?s.State.S3ExportTree(s.State.HeldFirearmId).Stamp():null };
++                        Aim = aim, Due = Time.realtimeSinceStartupAsDouble + duration,Weapon=(S3WeaponRules.IsM700Action(kind)||kind==ExpeditionAction.ReloadMagazine)?s.State.HeldFirearmId:Guid.Empty,WeaponStamp=(S3WeaponRules.IsM700Action(kind)||kind==ExpeditionAction.ReloadMagazine)?s.State.S3ExportTree(s.State.HeldFirearmId).Stamp():null };
+                     player.ActionDuration.Value=(float)duration;player.ActionEnds.Value=(float)(game.Network.ServerTime.Time+duration);player.WeaponAction.Value=S3WeaponRules.IsM700Action(kind)?(int)kind:-1;
+-                    player.Message.Value = new FixedString512Bytes(S3WeaponRules.IsM700Action(kind)?(kind==ExpeditionAction.LoadFixedRound?"Снаряжение .308: 1,9 с…":"Затвор M700: 1,9 с…"):kind == ExpeditionAction.SearchStash ? "Обыск: 5 с…" : kind == ExpeditionAction.ReloadMagazine ? "Смена магазина: 3 с…" : "Снаряжение патрона: 0,8 с…");
++                    player.Message.Value = new FixedString512Bytes(S3WeaponRules.IsM700Action(kind)?(kind==ExpeditionAction.LoadFixedRound?"Снаряжение .308: 1,9 с…":"Затвор: 1,9 с…"):kind == ExpeditionAction.SearchStash ? "Обыск: 5 с…" : kind == ExpeditionAction.ReloadMagazine ? "Смена магазина: 3 с…" : "Снаряжение патрона: 0,8 с…");
+                     return;
+                 }
+                 busyTransferred=true;_ = Execute(s,id,kind,aim,receiptChecked:true);
+@@ -572,7 +573,7 @@
+                 if(expectedWeapon!=Guid.Empty&&(current.HandsId!=expectedWeapon||!current.Items.Any(i=>i.Id==expectedWeapon)||current.S3ExportTree(expectedWeapon).Stamp()!=expectedStamp))throw new InvalidOperationException("Оружие изменилось; действие прервано");
+                 string message;
+                 ExpeditionState next;
+-                bool m700=S3WeaponRules.IsM700Action(action)||action==ExpeditionAction.Fire&&current.HeldFirearm?.Template==S1ItemTemplate.M700;
++                bool m700=S3WeaponRules.IsM700Action(action)||action==ExpeditionAction.Fire;
+                 if(m700){next=S3WeaponRules.Propose(current,action,operation);message=S3WeaponRules.Message(action);}
+                 else next=ExpeditionRules.Propose(current, action, out message, sourceItem);
+                 S3WeaponProfile shotProfile=action==ExpeditionAction.Fire?S3WeaponCatalog.Profile(current.HeldFirearm.Template):null;
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
+@@ -378,9 +378,9 @@
+                 HeadingDegrees = heading,
+                 InteractionBinding = S2Controls.Current.Interact.ToString(),
+                 FireMode = m700 ? (actor.WeaponBolt.Value == (byte)S3BoltState.Open ? "Затвор открыт" : "Затвор закрыт") : rifle ? "Одиночный" : "",
+-                WeaponCondition = rifle ? "H " + hand.Condition.ToString("F0") + " / " + hand.Maximum.ToString("F0") + (m700 ? " · " + (actor.WeaponChamber.Value == (byte)S3ChamberState.Live ? "Патронник: 1" : actor.WeaponChamber.Value == (byte)S3ChamberState.Spent ? "Гильза" : "Патронник: 0") : "") : "",
++                WeaponCondition = rifle ? "H " + hand.Condition.ToString("F0") + " / " + hand.Maximum.ToString("F0") + (rifle ? " · " + (actor.WeaponChamber.Value == (byte)S3ChamberState.Live ? "Патронник: 1" : actor.WeaponChamber.Value == (byte)S3ChamberState.Spent ? "Гильза" : "Патронник: 0") : "") : "",
+                 AmmoInMagazine = rifle ? actor.LoadedAmmo.Value : -1,
+-                AmmoReserve = rifle ? Math.Max(0, actor.Ammo.Value - actor.LoadedAmmo.Value - (m700 && actor.WeaponChamber.Value == (byte)S3ChamberState.Live ? 1 : 0)) : -1,
++                AmmoReserve = rifle ? Math.Max(0, actor.Ammo.Value - actor.LoadedAmmo.Value - (actor.WeaponChamber.Value == (byte)S3ChamberState.Live ? 1 : 0)) : -1,
+                 RadioFrequency = actor.RadioActive.Value ? (actor.RadioFrequencyKhz.Value / 1000f).ToString("F3", CultureInfo.InvariantCulture) + " МГц" : "",
+                 RadioStatus = actor.RadioActive.Value ? "Рация включена" : "Рация выключена",
+                 ChatLines = game.Communication?.History.TakeLast(3).Select(line => string.IsNullOrEmpty(line.Callsign) ? line.Text : line.Callsign + ": " + line.Text).ToArray() ?? Array.Empty<string>(),
+@@ -754,6 +754,7 @@
+             if (policy == null) text = "Получаем сведения о массе и доступных действиях.\n";
+             if (Flag(policy, "reserved")) text += "Зарезервирован текущим действием.\n";
+             if (Flag(policy, "contaminated")) text += "Загрязнён.\n";
++            if (type == S1ItemTemplate.Rifle) text += "Съёмный магазин: 30 патронов 5,45. Патронник: " + (item.ChamberState == (byte)S3ChamberState.Live ? "1 патрон" : "пуст") + ". Затвор: " + S2Controls.Current.OperateBolt + "; смена магазина: " + S2Controls.Current.Reload + ".";
+             if (type == S1ItemTemplate.M700) text += "Несъёмный магазин: 5 патронов .308. Отдельный патронник: " + (item.ChamberState == (byte)S3ChamberState.Live ? "1 патрон" : item.ChamberState == (byte)S3ChamberState.Spent ? "стреляная гильза" : "пуст") + ".\nЗатвор: " + (item.BoltState == (byte)S3BoltState.Open ? "открыт" : "закрыт") + ". Управление: " + S2Controls.Current.OperateBolt + ", снарядить один патрон: " + S2Controls.Current.Reload + ".";
+             if (type == S1ItemTemplate.Water) text += "Вода: " + item.Charge.ToString("F0") + " мл.";
+             else if (type == S1ItemTemplate.Battery || type == S1ItemTemplate.Artifact) text += (type == S1ItemTemplate.Artifact ? "Осталось активности: " : "Заряд: ") + item.Charge.ToString("F0") + " с.";
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs
+@@ -213,7 +213,7 @@
+                 // Инвентарь S2 владеет отдельным окном и блокировкой ввода.
+                 if (Input.GetKeyDown(S2Controls.Current.Detector)){if(S4WorldProfile)GetComponent<S4ZoneClient>()?.ToggleDetector();else local.Request(ExpeditionAction.ToggleDetector, Vector3.zero);}
+                 if (Input.GetKeyDown(S2Controls.Current.Reload)){if(local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)RequestWeapon(ExpeditionAction.LoadFixedRound,Vector3.zero);else local.Request(ExpeditionAction.ReloadMagazine,Vector3.zero);}
+-                if(Input.GetKeyDown(S2Controls.Current.OperateBolt)&&local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)RequestWeapon((S3BoltState)local.WeaponBolt.Value==S3BoltState.Open?ExpeditionAction.CloseBolt:ExpeditionAction.OpenBolt,Vector3.zero);
++                if(Input.GetKeyDown(S2Controls.Current.OperateBolt)&&S3WeaponCatalog.IsFirearm((S1ItemTemplate)local.WeaponTemplate.Value))RequestWeapon((S3BoltState)local.WeaponBolt.Value==S3BoltState.Open?ExpeditionAction.CloseBolt:ExpeditionAction.OpenBolt,Vector3.zero);
+                 if(Input.GetKeyDown(S2Controls.Current.Aim)&&local.WeaponTemplate.Value==(int)S1ItemTemplate.M700)local.Request(ExpeditionAction.AimWeapon,Vector3.zero);
+                 if(Input.GetKeyUp(S2Controls.Current.Aim))local.Request(ExpeditionAction.LowerWeapon,Vector3.zero);
+                 if (Input.GetKeyDown(S2Controls.Current.LoadRound)) local.Request(ExpeditionAction.LoadSpareRound, Vector3.zero);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs
+@@ -66,8 +66,8 @@
+         {
+             if(!S3WeaponCatalog.IsFirearm(item.Template))return null;
+             var profile=S3WeaponCatalog.Profile(item.Template);var actions=new JArray();
+-            if(item.Template==S1ItemTemplate.M700)foreach(var action in new[]{ExpeditionAction.OpenBolt,ExpeditionAction.CloseBolt,ExpeditionAction.LoadFixedRound,ExpeditionAction.Fire})
+-                actions.Add(S3ProbeInventoryAction(action.ToString(),blocked,()=>{if(state.HandsId!=item.Id)throw new InvalidOperationException("Возьмите M700 в руки");S3WeaponRules.Propose(state,action,Guid.NewGuid());}));
++            if(S3WeaponCatalog.IsFirearm(item.Template))foreach(var action in (item.Template==S1ItemTemplate.M700?new[]{ExpeditionAction.OpenBolt,ExpeditionAction.CloseBolt,ExpeditionAction.LoadFixedRound,ExpeditionAction.Fire}:new[]{ExpeditionAction.OpenBolt,ExpeditionAction.CloseBolt,ExpeditionAction.Fire}))
++                actions.Add(S3ProbeInventoryAction(action.ToString(),blocked,()=>{if(state.HandsId!=item.Id)throw new InvalidOperationException("Возьмите оружие в руки");S3WeaponRules.Propose(state,action,Guid.NewGuid());}));
+             return new JObject{["capacity"]=profile.Capacity,["ammoTemplate"]=(int)profile.Ammunition,["boltState"]=(int)item.BoltState,["chamberState"]=(int)item.ChamberState,["actions"]=actions};
+         }
+         JArray ProjectS3OwnedSaleItems(S3Work work, Guid trader)

@@ -1,0 +1,62 @@
+{
+  "old": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-full53-consumption-audit/Program.cs",
+    "sha256": "c50dd08670af24bc202a2972f8455b5918962af75d3b28a95de8fc1ac99666f4"
+  },
+  "new": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-full54-network-failure-audit/Program.cs",
+    "sha256": "c8134b22efe480e662b4069f83934ad0b26703f3a5981b7ba4bd332e9d88f581"
+  },
+  "replacements": [
+    [
+      "retake-capture-cc581f9f19534aab8c72122d0aba5df8",
+      "retake-capture-0f54780257e240ec8f15ff5bf468e055"
+    ],
+    [
+      "retake-capture-190dcbfb828e479284e2d671a432d749",
+      "retake-capture-587b1ec094d842d983e2b8e075f91fac"
+    ],
+    [
+      "f4cf4d3fa99b64bcdf2abaa29510c3ac39391c7f756c7695c5571a442cda3f2c",
+      "c313e628e4c8bb890ad7de36559fa0e28e270657eee73f3039d2b535d9e2f063"
+    ],
+    [
+      "bb8b6f0c28deb2659cc9bf784facd24bbe9d516308d66f5f83a0629cb9e5db60",
+      "fc93f1ea96660f96fb3265bffb2b29c7d5eb248135ed3502c8e1bff7724d82d0"
+    ],
+    [
+      "t3-load-meshy-r1-20261108-005245-d7a4457b",
+      "t3-load-meshy-r1-20261109-211529-fa502904"
+    ],
+    [
+      "2c33a471f1a70746a04e20ca7091182312a0cec5fca82674416f939956bb853f",
+      "d98ab764e07318f40677c6fcadba36c23deaa354029ca1cbcc7ca33f6fe78b40"
+    ],
+    [
+      "  // Actual53: unique first-ACK/last-ACK chronology, \u043f\u043b\u044e\u0441 \u043e\u0434\u0438\u043d pinned native Use0; \u043d\u0438\u043a\u0430\u043a\u0438\u0445 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0439 \u0434\u043b\u044f observed DTO.\n  // \u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 Use0 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d native97, \u043d\u043e aggregate \u043e\u0431\u043d\u043e\u0432\u043b\u044f\u043b\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u043e\u0441\u043b\u0435 wait98, \u043f\u0440\u0435\u0440\u0432\u0430\u043d\u043d\u043e\u0433\u043e cutoff.\n  if(o==0){\n   var pre=Read(P+\"native-dac5fc481fe042519d3e9c6fb48ec5ad/step-0095.json\",\"7d97f53a638cd12ef8ddba1782a7279129eab8684990f14620fbfed4e8e43d39\");\n   var hands=Read(P+\"native-dac5fc481fe042519d3e9c6fb48ec5ad/step-0096.json\",\"68e3f34afb2692a9422b8d9df1cda34bd8e8a320b14d7d1fdf0c60be23d6a79d\");\n   var used=Read(P+\"native-dac5fc481fe042519d3e9c6fb48ec5ad/step-0097.json\",\"6a161068efc2769e10c8b94ae2054fdb7c9b7073c8555d4151e9dd25f0decda3\");\n   Guid uid=Guid.Parse(\"133b6a12-3132-4ce8-8691-f4dfe2b4743d\");\n   foreach(var n in new[]{pre,hands,used})Need((string)n[\"run_id\"]==(string)a[\"run_id\"]&&(string)n[\"server_id\"]==(string)a[\"server_id\"]&&(string)n[\"owner_public_id\"]==(string)client[\"owner_public_id\"]&&(int)n[\"protocol\"]==204,\"EXTRA_USE0_NAMESPACE_OWNER\");\n   Need((int)hands[\"sequence\"]==96&&(string)hands[\"status\"]==\"item_action_confirmed\"&&(int)hands[\"last_action_result\"]==1&&(string)hands[\"last_action_operation\"]==\"0765f207-33c6-5e45-9cb5-aead21ed82a8\",\"EXACT_EXTRA_HANDS0_ACK\");\n   Need((int)used[\"sequence\"]==97&&(string)used[\"status\"]==\"item_action_confirmed\"&&(int)used[\"last_action_result\"]==1&&(string)used[\"last_action_operation\"]==\"8cd28587-18c7-5ef3-a33f-5b3d870583af\"&&(string)used[\"actor_message\"]==\"\u0412\u043e\u0434\u0430 \u0432\u044b\u043f\u0438\u0442\u0430\",\"EXACT_EXTRA_USE0_ACK\");\n   foreach(var pair in new[]{(pre,0,750),(hands,9,750),(used,9,500)}){\n    var i=((JArray)pair.Item1[\"inventory\"]).Single(i=>(string)i[\"id\"]==uid.ToString(\"D\"));Need((int)i[\"template\"]==10&&(int)i[\"quantity\"]==1&&(int)i[\"slot\"]==pair.Item2&&(int)i[\"charge\"]==pair.Item3,\"EXACT_EXTRA_USE0_ITEM_DELTA\");\n   }\n   Need(expected.Items.Single(i=>i.Id==uid).WaterMl==750,\"EXTRA_USE0_CANONICAL_PRE\");expected=S2Rules.ProposeHands(expected,uid);string message;expected=S2Rules.ProposeUse(expected,uid,S2BodyPart.Chest,out message);expected.Validate();water+=250;actorWater+=250;uses++;\n  }\n",
+      "  // R5 current50 cancelled terminal proofs are ALL immutable wait_complete; no unaggregated Use/Hands ACK.\n  var proof=(JObject)client[\"cancelled_terminal\"];Need((string)proof[\"kind\"]==\"wait\"&&(string)proof[\"status\"]==\"wait_complete\"&&(bool)proof[\"caller_cancelled\"],\"ONLY_CANCELLED_WAIT_PROOF\");\n  var raw=Read((string)proof[\"path\"],(string)proof[\"sha256\"]);Need((int)raw[\"sequence\"]==(int)proof[\"sequence\"]&&(bool)raw[\"complete\"]&&(string)raw[\"status\"]==\"wait_complete\"&&string.IsNullOrEmpty((string)raw[\"failure\"]),\"EXACT_CANCELLED_WAIT_COMPLETE\");\n  Need((string)raw[\"purpose\"]==\"devgame-s3-qa-v1\"&&(string)raw[\"version\"]==\"s3.0.0-dev\"&&(int)raw[\"protocol\"]==204&&(string)raw[\"run_id\"]==(string)a[\"run_id\"]&&(string)raw[\"server_id\"]==(string)a[\"server_id\"]&&(string)raw[\"owner_public_id\"]==(string)client[\"owner_public_id\"],\"CANCELLED_WAIT_IDENTITY\");\n"
+    ],
+    [
+      "food==23&&water==8500&&uses==57&&handsOnly==0&&depletedWater==10",
+      "food==6&&water==2750&&uses==17&&handsOnly==0&&depletedWater==3"
+    ],
+    [
+      "2121",
+      "2112"
+    ],
+    [
+      "ROOT53_FAILED_FULL50_OFFLINE_CANONICAL_CONSUMPTION_AUDIT",
+      "ROOT54_NETWORK_RATE_FAIL_OFFLINE_CANONICAL_CONSUMPTION_AUDIT"
+    ],
+    [
+      "food23 water8500ml uses57 uid2112",
+      "food6 water2750ml uses17 uid2112"
+    ]
+  ],
+  "full_inverse_exact": true,
+  "same_actual_S2Rules_HandsUse_and_13DTO_BitsWeight_sourceimmutability": true,
+  "new_totals6food2750ml17uses3empty_2112_derived_from_aggregate_ACKs_not_observed_DTO": true,
+  "all50_pinned_cancelled_wait_proofs_exclude_missed_Use_or_Hands": true,
+  "old_native0_extraUse_applies_ONLYold53_notnew54": true,
+  "no_SQL_gameplay_state_writes": true
+}

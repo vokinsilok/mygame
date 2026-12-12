@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "status": "static-preview-reviewed-awaiting-unity-review",
+  "assetId": "wool_hat",
+  "source": {
+    "path": "assets-source/meshy/wool_hat/v1/raw/wool_hat-original.glb",
+    "sha256": "29967319376c55bc36a3336cacb1f07cce8b9cc67526f3c4b641092523c20442"
+  },
+  "itemMapping": [],
+  "fbx": "work/meshy-import/s3b/prepared/wool_hat/WoolHat_StaticLODs.fbx",
+  "fbxSHA256": "7384cafac81d22357a2358ee0b059b15eb6fcbfda1746a71394bc273218e3776",
+  "authoringBlend": "work/meshy-import/s3b/prepared/wool_hat/WoolHat_StaticLODs.blend",
+  "blendSHA256": "fe7e6a9b07de94dab38a3153978d19ef0621692f6c6520c0a0f6164c7d002a19",
+  "fbxExportAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Высота взрослой вязаной шапки; размер головы и fit отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.23,
+    "uniformScaleToTarget": 0.1368225048779073,
+    "physicalDimensionsVerified": false
+  },
+  "uniformScaleApplied": 0.1368225048779073,
+  "pivot": "Центр основания bounds до LOD; фактический min каждого LOD указан отдельно.",
+  "maxLodBelowAuthoredBottomMeters": 0,
+  "lods": [
+    {
+      "name": "WoolHat_LOD0",
+      "budget": 20000,
+      "topology": {
+        "vertices": 9973,
+        "edges": 29994,
+        "faces": 19999,
+        "boundaryEdges": 7,
+        "nonManifoldEdgesIncludingBoundary": 22,
+        "sharpEdges": 0,
+        "connectedComponents": 1,
+        "triangles": 19999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.11105367541313171,
+          -0.13010403513908386,
+          0.0004062578082084656
+        ],
+        "max": [
+          0.11113139986991882,
+          0.12962940335273743,
+          0.22944369912147522
+        ],
+        "size": [
+          0.22218507528305054,
+          0.2597334384918213,
+          0.22903744131326675
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.22218507528305054,
+        0.22903744131326675,
+        0.2597334384918213
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "WoolHat_LOD1",
+      "budget": 7000,
+      "topology": {
+        "vertices": 3473,
+        "edges": 10494,
+        "faces": 6999,
+        "boundaryEdges": 7,
+        "nonManifoldEdgesIncludingBoundary": 22,
+        "sharpEdges": 0,
+        "connectedComponents": 1,
+        "triangles": 6999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.11130239069461823,
+          -0.13042446970939636,
+          0.0003831237554550171
+        ],
+        "max": [
+          0.11154526472091675,
+          0.1294790357351303,
+          0.22913536429405212
+        ],
+        "size": [
+          0.22284765541553497,
+          0.2599035054445267,
+          0.2287522405385971
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.22284765541553497,
+        0.2287522405385971,
+        0.2599035054445267
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "WoolHat_LOD2",
+      "budget": 2000,
+      "topology": {
+        "vertices": 973,
+        "edges": 2994,
+        "faces": 1999,
+        "boundaryEdges": 7,
+        "nonManifoldEdgesIncludingBoundary": 22,
+        "sharpEdges": 0,
+        "connectedComponents": 1,
+        "triangles": 1999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.11062149703502655,
+          -0.12970320880413055,
+          0.000682540237903595
+        ],
+        "max": [
+          0.11012397706508636,
+          0.12925787270069122,
+          0.2300608605146408
+        ],
+        "size": [
+          0.22074547410011292,
+          0.2589610815048218,
+          0.2293783202767372
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.22074547410011292,
+        0.2293783202767372,
+        0.2589610815048218
+      ],
+      "unityAxisMappingVerified": false
+    }
+  ],
+  "materialRemap": [
+    {
+      "fbxMaterialName": "WoolHat_M0",
+      "gltfMaterialIndex": 0,
+      "pbrSource": {
+        "name": "material-0",
+        "stagedName": "m000_material-0",
+        "gltfMaterialIndex": 0,
+        "maps": {
+          "BaseColor": "textures/m000_material-0_BaseColor.png",
+          "Normal": "textures/m000_material-0_Normal.png",
+          "MetallicSmoothness": "textures/m000_material-0_MetallicSmoothness.png",
+          "AO": "textures/m000_material-0_AO.png"
+        },
+        "alphaMode": "Opaque",
+        "cutoff": 0.5,
+        "normalStrength": 1.0,
+        "normalConvention": "glTF/OpenGL+Y",
+        "occlusionStrength": 1.0,
+        "doubleSided": true,
+        "textureSlots": {
+          "BaseColor": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "MetallicRoughness": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "Normal": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          }
+        },
+        "factorsBaked": {
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 1.0,
+          "roughness": 1.0
+        },
+        "unityTextureImport": {
+          "BaseColor": {
+            "sRGBTexture": true,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "Normal": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "NormalMap",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "MetallicSmoothness": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "smoothness-data"
+          },
+          "AO": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          }
+        }
+      },
+      "maps": {
+        "BaseColor": "work/meshy-import/s3b/staged/wool_hat-v1/textures/m000_material-0_BaseColor.png",
+        "Normal": "work/meshy-import/s3b/staged/wool_hat-v1/textures/m000_material-0_Normal.png",
+        "MetallicSmoothness": "work/meshy-import/s3b/staged/wool_hat-v1/textures/m000_material-0_MetallicSmoothness.png",
+        "AO": "work/meshy-import/s3b/staged/wool_hat-v1/textures/m000_material-0_AO.png"
+      }
+    }
+  ],
+  "modelImporterSettingsSuggested": {
+    "globalScale": 1,
+    "useFileScale": true,
+    "importAnimation": false,
+    "addCollider": false
+  },
+  "rawAndPbrHashesUnchanged": true,
+  "wearableRigFitVerified": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "limitations": [
+    "Только static icon/held/world; rig/носимость не произведены.",
+    "UV сохранены оператором BMesh; для large source лишь ограниченная summary, не full multiset proof.",
+    "Mixed source пока использует общий angle60, не семантическое разделение материалов/панелей.",
+    "LOD0 из welded source, LOD1/2 последовательно из предыдущего LOD для ограничения RAM.",
+    "Размеры рабочие; точной метрической калибровки/fit в исходном reference не было.",
+    "Double-sided/alpha/normal/occlusion policy в PBR source требует точной настройки Unity материала."
+  ],
+  "visualReview": {
+    "disposition": "static-preview-reviewed",
+    "findings": "Общий силуэт/cuff и направление knit читаются в PBR; явных крупных щелей в front/back не видно. Нейтральный knit грубее source6.679M; для UV только sample4096, не full multiset proof.",
+    "source": "Blender LOD0 contacts plus addressed full-size previews",
+    "ownerAccepted": false
+  },
+  "lodBudgetMet": [
+    true,
+    true,
+    true
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "technical_status": "exported-and-reimported",
+  "visual_result": "fail",
+  "for_unity_production": false,
+  "cloth_runs": 2,
+  "addressed_corrections": 1,
+  "new_simulation_in_this_stage": false,
+  "raw_to_final_differences": {
+    "surface_outer_vertex_max_error_m": 0.0,
+    "solidify_thickness_inward_m": 0.0014,
+    "added_rim_faces": 304,
+    "rim_UV": "Только новые торцы получили planar UV; внешняя raw-поверхность не сглажена/не sculpted.",
+    "material": "Назначен фото-PBR, но отдельный clay proof оставляет дефекты видимыми."
+  },
+  "actual_obj_import_parts": 1,
+  "triangles": 20328,
+  "vertices": 10162,
+  "missing_bindings": 0,
+  "normal_binding": "TANGENT/OpenGL+Y strength0.35",
+  "source": "source/CLOTH-STUDY-001-source.blend",
+  "export_OBJ": "export/CLOTH-STUDY-001-visual-fail.obj",
+  "export_FBX": "export/CLOTH-STUDY-001-visual-fail.fbx",
+  "proof_views": [
+    "clay-three-quarter",
+    "fabric-three-quarter",
+    "fabric-front"
+  ],
+  "lighting": "Один неизменный studio-world/3Area lights/AgX exposure0, без DOF/compositor/фильтров; clay/PBR three-quarter камера идентична.",
+  "not_completed": [
+    "Чистый конструктивный воротник/карман/швы не достраивались поверх проваленной основы.",
+    "Нет принятой garment shape, rig/skin/LOD/UV2/collision/runtime cloth/Unity proof."
+  ]
+}

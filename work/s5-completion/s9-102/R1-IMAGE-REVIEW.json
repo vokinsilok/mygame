@@ -1,0 +1,11 @@
+{
+  "status": "NUMERIC75_PASS_FP_ADS_STOCK_CLIPPING_REJECTED",
+  "reviewed": [
+    "s9-owner-hip102-r1.png",
+    "s9-owner-ads102-r1.png",
+    "s9-remote-front102-r1.png",
+    "s9-reload-side102-r1.png"
+  ],
+  "problem": "Cheek/stock geometry intersects first-person near plane and fills lower ADS view. Public full model remains correct.",
+  "fix": "Disable exactly2stockLODleafobjects in S9View only; S9Visual/body/model/muzzle/arms unchanged."
+}

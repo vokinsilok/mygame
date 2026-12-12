@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "package": "REALISM-ENV-001",
+  "version": "1.0.0-r4",
+  "status": "stable-author-UV-fix / narrow-retest-pending / awaiting-owner / Unity-not-verified",
+  "component": "Художественный эталон качества Zone/sample",
+  "backend": "N/A",
+  "server_id": "N/A",
+  "scope": "Один фасадный узел3×3м с окном/цоколем и одно близкое ведро; грунт только для контекста",
+  "source": "source/REALISM-ENV-001_r4.blend",
+  "source_recipes": [
+    "source/create_realism.py",
+    "source/finalize_realism_r2.py",
+    "source/finalize_realism_r3.py",
+    "source/fix_endcap_uv_r4.py",
+    "source/reimport_uv_r4.py"
+  ],
+  "exports": [
+    "export/r4/Bucket_32cm.obj",
+    "export/r4/Context_Ground.obj",
+    "export/r4/Facade_Window_3m.obj"
+  ],
+  "geometry_index": "geometry-r4.json",
+  "units": "metres",
+  "source_up_axis": "+Z",
+  "export_up_axis": "+Y",
+  "source_front": "-Y",
+  "export_front": "+Z",
+  "import_scale": 1,
+  "pivot": {
+    "shared_assembly_origin": [
+      0,
+      0,
+      0
+    ],
+    "description": "Общий локальный origin — центр фасада на уровне основания; все части уже размещены в этой системе, импортировать вместе с нулевой трансформацией",
+    "bucket_base_centre_in_export_m": [
+      -0.99,
+      0.012,
+      0.49
+    ],
+    "bucket_is_not_centered_standalone_prop": true
+  },
+  "material_registry": "materials-r2.json",
+  "material_binding_schema": "Объект с ключами по точным именам material slots; maps.BaseColor/Normal/AO/MetallicSmoothness и scalar-параметры tint/normal_strength/metallic/fallback; пути относительно корня пакета",
+  "standard_binding_guide": "source/STANDARD_BINDING.md",
+  "standard_channels": {
+    "BaseColor": "sRGB включён",
+    "Normal": "OpenGL +Y; импорт TextureType NormalMap",
+    "AO": "sRGB выключен; Standard читает канал G",
+    "MetallicSmoothness": "sRGB выключен; R metallic, A smoothness=1−roughness, G/B0",
+    "tiling": "Метрический масштаб уже записан в UV0; material tiling оставить1,1",
+    "glass": "Transparent mode3, alpha0.24; физический transmission в Cycles отличается, нужна проверка Unity"
+  },
+  "provenance": "vendor/resource-provenance.json",
+  "passport": "PASSPORT.md",
+  "proof_views": {
+    "prop_actual_import": "previews/REALISM-ENV-001_prop_r4.png",
+    "bucket_base_normal_bound_inspection": "previews/REALISM-ENV-001_bucket-base-uv_r4.png",
+    "pipe_end_normal_bound_inspection": "previews/REALISM-ENV-001_pipe-end-uv_r4.png",
+    "facade_close_unchanged_from_r3": "previews/REALISM-ENV-001_close_r2.png"
+  },
+  "author_evidence": [
+    "evidence/export-validation-r3.json",
+    "evidence/blender-validation-r3.json",
+    "evidence/standard-packed-validation.json",
+    "evidence/uv-only-diff-r4.json",
+    "evidence/blender-reimport-r4.json",
+    "evidence/uv-patch-operation.json"
+  ],
+  "author_checks": {
+    "actual_blender_obj_import": true,
+    "actual_import_pbr_binding": true,
+    "actual_import_render_r3": true,
+    "actual_obj_syntax_uv_normals_geometry": "passed",
+    "decoded_png_maps": 49,
+    "vendor_original_maps_md5_sha256_verified": 31,
+    "packed_standard_maps_validated": 13,
+    "unity_import": "not-verified",
+    "independent_review": "Узкий независимый retest r4 ожидается; QA r3 зарегистрировал VIS-QA-REALISM-ENV-001",
+    "owner_acceptance": "awaiting-owner",
+    "actual_import_render_r4": true,
+    "uv_target_zero_area_triangles_remaining": 0,
+    "uv_only_changed_triangles": 172,
+    "inherited_PBR_checks": "Карты/registry/vendor побайтно совпадают с r3; полная проверка packed-пикселей повторно не запускалась, сохранённые доказательства относятся к тем же bytes"
+  },
+  "collision": "Не подготовлены в рамках этого эталона качества",
+  "lod": "Не подготовлены в рамках этого эталона качества",
+  "limitations": [
+    "Статический внешний фрагмент; нет игрового интерьера/взаимодействия с окном.",
+    "Коллизии/LOD/UV2/игровой бюджет производительности не подготовлены; это эталон качества, не готовый игровой prefab.",
+    "Контекстный грунт — фотофактура с небольшим mesh displacement, не готовая игровая растительность.",
+    "Cycles glass/reflections/light не доказывают совпадение Unity Standard.",
+    "Предыдущие source/export/кадры r1–r3 сохранены; использовать только export/r4 по этому handoff.",
+    "Правка не разрешает массово оформлять карту или менять terrain/physics."
+  ],
+  "correction": {
+    "issue": "VIS-QA-REALISM-ENV-001",
+    "baseline": "Неизменяемая r3 в ../realism-v1",
+    "baseline_manifest_sha256": "6b67f5d53218b5bbfb16cecf7bf63a4b4174c5c0a79c655d7ee49167ac6b796e",
+    "changed": "Только planar UV:124tri cap-поверхностей Bucket_320mm и48tri торцов Downpipe_90mm; source изменяет два n-gons и24 quads",
+    "unchanged": "Все строки v/vn, порядок и vertex-normal индексы faces, число треугольников/bounds/materials и resolved UV остальных поверхностей прежние; context OBJ побайтно совпадает",
+    "not_targeted": "400 degenerateUVtri однотонного крепежа без пространственных карт намеренно сохранены",
+    "uv_serialization": "Новые vt отделяют cap-чарты явным швом; индексы vt остальных faces сдвигаются, но resolved UV значения не меняются"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "assetId": "field_trousers",
+  "request": "work/meshy-import/s3b-late-field-trousers/REQUEST.json",
+  "staging": "work/meshy-import/s3b-late-field-trousers/staged",
+  "source": {
+    "path": "assets-source/meshy/field_trousers/v1/raw/field_trousers-original.glb",
+    "sha256": "ffd0a420641e995d6e41ff1abf324a2ba3d94b9980b196b93828d1bfeb85fa4a"
+  },
+  "itemMapping": [],
+  "nodeTransformsIdentity": true,
+  "skins": 0,
+  "animations": 0,
+  "topology": {
+    "vertices": 386637,
+    "triangles": 728602,
+    "edges": 1114797,
+    "connectedComponentsIncludingUVSplits": 442,
+    "boundaryEdgesIncludingUVSplits": 43788,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 364263,
+    "exactDuplicatePositions": 22374,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "boundsSourceXYZ": [
+    0.9458180069923401,
+    1.90134197473526,
+    0.5346730053424835
+  ],
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Центр основания static bounds; rig/посадка не произведены.",
+    "evidence": "Прямое рабочее решение root: длина альтернативных полевых брюк около 0.98 м для static display; не замена Pants5 и не метрическая сертификация.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.98,
+    "uniformScaleToTarget": 0.5154254274202587,
+    "physicalDimensionsVerified": false
+  },
+  "futureLodBudgets": [
+    30000,
+    10000,
+    3000
+  ],
+  "futureNormalMode": "smooth",
+  "vendorFBXPresent": true,
+  "sourceChoice": "Известный GLB-only helper + weld; vendor FBX не требует нового сравнения/обработки в этом freeze."
+}

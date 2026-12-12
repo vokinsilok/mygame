@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>DevGame — снаряжение · локальный макет UI-001</title>
+<style>/*__FONT__*/
+/*__STYLE__*/</style>
+</head>
+<body>
+<!-- Собственные условные векторные обозначения; не игровые модели/ассеты. -->
+<svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-medkit" viewBox="0 0 240 160"><path d="M91 31v-8h58v8" fill="none" stroke="currentColor" stroke-width="9"/><path d="M41 38h158l15 16v80H26V54z" fill="#4b5551" stroke="#79817a" stroke-width="2"/><path d="M27 70h186M74 38v95m91-95v95" stroke="#202a27" stroke-width="9"/><path d="M42 69v17m156-17v17" stroke="#a0a69a" stroke-width="7"/><path d="M105 75h30v12h12v27h-12v12h-30v-12H93V87h12z" fill="#bcb8a2"/><path d="M32 128h177" stroke="#929784" stroke-width="2"/></symbol>
+<symbol id="i-rifle" viewBox="0 0 260 130"><path d="m15 55 51-9 16 10h76l17 8h68v9h-82l-16 14H88L64 78l-45 23z" fill="#555e5b" stroke="#92958a" stroke-width="2"/><path d="M88 87h17l-4 29H88zm32 0h25l-5 27h-17z" fill="#333f3c"/><path d="M112 53V40h43v13m-34-12v-9h27v9M206 64V50m0 2h7" fill="none" stroke="#92958a" stroke-width="3"/><path d="M159 66h53M26 62l33-5" stroke="#a09d8a" stroke-width="3"/></symbol>
+<symbol id="i-jacket" viewBox="0 0 160 160"><path d="m56 20-31 21L9 90l25 12 17-29v71h60V73l17 29 24-12-17-49-31-21-24 14z" fill="#4c5651" stroke="#8b9286" stroke-width="2"/><path d="m56 20 24 25 24-25M80 45v99M55 77h17v25H55zm33 0h17v25H88z" fill="none" stroke="#b0ad95" stroke-width="2"/></symbol>
+<symbol id="i-vest" viewBox="0 0 160 160"><path d="M42 25h24v26h28V25h24l15 44-15 71H42L27 69z" fill="#4d554b" stroke="#919680" stroke-width="2"/><path d="M79 52v87M40 85h30v37H40zm50 0h30v37H90zM40 63h30v14H40zm50 0h30v14H90z" fill="none" stroke="#aaa88a" stroke-width="2"/></symbol>
+<symbol id="i-pack" viewBox="0 0 160 160"><path d="M56 28v-9h48v9m-61 8h74l12 24v81H31V60z" fill="#4b554d" stroke="#8e9783" stroke-width="2"/><path d="M31 62h98M50 75h60v50H50zM53 35v28m54-28v28" fill="none" stroke="#b0ac8e" stroke-width="3"/></symbol>
+<symbol id="i-boots" viewBox="0 0 160 160"><path d="M39 30h38v68l25 18v22H28v-22l11-22zm55 0h34v69l17 19v20h-34v-25L94 99z" fill="#515651" stroke="#9b9c8d" stroke-width="2"/><path d="M45 46h24M45 60h24M45 74h24m31-28h22m-22 14h22m-22 14h22M28 132h74m9 0h34" stroke="#b7b09b" stroke-width="3"/></symbol>
+<symbol id="i-bandage" viewBox="0 0 160 160"><path d="m38 45 53-11 34 23v66l-53 10-34-22z" fill="#9a9b87" stroke="#c3c2aa" stroke-width="2"/><path d="m38 45 35 23 52-11M73 68v65" fill="none" stroke="#59665a" stroke-width="3"/><path d="M82 82h30m-30 10h30m-30 10h30m-30 10h30" stroke="#666f5d" stroke-width="2"/></symbol>
+<symbol id="i-water" viewBox="0 0 160 160"><path d="M64 17h32v18l13 23v78l-9 10H60l-9-10V58l13-23z" fill="#526b6a" stroke="#8aa19a" stroke-width="2"/><path d="M63 17h34v13H63z" fill="#8d9684"/><path d="M51 77h58v34H51z" fill="#b2af95"/><path d="M64 52v78m35-78v78" stroke="#a0b4a8" stroke-width="2" opacity=".4"/></symbol>
+<symbol id="i-ration" viewBox="0 0 160 160"><path d="M31 34h98l-6 99H37z" fill="#6a7055" stroke="#b0b292" stroke-width="2"/><path d="M32 43h96M37 124h86" stroke="#323d31" stroke-width="4"/><path d="M57 65h46v43H57z" fill="#c3bda0"/><path d="M65 76h30m-30 9h30m-30 9h23" stroke="#66705a" stroke-width="3"/></symbol>
+<symbol id="i-cloth" viewBox="0 0 160 160"><path d="m30 45 68-15 34 30-68 16z" fill="#838979" stroke="#b8b5a0" stroke-width="2"/><path d="M30 45v53l34 34V76m0 56 68-18V60" fill="#5c685c" stroke="#9ca58c" stroke-width="2"/><path d="m38 62 18 18m-18-4 18 18m-18-5 18 18m17-19 50-13m-50 27 50-13" stroke="#a6ad96" stroke-width="2"/></symbol>
+<symbol id="i-scrap" viewBox="0 0 160 160"><path d="m26 96 29-64 31 10-14 50 61 7-12 31-95-12z" fill="#727775" stroke="#b5b5a5" stroke-width="2"/><path d="m62 51-15 51 71 9M79 96l27-57 23 11-19 47" fill="none" stroke="#979a8d" stroke-width="5"/></symbol>
+<symbol id="i-ammo" viewBox="0 0 160 160"><path d="M39 57h17v70H39zm34-11h17v81H73zm34 11h17v70h-17z" fill="#92815f" stroke="#c3b28a" stroke-width="2"/><path d="m39 57 9-25 8 25m17-11 9-25 8 25m17 11 9-25 8 25" fill="#b4a183" stroke="#c3b28a" stroke-width="2"/><path d="M39 117h17m17 0h17m17 0h17" stroke="#535b4c" stroke-width="5"/></symbol>
+</defs></svg>
+<div class="review-bar">
+  <div><span class="preview-dot"></span><strong>ЛОКАЛЬНЫЙ МАКЕТ</strong><span class="review-note">UI-001 · пример данных · без подключения к игре</span></div>
+  <div class="review-controls"><label for="scenario">Пример состояния</label><select id="scenario"><option value="ready">Обычное</option><option value="loading">Загрузка</option><option value="pending">Ожидание</option><option value="stale">Устаревшие данные</option><option value="error">Ошибка</option><option value="full">Перевес</option><option value="empty">Пусто</option><option value="denied">Доступ закрыт</option></select><label for="scale">Текст</label><select id="scale"><option value="1">100%</option><option value="1.15">115%</option><option value="1.25">125%</option></select><button id="reset" class="reset">Сбросить пример</button></div>
+</div>
+<div class="workspace">
+<header class="page-heading"><div><div class="eyebrow">DEVGAME <span>/</span> ЛИЧНОЕ ИМУЩЕСТВО</div><h1>Снаряжение</h1></div><div class="heading-right"><span class="example-badge">ПРИМЕР ПЕРСОНАЖА</span><strong>Лесник</strong><button id="close" class="close-button" aria-label="Закрыть макет инвентаря">Закрыть <kbd>Esc</kbd></button></div></header>
+<main class="inventory" id="inventory" aria-label="Макет инвентаря">
+<div class="columns">
+<section class="equipment column" aria-labelledby="equipment-heading"><div class="section-heading"><h2 id="equipment-heading">Экипировка</h2><span>На теле и в руках</span></div>
+<div class="equipment-scroll"><div class="silhouette"><div class="silhouette-grid"></div><svg viewBox="0 0 280 260" aria-hidden="true"><g fill="#565e59" stroke="#8b9285" stroke-width="1"><ellipse cx="140" cy="40" rx="19" ry="25"/><path d="m111 75 58 0 14 71-24 24h-38l-24-24z"/><path d="m107 78-16 10-21 84 13 8 26-63zm66 0 16 10 21 84-13 8-26-63z"/><path d="m122 176 17 0-7 69h-28zm20 0h17l17 69h-28z"/></g><path d="M124 86h32v57h-32z" fill="#a1936f" stroke="#c1b18b"/><g stroke="#cda15b" stroke-width="1" fill="none"><path d="m140 91 53-39h36M108 130H55l-22-19m126 72h58l17 12"/><circle cx="140" cy="91" r="3"/><circle cx="108" cy="130" r="3"/><circle cx="159" cy="183" r="3"/></g></svg><span class="silhouette-caption">Условная схема · не 3D-модель</span></div><div class="equipment-label">ОДЕЖДА И КРЕПЛЕНИЯ</div><div id="equipment-slots" class="equipment-slots"></div></div>
+<div class="column-foot"><span class="tiny-square"></span>Один общий инвентарь · ограничение по весу</div></section>
+<section class="belongings column" aria-labelledby="items-heading"><div class="section-heading"><h2 id="items-heading">Общий инвентарь</h2><span id="item-count"></span></div><div class="weight-block"><div class="weight-line"><span class="muted">ВЕС СНАРЯЖЕНИЯ</span><strong id="weight"></strong></div><div class="weight-track"><span id="weight-fill"></span></div><p id="weight-note"></p></div><div id="filters" class="filters" role="tablist" aria-label="Категория предметов"></div><div id="state-banner" class="state-banner" role="status"></div><div class="items-list" id="items-list" role="listbox" aria-label="Предметы в общем инвентаре"></div><div class="column-foot">Строка показывает весь экземпляр или стопку</div></section>
+<section class="item-detail column" aria-labelledby="detail-heading"><div class="section-heading"><h2 id="detail-heading">Карточка предмета</h2><span id="selected-label">ВЫБРАНО</span></div><div class="detail-scroll" id="item-card"></div></section>
+</div><div class="inventory-footer"><div id="snapshot-status"><span class="status-dot"></span><span id="snapshot-label"></span></div><div class="key-hints"><kbd>Tab</kbd> фокус <kbd>↑↓</kbd> предмет <kbd>Enter</kbd> намерение</div></div>
+</main>
+<section id="closed" class="closed" hidden><div class="eyebrow">ПРОВЕРКА ЗАКРЫТИЯ МАКЕТА</div><h2>Инвентарь закрыт</h2><p>Здесь нет игрового мира. Возврат управления и защита от случайного выстрела проверяются в Unity.</p><button id="reopen" class="action-primary">Открыть снаряжение <kbd>I</kbd></button></section>
+<div class="intent" id="intent" hidden role="status" aria-live="polite"><span class="intent-mark">↗</span><div><strong id="intent-title"></strong><p>Команда никуда не отправлена. Пример ожидания ответа адаптера; вещи и состояние персонажа сохранены.</p></div><button id="dismiss-intent" aria-label="Скрыть сообщение о намерении">×</button></div>
+<footer class="hud-example" aria-label="Пример компактного HUD"><div class="hud-vitals"><div><span>СЫТОСТЬ</span><b>72%</b><i><em style="width:72%"></em></i></div><div><span>ВОДА</span><b>58%</b><i><em style="width:58%"></em></i></div><div><span>ВЫНОСЛИВОСТЬ</span><b>89%</b><i><em style="width:89%"></em></i></div></div><div class="hud-caption"><span class="eyebrow">ПРИМЕР HUD</span><span>Статичные показатели · не игровой сеанс</span></div><div class="hud-hands"><span class="muted">В РУКАХ</span><strong id="hud-hands-label">Медицинский набор</strong><span>Кровь 4 800 мл</span></div></footer>
+</div>
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>

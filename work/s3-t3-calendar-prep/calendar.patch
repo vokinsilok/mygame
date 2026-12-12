@@ -1,0 +1,683 @@
+--- /dev/null
++++ b/tests/s3/ScenarioFixture/CalendarFixture.cs
+@@ -0,0 +1,156 @@
++using DevGame.S1;
++
++// Только initial state нового synthetic QA namespace, до первого допуска клиента.
++// Времена передаются production pure rules как объявленная предыстория, не меняют часы host/server.
++static class CalendarFixture
++{
++    static void Need(bool value, string code) { if (!value) throw new QaFailure("CALENDAR_" + code); }
++    public static void SetSyntheticOpeningBalance(ExpeditionState state, int ordinal)
++    {
++        // Все деньги, XP, starter UID и история являются synthetic, ни одно действие не earned.
++        state.Money = ordinal switch { 4 => 12200, 5 => 0, 6 => 5700, _ => state.Money };
++        foreach (var item in state.Items) item.Origin = "qa-synthetic-calendar";
++    }
++    public static object Prepare(Guid server, long realNow, object[] docs, List<ExpeditionState> states)
++    {
++        Need(ExpeditionState.Format == 6 && states.Count == 50, "FORMAT_OR_COUNT");
++        long deadline = checked(realNow + 180);
++        var auction = (S3AuctionState)docs[1];
++        var society = (S3SocietyState)docs[2];
++        var storage = (S3StorageState)docs[3];
++        var progress = (S3ProgressState)docs[4];
++        var chars = states.ToDictionary(c => c.CharacterId);
++        Guid Actor(int ordinal) => states[ordinal].CharacterId;
++        Guid Op(string label) => S1InventoryCatalog.DeterministicId(server, "qa-calendar:" + label);
++        Guid Root(int ordinal, S1ItemTemplate template) => states[ordinal].Items.Single(i =>
++            i.Template == template && i.ParentId == Guid.Empty).Id;
++
++        // Сначала более старый лот. И основной срок, и все комиссии — неизменённые production defaults.
++        long duration = auction.Settings.DurationsSeconds.Min();
++        Need(duration == 86400 && auction.Settings.StorageSeconds == 604800, "DEFAULT_PERIODS");
++        long warningSettlement = checked(deadline - auction.Settings.StorageSeconds);
++        long warningCreated = checked(warningSettlement - duration);
++        Guid warningItem = Root(1, S1ItemTemplate.Food);
++        var warningList = S3Auction.List(auction, chars, Actor(1), warningItem, S3AuctionKind.Bidding,
++            100, 0, duration, warningCreated, Op("warning-list"));
++        S3Auction.Bid(auction, chars, Actor(7), warningList.LotId, warningList.Version,
++            200, warningCreated + 10, Op("warning-bid"));
++        S3Auction.SettleDue(auction, chars, new HashSet<Guid>(), warningSettlement, Op("warning-settle"));
++        var warningLot = auction.Lots.Single(l => l.Id == warningList.LotId);
++        Need(warningLot.Status == S3AuctionStatus.Pending && warningLot.RecipientId == Actor(7)
++            && S3Auction.MainDeadline(auction, warningLot) == deadline && !warningLot.NeedsLoginWarning
++            && warningLot.OfflineWarningDeliveredUnixSeconds == 0, "WARNING_HISTORY");
++
++        long activeCreated = checked(deadline - duration);
++        Guid bidItem = Root(1, S1ItemTemplate.Cloth), unsoldItem = Root(1, S1ItemTemplate.Metal);
++        var active = S3Auction.List(auction, chars, Actor(1), bidItem, S3AuctionKind.Bidding,
++            100, 0, duration, activeCreated, Op("active-list"));
++        S3Auction.Bid(auction, chars, Actor(2), active.LotId, active.Version,
++            100, activeCreated + 10, Op("bid-two"));
++        var activeLot = auction.Lots.Single(l => l.Id == active.LotId);
++        S3Auction.Bid(auction, chars, Actor(3), active.LotId, activeLot.Version,
++            150, activeCreated + 20, Op("bid-three"));
++        var unsold = S3Auction.List(auction, chars, Actor(1), unsoldItem, S3AuctionKind.Bidding,
++            100, 0, duration, activeCreated + 150, Op("unsold-list"));
++        // Второй обычный лот заканчивается D+150: после live grace30 останется окно остановки dedicated.
++        Need(activeLot.EndsUnixSeconds == deadline && activeLot.Escrows.Count == 2
++            && activeLot.Escrows[Actor(2)] == 100 && activeLot.Escrows[Actor(3)] == 150
++            && activeLot.Status == S3AuctionStatus.Active && S3Auction.DueLotIds(auction, realNow).Count == 0,
++            "ACTIVE_HISTORY");
++
++        var social = new S3SocietySettings { ServerId = server };
++        foreach (var pair in chars)
++        {
++            var eligibility = S3ProgressRules.Eligibility(progress, pair.Value);
++            social.Eligibility.Add(pair.Key, new S3SocietyEligibility { ServerId = server,
++                Level = eligibility.Level, RegistrarReputation = eligibility.RegistrarReputation,
++                PlayedSeconds = eligibility.PlayedSeconds, IntroductoryChainCompleted = eligibility.IntroChainComplete,
++                CompletedQuests = eligibility.CompletedQuestIds });
++        }
++        social.Validate();
++        var settings = S3StorageRules.CreateDefaultSettings(server, social);
++        foreach (var entrance in settings.Entrances) entrance.Interior.Y = .09f; // Как StorageSettings dedicated.
++        settings.Validate();
++        Need(settings.RentPeriodSeconds == 604800 && settings.EvictionWarningSeconds == 30, "ROOM_DEFAULTS");
++        long roomCreated = checked(deadline - 2 * settings.RentPeriodSeconds);
++        S3SocietyResult Society(int ordinal, string label, long now, S3SocietyCommand command)
++            => S3SocietyRules.Apply(society, storage, chars, Actor(ordinal), Op(label), now, command, social);
++        S3StorageResult Storage(int ordinal, string label, long now, S3StorageCommand command)
++            => S3StorageRules.Apply(society, storage, chars, Actor(ordinal), Op(label), now, command, settings);
++        void Position(int ordinal, S3StoragePoint point)
++        { states[ordinal].X = point.X; states[ordinal].Y = point.Y; states[ordinal].Z = point.Z; }
++
++        var createdGroup = Society(4, "faction-create", roomCreated, new S3SocietyCommand {
++            Action = S3SocietyAction.Create, Kind = S3SocietyKind.Faction, Name = "Календарный QA", Tag = "КQA" });
++        Guid group = createdGroup.GroupId;
++        Society(4, "faction-invite", roomCreated + 1, new S3SocietyCommand {
++            Action = S3SocietyAction.Invite, GroupId = group, TargetId = Actor(5) });
++        Society(5, "faction-accept", roomCreated + 2, new S3SocietyCommand {
++            Action = S3SocietyAction.AcceptInvitation, GroupId = group });
++        Society(4, "faction-deposit", roomCreated + 3, new S3SocietyCommand {
++            Action = S3SocietyAction.Deposit, GroupId = group, Amount = 2000 });
++        var factionRoom = storage.Bunkers.Single(b => b.OwnerId == group);
++        Storage(4, "faction-renew", roomCreated + 4, new S3StorageCommand {
++            Action = S3StorageAction.RenewRent, BunkerId = factionRoom.Id });
++
++        Position(6, settings.Entrances.Single(e => e.Id == "shared").Outside);
++        var personalBuy = Storage(6, "personal-buy", roomCreated, new S3StorageCommand {
++            Action = S3StorageAction.BuyPersonalBunker, PointId = "shared" });
++        var personalRoom = storage.Bunkers.Single(b => b.Id == personalBuy.EntityId);
++        Storage(6, "personal-renew", roomCreated + 4, new S3StorageCommand {
++            Action = S3StorageAction.RenewRent, BunkerId = personalRoom.Id });
++
++        long equipmentCreated = checked(deadline - settings.EquipmentOffers.Single(o => o.Kind == S3StorageEquipmentKind.Cupboard).LeasePeriodSeconds);
++        var cupboards = new List<object>();
++        foreach (var row in new[] { (Ordinal: 4, Room: factionRoom), (Ordinal: 6, Room: personalRoom) })
++        {
++            int ordinal = row.Ordinal; var room = row.Room;
++            Position(ordinal, settings.Entrances.Single(e => e.Id == room.EntranceId).Outside);
++            Storage(ordinal, $"enter-{ordinal}", equipmentCreated, new S3StorageCommand {
++                Action = S3StorageAction.EnterBunker, BunkerId = room.Id, PointId = room.EntranceId });
++            var bought = Storage(ordinal, $"cupboard-buy-{ordinal}", equipmentCreated, new S3StorageCommand {
++                Action = S3StorageAction.BuyEquipment, EquipmentKind = S3StorageEquipmentKind.Cupboard, Permanent = false });
++            Storage(ordinal, $"cupboard-place-{ordinal}", equipmentCreated, new S3StorageCommand {
++                Action = S3StorageAction.PlaceEquipment, EquipmentId = bought.EntityId, BunkerId = room.Id, Slot = 0 });
++            var cupboard = storage.Equipment.Single(e => e.Id == bought.EntityId);
++            Position(ordinal, cupboard.Position);
++            Guid uid = Root(ordinal, S1ItemTemplate.Cloth);
++            Storage(ordinal, $"cupboard-deposit-{ordinal}", equipmentCreated + 1, new S3StorageCommand {
++                Action = S3StorageAction.DepositCupboard, EquipmentId = cupboard.Id, ItemId = uid });
++            Need(room.PaidUntilUnixSeconds == deadline && cupboard.PaidUntilUnixSeconds == deadline
++                && room.Debt == 0 && !room.DebtRecorded && states[ordinal].Money == 0, "RENT_HISTORY");
++            cupboards.Add(new { owner_ordinal = ordinal, room = room.Id, cupboard = cupboard.Id, item = uid,
++                item_quantity = 6, slot = cupboard.Slot, position = cupboard.Position, paid_until = cupboard.PaidUntilUnixSeconds });
++        }
++        Position(5, settings.Entrances.Single(e => e.Id == "faction").Outside);
++        Storage(5, "faction-member-enter", equipmentCreated + 2, new S3StorageCommand {
++            Action = S3StorageAction.EnterBunker, BunkerId = factionRoom.Id, PointId = "faction" });
++        Position(5, new S3StoragePoint { X = factionRoom.InteriorOrigin.X + 1.25f,
++            Y = factionRoom.InteriorOrigin.Y + .09f, Z = factionRoom.InteriorOrigin.Z });
++        Need(society.Groups.Single().TreasuryBalance == 0 && states[5].Money == 0
++            && storage.Visits.Count == 3 && storage.Visits.All(v => v.InvalidSinceUnixSeconds == 0), "INSUFFICIENT_FUNDS_OR_VISITS");
++
++        auction.Validate(); S3SocietyRules.Validate(society); S3StorageRules.Validate(storage);
++        foreach (var character in states) character.Validate();
++        // Единственность UID проверяется также между доменами, а не только внутри каждого документа.
++        var allUids = states.SelectMany(c => c.Items.Select(i => i.Id))
++            .Concat(storage.Containers.SelectMany(c => c.Items.Select(i => i.Id)))
++            .Concat(auction.Lots.SelectMany(l => l.Item.Items.Select(i => i.Id)))).ToArray();
++        Need(allUids.Distinct().Count() == allUids.Length, "GLOBAL_UID_OWNERSHIP");
++        Need(DateTimeOffset.UtcNow.ToUnixTimeSeconds() < deadline - 120, "PREPARE_TOO_SLOW");
++        return new { profile = "calendar-offline-v1", synthetic_prehistory = true, gameplay_progress_claimed = false,
++            clock_override = false, captured_real_unix_seconds = realNow, deadline_unix_seconds = deadline, outage_lot_deadline_unix_seconds = checked(deadline + 150),
++            historical_room_created = roomCreated, historical_equipment_created = equipmentCreated,
++            active_lot = active.LotId, active_item = bidItem, unsold_lot = unsold.LotId, unsold_item = unsoldItem,
++            warning_lot = warningLot.Id, warning_item = warningItem, warning_recipient_ordinal = 7,
++            seller_ordinal = 1, losing_bidder_ordinal = 2, winner_ordinal = 3,
++            faction = group, faction_room = factionRoom.Id, personal_room = personalRoom.Id, cupboards,
++            historical_listings = auction.Lots.Select(l => new { lot = l.Id, item = l.Item.RootId,
++                created = l.CreatedUnixSeconds, end = l.EndsUnixSeconds, duration = l.EndsUnixSeconds - l.CreatedUnixSeconds,
++                listing_fee = l.ListingFee, sale_fee = l.SaleFee, settled = l.SettledUnixSeconds }).ToArray(),
++            initial_wallets = states.Select((c, i) => new { ordinal = i, money = c.Money }).ToArray(),
++            expected_expiry_deltas = new[] { new { ordinal = 1, money = 150 - S3Money.Fee(150, activeLot.SavedSaleFeePercent) }, new { ordinal = 2, money = 100 }, new { ordinal = 3, money = 0 } },
++            expected_rent_debts = new { faction = 2000, personal = 500 }, warning_extra_seconds = auction.Settings.ExtraStorageSeconds,
++            storage_visits = storage.Visits, synthetic_history_sources = new[] { "S3Auction.List/Bid/SettleDue", "S3SocietyRules.Apply", "S3StorageRules.Apply" } };
++    }
++}
+--- a/tests/s3/ScenarioFixture/Program.cs
++++ b/tests/s3/ScenarioFixture/Program.cs
+@@ -29,9 +29,9 @@
+         var initial = Initial(id, "society-ready", 1, .09f, 6);
+         var state = initial.Character;
+         var decoded = ExpeditionState.Decode(state.Encode());
+-        Require(ExpeditionState.Format == 5 && decoded.SourceFormat == 5 && decoded.CharacterId == id
++        Require(ExpeditionState.Format == 6 && decoded.SourceFormat == 6 && decoded.CharacterId == id
+             && decoded.Money == state.Money && decoded.StrengthXp == 80000 && decoded.TradingXp == 80000
+-            && decoded.Encode().SequenceEqual(state.Encode()), "FORMAT_FIVE_ROUNDTRIP");
++            && decoded.Encode().SequenceEqual(state.Encode()), "FORMAT_SIX_ROUNDTRIP");
+         Require(state.Items.Count(item => item.Template == S1ItemTemplate.Food) == 1
+             && state.Items.Count(item => item.Template == S1ItemTemplate.Water) == 1 && Math.Abs(state.Y - .09f) < .0001f,
+             "ORDINARY_PROFILE_CHANGED");
+@@ -127,7 +127,15 @@
+     var population = JObject.Parse(await File.ReadAllTextAsync(populationFile));
+     Require((string)population["purpose"] == Purpose && (string)population["run_id"] == runText
+         && (string)population["server_id"] == server.ToString("D") && (bool?)population["seeded"] == false, "POPULATION_FILE");
++    string initialProfile = args.Contains("--initial-profile") ? Arg("--initial-profile") : "baseline";
++    Require(initialProfile is "baseline" or "calendar-offline-v1", "INITIAL_PROFILE");
++    bool calendar = initialProfile == "calendar-offline-v1";
++    Require(initialProfile == ((string)population["initial_profile"] ?? "baseline")
++        && initialProfile == (Environment.GetEnvironmentVariable("DEVGAME_S3_QA_INITIAL_PROFILE") ?? "baseline"), "INITIAL_PROFILE");
++    Require(!calendar || (Env("DEVGAME_S3_QA_RUN_NAME") == "t3-calendar-r1"
++        && (string)population["run"] == "t3-calendar-r1"), "CALENDAR_NEW_RUN_ONLY");
+     bool sustainSupplies = args.Contains("--sustain-supplies");
++    Require(!calendar || !sustainSupplies, "CALENDAR_PROFILE_EXCLUSIVE");
+     Require(sustainSupplies == ((bool?)population["sustain_supplies"] ?? false)
+         && sustainSupplies == (Environment.GetEnvironmentVariable("DEVGAME_S3_QA_SUSTAIN_SUPPLIES") == "1"), "SUPPLIES_PROFILE");
+     var rows = population["accounts"] as JArray;
+@@ -139,14 +147,20 @@
+         && rows.Count(row => (bool?)row["world_owner"] == true) == 1
+         && (bool?)rows[0]["world_owner"] == true
+         && Env("DEVGAME_WORLD_OWNER_CHARACTER_ID") == accounts[0].ToString("D"), "POPULATION_IDENTITY");
++    Require(!calendar || rows.Select((row, i) => (string)row["kind"] == (i < 8 ? "society-ready" : "economy-basic")).All(x => x), "CALENDAR_POPULATION_KIND");
+     // Нельзя issue session одновременно с bootstrap: те же rows platform_accounts.
+     await using var accountLock = await common.BeginTransactionAsync();
+-    if (sustainSupplies)
++    if (sustainSupplies || calendar)
+     {
+         await using var newCommon = new NpgsqlCommand("SELECT (SELECT count(*) FROM platform_accounts)=50 AND NOT EXISTS(SELECT 1 FROM platform_leases) AND NOT EXISTS(SELECT 1 FROM platform_snapshots)", common, accountLock);
+         Require((bool)(await newCommon.ExecuteScalarAsync())!, "SUPPLIES_COMMON_NOT_NEW");
+         await using var newWorld = new NpgsqlCommand("SELECT NOT EXISTS(SELECT 1 FROM devgame_world.characters) AND NOT EXISTS(SELECT 1 FROM devgame_world.entities) AND NOT EXISTS(SELECT 1 FROM devgame_world.operations)", world);
+         Require((bool)(await newWorld.ExecuteScalarAsync())!, "SUPPLIES_WORLD_NOT_NEW");
++    }
++    if (calendar)
++    {
++        await using var otherWorld = new NpgsqlCommand("SELECT NOT EXISTS(SELECT 1 FROM devgame_world.resource_generations) AND NOT EXISTS(SELECT 1 FROM devgame_world.identities)", world);
++        Require((bool)(await otherWorld.ExecuteScalarAsync())!, "CALENDAR_WORLD_NOT_EMPTY");
+     }
+     foreach (var account in accounts.OrderBy(id => id.ToString("N"), StringComparer.Ordinal))
+     {
+@@ -168,6 +182,7 @@
+     var defaults = Defaults(server, accounts[0], now);
+     var progress = (S3ProgressState)defaults[4];
+     var characters = new List<ExpeditionState>();
++    var baselineStates = new List<byte[]>();
+     var declarations = new List<object>();
+     for (int i = 0; i < rows.Count; i++)
+     {
+@@ -186,8 +201,10 @@
+         var state = prepared.Character;
+         var cp = prepared.Progress;
+         progress.Characters.Add(accounts[i], cp);
++        if (calendar) CalendarFixture.SetSyntheticOpeningBalance(state, i);
+         state.Validate();
+         characters.Add(state);
++        baselineStates.Add(baseline);
+         declarations.Add(new { ordinal = i, account_id = accounts[i], kind, world_owner = i == 0,
+             placement = (string)rows[i]["placement"]!, initial_sha256 = Hash(baseline), seeded_sha256 = Hash(state.Encode()),
+             synthetic_money = state.Money, synthetic_skills = kind == "society-ready",
+@@ -195,9 +212,23 @@
+             sustain_supplies = sustainSupplies, synthetic_supplies_not_earned = sustainSupplies,
+             snapshot = Snapshot(state) });
+     }
++    object calendarDeclaration = null;
++    if (calendar)
++    {
++        calendarDeclaration = CalendarFixture.Prepare(server, now, defaults, characters);
++        // Декларация содержит окончательные initial bytes после synthetic prehistory.
++        declarations = characters.Select((state, i) => (object)new {
++            ordinal = i, account_id = accounts[i], kind = (string)rows[i]["kind"], world_owner = i == 0,
++            placement = (string)rows[i]["placement"], initial_sha256 = Hash(baselineStates[i]), seeded_sha256 = Hash(state.Encode()),
++            synthetic_money = state.Money, synthetic_skills = i < 8, synthetic_completed_intro_chain = i < 8,
++            synthetic_played_seconds = progress.Characters[accounts[i]].PlayedSeconds,
++            synthetic_calendar_prehistory = true, snapshot = Snapshot(state)
++        }).ToList();
++    }
+     for (int i = 0; i < names.Length; i++) Decode(names[i], Bytes(defaults[i]), server);
+     var operation = Guid.NewGuid();
+     var receipt = Bytes(new { purpose = Purpose, synthetic_initial_state = true, gameplay_progress_claimed = false,
++        initial_profile = initialProfile, calendar = calendarDeclaration,
+         sustain_supplies = sustainSupplies, synthetic_world_document_baseline = true, seeded_documents = names,
+         run_id = runText, server_id = server, account_ids = accounts, declarations });
+     var transaction = new WorldTransaction(server, accounts[0], operation,
+@@ -209,7 +240,7 @@
+     foreach (var character in characters)
+     {
+         var saved = await store.LoadAsync(server, character.CharacterId, token);
+-        Require(saved != null && saved.Version == 1 && saved.FormatVersion == 5
++        Require(saved != null && saved.Version == 1 && saved.FormatVersion == ExpeditionState.Format
+             && saved.State.SequenceEqual(character.Encode()), "SEED_READBACK");
+     }
+     foreach (var name in names)
+@@ -221,6 +252,7 @@
+     await accountLock.CommitAsync();
+     Console.WriteLine(JsonConvert.SerializeObject(Envelope(new { operation_id = operation, accounts = 50,
+         cluster = 30, ordinary_accounts = 49, explicit_owner_account = accounts[0], seeded_documents = names,
++        initial_profile = initialProfile, calendar = calendarDeclaration,
+         sustain_supplies = sustainSupplies, synthetic_world_document_baseline = true,
+         expected_version = 0, committed_version = 1, declarations }), Formatting.Indented));
+ }
+--- /dev/null
++++ b/tools/s3/calendar-materialize.py
+@@ -0,0 +1,157 @@
++#!/usr/bin/env python3
++"""Локально материализует календарный native-маршрут из private fixture evidence; сервисов не запускает."""
++import argparse
++import json
++import os
++from pathlib import Path
++import stat
++import uuid
++
++ROOT = Path(__file__).resolve().parents[2]
++PURPOSE = 'devgame-s3-qa-v1'
++
++
++def require(value, code):
++    if not value:
++        raise ValueError(code)
++
++
++def read(path):
++    path = path.absolute()
++    require(not any(p.is_symlink() for p in (path, *path.parents)), 'PRIVATE_SYMLINK')
++    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
++    with os.fdopen(descriptor, 'rb') as stream:
++        info = os.fstat(stream.fileno())
++        require(stat.S_ISREG(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o600
++                and info.st_uid == os.getuid() and info.st_nlink == 1 and info.st_size < 1048576, 'PRIVATE_FILE')
++        return json.load(stream)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--run', choices=['t3-calendar-r1'], required=True)
++    parser.add_argument('--phase', choices=['live', 'collect', 'rent-recovery', 'withdraw'], required=True)
++    parser.add_argument('--world', type=Path, help='Существующий private inspect-world; обязательно после live')
++    parser.add_argument('--label', required=True, help='Новое evidence имя без перезаписи')
++    args = parser.parse_args()
++    require(args.label.isascii() and 1 <= len(args.label) <= 48 and all(c.isalnum() or c == '-' for c in args.label), 'LABEL')
++    stand = ROOT / 'work/s3-t3-stand/stands' / args.run
++    for directory in (stand, stand / 'private', stand / 'evidence'):
++        info = directory.lstat()
++        require(stat.S_ISDIR(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o700
++                and info.st_uid == os.getuid(), 'PRIVATE_DIRECTORY')
++    config = read(stand / 'private/config.json')
++    seed = read(stand / 'evidence/population-seed.json')
++    require(config.get('purpose') == PURPOSE and config.get('initial_profile') == 'calendar-offline-v1'
++            and config.get('run') == args.run and seed.get('run_id') == config['run_id']
++            and seed.get('server_id') == config['server'], 'CALENDAR_IDENTITY')
++    result = seed['result']; calendar = result['calendar']
++    require(result['initial_profile'] == 'calendar-offline-v1' and calendar['synthetic_prehistory'] is True, 'CALENDAR_SEED')
++    states = {row['ordinal']: row['snapshot'] for row in result['declarations']}
++    world = None
++    if args.phase != 'live':
++        require(args.world is not None, 'DURABLE_WORLD_REQUIRED')
++        world = read(args.world)
++        require(world.get('run_id') == config['run_id'] and world.get('server_id') == config['server']
++                and world['result']['readonly_inspection'] is True, 'DURABLE_WORLD_IDENTITY')
++    destination = stand / 'private' / ('calendar-' + args.label)
++    require(not destination.exists() and not destination.is_symlink(), 'OUTPUT_EXISTS_RETAINED')
++    destination.mkdir(mode=0o700)
++    emitted = []
++
++    def write(name, value):
++        fd = os.open(destination / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
++        with os.fdopen(fd, 'w') as stream:
++            json.dump(value, stream, ensure_ascii=False, indent=2); stream.write('\n')
++
++    def operation(ordinal, label):
++        return str(uuid.uuid5(uuid.UUID(config['run_id']), f'calendar-r1:{args.phase}:{ordinal}:{label}'))
++
++    def request(ordinal, label, action, parameters, **extra):
++        return dict(id=label, kind='request', action=action, args=parameters,
++                    operation=operation(ordinal, label), timeout=25, **extra)
++
++    def route(ordinal, suffix, steps, rendered=False):
++        prefix = [{'id': 'arrival', 'kind': 'arrival', 'choice': 0, 'timeout': 25},
++                  {'id': 'close', 'kind': 'menu', 'menu': 'close'},
++                  request(ordinal, 'before', 'view', {})]
++        name = f'{ordinal:02}-{suffix}.json'
++        write(name, {'purpose': PURPOSE, 'run_id': config['run_id'],
++                     'route_id': f'calendar-r1-{args.phase}-{ordinal}-{suffix}', 'steps': prefix + steps})
++        emitted.append({'ordinal': ordinal, 'file': name, 'rendered_required': rendered,
++                        'expected_owner': states[ordinal]['public_id']})
++
++    def paid(ordinal, label, parameters):
++        quote = request(ordinal, label + '-quote', 'service-quote', {'action': 'storage', 'params': parameters})
++        confirm = request(ordinal, label, 'storage', dict(parameters,
++            token={'$ref': label + '-quote.response.detail.service.Token'}))
++        return [quote, confirm]
++
++    if args.phase == 'live':
++        steps = [{'id': 'pre-room-frame', 'kind': 'capture', 'timeout': 10}]
++        # Root начинает ровно в D-60. 10x10с покрывают реальную границу, grace30 и eviction;
++        # helper не умеет absolute UTC wait, поздний запуск помечается непроверенным.
++        for i in range(10):
++            steps += [{'id': f'wait-{i}', 'kind': 'wait', 'seconds': 10, 'timeout': 15},
++                      {'id': f'state-{i}', 'kind': 'snapshot'},
++                      {'id': f'frame-{i}', 'kind': 'capture', 'timeout': 10}]
++        route(5, 'room-live', steps, True)
++        write('timing.json', {'primary_deadline_unix_seconds': calendar['deadline_unix_seconds'],
++                              'room_route_launch_unix_seconds': calendar['deadline_unix_seconds'] - 60,
++                              'world_stop_not_before': calendar['deadline_unix_seconds'] + 45,
++                              'world_stop_before': calendar['outage_lot_deadline_unix_seconds'] - 10,
++                              'world_start_not_before': calendar['outage_lot_deadline_unix_seconds'] + 10,
++                              'maximum_runtime_seconds': 900, 'per_command_maximum_seconds': 30,
++                              'mandatory_warning_renderer_ordinal': 7, 'actualRepaint_supported': False})
++    elif args.phase == 'collect':
++        auction = next(d['typed_state'] for d in world['result']['documents'] if d['name'] == 'auction')
++        for ordinal, key in [(3, 'active_lot'), (1, 'unsold_lot')]:
++            lot = next(l for l in auction['Lots'] if l['Id'] == calendar[key])
++            require(lot['Status'] == 2 and lot['EscrowsReleased'] is True, 'LOT_NOT_PENDING')
++            params = {'lot': lot['Id'], 'version': lot['Version']}
++            collect = request(ordinal, 'collect', 'auction-collect', params)
++            replay = dict(collect, id='collect-replay', expect={'response.replayed': True})
++            route(ordinal, key, [
++                {'id': 'auction-close', 'kind': 'menu', 'menu': 'close'},
++                {'id': 'auction-walk', 'kind': 'move', 'x': 10, 'z': 10, 'tolerance': .6, 'timeout': 25},
++                collect, replay,
++                request(ordinal, 'collect-new-operation', 'auction-collect', params, allow_error=True, expect={'status': 'response_error'}),
++                request(ordinal, 'after', 'view', {})])
++        route(2, 'refund-wallet', [request(2, 'refund-readback', 'view', {})])
++    elif args.phase == 'rent-recovery':
++        for ordinal, room in [(4, calendar['faction_room']), (6, calendar['personal_room'])]:
++            route(ordinal, 'insufficient-rent', [request(ordinal, 'insufficient-renew', 'service-quote',
++                {'action': 'storage', 'params': {'command': 'RenewRent', 'bunker': room}}, allow_error=True, expect={'status': 'response_error'})])
++        funding = []
++        for ordinal, amount in [(4, 4000), (6, 1000)]:
++            params = {'recipient': states[ordinal]['public_id'], 'amount': amount}
++            label = f'fund-{ordinal}'
++            funding += [request(0, label + '-quote', 'bank-quote', params),
++                        request(0, label, 'bank-transfer', dict(params, token={'$ref': label + '-quote.response.detail.transfer.Token'}))]
++        route(0, 'fund-rents', funding)
++        route(4, 'renew-faction', [request(4, 'treasury-deposit', 'society',
++            {'command': 'Deposit', 'group': calendar['faction'], 'amount': 4000})] + paid(4, 'rent',
++            {'command': 'RenewRent', 'bunker': calendar['faction_room']}))
++        route(6, 'renew-personal', paid(6, 'rent', {'command': 'RenewRent', 'bunker': calendar['personal_room']}))
++    else:
++        for cupboard in calendar['cupboards']:
++            ordinal = cupboard['owner_ordinal']; point = 'faction' if ordinal == 4 else 'shared'
++            position = cupboard['position']; room = cupboard['room']
++            route(ordinal, 'expired-cupboard-withdraw', [
++                {'id': 'entrance-walk', 'kind': 'move', 'x': -10 if ordinal == 4 else -6, 'z': 6, 'tolerance': .6, 'timeout': 25},
++                request(ordinal, 'enter', 'storage', {'command': 'EnterBunker', 'bunker': room, 'point': point}),
++                {'id': 'cupboard-walk', 'kind': 'move', 'x': position['X'], 'z': position['Z'], 'tolerance': .6, 'timeout': 25},
++                request(ordinal, 'expired-deposit', 'storage', {'command': 'DepositCupboard', 'equipment': cupboard['cupboard'],
++                        'item': next(i['uid'] for i in states[ordinal]['items'] if i['template'] == 'Metal')}, allow_error=True, expect={'status': 'response_error'}),
++                request(ordinal, 'withdraw-exact-uid', 'storage', {'command': 'WithdrawCupboard', 'equipment': cupboard['cupboard'],
++                        'item': cupboard['item']}), request(ordinal, 'after', 'view', {})])
++    write('index.json', {'purpose': PURPOSE, 'run_id': config['run_id'], 'phase': args.phase,
++                        'routes': emitted, 'runtime_pass': False, 'synthetic_prehistory': True})
++    print('Private calendar routes: ' + str(destination / 'index.json'))
++
++
++if __name__ == '__main__':
++    try:
++        main()
++    except (ValueError, KeyError, OSError, StopIteration, TypeError):
++        raise SystemExit('Calendar materialize rejected; исходные evidence сохранены')
+--- /dev/null
++++ b/tools/s3/calendar-native.py
+@@ -0,0 +1,95 @@
++#!/usr/bin/env python3
++"""Один ограниченный native шаг календарного T3 через существующий stand/owner IPC; без seed/reset."""
++import argparse
++import asyncio
++import fcntl
++import hashlib
++import importlib.util
++import json
++import os
++from pathlib import Path
++import re
++import time
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++def module(name, file):
++    spec = importlib.util.spec_from_file_location(name, ROOT / 'tools/s3' / file)
++    result = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(result)
++    return result
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--run', choices=['t3-calendar-r1'], required=True)
++    parser.add_argument('--index', type=Path, required=True, help='Private calendar index.json')
++    parser.add_argument('--route', required=True, help='Точное имя JSON из index.routes')
++    parser.add_argument('--client', type=Path, required=True)
++    parser.add_argument('--client-sha256', required=True)
++    args = parser.parse_args()
++    # --help выходит до импорта helpers; никакого сервиса на import не запускается.
++    require = lambda value, code: value or fail(code)
++    require(re.fullmatch(r'[0-9a-f]{64}', args.client_sha256), 'CLIENT_SHA_SCHEMA')
++    require(args.client.is_file() and not args.client.is_symlink(), 'CLIENT_FILE')
++    with args.client.open('rb') as stream:
++        require(hashlib.file_digest(stream, 'sha256').hexdigest() == args.client_sha256, 'CLIENT_SHA_MISMATCH')
++    native = module('calendar_gameplay_native', 'gameplay-probe.py')
++    economy = module('calendar_existing_economy', 'economic-route.py')
++    # Тот же production-facing NativeClient, но issue защищён existing lease preflight.
++    class CalendarNative(economy.GuardedNative):
++        async def tick(self):
++            await super().tick()
++            status = self.directory / 'status.json'
++            if status.exists():
++                require(native.read_private(status).get('protocol') == 204, 'NATIVE_PROTOCOL_MISMATCH')
++    native.NativeClient = CalendarNative
++    values = native.isolated.load(args.run)
++    require(values.get('initial_profile') == 'calendar-offline-v1', 'INITIAL_PROFILE')
++    stand = native.isolated.run_path(args.run)
++    index = native.read_private(args.index)
++    require(index.get('purpose') == native.PURPOSE and index.get('run_id') == values['run_id'], 'INDEX_IDENTITY')
++    require(args.index.absolute().parent.parent == stand / 'private', 'INDEX_LOCATION')
++    routes = [r for r in index.get('routes', []) if r.get('file') == args.route]
++    require(len(routes) == 1 and Path(args.route).name == args.route, 'ROUTE_NOT_INDEXED')
++    route = routes[0]
++    seed = native.read_private(stand / 'evidence/population-seed.json', 1048576)
++    require(seed.get('run_id') == values['run_id'] and seed.get('server_id') == values['server'], 'SEED_IDENTITY')
++    calendar = seed['result']['calendar']
++    require(calendar.get('profile') == 'calendar-offline-v1' and calendar.get('clock_override') is False, 'SEED_PROFILE')
++    remaining = calendar['captured_real_unix_seconds'] + 900 - time.time()
++    require(65 <= remaining <= 900, 'TOTAL_CALENDAR_DEADLINE')
++    seconds = min(180, int(remaining - 35))
++    lock = os.open(stand / '.calendar-native.lock', os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
++    try:
++        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        before = economy.source_hashes()
++        before['tools/s3/calendar-native.py'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
++        native_args = argparse.Namespace(run=args.run, ordinal=route['ordinal'], client=args.client,
++            route=args.index.absolute().parent / args.route, seconds=seconds,
++            headless=not route['rendered_required'], expected_owner=route['expected_owner'])
++        result = asyncio.run(native.run(native_args))
++        after = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in before}
++        # Сводка без account IDs/credentials. Native подробности — в existing private directories.
++        evidence = stand / 'private' / ('calendar-native-' + str(time.time_ns()) + '.json')
++        native.write_private(evidence, {'purpose': native.PURPOSE, 'run_id': values['run_id'], 'route': args.route,
++            'client_sha256': args.client_sha256, 'sources_before': before, 'sources_after': after,
++            'native_exit': result, 'seconds_budget': seconds, 'full_t3_complete': False,
++            'warning_actualRepaint_verified': False})
++        require(before == after, 'SOURCE_CHANGED')
++        return result
++    finally:
++        os.close(lock)
++
++
++def fail(code):
++    raise ValueError(code)
++
++
++if __name__ == '__main__':
++    try:
++        raise SystemExit(main())
++    except Exception as error:
++        reason = str(error) if isinstance(error, ValueError) and re.fullmatch(r'[A-Z_]{3,80}', str(error)) else 'CALENDAR_NATIVE_REJECTED'
++        raise SystemExit(reason + '; evidence сохранены, reset не выполнен')
+--- a/tools/s3/isolated-world.py
++++ b/tools/s3/isolated-world.py
+@@ -123,6 +123,10 @@
+         raise RuntimeError('Неверный QA owner bootstrap')
+     if type(values.get('sustain_supplies', False)) is not bool:
+         raise RuntimeError('Неверный QA профиль запасов')
++    if values.get('initial_profile', 'baseline') not in ('baseline', 'calendar-offline-v1'):
++        raise RuntimeError('S3_QA_INITIAL_PROFILE_REJECTED')
++    if values.get('initial_profile') == 'calendar-offline-v1' and (name != 't3-calendar-r1' or values.get('sustain_supplies')):
++        raise RuntimeError('S3_QA_CALENDAR_NEW_RUN_ONLY')
+     return values
+ 
+ 
+@@ -141,6 +145,8 @@
+            'DEVGAME_WORLD_HOST': '127.0.0.1', 'DEVGAME_WORLD_PORT': '7977',
+            'DEVGAME_COMMON_URL': 'http://host.docker.internal:5280' if container else 'http://127.0.0.1:5280',
+            'ASPNETCORE_URLS': 'http://127.0.0.1:5280', 'DOTNET_ENVIRONMENT': 'Development',
++           'DEVGAME_S3_QA_INITIAL_PROFILE': values.get('initial_profile', 'baseline'),
++           'DEVGAME_S3_QA_RUN_NAME': values['run'],
+            'DEVGAME_S3_QA_PURPOSE': PURPOSE, 'DEVGAME_S3_QA_RUN_ID': values['run_id'],
+            'DEVGAME_S3_QA_SERVER_ID': values['server'],
+            'DEVGAME_S3_QA_FOREIGN_SERVER_ID': values['foreign_server']}
+@@ -164,12 +170,18 @@
+                   state='prepared-namespace', runtime_verified=False,
+                   synthetic_initial_state=True, gameplay_progress_claimed=False,
+                   sustain_supplies=values.get('sustain_supplies', False),
++                  initial_profile=values.get('initial_profile', 'baseline'),
++                  synthetic_calendar_prehistory=values.get('initial_profile') == 'calendar-offline-v1',
+                   owner_account_id=values.get('owner_account'),
+                   runtime_image_lock_sha256=hashlib.sha256((ROOT / 'tools/s1/runtime-image.arm64.lock.json').read_bytes()).hexdigest())
+     return public
+ 
+ 
+-def create(name):
++def create(name, initial_profile='baseline'):
++    if initial_profile not in ('baseline', 'calendar-offline-v1'):
++        raise RuntimeError('S3_QA_INITIAL_PROFILE_REJECTED')
++    if initial_profile == 'calendar-offline-v1' and name != 't3-calendar-r1':
++        raise RuntimeError('S3_QA_CALENDAR_NEW_RUN_ONLY')
+     private_directory(BASE, True)
+     directory = run_path(name)
+     if directory.exists() or directory.is_symlink():
+@@ -180,6 +192,7 @@
+         private_directory(directory / subdir, True)
+     run_id = uuid.uuid4().hex
+     values = {'purpose': PURPOSE, 'root': str(ROOT), 'run': name, 'run_id': run_id,
++              'initial_profile': initial_profile,
+               'server': str(uuid.uuid4()), 'foreign_server': str(uuid.uuid4()),
+               'port': 55432, 'common_port': 5280, 'world_port': 7977,
+               'common_database': 's3qa_' + run_id + '_common',
+@@ -272,13 +285,21 @@
+     return x, 1.12 if sustain_supplies else .09, z, placement
+ 
+ 
+-def population(values, sustain_supplies=False, prepare_population=False):
++def population(values, sustain_supplies=False, prepare_population=False, initial_profile='baseline'):
+     if sustain_supplies and not prepare_population:
+         raise RuntimeError('S3_QA_SUSTAIN_REQUIRES_PREPARE_POPULATION')
++    calendar = initial_profile == 'calendar-offline-v1'
++    if initial_profile not in ('baseline', 'calendar-offline-v1') or values.get('initial_profile', 'baseline') != initial_profile:
++        raise RuntimeError('S3_QA_INITIAL_PROFILE_MISMATCH')
++    if calendar and (values['run'] != 't3-calendar-r1' or not prepare_population or sustain_supplies
++                     or values.get('owner_account') or values.get('sustain_supplies')):
++        raise RuntimeError('S3_QA_CALENDAR_FIRST_PREPARE_ONLY')
+     directory = run_path(values['run'])
+     private = directory / 'private'
+     path = private / 'population.json'
+     if path.exists():
++        if calendar:
++            raise RuntimeError('S3_QA_CALENDAR_FIRST_PREPARE_ONLY')
+         if sustain_supplies:
+             raise RuntimeError('S3_QA_SUSTAIN_REQUIRES_NEW_STAND; существующие данные сохранены')
+         saved = read_json(path, private=True)
+@@ -297,7 +318,7 @@
+     # 50x CREATE, без LOGIN/issue. Частичный сбой сохраняется для адресной диагностики.
+     plan = {'purpose': PURPOSE, 'run_id': values['run_id'], 'server_id': values['server'],
+             'synthetic_initial_state': True, 'gameplay_progress_claimed': False,
+-            'sustain_supplies': sustain_supplies,
++            'sustain_supplies': sustain_supplies, 'initial_profile': initial_profile, 'run': values['run'],
+             'seeded': False, 'accounts': []}
+     private_write(path, json.dumps(plan, indent=2) + '\n')
+     for index in range(50):
+@@ -316,6 +337,8 @@
+     arguments = ['seed-population', '--population', str(path)]
+     if sustain_supplies:
+         arguments.append('--sustain-supplies')
++    if calendar:
++        arguments += ['--initial-profile', initial_profile]
+     report = invoke_fixture(values, arguments)
+     private_write(directory / 'evidence/population-seed.json', json.dumps(report, indent=2, ensure_ascii=False) + '\n')
+     plan['seeded'] = True
+@@ -331,18 +354,21 @@
+     for action in ('create', 'exec', 'population', 'inspect', 'inspect-world', 'profile'):
+         command = commands.add_parser(action)
+         command.add_argument('--run', required=True)
+-        if action == 'exec':
++        if action == 'create':
++            command.add_argument('--initial-profile', choices=('baseline', 'calendar-offline-v1'), default='baseline')
++        elif action == 'exec':
+             command.add_argument('command', nargs=argparse.REMAINDER)
+         elif action == 'population':
+             command.add_argument('--prepare-population', action='store_true')
+             command.add_argument('--sustain-supplies', action='store_true')
++            command.add_argument('--initial-profile', choices=('baseline', 'calendar-offline-v1'), default='baseline')
+         elif action in ('inspect', 'inspect-world'):
+             if action == 'inspect':
+                 command.add_argument('--account-id', required=True)
+             command.add_argument('--label', required=True)
+     args = parser.parse_args()
+     if args.action == 'create':
+-        create(args.run)
++        create(args.run, args.initial_profile)
+         return
+     values = load(args.run)
+     if args.action == 'profile':
+@@ -358,7 +384,7 @@
+             fcntl.flock(lock, fcntl.LOCK_UN)
+             os.execvpe(command[0], command, child_environment(values))
+         elif args.action == 'population':
+-            population(values, args.sustain_supplies, args.prepare_population)
++            population(values, args.sustain_supplies, args.prepare_population, args.initial_profile)
+         else:
+             if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,47}', args.label):
+                 raise RuntimeError('Неверная evidence label')
+--- a/tools/s3/run-isolated.py
++++ b/tools/s3/run-isolated.py
+@@ -253,9 +253,18 @@
+     parser.add_argument('--run', required=True)
+     parser.add_argument('--prepare-population', action='store_true')
+     parser.add_argument('--sustain-supplies', action='store_true')
++    parser.add_argument('--initial-profile', choices=('baseline', 'calendar-offline-v1'), default='baseline')
+     parser.add_argument('--common-only', action='store_true')
+     parser.add_argument('--phases', type=Path)
+     args = parser.parse_args()
++    if args.initial_profile == 'calendar-offline-v1':
++        prepared = isolated.load(args.run)
++        if (not args.prepare_population or args.sustain_supplies or args.run != 't3-calendar-r1'
++                or prepared.get('initial_profile') != args.initial_profile or prepared.get('owner_account')
++                or (isolated.run_path(args.run) / 'private/population.json').exists()):
++            parser.error('calendar-offline-v1: только first --prepare-population нового t3-calendar-r1')
++    if args.prepare_population and isolated.load(args.run).get('initial_profile', 'baseline') != args.initial_profile:
++        parser.error('initial-profile не совпадает с новым namespace')
+     if args.sustain_supplies and not args.prepare_population:
+         parser.error('--sustain-supplies требует --prepare-population и новый стенд')
+     if args.sustain_supplies:
+@@ -272,6 +281,8 @@
+             command = [sys.executable, str(ROOT / 'tools/s3/isolated-world.py'), 'population', '--run', args.run]
+             if args.sustain_supplies:
+                 command += ['--prepare-population', '--sustain-supplies']
++            if args.initial_profile == 'calendar-offline-v1':
++                command += ['--prepare-population', '--initial-profile', args.initial_profile]
+             subprocess.run(command, check=True)
+             route.values = isolated.load(args.run)
+         if not args.common_only:

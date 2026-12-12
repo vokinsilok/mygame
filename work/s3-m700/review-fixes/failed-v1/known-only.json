@@ -1,0 +1,22 @@
+{
+  "status": "overwritten-unavailable-not-applied",
+  "provenance": "Известные SHA из предыдущего handoff в чате; исходные v1 файлы были перезаписаны при staging v2. Побайтных копий/восстановления не заявляется.",
+  "patchSha256": "ec9817ae57a5a1014ac837581de01f5b57c0f08f99c878b23f6a9ec4e70f4ccc",
+  "files": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": {
+      "before": "37cb80940f84d9ae65df9ec5a9b0680f737fdc62debed7ab4d086fc22a144043",
+      "after": "a3cc2851c8836624abe678536736045f7e3ae1b6e691d33aaf9fe19e809e60ec"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs": {
+      "before": "6c429a0b553ed9133147dc52ae8736d038d8c5d5b9d4688655f367b8d93696f0",
+      "after": "d9b749556fffa5255857822d50bb05199541a6163d8639a2f1cef94b5e4671d3"
+    }
+  },
+  "review": [
+    "P1: same pending retry across lookup await can recreate a cancelled timer",
+    "P1: session can expire during event preparation before first commit dispatch",
+    "Use exact own poststate and full returned receipt versions; remove postconfirmation reload retry"
+  ],
+  "activeSourceChanged": false,
+  "qaExecuted": false
+}

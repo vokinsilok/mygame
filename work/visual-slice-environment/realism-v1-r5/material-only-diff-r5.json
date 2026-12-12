@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "changed_inherited_producer_material_files": [
+    "materials-r2.json",
+    "materials.json",
+    "source/STANDARD_BINDING.md",
+    "source/create_realism.py",
+    "source/finalize_realism_r2.py",
+    "textures/Dusty_WindowGlass_MetallicSmoothness.png"
+  ],
+  "registry_field_diffs": {
+    "materials.json": [
+      {
+        "material": "Dusty_WindowGlass",
+        "field": "roughness_fallback",
+        "before": 0.75,
+        "after": 0.12
+      },
+      {
+        "material": "Dusty_WindowGlass",
+        "field": "standard_alpha",
+        "before": "<absent>",
+        "after": 0.0
+      }
+    ],
+    "materials-r2.json": [
+      {
+        "material": "Dusty_WindowGlass",
+        "field": "roughness_fallback",
+        "before": 0.75,
+        "after": 0.12
+      },
+      {
+        "material": "Dusty_WindowGlass",
+        "field": "standard_alpha",
+        "before": "<absent>",
+        "after": 0.0
+      },
+      {
+        "material": "Dusty_WindowGlass",
+        "field": "standard_base_alpha",
+        "before": 0.24,
+        "after": "<absent>"
+      }
+    ]
+  },
+  "active_export_material_diff": [
+    {
+      "file": "export/r5/Facade_Window_3m.mtl",
+      "field": "Dusty_WindowGlass/d",
+      "before": 0.24,
+      "after": 0.0
+    }
+  ],
+  "mesh_uv_normal_bytes_identical": true,
+  "active_obj_exports_identical": [
+    "Bucket_32cm.obj",
+    "Context_Ground.obj",
+    "Facade_Window_3m.obj"
+  ],
+  "other_two_active_mtl_identical": true,
+  "source_blend_bytes_identical": true,
+  "other_48_texture_png_identical": true,
+  "glass_packed": {
+    "pixels": 256,
+    "RGB_unchanged": [
+      0,
+      0,
+      0
+    ],
+    "old_A_byte": 64,
+    "new_A_byte": 224,
+    "target_smoothness": 0.88,
+    "quantized_smoothness": 0.8784313725490196
+  },
+  "standard_alpha_is_separate_from_packed_A": true,
+  "frozen_baselines": {
+    "realism-v1": {
+      "files": 146,
+      "changed": [],
+      "manifest_sha256": "6b67f5d53218b5bbfb16cecf7bf63a4b4174c5c0a79c655d7ee49167ac6b796e"
+    },
+    "realism-v1-r4": {
+      "files": 163,
+      "changed": [],
+      "manifest_sha256": "0014776b673c097c67176ab2a74429aeebe9cac27f0f7b9664648e5bcca939fe"
+    }
+  },
+  "tangent_geometry_uv_unchanged": true,
+  "source_diffs": {
+    "source/create_realism.py": [
+      "--- r4/source/create_realism.py",
+      "+++ r5/source/create_realism.py",
+      "@@ -53,9 +53,11 @@",
+      "             else:l.new(tex.outputs['Color'],p.inputs[slot])",
+      "         tex=n.new('ShaderNodeTexImage');tex.image=image(maps['Normal'],True);nm=n.new('ShaderNodeNormalMap');nm.inputs['Strength'].default_value=normal_strength;l.new(tex.outputs['Color'],nm.inputs['Color']);l.new(nm.outputs[0],p.inputs['Normal'])",
+      "     if glass:",
+      "-        p.inputs['Transmission Weight'].default_value=1;p.inputs['IOR'].default_value=1.52;p.inputs['Roughness'].default_value=.12",
+      "+        rough=.12  # Эффективная roughness стекла должна попасть также в registry/packed map.",
+      "+        p.inputs['Transmission Weight'].default_value=1;p.inputs['IOR'].default_value=1.52;p.inputs['Roughness'].default_value=rough",
+      "     MATS[name]=mat",
+      "     REG[name]={'shader':'Standard','asset_source':asset,'base_color_tint':list(tint),'metallic':metal,'roughness_fallback':rough,'normal_strength':normal_strength,'tile_m':tile,'maps':{k:str(v.relative_to(ROOT)) for k,v in maps.items()},'alpha_mode':'Transparent' if glass else 'Opaque','glass_preview_physics':'Cycles transmission/IOR; Standard transparent approximation requires Unity verification' if glass else None}",
+      "+    if glass:REG[name]['standard_alpha']=0.0",
+      "     return mat",
+      " ",
+      " "
+    ],
+    "source/finalize_realism_r2.py": [
+      "--- r4/source/finalize_realism_r2.py",
+      "+++ r5/source/finalize_realism_r2.py",
+      "@@ -75,7 +75,7 @@",
+      "         h=w=16;smooth=np.full((h,w),1-reg.get('roughness_fallback',.75),dtype=np.float32)",
+      "     packed=np.zeros((h,w,4),dtype=np.float32);packed[:,:,0]=reg.get('metallic',0);packed[:,:,3]=smooth",
+      "     _,path=write_image(name+'_MetallicSmoothness',packed,True);reg.setdefault('maps',{})['MetallicSmoothness']=str(path.relative_to(ROOT));reg['metallic_channel']='R';reg['smoothness_channel']='A';reg['srgb']={'BaseColor':True,'Normal':False,'AO':False,'MetallicSmoothness':False}",
+      "-    if reg.get('alpha_mode')=='Transparent':reg['standard_rendering_mode']=3;reg['standard_base_alpha']=.24",
+      "+    if reg.get('alpha_mode')=='Transparent':reg['standard_rendering_mode']=3;reg['standard_alpha']=0.0",
+      " (ROOT/'materials-r2.json').write_text(json.dumps(REG,indent=2,ensure_ascii=False)+'\\n')",
+      " ",
+      " # Не меняем свет/экспозицию/камеры: r1 и r2 можно сравнить напрямую.",
+      "@@ -98,7 +98,7 @@",
+      "     # Wavefront не кодирует полный PBR: записываем точные maps также в MTL.",
+      "     lines=['# DevGame REALISM-ENV-001-r2; CC0 source attribution in PASSPORT/vendor']",
+      "     for material in stats[-1]['materials']:",
+      "-        r=REG[material];lines += ['newmtl '+material,'Kd '+' '.join(str(v) for v in r.get('base_color_tint',[1,1,1,1])[:3]),'d '+str(r.get('standard_base_alpha',1)),'illum 2']",
+      "+        r=REG[material];lines += ['newmtl '+material,'Kd '+' '.join(str(v) for v in r.get('base_color_tint',[1,1,1,1])[:3]),'d '+str(r.get('standard_alpha',1)),'illum 2']",
+      "         for ch,prefix in [('BaseColor','map_Kd'),('Normal','map_Bump'),('Roughness','map_Pr'),('MetallicSmoothness','# Standard_MetallicSmoothness_RA'),('AO','# Standard_Occlusion')]:",
+      "             if ch in r.get('maps',{}):lines.append(prefix+' ../../'+r['maps'][ch])",
+      "         lines.append('')"
+    ]
+  },
+  "scope_explanation": "Помимо перечисленных материальных изменений, в r5 добавлены именованные копии активных export/source/geometry, доказательства и новый handoff/паспорт/manifest; исторические копии внутри пакета остаются прежними."
+}

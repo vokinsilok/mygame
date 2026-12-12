@@ -1,0 +1,21 @@
+{
+  "state": "SOURCE_APPLIED_NOT_COMPILED",
+  "source_review": "same T3 SOURCE-READY reservation + explicit S3B routing requirement",
+  "reservation_manifest_sha256": "87723f6dd967ea108d91bb6707a5dbe5d9b3e36cd88758202a1765ac3ccc26a8",
+  "changes": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "before_sha256": "27dbc002d288372e32f7987c442163b633a9ff70c46499975a65a63bb5239cbf",
+      "after_sha256": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3Builder.cs",
+      "before_sha256": "2f109d5a01231fbaf84e32191484fe8f1126e3e7eb9ef59904316ec39ab78dab",
+      "after_sha256": "a6792dd3ad94f6614365292bd5cd260fb6722196a08a2b2505ad76d3b6d9a617",
+      "delta": "one explicit PresentationScenePath literal; no fallback/other builder change"
+    }
+  ],
+  "scene_sha256": "89a6749dc8d70dd8d4f1451d3a945c41731fe02be6886266fbc838e8dcf86da6",
+  "client_server_same_scene": true,
+  "source_current_no_longer_old201": true
+}

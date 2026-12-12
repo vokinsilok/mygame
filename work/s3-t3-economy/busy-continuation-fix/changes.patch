@@ -1,0 +1,122 @@
+--- before/tools/s3/economic-route.py
++++ after/tools/s3/economic-route.py
+@@ -39,6 +39,7 @@
+ SURFACE_AUCTION_GUIDE = ((11.5, 9), (9.5, 7), (9.5, 5.75), (8, 4.25), (8, 4))
+ OUTPUT = ROOT / 'work/s3-t3-economy'
+ PHASES = ('npc', 'bank', 'quests', 'group', 'group-quests', 'storage', 'r1', 'r2', 'r4')
++TRANSIENT_BUSY = {'Участник занят другим действием. Повторите позже', 'Мир занят. Повторите действие'}
+ DEPENDENCIES = (
+     'tools/s3/gameplay-probe.py', 'tools/s3/isolated-world.py',
+     'apps/common-server/Program.cs', 'tests/s3/ScenarioFixture/Program.cs',
+@@ -277,12 +278,20 @@
+ 
+     async def request(self, action, parameters, label, *, expect_error=None, operation=None):
+         operation = operation or self.route.operation(self.ordinal, label)
+-        sample = await self.command({'kind': 'request', 'action': action, 'args': parameters,
+-                                     'operation': operation}, label)
+-        reply = sample.get('response')
+-        require(isinstance(reply, dict) and reply.get('server') == self.route.values['server']
+-                and reply.get('operation') == operation, 'REQUEST_RESPONSE_BINDING_MISSING')
+-        error = reply.get('error')
++        for attempt in range(6):
++            sample = await self.command({'kind': 'request', 'action': action, 'args': parameters,
++                                         'operation': operation}, label if attempt == 0 else label + '-busy-retry-' + str(attempt))
++            reply = sample.get('response')
++            require(isinstance(reply, dict) and reply.get('server') == self.route.values['server']
++                    and reply.get('operation') == operation, 'REQUEST_RESPONSE_BINDING_MISSING')
++            error = reply.get('error')
++            expected = expect_error is not None and isinstance(error, str) and any(fragment in error.casefold() for fragment in expect_error)
++            if error not in TRANSIENT_BUSY or expected or attempt == 5:
++                break
++            require(sample.get('status') == 'response_error', 'BUSY_RESPONSE_STATUS_MISMATCH')
++            self.route.check(True, 'EXACT_TRANSIENT_BUSY_SAME_OPERATION_RETRY')
++            await asyncio.sleep(.25 * (attempt + 1))
++            self.route.live()
+         if expect_error is not None:
+             require(sample.get('status') == 'response_error' and isinstance(error, str) and error,
+                     'EXPECTED_SERVER_REJECTION_NOT_OBSERVED')
+@@ -362,6 +371,7 @@
+         self.phase = self.step = 'setup'
+         self.heartbeat_error = None
+         self.group = self.group_room = self.cupboard = self.bunker_trader = None
++        self.resume_npc = None
+ 
+     def remaining(self):
+         return max(0, self.work_deadline - time.monotonic())
+@@ -871,7 +881,16 @@
+ 
+     async def execute(self):
+         await self.fresh()
++        if self.resume_npc is not None:
++            previous = {row['ordinal']: row for row in self.resume_npc['summary']['actors']}
++            for ordinal, actor in self.actors.items():
++                self.check(actor.initial == previous[ordinal]['final'], 'LINKED_NPC_FINAL_MATCHES_CURRENT_NATIVE_INITIAL')
++            self.phases.append(dict(self.resume_npc['summary']['phases'][0],
++                executed_this_process=False, linked_native_summary=self.resume_npc['path'],
++                linked_native_summary_sha256=self.resume_npc['sha256']))
+         for phase in PHASES:
++            if phase == 'npc' and self.resume_npc is not None:
++                continue
+             self.live(); self.phase = phase
+             started = time.monotonic()
+             await getattr(self, 'phase_' + phase.replace('-', '_'))()
+@@ -906,6 +925,41 @@
+     before_sources = source_hashes()
+     native.write_private(evidence / 'sources-before.json', before_sources)
+     route = Route(args, values, evidence, started)
++    if getattr(args, 'resume_after_npc_evidence', None) is not None:
++        prior_path = args.resume_after_npc_evidence.absolute()
++        require(prior_path.name == 'summary.json' and prior_path.parent.parent == OUTPUT
++                and prior_path.parent.name.startswith(args.run + '-' + args.route_id + '-'), 'NPC_RESUME_ARTIFACT_SCOPE')
++        prior = native.read_private(prior_path)
++        require(args.run == 't3-r1' and prior.get('purpose') == PURPOSE and prior.get('run_id') == values['run_id']
++                and prior.get('server_id') == values['server'] and prior.get('route_id') == args.route_id
++                and prior.get('client_sha256') == args.client_sha256 and args.stop_after != 'npc', 'NPC_RESUME_IDENTITY')
++        require(prior.get('failure') == 'OWNER_REQUEST_REJECTED' and prior.get('failure_phase') == 'bank'
++                and prior.get('failure_step') == '1:bank-quote' and prior.get('source_snapshot_unchanged') is True
++                and not prior.get('cleanup_errors') and len(prior.get('phases', [])) == 1
++                and prior['phases'][0].get('id') == 'npc' and prior['phases'][0].get('status') == 'passed'
++                and prior.get('checks', {}).get('NPC_ROUNDTRIP_NO_PROFIT') == 1, 'NPC_RESUME_PREFIX_NOT_CONFIRMED')
++        require(len(prior.get('actors', [])) == 4 and {a['ordinal'] for a in prior['actors']} == {0, 1, 2, 3}
++                and all(a.get('leases_cleaned') is True and a.get('native_sessions') == 1 for a in prior['actors']), 'NPC_RESUME_CLEANUP')
++        old_sources = native.read_private(prior_path.parent / 'sources-before.json')
++        require(old_sources == native.read_private(prior_path.parent / 'sources-after.json')
++                and old_sources.get('tools/s3/economic-route.py') == '6aabbb08673ef93f762d6ee7d3841890132d85ded7eb94f96ea96ce1a50c1d4f'
++                and all(old_sources.get(name) == before_sources[name] for name in DEPENDENCIES), 'NPC_RESUME_SOURCE_DRIFT')
++        operations = prior.get('operations', [])
++        require(operations and operations[-1].get('label') == 'bank-quote'
++                and operations[-1].get('status') == 'response_error'
++                and not any(row.get('label', '').startswith('bank-transfer') for row in operations), 'NPC_RESUME_BANK_ALREADY_STARTED')
++        steps = native.read_private(prior_path.parent / 'private-steps.json')
++        failed = [row for row in steps if row.get('ordinal') == 1 and row.get('label') == 'bank-quote']
++        require(len(failed) == 1, 'NPC_RESUME_FAILED_STEP')
++        step_path = Path(failed[0]['evidence'])
++        require(step_path.parent.parent == native.isolated.run_path(args.run) / 'private'
++                and step_path.parent.name.startswith('native-') and re.fullmatch(r'step-[0-9]{4}\.json', step_path.name), 'NPC_RESUME_NATIVE_PATH')
++        failed_sample = native.read_private(step_path)
++        reply = failed_sample.get('response', {})
++        require(failed_sample.get('status') == 'response_error' and reply.get('error') in TRANSIENT_BUSY
++                and reply.get('server') == values['server'] and reply.get('operation') == operations[-1]['operation'], 'NPC_RESUME_NOT_EXACT_BUSY')
++        route.resume_npc = {'path': str(prior_path), 'sha256': digest(prior_path), 'summary': prior}
++        native.write_private(evidence / 'linked-prior-native.json', route.resume_npc)
+     for ordinal in (0, 1, 2, 3):
+         row = find(population.get('accounts', []), lambda value: value.get('ordinal') == ordinal, 'QA_ORDINAL_NOT_PREPARED')
+         require((ordinal != 0 or row.get('world_owner') is True) and (ordinal == 0 or row.get('world_owner') is False),
+@@ -976,6 +1030,9 @@
+         'supported_prefix_complete': failure is None, 'full_t3_complete': False, 'gaps': GAPS,
+         'synthetic_initial_state': True, 'intro_chain_is_fixture_not_earned': True,
+         'cleanup_errors': cleanup, 'source_snapshot_unchanged': before_sources == after_sources}
++    if route.resume_npc is not None:
++        require(digest(Path(route.resume_npc['path'])) == route.resume_npc['sha256'], 'NPC_RESUME_PRIOR_CHANGED')
++        result['continuation'] = {k: route.resume_npc[k] for k in ('path', 'sha256')}
+     native.write_private(evidence / 'summary.json', result)
+     native.write_private(evidence / 'private-transports.json', {str(k): actor.transports for k, actor in route.actors.items()})
+     print('S3 economy: ' + ('supported prefix complete' if failure is None else 'not verified: ' + failure)
+@@ -994,6 +1051,7 @@
+     parser.add_argument('--seconds', type=int, default=1200, help='Общий бюджет включая резерв cleanup, максимум1200с')
+     parser.add_argument('--stop-after', choices=PHASES, default='r4', help='Выполнить только связный префикс маршрута')
+     parser.add_argument('--require-r4', action='store_true', help='Не допускать префикс, обрывающийся до R4')
++    parser.add_argument('--resume-after-npc-evidence', type=Path, help='Только подтверждённый NPC prefix и первый bank-quote exact Busy; ни одна выполненная торговая операция не повторяется')
+     args = parser.parse_args()
+     if not 90 <= args.seconds <= 1200 or not re.fullmatch(r'[a-zA-Z0-9_-]{1,48}', args.route_id):
+         parser.error('--seconds:90..1200; --route-id:1..48 ASCII letters/digits/_/-')

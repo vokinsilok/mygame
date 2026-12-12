@@ -1,0 +1,47 @@
+{
+  "old": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/item-replay61-staged/run-one-committed-replay.py",
+    "sha256": "27d680a39677d8c0b54838d83fcf64efb75f5896a93bdbdabcdad1a29af9c657"
+  },
+  "new": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/item-replay62-staged/run-one-committed-replay.py",
+    "sha256": "5c049feb395d6808215040d40dad1d9e313c2ad003f94665236f1e7a9347425b"
+  },
+  "binding_replacements": [
+    [
+      "coherent61",
+      "coherent62"
+    ],
+    [
+      "candidate-61-item-replay",
+      "candidate-62-ui-boot-status"
+    ],
+    [
+      "source587_exact",
+      "source589_exact"
+    ],
+    [
+      "len(pins)==587",
+      "len(pins)==589"
+    ],
+    [
+      "f['builds']['Mac61']",
+      "f['builds']['Mac62']"
+    ],
+    [
+      "item-replay61-",
+      "item-replay62-"
+    ]
+  ],
+  "diagnostic_insertion": [
+    " finally:\n  try:\n   await asyncio.wait_for(actor.client.stop(),45)",
+    " finally:\n  if failure is not None and (actor.directory/'status.json').is_file():\n   try:\n    descriptor=os.open(actor.directory/'status.json',os.O_RDONLY|os.O_NOFOLLOW)\n    with os.fdopen(descriptor,'rb') as stream:raw=stream.read(d.native.LIMIT+1)\n    if len(raw)>d.native.LIMIT:raise ValueError('STATUS_DIAGNOSTIC_LIMIT')\n    json.loads(raw)\n    descriptor=os.open(case/'failed-last-status.json',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n    with os.fdopen(descriptor,'wb') as stream:stream.write(raw)\n    copies.append({'original':str(actor.directory/'status.json'),'copy':ref(case/'failed-last-status.json')})\n   except (OSError,ValueError):pass\n  try:\n   await asyncio.wait_for(actor.client.stop(),45)"
+  ],
+  "sdk_error_reporting": [
+    "'native_cleanup':actor.client.metrics,'actor':actor.summary()",
+    "'native_cleanup':actor.client.metrics,'native_ipc_error':actor.client.error,'actor':actor.summary()"
+  ],
+  "new_once_preserves61_failure": true,
+  "same_actual_V16_explicit_operation_only_no_retry_deadline_or_gameplay_change": true,
+  "failed_status_single_read_raw_bytes_retained_no_parse_reserialize": true
+}

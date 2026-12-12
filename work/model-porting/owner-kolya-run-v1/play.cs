@@ -1,0 +1,1 @@
+UnityEditor.EditorApplication.isPlaying=true;return true;

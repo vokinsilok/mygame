@@ -1,0 +1,237 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v102_belt_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "timeout": 25,
+      "choice": 0
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "money": 10712,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    },
+    {
+      "id": "toTrader0",
+      "kind": "move",
+      "timeout": 25,
+      "x": 85,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toTrader1",
+      "kind": "move",
+      "timeout": 25,
+      "x": 60,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toTrader2",
+      "kind": "move",
+      "timeout": 25,
+      "x": 35,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toTrader3",
+      "kind": "move",
+      "timeout": 25,
+      "x": 9,
+      "z": -16,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toTrader4",
+      "kind": "move",
+      "timeout": 25,
+      "x": 9,
+      "z": -8,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toTrader5",
+      "kind": "move",
+      "timeout": 25,
+      "x": -1,
+      "z": 8,
+      "tolerance": 0.3
+    },
+    {
+      "id": "quoteBelt",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-quote",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "ArtifactBelt",
+        "quantity": 1
+      },
+      "retry_busy": true
+    },
+    {
+      "id": "buyBelt",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-buy",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "ArtifactBelt",
+        "quantity": 1,
+        "token": {
+          "$ref": "quoteBelt.response.detail.trade.Token"
+        }
+      },
+      "operation": "02eccfcc-44bb-535d-8252-369a608f0ef4",
+      "retry_busy": true
+    },
+    {
+      "id": "inventoryBelt",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "inventory"
+    },
+    {
+      "id": "selectBelt",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "item:fb23b3e8-b89d-931e-349e-366d4929c747",
+      "label": "Пояс артефактов",
+      "expect_ack": false
+    },
+    {
+      "id": "equipBelt",
+      "kind": "request",
+      "timeout": 25,
+      "action": "zone-equip",
+      "args": {
+        "item": "fb23b3e8-b89d-931e-349e-366d4929c747",
+        "enabled": true,
+        "protection": false
+      },
+      "operation": "0b6e51dc-bccb-52ce-b681-768f1ac9f246",
+      "retry_busy": true
+    },
+    {
+      "id": "beltEquipped",
+      "kind": "snapshot",
+      "timeout": 25
+    },
+    {
+      "id": "beltEquippedView",
+      "kind": "capture",
+      "timeout": 25
+    },
+    {
+      "id": "unequipBelt",
+      "kind": "request",
+      "timeout": 25,
+      "action": "zone-equip",
+      "args": {
+        "item": "fb23b3e8-b89d-931e-349e-366d4929c747",
+        "enabled": false,
+        "protection": false
+      },
+      "operation": "605322c2-4679-521a-b5af-3a0ff8a02633",
+      "retry_busy": true
+    },
+    {
+      "id": "beltUnequipped",
+      "kind": "snapshot",
+      "timeout": 25
+    },
+    {
+      "id": "closeInventory",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "toObserver0",
+      "kind": "move",
+      "timeout": 25,
+      "x": 9,
+      "z": -8,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toObserver1",
+      "kind": "move",
+      "timeout": 25,
+      "x": 9,
+      "z": -16,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toObserver2",
+      "kind": "move",
+      "timeout": 25,
+      "x": 35,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toObserver3",
+      "kind": "move",
+      "timeout": 25,
+      "x": 60,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toObserver4",
+      "kind": "move",
+      "timeout": 25,
+      "x": 85,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toObserver5",
+      "kind": "move",
+      "timeout": 25,
+      "x": 104.5,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toObserver6",
+      "kind": "move",
+      "timeout": 25,
+      "x": 103.8,
+      "z": -25,
+      "tolerance": 0.06
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    },
+    {
+      "id": "finalView",
+      "kind": "capture",
+      "timeout": 25
+    }
+  ]
+}

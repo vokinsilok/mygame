@@ -1,0 +1,59 @@
+--- continue-first-seed.py
++++ continue-first-seed-v2.py
+@@ -35,13 +35,25 @@
+     raw=json.dumps(value,ensure_ascii=False,allow_nan=False,indent=2).encode();need(len(raw)<=8388608,'PRIVATE_OUTPUT8M');fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+     with os.fdopen(fd,'wb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ 
++def private_output(out,mode):
++    need(out.is_absolute() and out.parent==HERE/'private' and re.fullmatch(mode+'-[0-9a-f]{32}',out.name),'FIXED_PRIVATE_OUTPUT_SCOPE')
++    need(all(q.is_dir() and not q.is_symlink() for q in (HERE,*HERE.parents)) and HERE.stat().st_uid==os.getuid(),'REAL_OWNED_OUTPUT_SCOPE_NO_SYMLINK_ANCESTORS')
++    parent=out.parent
++    if parent.exists() or parent.is_symlink():
++        info=parent.lstat();need(stat.S_ISDIR(info.st_mode) and not parent.is_symlink() and info.st_uid==os.getuid() and stat.S_IMODE(info.st_mode)==0o700,'EXISTING_PRIVATE_PARENT_MUST_BE_REAL_OWNED700')
++    else:parent.mkdir(mode=0o700)
++    info=parent.lstat();need(stat.S_ISDIR(info.st_mode) and info.st_uid==os.getuid() and stat.S_IMODE(info.st_mode)==0o700 and not any(q.is_symlink() for q in (parent,*parent.parents)),'PRIVATE_PARENT_REAL_OWNED700_NO_SYMLINK')
++    need(not out.exists() and not out.is_symlink(),'NEW_CASE_DIRECTORY_MUST_BE_ABSENT');out.mkdir(mode=0o700)
++    info=out.lstat();need(stat.S_ISDIR(info.st_mode) and not out.is_symlink() and info.st_uid==os.getuid() and stat.S_IMODE(info.st_mode)==0o700,'NEW_CASE_DIRECTORY_REAL_OWNED700');return out
++
+ def main():
+     global OUT
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('mode',choices=('readonly-preflight','first-seed-existing'));p.add_argument('--execute-owned-qa',action='store_true')
+     for name in ('binding','binding-sha256','manifest-sha256','output'):p.add_argument('--'+name,required=True)
+-    a=p.parse_args();need(a.execute_owned_qa,'EXPLICIT_ROOT_OWNED_QA_FLAG');m=read({'path':str(HERE/'manifest-adapter.json'),'sha256':a.manifest_sha256});need(sha(Path(__file__))==m['adapter_sha256'],'REVIEWED_ADAPTER_SOURCE')
++    a=p.parse_args();need(a.execute_owned_qa,'EXPLICIT_ROOT_OWNED_QA_FLAG');m=read({'path':str(HERE/'manifest-adapter-v2.json'),'sha256':a.manifest_sha256});need(sha(Path(__file__))==m['adapter_sha256'],'REVIEWED_ADAPTER_SOURCE')
+     b=read({'path':a.binding,'sha256':a.binding_sha256});need(b.get('execution_ready') is True and b.get('cache_compile_reviewed') is True and b.get('root_no_services_or_native_reviewed') is True and b['mode']==a.mode,'ROOT_REVIEWED_BINDING_PENDING')
+-    signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('CONTINUATION180')));signal.alarm(180)
++    whole=60 if a.mode=='readonly-preflight' else 180;timeout_code='READONLY_PREFLIGHT60_TIMEOUT' if a.mode=='readonly-preflight' else 'FIRST_SEED180_TIMEOUT'
++    signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError(timeout_code)));signal.alarm(whole)
+     def preserved():
+         need(all(sha(Path(n))==h for n,h in m['immutable_sha256'].items()),'ACTIVE_AND_SOURCE_INPUTS_UNCHANGED')
+         sources=read(m['source459']);need(len(sources)==459 and all(sha(ROOT/n)==h for n,h in sources.items()),'WHOLE_GAME459_UNCHANGED')
+@@ -49,7 +61,9 @@
+         build=read(m['game_build']);need(build['source_flat_pins_sha256']==m['source459']['sha256'],'GAME33_SOURCE_BINDING')
+         for key,count in (('Mac33',311),('LinuxARM64r18',956)):
+             bld=build['builds'][key];tree=Path(bld['path']);need(bld['full_file_count']==len(bld['files'])==count and {str(f.relative_to(tree)):sha(f) for f in tree.rglob('*') if f.is_file()}==bld['files'],'FULL_GAME33_FROZEN_INVENTORY')
+-        cache=Path(compile['cache_root']);need(cache==HERE/'cache/Release/net10.0' and len(compile['cache_files_sha256'])==11 and all(Path(n).name==n and sha(cache/n)==h for n,h in compile['cache_files_sha256'].items()),'NEW_CACHE11_EXACT');return cache/'ScenarioFixture.SceneFixed.dll'
++        cache=Path(compile['cache_root']);need(cache==HERE/'cache/Release/net10.0' and cache.is_dir() and not any(q.is_symlink() for q in (cache,*cache.parents)),'REAL_EXACT_CACHE_ROOT')
++        files=list(cache.rglob('*'));need(len(compile['cache_files_sha256'])==len(files)==11 and all(q.parent==cache and not q.is_symlink() and q.is_file() for q in files),'FULL_CACHE11_FLAT_REGULAR_NO_EXTRA_OR_SYMLINK')
++        need({q.name:sha(q) for q in files}==compile['cache_files_sha256'],'FULL_CACHE11_INVENTORY_AND_SHA_EXACT');return cache/'ScenarioFixture.SceneFixed.dll'
+     fixture=preserved();need(sha(fixture)==b['new_cache_fixture_sha256']=='d31f79de98cafb306bec1345335e49725509a52a24c837942b37b1695293d5ff','EXPLICIT_NEW_CACHE_DLL')
+     spec=importlib.util.spec_from_file_location('smoke_external_scene_fix',ROOT/'tools/s3/isolated-world.py');iso=importlib.util.module_from_spec(spec);spec.loader.exec_module(iso);v=iso.load(RUN);stand=iso.run_path(RUN);plan_path=stand/'private/population.json'
+     need(v['run_id']==RUN_ID and v['server']==SERVER and v['sustain_supplies'] is True and v['initial_profile']=='baseline','EXACT_PARTIAL_SMOKE_ONLY')
+@@ -61,7 +75,7 @@
+     for i,r in enumerate(rows):
+         f=stand/f'private/client-{i:02}.json';private(f);need(sha(f)==m['credential_sha256'][f.name],'EXISTING_CREDENTIAL_SHA_UNCHANGED');q=iso.read_json(f,private=True);need(set(q)=={'login','email','password'},'CREDENTIAL_SCHEMA');credentials[r['account_id']]={k:q[k] for k in ('login','email')}
+     report_path=stand/'evidence/population-seed.json';need(not report_path.exists() and not report_path.is_symlink(),'ORIGINAL_SUCCESS_REPORT_MUST_BE_ABSENT')
+-    out=Path(a.output);need(out.is_absolute() and out.parent==HERE/'private' and re.fullmatch(a.mode+'-[0-9a-f]{32}',out.name) and not out.exists(),'NEW_PRIVATE_CASE_OUTPUT');out.parent.mkdir(mode=0o700,exist_ok=True);out.mkdir(mode=0o700);os.chmod(out.parent,0o700);OUT=out
++    out=private_output(Path(a.output),a.mode);OUT=out
+     lock=os.open(stand/'.fixture.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600)
+     with os.fdopen(lock,'a') as stream:
+         fcntl.flock(stream,fcntl.LOCK_EX|fcntl.LOCK_NB)
+@@ -100,7 +114,7 @@
+ if __name__=='__main__':
+     try:main()
+     except Exception as e:
+-        failure={'status':'REFUSED_OR_PARTIAL_NO_SECOND_SEED','code':str(e) if type(e) is ValueError and re.fullmatch('[A-Z0-9_]{1,96}',str(e)) else type(e).__name__}
++        failure={'status':'REFUSED_OR_PARTIAL_NO_SECOND_SEED','code':str(e) if type(e) in (ValueError,TimeoutError) and re.fullmatch('[A-Z0-9_]{1,96}',str(e)) else type(e).__name__}
+         if OUT is not None:
+             try:save(OUT/'failure.json',failure)
+             except Exception:pass

@@ -1,0 +1,45 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs
+@@ -101,7 +101,7 @@
+             {
+                 if(hit.PopulationAgent!=Guid.Empty){completed=await ApplyS4PopulationHit(hit);return;}
+                 var old=await store.LoadOperationAsync(worldId,hit.Operation,lifetime.Token);Guid owner=hit.Victim!=null&&hit.Knife==Guid.Empty?hit.Victim.Character:hit.Actor.Character;
+-                if(old!=null){if(old.CharacterId!=owner||!old.Result.SequenceEqual(hit.Receipt))throw new InvalidOperationException("S2_COMBAT_OPERATION_BINDING");await ReloadCombatParticipants(hit);RecordCombatInjury(hit);completed=true;return;}
++                if(old!=null){if(old.CharacterId!=owner||!old.Result.SequenceEqual(hit.Receipt))throw new InvalidOperationException("S2_COMBAT_OPERATION_BINDING");await ReloadCombatParticipants(hit,owner);RecordCombatInjury(hit);completed=true;return;}
+                 var entities=new List<EntityWrite>();ExpeditionState victimNext=null,actorNext=null;S2Corpse corpse=null;string message="";float actualDamage=0;bool killed=false;
+                 if(hit.Victim!=null)
+                 {
+@@ -140,8 +140,9 @@
+                 if(hit.Mutant){mutantHealth=mutantAfter;BroadcastMutant();}completed=true;
+             }
+             catch(InvalidOperationException exception)when(exception.Message=="S2_COMBAT_OPERATION_BINDING"){completed=true;if(hit.Actor!=null)Say(hit.Actor,"Операция уже использована для другого удара");Debug.LogWarning("S2_COMBAT_OPERATION_REJECTED");}
++            catch(S3CommittedRecoveryRequired exception){completed=true;Debug.LogError("S2_COMBAT_COMMITTED_RECOVERY_REQUIRED "+exception.Operation.ToString("D"));}
+             catch(Exception exception){hit.Failures++;hit.RetryAt=Time.realtimeSinceStartupAsDouble+Math.Min(2,hit.Failures*.25);if(hit.Failures>=5)CombatPersistenceFailed=true;Debug.LogError("S2_COMBAT_COMMIT_PENDING "+exception.GetType().Name);}
+-            finally{if(hit.Victim!=null)hit.Victim.Busy=false;if(hit.Actor!=null)hit.Actor.Busy=false;combatRunning.Remove(hit.Operation);if(completed)combatHits.Remove(hit);}
++            finally{if(!s3AcknowledgementQuarantined){if(hit.Victim!=null)hit.Victim.Busy=false;if(hit.Actor!=null)hit.Actor.Busy=false;}combatRunning.Remove(hit.Operation);if(completed)combatHits.Remove(hit);}
+         }
+         void RecordCombatInjury(CombatHit hit)
+         {
+@@ -160,10 +161,19 @@
+             if(!float.IsFinite(energy)||energy<=0||energy>4||round.Operation==Guid.Empty)throw new InvalidOperationException("S2_COMBAT_ROUND_INVARIANT");var actor=sessions.Values.FirstOrDefault(s=>s.Character==round.Shooter);if(actor==null)throw new InvalidOperationException("S2_COMBAT_SHOOTER_MISSING");
+             EnqueueCombat(new CombatHit{Operation=S1InventoryCatalog.DeterministicId(round.Operation,"mutant-impact"),SourceOperation=round.Operation,Shooter=round.Shooter,Actor=actor,ActorBody=actor.State.BodyId,Mutant=true,Part=S2BodyPart.Chest,Damage=Mathf.Min(500,round.Profile.Damage*energy),Cos=1});
+         }
+-        async Task ReloadCombatParticipants(CombatHit hit)
++        async Task ReloadCombatParticipants(CombatHit hit,Guid owner)
+         {
+-            foreach(var s in new[]{hit.Actor,hit.Victim}.Where(s=>s!=null).Distinct()){var saved=await store.LoadAsync(worldId,s.Character,lifetime.Token);if(saved==null)throw new InvalidDataException("S2_COMBAT_REPLAY_STATE");AcceptSurvivor(s,ExpeditionState.Decode(saved.State),saved.Version,"Попадание уже сохранено");if(s.State.Death!=null&&s.State.Death.OperationId==hit.Operation){var corpse=await store.ReadEntityAsync(worldId,s.State.Death.CorpseId,lifetime.Token);if(corpse!=null)corpses[corpse.EntityId]=corpse;}}
+-            if(hit.Mutant){var record=await store.ReadEntityAsync(worldId,CombatMutantId,lifetime.Token);if(record!=null){mutantHealth=ReadMutantHealth(record.Payload);BroadcastMutant();}}
++            var restored=await ReadbackS3AcknowledgedCharacters(hit.Operation,owner,hit.Receipt,null,new[]{hit.Actor,hit.Victim});
++            try
++            {
++                foreach(var live in restored.Online)
++                {
++                    AcceptSurvivor(live,restored.Characters[live.Character],restored.Versions[live.Character],"Попадание уже сохранено");
++                    if(live.State.Death!=null&&live.State.Death.OperationId==hit.Operation){var corpse=await store.ReadEntityAsync(worldId,live.State.Death.CorpseId,lifetime.Token);if(corpse!=null)corpses[corpse.EntityId]=corpse;}
++                }
++                if(hit.Mutant){var record=await store.ReadEntityAsync(worldId,CombatMutantId,lifetime.Token);if(record!=null){mutantHealth=ReadMutantHealth(record.Payload);BroadcastMutant();}}
++            }
++            catch(Exception error){QuarantineS3Acknowledgement(hit.Operation,error);throw new S3CommittedRecoveryRequired(hit.Operation,true,error);}
+         }
+         bool HandleWorldImpact(Round round,RaycastHit hit,Vector3 direction,float energy)
+         {

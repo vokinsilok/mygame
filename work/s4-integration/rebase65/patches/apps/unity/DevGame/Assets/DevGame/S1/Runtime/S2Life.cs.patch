@@ -1,0 +1,62 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs
+@@ -82,9 +82,15 @@
+         }
+         internal static long Utc(DateTimeOffset utc){if(utc.Offset!=TimeSpan.Zero)throw new ArgumentException("Нужно UTC");long now=utc.ToUnixTimeSeconds();if(now<=0||now>253402293719)throw new ArgumentOutOfRangeException(nameof(utc));return now;}
+     }
++    public enum S2CorpseSpace : byte { Unknown=0, Surface=1, Room=2 }
+     public sealed class S2Corpse
+     {
+-        public const int Format=3;
++        public const int Format=4;
++        public static bool SupportsFormat(int value)=>value>=1&&value<=Format;
++        public S2CorpseSpace Space {get;}
++        public Guid WorldId {get;}
++        public Guid RoomId {get;}
++        public bool HasKnownSpace=>Space!=S2CorpseSpace.Unknown;
+         public Guid Id {get;}
+         public Guid OwnerCharacterId {get;}
+         public Guid BodyId {get;}
+@@ -95,12 +101,22 @@
+         public int Appearance {get;} public int SkinTone {get;} public int Hair {get;}
+         private readonly List<S1InventoryItem> items;
+         public IReadOnlyList<S1InventoryItem> Items=>items.AsReadOnly();
+-        internal S2Corpse(Guid id,Guid owner,Guid body,Guid operation,long death,float x,float y,float z,List<S1InventoryItem> inventory,int appearance=0,int skinTone=0,int hair=0){Appearance=appearance;SkinTone=skinTone;Hair=hair;Id=id;OwnerCharacterId=owner;BodyId=body;DeathOperationId=operation;DeathUnixSeconds=death;X=x;Y=y;Z=z;items=inventory;}
++        internal S2Corpse(Guid id,Guid owner,Guid body,Guid operation,long death,float x,float y,float z,List<S1InventoryItem> inventory,int appearance=0,int skinTone=0,int hair=0,S2CorpseSpace space=S2CorpseSpace.Unknown,Guid worldId=default,Guid roomId=default){Space=space;WorldId=worldId;RoomId=roomId;Appearance=appearance;SkinTone=skinTone;Hair=hair;Id=id;OwnerCharacterId=owner;BodyId=body;DeathOperationId=operation;DeathUnixSeconds=death;X=x;Y=y;Z=z;items=inventory;}
+         public void Validate()
+         {
+             if(Id==Guid.Empty||OwnerCharacterId==Guid.Empty||BodyId==Guid.Empty||DeathOperationId==Guid.Empty||DeathUnixSeconds<=0||DeathUnixSeconds>253402293719)throw new InvalidDataException("S2_CORPSE");if(Appearance<0||Appearance>7||SkinTone<0||SkinTone>7||Hair<0||Hair>15)throw new InvalidDataException("S2_CORPSE_APPEARANCE");ExpeditionState.Point(X,Y,Z);
++            if(!Enum.IsDefined(typeof(S2CorpseSpace),Space)||Space==S2CorpseSpace.Unknown&&(WorldId!=Guid.Empty||RoomId!=Guid.Empty)||Space!=S2CorpseSpace.Unknown&&WorldId==Guid.Empty||Space==S2CorpseSpace.Surface&&RoomId!=Guid.Empty||Space==S2CorpseSpace.Room&&RoomId==Guid.Empty)throw new InvalidDataException("S2_CORPSE_SPACE");
+             // Тот же граф предметов/слотов, без живой физиологии и обязательного комплекта.
+             var scratch=new ExpeditionState{CharacterId=OwnerCharacterId,BodyId=BodyId};scratch.ReplaceInventory(items);scratch.ValidateLooseItems();
++        }
++        // Неизменяемые копии сохраняют UID, состояние предметов, исходное время смерти и TTL.
++        public S2Corpse WithSpace(Guid worldId,Guid roomId)
++        {
++            var result=new S2Corpse(Id,OwnerCharacterId,BodyId,DeathOperationId,DeathUnixSeconds,X,Y,Z,items.Select(i=>i.Copy()).ToList(),Appearance,SkinTone,Hair,roomId==Guid.Empty?S2CorpseSpace.Surface:S2CorpseSpace.Room,worldId,roomId);result.Validate();return result;
++        }
++        public S2Corpse WithPosition(float x,float y,float z)
++        {
++            var result=new S2Corpse(Id,OwnerCharacterId,BodyId,DeathOperationId,DeathUnixSeconds,x,y,z,items.Select(i=>i.Copy()).ToList(),Appearance,SkinTone,Hair,Space,WorldId,RoomId);result.Validate();return result;
+         }
+         internal static List<S1InventoryItem> Tree(IReadOnlyList<S1InventoryItem> all,Guid rootId)
+         {
+@@ -109,15 +125,15 @@
+         }
+         public static S2LootProposal ProposeLoot(S2Corpse source,ExpeditionState receiver,Guid itemId,DateTimeOffset utc)
+         {
+-            source.Validate();receiver.Validate();if(S2LifeRules.Utc(utc)>=source.ExpiresUnixSeconds||receiver.Vitals.Life!=S2LifeState.Conscious)throw new InvalidOperationException("Тело недоступно");var tree=Tree(source.Items,itemId);var ids=new HashSet<Guid>(tree.Select(i=>i.Id));var r=receiver.Copy();r.ReceiveTree(tree,itemId);r.Validate();var s=new S2Corpse(source.Id,source.OwnerCharacterId,source.BodyId,source.DeathOperationId,source.DeathUnixSeconds,source.X,source.Y,source.Z,source.items.Where(i=>!ids.Contains(i.Id)).Select(i=>i.Copy()).ToList(),source.Appearance,source.SkinTone,source.Hair);s.Validate();return new S2LootProposal(s,r);
++            source.Validate();receiver.Validate();if(!source.HasKnownSpace)throw new InvalidOperationException("Пространство старого тела ещё не подтверждено администратором мира");if(S2LifeRules.Utc(utc)>=source.ExpiresUnixSeconds||receiver.Vitals.Life!=S2LifeState.Conscious)throw new InvalidOperationException("Тело недоступно");var tree=Tree(source.Items,itemId);var ids=new HashSet<Guid>(tree.Select(i=>i.Id));var r=receiver.Copy();r.ReceiveTree(tree,itemId);r.Validate();var s=new S2Corpse(source.Id,source.OwnerCharacterId,source.BodyId,source.DeathOperationId,source.DeathUnixSeconds,source.X,source.Y,source.Z,source.items.Where(i=>!ids.Contains(i.Id)).Select(i=>i.Copy()).ToList(),source.Appearance,source.SkinTone,source.Hair,source.Space,source.WorldId,source.RoomId);s.Validate();return new S2LootProposal(s,r);
+         }
+         public byte[] Encode()
+         {
+-            Validate();using(var s=new MemoryStream())using(var w=new BinaryWriter(s,Encoding.UTF8,true)){w.Write(Format);foreach(var id in new[]{Id,OwnerCharacterId,BodyId,DeathOperationId})w.Write(id.ToByteArray());w.Write(DeathUnixSeconds);w.Write(X);w.Write(Y);w.Write(Z);w.Write((byte)Appearance);w.Write((byte)SkinTone);w.Write((byte)Hair);w.Write((byte)items.Count);foreach(var i in items){w.Write(i.Id.ToByteArray());w.Write((byte)i.Template);w.Write(i.Quantity);w.Write((byte)i.Slot);w.Write(i.ParentId.ToByteArray());w.Write(i.ChargeSeconds);w.Write(i.H);w.Write(i.M);w.Write(i.WaterMl);w.Write(i.Contaminated);var origin=new UTF8Encoding(false,true).GetBytes(i.Origin);w.Write((byte)origin.Length);w.Write(origin);w.Write((byte)i.BoltState);w.Write((byte)i.ChamberState);}w.Flush();return s.ToArray();}
++            Validate();using(var s=new MemoryStream())using(var w=new BinaryWriter(s,Encoding.UTF8,true)){w.Write(Format);foreach(var id in new[]{Id,OwnerCharacterId,BodyId,DeathOperationId})w.Write(id.ToByteArray());w.Write(DeathUnixSeconds);w.Write(X);w.Write(Y);w.Write(Z);w.Write((byte)Appearance);w.Write((byte)SkinTone);w.Write((byte)Hair);w.Write((byte)items.Count);foreach(var i in items){w.Write(i.Id.ToByteArray());w.Write((byte)i.Template);w.Write(i.Quantity);w.Write((byte)i.Slot);w.Write(i.ParentId.ToByteArray());w.Write(i.ChargeSeconds);w.Write(i.H);w.Write(i.M);w.Write(i.WaterMl);w.Write(i.Contaminated);var origin=new UTF8Encoding(false,true).GetBytes(i.Origin);w.Write((byte)origin.Length);w.Write(origin);w.Write((byte)i.BoltState);w.Write((byte)i.ChamberState);}w.Write((byte)Space);w.Write(WorldId.ToByteArray());w.Write(RoomId.ToByteArray());w.Flush();return s.ToArray();}
+         }
+         public static S2Corpse Decode(byte[] bytes)
+         {
+-            if(bytes==null||bytes.Length<4||bytes.Length>16384)throw new InvalidDataException("S2_CORPSE_LENGTH");try{using(var s=new MemoryStream(bytes,false))using(var r=new BinaryReader(s)){int format=r.ReadInt32();if(format!=1&&format!=2&&format!=Format)throw new InvalidDataException("S2_CORPSE_FORMAT");Guid id=IdFrom(r),owner=IdFrom(r),body=IdFrom(r),op=IdFrom(r);long death=r.ReadInt64();float x=r.ReadSingle(),y=r.ReadSingle(),z=r.ReadSingle();int appearance=format>=2?r.ReadByte():0,skin=format>=2?r.ReadByte():0,hair=format>=2?r.ReadByte():0;int count=r.ReadByte();if(count>64)throw new InvalidDataException("S2_CORPSE_COUNT");var list=new List<S1InventoryItem>();for(int n=0;n<count;n++){var item=new S1InventoryItem{Id=IdFrom(r),Template=(S1ItemTemplate)r.ReadByte(),Quantity=r.ReadInt32(),Slot=(S1ItemSlot)r.ReadByte(),ParentId=IdFrom(r),ChargeSeconds=r.ReadSingle(),H=r.ReadSingle(),M=r.ReadSingle(),WaterMl=r.ReadInt32(),Contaminated=BoolFrom(r)};int len=r.ReadByte();if(len<1||len>64)throw new InvalidDataException("S2_ORIGIN");item.Origin=new UTF8Encoding(false,true).GetString(Exact(r,len));if(format>=3){item.BoltState=(S3BoltState)r.ReadByte();item.ChamberState=(S3ChamberState)r.ReadByte();}list.Add(item);}if(s.Position!=s.Length)throw new InvalidDataException("S2_CORPSE_TRAILING");var result=new S2Corpse(id,owner,body,op,death,x,y,z,list,appearance,skin,hair);result.Validate();return result;}}
++            if(bytes==null||bytes.Length<4||bytes.Length>16384)throw new InvalidDataException("S2_CORPSE_LENGTH");try{using(var s=new MemoryStream(bytes,false))using(var r=new BinaryReader(s)){int format=r.ReadInt32();if(!SupportsFormat(format))throw new InvalidDataException("S2_CORPSE_FORMAT");Guid id=IdFrom(r),owner=IdFrom(r),body=IdFrom(r),op=IdFrom(r);long death=r.ReadInt64();float x=r.ReadSingle(),y=r.ReadSingle(),z=r.ReadSingle();int appearance=format>=2?r.ReadByte():0,skin=format>=2?r.ReadByte():0,hair=format>=2?r.ReadByte():0;int count=r.ReadByte();if(count>64)throw new InvalidDataException("S2_CORPSE_COUNT");var list=new List<S1InventoryItem>();for(int n=0;n<count;n++){var item=new S1InventoryItem{Id=IdFrom(r),Template=(S1ItemTemplate)r.ReadByte(),Quantity=r.ReadInt32(),Slot=(S1ItemSlot)r.ReadByte(),ParentId=IdFrom(r),ChargeSeconds=r.ReadSingle(),H=r.ReadSingle(),M=r.ReadSingle(),WaterMl=r.ReadInt32(),Contaminated=BoolFrom(r)};int len=r.ReadByte();if(len<1||len>64)throw new InvalidDataException("S2_ORIGIN");item.Origin=new UTF8Encoding(false,true).GetString(Exact(r,len));if(format>=3){item.BoltState=(S3BoltState)r.ReadByte();item.ChamberState=(S3ChamberState)r.ReadByte();}list.Add(item);}var space=format>=4?(S2CorpseSpace)r.ReadByte():S2CorpseSpace.Unknown;Guid world=format>=4?IdFrom(r):Guid.Empty,room=format>=4?IdFrom(r):Guid.Empty;if(s.Position!=s.Length)throw new InvalidDataException("S2_CORPSE_TRAILING");var result=new S2Corpse(id,owner,body,op,death,x,y,z,list,appearance,skin,hair,space,world,room);result.Validate();return result;}}
+             catch(EndOfStreamException e){throw new InvalidDataException("S2_CORPSE_TRUNCATED",e);}catch(DecoderFallbackException e){throw new InvalidDataException("S2_CORPSE_ORIGIN",e);}
+         }
+         private static byte[] Exact(BinaryReader r,int count){var b=r.ReadBytes(count);if(b.Length!=count)throw new EndOfStreamException();return b;}

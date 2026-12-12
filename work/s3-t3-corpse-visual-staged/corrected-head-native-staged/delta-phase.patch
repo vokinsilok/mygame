@@ -1,0 +1,93 @@
+--- postmiss-native/corpse-phase-postmiss-v1.py
++++ corrected-head/corpse-phase-head088-v1.py
+@@ -3,8 +3,6 @@
+ import hashlib
+ import json
+ import math
+-import os
+-import stat
+ from pathlib import Path
+ import struct
+ import time
+@@ -21,7 +19,7 @@
+ async def run_phase(e,route,proposal,checkpoints,reviewed,geometry,core):
+     need=e.require;shooter,victim=route.actors[2],route.actors[3];clients={}
+     state={'status':'IN_PROGRESS','fire_attempts':0,'shot_commit_observed':False,'victim_dead_observed':False,'proof':[],'frames':[],
+-           'accepted_shots_prior':1,'new_script_intents_max':1,'global_accepted_cap':2,'diagnostic_not_default_or_perf':True,'PNG_bytes':0,'corpse_DTO_or_Count_observed':False,'corpse_rendererlist_observed':False,'root_unique_corpse_UID_fee_receipts_required':True,'human_frame_review_pending':True}
++           'accepted_shots_prior':2,'new_script_intents_max':1,'global_accepted_cap':3,'canonical_default_runtime':True,'head088_validation_required_before_intent':True,'PNG_bytes':0,'corpse_DTO_or_Count_observed':False,'corpse_rendererlist_observed':False,'root_unique_corpse_UID_fee_receipts_required':True,'human_frame_review_pending':True}
+     def live():route.live()
+     def persist():
+         raw=json.dumps(state,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'CORPSE_PROGRESS64K');e.native.write_private(route.evidence/'corpse-progress.json',state)
+@@ -48,28 +46,6 @@
+              and str(uuid.UUID(op))==op and s['last_action_operation']==op and s['last_action_result']==1,'FRESH_REAL_HANDS_UI_ACK')
+         state['proof'].append({'UI_action':action,'item':uid,'actual_owner_ACK_operation':op});persist();await shooter.refresh(label+'-own-readback')
+     def inside(v,box):return all(box['min'][k]<=v[k]<=box['max'][k] for k in ('x','y','z'))
+-    async def physics_trace(offset,identity,deadline,operation):
+-        path=route.physics_log;marker=b'S3_QA_PHYSICS_TRACE '
+-        hashes={key:hashlib.sha256(('s3-qa-physics-v1:'+route.values['run_id']+':'+key+':'+value).encode()).hexdigest()
+-                for key,value in (('world',route.values['server']),('actor',checkpoints[2]['character_id']),('target',checkpoints[3]['character_id']),('operation',operation))}
+-        while time.monotonic()<=deadline:
+-            live();fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+-            with os.fdopen(fd,'rb') as stream:
+-                info=os.fstat(stream.fileno());need(stat.S_ISREG(info.st_mode) and stat.S_IMODE(info.st_mode)==0o600 and info.st_uid==os.getuid() and info.st_nlink==1
+-                     and (info.st_dev,info.st_ino)==identity and offset<=info.st_size<=offset+256*1024,'CURRENT_OWN_PHYSICS_LOG_WINDOW256K');stream.seek(offset);raw=stream.read(256*1024+1)
+-            lines=[line for line in raw[:raw.rfind(b'\n')+1].splitlines() if marker in line]
+-            if lines:
+-                need(len(lines)==1 and len(lines[0])<=16384,'EXACTLY_ONE_ACTUAL_PHYSICS_TRACE16K');line=lines[0];row=json.loads(line.split(marker,1)[1])
+-                state['physics_trace']={'source_log':str(path),'offset_before_fire':offset,'raw_log_line':line.decode('utf-8'),'raw_log_line_sha256':hashlib.sha256(line).hexdigest(),
+-                    'bound_operation':operation,'production_operation_hash_matches':row.get('operation_hash')==hashes['operation'],'row':row,'straight_ray_is_not_actual_hit_or_wire_ACK':True};persist()
+-                e.native.write_private(route.evidence/'physics-trace.json',state['physics_trace'])
+-                need(not row.get('diagnostic_error') and row.get('purpose')=='devgame-s3-qa-v1' and row.get('kind')=='launch_first_collider_readonly_v1' and row.get('protocol')==204
+-                     and row.get('read_only') is True and row.get('runtime_ballistics_proof') is False and row.get('run_hash')==hashlib.sha256(('s3-qa-physics-run-v1:'+route.values['run_id']).encode()).hexdigest()
+-                     and all(row.get(key+'_hash')==value for key,value in hashes.items()) and row.get('shooter',{}).get('authoritative_server_component') is True
+-                     and row.get('target',{}).get('authoritative_server_component') is True,'UNKNOWN_OR_WRONG_OPERATION_PHYSICS_DIAGNOSTIC_STOP_NO_MORE_FIRE')
+-                need(time.monotonic()<=deadline,'PHYSICS_TRACE_INSIDE_SAME_DEATH10S');return row
+-            await asyncio.sleep(.05)
+-        raise ValueError('PHYSICS_TRACE_NOT_OBSERVED_SAME_DEATH10S')
+     persist()
+     try:
+         for i in (2,3):
+@@ -88,15 +64,15 @@
+         aim=proposal.propose(*shots,identity)
+         eye=shots[0]['owner_aim_projection']['server_eye_position'];shoulder={k:eye[k]-(.205 if k=='y' else 0) for k in ('x','y','z')}
+         need(all(inside(v,geometry['clear_ray_envelope']) for v in (shoulder,aim['base_muzzle'],aim['nominal_origin'],aim['head_target'])),'ACTUAL_SHOULDER_MUZZLE_HEAD_INSIDE_STATIC_QUERY_ENVELOPE')
+-        need(shots[0]['shots']==0 and shots[1]['shots']==0,'NEW_SESSION_NO_NEW_DIAGNOSTIC_SHOTS')
++        need(shots[0]['shots']==0 and shots[1]['shots']==0,'NEW_SESSION_NO_NEW_SHOTS_AFTER_TWO_PRESERVED_MISSES')
+         await shooter.refresh('fresh-loaded-rifle')
+         rows=e.inventory(shooter.view);rifle=e.find(rows,lambda x:x['id']==rifle_uid and x['slot']==9,'REAL_EXISTING_RIFLE_HANDS')
+         mag=e.find(rows,lambda x:x['template']==2 and x['parent']==rifle_uid,'REAL_OWNED_ATTACHED_MAGAZINE')
+         ammo=e.find(rows,lambda x:x['template']==3 and x['parent']==mag['id'] and x['quantity']>=2,'LOADED_AMMO_AT_LEAST_TWO')
+-        before=core(rows);count=sum(x['quantity'] for x in rows if x['template'] in (3,32));op=reviewed['diagnostic_operation'];need(op=='4d19bd7c-42a6-4d12-a769-80fb73709a84','FIXED_REVIEWED_ADDITIONAL_DIAGNOSTIC_OPERATION')
++        before=core(rows);count=sum(x['quantity'] for x in rows if x['template'] in (3,32));op=reviewed['operation'];need(op=='a984fe58-4e10-4985-b9f3-1a41012bef38','FIXED_REVIEWED_CORRECTED_HEAD_OPERATION')
+         need(shots[0]['last_weapon_operation']!=op,'FRESH_NOT_OLD_OWNER_WEAPON_OPERATION')
+         # Refresh actual own snapshots again after the read-only inventory request; never reuse an old aim packet.
+-        final=await pair('immediately-before-one-fire');aim=proposal.propose(*final,identity)
++        final=await pair('immediately-before-one-fire');aim=proposal.propose(*final,identity);need(aim['head_fraction']==.88 and aim['source_head_threshold']==.84 and aim['server_authoritative_pose'] is False and aim['ballistic_hit_proof'] is False,'EXACT_REVIEWED_CLIENT_DERIVED_HEAD088_GEOMETRY')
+         for i,s,previous in zip((2,3),final,shots):
+             need(s['shots']==0 and inside(s['current_position'],geometry['foot_bounds'][str(i)]) and math.dist([s['current_position'][k] for k in ('x','y','z')],[previous['current_position'][k] for k in ('x','y','z')])<=.05,'FINAL_NO_PRIOR_SHOT_STILL_STATIONARY_INSIDE_STATIC_PROOF')
+         need(final[0]['last_weapon_operation']!=op,'FINAL_OWNER_WEAPON_OPERATION_FRESH')
+@@ -105,8 +81,7 @@
+         yaw=final[0]['owner_aim_projection']['yaw_degrees'];v=aim['normalized_aim'];horizontal=math.hypot(v['x'],v['z'])
+         need(type(yaw) in (int,float) and math.isfinite(yaw) and math.isfinite(horizontal) and horizontal>0,'FINITE_FRESH_OWNER_YAW_AND_HORIZONTAL_AIM')
+         need((math.sin(math.radians(yaw))*v['x']+math.cos(math.radians(yaw))*v['z'])/horizontal>=.5,'FRESH_OWNER_YAW_DOT_MATCHES_EXISTING_SERVER_FIRE_CONDITION')
+-        info=route.physics_log.stat();trace_offset=info.st_size;trace_identity=(info.st_dev,info.st_ino)
+-        e.native.isolated.private_write(e.native.isolated.run_path(route.args.run)/'private/corpse-postmiss-fire-4d19bd7c.once.json',json.dumps({'operation':op,'output':str(route.evidence)}))
++        e.native.isolated.private_write(e.native.isolated.run_path(route.args.run)/'private/corpse-head088-default-a984fe58-fire.once.json',json.dumps({'operation':op,'output':str(route.evidence)}))
+         state.update(fire_attempts=1,fire_operation=op,aim_proposal=aim,fire_outcome_uncertain=True);persist()
+         s=await shooter.command({'kind':'fire','operation':op,'owner_nv_commit':True,'aim':aim['normalized_aim']},'ONE-real-ordinary-fire')
+         state['native_fire_result']={key:s.get(key) for key in ('sequence','unix_seconds','status','shots','last_weapon_operation','last_weapon_result','response')};persist()
+@@ -114,7 +89,6 @@
+              and r.get('shot_commit_observed') is True and r.get('ack_observed') is False and s['shots']==1 and s['last_weapon_operation']==op and s['last_weapon_result']==1,'ACTUAL_OWNER_NV_ONE_SHOT_COMMIT_NOT_WIRE_HIT_ACK')
+         state.update(shot_commit_observed=True,fire_outcome_uncertain=False);persist()
+         deadline=min(time.monotonic()+10,route.work_deadline);dead=None
+-        await physics_trace(trace_offset,trace_identity,deadline,op)
+         await shooter.refresh('actual-shot-items')
+         after=core(e.inventory(shooter.view));expected=dict(before)
+         expected[rifle_uid]=list(expected[rifle_uid]);expected[mag['id']]=list(expected[mag['id']]);expected[ammo['id']]=list(expected[ammo['id']])
+@@ -152,5 +126,5 @@
+         await shooter.refresh('final-shot-UIDs');need(core(e.inventory(shooter.view))==expected,'FINAL_SHOOTER_WEAR_AMMO_AND_STOW_EXACT')
+         final=await snap(shooter,'final-shooter');v=await snap(victim,'final-target-dead',False)
+         need(final['shots']==1 and v['shots']==0 and v['life']==2 and v['inventory']==[] and v['money']==dead['money'],'FINAL_NEW_INTENT_CAP1_PRIOR_ACCEPTED1_NO_RESPAWN_NO_LOOT')
+-        state['status']='NATIVE_POSTMISS_ONE_DIAGNOSTIC_DEAD_FRAMES_ROOT_TYPED_ART_PENDING';persist();return state
++        state['status']='NATIVE_ONE_SHOT_DEAD_FRAMES_ROOT_CORPSE_TYPED_ART_PENDING';persist();return state
+     except Exception as error:state['failure']=e.code(error);persist();raise

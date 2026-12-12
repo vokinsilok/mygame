@@ -1,0 +1,233 @@
+--- work/s3-t3-head-hands-staged/head-hands-two.py
++++ work/s3-t3-head-hands-staged/neck-v2/head-neck-two.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Addressed head and owned idle held visuals47/48; no Use, Save, purchase, fire or new actors."""
++"""Addressed neck/head47 front+side with observer48, existing helmet and optional idle Medkit."""
+ import argparse
+ import asyncio
+ import fcntl
+@@ -18,7 +18,7 @@
+ 
+ sys.dont_write_bytecode=True
+ HERE=Path(__file__).resolve().parent
+-ROOT=HERE.parents[1]
++ROOT=HERE.parents[2]
+ TEMPLATES=('','Rifle','Magazine','Ammo','Torso','Pants','Boots','Backpack','Knife','Food','Water','Bandage','Medkit','Detector','Battery','ArtifactCase','Artifact','Cloth','RepairKit','Metal','Saline','Sedative','Splint','Painkiller','Antiseptic','Enterosorbent','Antibiotic','Radio','ArmorVest','Helmet','M700','M700FixedMagazine','Ammo308')
+ SLOTS=('Storage','Weapon','Torso','Pants','Boots','Backpack','Sheath','CaseMount','Attachment','Hands','Armor','Headgear','Chamber')
+ 
+@@ -58,14 +58,19 @@
+ 
+ 
+ async def run(args,started):
+-    need(args.execute_owned_qa and args.run=='t3-r1','EXPLICIT_OWNED_HEAD_HANDS_ONLY')
++    need(args.execute_owned_qa and args.run=='t3-r1','EXPLICIT_OWNED_NECK_V2_ONLY')
+     need(args.binding_manifest.absolute().parent==HERE and re.fullmatch(r'[0-9a-f]{64}',args.binding_manifest_sha256) and sha(args.binding_manifest)==args.binding_manifest_sha256,'EXPLICIT_REVIEWED_BINDING')
+     own=json.loads(args.binding_manifest.read_text())
+     need(sha(Path(__file__))==args.driver_sha256==own['driver_sha256'],'EXPLICIT_REVIEWED_DRIVER')
+     need(own.get('execution_ready') is True and own.get('canonical_rebind_pending') is False and own.get('runtime_rebind_pending') is False,'PENDING_NEW_CANDIDATE_RUNTIME_CHECKPOINTS')
+-    need(own.get('source_package_accepted') is True and own.get('authorized_new_purchases')==0 and own.get('RepairKit_owner_ref') is None,'SOURCE_ACCEPTED_TWO_ACTORS_FOUR_HELD_REPAIRKIT_SEPARATE')
+-    need(set(own['checkpoints'])==set(own['identity_anchors'])=={'47','48'} and set(own['closeup_routes'])=={'subject','observer_relative_offsets','visual_front_offset_degrees'} and own['closeup_routes']['subject'] and own['closeup_routes']['observer_relative_offsets']==[3,1.5] and type(own['closeup_routes']['visual_front_offset_degrees']) is int and own['closeup_routes']['visual_front_offset_degrees'] in (0,180),'FIXED_ROLES_AND_EXPLICIT_CLOSEUP_ROUTES')
++    need(own.get('source_package_accepted') is True and own.get('authorized_new_purchases')==0 and type(own.get('capture_optional_Medkit')) is bool,'SOURCE_ACCEPTED_TWO_ACTORS_NECK_ONLY_OPTIONAL_MEDKIT')
++    need(set(own['checkpoints'])==set(own['identity_anchors'])=={'47','48'} and set(own['closeup_routes'])=={'subject','observer_relative_offsets','visual_front_offset_degrees','side_offset_degrees'} and isinstance(own['closeup_routes']['subject'],list) and own['closeup_routes']['observer_relative_offsets']==[3,1.5] and type(own['closeup_routes']['visual_front_offset_degrees']) is int and own['closeup_routes']['visual_front_offset_degrees']==0 and type(own['closeup_routes']['side_offset_degrees']) is int and own['closeup_routes']['side_offset_degrees'] in (-90,90),'FIXED_ROLES_AND_EXPLICIT_CLOSEUP_ROUTES')
+     need(type(own['manual_focus_seconds']) in (int,float) and math.isfinite(own['manual_focus_seconds']) and 0<=own['manual_focus_seconds']<=10,'REVIEWED_MANUAL_FOCUS_MAX10')
++    prior=own['prior_core34'];need(set(prior)=={'summary','durable_guard'} and all(p in own['input_sha256'] for p in prior.values()),'PINNED_CLOSED_CORE34_NATIVE_TYPED_CARRY')
++    need(own['input_sha256'][prior['summary']]=='d554427545d2d527a243d99b94cfcc78da87213901c14441aa88bf8ddfda1164' and own['input_sha256'][prior['durable_guard']]=='ff43fddbf9a519b678359d6eada99d8df8a9de487ffc004dbf9d1d965101cf83','EXACT_CORE34_SUCCESS_AND_DURABLE_RESTORATION')
++    prior_native=json.loads((ROOT/prior['summary']).read_text());prior_guard=json.loads((ROOT/prior['durable_guard']).read_text())
++    need(prior_native['status']=='NATIVE_HEAD_FOUR_HELD_RESTORED_TYPED_HUMAN_AND_REPAIRKIT_PENDING' and prior_native['failure'] is None and prior_native['cleanup_errors']==[] and {a['ordinal'] for a in prior_native['actors']}=={47,48} and all(a['native']['native_exit_code']==0 and a['native']['lease_cleanup_confirmed'] is True for a in prior_native['actors']),'AUTHENTIC_CORE34_TWO_CLEAN_NO_LAUNDERED_FAIL')
++    need(prior_guard['status']=='CORE_NATIVE_COMPLETE_AND_PRODUCTION_SNAPSHOT_CUSTODY_RESTORED_VISUAL_HOLD_NECK_GAP' and prior_guard['native_summary']['sha256']==own['input_sha256'][prior['summary']] and prior_guard['new_purchase_fire_Use_Save']==0 and prior_guard['four_held_images_captured'] is True and all(a['all_UIDs_13itemfields_Origin_floatbits_slots_money_ammo_XP_body_exact'] is True for a in prior_guard['actors']),'CORE34_FULL37_CUSTODY_CARRY_HEAD_GAP_RETAINED')
+     counts=own['expected_counts'];need(all(type(counts.get(k)) is int and counts[k]>0 for k in ('source_files','full_bundle_files','server_full_bundle_files')),'ACTUAL_REVIEWED_COUNTS')
+     need(type(own['build_key']) is str and args.build_key==own['build_key'],'EXACT_ACTUAL_BUILD_KEY')
+     pins={}
+@@ -99,16 +104,16 @@
+     need(compiled['build_exit_code']==compiled['windows_build_exit_code']==compiled['linux_build_exit_code']==0 and compiled['sources_unchanged'] is True and compiled['source_files']==counts['source_files'] and compiled['full_bundle_files']==counts['full_bundle_files'] and compiled['source_flat_pins_sha256']==args.source_manifest_sha256 and compiled['build_manifest_sha256']==args.client_build_manifest_sha256,'ACTUAL_THREE_TARGET_COMPILE_WITNESS')
+     e=module('head_hands_economy',ROOT/'tools/s3/economic-route.py');n=e.native
+     metrics=module('head_hands_metrics',ROOT/'tools/s3/load-metrics.py');base=module('head_hands_existing_visual',ROOT/'work/s3-t3-visual-two-client-staged/clothing-phases.py')
+-    phase=module('head_hands_phase',HERE/'head-hands-phase.py')
++    phase=module('head_neck_phase',HERE/'head-neck-phase.py')
+     values=n.isolated.load('t3-r1');population=n.read_private(n.isolated.run_path('t3-r1')/'private/population.json');runtime=n.read_private(args.runtime)
+     need(values['ready'] is True and population['seeded'] is True and values['run_id']==population['run_id']==runtime['run_id'] and values['server']==population['server_id']==runtime['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(k.startswith('qa_') and v for k,v in runtime.items()),'OWNED_DEFAULT_EXISTING_NAMESPACE')
+     pre=json.loads((ROOT/outer).read_text())
+     need(pre['runtime_path']==str(args.runtime.absolute()) and pre['runtime_sha256']==args.runtime_sha256 and pre['source_manifest_sha256']==args.source_manifest_sha256 and pre['build_manifest_sha256']==args.client_build_manifest_sha256 and pre['server_game_assembly_sha256']==server['game_assembly_sha256'] and pre['run_id']==values['run_id'] and pre['server_id']==values['server'] and pre['world_pid']==runtime['world_pid'] and pre['common_pid']==runtime['common_pid'] and pre['world_log']==runtime['world_log'] and pre['default_fault_trace_off'] is True and pre['source'+str(counts['source_files'])+'_exact'] is True and pre['server'+str(counts['server_full_bundle_files'])+'_exact'] is True and pre['authoritative_online_before_native']==0,'ROOT_ACTUAL_DEFAULT_SERVER_SOURCE_RUNTIME_GUARD')
+     await asyncio.to_thread(n.owned_common_preflight,values)
+-    output=HERE/'runs'/('head-hands-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
++    output=HERE/'runs'/('head-neck-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
+     def save(name,data):
+         raw=json.dumps(data,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'PRIVATE_SUMMARY64K');n.isolated.private_write(output/name,raw)
+-    args.client=args.client.absolute();args.headless=False;args.probe_metrics_only=False;args.probe_command_limit=600;args.probe_status_interval=.2;args.route_id='head-hands-two-'+uuid.uuid4().hex;args.seconds=600
++    args.client=args.client.absolute();args.headless=False;args.probe_metrics_only=False;args.probe_command_limit=600;args.probe_status_interval=.2;args.route_id='head-neck-two-'+uuid.uuid4().hex;args.seconds=600
+     telemetry=metrics.WorldLogMetrics(Path(runtime['world_log']),values)
+     class Visual(e.Route):
+         def __init__(self):
+@@ -124,14 +129,14 @@
+         cp_path=own['checkpoints'][str(i)];anchor_path=own['identity_anchors'][str(i)];need(cp_path in own['input_sha256'] and anchor_path in own['input_sha256'],'PINNED_CURRENT_AND_IDENTITY_CHECKPOINTS_NO_LATEST')
+         cp=n.read_private(ROOT/cp_path);anchor=n.read_private(ROOT/anchor_path)['result']['snapshot'];s=cp['result']['snapshot'];row=e.find(population['accounts'],lambda r:r.get('ordinal')==i,'FIXED_ORDINARY_ROLE')
+         need(cp['run_id']==values['run_id'] and cp['server_id']==values['server'] and cp['result']['readonly_inspection'] is True and row['world_owner'] is False and row['account_id']!=values['owner_account'] and row['account_id']==s['character_id'],'SEALED_CURRENT_OWN_NONOWNER_CHARACTER')
+-        need(set(s)==set(anchor) and all(s[k]==anchor[k] for k in s if k not in ('position','hunger','thirst','fatigue')),'SAME_FULL_BODY_IDENTITY_ORIGIN_ITEMS_MONEY_XP_EXCEPT_NATURAL_POSE_NUTRITION')
++        need(set(s)==set(anchor) and all(s[k]==anchor[k] for k in s if k not in ('position','hunger','thirst','fatigue')),'SAME_FULL_STANDARD_SNAPSHOT_BODY_ORIGIN_ITEMS_MONEY_XP_EXCEPT_NATURAL_POSE_NUTRITION')
+         count,money,ammo,xp,skills=expected[i]
+         need(len(s['items'])==count and s['money']==money and s['ammunition']==ammo and s['general_xp']==xp and all(v==skills.get(k,0) for k,v in s['skills'].items()) and s['health']==100 and s['blood_ml']==5000 and s['life']=='Conscious','EXACT_POST_GEAR_CLINICAL_OWNED_BASELINE')
+         checkpoints[i]=s;credential=n.read_private(n.isolated.run_path('t3-r1')/f'private/client-{i:02}.json',2048);route.actors[i]=e.Actor(route,i,row,credential)
+     lock=os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     try:
+         route.live();need(telemetry.sample(time.monotonic())['authoritative_online']==0,'FRESH_ZERO_BEFORE_TWO_NATIVE')
+-        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/head-hands47-48-v1-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
++        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/head-neck47-48-v2-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
+         loop=asyncio.get_running_loop()
+         for sig in (signal.SIGINT,signal.SIGTERM):loop.add_signal_handler(sig,route.interrupted.set)
+         heartbeat=asyncio.create_task(route.heartbeat())
+@@ -155,10 +160,10 @@
+             except Exception:failure=failure or 'FINAL_SOURCE_FULLAPP_INPUT_DRIFT'
+             if time.monotonic()-started>600:failure=failure or 'TOTAL600_WITH_CLEANUP'
+             save('binding.json',{'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'inputs':own['input_sha256'],'source_manifest_sha256':args.source_manifest_sha256,'full_source_count':len(sources),'full_app_count':len(files),'runtime_sha256':args.runtime_sha256,'full_build_manifest_sha256':args.client_build_manifest_sha256,'helper_sha256':args.helper_sha256})
+-            if phase_result is not None:save('head-hands-evidence.json',phase_result)
+-            save('summary.json',{'status':'NATIVE_HEAD_FOUR_HELD_RESTORED_TYPED_HUMAN_AND_REPAIRKIT_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()],'new_purchases':0,'new_shots':0,'Use_or_Save':False,'all_five_held_verified':False,'RepairKit':'PENDING_SEPARATE_CONFIRMED_OWNER','full_Origin_XP_after':'ROOT_TYPED_REQUIRED','all_art_or_T3_PASS':False})
++            if phase_result is not None:save('head-neck-evidence.json',phase_result)
++            save('summary.json',{'status':'NATIVE_NECK_V2_RESTORED_TYPED_HUMAN_REVIEW_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()],'new_purchases':0,'new_shots':0,'Use_or_Save':False,'closed_four_held_carry':own['prior_core34'],'optional_Medkit_requested':own['capture_optional_Medkit'],'full_Origin_XP_after':'ROOT_TYPED_REQUIRED','all_art_or_T3_PASS':False})
+     finally:fcntl.flock(lock,fcntl.LOCK_UN);os.close(lock)
+-    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_HEAD_FOUR_HELD_TYPED_ART_REPAIRKIT_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
++    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_NECK_V2_TYPED_HUMAN_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
+ 
+ 
+ def main():
+@@ -171,4 +176,4 @@
+ 
+ if __name__=='__main__':
+     try:raise SystemExit(main())
+-    except Exception as error:print('HEAD_HANDS_REFUSED_'+(str(error) if isinstance(error,ValueError) else type(error).__name__),file=sys.stderr);raise SystemExit(1)
++    except Exception as error:print('HEAD_NECK_REFUSED_'+(str(error) if isinstance(error,ValueError) else type(error).__name__),file=sys.stderr);raise SystemExit(1)
+--- work/s3-t3-head-hands-staged/head-hands-phase.py
++++ work/s3-t3-head-hands-staged/neck-v2/head-neck-phase.py
+@@ -1,4 +1,4 @@
+-"""Two admitted owners, existing helmet and four owned held items; never Use/Save/fire."""
++"""Addressed neck/head front and side; existing helmet and optional idle Medkit only."""
+ import hashlib
+ import json
+ import math
+@@ -6,15 +6,15 @@
+ import time
+ import uuid
+ 
+-HELD=((9,'Food','Еда'),(10,'Water','Вода'),(11,'Bandage','Бинт'),(12,'Medkit','Малый меднабор'))
++HELD=((12,'Medkit','Малый меднабор'),)
+ 
+ 
+ async def run_phase(e,route,base,checkpoints,reviewed,item_core):
+     need=e.require;subject,observer=route.actors[47],route.actors[48]
+     need(reviewed.get('execution_ready') is True and set(route.actors)=={47,48} and not route.args.headless,'ONLY_REVIEWED_TWO_RENDERED_OWNERS')
+     state={'status':'IN_PROGRESS','proof':[],'frames':[],'PNG_bytes':0,'uncertain_stage':None,'restoration_pending':False,
+-           'new_purchases':0,'new_shots':0,'Use_or_Save':False,'all_five_held_verified':False,
+-           'RepairKit':{'status':'PENDING_SEPARATE_CONFIRMED_OWNER','owner_ref':None},'human_art_review_pending':True,'typed_Origin_XP_after':'ROOT_REQUIRED'}
++           'new_purchases':0,'new_shots':0,'Use_or_Save':False,'closed_four_held_carry':reviewed['prior_core34'],
++           'optional_Medkit_observed':False,'human_neck_art_review_pending':True,'typed_Origin_XP_after':'ROOT_REQUIRED'}
+     clients={};profiles={};original={i:item_core(e.inventory(a.view)) for i,a in route.actors.items()}
+     wallet={i:e.money(a.view) for i,a in route.actors.items()};uids={}
+     for template,name,label in (*HELD,(29,'Helmet','Шлем'),(1,'Rifle','Карабин К-1')):
+@@ -25,7 +25,7 @@
+     def live():route.live();need(time.monotonic()<=route.work_deadline,'HEAD_HANDS_WORK480')
+     def persist():
+         raw=json.dumps(state,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'PROGRESS64K')
+-        e.native.write_private(route.evidence/'head-hands-progress.json',state)
++        e.native.write_private(route.evidence/'head-neck-progress.json',state)
+     async def snap(a,label):
+         live();s=await a.command({'kind':'snapshot'},label);live();base.health(s)
+         need(s['owner_public_id']==a.owner==checkpoints[a.ordinal]['public_id'] and s['shots']==0,'OWN_HEALTHY_NO_NEW_SHOT')
+@@ -39,8 +39,8 @@
+                 old=original[i][uid];allowed={old[1]}
+                 if transient and i==47:
+                     if uid==uids['Helmet']:allowed={0,11}
+-                    elif uid==uids['Rifle']:allowed={1,9}
+-                    elif uid in [uids[n] for _,n,_ in HELD]:allowed={0,9}
++                    elif uid==uids['Rifle'] and reviewed['capture_optional_Medkit']:allowed={1,9}
++                    elif uid==uids['Medkit'] and reviewed['capture_optional_Medkit']:allowed={0,9}
+                 need(row[1] in allowed and row[:1]+row[2:]==old[:1]+old[2:],'EXACT_FLOAT_BITS_ALL_FIELDS_ONLY_DECLARED_SLOT_TRANSITIONS')
+     async def pair(expected,label):
+         await subject.refresh(label+'-view');live();exact();need(base.flags(e,subject)==expected,'FLAGS_DERIVED_CURRENT_INVENTORY')
+@@ -57,22 +57,22 @@
+                 return own,other
+             await subject.command({'kind':'wait','seconds':.1},label+'-bounded-flags-wait')
+     async def walk(a,points,label):
+-        need(isinstance(points,list) and 1<=len(points)<=6 and all(isinstance(p,list) and len(p)==2 and all(type(v) in (int,float) and math.isfinite(v) and abs(v)<=50 for v in p) for p in points),'EXPLICIT_REVIEWED_BOUNDED_ORDINARY_ROUTE')
++        need(isinstance(points,list) and 0<=len(points)<=6 and all(isinstance(p,list) and len(p)==2 and all(type(v) in (int,float) and math.isfinite(v) and abs(v)<=50 for v in p) for p in points),'EXPLICIT_REVIEWED_BOUNDED_ORDINARY_ROUTE')
+         for j,(x,z) in enumerate(points):live();await a.move(x,z,label+'-'+str(j),tolerance=.35);live();await snap(a,label+'-healthy-'+str(j))
+         await a.command({'kind':'wait','seconds':1},label+'-neutral-settle');live()
+-    async def capture(a,label,expected,remote=False):
++    async def capture(a,label,expected,view=None):
+         seconds=reviewed['manual_focus_seconds'];need(type(seconds) in (int,float) and 0<=seconds<=10,'MANUAL_FOCUS_MAX10')
+         if seconds:await a.command({'kind':'manual','seconds':seconds},label+'-optional-focus')
+         own,other=await pair(expected,label+'-fresh-binding');framing=None
+-        if remote:
++        if view is not None:
+             c=other['owner_aim_projection'];head=own['owner_aim_projection']['server_eye_position'];v=[head[k]-c['camera_position'][k] for k in ('x','y','z')];length=math.sqrt(sum(x*x for x in v))
+             dot=sum(v[j]*c['camera_forward'][k] for j,k in enumerate(('x','y','z')))/length
+             yaw=math.radians(own['owner_aim_projection']['yaw_degrees']+reviewed['closeup_routes']['visual_front_offset_degrees']);dx=other['current_position']['x']-own['current_position']['x'];dz=other['current_position']['z']-own['current_position']['z'];facing=(dx*math.sin(yaw)+dz*math.cos(yaw))/math.hypot(dx,dz)
+-            need(math.isfinite(dot) and dot>=.85 and facing>=.65,'ACTUAL_CLOSE_HEAD_FRONT_GEOMETRY')
+-            framing={'client_derived_head_camera_dot':dot,'subject_front_dot':facing,'head_renderer_structured_observed':False,'readable_face_requires_human':True}
++            need(view in ('front','side') and math.isfinite(dot) and dot>=.85 and (facing>=.65 if view=='front' else abs(facing)<=.35),'ACTUAL_CLOSE_HEAD_FRONT_OR_SIDE_GEOMETRY')
++            framing={'requested_view':view,'client_derived_head_camera_dot':dot,'subject_front_dot':facing,'head_renderer_structured_observed':False,'readable_face_requires_human':True}
+         s=await a.command({'kind':'capture'},label);live();base.health(s);c=s.get('capture',{});name=c.get('file','')
+         need(s['status']=='capture_written' and c.get('actual_screen_readback') is True and c.get('owner_ready_at_capture') is True and c.get('avatar_camera_present') is True and c.get('focused_at_capture') is True and c.get('graphics_device')=='Metal' and Path(name).name==name and name.endswith('.png'),'ACTUAL_FOCUSED_OWNER_METAL_FRAME')
+-        p=a.directory/name;size=p.stat().st_size;state['PNG_bytes']+=size;need(len(state['frames'])<12 and 0<size<=32*1024*1024 and state['PNG_bytes']<=128*1024*1024,'PNG12_32M_EACH_128M_TOTAL')
++        p=a.directory/name;size=p.stat().st_size;state['PNG_bytes']+=size;need(len(state['frames'])<6 and 0<size<=32*1024*1024 and state['PNG_bytes']<=128*1024*1024,'PNG6_32M_EACH_128M_TOTAL')
+         with p.open('rb') as f:need(hashlib.file_digest(f,'sha256').hexdigest()==c['sha256'],'ACTUAL_PNG_SHA')
+         state['frames'].append({'actor':a.ordinal,'label':label,'capture':c,'file':str(p),'framing':framing,'human_review_pending':True});persist()
+     async def ui(name,action,label):
+@@ -87,26 +87,32 @@
+         await subject.refresh(label+'-slot-readback');live();slot=11 if action=='Equip' else 0 if action=='Unequip' else 9
+         need(next(x for x in e.inventory(subject.view) if x['id']==uid)['slot']==slot,'ACTUAL_SELECTED_OWN_UID_SLOT');exact()
+         state['uncertain_stage']=None;state['proof'].append({'item':name,'selected_UID':uid,'action':action,'operation':op,'slot':slot});persist()
++    async def observer_view(view):
++        routes=reviewed['closeup_routes'];current=await snap(subject,'subject-fresh-pose-for-'+view)
++        offset=routes['visual_front_offset_degrees'];side=routes['side_offset_degrees']
++        need(offset==0 and type(side) is int and side in (-90,90) and routes['observer_relative_offsets']==[3,1.5],'PROVEN_FRONT0_AND_REVIEWED_PERPENDICULAR_SIDE')
++        yaw=math.radians(current['owner_aim_projection']['yaw_degrees']+offset+(side if view=='side' else 0));p=current['current_position']
++        points=[[p['x']+d*math.sin(yaw),p['z']+d*math.cos(yaw)] for d in routes['observer_relative_offsets']]
++        state['ordinary_observer_targets_'+view]={'points':points,'from_replicated_position_yaw':True,'camera_or_pose_set':False};persist()
++        await walk(observer,points,'observer-ordinary-'+view)
+     persist()
+     try:
+-        await snap(subject,'head-initial-subject');await snap(observer,'head-initial-observer');exact(False)
+-        routes=reviewed['closeup_routes'];await walk(subject,routes['subject'],'subject-ordinary-park')
+-        current=await snap(subject,'subject-actual-settled-pose');offset=routes['visual_front_offset_degrees'];need(type(offset) is int and offset in (0,180) and routes['observer_relative_offsets']==[3,1.5],'EXPLICIT_REVIEWED_VISUAL_FRONT_AND_RELATIVE_APPROACH')
+-        yaw=math.radians(current['owner_aim_projection']['yaw_degrees']+offset);p=current['current_position'];points=[[p['x']+d*math.sin(yaw),p['z']+d*math.cos(yaw)] for d in routes['observer_relative_offsets']]
+-        state['ordinary_observer_targets']={'points':points,'from_replicated_position_yaw':True,'visual_front_offset_degrees':offset,'camera_or_pose_set':False};persist();await walk(observer,points,'observer-ordinary-close')
+-        await pair(28,'head-bare');await capture(observer,'world-head-bare-front',28,True)
+-        await subject.command({'kind':'menu','menu':'inventory'},'head-inventory');await capture(subject,'owner-inventory-head-bare',28)
+-        await subject.command({'kind':'menu','menu':'profile'},'head-profile-no-save');await subject.command({'kind':'wait','seconds':.25},'profile-hydrate-natural-frame')
+-        p=await snap(subject,'profile-readonly');need(p.get('profile_editor',{}).get('loaded') is True and p['profile_editor'].get('confirm') is False,'READONLY_PROFILE_EDITOR_NOT_CONFIRMED');await capture(subject,'owner-profile-head-no-save',28)
+-        await ui('Helmet','Equip','helmet-equip');await subject.command({'kind':'menu','menu':'close'},'helmet-world');await capture(observer,'world-head-helmet-front',30,True)
+-        await subject.command({'kind':'menu','menu':'inventory'},'helmet-preview');await capture(subject,'owner-inventory-helmet',30)
+-        await ui('Helmet','Unequip','helmet-restore-storage');await subject.command({'kind':'menu','menu':'close'},'helmet-off-world');await capture(observer,'world-head-restored-bare',28,True)
+-        for _,name,_ in HELD:
+-            await ui(name,'TakeInHands','held-'+name);await subject.command({'kind':'menu','menu':'close'},'held-'+name+'-world-no-use');await capture(subject,'new-hands-'+name+'-idle-no-use',28)
+-        await ui('Rifle','TakeInHands','restore-original-Rifle');await subject.command({'kind':'menu','menu':'close'},'restored-original-world')
++        await snap(subject,'neck-initial-subject');await snap(observer,'neck-initial-observer');exact(False)
++        need(type(reviewed['capture_optional_Medkit']) is bool,'EXPLICIT_OPTIONAL_MEDKIT_NO_USE')
++        await walk(subject,reviewed['closeup_routes']['subject'],'subject-ordinary-park')
++        await observer_view('front');await capture(observer,'neck-bare-front',28,'front')
++        await ui('Helmet','Equip','helmet-equip');await subject.command({'kind':'menu','menu':'close'},'helmet-world')
++        await capture(observer,'neck-helmet-front',30,'front')
++        await observer_view('side');await capture(observer,'neck-helmet-side',30,'side')
++        await ui('Helmet','Unequip','helmet-restore-storage');await subject.command({'kind':'menu','menu':'close'},'helmet-off-world')
++        await capture(observer,'neck-bare-side',28,'side')
++        if reviewed['capture_optional_Medkit']:
++            await ui('Medkit','TakeInHands','optional-Medkit');await subject.command({'kind':'menu','menu':'close'},'optional-Medkit-world-no-use')
++            await capture(subject,'same-candidate-Medkit-idle-no-use',28);state['optional_Medkit_observed']=True
++            await ui('Rifle','TakeInHands','restore-original-Rifle');await subject.command({'kind':'menu','menu':'close'},'restored-original-world')
+         await subject.refresh('subject-final');await observer.refresh('observer-final');await snap(subject,'subject-final-healthy');await snap(observer,'observer-final-healthy');exact(False)
+-        need(base.flags(e,subject)==base.flags(e,observer)==28 and len(state['frames'])==10,'RESTORED_FLAGS28_TEN_ACTUAL_FRAMES')
+-        state['status']='NATIVE_HEAD_FOUR_HELD_RESTORED_TYPED_HUMAN_AND_REPAIRKIT_PENDING';persist();return state
++        need(base.flags(e,subject)==base.flags(e,observer)==28 and len(state['frames'])==4+int(reviewed['capture_optional_Medkit']),'RESTORED_FLAGS28_FOUR_OR_FIVE_ACTUAL_FRAMES')
++        state['status']='NATIVE_NECK_V2_RESTORED_TYPED_HUMAN_REVIEW_PENDING';persist();return state
+     except Exception as error:state['failure']=e.code(error);persist();raise
+     finally:
+         if state.get('failure') and state['uncertain_stage'] is None and route.remaining()>=30:
+@@ -114,7 +120,7 @@
+                 s=e.native.read_private(subject.directory/'status.json');need(s.get('complete') is True and s.get('sequence')==subject.sequence and s.get('owner_public_id')==subject.owner,'NO_RESTORE_OVER_PENDING_COMMAND')
+                 await subject.refresh('cleanup-current-owned-slots')
+                 if next(r for r in e.inventory(subject.view) if r['id']==uids['Helmet'])['slot']==11:await ui('Helmet','Unequip','failure-helmet-restore')
+-                if next(r for r in e.inventory(subject.view) if r['id']==uids['Rifle'])['slot']!=9:await ui('Rifle','TakeInHands','failure-Rifle-restore')
++                if reviewed['capture_optional_Medkit'] and next(r for r in e.inventory(subject.view) if r['id']==uids['Rifle'])['slot']!=9:await ui('Rifle','TakeInHands','failure-Rifle-restore')
+                 await subject.refresh('cleanup-final-owned-slots');exact(False)
+             except Exception:state['restoration_pending']=True
+         elif state.get('failure'):state['restoration_pending']=True

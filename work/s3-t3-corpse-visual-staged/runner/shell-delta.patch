@@ -1,0 +1,170 @@
+--- a/work/s3-t3-visual-two-client-staged/runner/visual-two-v2.py
++++ b/work/s3-t3-corpse-visual-staged/runner/corpse-two.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Only guarded ordinary 47/48 clothing visual route; no purchase, medical, weapon or corpse intent."""
++"""Only fresh corpse visual namespace ordinary2/3: one guarded fire maximum, no reset/respawn/loot."""
+ import argparse
+ import asyncio
+ import fcntl
+@@ -58,12 +58,13 @@
+ 
+ 
+ async def run(args,started):
+-    need(args.execute_owned_qa and args.run=='t3-r1','EXPLICIT_OWNED_VISUAL_ONLY')
++    need(args.execute_owned_qa and args.run=='t3-visual-corpse-s3b-r1','EXPLICIT_OWNED_VISUAL_ONLY')
+     need(args.binding_manifest.absolute().parent==HERE and re.fullmatch(r'[0-9a-f]{64}',args.binding_manifest_sha256)
+          and sha(args.binding_manifest)==args.binding_manifest_sha256,'EXPLICIT_REVIEWED_BINDING')
+     own=json.loads(args.binding_manifest.read_text())
+     need(sha(Path(__file__))==args.driver_sha256==own['driver_sha256'],'EXPLICIT_REVIEWED_DRIVER')
+     need(own.get('execution_ready') is True and own.get('canonical_rebind_pending') is False and own.get('runtime_rebind_pending') is False,'STAGED_NOT_EXECUTABLE_NEW_CANONICAL_PENDING')
++    need(own.get('fresh_namespace_reviewed') is True and own.get('static_geometry_reviewed') is True,'FRESH_NAMESPACE_AND_ACTUAL_STATIC_GEOMETRY_REQUIRED')
+     counts=own['expected_counts'];need(all(type(counts.get(k)) is int and counts[k]>0 for k in ('source_files','full_bundle_files','server_full_bundle_files')),'EXACT_REVIEWED_COUNTS')
+     need(type(own['build_key']) is str and args.build_key==own['build_key'],'EXACT_NEW_BUILD_KEY')
+     pins={}
+@@ -97,12 +98,32 @@
+          and compiled['build_manifest_sha256']==args.client_build_manifest_sha256,'ACTUAL_COHERENT_COMPILE_WITNESS')
+     server=own['server_reference'];server_build=builds['builds'][server['build_key']]
+     need(len(server_build['files'])==counts['server_full_bundle_files'] and server_build['files'].get(server['game_assembly_relative_path'])==server['game_assembly_sha256'],'EXPLICIT_SERVER_FULL_BUNDLE_REFERENCE')
+-    e=module('visual_economy',ROOT/'tools/s3/economic-route.py');n=e.native
+-    metrics=module('visual_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('visual_phase',ROOT/'work/s3-t3-visual-two-client-staged/clothing-phases.py')
+-    values=n.isolated.load('t3-r1');population=n.read_private(n.isolated.run_path('t3-r1')/'private/population.json');runtime=n.read_private(args.runtime)
++    gp=own['geometry_proof'];need(gp in own['input_sha256'],'PINNED_ACTUAL_GEOMETRY_ARTIFACT')
++    geometry=json.loads((ROOT/gp).read_text())
++    need(geometry['purpose']=='devgame-s3-corpse-static-clearance-v1' and geometry['scope']=='static_world_only'
++         and geometry['source_manifest_sha256']==args.source_manifest_sha256 and geometry['build_manifest_sha256']==args.client_build_manifest_sha256
++         and geometry['scene_sha256']==sources.get(own['scene_target']) and geometry['source_scene_before_after_equal'] is True
++         and geometry['shoulder_to_muzzle_clear'] is True and geometry['nominal_head_ray_clear'] is True and geometry['ray_envelope_clear'] is True
++         and geometry['no_colliders_excluded'] is True and geometry['runtime_ballistic_proof'] is False,'ACTUAL_S3B_STATIC_ENVELOPE_NOT_OLD_VIS_OR_NPC_RAY')
++    for role in ('2','3'):
++        points=own['normal_walk_routes'][role];need(type(points) is list and 1<=len(points)<=16 and all(type(p) is list and len(p)==2 and all(type(x) in (int,float) and math.isfinite(x) and abs(x)<=50 for x in p) for p in points),'EXPLICIT_REVIEWED_NORMAL_APPROACH')
++        box=geometry['foot_bounds'][role];need(all(type(box[k][v]) in (int,float) and math.isfinite(box[k][v]) for k in ('min','max') for v in ('x','y','z'))
++             and all(0<=box['max'][v]-box['min'][v]<=1.5 for v in ('x','z')) and 0<=box['max']['y']-box['min']['y']<=.2,'BOUNDED_ROOT_APPROVED_ACTUAL_FOOT_BOXES')
++    need(own['normal_walk_routes']['2'][-1]==[11.5,-8] and own['normal_walk_routes']['3'][-1]==[9,-8],'SOURCE_PROPOSED_OUTSIDE_TRADER_FINAL_POINTS')
++    for view in ('front','side','back'):
++        points=own['corpse_walk_routes'][view];need(type(points) is list and 1<=len(points)<=8 and all(type(p) is list and len(p)==2 and all(type(x) in (int,float) and math.isfinite(x) and abs(x)<=50 for x in p) for p in points),'EXPLICIT_BOUNDED_NORMAL_CAMERA_WALK')
++    e=module('corpse_economy',ROOT/'tools/s3/economic-route.py');n=e.native
++    metrics=module('corpse_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('corpse_phase',ROOT/'work/s3-t3-corpse-visual-staged/runner/corpse-phase.py')
++    proposal=module('corpse_aim_proposal',ROOT/'work/s3-t3-corpse-visual-staged/aim-proposal.py')
++    values=n.isolated.load(args.run);population=n.read_private(n.isolated.run_path(args.run)/'private/population.json');runtime=n.read_private(args.runtime)
+     need(values['ready'] is True and population['seeded'] is True and values['run_id']==population['run_id']==runtime['run_id']
+          and values['server']==population['server_id']==runtime['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204
+          and not any(k.startswith('qa_') and v for k,v in runtime.items()),'OWNED_DEFAULT_EXISTING_NAMESPACE')
++    need(values['run']==args.run and values['initial_profile']==population['initial_profile']=='baseline' and not values.get('sustain_supplies') and not population.get('sustain_supplies')
++         and len(population['accounts'])==50 and values['run_id']==own['run_id'] and values['server']==own['server_id'],'EXPLICIT_FRESH_BASELINE50_NO_LOAD_CALENDAR_OR_OLD_CLINICAL')
++    before=own['typed_before'];need(before in own['input_sha256'],'ROOT_TYPED_FRESH_ZERO_CORPSE_BEFORE_REQUIRED')
++    fresh=json.loads((ROOT/before).read_text());need(fresh['run_id']==values['run_id'] and fresh['server_id']==values['server'] and fresh['corpse_entities_count']==0
++         and fresh['readonly_startup'] is True and fresh['transaction_read_only']=='on' and fresh['default_transaction_read_only']=='on','ACTUAL_ROOT_READONLY_BEFORE_NO_EXISTING_CORPSE')
+     pre=json.loads((ROOT/outer).read_text())
+     need(pre['runtime_path']==str(args.runtime.absolute()) and pre['runtime_sha256']==args.runtime_sha256 and pre['source_manifest_sha256']==args.source_manifest_sha256
+          and pre['build_manifest_sha256']==args.client_build_manifest_sha256 and pre['server_game_assembly_sha256']==server['game_assembly_sha256']
+@@ -110,11 +131,11 @@
+          and pre['world_log']==runtime['world_log'] and pre['default_fault_trace_off'] is True and pre['source'+str(counts['source_files'])+'_exact'] is True
+          and pre['server'+str(counts['server_full_bundle_files'])+'_exact'] is True and pre['authoritative_online_before_native']==0,'ROOT_ACTUAL_SERVER_SOURCE_RUNTIME_OUTER_GUARD')
+     await asyncio.to_thread(n.owned_common_preflight,values)
+-    output=HERE/'runs'/('visual-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
++    output=HERE/'runs'/('corpse-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
+     def save(name,data):
+         raw=json.dumps(data,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'PRIVATE_SUMMARY64K');n.isolated.private_write(output/name,raw)
+     args.client=args.client.absolute();args.headless=False;args.probe_metrics_only=False;args.probe_command_limit=600;args.probe_status_interval=.2
+-    args.route_id='visual-two-'+uuid.uuid4().hex;args.seconds=600
++    args.route_id='corpse-two-'+uuid.uuid4().hex;args.seconds=600
+     telemetry=metrics.WorldLogMetrics(Path(runtime['world_log']),values)
+     class Visual(e.Route):
+         def __init__(self):
+@@ -125,59 +146,31 @@
+                 need(sha(args.runtime)==args.runtime_sha256,'RUNTIME_CHANGED')
+                 need(telemetry.sample(time.monotonic())['authoritative_online']<=self.max_online,'OTHER_NATIVE_SESSION')
+                 index=output/'private-steps.json';need(not index.exists() or index.stat().st_size<=65536,'PRIVATE_INDEX64K');self.observed_at=time.monotonic()
+-    route=Visual();checkpoints={};baseline={};proof=[];failure=None;cleanup=[];phase_result=None
+-    for i in (47,48):
++    route=Visual();checkpoints={};proof=[];failure=None;cleanup=[];phase_result=None
++    for i in (2,3):
+         cp_path=own['checkpoints'][str(i)];need(cp_path in own['input_sha256'],'EXPLICIT_PINNED_CHECKPOINT_NO_LATEST')
+-        if i==48:need(own['input_sha256'][cp_path]=='355d8996504515b448fa642b23cbdbb95c27238cb453cac7a07535281bece8cb','FIXED_ACCEPTED_POST_CLINICAL48_BASELINE')
+         cp=n.read_private(ROOT/cp_path);s=cp['result']['snapshot'];row=e.find(population['accounts'],lambda r:r.get('ordinal')==i,'FIXED_ROLE')
+         need(cp['run_id']==values['run_id'] and cp['server_id']==values['server'] and cp['result']['readonly_inspection'] is True
+              and row['world_owner'] is False and row['account_id']!=values['owner_account'] and row['account_id']==s['character_id']
+              and s['health']==100 and s['blood_ml']==5000 and s['life']=='Conscious','SEALED_ORDINARY_HEALTHY_BASELINE')
+-        if i==47:
+-            anchor_path=own['baseline47_identity_anchor'];need(own['input_sha256'].get(anchor_path)=='f337aab499e599ab87fe6e4aec249746c03c2df174056cc8749328e7f0118d5e','SEALED_HISTORICAL47_IDENTITY_ANCHOR')
+-            anchor=n.read_private(ROOT/anchor_path)['result']['snapshot']
+-            need(all(s[k]==anchor[k] for k in ('character_id','body_id','public_id','money','health','life','blood_ml','ammunition'))
+-                 and sorted(s['items'],key=lambda x:x['uid'])==sorted(anchor['items'],key=lambda x:x['uid']),'EXPLICIT_NEW47_CHECKPOINT_SAME_BODY_ALL_TYPED_ITEMS_WALLET')
+-        checkpoints[i]=s;credential=n.read_private(n.isolated.run_path('t3-r1')/f'private/client-{i:02}.json',2048)
++        need(s['money']==10000 and s['general_xp']==0 and s['ammunition']>=2 and len(s['items'])==18,'PRISTINE_DEFAULT_ORDINARY_KIT_NOT_EARNED_PROGRESS')
++        checkpoints[i]=s;credential=n.read_private(n.isolated.run_path(args.run)/f'private/client-{i:02}.json',2048)
+         route.actors[i]=e.Actor(route,i,row,credential)
+-    lock=os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    lock=os.open(n.isolated.run_path(args.run)/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     try:
+         route.live();need(telemetry.sample(time.monotonic())['authoritative_online']==0,'FRESH_ZERO_BEFORE_BOTH_NATIVE')
+-        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/visual-two-clothing-v2-framing-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
++        n.isolated.private_write(n.isolated.run_path(args.run)/'private/corpse-visual-v1-first-only.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
+         loop=asyncio.get_running_loop()
+         for sig in (signal.SIGINT,signal.SIGTERM):loop.add_signal_handler(sig,route.interrupted.set)
+         heartbeat=asyncio.create_task(route.heartbeat())
+         try:
+-            for i in (47,48):
++            for i in (2,3):
+                 a=route.actors[i];route.max_online+=1;await a.boot();s=await a.command({'kind':'snapshot'},'initial-owner-healthy-pose');phase.health(s)
+                 need(s['blood']==5000 and s['owner_public_id']==checkpoints[i]['public_id'] and distance(s['current_position'],checkpoints[i]['position'])<=.5,'COLD_CONTINUE_OWN_SAVED_POSE_POINT5_NO_FALLBACK')
+                 cam=s.get('owner_aim_projection',{});need(all(type(cam.get(k)) is dict and all(type(cam[k].get(x)) in (int,float) and math.isfinite(cam[k][x]) for x in ('x','y','z')) for k in ('camera_position','camera_forward')),'ACTUAL_OWNER_CAMERA_PROJECTION')
+                 await a.refresh('sealed-initial-inventory');need(item_core(e.inventory(a.view))==item_core(checkpoints[i]['items'],True) and e.money(a.view)==checkpoints[i]['money'],'INITIAL_ALL_NATIVE_VISIBLE_UID_FIELDS_MONEY')
+-                baseline[i]=phase.fields(e,a)
+-            for i,points in ((47,((8,2.5),(9,-1),(9,.2))),(48,((8,2.5),(9,5.5),(9,4)))):
+-                for index,(x,z) in enumerate(points):await route.actors[i].move(x,z,'ordinary-clear-view-'+str(i)+'-'+str(index))
+-            await asyncio.sleep(.75);route.live()
+-            parked={i:await route.actors[i].command({'kind':'snapshot'},'actual-distinct-parking') for i in (47,48)}
+-            for s in parked.values():
+-                phase.health(s);need(-.1<=s['current_position']['y']<=.45 and distance(s['current_position'],{'x':0,'y':0,'z':6})<=12,'REAL_FREE_GROUND_SAFE_TRADER')
+-            need(2.5<=distance(parked[47]['current_position'],parked[48]['current_position'])<=5,'TWO_DISTINCT_SAFE_STANCES')
+-            for i in (47,48):
+-                camera=parked[i]['owner_aim_projection'];peer=parked[48 if i==47 else 47]['current_position']
+-                delta=[peer[k]+(1.2 if k=='y' else 0)-camera['camera_position'][k] for k in ('x','y','z')]
+-                length=math.sqrt(sum(x*x for x in delta));dot=sum(delta[j]*camera['camera_forward'][k] for j,k in enumerate(('x','y','z')))/length
+-                need(math.isfinite(dot) and dot>=.85,'ACTUAL_OWNER_CAMERA_FACES_PEER_AFTER_ORDINARY_WALK')
+-                proof.append({'actor':i,'ordinary_camera_peer_dot':dot,'framing_pixels_review_pending':True})
+-            config={'execution_ready':True,'post_clinical48_reviewed':own['post_clinical48_reviewed'],'new_purchases_allowed':False,
+-                    'owner_public_ids':{str(i):checkpoints[i]['public_id'] for i in (47,48)},'expected_uids':{str(i):[x['uid'] for x in checkpoints[i]['items']] for i in (47,48)}}
+-            phase_result=await phase.clothing_phases(e,route,config)
+-            captures=[x['capture'] for x in phase_result['proof'] if 'capture' in x]
+-            need(len(captures)==24 and all(c.get('avatar_camera_present') is True and c.get('graphics_device')=='Metal' and type(c.get('focused_at_capture')) is bool for c in captures),'24_ACTUAL_OWNER_CAMERA_METAL_PNGS')
+-            for i in (47,48):
+-                a=route.actors[i];await a.refresh('final-complete-old-UID-state');s=await a.command({'kind':'snapshot'},'final-owner-no-injury');phase.health(s)
+-                need(phase.fields(e,a)==baseline[i] and item_core(e.inventory(a.view))==item_core(checkpoints[i]['items'],True)
+-                     and e.money(a.view)==checkpoints[i]['money'] and sum(x['quantity'] for x in e.inventory(a.view) if x['template'] in (3,32))==checkpoints[i]['ammunition']
+-                     and s['clothing_projection']['owner_equipment_flags']==28,'FINAL_UID_SLOTS_FIELDS_MONEY_AMMO_FLAGS28_EXACT')
+-                proof.append({'actor':i,'same_visible_UID_fields':True,'wallet_ammo_flags28_restored':True,'final_position':s['current_position'],'persistent_bodyID_and_Origin_typed_after':'ROOT_REQUIRED'})
++            phase_result=await phase.run_phase(e,route,proposal,checkpoints,own,geometry,item_core)
++            proof.append({'corpse_feed_or_renderer_structured_check':False,'typed_unique_corpse_full_UID_5percentfee_and_frames':'ROOT_REVIEW_REQUIRED','one_real_fire_only':phase_result['fire_attempts']==1})
+         except Exception as error:failure=e.code(error)
+         finally:
+             route.interrupted.set();heartbeat.cancel();await asyncio.gather(heartbeat,return_exceptions=True)
+@@ -188,15 +181,15 @@
+             except Exception:failure=failure or 'FINAL_SOURCE_FULLAPP_INPUT_DRIFT'
+             if time.monotonic()-started>600:failure=failure or 'TOTAL600_WITH_CLEANUP'
+             save('binding.json',{'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'inputs':own['input_sha256'],'source_manifest_sha256':args.source_manifest_sha256,'full_source_count':len(sources),'full_app_count':len(files),'runtime_sha256':args.runtime_sha256,'full_build_manifest_sha256':args.client_build_manifest_sha256,'helper_sha256':args.helper_sha256})
+-            if phase_result is not None:save('clothing-evidence.json',phase_result)
+-            save('summary.json',{'status':'NATIVE_CLOTHING_TYPED_ART_REVIEW_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,
+-                 'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()], 'new_purchases':0,'new_shots':0,'medical_actions':0,'new_corpses':0,'armor_helmet_corpse':'SEPARATE_PENDING_GATES','all_art_or_T3_PASS':False})
++            if phase_result is not None:save('corpse-evidence.json',phase_result)
++            save('summary.json',{'status':'NATIVE_ONE_SHOT_DEAD_FRAMES_ROOT_TYPED_ART_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,
++                 'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()], 'new_purchases':0,'script_fire_attempts':phase_result['fire_attempts'] if phase_result else 'SEE_PRIVATE_PROGRESS','medical_actions':0,'corpse_DTO_Count_observed':False,'Root_unique_corpse_typed_proof_pending':True,'all_art_or_T3_PASS':False})
+     finally:fcntl.flock(lock,fcntl.LOCK_UN);os.close(lock)
+-    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_CLOTHING_TYPED_ART_REVIEW_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
++    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_ONE_SHOT_DEAD_FRAMES_ROOT_TYPED_ART_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
+ 
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute-owned-qa',action='store_true');p.add_argument('--run',choices=['t3-r1'],required=True)
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute-owned-qa',action='store_true');p.add_argument('--run',choices=['t3-visual-corpse-s3b-r1'],required=True)
+     p.add_argument('--binding-manifest',type=Path,required=True);p.add_argument('--binding-manifest-sha256',required=True);p.add_argument('--driver-sha256',required=True)
+     p.add_argument('--client',type=Path,required=True);p.add_argument('--client-sha256',required=True);p.add_argument('--build-key',required=True);p.add_argument('--helper-sha256',required=True)
+     for field in ('runtime','source-manifest','client-build-manifest','helper-manifest'):p.add_argument('--'+field,type=Path,required=True);p.add_argument('--'+field+'-sha256',required=True)
+@@ -205,4 +198,4 @@
+ 
+ if __name__=='__main__':
+     try:raise SystemExit(main())
+-    except Exception as error:print('VISUAL_TWO_REFUSED_'+(str(error) if isinstance(error,ValueError) else type(error).__name__),file=sys.stderr);raise SystemExit(1)
++    except Exception as error:print('CORPSE_VISUAL_REFUSED_'+(str(error) if isinstance(error,ValueError) else type(error).__name__),file=sys.stderr);raise SystemExit(1)

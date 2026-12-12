@@ -1,0 +1,94 @@
+        static Vector3 V3(JToken a)
+        {
+            Need(a is JArray v&&v.Count==3,"PLAN_VECTOR3");
+            var p=new Vector3((float)a[0],(float)a[1],(float)a[2]);
+            Need(!float.IsNaN(p.x)&&!float.IsInfinity(p.x)&&!float.IsNaN(p.y)&&!float.IsInfinity(p.y)&&!float.IsNaN(p.z)&&!float.IsInfinity(p.z),"PLAN_FINITE");return p;
+        }
+        static Vector2 V2(JToken a)
+        {
+            Need(a is JArray v&&v.Count==2,"PLAN_VECTOR2");var p=new Vector2((float)a[0],(float)a[1]);
+            Need(!float.IsNaN(p.x)&&!float.IsInfinity(p.x)&&!float.IsNaN(p.y)&&!float.IsInfinity(p.y),"PLAN_UV_FINITE");return p;
+        }
+        static Vector3 Weights(JToken a,int offset)
+        {
+            Need(a is JArray v&&v.Count==offset+3,"PLAN_BARYCENTRIC_FORMAT");
+            var w=new Vector3((float)a[offset],(float)a[offset+1],(float)a[offset+2]);
+            Need(w.x>=-.000001f&&w.y>=-.000001f&&w.z>=-.000001f&&w.x<=1.000001f&&w.y<=1.000001f&&w.z<=1.000001f&&Mathf.Abs(w.x+w.y+w.z-1)<.000001f,"PLAN_BARYCENTRIC_RANGE");return w;
+        }
+        sealed class SourceMesh
+        {
+            public readonly Vector3[] V,N;public readonly Vector2[] UV;public readonly int[] I;
+            public SourceMesh(Mesh mesh){V=mesh.vertices;N=mesh.normals;UV=mesh.uv;I=mesh.triangles;}
+        }
+        static Vector3 Lift(SourceMesh mesh,int triangle,Vector3 w)
+        {
+            var ix=mesh.I;var v=mesh.V;Need(triangle>=0&&triangle<ix.Length/3,"PLAN_SOURCE_TRIANGLE");int n=triangle*3;
+            return v[ix[n]]*w.x+v[ix[n+1]]*w.y+v[ix[n+2]]*w.z;
+        }
+        static JToken PlanTarget(JToken target)
+        {
+            Need(Hash(Plan)==PlanSha,"PLAN_SHA");var p=JObject.Parse(Read(Plan));
+            return ((JArray)p["targets"]).Single(t=>(string)t["id"]==(string)target["id"]);
+        }
+        static Mesh BuildMesh(JToken target)
+        {
+            var plan=PlanTarget(target);Need(JToken.DeepEquals(plan["sourceSupportMesh"],target["support"]),"PLAN_EXACT_SUPPORT_PIN");
+            var source=AssetDatabase.LoadAssetAtPath<Mesh>((string)target["support"]["path"]);Need(source!=null&&source.isReadable,"PLAN_SOURCE_READABLE");
+            var fill=plan["fill"];var pos=(JArray)fill["positions"];var nn=(JArray)fill["normals"];var uu=(JArray)fill["uv0"];var provenance=(JArray)fill["sourceTriangleAndBarycentric"];var raw=(JArray)fill["triangles"];
+            Need(pos.Count>0&&pos.Count<=10000&&pos.Count==nn.Count&&pos.Count==uu.Count&&pos.Count==provenance.Count&&raw.Count==pos.Count&&pos.Count%3==0,"PLAN_FILL_BUDGET");
+            var vertices=new List<Vector3>();var normals=new List<Vector3>();var uv=new List<Vector2>();var indices=new List<int>();
+            var sourceArrays=new SourceMesh(source);var sn=sourceArrays.N;var su=sourceArrays.UV;var si=sourceArrays.I;Need(sn.Length==source.vertexCount&&su.Length==source.vertexCount,"PLAN_SOURCE_ATTRIBUTES");
+            for(int i=0;i<pos.Count;i++)
+            {
+                Need((int)raw[i]==i,"PLAN_FILL_SEQUENTIAL");var row=provenance[i];int tri=(int)row[0];var w=Weights(row,1);var actual=V3(pos[i]);
+                Need(Vector3.Distance(actual,Lift(sourceArrays,tri,w))<.00002f,"PLAN_FILL_SOURCE_POSITION");
+                int n=tri*3;var expectedN=(sn[si[n]]*w.x+sn[si[n+1]]*w.y+sn[si[n+2]]*w.z).normalized;
+                var expectedUV=su[si[n]]*w.x+su[si[n+1]]*w.y+su[si[n+2]]*w.z;
+                Need(Vector3.Distance(V3(nn[i]),expectedN)<.00002f&&Vector2.Distance(V2(uu[i]),expectedUV)<.00002f,"PLAN_FILL_SOURCE_ATTRIBUTES");
+                vertices.Add(actual);normals.Add(V3(nn[i]));uv.Add(V2(uu[i]));indices.Add(i);
+                if(i%3==2)Need(Vector3.Cross(vertices[i-1]-vertices[i-2],vertices[i]-vertices[i-2]).y>0,"PLAN_FILL_UP");
+            }
+            var seam=plan["seam"];var pp=(JArray)seam["positions"];var pairs=(JArray)seam["sourceEndpointPairs"];var tris=(JArray)seam["triangles"];
+            Need(pairs.Count<=2000&&pp.Count==pairs.Count*4&&tris.Count==pairs.Count*6,"PLAN_SEAM_BUDGET");
+            var allRows=((JArray)JObject.Parse(Read(Inputs))["targets"]).SelectMany(t=>(JArray)t["groundAllowlist"]).ToArray();
+            var meshCache=new Dictionary<string,SourceMesh>(StringComparer.Ordinal);meshCache[(string)target["support"]["path"]]=sourceArrays;
+            for(int i=0;i<pairs.Count;i++)
+            {
+                var pair=pairs[i];var old=pair["oldVisual"];var sr=pair["support"];
+                Need((string)sr["target"]==(string)target["id"]&&(string)sr["mesh"]==(string)target["support"]["path"],"PLAN_SEAM_SUPPORT_IDENTITY");
+                string path=(string)old["mesh"];Need(allRows.Any(r=>(string)r["path"]==path&&(long)r["goFileId"]==(long)old["goFileId"]),"PLAN_SEAM_OLD_VISUAL_ALLOWLIST");
+                if(!meshCache.TryGetValue(path,out var oldMesh)){var loaded=AssetDatabase.LoadAssetAtPath<Mesh>(path);Need(loaded!=null&&loaded.isReadable,"PLAN_SEAM_OLD_MESH");oldMesh=new SourceMesh(loaded);meshCache.Add(path,oldMesh);}
+                var p=new[]{V3(pp[i*4]),V3(pp[i*4+1]),V3(pp[i*4+2]),V3(pp[i*4+3])};
+                for(int end=0;end<2;end++)
+                {
+                    var sp=Lift(sourceArrays,(int)sr["triangle"],Weights(pair["supportBarycentric"][end],0));
+                    var vp=Lift(oldMesh,(int)old["triangle"],Weights(pair["oldVisualBarycentric"][end],0));
+                    Need(Vector3.Distance(p[end],sp)<.00002f&&Vector3.Distance(p[3-end],vp)<.00002f&&Vector2.Distance(XZ(p[end]),XZ(p[3-end]))<.000001f,"PLAN_SEAM_MEASURED_ENDPOINT");
+                }
+                float measured=Mathf.Max(Mathf.Abs(p[0].y-p[3].y),Mathf.Abs(p[1].y-p[2].y));
+                Need(Mathf.Abs(measured-(float)pair["maxMeasuredGap"])<.00002f,"PLAN_SEAM_MEASURED_GAP");
+                float length=Vector2.Distance(XZ(p[0]),XZ(p[1]));var uv4=new[]{Vector2.zero,new Vector2(length*.5f,0),new Vector2(length*.5f,(p[2].y-p[1].y)*.5f),new Vector2(0,(p[3].y-p[0].y)*.5f)};
+                int[] local={0,1,2,0,2,3};
+                for(int k=0;k<6;k++)Need((int)tris[i*6+k]==i*4+local[k],"PLAN_SEAM_WINDING_SEQUENCE");
+                for(int k=0;k<6;k+=3)
+                {
+                    var cross=Vector3.Cross(p[local[k+1]]-p[local[k]],p[local[k+2]]-p[local[k]]);
+                    // A triangular wedge has one collapsed quad half at a height equality.
+                    // Omit exactly zero-area float triangles only; do not lower or offset geometry.
+                    if(cross.sqrMagnitude==0)continue;var normal=cross/Mathf.Sqrt(cross.sqrMagnitude);
+                    for(int v=0;v<3;v++){indices.Add(vertices.Count);vertices.Add(p[local[k+v]]);normals.Add(normal);uv.Add(uv4[local[k+v]]);}
+                }
+            }
+            Need(vertices.Count<65535,"PLAN_16BIT_VERTEX_BUDGET");
+            var mesh=new Mesh{name="Ground78 clipped fill and measured seam / "+(string)target["id"]};
+            mesh.SetVertices(vertices);mesh.SetNormals(normals);mesh.SetUVs(0,uv);mesh.SetTriangles(indices,0);mesh.RecalculateBounds();mesh.RecalculateTangents();return mesh;
+        }
+        static void ValidateMesh(JToken target,Mesh actual)
+        {
+            Need(actual!=null&&actual.isReadable&&actual.subMeshCount==1,"DERIVED_MESH_READABLE");var expected=BuildMesh(target);
+            try
+            {
+                Need(actual.vertices.SequenceEqual(expected.vertices)&&actual.normals.SequenceEqual(expected.normals)&&actual.uv.SequenceEqual(expected.uv)&&actual.triangles.SequenceEqual(expected.triangles)&&actual.tangents.SequenceEqual(expected.tangents)&&actual.bounds.Equals(expected.bounds),"DERIVED_MESH_EXACT_ARRAYS");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(expected); }
+        }

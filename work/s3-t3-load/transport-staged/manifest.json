@@ -1,0 +1,34 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "state": "STAGED_ONLY_NOT_COMPILED_NOT_RUN",
+  "files": [
+    {
+      "path": "tools/s3/run-isolated.py",
+      "before_sha256": "0f0a728580a25e6595bc67704808cc30aaadc748fb772efa7acffac84447fd2a",
+      "after_sha256": "8712951a2bcf8db3b06b401098ddc9d233f14521fc87e35c0d6f82ffdf34dfc3"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before_sha256": "a62f6d7f8e8da207e3a22c33746f7f106ca179780bc3893e241ea766ac091a0c",
+      "after_sha256": "0da427a165e6a6f4628e97293b6629b88603e2a34210ad54dd6ee3bb1cbfa1f8"
+    }
+  ],
+  "layout_dependency": {
+    "manifest_path": "work/s3-t3-load/layout-staged/manifest.json",
+    "manifest_sha256": "75d358126ecf4ed8cee95f46baaeff5756fd27cd76f23b98a7189a190403e887",
+    "isolated_after_sha256": "7dd17f547b330eb6f20583b4aa1ba8f68ed67b14200a611d8d4dc27dc79b3087",
+    "api": "population(...,load_sites=None); load_sites_report(path,expected_sha256=None)",
+    "cli": "population --load-sites PATH"
+  },
+  "helper_only_change": "tolerance<.15f -> tolerance<.05f",
+  "linux_runtime_abi_changed": false,
+  "client_builds_required": [
+    "Mac24",
+    "Win5"
+  ],
+  "mac23_load_ready": false,
+  "active_changed": false,
+  "comms_ownerprofile_paint_fire_or_other_pins_changed": false,
+  "typed_profile_sources_changed": false,
+  "unity_native_apps_network_sql_services_tests": "NOT_RUN"
+}

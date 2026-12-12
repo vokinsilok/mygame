@@ -1,0 +1,47 @@
+{
+  "old": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/postdiag55-ordinary-return50-on56/assess-ordinary-return50.py",
+    "sha256": "f76bc435d12f84ef344556336823f59bc6452e6468c378544cdec0b1343c5b86"
+  },
+  "new": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/posttight58-ordinary-return19-on58/assess-ordinary-return19.py",
+    "sha256": "376b4122abe0f9a8b2f3fd6fc760344d4161524dfcd4375b757be199347d7748"
+  },
+  "ordered_replacements": [
+    [
+      "retake-capture-77cde72fc86a4e87a656624e8fcbd4b9",
+      "retake-capture-3519197248a14a039ff4b079be61d2db"
+    ],
+    [
+      "e2e7e985f36691cc60ced37cb4cbef914a924f8e25edc2f1d0b5c523a989a39e",
+      "d2b77d99f3f28aa4b2a88e9e6ef8fd6e8878fa46b0b7ae123724d6666ab0183d"
+    ],
+    [
+      "abc2768353d8db853937701db86541e5e077d682d27f6ffc6d8b2d29dc7e77f3",
+      "c99d4490298d33e1303abe192a9e6bcb70e2d1db5986733e6959183cd295f9b9"
+    ],
+    [
+      "==2108",
+      "==2104"
+    ],
+    [
+      "all2108_items13",
+      "all2104_items13"
+    ],
+    [
+      "ROOT56_FULL50_POST55_DIAGNOSTIC_ORDINARY_RETURN50",
+      "ROOT58_FULL50_POST_TIGHT_FIX_ORDINARY_RETURN19"
+    ],
+    [
+      "allowed=set(range(50));changed=[];vitals=Counter();uids=set()",
+      "targets={x['ordinal']:x for x in pop['accounts']};allowed={x['ordinal'] for x in b['characters'] if any(abs(x['position'][k]-targets[x['ordinal']][k])>.08 for k in ['x','y','z'])};assert allowed=={0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19};changed=[];vitals=Counter();uids=set()"
+    ],
+    [
+      "    target=next(x for x in pop['accounts'] if x['ordinal']==ordinal)",
+      "    if ordinal not in allowed:assert {k:v for k,v in new.items() if k!='row_version'}=={k:v for k,v in old.items() if k!='row_version'},('NOT_SELECTED_PAYLOAD_CHANGED',ordinal)\n    target=next(x for x in pop['accounts'] if x['ordinal']==ordinal)"
+    ]
+  ],
+  "full_inverse_exact": true,
+  "only_derived19_natural_changes_notselected_fullpayload_except_monotonicrowversion_exact": true,
+  "all50parking08_fullcore_items_moneyhealthXP_progress_guards_retained": true
+}

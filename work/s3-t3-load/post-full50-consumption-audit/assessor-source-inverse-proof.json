@@ -1,0 +1,39 @@
+{
+  "donor": "de7c95fff3f6b6ba00e25aa8ffd181fc9b64cd3998851505e8cd384799f29737",
+  "base_full_inverse_exact": true,
+  "whole_hashes_only": true,
+  "replacements": {
+    "ROOT49": "ROOT50",
+    "all_old_uid_except_confirmed_food_consumption_retained": "all_old_uid_except_confirmed_food_and_depleted_water_consumption_retained",
+    "1250": "2000",
+    "2170": "2163",
+    "2177": "2170",
+    "0f1702eda1c8d6a6e451ffcfa24d00ee440581cd43e24359e258da3dd5586251": "bbd4b2b09c0d5263541e267c8ca8caa7e5fa42239a2351c90d07f063c54bc786",
+    "960b91fe67f304e7fae4f3e66d163c03c023194f8059f0a902afca6eb0539275": "d8e1a64b21c335d71a1287a7489c0f58194af027c68f04a2e7b6adaec5feb8d3",
+    "c23bfe6ee2af82b72b2d9aba41117f916e27a894ad6b8937e3553c4e6d350799": "418875eb31e602bd480e35281714c0f1d22b8d65c734a228b8133969cbd87702",
+    "current49": "current50",
+    "retake-capture-787c1f05d8f741f8acab51a4ab43c6df": "retake-capture-e7846a376a434af2a1d4bce62c346276",
+    "==(7,1250,12)": "==(5,2000,13)",
+    "retake-capture-366b9078699249a2a6f892e5ac0281a1": "retake-capture-badef7d75d064758b736ee374753b99a",
+    "post-full49-consumption-audit": "post-full50-consumption-audit",
+    "{20,21,22,23,26}": "{10,11,12,13,14,24}",
+    "t3-load-meshy-r1-20261107-214624-75d22b41": "t3-load-meshy-r1-20261107-222017-bc1aebc1",
+    "len(removed)==7 and len(water)==5": "len(removed)==5 and len(water)==6 and len(depleted)==2",
+    "07946708730af91143810d03f4e96762f186eec1d0907e023439c12026b7671d": "c29b66e0a80fffb380ebad9290b91f71d7f03d7bb1f22ea849cc096fe627c980",
+    "confirmed_food_uid_removals7": "confirmed_food_uid_removals5",
+    "'food_removed':7": "'food_removed':5",
+    "e0d8d478a6ff7bd76ba47fce9b389f8dad94add0445d4e00df6c2ac4812dc846": "572de151c7e9e827f0c830710a8b5d24b7d471866cfb9533460a52e572d203da",
+    "confirmed_water_uses5_ml": "confirmed_water_uses8_ml",
+    "removed=[];water=[]": "removed=[];water=[];depleted=[]",
+    "c226750605dafd7f17f5e87728a26d6dc7f37e8a241430d1a97e153ae70c8c29": "f1b7fbd11a8e8f64e859a28b18c98171572e30c2f74bf2a621a9ecd9ddbde277",
+    "candidate-49-main-thread-lane-b0": "candidate-50-inventory-hands-preview",
+    "    for uid in set(olditems)-set(newitems):assert olditems[uid]['Template']==9 and olditems[uid]['Quantity']==1;removed.append((ordinal,uid))": "    for uid in set(olditems)-set(newitems):\n        item=olditems[uid]\n        if item['Template']==9:assert item['Quantity']==1;removed.append((ordinal,uid))\n        else:assert item['Template']==10 and item['Quantity']==1 and item['WaterMl']==250 and ordinal in {0,2};depleted.append((ordinal,uid))",
+    "{0,1,2,3,4,23,24}": "{5,6,7,8,9}"
+  },
+  "extra_exact_scope_assertions": "assert replay['hands_only_count']==1 and replay['depleted_water_uids']==2 and replay['hands_only_native25_operation']=='9d390467-8e48-587b-b754-b7d0103c675f'\n",
+  "extra_report_fields": [
+    "confirmed_depleted_water_uid_removals2",
+    "confirmed_extra_hands_only_actor25_native_ack"
+  ],
+  "final_sha256": "bcc2bdfe7ef9cc9967a6f2c3bfbf11779fc03db25974d166d07e03264c93a0c4"
+}

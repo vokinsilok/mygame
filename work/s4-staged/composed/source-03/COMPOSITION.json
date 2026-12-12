@@ -1,0 +1,1256 @@
+{
+  "status": "source-proposals-composed-not-promoted-not-compiled-not-tested",
+  "planSha256": "69088a1c3ca3e5f59d26acf1208657c4829e0b51c471cc02d029c8a24b8f2f5d",
+  "sourceSetSha256": "5f410462120670f13653de8e6cd35d858d772aa19be3c4470b8ec9aab4f19213",
+  "packages": [
+    {
+      "name": "Territories",
+      "manifestSha256": "b3b407e0e29e01d8f3595990307b34c125e79ad8a997b461c5037c79512458f4",
+      "parent": "root",
+      "changedSources": 6
+    },
+    {
+      "name": "Vehicles",
+      "manifestSha256": "9d0a5be24eebee3f934b079466feeb02e8db454f586a1d6df950948c4a7a33bc",
+      "parent": "root",
+      "changedSources": 10
+    },
+    {
+      "name": "WorldIntegration",
+      "manifestSha256": "5e0fd97e507d39c724283f128db69302edde8fc8ac815feb68d438e79d3b1b75",
+      "parent": "root",
+      "changedSources": 14
+    },
+    {
+      "name": "VehiclePhysics",
+      "manifestSha256": "342a308222fdcc13c2c5612394c05f9eac786278ed3d1a19df8d719311bf94eb",
+      "parent": "root",
+      "changedSources": 8
+    },
+    {
+      "name": "VehicleSeating",
+      "manifestSha256": "c4c5a49c57633345e96d5b8c29d3a80b349caf7a97076044ff2a46fe0a8bed79",
+      "parent": "root",
+      "changedSources": 8
+    },
+    {
+      "name": "ZonePopulation",
+      "manifestSha256": "fd5ca292e975cc6457e839500af1f0b8c72bc27bc799e9fd3133acfd5065f49f",
+      "parent": "root",
+      "changedSources": 5
+    },
+    {
+      "name": "ZoneEvents",
+      "manifestSha256": "0cadc9041f250e16c1e9521643f0beeb984fa8e976985053cb3cd3ec0217b287",
+      "parent": "root",
+      "changedSources": 4
+    },
+    {
+      "name": "ZoneMechanics",
+      "manifestSha256": "a00177c0d7351b8cd5dd0612c5a2aa86dcace8fb591320a1f7e3b1a29ade953b",
+      "parent": "root",
+      "changedSources": 22
+    },
+    {
+      "name": "WorldStreaming",
+      "manifestSha256": "e24642b36ab9b35e9469bb042aea6c3da18a4df1c9958d305ca0e3f580687455",
+      "parent": "root",
+      "changedSources": 8
+    },
+    {
+      "name": "WorldClimate",
+      "manifestSha256": "42a3d044addeef40de0624de462ea2c2da720270dc554a6af23c0dd778105bcd",
+      "parent": "root",
+      "changedSources": 4
+    },
+    {
+      "name": "WorldContent",
+      "manifestSha256": "801701dc45669c3222b725881c4ed83e1f13bb7c3b827f6fe3f635daec185996",
+      "parent": "root",
+      "changedSources": 2
+    },
+    {
+      "name": "TerritoryUI",
+      "manifestSha256": "3496d7989f1136aff1bf6a1f8f0237f6b243b87bfc035532c97c43401cc7cf4d",
+      "parent": "root",
+      "changedSources": 9
+    },
+    {
+      "name": "VehicleAuthority",
+      "manifestSha256": "43c19113fa2befeaa359fd87225e02ec824b5ada11f59a36a861c38c22e048be",
+      "parent": "WorldIntegration",
+      "changedSources": 15
+    },
+    {
+      "name": "TerritoryServerUI",
+      "manifestSha256": "345e25be007a8635c609ef0b443e3d6e1d8461d93fc98f695c66bb3fcdf95190",
+      "parent": "WorldIntegration",
+      "changedSources": 12
+    },
+    {
+      "name": "CatalogMerge",
+      "manifestSha256": "1b560b984b01725cdd0f64d62a1709d3e55a4b6e2a844d3cc81ce2ff0a3658ec",
+      "parent": "ZonePopulation",
+      "changedSources": 12
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "sha256": "d7ea545d593e37b27a2aa81377e6b2c8a43e451c4fc5b293cca3b6ae0c4acc53",
+      "bytes": 27907,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+      "sha256": "69fe499f2d7759c26e9977272c846864aa118fc8055ee2160a412d8ae7a2603f",
+      "bytes": 14111,
+      "writers": [
+        "ZonePopulation",
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "sha256": "3a79b9483d9df4301346dba9cd75350f33373beb1c9fc5a159de2340cdf3463f",
+      "bytes": 6939,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "sha256": "9e0b32228b0bf43ad53a37ed9d3f274b51c1f9abed53137d21b74060d3ca01ee",
+      "bytes": 21368,
+      "writers": [
+        "ZonePopulation",
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs",
+      "sha256": "e8ae7ed311f98b771ddae015867db4c54008aa125d751d068e3ff197ab4775bc",
+      "bytes": 6630,
+      "writers": [
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs",
+      "sha256": "d01169c10c6d66b1ec4d6e552d5de00d69b1080da43be48daab02e56e742fe4b",
+      "bytes": 28189,
+      "writers": [
+        "ZonePopulation",
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs",
+      "sha256": "3d866e20697977ea5d707b28ac922eaa48f3df38e80996a6562a6023e44f4ad2",
+      "bytes": 21199,
+      "writers": [
+        "ZoneMechanics",
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs",
+      "sha256": "685519b6a3fbffe13e2a5755dc25fae6497c41a6c23b2bd974fcb446d20ae89f",
+      "bytes": 44938,
+      "writers": [
+        "ZonePopulation",
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs",
+      "sha256": "4fc4b5665a1d2934daf0b33f4763b0df4e111671d55ddd7c38d10028d9b521d0",
+      "bytes": 69714,
+      "writers": [
+        "WorldIntegration",
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs",
+      "sha256": "725d22e1f39dd4c03f3e7846b39a58345d7ff4fe8eb24b2700a052dd2a90cf91",
+      "bytes": 45249,
+      "writers": [
+        "WorldIntegration"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs",
+      "sha256": "d4de030e29f5ab4131df8f8f0f5dcd07f6c590996ddcd41e393181ff09457e3d",
+      "bytes": 40671,
+      "writers": [
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs",
+      "sha256": "0ef692e63ecbb13cdc86a41d7e08c802721e3386605996b7b7bbd890d3296aae",
+      "bytes": 14080,
+      "writers": [
+        "WorldClimate"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs.meta",
+      "sha256": "7d2160a4251d381e74235ae3194053a396535ee3477f4dc4d385df7216f00a78",
+      "bytes": 60,
+      "writers": [
+        "WorldClimate"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ClimatePresentation.cs",
+      "sha256": "b1151e27d97d16ee59e5e6eda75dc5db721da32260adc13c4bb534017f64fc61",
+      "bytes": 8296,
+      "writers": [
+        "WorldClimate"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ClimatePresentation.cs.meta",
+      "sha256": "9e5bb51a48cab73d4d24b775e40ab739bac0c56e70cc1d6adf648ef155637dca",
+      "bytes": 60,
+      "writers": [
+        "WorldClimate"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4InterestIndex.cs",
+      "sha256": "40e7b4aee57b1949f9c7dbba7da9e452637659fbad50027d201b8f0d15da96ff",
+      "bytes": 17312,
+      "writers": [
+        "WorldStreaming"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4InterestIndex.cs.meta",
+      "sha256": "71dd5c0f74289c5e0a40b8fa4cdeb0ae5788b0c5d84bfedd19f9114f7049f677",
+      "bytes": 60,
+      "writers": [
+        "WorldStreaming"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4NetworkInterest.cs",
+      "sha256": "f6a4f882b9ab41ef53fffc6b0816493b45c463299496a4510d0d5f44a3e46950",
+      "bytes": 13071,
+      "writers": [
+        "WorldStreaming"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4NetworkInterest.cs.meta",
+      "sha256": "737ff1d70bb6d6d26359d90ebe837ccfbe29ed90825f8e218d8ca5b0ce8df0d8",
+      "bytes": 60,
+      "writers": [
+        "WorldStreaming"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4QuestCatalog.cs",
+      "sha256": "32672666e127f559f79c53065378b93700df2516b9cb6d3bcefb20b1527bd7bd",
+      "bytes": 13883,
+      "writers": [
+        "WorldContent"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4QuestCatalog.cs.meta",
+      "sha256": "943e856f414ce7abb1bd5645230b366600ecf8d1735c0e8db9223dce4ec83a30",
+      "bytes": 60,
+      "writers": [
+        "WorldContent"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ShelterStructure.cs",
+      "sha256": "741f5cb38b66517d25e0e0c1cd02cee5db90bbb2ef594b73f9b88acf52c10996",
+      "bytes": 315,
+      "writers": [
+        "ZoneEvents"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ShelterStructure.cs.meta",
+      "sha256": "2b917c91471b839c7a8088e5f7685de4664bec67050caa84f69980c5249f4694",
+      "bytes": 60,
+      "writers": [
+        "ZoneEvents"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs",
+      "sha256": "bbec6ca8b59d66b1f7fb7d940bf60cd7ac3f38f8131f545a6fc4c33eb60bc857",
+      "bytes": 15280,
+      "writers": [
+        "WorldStreaming"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs.meta",
+      "sha256": "8ac58d1092722d415aeb27dc9cf42e5c27701ef233e0eb6d341df2129b5bd055",
+      "bytes": 60,
+      "writers": [
+        "WorldStreaming"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceTileContent.cs",
+      "sha256": "c44e48b6d7b06fe814b1f0d4f07f92dddd3c81c9b64041f7af5458ec94f5a9f9",
+      "bytes": 457,
+      "writers": [
+        "WorldStreaming"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceTileContent.cs.meta",
+      "sha256": "07705abf43e61501e693eefe0720fca69b81194a78badc538a4c6e9b548cd8c0",
+      "bytes": 60,
+      "writers": [
+        "WorldStreaming"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Territories.cs",
+      "sha256": "7b7cd01aa9414ce9a3017c0a447a5253dc7b87311296275a6516488df17cc1cf",
+      "bytes": 13444,
+      "writers": [
+        "Territories"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Territories.cs.meta",
+      "sha256": "4b6796bd2bb536a3a008f088b9f458e159ea3a5ef906de5ac8446c62a7690686",
+      "bytes": 60,
+      "writers": [
+        "Territories"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryAdmission.cs",
+      "sha256": "6b05a32bc0477dac84c2b81a6e82839cf6d024cbb45bc21c92a45296c7f471ba",
+      "bytes": 9246,
+      "writers": [
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryAdmission.cs.meta",
+      "sha256": "a0cfc920409dec92d30ad1e0360048e57f6f108d05cead46ac87479fe52b0804",
+      "bytes": 60,
+      "writers": [
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRewards.cs",
+      "sha256": "203d53c90e0bf74ce9363e38c9c9c49dadfd4b97277334b281179e3391257a1f",
+      "bytes": 27739,
+      "writers": [
+        "Territories"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRewards.cs.meta",
+      "sha256": "ba09ae5a0ea46811c31f29150e17f3a0c593129acb4ac46bdbdab448e897106c",
+      "bytes": 60,
+      "writers": [
+        "Territories"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs",
+      "sha256": "e2c675e37fe4d0077dce425c8ea0116d889bb9cc33a2cf65a9768d589aec669e",
+      "bytes": 48384,
+      "writers": [
+        "Territories"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs.meta",
+      "sha256": "39d204aa4dc433d825a433a323fbaf1a3a3c922f7babbfd897f7fcd8013a3d09",
+      "bytes": 60,
+      "writers": [
+        "Territories"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleContent.cs",
+      "sha256": "b8e0dc56b8e223075fdee80cf7deff6b01c1ede701c659a159bf29017238c88b",
+      "bytes": 6013,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleContent.cs.meta",
+      "sha256": "ae3174e3f57692347c8306697fbdb544fc99157d88a697bbe4273e326742df02",
+      "bytes": 60,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs",
+      "sha256": "b09adf1623059052b0f4210871425ab21b89611063675fe8224fd8a342c79d11",
+      "bytes": 22246,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleLifecycleRules.cs.meta",
+      "sha256": "254ca86e95dd369e1538fdc3f3ef47fe77999c2546f630faf723dc08fdcdd22a",
+      "bytes": 60,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleMotorProfile.cs",
+      "sha256": "c5f81f53e81616755fc8e87eab285e690794d78dfb7d2bbf3017add98ec58919",
+      "bytes": 5460,
+      "writers": [
+        "VehiclePhysics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleMotorProfile.cs.meta",
+      "sha256": "f5a58aa2c3e90bffe333697ff1024ea15c2fa9d72476d0d4fb6073d951acdcc8",
+      "bytes": 60,
+      "writers": [
+        "VehiclePhysics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleReplica.cs",
+      "sha256": "b0bf5f4274cba701eee7e8a490ba10d2a2dcefd38d17bdc8988d83fdbef01754",
+      "bytes": 17520,
+      "writers": [
+        "VehicleSeating"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleReplica.cs.meta",
+      "sha256": "6a419e1f04c10ecfc1d1c3c83fc7c77239be7cf1d1180031efd30117f7858bad",
+      "bytes": 60,
+      "writers": [
+        "VehicleSeating"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleReplicaData.cs",
+      "sha256": "e4d9c1f69bf632ea039329f039821303c189db4cc4227640b2ed5cfd35a3f7ad",
+      "bytes": 2808,
+      "writers": [
+        "VehicleSeating"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleReplicaData.cs.meta",
+      "sha256": "56bd8e510d8dcf8969019df1a2b5a56095ca04e9099624d0eb86feef11f9e460",
+      "bytes": 60,
+      "writers": [
+        "VehicleSeating"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs",
+      "sha256": "928f1891bc0be9e5a9565cb97151d99eb57224e2583ecb4b99f39ead5673b265",
+      "bytes": 26965,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleRules.cs.meta",
+      "sha256": "933912357fd70b424116351d1651f21baf9077e6a78849c31f2df8d3a47e7fea",
+      "bytes": 60,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs",
+      "sha256": "aca45b28d868e36d36979e88d6c63db175d9c44d6d27d3043423e181ee51304b",
+      "bytes": 17346,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs.meta",
+      "sha256": "206a593c1d0301fffdf1ddc16a2a7ad70a41287480ceb1bef32264ffc629ec48",
+      "bytes": 60,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs",
+      "sha256": "dcfadd5f80743639db75b320b939c752f29a2a384a2457e300fd24f337a485c4",
+      "bytes": 19998,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleWorkRules.cs.meta",
+      "sha256": "e0b514af75df1e1a326e8161b851f96fda023aa25c9cc1b0ac225c3b5acae635",
+      "bytes": 60,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Vehicles.cs",
+      "sha256": "a42140bb540879787183c48bcbe13fa4aabab14b4b998179b0ce7724d9ae0a16",
+      "bytes": 12116,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Vehicles.cs.meta",
+      "sha256": "901a631b958f2cdeaa753216405ae58a176defc199b6f0d919cb3a5593ac708c",
+      "bytes": 60,
+      "writers": [
+        "Vehicles"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs",
+      "sha256": "bc2f8a91176f8d2826a68770f334315a34730fe49d893717374e423943ae5752",
+      "bytes": 12399,
+      "writers": [
+        "ZoneMechanics",
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs.meta",
+      "sha256": "3ea21ce6f143856e4169366d335e2f9248b89d0711cd09bffc6576852ece2700",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs",
+      "sha256": "01078fddeec37e17e01b5d2319716d64ee5a65a4ba32c226416419766a16a420",
+      "bytes": 9201,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs.meta",
+      "sha256": "4c77392076e8a472444c8ea20053c30d4b448fe9fe3ddfcc7f33bcd1a7d9e5d6",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZonePresentation.cs",
+      "sha256": "c051b7d75a936e9b97263bcb2bea685f452a6ad78707f2cb4657c8dd8157e953",
+      "bytes": 4831,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZonePresentation.cs.meta",
+      "sha256": "f64ecf137e884a36d8b5e1b32db63f95155f82078137bcd8795eec17de1707af",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZonePublicFrame.cs",
+      "sha256": "11875e4124d05db6254d55801e546db8ace919ba7069ed3aa3f5fbab51c16598",
+      "bytes": 1451,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZonePublicFrame.cs.meta",
+      "sha256": "94f9df2cbfedbe8b093ba4335df2570cd7d4d2fab4f0a80155672bec2f5a8eac",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs",
+      "sha256": "5fab695884eada8dfe36b981ed5f9cb18f721f5e6dfadf59c1a7331374bb32d6",
+      "bytes": 9925,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs.meta",
+      "sha256": "b6d64d2a1d567154ae5bb0ab15458c081eb1b6e7a2aba362709a4822333528fa",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs",
+      "sha256": "ad870f74300fb940d2b6d3308147b802607ff85de9a2e91f1ae9bccff7308117",
+      "bytes": 12046,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs.meta",
+      "sha256": "284b0826ab4158e4f2727cbda5f8d666c41948f91424883474fcaecdb3b2b93e",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "sha256": "8c102ebb8bb27aec0def56524eb20f65ad97ca85cd67885de26966d213fdf9e5",
+      "bytes": 55513,
+      "writers": [
+        "WorldIntegration",
+        "VehicleAuthority",
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "sha256": "145035825d42b77ad88ac2e2e111ef7d66717880032ba224961ad214eed0076f",
+      "bytes": 37194,
+      "writers": [
+        "WorldIntegration"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "sha256": "49c16bac6d376b32ab843a8289425a09f117dfaabe558a9c2b5e0e04b36ab7a4",
+      "bytes": 13405,
+      "writers": [
+        "WorldIntegration"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "sha256": "a1c989801be5c1bd3f9173ab5a03f70c28707d6c5a45d5938e4fa2a5f9990f42",
+      "bytes": 25043,
+      "writers": [
+        "WorldIntegration",
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "sha256": "9c55689814a4c4ff3e88f2577a23d282d253e485d7e91ad72b0fc02512b853a8",
+      "bytes": 17156,
+      "writers": [
+        "WorldIntegration",
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "sha256": "567457a37b8f363ebb67be697b4fc2143c59574ea840738d0a3d6c633c2c3b59",
+      "bytes": 33520,
+      "writers": [
+        "WorldIntegration",
+        "ZonePopulation",
+        "TerritoryServerUI",
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs",
+      "sha256": "a44dd11f0447f42b72315764ff0f5e8be7a9f89ed7a5a98c4e0af882ec6f15ee",
+      "bytes": 10122,
+      "writers": [
+        "WorldIntegration"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "sha256": "1f6e52edd73f309a119702b420f5bf2757e14b1da72461534f552766206184e9",
+      "bytes": 27154,
+      "writers": [
+        "WorldIntegration",
+        "VehicleAuthority",
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs",
+      "sha256": "1881bc41bef814a93a2596158eda27bdfccd67525b3665f6fef9635c451fa433",
+      "bytes": 2747,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs.meta",
+      "sha256": "269e0af6ad4ba8e863f03ee296fbe60d3b5103ab4943cd225b7d65578e275dbb",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneCatalog.cs",
+      "sha256": "39b46b92a8c747343a3fd71478302caf669959a4b510b652c03eb7e4bbcb543e",
+      "bytes": 3826,
+      "writers": [
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneCatalog.cs.meta",
+      "sha256": "ad7f739046b1fa964a5a927b4c58d74d3d2741beb787378caec5dd0409340ff7",
+      "bytes": 240,
+      "writers": [
+        "CatalogMerge"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ShelterQuery.cs",
+      "sha256": "9c425570dd8148f4823aab723057c28d1f5b7128bf42b6fe56194856e9697370",
+      "bytes": 4883,
+      "writers": [
+        "ZoneEvents"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ShelterQuery.cs.meta",
+      "sha256": "3ffc947d7ef68e0d74f955b896c958e280591b58f83d2af524a75da94f4f6d17",
+      "bytes": 60,
+      "writers": [
+        "ZoneEvents"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs",
+      "sha256": "d90051a3e2118477697c0e3488d7e6a7e9efd4671387176d72cf970172600e7a",
+      "bytes": 11947,
+      "writers": [
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryCommandServer.cs.meta",
+      "sha256": "13bf92c3261d1f6fc8619b96420ad4e535f27d811287fc614eb529274cac577d",
+      "bytes": 60,
+      "writers": [
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryConfirmationServer.cs",
+      "sha256": "78f63e6c94abacb6ec0cc57d8b99da5432066713486ef2c03ab9e3c04eda83df",
+      "bytes": 8642,
+      "writers": [
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryConfirmationServer.cs.meta",
+      "sha256": "596cdb2d7154df7c01568dc136de2d73090be9fe1705e6cbc87e844c277dad6d",
+      "bytes": 60,
+      "writers": [
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs",
+      "sha256": "576c6e16bef370e0664b11942efb657a5b2a640c058839ce3e03c280503aaa6f",
+      "bytes": 27567,
+      "writers": [
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs.meta",
+      "sha256": "ffa3b5b6bee8cb6213eb8ce6b9e29d7504895f5545506f4b8357391122997f88",
+      "bytes": 60,
+      "writers": [
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryServer.cs",
+      "sha256": "a97f55301fbc738b79fc3149c07842a6477e7928c35344ec58078b7ded9f7845",
+      "bytes": 32756,
+      "writers": [
+        "WorldIntegration",
+        "TerritoryServerUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryServer.cs.meta",
+      "sha256": "b14f5a2dea97b828623ca67de8cc49116b6f9981ec4b339b15035da931eeb4f0",
+      "bytes": 60,
+      "writers": [
+        "WorldIntegration"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryServicesServer.cs",
+      "sha256": "2f5601141a411fc1c234b3796b484ecfbf3e7cbfeb33b12b85594b9addf03729",
+      "bytes": 9107,
+      "writers": [
+        "WorldIntegration"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryServicesServer.cs.meta",
+      "sha256": "ef622f71d5796beb5ad276f72c5251b1d424af2406742667e1ed334eeb20ed26",
+      "bytes": 60,
+      "writers": [
+        "WorldIntegration"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs",
+      "sha256": "c50b40f68caa76c2b3ce9e9938786d30d90453fb0b085e2c0b2f498041ad5dae",
+      "bytes": 16989,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs.meta",
+      "sha256": "f41be699a845c88c64724d3dd3a6a55df382f769d982fac55c711dd0f495a5e6",
+      "bytes": 60,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs",
+      "sha256": "02a7f81a052a7c974aa72c4555c96e3c5ae6a56eedb57844ce9adce75017f4b5",
+      "bytes": 15187,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs.meta",
+      "sha256": "7988896095f7ddec92a432da544e9a8e76b41b16456cfefadf85bc81b0836ff8",
+      "bytes": 60,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs",
+      "sha256": "4effa5f909939eab9f840daf24c0136ba3231fa880c75d895ee67f8fc1e89a3b",
+      "bytes": 14011,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs.meta",
+      "sha256": "36fc8e6cf119296ef6a7f3187bee855c9bc9b5eb5e1b212f55fad471631b245e",
+      "bytes": 60,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePhysicsAuthority.cs",
+      "sha256": "a50b19acceb7056b87964e7180d140e3e160e704792657857bd9f499f0beb264",
+      "bytes": 4324,
+      "writers": [
+        "VehiclePhysics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehiclePhysicsAuthority.cs.meta",
+      "sha256": "50086a02f22032ce7f3fffad974126f0c85b5d9856423b3fbf60e0121e8533d7",
+      "bytes": 60,
+      "writers": [
+        "VehiclePhysics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerForces.cs",
+      "sha256": "5048f25647fb1a9c3d2180c0918d85eba5794cc62f999be2a5388ba576f62748",
+      "bytes": 6996,
+      "writers": [
+        "VehiclePhysics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerForces.cs.meta",
+      "sha256": "a8189628a055bca0687c8e02812f810b4f49b9d64b7ddc415c2a8b8c47312286",
+      "bytes": 60,
+      "writers": [
+        "VehiclePhysics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs",
+      "sha256": "004d2590f5beec52923bed157c2b786d53274b28583f37f745953a4bb1d627ae",
+      "bytes": 24497,
+      "writers": [
+        "VehiclePhysics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs.meta",
+      "sha256": "69ff6df8ead9508a9708ec4592bb513607ad4674112cb4272efa489d8a805ef7",
+      "bytes": 60,
+      "writers": [
+        "VehiclePhysics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs",
+      "sha256": "051b32cdf360fd5783a5338054a2fa102c34e49b1099fb484a88557973e790d7",
+      "bytes": 25185,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs.meta",
+      "sha256": "4b3bfab09f63f348c27d433bfad9f8d4071631933f1c79439c0d1de432b06198",
+      "bytes": 60,
+      "writers": [
+        "VehicleAuthority"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneLegacyImport.cs",
+      "sha256": "9e7a4513b6045ec718fc256ba5bd95b67dc2425c05f4379d14b86d04126f569a",
+      "bytes": 2429,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneLegacyImport.cs.meta",
+      "sha256": "47e13ecef137a412ac6e82b7da0eb60ba576082bda1f514832caddf06b2e89f3",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs",
+      "sha256": "38c4f3e29bf58a37b7abefef82a5f2486b14356e3462385a31d9121c9a90113f",
+      "bytes": 19366,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs.meta",
+      "sha256": "053659c329b380b3ce543db6d8e6fb1d0d7443d7d2a07313f03f44455cfd5b56",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneTransactions.cs",
+      "sha256": "53979f151c8c234f845862467cf5b9b3177a1c68d1c965981657b83cbf57ae4a",
+      "bytes": 3400,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneTransactions.cs.meta",
+      "sha256": "c717481973ac0167fa192114c711a9bdf50a685598582557e276a73101f34b85",
+      "bytes": 243,
+      "writers": [
+        "ZoneMechanics"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "sha256": "6bfeddbed7f76d497bd3be8136b896f8f06b4ab29750ad63b15b1d5db1ebf73e",
+      "bytes": 50722,
+      "writers": [
+        "TerritoryUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4TerritoryPresentationBridge.cs",
+      "sha256": "3465cfa5f8fefd8efb3b6dfda2d43f311cfe5c45c5a7e722227e5e303dad4d51",
+      "bytes": 37085,
+      "writers": [
+        "TerritoryUI"
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4TerritoryPresentationBridge.cs.meta",
+      "sha256": "5bc2267dcf58b60b79d301bd26d686865366ce48e7629e496898e50d751d5886",
+      "bytes": 60,
+      "writers": [
+        "TerritoryUI"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/TerritoryFootprintGraphic.cs",
+      "sha256": "be7c80409b59f3c48db6c43c72474ba5b3c4c9d1d3e87c175b192ba7c22bde63",
+      "bytes": 2533,
+      "writers": [
+        "TerritoryUI"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/TerritoryFootprintGraphic.cs.meta",
+      "sha256": "86c69b65e3c3aed6ca87a5227a90fa0729bdb01fac3dcaa3e81d924e8b60b9ac",
+      "bytes": 60,
+      "writers": [
+        "TerritoryUI"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/TerritoryModels.cs",
+      "sha256": "5724064430d9152884d47cbd039e780d6f6d82b82f1d18975365c585a794bd4f",
+      "bytes": 4446,
+      "writers": [
+        "TerritoryUI"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/TerritoryModels.cs.meta",
+      "sha256": "e13fad51a9a2ceafab479409916b6cd33ac48e01cea0a0a0b32af46a67a9e3d7",
+      "bytes": 60,
+      "writers": [
+        "TerritoryUI"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/TerritoryPresentation.cs",
+      "sha256": "ff018e419b105152fb9f7ea1bf80c5bd77893f96430167dd1c7904ad46c605cb",
+      "bytes": 34012,
+      "writers": [
+        "TerritoryUI"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/TerritoryPresentation.cs.meta",
+      "sha256": "3737c1a61a99bddbac00f8516bc2939e1ab24329a472fbe4f16feaacdd77dd82",
+      "bytes": 60,
+      "writers": [
+        "TerritoryUI"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.VehicleSeating.cs",
+      "sha256": "094459e5c47fbb02cfd5b84a1a3955fd5b9b9d71a1e45d4c9315e57a9c4d71be",
+      "bytes": 11133,
+      "writers": [
+        "VehicleSeating"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.VehicleSeating.cs.meta",
+      "sha256": "6aa563e247123e51ab85126763eb351ac1860352c8fbc985bd2fa6e2f455b021",
+      "bytes": 60,
+      "writers": [
+        "VehicleSeating"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs",
+      "sha256": "9cbea19c6859325f620dcee9fd6e1683f08d2811f3d385fc4bedc4ea638b77bd",
+      "bytes": 24969,
+      "writers": [
+        "VehicleSeating"
+      ]
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs",
+      "sha256": "ab0033af5a9b8e3afd195feaf491b85d5ff9b22cfa0c1ba56efab5f4ac41a011",
+      "bytes": 21140,
+      "writers": [
+        "VehicleSeating"
+      ]
+    }
+  ],
+  "baseFiles": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "sha256": "381fea17dac8f5e8460b8c5e80542f61c1ed38ff34ec1991406072f79e8182e6"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+      "sha256": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "sha256": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "sha256": "45d9ebec809c1d8d9e8d8cdc3c6765c4d22c5e8903e488e3f68bd2c9e3ab5169"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs",
+      "sha256": "bea5b7a19c0973dc0423e4fcec6569b35b2dddf149eab20590483d71541ba212"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs",
+      "sha256": "c70068557cef90e0c49e52e25712a5fbacc9d24f0f692ce5e6f8b2d937b369cf"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs",
+      "sha256": "93c50a05e76fe16dab10087dd9a9dbc9e2cb56ba7841e32bd5a43e2b37e96da1"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs",
+      "sha256": "cc6d6381730ecd93395533150e27b095e9df671ac5dc3e431755fd28fba940af"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs",
+      "sha256": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs",
+      "sha256": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs",
+      "sha256": "b86ad6147c079e0cbd99e94bf33c2974c16bb56a51baf5406edf12495b6487b0"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "sha256": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "sha256": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "sha256": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "sha256": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "sha256": "3f4c09f4eb3106ea3a6a6ed1d4a8d3fc800ce133b54d21e5744044c3bf2fafa4"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "sha256": "39587381bd47aa600d2c2cbb0f96040686e726898b955a5c7cffc618ec46e30e"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs",
+      "sha256": "aa455c3ab47bf183950e3a3bedfddb35189f88c363c4fa50c07e4b480ef424f9"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "sha256": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "sha256": "b40659930b31ece4a8f219998376fe2aec6705ae77236803a88f6da83c4ada10"
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs",
+      "sha256": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690"
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs",
+      "sha256": "10b87e796204dc5f2283f6384a9151e7019c4929f2d38eb5a44320125c9bfdbb"
+    }
+  ],
+  "overlappingTargets": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryServer.cs": [
+      "WorldIntegration",
+      "TerritoryServerUI"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs": [
+      "WorldIntegration",
+      "CatalogMerge"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": [
+      "WorldIntegration",
+      "VehicleAuthority",
+      "TerritoryServerUI"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": [
+      "WorldIntegration",
+      "VehicleAuthority"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs": [
+      "WorldIntegration",
+      "VehicleAuthority"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs": [
+      "WorldIntegration",
+      "ZonePopulation",
+      "TerritoryServerUI",
+      "CatalogMerge"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": [
+      "WorldIntegration",
+      "VehicleAuthority",
+      "TerritoryServerUI"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs": [
+      "ZonePopulation",
+      "CatalogMerge"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs": [
+      "ZonePopulation",
+      "CatalogMerge"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": [
+      "ZonePopulation",
+      "CatalogMerge"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs": [
+      "ZonePopulation",
+      "CatalogMerge"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs": [
+      "ZoneMechanics",
+      "CatalogMerge"
+    ],
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs": [
+      "ZoneMechanics",
+      "CatalogMerge"
+    ]
+  },
+  "resolutions": [
+    {
+      "packet": "TerritoryServerUI",
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "baseSha256": "9f02bbcd1bc5f176b6298ff199f70e0248109130251432792177b5eaad118d3c",
+      "oursSha256": "eb14a1326ceaec0ac9c242d1cd88a6950248d01c300e107081c2ad4751bc85b3",
+      "theirsSha256": "af58379ebdd5c971e35ae27637547b181733ef2b94ea9d46663e5513ac298f47",
+      "patch": "work/s4-staged/source-resolutions/lifecycle-01.patch",
+      "patchSha256": "8ba2953ba028573427be03dc1b0c16d20ea528113e7a1f399086502b9f4c0f12",
+      "resolvedSha256": "8c102ebb8bb27aec0def56524eb20f65ad97ca85cd67885de26966d213fdf9e5",
+      "reason": "Preserve menu confirmation teardown before close plus vehicle closing lifecycle immediately afterwards; no active source write"
+    }
+  ],
+  "guidCheck": "overlay-only; no active project GUID scan",
+  "activeFilesWritten": false,
+  "unityOrCompilationOrTestsRun": false
+}

@@ -1,0 +1,56 @@
+{
+  "purpose": "ordinary_isolated_npc_preparation",
+  "test_only": true,
+  "passed": true,
+  "failure": null,
+  "clients": [
+    {
+      "errors": 0,
+      "samples": 66,
+      "lease_cleanup_confirmed": true,
+      "exit_code": 0
+    },
+    {
+      "errors": 0,
+      "samples": 5,
+      "lease_cleanup_confirmed": true,
+      "exit_code": 0
+    }
+  ],
+  "observed": {
+    "mutant_ready": true,
+    "mutant_health": 0.0,
+    "scenario_shots": 2,
+    "shots": 2,
+    "loaded_ammo": 28,
+    "money": 500,
+    "life": 0,
+    "rescue_stage": 1,
+    "rescue_step": 0
+  },
+  "initial": {
+    "mutant_health": 90.0,
+    "scenario_shots": 0,
+    "loaded_ammo": 30,
+    "money": 500
+  },
+  "durable_readback": [
+    {
+      "money": 500,
+      "no_purchase_exact_items": true,
+      "ammunition": 60,
+      "loaded_ammo": 30
+    },
+    {
+      "money": 500,
+      "no_purchase_exact_items": true,
+      "ammunition": 58,
+      "loaded_ammo": 28
+    }
+  ],
+  "elapsed_seconds": 15.298,
+  "release": "s2.0.2-dev-macos-r3",
+  "sequence": 26,
+  "client_build": "Macr29",
+  "server_build": "LinuxARM64r19"
+}

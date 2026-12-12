@@ -1,0 +1,47 @@
+# S4/WRL-004 — игровые источники карты
+
+**Writer RELEASED / пакет заморожен.** Написаны proposed исходники. Active, Unity, компиляция, тесты, DB и сервисы этим исполнителем не запускались/не изменялись. Это implementation автора, не review/QA/T4/GO и не готовый игровой срез.
+
+Source-set: `dc0eff6bb95a6ad7f2cbbdcc877a26a659bed78b8876e28976150f591f9c13e4`. `PINS.json`: 24targets — 6 existing + 18NEW (7C# с meta, Editor asmdef/meta и 2folder meta). Existing preimages/meta проверены на current с применёнными ballistics12 и Root6. Adapter специально пересобран на **b797c48326a3f7020680f9317d524cbb04b7036c61c664906fd408123a599852**, сохраняя3diagnostic forwarding methods Root native adapter7. Его **узкий patch** — `patches/S3GameplayPresentationAdapter.cs.patch`; interface не менялся. Исходная версия0a1f6a… сохранена отдельно в `preimages/original-before-diagnostics/`. Полные предложенные файлы не должны перетирать чужие последующие изменения.
+
+## Порядок интеграции / production
+
+1. Root guarded применяет6existing deltas и18NEW с их GUID. Для Adapter — только адресный resource patch с exact before b797…, три forwarding метода сохранены. S1Dedicated, S3Hud, IS3 interface, readonly Water/InitialParts, scene-binding/final-content и Population файлы не входят.
+2. Root выполняет Editor entry **`DevGame.S4.WorldResourcesAuthoring.S4AttachWorldResources.CreateNew`**. Вход ТОЛЬКО `Assets/DevGame/S4/OriginalWorld/original-002/manifest-navigation-prepared.json`, SHA **70bf8a68f5b73e4e2ecf4774c9aac2e8189ceade4f654c04aa17a9064c50ad3c**. В нём995Nav готовы,29resource tiles ещё без Navigation. Helper сначала проверяет exact pins всех29collision/visual пар, отсутствие Navigation в каждой collision tile и настоящую measured опору всех51anchors, затем создаёт собственные assets/markers.
+3. Выход — `manifest-resources.json`, assets/receipt в `OriginalWorld/original-002/Resources/resources-001/`. Собственные crate/pump meshes3LOD и PBR материалы;51query-only markers (48ящиков+3воды), без нового solid collision owner. Два существующих `PotableWaterHandPump` переиспользуются только при exact anchor совпадении и наличии renderer; иначе создаётся собственная видимая опора. Все прочие995NavigationData/scene pins сохраняются. Role collision остаётся `generated-collision-scene`; services002 catalog path/schema не меняются и не hardcode001.
+4. Это **не Ready**: runtime manifest не создаётся, RuntimeActivationApproved=false. Root допекает оставшиеся29Nav по manifest-resources/receipt, затем делает Scene24 и final scene/build. Дополнительный компонент на GameRoot не требуется: existing PrepareS4WorldServices вызывает новый PrepareS4WorldResources по настоящему pinned bootstrap.
+5. В игре владелец локального права принимает первый batch **существующей явной `admin-world-content-adopt`** с актуальной revision/manifest и причиной. Если службы уже приняты Root6, этот же action добавляет resource factory атомарно и пишет audit без сброса прежних служб/запасов. Restore не seed: отсутствующий root при уже имеющемся content receipt требует recovery, нового содержимого не создаёт.
+
+## Игровая модель и сохранность
+
+Новый `world-resource-stock` — отдельная bounded opaque entity мира, не admin settings.51source UID стабильны по actual world UUID + authored anchor ID. Item UID — world+anchor+working-cycle+roll-slot; выдача переносит тот же UID в inventory. Deterministic factory operation привязан к world+content signature. Приватная authorization operation сохраняется в server-only stock и участвует в rolls; весь root/seed и дальнее содержимое не отправляются клиенту.
+
+48общих поисковых ящиков: capacity6строк. На свободную строку за batch:10%пусто,35%ткань×2,30%металл×2,5%ремкомплект×1,15%пища×1,5%вода×1.3насоса: capacity5,100%вода×1. Пища/вода используют существующий `ProposeGatherNutrition(... contaminated:true)` и обработку питания/загрязнения. Цена не участвует. Начальные параметры — явный игровой профиль, не измеренный здесь баланс.
+
+Обыск:2с начальной задержки +5с с действующим Gathering time multiplier. Вода:5с. Due и refill берутся из **подтверждённого `Zone.RunningMilliseconds`**, клиент не задаёт тип/количество/время. Удержание отменяется при движении>.15м, уроне/injury revision/снижении HP, другом body/player/admission/пространстве, утрате готовой collision/реального marker или proximity/LOS. Доступ к форме требует≤2.5м; completed grants также снимаются сервером при отходе/уроне/смене контекста.
+
+Пополнение через1800000рабочих мс. Lazy advance вызывается при авторизованном window/take/water completion; открытая форма обновляется через2с. **Отсутствие наблюдателя не требуется**: наблюдаемый открытый источник пополняется тем же устойчивым commit. Все остатки/UID сохраняются, добавляется только до capacity. Пропущенные интервалы не копят offline batches: один batch последнего наступившего периода; Cycle/Revision монотонны, повтор в том же периоде не reroll. Полный stock тоже фиксирует новый cycle, поэтому после выдачи не возникает мгновенного повторного наполнения старым batch.
+
+Take выбирает только выданный сервером rowUID и актуальную source revision. Клиент не выбирает предмет/количество. Character inventory/weight/nutrition/XP/progress, уменьшение общего stock и receipts сохраняются **одним существующим S3 WorldTransaction** под world gate/custom lane. Конкурирующий take видит новую версию либо получает отказ/refresh. Request hash/receipt проверяется до mutable lookup, повтор не выдаёт второй UID/XP. Вода завершает серверный S2 job stable derived operation; внутренний и повторный client wire canonical одинаковы. UNKNOWN удерживает immutable request/Busy/gate/lane и quarantine, без refund/reset/respin. Публикация inventory/stock формы — после ACK.
+
+Пять legacy GatherPositions и source UID `s2-source-0..4` не изменены: прежние позиции/stock/nutrition/количества/таймеры и S2Gather path сохранены. Новое меню может начать тот же сбор; отдельный derived completion ID не смешивает S3 open receipt с прежним survival receipt. Личный одноразовый SearchStash не менялся и не подменяет новый общий обыск.
+
+## Маршрут в интерфейсе
+
+В одобренном S3 Canvas появилась кнопка **«Источники»** рядом с Зоной/Транспортом. Слева только публичные названия/расстояние источников≤24м, без состава stock. У видимого ящика нажать источник и удерживать положение до окончания; справа — текущие строки общего запаса и «взять». Вода собирается отдельным удержанием; можно повторно собрать следующую порцию после подтверждения. Окно обновляет source version и closures даже при одинаковых captions новых строк. При неизвестном исходе повторяется тот же operation; raw JSON/UID/roll seed пользователю не показываются.
+
+## Адресные изменения
+
+- Runtime: новые `S4WorldResourceContent`, `S4WorldResourceRules`, `S4WorldResourceMarker` — pinned51geometry, profiles/stock/UID/monotone refill, query marker proof.
+- Server: новый `S4WorldResourcesServer` — explicit factory, near/LOS/context holds, read/take/water routes и shared durable hook. `S2SurvivalServer`: job fence, working-clock due/cancel/finish и completed-window revocation; legacy Gather массив/выдача сохранены.
+- `S3CommandsServer`: resource dispatch сохраняет общие life/auction-warning/configuration checks; adopt hook после имеющейся permission/revision/reason проверки. `S3WorldServer`: resource fence перед dispatch и UNKNOWN/postACK quarantine через прежний механизм. `S4ZoneClimateAdministrationServer`: player resource mutations пользуются world gate без admin privilege, но не получают права admin actions. `S4WorldServicesServer`: только prepare helper.
+- Presentation: новые resource bridge/view и узкий Adapter patch; OwnerProfileScope/avatar guard, same-operation retry, private server stock только после search. Никаких новых диагностических interface методов.
+- Editor: собственный assembly/helper. Не изменяет producer scene-binding/final-content и не сохраняет protected Zastava entry. Создаёт только own tile additions/assets; поддержку/Navigation/pins проверяет до записи.
+
+## Проверка / реальные края T4
+
+Выполнена только source inspection: exact6active/preimage/meta, текущая Adapter composition,24target/patch SHA, prepared input pin/51anchors/29tiles и отсутствие нового C# trailing whitespace. **Компиляция, Editor production, raycasts, игра, конкуренция и store failure не выполнялись.** Нельзя назвать эти meshes изготовленными или механику проверенной до Root run.
+
+Root meaningful T4: explicit first adoption/повтор/restore без reseed с тем же world UID и сохранёнными деньгами;5legacy UID;51настоящая visual/marker опора; отмена hold/открытого stock при движении, уроне, body/admission/space/stream loss;2игрока на одной строке/старая revision; top-up при открытой форме с наблюдателем, остатками, полным stock, пропущенными периодами и restart; вода/nutrition/contamination/weight/XP/quest; потеря ответа/UNKNOWN/retry и целые inventory/source receipts; кириллица/кнопки/доступность формы на настоящем клиенте.
+
+Лимиты/риски:51source в одном entity≤1MiB, stock6/5 и revision без silent truncation; startup не лечит несовпавшую geometry/profile signature. UI/hold время показывает подтверждённый clock, поэтому при паузе durable frame действие ждёт, не forcedReady. Query-only контейнер не добавляет solid препятствия/Nav источники. Простая собственная геометрия и материалы требуют art/game просмотра. UI polling/full stock validation и world-gated refill не измерены для большого онлайна; массовые клиенты/soak остаются T5, не PASS.

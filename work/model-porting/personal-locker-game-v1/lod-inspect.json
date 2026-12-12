@@ -1,0 +1,78 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "return UnityEngine.GameObject.Find(\"LockerClosed\").GetComponentsInChildren<UnityEngine.LODGroup>().Select(g=>new{g.name,path=UnityEditor.AnimationUtility.CalculateTransformPath(g.transform,null),lods=g.GetLODs().Select(l=>new{l.screenRelativeTransitionHeight,renderers=l.renderers.Select(r=>r.name)})});"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "name": "LockerClosed",
+          "path": "LockerClosed",
+          "lods": [
+            {
+              "screenRelativeTransitionHeight": 0.5,
+              "renderers": [
+                "Locker_Door_LOD0",
+                "Locker_Body_LOD0"
+              ]
+            },
+            {
+              "screenRelativeTransitionHeight": 0.2,
+              "renderers": [
+                "Locker_Door_LOD1",
+                "Locker_Body_LOD1"
+              ]
+            },
+            {
+              "screenRelativeTransitionHeight": 0.03,
+              "renderers": [
+                "Locker_Door_LOD2",
+                "Locker_Body_LOD2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PersonalLocker_game_v1",
+          "path": "LockerClosed/PersonalLocker_game_v1",
+          "lods": [
+            {
+              "screenRelativeTransitionHeight": 0.25,
+              "renderers": [
+                "Locker_Door_LOD0",
+                "Locker_Body_LOD0"
+              ]
+            },
+            {
+              "screenRelativeTransitionHeight": 0.125,
+              "renderers": [
+                "Locker_Door_LOD1",
+                "Locker_Body_LOD1"
+              ]
+            },
+            {
+              "screenRelativeTransitionHeight": 0.01,
+              "renderers": [
+                "Locker_Door_LOD2",
+                "Locker_Body_LOD2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,16 @@
+usage: calendar-route.py [-h] --run {t3-calendar-r1} --client CLIENT
+                         --client-sha256 CLIENT_SHA256 --phases PHASES
+                         [--label LABEL] [--check-source-only]
+
+Один bounded calendar QA run существующего READY stand; без
+create/seed/reset/clock override.
+
+options:
+  -h, --help            show this help message and exit
+  --run {t3-calendar-r1}
+  --client CLIENT
+  --client-sha256 CLIENT_SHA256
+  --phases PHASES
+  --label LABEL
+  --check-source-only   Без stand/network/app: SHA binary и наличие reviewed
+                        source contract; не runtime proof

@@ -1,0 +1,66 @@
+{
+  "name": "meshy-cli",
+  "version": "0.7.3",
+  "description": "Official command-line interface for the Meshy AI API — text-to-3D, image-to-3D, text-to-motion, remesh, UV unwrap, rigging, animate, retexture, 2D images, printability, auto split, multi-color print, Creative Lab, balance and usage — plus selective downloads, project folders, face checks, OBJ print preparation and slicer launch.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.24.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meshy-dev/meshy-cli.git"
+  },
+  "homepage": "https://github.com/meshy-dev/meshy-cli#readme",
+  "bugs": {
+    "url": "https://github.com/meshy-dev/meshy-cli/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "meshy",
+    "meshy-ai",
+    "cli",
+    "3d",
+    "text-to-3d",
+    "image-to-3d",
+    "rigging",
+    "animation"
+  ],
+  "bin": {
+    "meshy-cli": "./dist/index.js",
+    "meshy": "./dist/index.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    ".env.example",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "pretest": "tsc",
+    "test": "tsx --test tests/**/*.test.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "prepare": "test -f dist/index.js || npm run build",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "commander": "^15.0.0",
+    "sharp": "^0.35.4",
+    "zod": "^4.5.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.4",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  }
+}

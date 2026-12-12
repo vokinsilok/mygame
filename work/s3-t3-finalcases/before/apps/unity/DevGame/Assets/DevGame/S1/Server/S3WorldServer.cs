@@ -1,0 +1,234 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using DevGame.World.Server;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Unity.Collections;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace DevGame.S1.Server
+{
+    public sealed partial class S1Dedicated
+    {
+        sealed class S3Realm
+        {
+            public S3EconomyState Economy;
+            public S3AuctionState Auction;
+            public S3SocietyState Society;
+            public S3StorageState Storage;
+            public S3ProgressState Progress;
+            public S3AdministrationState Administration;
+            public S3SpawnState Spawn;
+            public S3Realm Copy()=>JsonConvert.DeserializeObject<S3Realm>(JsonConvert.SerializeObject(this));
+            public object[] Documents()=>new object[]{Economy,Auction,Society,Storage,Progress,Administration,Spawn};
+        }
+        static readonly string[] S3DocumentNames={"economy","auction","society","storage","progress","administration","spawn"};
+        readonly Dictionary<string,long> s3Versions=new Dictionary<string,long>();
+        readonly SemaphoreSlim s3Lane=new SemaphoreSlim(1,1);
+        S3Realm s3Realm;
+        bool s3Ready,s3MaintenanceRunning,s3WeaponCatalogPending;
+        double s3NextMaintenance;
+        int s3Queued;
+        sealed class S3Work
+        {
+            public Guid Actor,Operation;
+            public long Now;
+            public JObject Request,Detail=new JObject();
+            public S3Realm Realm;
+            public Dictionary<Guid,ExpeditionState> Characters=new Dictionary<Guid,ExpeditionState>();
+            public Dictionary<Guid,long> Versions=new Dictionary<Guid,long>();
+            public Dictionary<Guid,byte[]> Before=new Dictionary<Guid,byte[]>();
+            public List<Session> Sessions=new List<Session>();
+            public List<Guid> OfflineLocks=new List<Guid>();
+            public List<EntityWrite> AdditionalEntities=new List<EntityWrite>();
+            public List<GameObject> Reservations=new List<GameObject>();
+            public HashSet<Guid> RequiredCharacterWrites=new HashSet<Guid>();
+            public string Message="Сохранено";
+        }
+        Guid S3Entity(string name)=>S1InventoryCatalog.DeterministicId(worldId,"s3-"+name);
+        static string S3Json(object value)=>JsonConvert.SerializeObject(value,Formatting.None);
+        static byte[] S3Bytes(object value)=>Encoding.UTF8.GetBytes(S3Json(value));
+        static string S3Hash(string value){using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(value))).Replace("-","").ToLowerInvariant();}
+        static T S3Decode<T>(WorldEntityRecord record) where T:class
+        {
+            if(record==null)return default;
+            if(record.Tombstone||record.FormatVersion!=1)throw new InvalidOperationException("S3_WORLD_DOCUMENT_FORMAT");
+            return JsonConvert.DeserializeObject<T>(Encoding.UTF8.GetString(record.Payload))??throw new InvalidOperationException("S3_WORLD_DOCUMENT_EMPTY");
+        }
+        async Task RestoreS3World()
+        {
+            var records=new List<WorldEntityRecord>();
+            foreach(var name in S3DocumentNames){var record=await store.ReadEntityAsync(worldId,S3Entity(name),lifetime.Token);if(record!=null&&record.Kind!="s3-"+name)throw new InvalidOperationException("S3_WORLD_DOCUMENT_KIND");records.Add(record);s3Versions[name]=record?.Version??0;}
+            long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            s3Realm=CreateS3Realm(records,now);
+            await ImportS2TradingStock(records[0]==null,now);
+            await RestoreS3Deadlines();
+            s3Ready=true;
+            await RecoverS3EventReservations();
+        }
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        const string S3WrongWorldPurpose="devgame-s3-qa-v1",S3WrongWorldMarker="s3-wrong-world-view-v1",S3WrongWorldDefaultServer="75e6925e-44e7-4786-9a25-6cb21ff6f904";
+        static readonly object s3WrongWorldTraceGate=new object();
+        static readonly Dictionary<string,double> s3WrongWorldTraceLast=new Dictionary<string,double>(StringComparer.Ordinal);
+        static int s3WrongWorldTraceSequence;
+        static string S3WrongWorldEnv(string key)=>Environment.GetEnvironmentVariable(key)??"";
+        // Readonly QA-наблюдение только уже отвергнутого namespace; не меняет response/authority.
+        void ObserveS3WrongWorldProbe(Session session,JObject request)
+        {
+            try
+            {
+                if(!Debug.isDebugBuild||S3WrongWorldEnv("DEVGAME_SYNTHETIC_TEST")!="1"||S3WrongWorldEnv("DEVGAME_S3_QA_WRONG_WORLD_TRACE")!="1"||
+                    S3WrongWorldEnv("DEVGAME_S3_QA_PURPOSE")!=S3WrongWorldPurpose||S3WrongWorldEnv("DEVGAME_S3_QA_RUN_NAME")!="t3-r1"||
+                    S3WrongWorldEnv("DOTNET_ENVIRONMENT")!="Development"||Array.IndexOf(Environment.GetCommandLineArgs(),"--s1-server")<0||
+                    !CurrentS3Admission(session)||game.Network.NetworkConfig.ProtocolVersion!=204)return;
+                string common=S3WrongWorldEnv("DEVGAME_COMMON_URL");
+                if(common!="http://host.docker.internal:5280"&&common!="http://127.0.0.1:5280")return;
+                string run=S3WrongWorldEnv("DEVGAME_S3_QA_RUN_ID"),expected=worldId.ToString("D"),supplied=(string)request["server"];
+                if(!System.Text.RegularExpressions.Regex.IsMatch(run,"^[0-9a-f]{32}$")||run==new string('0',32)||
+                    worldId==Guid.Empty||expected==S3WrongWorldDefaultServer||serverId!=expected||S3WrongWorldEnv("DEVGAME_S3_QA_SERVER_ID")!=expected||
+                    S3WrongWorldEnv("DEVGAME_WORLD_ID")!=expected||S3WrongWorldEnv("DEVGAME_SERVER_ID")!=expected)return;
+                string foreign=S3WrongWorldEnv("DEVGAME_S3_QA_FOREIGN_SERVER_ID");
+                if(!Guid.TryParseExact(foreign,"D",out var foreignId)||foreignId==Guid.Empty||foreignId==worldId||
+                    foreignId.ToString("D")!=foreign||foreign==S3WrongWorldDefaultServer||supplied!=foreign)return;
+                var args=request["args"] as JObject;
+                if(request.Count!=4||(string)request["action"]!="view"||args==null||args.Count!=2||
+                    args["qaNamespaceProbe"]?.Type!=JTokenType.String||(string)args["qaNamespaceProbe"]!=S3WrongWorldMarker||
+                    args["qaRunId"]?.Type!=JTokenType.String||(string)args["qaRunId"]!=run||
+                    !Guid.TryParseExact((string)request["operation"],"D",out var operation)||operation==Guid.Empty||
+                    operation.ToString("D")!=(string)request["operation"])return;
+                string actorHash=S3Hash("s3-qa-wrong-world-actor-v1:"+run+":"+expected+":"+session.Character.ToString("D"));
+                double real=Time.realtimeSinceStartupAsDouble;
+                lock(s3WrongWorldTraceGate)
+                {
+                    if(s3WrongWorldTraceSequence>=32||s3WrongWorldTraceLast.TryGetValue(actorHash,out double last)&&real-last<1)return;
+                    s3WrongWorldTraceLast[actorHash]=real;
+                    var row=new JObject{["purpose"]=S3WrongWorldPurpose,["run_id"]=run,["profile"]=S1Game.Version,["protocol"]=204,
+                        ["sequence"]=++s3WrongWorldTraceSequence,["unix_ms"]=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                        ["operation"]=operation.ToString("D"),["actor_hash"]=actorHash,["expected_world_hash"]=S3Hash("s3-qa-world-v1:"+expected),
+                        ["supplied_world_hash"]=S3Hash("s3-qa-world-v1:"+supplied),["code"]="namespace_rejected"};
+                    Debug.Log("S3_QA_NAMESPACE_TRACE "+row.ToString(Formatting.None));
+                }
+            }
+            catch(Exception){ } // Диагностика не заменяет прежний silent return ни при какой ошибке.
+        }
+#endif
+        void InstallS3Messages()
+        {
+            InstallS3DocumentAcknowledgements();
+            game.Network.CustomMessagingManager.RegisterNamedMessageHandler("s3-command",(sender,reader)=>{
+                if(!s3Ready||!sessions.TryGetValue(sender,out var session)||session.Closing||session.State==null||session.Player==null||session.Authority==null||!session.Authority.IsActive(Time.realtimeSinceStartupAsDouble))return;
+                if(reader.Length-reader.Position>32768||Time.realtimeSinceStartupAsDouble<session.NextIntent)return;
+                session.NextIntent=Time.realtimeSinceStartupAsDouble+.15;
+                try{reader.ReadValueSafe(out string json);if(json==null||json.Length>12000)return;var request=JObject.Parse(json);
+                    if((string)request["server"]!=serverId||!Guid.TryParse((string)request["operation"],out var operation)||operation==Guid.Empty){
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+                        if((string)request["server"]!=serverId)ObserveS3WrongWorldProbe(session,request);
+#endif
+                        return;
+                    }
+                    if(s3Queued>=64){SendS3(session,new JObject{["operation"]=operation.ToString("D"),["error"]="Мир занят. Повторите действие"});return;}
+                    s3Queued++;_ = RunS3Request(session,operation,request);
+                }catch(Exception){SendS3(session,new JObject{["error"]="Недопустимая команда"});}
+            });
+        }
+        async Task RunS3Request(Session actor,Guid operation,JObject request)
+        {
+            await s3Lane.WaitAsync(lifetime.Token);
+            S3Work work=null;
+            try{
+                if(actor.Closing||actor.Player==null||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))return;
+                string action=(string)request["action"]??"";
+                if(action.Length>64)throw new InvalidOperationException("Неизвестное действие");
+                if(action=="view"){BindS3ClientProjection(actor,request);SendS3(actor,ProjectS3(actor,operation));return;}
+                string intent=S3Hash(request.ToString(Formatting.None));
+                RejectS3DocumentOperationReuse(operation,action);
+                var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
+                if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation);replay["message"]=(string)old["message"];replay["replayed"]=true;if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,replay);return;}
+                if(action=="show-documents"){ShowS3OwnDocuments(actor,operation,request,intent);return;}
+                var resolved=await ResolveS3Request(request);
+                var affected=S3AffectedCharacters(actor.Character,resolved).Append(actor.Character).Distinct().ToArray();
+                work=await LockS3Work(actor.Character,operation,resolved,affected);
+                bool readOnly=await ApplyS3Command(work);
+                if(!readOnly){
+                    if(actor.Closing||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))throw new InvalidOperationException("Сессия завершена до подтверждения");
+                    await CommitS3Work(work,intent);
+                }
+                var reply=ProjectS3(actor,operation);if(work.Detail["transfer"] is JObject transfer){transfer.Remove("SenderId");transfer.Remove("RecipientId");}if(work.Detail["trade"] is JObject trade)trade.Remove("ActorId");reply["detail"]=work.Detail;reply["message"]=work.Message;SendS3(actor,reply);
+            }catch(InvalidOperationException e){SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["error"]=e.Message});}
+            catch(DBConcurrencyException){SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["error"]="Объект изменился. Обновите окно и подтвердите заново"});}
+            catch(OperationCanceledException){}
+            catch(Exception e){Debug.LogWarning("S3_REQUEST_FAILED "+e.GetType().Name);SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["error"]="Операция не подтверждена. Повторите с тем же идентификатором"});}
+            finally{UnlockS3Work(work);s3Lane.Release();s3Queued--;}
+        }
+        async Task<S3Work> LockS3Work(Guid actor,Guid operation,JObject request,IEnumerable<Guid> affected)
+        {
+            var ids=affected.Where(id=>id!=Guid.Empty).Distinct().OrderBy(id=>id).ToArray();
+            if(ids.Length<1||ids.Length>WorldTransaction.MaximumCharacters)throw new InvalidOperationException("Слишком много участников одной операции");
+            var work=new S3Work{Actor=actor,Operation=operation,Request=request,Now=DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=s3Realm.Copy()};
+            try{
+                // Единственный Unity main thread захватывает все блокировки без await между проверкой и установкой.
+                while(true){
+                    var online=ids.Select(id=>sessions.Values.FirstOrDefault(s=>s.Character==id&&s.State!=null)).Where(s=>s!=null).ToArray();
+                    if(!sessions.Values.Any(s=>ids.Contains(s.Character)&&(s.Busy||HasQueuedCombat(s)||s.Freezing))&&!ids.Any(stockActorLocks.Contains)){
+                        foreach(var s in online){s.Busy=true;if(s.Player!=null)s.Player.Avatar.ServerMovementAllowed=false;work.Sessions.Add(s);}
+                        foreach(var id in ids.Except(online.Select(s=>s.Character))){stockActorLocks.Add(id);work.OfflineLocks.Add(id);}
+                        break;
+                    }
+                    throw new InvalidOperationException("Участник занят другим действием. Повторите позже");
+                }
+                foreach(var id in ids){
+                    var live=work.Sessions.FirstOrDefault(s=>s.Character==id);ExpeditionState state;long version;
+                    if(live!=null){state=live.State.Copy();if(live.Player!=null)Capture(live,state);version=live.Version;}
+                    else{var saved=await store.LoadAsync(worldId,id,lifetime.Token);if(saved==null)throw new InvalidOperationException("Персонаж отсутствует в этом мире");state=ExpeditionState.Decode(saved.State);version=saved.Version;}
+                    if(state.CharacterId!=id)throw new InvalidOperationException("S3_CHARACTER_NAMESPACE");
+                    work.Characters.Add(id,state);work.Versions.Add(id,version);work.Before.Add(id,state.Encode());
+                }
+                return work;
+            }catch{UnlockS3Work(work);throw;}
+        }
+        void UnlockS3Work(S3Work work)
+        {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);}
+        async Task CommitS3Work(S3Work work,string intent)
+        {
+            ApplyS3CompletionSpawnRights(work);
+            var resourceMutation=await PrepareS3ResourceCustody(work);
+            await PrepareS3History(work);
+            var characterWrites=new List<CharacterWrite>();
+            foreach(var pair in work.Characters){byte[] data=pair.Value.Encode();if(pair.Key==work.Actor||work.RequiredCharacterWrites.Contains(pair.Key)||!data.SequenceEqual(work.Before[pair.Key]))characterWrites.Add(new CharacterWrite(pair.Key,work.Versions[pair.Key],ExpeditionState.Format,data));}
+            var entities=new List<EntityWrite>();var before=s3Realm.Documents();var after=work.Realm.Documents();
+            for(int i=0;i<S3DocumentNames.Length;i++)if((i==0&&s3WeaponCatalogPending)||s3Versions[S3DocumentNames[i]]==0||S3Json(before[i])!=S3Json(after[i]))entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],s3Versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
+            entities.AddRange(work.AdditionalEntities);
+            var receipt=S3Bytes(new JObject{["kind"]="S3_INTENT_1",["intent"]=intent,["message"]=work.Message});
+            var request=new WorldTransaction(worldId,work.Actor,work.Operation,characterWrites,entities,receipt,resourceMutation);
+            var result=await CommitWorldDurableAsync(request,lifetime.Token);
+            // Replay того же immutable request также подтверждает исход при потере ответа commit.
+            s3Realm=work.Realm;s3WeaponCatalogPending=false;
+            for(int i=0;i<S3DocumentNames.Length;i++){var version=result.Entities.FirstOrDefault(x=>x.Id==S3Entity(S3DocumentNames[i]));if(version!=null)s3Versions[S3DocumentNames[i]]=version.Version;}
+            foreach(var saved in result.Characters){var live=work.Sessions.FirstOrDefault(s=>s.Character==saved.Id);if(live==null)continue;
+                var next=work.Characters[saved.Id];var previous=ExpeditionState.Decode(work.Before[saved.Id]);bool moved=Math.Abs(next.X-previous.X)>.1f||Math.Abs(next.Y-previous.Y)>.1f||Math.Abs(next.Z-previous.Z)>.1f;
+                if(saved.Id==work.Actor&&(string)work.Request["action"]=="spawn-select"){arrivalChosenThisRun.Add(saved.Id);if(live.Player!=null)live.Player.ArrivalSelectionAllowed.Value=false;}
+                bool system=(string)work.Request["action"]=="played-time"||((string)work.Request["action"]??"").StartsWith("calendar-",StringComparison.Ordinal);
+                AcceptSurvivor(live,next,saved.Version,system?live.Player?.Message.Value.ToString()??"":saved.Id==work.Actor?work.Message:"Имущество обновлено");
+                if(moved&&live.Player!=null)live.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);
+            }
+            PresentS3Geometry(s3Realm);
+            SyncS3CommunicationMemberships();
+            if(resourceMutation!=null){var r=resourceMutation;var formed=field!=null&&field.Generation==r.ExpectedGeneration?field.PreparedEventId:null;field=new WorldResourceSnapshot(r.Key,r.ExpectedGeneration,r.ExpectedItemId,r.Kind==WorldResourceMutationKind.TransferOwnership?(Guid?)r.NewOwnerCharacterId:r.ExpectedOwnerCharacterId,r.Kind==WorldResourceMutationKind.TransferOwnership?WorldResourceState.Owned:WorldResourceState.Consumed,formed);if(game.Network.IsListening)BroadcastField();}
+        }
+        void SendS3(Session session,JObject message)
+        {
+            if(session?.Player==null||session.Closing||!game.Network.IsListening)return;
+            SanitizeS3CommunicationReply(session,message);
+            message["server"]=serverId;string json=message.ToString(Formatting.None);int size=Encoding.UTF8.GetByteCount(json)*2+32;
+            if(size>512000){Debug.LogWarning("S3_PROJECTION_LIMIT");return;}
+            using(var writer=new FastBufferWriter(size,Allocator.Temp)){writer.WriteValueSafe(json);game.Network.CustomMessagingManager.SendNamedMessage("s3-result",session.Player.OwnerClientId,writer,NetworkDelivery.ReliableFragmentedSequenced);}
+        }
+    }
+}

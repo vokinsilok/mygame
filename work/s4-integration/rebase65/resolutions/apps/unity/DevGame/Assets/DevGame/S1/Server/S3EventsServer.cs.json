@@ -1,0 +1,13 @@
+{
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+  "baseSHA": "3f4c09f4eb3106ea3a6a6ed1d4a8d3fc800ce133b54d21e5744044c3bf2fafa4",
+  "oursSHA": "9a7a34f1e74cd566927683c9906a9824f7674a7a6f6d688f0f6cde28ce860d56",
+  "theirsSHA": "451eadcac0b4d1aef71aba8c8aa41be36d51373d7e48f2e7ba42745887ec4ace",
+  "resolvedSHA": "46ee8968955e97864bb9197b38adfd6cfa7a4168bedd40ef58b766984cfd2b88",
+  "textConflictBlocks": 2,
+  "decisions": [
+    "Mac65 events wait/hold timing охватывает верхний commit owner; S4 work принадлежит ему явно.",
+    "В PrepareS3EventCommit сохранены только S4 corpse-scope request и подготовка; commit/preDispatch/replay остаются в верхнем методе. Удалён неверный auto-placement старого commit в refactored preparation.",
+    "Верхний finally освобождает events timing и обычный Release publication fence. Mac65 CommitSurvivalResult сохраняет возврат того же Task, без лишнего await между commit и Accept."
+  ]
+}

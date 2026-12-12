@@ -1,0 +1,707 @@
+{
+  "status": "STATIC_ONLY_COORDINATOR_APPROVED_POLICY",
+  "runtime_verified": false,
+  "ground_verified_new_segments": false,
+  "actual_editor_report_local_sites_only": true,
+  "selected_storage_ordinals": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    21,
+    32,
+    42
+  ],
+  "planned_storage_coverage": {
+    "smoke5": 5,
+    "population50": 14,
+    "all50_claimed": false
+  },
+  "inputs": {
+    "work/s3-t3-load/load-sites.json": "f52f1d7cca61c0bdcbf440fdf5d94251c75cfce3e7a240264b88f4b4520ebb09",
+    "work/s3-t3-navigation/scene-colliders-south.json": "ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9"
+  },
+  "scene_hashes_equal": true,
+  "static_colliders_count": 200,
+  "perimeter_expanded_AABB_overlap_count": 0,
+  "motion_model": {
+    "other_local_envelope": {
+      "x": "center±(.3+.08)",
+      "z": "center±.08"
+    },
+    "body_diameter": 0.7,
+    "minimum_sampled_ideal_departure_center_to_other_envelope": 0.7400000000000001,
+    "ideal_departure_extra_lateral_drift_certified": false,
+    "minimum_sampled_outer_center_to_other_envelope": 0.92,
+    "outer_margin_after_own_arrival_tolerance": 0.14000000000000012,
+    "maximum_nominal_cluster_radius": 9.848857801796104,
+    "maximum_with_arrival_tolerance": 9.928857801796104,
+    "not_physics_or_formal_continuous_path_proof": true
+  },
+  "inner_row_gap_problem": {
+    "half_row_spacing": 0.75,
+    "minus_two_tolerances": 0.59,
+    "body_diameter": 0.7
+  },
+  "limitations": [
+    "Ground height/slope/capsule sweep outside local certified sites not checked in Editor",
+    "Actual dynamic bodies/lateral deviation and runtime collision must pass native smoke",
+    "Known approach precedent used with new .08 targets; same route/new traffic is not runtime verified",
+    "Source bounds cannot prove whole MeshCollider shape or actual crossing"
+  ],
+  "plans": [
+    {
+      "ordinal": 0,
+      "candidate": 0,
+      "center": {
+        "x": -7.5,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          -7.5,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 1,
+      "candidate": 1,
+      "center": {
+        "x": -6.0,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          -6.0,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 2,
+      "candidate": 2,
+      "center": {
+        "x": -4.5,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          -4.5,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 3,
+      "candidate": 3,
+      "center": {
+        "x": -3.0,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          -3.0,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 4,
+      "candidate": 4,
+      "center": {
+        "x": -1.5,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          -1.5,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 5,
+      "candidate": 5,
+      "center": {
+        "x": 0.0,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          0.0,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 6,
+      "candidate": 6,
+      "center": {
+        "x": 1.5,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          1.5,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 7,
+      "candidate": 7,
+      "center": {
+        "x": 3.0,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          3.0,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 8,
+      "candidate": 8,
+      "center": {
+        "x": 4.5,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          4.5,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 9,
+      "candidate": 9,
+      "center": {
+        "x": 6.0,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          6.0,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 10,
+      "candidate": 10,
+      "center": {
+        "x": 7.5,
+        "y": 0.04,
+        "z": -3.0
+      },
+      "perimeter": [
+        [
+          7.5,
+          -4
+        ],
+        [
+          9,
+          -4
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 21,
+      "candidate": 21,
+      "center": {
+        "x": 7.5,
+        "y": 0.04,
+        "z": -1.5
+      },
+      "perimeter": [
+        [
+          9,
+          -1.5
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 32,
+      "candidate": 32,
+      "center": {
+        "x": 7.5,
+        "y": 0.04,
+        "z": 0.0
+      },
+      "perimeter": [
+        [
+          9,
+          0.0
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    },
+    {
+      "ordinal": 42,
+      "candidate": 43,
+      "center": {
+        "x": 7.5,
+        "y": 0.04,
+        "z": 1.5
+      },
+      "perimeter": [
+        [
+          9,
+          1.5
+        ],
+        [
+          9,
+          3.25
+        ]
+      ],
+      "known_approach": [
+        [
+          7.75,
+          3.25
+        ],
+        [
+          7.75,
+          5.5
+        ],
+        [
+          7.25,
+          6
+        ],
+        [
+          6.5,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "new_perimeter_expanded_AABB_overlaps": [],
+      "return": "reverse reached waypoints to captured observed local anchor; ordinary localmove before release"
+    }
+  ]
+}

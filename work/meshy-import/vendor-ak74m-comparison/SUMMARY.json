@@ -1,0 +1,48 @@
+{
+  "status": "SAME_GEOMETRY_ARRAYS_CONFIRMED",
+  "sourceGLBSHA256": "92bde7b59add21058ee1e060efd16facb56e2cba1ae2a4c7378df309435c3042",
+  "vendorFBXSHA256": "54c2491712dc1b4a1d23ad0acb04955882ee5b92e63fdb684d9b91fb6f9394f9",
+  "triangleCountEach": 335696,
+  "cornerCountEach": 1007088,
+  "cornerPositionMaxError": 0,
+  "cornerNormalMaxErrorAfterAxisMapping": 0,
+  "cornerUVMaxErrorAfterVFlip": 0,
+  "boundsExactlyEqualAfterAxisUnit": true,
+  "glbTopology": {
+    "vertices": 195189,
+    "edges": 528881,
+    "triangles": 335696,
+    "connectedComponents": 2004,
+    "largestComponentVertices": [
+      1403,
+      1225,
+      1139,
+      1120,
+      1087
+    ],
+    "boundaryEdges": 50674,
+    "nonManifoldEdgesMoreThanTwoFaces": 0
+  },
+  "vendorFBXTopology": {
+    "vertices": 167802,
+    "edges": 503544,
+    "triangles": 335696,
+    "connectedComponents": 1,
+    "largestComponentVertices": [
+      167802
+    ],
+    "boundaryEdges": 0,
+    "nonManifoldEdgesMoreThanTwoFaces": 0
+  },
+  "glbUniqueExactPositions": 167802,
+  "UVElementsEach": 195189,
+  "textures": "GLB JPEG Base8192/MR4096/Normal4096; FBX PNG Base8192/Metal4096/Rough4096/Normal4096. SHA всех файлов проверены; pixel equality не проверялась.",
+  "recommendationNow": "Не менять native-proven R2/R4 и freeze. Это та же геометрия, а не новый художественный вариант.",
+  "recommendationNextArtPack": "Vendor FBX предпочтителен как исходник LOD: control topology уже объединена точно, без выбора допуска weld. Для нового производного пакета всё равно нужны проверка hard-edge normals/decimation, UV/PBR, осей/единиц и обычный native просмотр.",
+  "verification": {
+    "allInputsHashesUnchanged": true,
+    "noBlenderUnityImportBuildNativeNetworkAPI": true,
+    "artQualityOrUnityVerified": false
+  },
+  "details": "COMPARISON.json"
+}

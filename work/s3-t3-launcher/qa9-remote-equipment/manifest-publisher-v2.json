@@ -1,0 +1,39 @@
+{
+  "purpose": "qa9-publisher-phase-aware-absence-source-fix-v2",
+  "state": "SOURCE_READY_REVIEW_REQUIRED_NO_PUBLICATION",
+  "execution_ready": false,
+  "promotion_ready": false,
+  "publisher_path": "/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa9-remote-equipment/promote-local-qa9-v2.py",
+  "publisher_sha256": "d197042c30006f9fb74581503c26e8b37f98f279ac919c5193b05f47e1f32f98",
+  "files_sha256": {
+    "promote-local-qa9-v2.py": "d197042c30006f9fb74581503c26e8b37f98f279ac919c5193b05f47e1f32f98",
+    "publisher-v2.patch": "323b86b4d1fb05a1e00343d7196c4a3b3aa9fd2f233754abd415d80cdd74eafd",
+    "README-publisher-v2.md": "46c2a8285173e9ade2db19beab6c0274409acd0ad85a5c01b526d232094c99c5"
+  },
+  "immutable_before": {
+    "work/s3-t3-launcher/qa9-remote-equipment/promote-local-qa9.py": "84d56db0f1e19f273b81256b03dfda91dd0d9c4f69eec62fc2be43ae8a0e7ab6",
+    "work/s3-t3-launcher/qa9-remote-equipment/manifest.json": "1cff63d6f5003d9903338254ebf916af3cbc3c95c31040f4bf4a40b15c9c680f",
+    "work/s3-t3-launcher/qa9-remote-equipment/prepare-offline.py": "88cd71a5ef29f5eca64e6ead67e9b2f7442bdc4fcf20f31d98162a186d769313",
+    "work/s3-t3-launcher/qa9-remote-equipment/preservation-pins.json": "b0098c46c93a32d7286f2d74290a5d2ee10142162701c0ef6afce96cf6fbb200",
+    "work/s3-t3-launcher/qa9-remote-equipment/promotion-plan.pending.json": "d37ff8611be663f4c010969b94601ff055fad33955f955b36bb7867498bd5d85"
+  },
+  "load_v5_manifest_sha256": "c6f6d2b153088478cc1d53dd4396652925afb4d2094bb6795af1ea460ac4c79e",
+  "fixed_destination": "/Users/vokinsilok/DevGame-local-s3-qa/releases/s3.0.0-dev-qa-macos-r9",
+  "only_post_own_successful_rename_exception": true,
+  "generic_or_user_controlled_skiplist": false,
+  "raw4_CreateNew0600_before_copy_unchanged": true,
+  "temporary_sha_immediately_before_replace_and_after_unchanged": true,
+  "receipt_field": "selected9_sha256",
+  "checks": [
+    "Python AST only",
+    "targeted static diff/guard order",
+    "SHA"
+  ],
+  "not_executed": [
+    "publish",
+    "CLI/import/tests",
+    "crypto/package/sign",
+    "apps/native/GUI",
+    "SQL/HTTP/services"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "dateMoscow": "2026-11-01",
+  "scope": "Art delivery04 only; next iteration in fresh context",
+  "items": [
+    {
+      "assetId": "base_male",
+      "taskId": "01a19841-39ee-7790-99f1-80dc6f93fb24",
+      "ready": "assets-source/meshy/base_male/v1/READY.json",
+      "glb": {
+        "path": "assets-source/meshy/base_male/v1/raw/base_male-original.glb",
+        "sha256": "f55ae73a30bcae39797c4326d9b8d1f0d1d38fa95fcf2378d41b718cc221ff97"
+      },
+      "vendorFbx": {
+        "path": "assets-source/meshy/base_male/v1/vendor-fbx/base_male-vendor.fbx",
+        "sha256": "241470ee17529fb2b0572e4b600d7d64789f2696a5cf1457b16f3cdbbaf608fa"
+      },
+      "triangles": 185918,
+      "skins": 0,
+      "state": "source_available_for_import_review"
+    },
+    {
+      "assetId": "base_female",
+      "taskId": "01a19841-cbd1-7209-b274-c0556b4c99da",
+      "ready": "assets-source/meshy/base_female/v1/READY.json",
+      "glb": {
+        "path": "assets-source/meshy/base_female/v1/raw/base_female-original.glb",
+        "sha256": "f1735168ea27665b5387e9f63db1d70ec6d2878250dffe48f9f0d61bccd78705"
+      },
+      "vendorFbx": {
+        "path": "assets-source/meshy/base_female/v1/vendor-fbx/base_female-vendor.fbx",
+        "sha256": "b5b16339839503d773d8451592372496d79ce61d48e8575e04eba44b9a2e8a51"
+      },
+      "triangles": 270294,
+      "skins": 0,
+      "state": "source_available_for_import_review"
+    },
+    {
+      "assetId": "fp_bare_arms",
+      "taskId": "01a19842-73d2-7770-bab7-bd7876adaf50",
+      "ready": "assets-source/meshy/fp_bare_arms/v1/READY.json",
+      "glb": {
+        "path": "assets-source/meshy/fp_bare_arms/v1/raw/fp_bare_arms-original.glb",
+        "sha256": "ccc632711c8bfa37ddff8eb0610fcecdc7aa4a75cecc21bf918720a670c840df"
+      },
+      "vendorFbx": {
+        "path": "assets-source/meshy/fp_bare_arms/v1/vendor-fbx/fp_bare_arms-vendor.fbx",
+        "sha256": "5bd50ac649382fd89aaf6179d47d138747556b4c4e4307d173875c5d35cb9218"
+      },
+      "triangles": 155198,
+      "skins": 0,
+      "state": "source_requires_component_and_anatomy_review"
+    },
+    {
+      "assetId": "fp_arms",
+      "taskId": "01a19842-983b-7599-bed8-4d75390d3411",
+      "ready": "assets-source/meshy/fp_arms/v1/READY.json",
+      "glb": {
+        "path": "assets-source/meshy/fp_arms/v1/raw/fp_arms-original.glb",
+        "sha256": "2dfa7fbb5e3d30eea2529b1fb0f96eaa531127f6a395a246c61dfdfb568000c3"
+      },
+      "vendorFbx": {
+        "path": "assets-source/meshy/fp_arms/v1/vendor-fbx/fp_arms-vendor.fbx",
+        "sha256": "be1de08731396087a743422bee4a60f5ecbc09f4f9a0bbead362a46ee0a37eea"
+      },
+      "triangles": 988920,
+      "skins": 0,
+      "state": "source_requires_component_and_anatomy_review"
+    },
+    {
+      "assetId": "fp_female_bare_arms",
+      "taskId": "01a19842-c71a-756f-aa36-da6f03be5389",
+      "ready": "assets-source/meshy/fp_female_bare_arms/v1/READY.json",
+      "glb": {
+        "path": "assets-source/meshy/fp_female_bare_arms/v1/raw/fp_female_bare_arms-original.glb",
+        "sha256": "4cbea59c18468af8d1d64587d32ec4462a0620ff4481d0b52c7944deff9fd145"
+      },
+      "vendorFbx": {
+        "path": "assets-source/meshy/fp_female_bare_arms/v1/vendor-fbx/fp_female_bare_arms-vendor.fbx",
+        "sha256": "17f66296ea615888ce873532716ea9dc1916ecbac598e27e8fd39797bef19706"
+      },
+      "triangles": 134064,
+      "skins": 0,
+      "state": "source_requires_component_and_anatomy_review"
+    }
+  ],
+  "sourceFilesHashVerified": 70,
+  "localSourceFamilies": 18,
+  "currentS3BFreezeSourceFamilies": 13,
+  "newFiveIncludedInCurrentS3B": false,
+  "budget": {
+    "spentCredits": 630,
+    "reservedCredits": 0,
+    "spendingCap": 1000,
+    "perItemCap": 40,
+    "balanceLastObserved": 2570,
+    "externalObservedCreditAdjustment": 100,
+    "adjustmentExpandsCap": false
+  },
+  "risks": [
+    "Все5GLB skins=0: rig/скиннинг/анимации не готовы.",
+    "FPпары требуют разделения Left/Right и проверки анатомии/пальцев/скрытых поверхностей, retopology и weapon contacts.",
+    "Одежда/перчатки в clothedFP могут быть слиты с руками.",
+    "Тела требуют посадки одежды и адаптации к игровому скелету; превью не доказывает деформации/игровуюготовность."
+  ],
+  "processes": {
+    "cloudGenerations": "all5SUCCEEDED",
+    "localCollection": "completed",
+    "activeMeshyProcesses": [],
+    "nativeUI": 0,
+    "Unity": 0,
+    "Blender": 0
+  },
+  "nextStep": "Новыеjobs/пополнениеочереди только по отдельному поручению; не менять currentS3Bfreeze13. Main принялпоставку как следующийartstream.",
+  "unresolvedBackpack": "Ранее оплачено35; TaskID/экспорт неизвестен, не дублировать."
+}

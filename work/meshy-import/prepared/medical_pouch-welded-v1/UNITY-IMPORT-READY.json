@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "status": "welded-repair-ready-for-unity-review",
+  "assetId": "medical_pouch",
+  "version": "v1",
+  "itemType": "Medkit",
+  "templateId": 12,
+  "fbx": "work/meshy-import/prepared/medical_pouch-welded-v1/Medkit_WeldedLODs.fbx",
+  "fbxSHA256": "10cdd15068f0ed5626a5053232a75ad60aef0e2d99695d5c624c8664a07de624",
+  "authoringBlend": "work/meshy-import/prepared/medical_pouch-welded-v1/Medkit_WeldedLODs.blend",
+  "blendSHA256": "8e499f3b4712afbeb9b46626f7a6f8f5a9cfcad07f353e497e2c481605d7e74f",
+  "sourceGLB": {
+    "path": "assets-source/meshy/medical_pouch/v1/raw/medical_pouch-original.glb",
+    "sha256": "a74cfe85bf7dff7a7a839fb336344cfed6c34380b2d5962c44a8d798f95cb55a"
+  },
+  "sourceRawUnchanged": true,
+  "lengthMeters": 0.22,
+  "dimensionEvidence": "Утверждённый references-v2/PROMPTS.json: small pouch about 22cm wide by 15cm tall by 8cm deep. По правилу приоритета референса target longest=0.22 м. glTF meter convention; производная подготовка применит единый коэффициент без подгонки трёх осей отдельно.",
+  "uniformScaleApplied": 0.1156699686151309,
+  "fbxExportAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "materialRemap": [
+    {
+      "fbxMaterialName": "Medkit_M0",
+      "gltfMaterialIndex": 0,
+      "stagedMaterialName": "material-0",
+      "stagedMaterialId": "m000_material-0",
+      "maps": {
+        "BaseColor": "work/meshy-import/staged/medical_pouch/v1/textures/m000_material-0_BaseColor.png",
+        "Normal": "work/meshy-import/staged/medical_pouch/v1/textures/m000_material-0_Normal.png",
+        "MetallicSmoothness": "work/meshy-import/staged/medical_pouch/v1/textures/m000_material-0_MetallicSmoothness.png",
+        "AO": "work/meshy-import/staged/medical_pouch/v1/textures/m000_material-0_AO.png"
+      },
+      "normalStrength": 1.0,
+      "occlusionStrength": 1.0,
+      "alphaMode": "Opaque",
+      "cutoff": 0.5,
+      "doubleSided": true,
+      "unityTextureImport": {
+        "BaseColor": {
+          "sRGBTexture": true,
+          "alphaSource": "FromInput",
+          "alphaIsTransparency": false,
+          "textureType": "Default",
+          "flipGreenChannel": false,
+          "compression": "Uncompressed",
+          "alphaMeaning": "source-or-opaque"
+        },
+        "Normal": {
+          "sRGBTexture": false,
+          "alphaSource": "FromInput",
+          "alphaIsTransparency": false,
+          "textureType": "NormalMap",
+          "flipGreenChannel": false,
+          "compression": "Uncompressed",
+          "alphaMeaning": "source-or-opaque"
+        },
+        "MetallicSmoothness": {
+          "sRGBTexture": false,
+          "alphaSource": "FromInput",
+          "alphaIsTransparency": false,
+          "textureType": "Default",
+          "flipGreenChannel": false,
+          "compression": "Uncompressed",
+          "alphaMeaning": "smoothness-data"
+        },
+        "AO": {
+          "sRGBTexture": false,
+          "alphaSource": "FromInput",
+          "alphaIsTransparency": false,
+          "textureType": "Default",
+          "flipGreenChannel": false,
+          "compression": "Uncompressed",
+          "alphaMeaning": "source-or-opaque"
+        }
+      }
+    }
+  ],
+  "lods": [
+    {
+      "name": "Medkit_LOD0",
+      "triangles": 20000,
+      "budget": 20000,
+      "topology": {
+        "vertices": 9990,
+        "edges": 30007,
+        "faces": 20000,
+        "triangles": 20000,
+        "connectedComponents": 1,
+        "largestComponentVertices": [
+          9990
+        ],
+        "boundaryEdges": 32,
+        "wireEdges": 0,
+        "nonManifoldEdgesIncludingBoundary": 47,
+        "exactDuplicatePositions": 0,
+        "mergeCandidatesAtDistance": 0,
+        "distanceMeters": 2e-05,
+        "hasCustomNormals": false,
+        "smoothFaces": 20000
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.10994859039783478,
+          -0.05341792106628418,
+          -2.7939677238464355e-06
+        ],
+        "max": [
+          0.10994625091552734,
+          0.05347367003560066,
+          0.1626054048538208
+        ],
+        "size": [
+          0.21989484131336212,
+          0.10689159110188484,
+          0.16260819882154465
+        ]
+      },
+      "expectedDimensionsUnityYUpMeters": [
+        0.21989484131336212,
+        0.16260819882154465,
+        0.10689159110188484
+      ],
+      "sharpEdgeReadback": 0,
+      "hasCustomNormalsReadback": false,
+      "neutralPreviewReviewed": true,
+      "unityVerified": false
+    },
+    {
+      "name": "Medkit_LOD1",
+      "triangles": 6000,
+      "budget": 6000,
+      "topology": {
+        "vertices": 2990,
+        "edges": 9007,
+        "faces": 6000,
+        "triangles": 6000,
+        "connectedComponents": 1,
+        "largestComponentVertices": [
+          2990
+        ],
+        "boundaryEdges": 32,
+        "wireEdges": 0,
+        "nonManifoldEdgesIncludingBoundary": 47,
+        "exactDuplicatePositions": 0,
+        "mergeCandidatesAtDistance": 0,
+        "distanceMeters": 2e-05,
+        "hasCustomNormals": false,
+        "smoothFaces": 6000
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.11001195013523102,
+          -0.05358060449361801,
+          -3.096461296081543e-05
+        ],
+        "max": [
+          0.10992775857448578,
+          0.05344558134675026,
+          0.16263899207115173
+        ],
+        "size": [
+          0.2199397087097168,
+          0.10702618584036827,
+          0.16266995668411255
+        ]
+      },
+      "expectedDimensionsUnityYUpMeters": [
+        0.2199397087097168,
+        0.16266995668411255,
+        0.10702618584036827
+      ],
+      "sharpEdgeReadback": 0,
+      "hasCustomNormalsReadback": false,
+      "neutralPreviewReviewed": false,
+      "unityVerified": false
+    },
+    {
+      "name": "Medkit_LOD2",
+      "triangles": 1500,
+      "budget": 1500,
+      "topology": {
+        "vertices": 740,
+        "edges": 2257,
+        "faces": 1500,
+        "triangles": 1500,
+        "connectedComponents": 1,
+        "largestComponentVertices": [
+          740
+        ],
+        "boundaryEdges": 32,
+        "wireEdges": 0,
+        "nonManifoldEdgesIncludingBoundary": 47,
+        "exactDuplicatePositions": 0,
+        "mergeCandidatesAtDistance": 0,
+        "distanceMeters": 2e-05,
+        "hasCustomNormals": false,
+        "smoothFaces": 1500
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.10989895462989807,
+          -0.05295459181070328,
+          0.0002916604280471802
+        ],
+        "max": [
+          0.10994593799114227,
+          0.053253065794706345,
+          0.16240009665489197
+        ],
+        "size": [
+          0.21984489262104034,
+          0.10620765760540962,
+          0.1621084362268448
+        ]
+      },
+      "expectedDimensionsUnityYUpMeters": [
+        0.21984489262104034,
+        0.1621084362268448,
+        0.10620765760540962
+      ],
+      "sharpEdgeReadback": 0,
+      "hasCustomNormalsReadback": false,
+      "neutralPreviewReviewed": false,
+      "unityVerified": false
+    }
+  ],
+  "pivot": {
+    "authored": "Центр основания исходных импортированных bounds до decimation",
+    "maxLodBelowAuthoredBottomMeters": 3.096461296081543e-05,
+    "note": "Остаточное снижение нижней границы после decimation до 31 микрон; проверка установки в Unity остаётся."
+  },
+  "modelImporterSettingsSuggested": {
+    "globalScale": 1,
+    "useFileScale": true,
+    "importAnimation": false,
+    "addCollider": false
+  },
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "pending": [
+    "Реальный Unity preview/reimport новых FBX и материала Medkit_M0; active пока не менялся",
+    "32 boundary edges/47 nonmanifold edges остались; не утверждать watertight",
+    "Качество PBR/UV/normals после decimation и close-held проверяется в игре",
+    "Исходный doubleSided=true требует явного shader/culling решения"
+  ],
+  "weldDistanceMeters": 2e-05,
+  "weldReport": "work/meshy-import/prepared/medical_pouch-welded-v1/WELD.json",
+  "neutralPreviewReport": "work/meshy-import/prepared/medical_pouch-welded-v1/PREVIEW.json",
+  "oldBadExportPreserved": true
+}

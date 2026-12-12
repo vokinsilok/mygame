@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "command": "command script",
+  "data": {
+    "command": "script",
+    "parameters": {
+      "file": "/Users/vokinsilok/DevGame/work/model-porting/owner-kolya-calibration-v1/SmokeCapture.cs",
+      "entry": "CalibrationSmoke.Main"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 599,
+      "executeMs": 2553,
+      "assemblyName": "PipelineRunScript_SmokeCapture_d1bd9a6de8c04bf5a01169f6190262f2",
+      "success": true,
+      "result": {
+        "poses": 6,
+        "frames": 10,
+        "records": [
+          {
+            "state": "retarget-hand",
+            "source": "OwnerKolyaHumanoidAvatar",
+            "target": "OwnerKolyaCalibrationAvatar",
+            "sourceAvatarValid": true,
+            "targetAvatarValid": true,
+            "allMusclesPresent": true,
+            "finite": true,
+            "maxMuscleDifference": 0.00000182138376,
+            "note": "HumanPose sourceAvatar→targetAvatar; quality acceptance не следует из успешного API"
+          },
+          {
+            "state": "retarget-elbow",
+            "source": "OwnerKolyaHumanoidAvatar",
+            "target": "OwnerKolyaCalibrationAvatar",
+            "sourceAvatarValid": true,
+            "targetAvatarValid": true,
+            "allMusclesPresent": true,
+            "finite": true,
+            "maxMuscleDifference": 0.00000113836506,
+            "note": "HumanPose sourceAvatar→targetAvatar; quality acceptance не следует из успешного API"
+          },
+          {
+            "state": "retarget-crouch",
+            "source": "OwnerKolyaHumanoidAvatar",
+            "target": "OwnerKolyaCalibrationAvatar",
+            "sourceAvatarValid": true,
+            "targetAvatarValid": true,
+            "allMusclesPresent": true,
+            "finite": true,
+            "maxMuscleDifference": 0.00000136603785,
+            "note": "HumanPose sourceAvatar→targetAvatar; quality acceptance не следует из успешного API"
+          }
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

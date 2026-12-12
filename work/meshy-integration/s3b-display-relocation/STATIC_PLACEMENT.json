@@ -1,0 +1,192 @@
+{
+  "kind": "STATIC_SOURCE_BOUNDS_INFERENCE_NOT_RUNTIME",
+  "finalFieldTrousersLocal": [
+    1.3,
+    0.2,
+    2.6
+  ],
+  "finalFieldTrousersWorld": [
+    1.3,
+    0.25,
+    9.3
+  ],
+  "translationFromOriginal": [
+    -2.05,
+    0,
+    2.65
+  ],
+  "hangerPartsLocal": {
+    "Вешалка": [
+      1.3,
+      0.6,
+      2.35
+    ],
+    "Перекладина": [
+      1.3,
+      1.2,
+      2.41
+    ],
+    "Основание": [
+      1.3,
+      0.025,
+      2.35
+    ],
+    "Зажим левый": [
+      1.07,
+      1.185,
+      2.46
+    ],
+    "Зажим правый": [
+      1.53,
+      1.185,
+      2.46
+    ]
+  },
+  "sources": [
+    {
+      "path": "tools/art-sample/meshy-import/unity-s3b/evidence/SCENE_CONTRACT.json",
+      "sha256": "5083f5a571054b860eadb1e0bbef94ba84313075c1b8a52b7e36f9b42345103d"
+    },
+    {
+      "path": "packages/com.devgame.realism-sample/Ready/Prefabs/Yard.prefab",
+      "sha256": "957ea90bbd2aab93c3bafff047abc371cc0a893c3426eb42eaff683614636fa1"
+    },
+    {
+      "path": "packages/com.devgame.realism-sample/Content/environment/RealismYard_v1.fbx",
+      "sha256": "a5dd2e5ee7a215d57aeae86f744463435fc6b7237e28a308558f86bf9baca2b6"
+    },
+    {
+      "path": "tools/art-sample/meshy-import/unity-s3b/provenance/field_trousers-v4-UNITY-IMPORT-READY.json",
+      "sha256": "4e944a0f73e4ca323f5c1be0fa3b6a43408cced5a99ea69054772146290de345"
+    }
+  ],
+  "existingSceneContractColliderCount": 340,
+  "existingSceneContractIsHistoricalEditorEvidence": true,
+  "nearbyWorldBounds": {
+    "InteriorCrateCollider": {
+      "min": [
+        1.61,
+        0.4,
+        7.785
+      ],
+      "max": [
+        2.19,
+        0.94,
+        8.415
+      ]
+    },
+    "WorkbenchCollider": {
+      "min": [
+        -4.5,
+        0.025,
+        9.59
+      ],
+      "max": [
+        -0.3,
+        1.075,
+        10.41
+      ]
+    },
+    "EastWallCollider": {
+      "min": [
+        2.68,
+        0.24,
+        4.15
+      ],
+      "max": [
+        3.0,
+        3.88,
+        13.85
+      ]
+    },
+    "SteelShelfFirstRun": {
+      "min": [
+        2.0,
+        0.3774999976,
+        6.05000019
+      ],
+      "max": [
+        2.5999999,
+        2.52250004,
+        8.35000038
+      ]
+    },
+    "SteelShelfSecondRun": {
+      "min": [
+        2.0,
+        0.3774999976,
+        9.14999962
+      ],
+      "max": [
+        2.5999999,
+        2.52250004,
+        11.44999981
+      ]
+    },
+    "ShelfUprights": {
+      "minX": 1.982499957,
+      "maxX": 2.617500067,
+      "y": [
+        0.2,
+        2.8
+      ],
+      "zCenters": [
+        6.1,
+        8.3,
+        9.2,
+        11.4
+      ]
+    }
+  },
+  "renderShelfBoundsMethod": "Read-only FBX binary Geometry.Vertices connected to matching Model; scene prefab transforms and Unity-import axis correction give world (FBX.x, FBX.z, -FBX.y) plus model translation. Cross-checked mapping against InteriorCrate and Workbench bounds in existing scene contract. This is source inference, not Editor/runtime render measurement.",
+  "fieldTrousersConservativeAllLODWorldBounds": {
+    "min": [
+      1.055,
+      0.249,
+      9.161
+    ],
+    "max": [
+      1.545,
+      1.231,
+      9.439
+    ],
+    "basis": "Existing provenance Blender Z-up LOD bounds and saved Unity visual orientation/length; conservative padded source inference."
+  },
+  "finalFixtureConservativeBounds": {
+    "min": [
+      0.925,
+      0.05,
+      8.8
+    ],
+    "max": [
+      1.675,
+      1.2625,
+      9.439
+    ]
+  },
+  "baseWorldXZ": {
+    "x": [
+      0.925,
+      1.675
+    ],
+    "z": [
+      8.8,
+      9.3
+    ]
+  },
+  "clearanceMeters": {
+    "baseToInteriorCrateAlongZ": 0.385,
+    "fixtureToNearestShelfUprightAlongX": 0.307499957,
+    "fixtureToEastWallAlongX": 1.005,
+    "fixtureToWorkbenchAlongX": 1.225
+  },
+  "enabledNonTriggerNonFloorBoxColliderOverlaps": [],
+  "shelfRenderBoundsHaveNoOverlap": true,
+  "counterUnchanged": true,
+  "yUnchanged": true,
+  "limitations": [
+    "Existing floor/foundation intentionally excluded from furniture overlap comparison; requested Y is unchanged.",
+    "Shelf meshes have no colliders; FBX source bounds were checked separately.",
+    "No Editor/Blender/compile/test/service/native launch; actual reshoot still required."
+  ]
+}

@@ -1,0 +1,22 @@
+--- V7-9a825c5e
++++ load-clients-storage-start-heartbeat-v8.py
+@@ -31,7 +31,7 @@
+ native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v7-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry'
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v8-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock'
+ PARTICIPANT_BUSY_ERROR = 'Участник занят другим действием. Повторите позже'
+ REQUEST_ATTEMPT_LIMIT = 4
+ REQUEST_RETRY_DELAY_SECONDS = .25
+@@ -428,6 +428,10 @@
+                     'sequence': last_error['sequence'], 'operation': operation, 'status': last_error['status']}
+ 
+     async def start(self):
++        if self.started or self.client.proc is not None:
++            raise ValueError('NATIVE_START_ONCE')
++        # 12s heartbeat начинается с запуска этого actor, независимо от задержки его batch.
++        self.client.last_pong = time.monotonic()
+         native.write_private(self.directory / 'control.json', dict(purpose=PURPOSE, run_id=self.values['run_id'],
+             server_id=self.values['server'], sequence=0, expected_owner='', kind='snapshot',
+             expires_unix_seconds=time.time() + 29))

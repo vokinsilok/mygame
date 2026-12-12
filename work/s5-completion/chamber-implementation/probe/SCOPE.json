@@ -1,0 +1,17 @@
+{
+  "scope": "Pure domain inventory migration; no Unity/server/database/game execution",
+  "dataTypeExtraction": {
+    "source": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldServicesContent.cs",
+    "sha256": "acc2ca61d27b14b690e62f237ffd7f3a94417f5119c4f7f970dcdf23260f6fc9",
+    "verbatimType": "S4WorldContentAdoption"
+  },
+  "excludedUnrelated": "S4WorldResourceRules and PostgreSql adapters; actual overlay compile separately required",
+  "spaceMethodExtraction": {
+    "source": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldBootstrap.cs",
+    "sha256": "e70cbd6658ba14f66d7e26b4a46a6a3ca090556563a22b22163ee55481a30452",
+    "verbatimMethods": [
+      "Space",
+      "TryRoom"
+    ]
+  }
+}

@@ -1,0 +1,928 @@
+{
+  "purpose": "devgame-s3-v4-smoke-observed-resource-assessment-v1",
+  "status": "ARTIFACT_ONLY_OBSERVED_PROFILE_WHOLE_RUN_FAIL",
+  "resource_gate_verdict": false,
+  "review_go": false,
+  "t3_go": false,
+  "fifty_capacity_verified": false,
+  "eight_hour_verified": false,
+  "identity": {
+    "run": "t3-load-meshy-smoke1",
+    "run_id": "af7112888c5d475180f010240963802a",
+    "server_id": "b70abf8f-b532-4226-a60b-ed3d4200edce",
+    "runtime_sha256": "b4669498bb390408b43bb0892706660b6180750687537fdd3dba25b2929fe1e9",
+    "runtime_world_image": "sha256:f33867efabcc568bcfc7d2631a99cb85e91b5dcce1bbddddab98cef500acb7f3",
+    "container_id": "17c139d1cf91f733e6bf4733f8262069dd90b68b6edfb3493a85a85207c62535",
+    "container_started_at": "2026-11-03T15:26:16.709107501Z",
+    "container_restart_count": 0,
+    "binding_equals_final_summary_binding": true,
+    "source_manifest_sha256": "f1ed11f7e58ef50227d9ba7a535d85994c27a0bf16637affe726781ceec07632",
+    "source_manifest_entries": 587,
+    "build_manifest_sha256": "950aa861133eea7f28d1400a099e624e11e3ba397e90a613d0401d0b671c859f",
+    "build_metadata_full_counts": {
+      "Mac38": 311,
+      "Windows16": 318,
+      "LinuxARM64r23": 956
+    },
+    "linux_game_assembly_sha256": "316efb2f740d2e697de70c9a38d8ef38e9c0671fbdee230cd12c623045d97aa0",
+    "actual_bundle_files_rehashed_here": false,
+    "live_os_identity_rechecked_here": false
+  },
+  "input_refs_sha256": {
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261103-183116-3ac6cfbd/summary.json": "9fe800d8692bb3b222196c1331ea80b14d1ba5749bf329f5acbfba257cc70892",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261103-183116-3ac6cfbd/metrics.jsonl": "d2caae726e2d57dfd6ac13aac8160c7b9b3c05e889329ddeccbb6bdf40cd7d77",
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/dockerstats-49c2a2271f794ab6a861edf8c4805cfb/binding.json": "6e0ec3b2d3e95aa976fda01cf0c300e479d253831ba33c0276ec5db4c34c3103",
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/dockerstats-49c2a2271f794ab6a861edf8c4805cfb/metrics.jsonl": "a9d48c57fa7d768588964d06bc14aeba3539fb54aa8df8da51b114d1aa9ed34a",
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/dockerstats-49c2a2271f794ab6a861edf8c4805cfb/summary.json": "6a1f2dfa661ababf49f8251766a8b7d2bb9d789ad29b1101b82bb11632ff1d7c",
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/host-resource-227ff8d530ed4d42bb7e30d0cc167d6a/binding.json": "0700c3df40ecaa732d1f3f15237200210c7aa9e325c61d70bad5a01f5fe761dc",
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/host-resource-227ff8d530ed4d42bb7e30d0cc167d6a/host-iostat.jsonl": "0914b224c4846f1e1ce06f84903b0c710f6e2c8dced986e1ded1e609abd9ef48",
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/host-resource-227ff8d530ed4d42bb7e30d0cc167d6a/summary.json": "091a364cdbb329fcf7ecd2191555b3607f549cc98060fd3ace1e2b34e0da1361",
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/source-pins.json": "f1ed11f7e58ef50227d9ba7a535d85994c27a0bf16637affe726781ceec07632",
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/FROZEN_BUILD_HASHES.json": "950aa861133eea7f28d1400a099e624e11e3ba397e90a613d0401d0b671c859f",
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/runtime-20261103-182616-803fc328-2.json": "b4669498bb390408b43bb0892706660b6180750687537fdd3dba25b2929fe1e9",
+    "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs": "3f646ac56e18b23921e56a86207c4b037089cab95d0795d1455267e822af5283",
+    "/Users/vokinsilok/DevGame/tools/s3/load-metrics.py": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+    "/Users/vokinsilok/DevGame/tools/s3/run-isolated.py": "e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b",
+    "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical38-host-resource/Root-bound-host-resource-v2-interrupt.py": "c6b2695915ba913a19231080409f97aa0518e1cc22c2ecdada2e6f7961f85799"
+  },
+  "world_metrics_stream": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/logs/20261103-182616-803fc328-2-world.log",
+    "filter": "S2_WORLD_METRICS + exact purpose/run/server/version/protocol",
+    "filtered_payload_lines_sha256": "df77d2f2c25016ab964570b81460affd160da49ee23f6cd578f7099dfd53563d",
+    "hash_definition": "SHA256 of matching raw JSON payload bytes stripped + one LF, in stream order; nonmetrics log contents excluded",
+    "rows": 757,
+    "invalid_metric_json_rows": 0,
+    "interval": {
+      "samples": 757,
+      "first_unix": 1793719578.407,
+      "last_unix": 1793721098.492,
+      "first_utc": "2026-11-03T15:26:18.407+00:00",
+      "last_utc": "2026-11-03T15:51:38.492+00:00",
+      "sample_span_seconds": 1520.085000038147
+    },
+    "load_rows_joined_exactly_by_elapsed_updates_network": 49
+  },
+  "load_outcome": {
+    "whole_complete": false,
+    "whole_failure": "NATIVE_PROBE_FAILED",
+    "whole_elapsed_seconds": 301.564,
+    "measurement_seconds": 240.014,
+    "measurement_5_online_min": 5,
+    "measurement_5_awake_min": 5,
+    "measured_samples": 25,
+    "storage_returns_within_deadline": 5,
+    "storage_late_returns": 0,
+    "storage_applicable_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "all_applicable_roles_completed": true,
+    "raw_deposits": 6,
+    "raw_withdrawals": 6,
+    "native_cleanup": [
+      {
+        "ordinal": 0,
+        "pongs": 125,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      },
+      {
+        "ordinal": 1,
+        "pongs": 155,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      },
+      {
+        "ordinal": 2,
+        "pongs": 204,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      },
+      {
+        "ordinal": 3,
+        "pongs": 144,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      },
+      {
+        "ordinal": 4,
+        "pongs": 140,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      }
+    ],
+    "drain_failure_explanation_scope": "Root supplied post-measured pending-move/parked-peer diagnosis; this assessment does not inspect raw client logs or repair/relabel the failure"
+  },
+  "timeline": {
+    "ramp_summary": [
+      {
+        "count": 5,
+        "seconds": 20.1,
+        "elapsed_seconds": 39.365
+      }
+    ],
+    "ramp_samples": 24,
+    "load_relative_first_measured_seconds": 39.372,
+    "load_relative_last_measured_seconds": 279.374,
+    "coverage_started_monotonic": 802192.957531791,
+    "coverage_deadline_monotonic": 802432.957531791,
+    "measurement_world_stamp_anchors_utc": [
+      "2026-11-03T15:31:54.285+00:00",
+      "2026-11-03T15:35:55.592+00:00"
+    ],
+    "exact_traffic_wall_timestamp_available": false,
+    "wall_mapping_method": "exact counter tuple joins to authoritative UTC records; parser freshness allows [-0.5,+20]s age; do not equate last-world timestamps with exact client sampling wall time",
+    "world_stamp_freshness_envelope_utc": [
+      "2026-11-03T15:31:53.785+00:00",
+      "2026-11-03T15:36:15.592+00:00"
+    ],
+    "conservative_interior_utc": [
+      "2026-11-03T15:32:14.285+00:00",
+      "2026-11-03T15:35:55.092+00:00"
+    ],
+    "crosscollector_data_intersection_utc": [
+      "2026-11-03T15:30:49.154+00:00",
+      "2026-11-03T15:43:22.171+00:00"
+    ],
+    "crosscollector_intersection_covers_entire_freshness_envelope": true,
+    "authoritative_first_last_connected_gt0_utc": [
+      "2026-11-03T15:31:20.086+00:00",
+      "2026-11-03T15:36:17.690+00:00"
+    ],
+    "first_postload_connected0_utc": "2026-11-03T15:36:19.693+00:00",
+    "simulated_bodies_at_connected0": 5,
+    "first_postload_connected0_simulated0_utc": "2026-11-03T15:38:18.370+00:00",
+    "cooldown_definition": "World connected0 may retain detached simulated bodies; no-body cooldown starts only when both counters are0. Native exit0 linkage comes from cleanup summary, not independent PID sampling."
+  },
+  "docker": {
+    "summary_status": "COLLECTED",
+    "declared_window_seconds": 900,
+    "actual_elapsed_with_final_pins_seconds": 900.4417986669578,
+    "all": {
+      "interval": {
+        "samples": 81,
+        "first_unix": 1793719713.150197,
+        "last_unix": 1793720602.171345,
+        "first_utc": "2026-11-03T15:28:33.150+00:00",
+        "last_utc": "2026-11-03T15:43:22.171+00:00",
+        "sample_span_seconds": 889.0211479663849
+      },
+      "metrics": {
+        "cpu_percent": {
+          "samples": 81,
+          "min": 4.26,
+          "max": 65.41,
+          "mean": 14.22358024691358,
+          "p95_of_samples_nearest_rank": 27.8
+        },
+        "memory_usage_bytes_approx": {
+          "samples": 81,
+          "min": 464519168.0,
+          "max": 555640422.4,
+          "mean": 536961529.6790123,
+          "p95_of_samples_nearest_rank": 555325849.6
+        },
+        "pids_and_threads": {
+          "samples": 81,
+          "min": 49.0,
+          "max": 58.0,
+          "mean": 54.76543209876543,
+          "p95_of_samples_nearest_rank": 58.0
+        },
+        "net_rx_bytes_per_second_approx": {
+          "samples": 80,
+          "min": 0.0,
+          "max": 45249.5912034123,
+          "mean": 13150.431478364515,
+          "p95_of_samples_nearest_rank": 38035.505677916706
+        },
+        "net_tx_bytes_per_second_approx": {
+          "samples": 80,
+          "min": 0.0,
+          "max": 352154.9929874883,
+          "mean": 96930.82545387992,
+          "p95_of_samples_nearest_rank": 307805.8906303769
+        },
+        "block_read_bytes_per_second_approx": {
+          "samples": 80,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "block_write_bytes_per_second_approx": {
+          "samples": 80,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        }
+      },
+      "endpoint_counter_deltas_approx": {
+        "net_rx_bytes_approx": 11687000.0,
+        "net_tx_bytes_approx": 86123400.0,
+        "block_read_bytes_approx": 0.0,
+        "block_write_bytes_approx": 0.0
+      },
+      "endpoint_mean_rates_approx": {
+        "net_rx_bytes_per_second_approx": 13145.918999490326,
+        "net_tx_bytes_per_second_approx": 96874.41091475188,
+        "block_read_bytes_per_second_approx": 0.0,
+        "block_write_bytes_per_second_approx": 0.0
+      }
+    },
+    "measured_world_anchor_slice": {
+      "interval": {
+        "samples": 21,
+        "first_unix": 1793719924.118717,
+        "last_unix": 1793720146.2191172,
+        "first_utc": "2026-11-03T15:32:04.118+00:00",
+        "last_utc": "2026-11-03T15:35:46.219+00:00",
+        "sample_span_seconds": 222.10040020942688
+      },
+      "metrics": {
+        "cpu_percent": {
+          "samples": 21,
+          "min": 14.35,
+          "max": 41.65,
+          "mean": 21.874285714285715,
+          "p95_of_samples_nearest_rank": 32.89
+        },
+        "memory_usage_bytes_approx": {
+          "samples": 21,
+          "min": 548300390.4,
+          "max": 554067558.4,
+          "mean": 551206443.8857143,
+          "p95_of_samples_nearest_rank": 553228697.6
+        },
+        "pids_and_threads": {
+          "samples": 21,
+          "min": 55.0,
+          "max": 58.0,
+          "mean": 56.0,
+          "p95_of_samples_nearest_rank": 58.0
+        },
+        "net_rx_bytes_per_second_approx": {
+          "samples": 21,
+          "min": 32614.70455688452,
+          "max": 45249.5912034123,
+          "mean": 37961.59921273852,
+          "p95_of_samples_nearest_rank": 39856.55595082335
+        },
+        "net_tx_bytes_per_second_approx": {
+          "samples": 21,
+          "min": 214654.8477989138,
+          "max": 326018.62009642826,
+          "mean": 277197.14600211574,
+          "p95_of_samples_nearest_rank": 316913.15001995687
+        },
+        "block_read_bytes_per_second_approx": {
+          "samples": 21,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "block_write_bytes_per_second_approx": {
+          "samples": 21,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        }
+      },
+      "endpoint_counter_deltas_approx": {
+        "net_rx_bytes_approx": 8440000.0,
+        "net_tx_bytes_approx": 62100000.0,
+        "block_read_bytes_approx": 0.0,
+        "block_write_bytes_approx": 0.0
+      },
+      "endpoint_mean_rates_approx": {
+        "net_rx_bytes_per_second_approx": 38000.832020300746,
+        "net_tx_bytes_per_second_approx": 279603.27825363463,
+        "block_read_bytes_per_second_approx": 0.0,
+        "block_write_bytes_per_second_approx": 0.0
+      }
+    },
+    "conservative_measured_interior": {
+      "interval": {
+        "samples": 20,
+        "first_unix": 1793719935.164341,
+        "last_unix": 1793720146.2191172,
+        "first_utc": "2026-11-03T15:32:15.164+00:00",
+        "last_utc": "2026-11-03T15:35:46.219+00:00",
+        "sample_span_seconds": 211.05477619171143
+      },
+      "metrics": {
+        "cpu_percent": {
+          "samples": 20,
+          "min": 14.35,
+          "max": 41.65,
+          "mean": 22.127,
+          "p95_of_samples_nearest_rank": 32.89
+        },
+        "memory_usage_bytes_approx": {
+          "samples": 20,
+          "min": 549244108.8,
+          "max": 554067558.4,
+          "mean": 551351746.56,
+          "p95_of_samples_nearest_rank": 553228697.6
+        },
+        "pids_and_threads": {
+          "samples": 20,
+          "min": 55.0,
+          "max": 58.0,
+          "mean": 56.05,
+          "p95_of_samples_nearest_rank": 58.0
+        },
+        "net_rx_bytes_per_second_approx": {
+          "samples": 20,
+          "min": 32614.70455688452,
+          "max": 45249.5912034123,
+          "mean": 38003.16809235973,
+          "p95_of_samples_nearest_rank": 39856.55595082335
+        },
+        "net_tx_bytes_per_second_approx": {
+          "samples": 20,
+          "min": 214654.8477989138,
+          "max": 326018.62009642826,
+          "mean": 279736.81378383306,
+          "p95_of_samples_nearest_rank": 316913.15001995687
+        },
+        "block_read_bytes_per_second_approx": {
+          "samples": 20,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "block_write_bytes_per_second_approx": {
+          "samples": 20,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        }
+      },
+      "endpoint_counter_deltas_approx": {
+        "net_rx_bytes_approx": 8020000.0,
+        "net_tx_bytes_approx": 58700000.0,
+        "block_read_bytes_approx": 0.0,
+        "block_write_bytes_approx": 0.0
+      },
+      "endpoint_mean_rates_approx": {
+        "net_rx_bytes_per_second_approx": 37999.613866662934,
+        "net_tx_bytes_per_second_approx": 278126.84962258284,
+        "block_read_bytes_per_second_approx": 0.0,
+        "block_write_bytes_per_second_approx": 0.0
+      }
+    },
+    "post_no_body_cooldown": {
+      "interval": {
+        "samples": 28,
+        "first_unix": 1793720302.1789382,
+        "last_unix": 1793720602.171345,
+        "first_utc": "2026-11-03T15:38:22.178+00:00",
+        "last_utc": "2026-11-03T15:43:22.171+00:00",
+        "sample_span_seconds": 299.9924068450928
+      },
+      "metrics": {
+        "cpu_percent": {
+          "samples": 28,
+          "min": 7.21,
+          "max": 12.36,
+          "mean": 9.432857142857143,
+          "p95_of_samples_nearest_rank": 12.03
+        },
+        "memory_usage_bytes_approx": {
+          "samples": 28,
+          "min": 552494694.4,
+          "max": 555640422.4,
+          "mean": 554554397.2571429,
+          "p95_of_samples_nearest_rank": 555640422.4
+        },
+        "pids_and_threads": {
+          "samples": 28,
+          "min": 53.0,
+          "max": 58.0,
+          "mean": 55.464285714285715,
+          "p95_of_samples_nearest_rank": 58.0
+        },
+        "net_rx_bytes_per_second_approx": {
+          "samples": 28,
+          "min": 0.0,
+          "max": 9041.892239279112,
+          "mean": 322.9247228313969,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "net_tx_bytes_per_second_approx": {
+          "samples": 28,
+          "min": 0.0,
+          "max": 9043.499197579646,
+          "mean": 645.5460259125573,
+          "p95_of_samples_nearest_rank": 9031.78952797196
+        },
+        "block_read_bytes_per_second_approx": {
+          "samples": 28,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "block_write_bytes_per_second_approx": {
+          "samples": 28,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        }
+      },
+      "endpoint_counter_deltas_approx": {
+        "net_rx_bytes_approx": 100000.0,
+        "net_tx_bytes_approx": 200000.0,
+        "block_read_bytes_approx": 0.0,
+        "block_write_bytes_approx": 0.0
+      },
+      "endpoint_mean_rates_approx": {
+        "net_rx_bytes_per_second_approx": 333.3417703856653,
+        "net_tx_bytes_per_second_approx": 666.6835407713306,
+        "block_read_bytes_per_second_approx": 0.0,
+        "block_write_bytes_per_second_approx": 0.0
+      }
+    },
+    "pre_native_idle": {
+      "interval": {
+        "samples": 16,
+        "first_unix": 1793719713.150197,
+        "last_unix": 1793719879.942436,
+        "first_utc": "2026-11-03T15:28:33.150+00:00",
+        "last_utc": "2026-11-03T15:31:19.942+00:00",
+        "sample_span_seconds": 166.79223895072937
+      },
+      "metrics": {
+        "cpu_percent": {
+          "samples": 16,
+          "min": 4.26,
+          "max": 65.41,
+          "mean": 11.633125,
+          "p95_of_samples_nearest_rank": 65.41
+        },
+        "memory_usage_bytes_approx": {
+          "samples": 16,
+          "min": 464519168.0,
+          "max": 536766054.4,
+          "mean": 473615564.8,
+          "p95_of_samples_nearest_rank": 536766054.4
+        },
+        "pids_and_threads": {
+          "samples": 16,
+          "min": 49.0,
+          "max": 53.0,
+          "mean": 49.25,
+          "p95_of_samples_nearest_rank": 53.0
+        },
+        "net_rx_bytes_per_second_approx": {
+          "samples": 15,
+          "min": 270.5059546758118,
+          "max": 10591.808272374326,
+          "mean": 1023.5165490527972,
+          "p95_of_samples_nearest_rank": 10591.808272374326
+        },
+        "net_tx_bytes_per_second_approx": {
+          "samples": 15,
+          "min": 270.5059546758118,
+          "max": 352154.9929874883,
+          "mean": 23796.885452162936,
+          "p95_of_samples_nearest_rank": 352154.9929874883
+        },
+        "block_read_bytes_per_second_approx": {
+          "samples": 15,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "block_write_bytes_per_second_approx": {
+          "samples": 15,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        }
+      },
+      "endpoint_counter_deltas_approx": {
+        "net_rx_bytes_approx": 170000.0,
+        "net_tx_bytes_approx": 3943399.9999999995,
+        "block_read_bytes_approx": 0.0,
+        "block_write_bytes_approx": 0.0
+      },
+      "endpoint_mean_rates_approx": {
+        "net_rx_bytes_per_second_approx": 1019.2320762012087,
+        "net_tx_bytes_per_second_approx": 23642.58687818733,
+        "block_read_bytes_per_second_approx": 0.0,
+        "block_write_bytes_per_second_approx": 0.0
+      }
+    },
+    "cpu_scope": "Docker CLI percent, potentially >100 per multicore; no normalization/capacity claim",
+    "memory_scope": "Docker CLI cgroup MemUsage approximation, NOT exact server process RSS. Server working_set_bytes was0 in every measured record and is unavailable.",
+    "network_block_scope": "Rounded cumulative Docker CLI counters; derived byte rates approximate. BlockIO zero is observation/provider limitation, NOT proof of zero PG/disk I/O."
+  },
+  "host": {
+    "summary_status": "RAW_COLLECTED_REVIEW_REQUIRED",
+    "declared_window_seconds": 900,
+    "actual_elapsed_seconds": 890.1091197499773,
+    "raw_interval": {
+      "samples": 99,
+      "first_unix": 1793719839.14365,
+      "last_unix": 1793720719.715441,
+      "first_utc": "2026-11-03T15:30:39.143+00:00",
+      "last_utc": "2026-11-03T15:45:19.715+00:00",
+      "sample_span_seconds": 880.571790933609
+    },
+    "raw_lines": 99,
+    "numeric_reports_before_exclusion": 89,
+    "first_since_boot_report_excluded": {
+      "utc": "2026-11-03T15:30:39.143+00:00",
+      "reason": "first iostat report may aggregate since boot"
+    },
+    "parsed_headers": [
+      "KB/t  tps  MB/s  us sy id   1m   5m   15m",
+      "disk0       cpu    load average"
+    ],
+    "all_interval_reports_excluding_first": {
+      "interval": {
+        "samples": 88,
+        "first_unix": 1793719849.154005,
+        "last_unix": 1793720719.715441,
+        "first_utc": "2026-11-03T15:30:49.154+00:00",
+        "last_utc": "2026-11-03T15:45:19.715+00:00",
+        "sample_span_seconds": 870.5614359378815
+      },
+      "metrics": {
+        "cpu_us_percent": {
+          "samples": 88,
+          "min": 4.0,
+          "max": 24.0,
+          "mean": 15.375,
+          "p95_of_samples_nearest_rank": 22.0
+        },
+        "cpu_sy_percent": {
+          "samples": 88,
+          "min": 2.0,
+          "max": 11.0,
+          "mean": 5.431818181818182,
+          "p95_of_samples_nearest_rank": 9.0
+        },
+        "cpu_id_percent": {
+          "samples": 88,
+          "min": 70.0,
+          "max": 94.0,
+          "mean": 79.18181818181819,
+          "p95_of_samples_nearest_rank": 91.0
+        },
+        "cpu_busy_percent": {
+          "samples": 88,
+          "min": 6.0,
+          "max": 30.0,
+          "mean": 20.818181818181817,
+          "p95_of_samples_nearest_rank": 29.0
+        },
+        "tps": {
+          "samples": 88,
+          "min": 48.0,
+          "max": 4288.0,
+          "mean": 513.1704545454545,
+          "p95_of_samples_nearest_rank": 2076.0
+        },
+        "MB_per_second": {
+          "samples": 88,
+          "min": 0.39,
+          "max": 610.91,
+          "mean": 27.3675,
+          "p95_of_samples_nearest_rank": 144.49
+        }
+      }
+    },
+    "measured_world_anchor_slice": {
+      "interval": {
+        "samples": 24,
+        "first_unix": 1793719919.194884,
+        "last_unix": 1793720149.367465,
+        "first_utc": "2026-11-03T15:31:59.194+00:00",
+        "last_utc": "2026-11-03T15:35:49.367+00:00",
+        "sample_span_seconds": 230.17258095741272
+      },
+      "metrics": {
+        "cpu_us_percent": {
+          "samples": 24,
+          "min": 15.0,
+          "max": 17.0,
+          "mean": 15.791666666666666,
+          "p95_of_samples_nearest_rank": 17.0
+        },
+        "cpu_sy_percent": {
+          "samples": 24,
+          "min": 4.0,
+          "max": 5.0,
+          "mean": 4.125,
+          "p95_of_samples_nearest_rank": 5.0
+        },
+        "cpu_id_percent": {
+          "samples": 24,
+          "min": 78.0,
+          "max": 81.0,
+          "mean": 80.08333333333333,
+          "p95_of_samples_nearest_rank": 81.0
+        },
+        "cpu_busy_percent": {
+          "samples": 24,
+          "min": 19.0,
+          "max": 22.0,
+          "mean": 19.916666666666668,
+          "p95_of_samples_nearest_rank": 22.0
+        },
+        "tps": {
+          "samples": 24,
+          "min": 55.0,
+          "max": 563.0,
+          "mean": 164.75,
+          "p95_of_samples_nearest_rank": 518.0
+        },
+        "MB_per_second": {
+          "samples": 24,
+          "min": 0.39,
+          "max": 22.43,
+          "mean": 2.89375,
+          "p95_of_samples_nearest_rank": 9.05
+        }
+      }
+    },
+    "conservative_measured_interior": {
+      "interval": {
+        "samples": 22,
+        "first_unix": 1793719939.2105799,
+        "last_unix": 1793720149.367465,
+        "first_utc": "2026-11-03T15:32:19.210+00:00",
+        "last_utc": "2026-11-03T15:35:49.367+00:00",
+        "sample_span_seconds": 210.15688514709473
+      },
+      "metrics": {
+        "cpu_us_percent": {
+          "samples": 22,
+          "min": 15.0,
+          "max": 17.0,
+          "mean": 15.818181818181818,
+          "p95_of_samples_nearest_rank": 17.0
+        },
+        "cpu_sy_percent": {
+          "samples": 22,
+          "min": 4.0,
+          "max": 5.0,
+          "mean": 4.136363636363637,
+          "p95_of_samples_nearest_rank": 5.0
+        },
+        "cpu_id_percent": {
+          "samples": 22,
+          "min": 78.0,
+          "max": 81.0,
+          "mean": 80.04545454545455,
+          "p95_of_samples_nearest_rank": 81.0
+        },
+        "cpu_busy_percent": {
+          "samples": 22,
+          "min": 19.0,
+          "max": 22.0,
+          "mean": 19.954545454545453,
+          "p95_of_samples_nearest_rank": 22.0
+        },
+        "tps": {
+          "samples": 22,
+          "min": 55.0,
+          "max": 563.0,
+          "mean": 169.9090909090909,
+          "p95_of_samples_nearest_rank": 518.0
+        },
+        "MB_per_second": {
+          "samples": 22,
+          "min": 0.39,
+          "max": 22.43,
+          "mean": 3.0522727272727272,
+          "p95_of_samples_nearest_rank": 9.05
+        }
+      }
+    },
+    "post_no_body_cooldown": {
+      "interval": {
+        "samples": 43,
+        "first_unix": 1793720299.4545448,
+        "last_unix": 1793720719.715441,
+        "first_utc": "2026-11-03T15:38:19.454+00:00",
+        "last_utc": "2026-11-03T15:45:19.715+00:00",
+        "sample_span_seconds": 420.2608962059021
+      },
+      "metrics": {
+        "cpu_us_percent": {
+          "samples": 43,
+          "min": 4.0,
+          "max": 23.0,
+          "mean": 15.325581395348838,
+          "p95_of_samples_nearest_rank": 21.0
+        },
+        "cpu_sy_percent": {
+          "samples": 43,
+          "min": 2.0,
+          "max": 11.0,
+          "mean": 6.069767441860465,
+          "p95_of_samples_nearest_rank": 10.0
+        },
+        "cpu_id_percent": {
+          "samples": 43,
+          "min": 70.0,
+          "max": 94.0,
+          "mean": 78.69767441860465,
+          "p95_of_samples_nearest_rank": 87.0
+        },
+        "cpu_busy_percent": {
+          "samples": 43,
+          "min": 6.0,
+          "max": 30.0,
+          "mean": 21.302325581395348,
+          "p95_of_samples_nearest_rank": 29.0
+        },
+        "tps": {
+          "samples": 43,
+          "min": 50.0,
+          "max": 4288.0,
+          "mean": 640.1860465116279,
+          "p95_of_samples_nearest_rank": 2844.0
+        },
+        "MB_per_second": {
+          "samples": 43,
+          "min": 0.7,
+          "max": 223.77,
+          "mean": 25.96651162790698,
+          "p95_of_samples_nearest_rank": 144.49
+        }
+      }
+    },
+    "natural_source_end_explanation": "collector loop ends at deadline-10, then final footprint/pins/own-child cleanup; RAW_COLLECTED/failure=null is not interrupted partial, but does not mean900s of numeric samples",
+    "own_iostat_exit_code": -15,
+    "disk_scope": "disk0 whole-host total reported MB/s and transfers/s, no per-process/per-database or read/write split attribution",
+    "cpu_scope": "whole-host iostat us/sy/id, not game CPU",
+    "new_os_samples_or_signals_here": false
+  },
+  "postgresql_allocated_footprint": {
+    "scope": "shared-cluster allocated footprint; not per-database or physical I/O",
+    "data_path": "/Users/vokinsilok/DevGame/work/s1-local/postgres",
+    "wal_path": "/Users/vokinsilok/DevGame/work/s1-local/postgres/pg_wal",
+    "observations": {
+      "data": {
+        "before_allocated_KiB": 355820,
+        "after_allocated_KiB": 356212,
+        "delta_allocated_KiB": 392
+      },
+      "wal": {
+        "before_allocated_KiB": 49152,
+        "after_allocated_KiB": 49152,
+        "delta_allocated_KiB": 0
+      }
+    },
+    "wal_is_inside_data": true,
+    "sum_data_plus_wal_for_total_allowed": false,
+    "physical_per_database_io_verified": false
+  },
+  "client_metrics_measured": {
+    "scope": "aggregate native ps RSS and ps %CPU for5 owned clients, plus sampled max-of-client counters; ps %CPU is OS ps accounting, not per-frame profiler",
+    "statistics": {
+      "rss_bytes": {
+        "samples": 25,
+        "min": 1793261568.0,
+        "max": 1802534912.0,
+        "mean": 1796219863.04,
+        "p95_of_samples_nearest_rank": 1798684672.0
+      },
+      "cpu_percent": {
+        "samples": 25,
+        "min": 76.3,
+        "max": 104.3,
+        "mean": 92.984,
+        "p95_of_samples_nearest_rank": 102.6
+      },
+      "input_accepted_hz_min": {
+        "samples": 25,
+        "min": 17.32179908119154,
+        "max": 17.69420746409639,
+        "mean": 17.483970460578476,
+        "p95_of_samples_nearest_rank": 17.688053623551973
+      },
+      "client_frame_delta_seconds_max": {
+        "samples": 25,
+        "min": 0.0167823341,
+        "max": 0.04154362,
+        "mean": 0.023435689160000002,
+        "p95_of_samples_nearest_rank": 0.0413349569
+      },
+      "client_managed_bytes_max": {
+        "samples": 25,
+        "min": 9043968.0,
+        "max": 18366464.0,
+        "mean": 12095160.32,
+        "p95_of_samples_nearest_rank": 16150528.0
+      },
+      "client_transport_rtt_ms_max": {
+        "samples": 25,
+        "min": 67.0,
+        "max": 116.0,
+        "mean": 85.16,
+        "p95_of_samples_nearest_rank": 100.0
+      }
+    },
+    "client_gc_rate_available": false,
+    "headless_gpu_or_rendering_verified": false
+  },
+  "server_metrics_measured": {
+    "counter_api_scope": "measuredUpdates counts instrumented dedicated Update slices; network_ticks counts NGO NetworkTickSystem callbacks. Stopwatch update_cpu_ms is elapsed source slice duration, not OS CPU time/GPU time.",
+    "sampled_statistics": {
+      "tick_hz": {
+        "samples": 25,
+        "min": 50.3371738905817,
+        "max": 56.354614449586734,
+        "mean": 54.83771945467401,
+        "p95_of_samples_nearest_rank": 56.348115963692926
+      },
+      "network_hz": {
+        "samples": 25,
+        "min": 29.393789202245003,
+        "max": 30.421517534732665,
+        "mean": 29.95712288316211,
+        "p95_of_samples_nearest_rank": 30.399362893938434
+      },
+      "managed_bytes": {
+        "samples": 25,
+        "min": 8622080.0,
+        "max": 11337728.0,
+        "mean": 9863823.36,
+        "p95_of_samples_nearest_rank": 11186176.0
+      },
+      "update_cpu_ms_p95": {
+        "samples": 25,
+        "min": 1.0860999822616577,
+        "max": 2.1691999435424805,
+        "mean": 1.5920999908447266,
+        "p95_of_samples_nearest_rank": 2.0355000495910645
+      },
+      "update_cpu_ms_p99": {
+        "samples": 25,
+        "min": 6.0335001945495605,
+        "max": 10.833600044250488,
+        "mean": 8.057372055053712,
+        "p95_of_samples_nearest_rank": 10.34850025177002
+      },
+      "frame_interval_ms_p95": {
+        "samples": 25,
+        "min": 20.312000274658203,
+        "max": 21.008499145507812,
+        "mean": 20.668235931396485,
+        "p95_of_samples_nearest_rank": 20.927400588989258
+      },
+      "frame_interval_ms_p99": {
+        "samples": 25,
+        "min": 31.308000564575195,
+        "max": 63.83110046386719,
+        "mean": 55.78994010925293,
+        "p95_of_samples_nearest_rank": 59.911800384521484
+      }
+    },
+    "rolling_percentile_scope": "Each server p95/p99 is a rolling1024-sample percentile; statistics of these records are NOT a pooled whole-run percentile. Client current deltaTime maxima likewise are not whole-frame p95/p99.",
+    "endpoint_counter_elapsed_seconds": 241.31376619799994,
+    "update_count_delta": 13103,
+    "network_tick_count_delta": 7239,
+    "endpoint_update_hz": 54.298601387079096,
+    "endpoint_network_hz": 29.998288593533204,
+    "gc": {
+      "both_validity_flags_true_all_measured": true,
+      "api": "GC.CollectionCount(0)",
+      "first_count": 893,
+      "last_count": 3994,
+      "delta_collections": 3101,
+      "counter_elapsed_seconds": 241.31376619799994,
+      "collections_per_second_over_counter_span": 12.850489422371385,
+      "gen1_gen2_counts_available": false,
+      "pause_times_or_allocation_rate_available": false,
+      "managed_bytes_is_not_gc_rate": true
+    }
+  },
+  "limits": [
+    "5 clients and240s do not establish50-client capacity or8h stability.",
+    "Whole run failed during drain; measured observations do not turn it into PASS.",
+    "Same container/pre/post sampled memory is not leak proof: process warmup, world history, cache and detached bodies differ; no repeated equivalent-work cohorts or allocator attribution.",
+    "Host disk/CPU and shared Homebrew PG cluster include other workload; no per-DB physical I/O inference.",
+    "GPU37 AGX is a separate host observation; headless smoke does not verify GPU/Metal/rendering.",
+    "Exact client wall timestamps absent; world UTC anchors and documented freshness envelope used.",
+    "No OS/process status, SQL, native, product CLI/module or services invoked by this analysis.",
+    "Input JSON/full raw collector hashes checked, but frozen app/server asset contents not rehashed."
+  ]
+}

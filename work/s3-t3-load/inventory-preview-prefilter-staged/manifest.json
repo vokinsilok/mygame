@@ -1,0 +1,49 @@
+{
+  "purpose": "INVENTORY_PREVIEW_CONSERVATIVE_FALSE_PREFILTER_ONLY",
+  "status": "SOURCE_ONLY_REVIEW_AND_EQUIVALENCE_PENDING",
+  "target": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+  "base_source43_sha256": "22e5d1e9c3cb265859a3f807e3abeb8b84043b4db0c44f691d7bd0c08742c294",
+  "before_sha256": "c0c2e606867259d7957763b7e7b58dec5082139aeb67f549af8ba3de7db8a61e",
+  "after_sha256": "a0fa12e02f08a81bb2b168aa109de8f2283cd12eb889ce1ebd2827e9dafa576b",
+  "meta_sha256": "6d9ea20cb4317a13f8355b27abf3840b96803fd5069678e5c77356ae8afd6d05",
+  "literal_replacements": [
+    [
+      "            var rows = (JArray)result[\"items\"];",
+      "            var rows = (JArray)result[\"items\"];\n            var equipmentCache=new Dictionary<S1ItemTemplate,S3InventoryEquipmentPreview>();"
+    ],
+    [
+      "S3ProjectItemActions(state, item, reason)",
+      "S3ProjectItemActions(state, item, reason,equipmentCache)"
+    ],
+    [
+      "        JArray S3ProjectItemActions(ExpeditionState state, S1InventoryItem item, string blocked)\n",
+      "        struct S3InventoryEquipmentPreview\n        {\n            public bool Supported;public S1ItemSlot Slot;public string Reason;\n        }\n        static S3InventoryEquipmentPreview S3InventoryEquipmentFor(S1ItemTemplate template,Dictionary<S1ItemTemplate,S3InventoryEquipmentPreview> cache)\n        {\n            if(cache.TryGetValue(template,out var preview))return preview;\n            try{preview=new S3InventoryEquipmentPreview{Supported=true,Slot=S2CombatCatalog.EquipmentSlot(template),Reason=\"\"};}\n            catch(InvalidOperationException error){preview=new S3InventoryEquipmentPreview{Reason=S3InventoryReason(error.Message)};}\n            cache.Add(template,preview);return preview;\n        }\n\n        JArray S3ProjectItemActions(ExpeditionState state, S1InventoryItem item, string blocked,Dictionary<S1ItemTemplate,S3InventoryEquipmentPreview> equipmentCache)\n"
+    ],
+    [
+      "            var actions = new JArray();\n            actions.Add(S3ProbeInventoryAction(\"TakeInHands\", blocked, () =>",
+      "            var actions = new JArray();\n            string takeBlocked=blocked,stowBlocked=blocked,equipBlocked=blocked,unequipBlocked=blocked,useBlocked=blocked;\n            // Только заведомые отказы; разрешение по-прежнему проверяет исходный proposal на отдельной копии.\n            if(blocked.Length==0&&state.Vitals.Life==S2LifeState.Conscious&&!state.Vitals.Sleeping&&state.Craft==null)\n            {\n                if(state.HandsId==item.Id)takeBlocked=\"Предмет уже в руках\";\n                else if(item.ParentId!=Guid.Empty||item.Slot!=S1ItemSlot.Storage&&item.Slot!=S1ItemSlot.Weapon)takeBlocked=\"Сначала снимите предмет с крепления\";\n                if(state.HandsId!=item.Id){stowBlocked=\"Этот предмет сейчас не в руках\";useBlocked=\"Вещь нужно взять в руки\";}\n                var equipment=S3InventoryEquipmentFor(item.Template,equipmentCache);\n                if(item.ParentId!=Guid.Empty){equipBlocked=unequipBlocked=\"Нельзя экипировать вложенную вещь\";}\n                else if(!equipment.Supported){equipBlocked=unequipBlocked=equipment.Reason;}\n                else\n                {\n                    if(item.Slot==equipment.Slot)equipBlocked=\"Вещь уже экипирована\";\n                    else if(item.H<=0)equipBlocked=\"Разрушенное снаряжение недоступно\";\n                    else if(state.Items.Any(i=>i.Id!=item.Id&&i.Slot==equipment.Slot))equipBlocked=\"Слот занят; сначала снимите прежнюю вещь\";\n                    if(item.Slot!=equipment.Slot&&item.Slot!=S1ItemSlot.Hands)unequipBlocked=\"Вещь не экипирована\";\n                }\n            }\n            actions.Add(S3ProbeInventoryAction(\"TakeInHands\", takeBlocked, () =>"
+    ],
+    [
+      "S3ProbeInventoryAction(\"StowHands\", blocked,",
+      "S3ProbeInventoryAction(\"StowHands\", stowBlocked,"
+    ],
+    [
+      "S3ProbeInventoryAction(\"Equip\", blocked,",
+      "S3ProbeInventoryAction(\"Equip\", equipBlocked,"
+    ],
+    [
+      "S3ProbeInventoryAction(\"Unequip\", blocked,",
+      "S3ProbeInventoryAction(\"Unequip\", unequipBlocked,"
+    ],
+    [
+      "S3ProbeInventoryAction(\"Use\", blocked,",
+      "S3ProbeInventoryAction(\"Use\", useBlocked,"
+    ]
+  ],
+  "inverse_exact": true,
+  "rules_unchanged": "S2Rules and S2CombatCatalog canonical sources unchanged; all potentially allowed actions still call original proposal with original state.Copy",
+  "only_fast_false_checks_after_validated_conscious_awake_uncrafted_snapshot": true,
+  "equipment_cache": "local to one inventory projection, bounded by existing item limit/template count; uses canonical EquipmentSlot and canonical sanitized failure reason",
+  "no_new_true_or_state_write_or_queue_retry_cadence_or_protocol_change": true,
+  "required_checks": "old/new DTO equality and input immutability across real states/proposal-derived variants/blocked contexts; native30 thenfull50 underoldgates"
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "package": "ENV-FACADE-009",
+  "version": "1.0.0-r8",
+  "status": "source-only-correction / independent-review-pending / Unity-r8-not-verified / final-owner-approval-pending",
+  "task": "docs/tasks/TASK-ENV-FACADE-NORMALS-009.md",
+  "component": "Один фасадный sample расширения Zone",
+  "backend": "N/A",
+  "server_id": "v01-zone",
+  "source": "source/ENV-FACADE-009_r8.blend",
+  "exports": [
+    "export/r8/Facade_Window_3m_r8.obj"
+  ],
+  "material_registry": "materials-r8.json",
+  "binding_guide": "source/BINDING_R8.md",
+  "passport": "PASSPORT.md",
+  "provenance": "PROVENANCE_R8.json",
+  "dependencies": "dependencies-sha256.json",
+  "manifest": "manifest-sha256.json",
+  "units": "metres",
+  "source_up_axis": "+Z",
+  "source_front": "-Y",
+  "export_up_axis": "+Y",
+  "export_front": "+Z",
+  "import_scale": 1,
+  "pivot": [
+    0,
+    0,
+    0
+  ],
+  "bounds_source_m": {
+    "x": [
+      -1.5125000476837158,
+      1.5125000476837158
+    ],
+    "y": [
+      -0.3671339750289917,
+      1.035000205039978
+    ],
+    "z": [
+      -2.461231574102385e-08,
+      3.0
+    ]
+  },
+  "triangles": 36200,
+  "vertices": 18328,
+  "parts": 118,
+  "materials": 13,
+  "target_parts": 10,
+  "target_triangles_flipped": 2912,
+  "proof_views": {
+    "front": "previews/ENV-FACADE-009_r8_front.png",
+    "three-quarter": "previews/ENV-FACADE-009_r8_three-quarter.png"
+  },
+  "checks": {
+    "old_physical_regression": "failed-as-expected-10-inward",
+    "new_physical_regression": "passed-0-inward",
+    "actual_native_export": "passed",
+    "canonical_preserves_r7_triangulation": "passed",
+    "fresh_scene_actual_OBJ_reimport": "passed",
+    "saved_editable_source_reopened": "passed",
+    "geometry_UV_material_slots_transforms": "passed",
+    "untargeted_108_parts": "exact",
+    "canonical_normal_inversion": "exact",
+    "editable_custom_normal_max_vector_error": 0.0002890418456643106,
+    "editable_custom_normal_vector_tolerance": 0.001,
+    "r7_source47_dependencies35_Unity160_preservation": "passed",
+    "author_viewed_both_final_PNG": true,
+    "overwrite_guard": "passed",
+    "independent_review": "pending",
+    "Unity_r8_import_six_renders_gameplay": "not-verified",
+    "final_owner_approval": "pending"
+  },
+  "owner_source_direction": {
+    "decision": "call_5ac36d74fe5a4b668c26f160719fc5fb",
+    "scope": "Направление source r7; не final Unity approval и не массовое оформление карты."
+  },
+  "evidence": [
+    "evidence/winding-regression-r8.json",
+    "evidence/editable-source-diff-r8.json",
+    "evidence/saved-source-r8.json",
+    "evidence/native-export-r8.json",
+    "evidence/blender-reimport-r8.json",
+    "evidence/frozen-preservation-r8.json",
+    "evidence/overwrite-guard-r8.json",
+    "evidence/release-r8.json",
+    "evidence/attempt-history-r8.json"
+  ],
+  "limitations": [
+    "Статический source-only sample; Blender render не заменяет Unity/игру.",
+    "Unity r8 import/повтор6кадров, native game/PlayMode, LOD/collision/UV2/performance не проверены.",
+    "Прежние повтор древесины/тёмный простой интерьер остаются.",
+    "Независимое review и явное решение владельца по итоговому Unity-виду pending.",
+    "Массовое оформление карты не разрешено."
+  ],
+  "next_owner": "Куратор: независимое source review → Unity integration после release integration005 → QA/6Unityrenders → показ владельцу."
+}

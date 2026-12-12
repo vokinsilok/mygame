@@ -1,0 +1,309 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+@@ -41,6 +41,58 @@
+         Pending pending;
+         readonly Dictionary<Guid,Pending> deliveries=new Dictionary<Guid,Pending>();
+         readonly HashSet<string> paintedWarnings=new HashSet<string>(StringComparer.Ordinal);
++#if (DEVELOPMENT_BUILD || UNITY_EDITOR) && !UNITY_SERVER
++        // Readonly QA-наблюдение существует с создания HUD, до Attach probe и первого OnGUI.
++        // Оно не участвует в paintedWarnings/delivery и не меняет focus guard.
++        sealed class WarningPaintDiagnostic
++        {
++            public string Key,Lot,Token,Graphics;
++            public int Kind,FirstFrame,LastFrame;
++            public double FirstUtc,LastUtc;
++            public long Repaints;
++            public bool Blocks;
++        }
++        readonly List<WarningPaintDiagnostic> diagnosticWarningPaints=new List<WarningPaintDiagnostic>(32);
++        readonly string diagnosticPaintInstance=Guid.NewGuid().ToString("N");
++        int diagnosticPaintEpoch,diagnosticPaintDropped,diagnosticPaintErrors,diagnosticPaintCreatedFrame=-1;
++        double diagnosticPaintCreatedUtc;
++        long diagnosticPaintEvents;
++        public event Action<string,int> DiagnosticWarningFirstRepaint;
++        void Awake(){diagnosticPaintCreatedFrame=Time.frameCount;diagnosticPaintCreatedUtc=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()/1000d;}
++        void ResetDiagnosticWarningPaints()
++        {diagnosticPaintEpoch++;diagnosticWarningPaints.Clear();diagnosticPaintEvents=0;diagnosticPaintDropped=0;diagnosticPaintErrors=0;}
++        void ObserveDiagnosticWarningRepaint(JToken warning)
++        {
++            try
++            {
++                if(Event.current==null||Event.current.type!=EventType.Repaint||!Application.isFocused)return;
++                string key=WarningKey(warning);int frame=Time.frameCount;
++                double utc=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()/1000d;
++                var row=diagnosticWarningPaints.FirstOrDefault(p=>p.Key==key);bool first=row==null;
++                if(first)
++                {
++                    if(diagnosticWarningPaints.Count==32){diagnosticWarningPaints.RemoveAt(0);diagnosticPaintDropped++;}
++                    row=new WarningPaintDiagnostic{Key=key,Lot=S(warning,"lot"),Kind=I(warning,"kind"),Token=S(warning,"token"),
++                        Blocks=B(warning,"blocks"),FirstFrame=frame,FirstUtc=utc};diagnosticWarningPaints.Add(row);
++                }
++                row.LastFrame=frame;row.LastUtc=utc;row.Graphics=SystemInfo.graphicsDeviceType.ToString();row.Repaints++;diagnosticPaintEvents++;
++                if(first)DiagnosticWarningFirstRepaint?.Invoke(key,frame);
++            }
++            catch(Exception){diagnosticPaintErrors++;} // Диагностика не прерывает настоящую доставку.
++        }
++        public JObject ReadDiagnosticWarningPaints()
++        {
++            return new JObject{["instance"]=diagnosticPaintInstance,["binding_epoch"]=diagnosticPaintEpoch,["server_id"]=serverId,
++                ["observing_since_hud_awake"]=diagnosticPaintCreatedFrame>=0,["created_frame"]=diagnosticPaintCreatedFrame,
++                ["created_unix_seconds"]=diagnosticPaintCreatedUtc,["history_limit"]=32,["history_count"]=diagnosticWarningPaints.Count,
++                ["history_dropped"]=diagnosticPaintDropped,["trace_errors"]=diagnosticPaintErrors,["total_actual_repaints"]=diagnosticPaintEvents,
++                ["entries"]=new JArray(diagnosticWarningPaints.Select(p=>new JObject{
++                    ["warning_key"]=p.Key,["lot"]=p.Lot,["kind"]=p.Kind,["token"]=p.Token,["blocks"]=p.Blocks,
++                    ["actualRepaint"]=true,["focused_at_repaint"]=true,["graphics_device"]=p.Graphics,
++                    ["first_frame"]=p.FirstFrame,["last_frame"]=p.LastFrame,["first_unix_seconds"]=p.FirstUtc,
++                    ["last_unix_seconds"]=p.LastUtc,["repaint_events"]=p.Repaints}))};
++        }
++#endif
+         readonly Dictionary<string,string> inputs=new Dictionary<string,string>(StringComparer.Ordinal);
+         readonly Dictionary<string,bool> folds=new Dictionary<string,bool>(StringComparer.Ordinal);
+         readonly Dictionary<string,bool> checks=new Dictionary<string,bool>(StringComparer.Ordinal);
+@@ -76,6 +128,9 @@
+         public void Bind(NetworkManager value,string boundServerId)
+         {
+             if(network!=null&&network.CustomMessagingManager!=null)network.CustomMessagingManager.UnregisterNamedMessageHandler("s3-result");
++#if (DEVELOPMENT_BUILD || UNITY_EDITOR) && !UNITY_SERVER
++            ResetDiagnosticWarningPaints();
++#endif
+             network=value;serverId=boundServerId??"";view=new JObject();anonymousAuthor=null;loaded=false;pending=null;deliveries.Clear();paintedWarnings.Clear();transferQuote=null;tradeQuote=null;ClearServiceQuote();ClearDataEditConfirmation();catalogEditorStamp="";questEditorStamp="";objectiveEditorStamp="";nextView=0;
+             if(network==null||network.CustomMessagingManager==null||string.IsNullOrEmpty(serverId))return;
+             network.CustomMessagingManager.RegisterNamedMessageHandler("s3-result",(sender,reader)=>{
+@@ -633,12 +688,20 @@
+                 int oldDepth=GUI.depth;bool oldEnabled=GUI.enabled;Color oldColor=GUI.color;GUI.depth=-200;GUI.enabled=true;GUI.color=new Color(.015f,.025f,.035f,.96f);GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);GUI.color=oldColor;
+                 float width=Mathf.Min(680,Screen.width-24),height=Mathf.Min(460,Screen.height-30);Rect panel=new Rect((Screen.width-width)/2,(Screen.height-height)/2,width,height);
+                 GUILayout.BeginArea(panel,GUI.skin.box);GUILayout.Label("ВАЖНО · ХРАНЕНИЕ НА АУКЦИОНЕ",heading);GUILayout.Label("Дождитесь подтверждения мира. Управление откроется после сохранения доставки этого предупреждения.",body);
+-                var scroll=GetScroll("warnings");scroll=GUILayout.BeginScrollView(scroll);foreach(var warning in mandatory){GUILayout.Label(S(warning,"message"),body);if(Event.current.type==EventType.Repaint&&Application.isFocused)paintedWarnings.Add(WarningKey(warning));}GUILayout.EndScrollView();scrolls["warnings"]=scroll;
++                var scroll=GetScroll("warnings");scroll=GUILayout.BeginScrollView(scroll);foreach(var warning in mandatory){GUILayout.Label(S(warning,"message"),body);if(Event.current.type==EventType.Repaint&&Application.isFocused){paintedWarnings.Add(WarningKey(warning));
++#if (DEVELOPMENT_BUILD || UNITY_EDITOR) && !UNITY_SERVER
++                    ObserveDiagnosticWarningRepaint(warning);
++#endif
++                }}GUILayout.EndScrollView();scrolls["warnings"]=scroll;
+                 GUILayout.FlexibleSpace();GUILayout.Label(deliveries.Count>0?"Мир сохраняет доставку…":"Подготавливаем подтверждение доставки…",small);GUILayout.EndArea();GUI.enabled=oldEnabled;GUI.depth=oldDepth;GUI.color=oldColor;
+             }
+             else if(notice!=null)
+             {
+-                Rect panel=new Rect(Mathf.Max(12,Screen.width-450),Mathf.Max(12,Screen.height-180),Mathf.Min(435,Screen.width-24),160);GUILayout.BeginArea(panel,GUI.skin.box);GUILayout.Label("Аукцион · хранение",heading);GUILayout.Label(S(notice,"message"),body);GUILayout.EndArea();if(Event.current.type==EventType.Repaint&&Application.isFocused)paintedWarnings.Add(WarningKey(notice));
++                Rect panel=new Rect(Mathf.Max(12,Screen.width-450),Mathf.Max(12,Screen.height-180),Mathf.Min(435,Screen.width-24),160);GUILayout.BeginArea(panel,GUI.skin.box);GUILayout.Label("Аукцион · хранение",heading);GUILayout.Label(S(notice,"message"),body);GUILayout.EndArea();if(Event.current.type==EventType.Repaint&&Application.isFocused){paintedWarnings.Add(WarningKey(notice));
++#if (DEVELOPMENT_BUILD || UNITY_EDITOR) && !UNITY_SERVER
++                    ObserveDiagnosticWarningRepaint(notice);
++#endif
++                }
+             }
+         }
+         void DrawMap(Rect rect,bool compact)
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -24,6 +24,10 @@
+         S1Game game;S1Player player;S3Hud hud;
+         string directory,control,server,run,account,owner="",status="waiting_for_owner",failure="";
+         JObject command,lastPacket=new JObject(),response,capture;
++        readonly JArray automaticWarningFrames=new JArray();
++        int warningPaintAttachFrame=-1,warningPaintEntriesAtAttach=-1,automaticWarningAttempts,automaticWarningSkipped;
++        bool automaticWarningWriting,automaticWarningCaptureEnabled;
++        const int AutomaticWarningFrameLimit=4;
+         Guid operation;int sequence=-1,commands;
+         int weaponTraceBase,weaponTraceScan;string weaponTraceInstance="";Vector3 weaponSentAim;JObject weaponAckProof;bool weaponPendingObserved;float weaponMaximumActionEnd;
+         string weaponBeforeOwnerOperation="";byte weaponBeforeOwnerResult;bool weaponOwnerNvChanged;
+@@ -69,7 +73,10 @@
+                 if(Path.GetFileName(control)!="control.json"||Path.GetDirectoryName(directory)!=Path.Combine(stand,"private")
+                     ||!Path.GetFileName(directory).StartsWith("native-",StringComparison.Ordinal)
+                     ||!Guid.TryParseExact(Path.GetFileName(directory).Substring(7),"N",out _))throw new IOException("CONTROL_PATH_REJECTED");
+-                bootStage="CONTROL_IO";S3PrivateFiles.Directory(directory);S3PrivateFiles.Json(control,24000);
++                bootStage="CONTROL_IO";S3PrivateFiles.Directory(directory);var initialControl=S3PrivateFiles.Json(control,24000);
++                if(initialControl["capture_warning_first_repaint"]!=null&&initialControl["capture_warning_first_repaint"].Type!=JTokenType.Boolean)
++                    throw new IOException("WARNING_CAPTURE_FLAG_TYPE");
++                automaticWarningCaptureEnabled=(bool?)initialControl["capture_warning_first_repaint"]??false;
+                 if(Arg("--s3-probe-command-limit").Length>0)commandLimit=int.Parse(Arg("--s3-probe-command-limit"),System.Globalization.CultureInfo.InvariantCulture);
+                 if(Arg("--s3-probe-status-interval").Length>0)statusInterval=float.Parse(Arg("--s3-probe-status-interval"),System.Globalization.CultureInfo.InvariantCulture);
+                 if(commandLimit<1||commandLimit>4096||!float.IsFinite(statusInterval)||statusInterval<.2f||statusInterval>10)throw new IOException("PROBE_LIMIT_INVALID");
+@@ -85,11 +92,15 @@
+         bool Ready()=>game!=null && !game.IsDedicated && game.Network!=null && game.Network.IsConnectedClient
+             && player!=null && player==game.LocalPlayer && player.IsSpawned && player.IsOwner && player.IsClient && !player.IsServer
+             && player.Avatar!=null && player.PublicId.Value.Length>0 && player.Items!=null && player.BodyHealth.Count==7 && hud!=null;
+-        void CheckAdmission()
++        void CheckAdmissionEnvelope()
+         {
+             var envelope=JObject.Parse(System.Text.Encoding.UTF8.GetString(game.Network.NetworkConfig.ConnectionData));
+             if(Text(envelope,"server_id")!=server||Text(envelope,"account_id")!=account||Text(envelope,"profile_version")!="s3.0.0-dev"
+                 ||game.Network.NetworkConfig.ProtocolVersion!=204)throw new IOException("ADMISSION_IDENTITY_MISMATCH");
++        }
++        void CheckAdmission()
++        {
++            CheckAdmissionEnvelope();
+             string current=player.PublicId.Value.ToString();if(owner.Length>0&&current!=owner)throw new IOException("OWNER_CHANGED");owner=current;
+         }
+         void Neutral(){if(player?.Avatar!=null)player.Avatar.SetDiagnosticInput(Vector2.zero,player.transform.eulerAngles.y,false);}
+@@ -301,29 +312,93 @@
+             }
+             throw new IOException("COMMAND_KIND_INVALID");
+         }
+-        IEnumerator Capture()
+-        {
+-            yield return new WaitForEndOfFrame();
++        JArray WarningRepaintsInFrame(int frame)
++        {
++            var rows=hud?.ReadDiagnosticWarningPaints()["entries"] as JArray;
++            return new JArray((rows??new JArray()).OfType<JObject>().Where(p=>(int?)p["last_frame"]==frame)
++                .Select(p=>p.DeepClone()));
++        }
++        JObject ReadActualFrame(string file,int expectedWarningFrame=-1,string expectedWarningKey="")
++        {
+             Texture2D frame=null;
+             try
+             {
+-                if(complete||stopped||Time.realtimeSinceStartupAsDouble>=deadline)throw new IOException("CAPTURE_DEADLINE");
+-                var camera=player.GetComponentsInChildren<Camera>().FirstOrDefault(c=>c.enabled&&c.gameObject.activeInHierarchy);
+-                if(camera==null||SystemInfo.graphicsDeviceType==GraphicsDeviceType.Null||Screen.width<16||Screen.height<16||Screen.width>8192||Screen.height>8192)throw new IOException("ACTUAL_FRAME_UNAVAILABLE");
++                int currentFrame=Time.frameCount;
++                if(expectedWarningFrame>=0&&(currentFrame!=expectedWarningFrame||!Application.isFocused))
++                    throw new IOException("WARNING_CAPTURE_FRAME_OR_FOCUS_MISSED");
++                var camera=player?.GetComponentsInChildren<Camera>().FirstOrDefault(c=>c.enabled&&c.gameObject.activeInHierarchy);
++                if((expectedWarningFrame<0&&camera==null)||SystemInfo.graphicsDeviceType==GraphicsDeviceType.Null||Screen.width<16||Screen.height<16||Screen.width>8192||Screen.height>8192)throw new IOException("ACTUAL_FRAME_UNAVAILABLE");
++                var repaints=WarningRepaintsInFrame(currentFrame);
++                if(expectedWarningFrame>=0&&!repaints.OfType<JObject>().Any(p=>Text(p,"warning_key")==expectedWarningKey
++                    &&(int?)p["first_frame"]==currentFrame&&(bool?)p["blocks"]==true))
++                    throw new IOException("WARNING_REPAINT_NOT_IN_FRAME");
+                 frame=new Texture2D(Screen.width,Screen.height,TextureFormat.RGBA32,false);
+                 frame.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0);frame.Apply();
+                 if(frame.GetRawTextureData<byte>().Length!=(long)Screen.width*Screen.height*4)throw new IOException("RGBA_READBACK_INVALID");
+                 byte[] png=frame.EncodeToPNG();if(png==null||png.Length<64)throw new IOException("PNG_READBACK_INVALID");
+-                string file=$"step-{sequence:D4}.png";S3PrivateFiles.Write(Path.Combine(directory,file),png,32*1024*1024);
+-                using(var sha=SHA256.Create())capture=new JObject{["file"]=file,["sha256"]=BitConverter.ToString(sha.ComputeHash(png)).Replace("-","").ToLowerInvariant(),["width"]=Screen.width,["height"]=Screen.height,["format"]="RGBA32",["frame"]=Time.frameCount,["actual_screen_readback"]=true};
+-                Finish("capture_written");
++                S3PrivateFiles.Write(Path.Combine(directory,file),png,32*1024*1024);
++                using(var sha=SHA256.Create())return new JObject{["file"]=file,["sha256"]=BitConverter.ToString(sha.ComputeHash(png)).Replace("-","").ToLowerInvariant(),
++                    ["width"]=Screen.width,["height"]=Screen.height,["format"]="RGBA32",["frame"]=currentFrame,["actual_screen_readback"]=true,
++                    ["focused_at_capture"]=Application.isFocused,["graphics_device"]=SystemInfo.graphicsDeviceType.ToString(),
++                    ["captured_unix_seconds"]=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()/1000d,
++                    ["warning_paint_instance"]=hud?.ReadDiagnosticWarningPaints()["instance"]?.DeepClone(),
++                    ["warning_paint_binding_epoch"]=hud?.ReadDiagnosticWarningPaints()["binding_epoch"]?.DeepClone(),
++                    ["avatar_camera_present"]=camera!=null,["owner_ready_at_capture"]=Ready(),
++                    ["warning_repaints_in_frame"]=repaints};
++            }
++            finally{if(frame!=null)Destroy(frame);}
++        }
++        void FirstWarningRepaint(string warningKey,int frame)
++        {
++            try
++            {
++                if(!automaticWarningCaptureEnabled||stopped||hud==null||!WarningRepaintsInFrame(frame).OfType<JObject>().Any(p=>Text(p,"warning_key")==warningKey&&(bool?)p["blocks"]==true))return;
++                if(game==null||game.IsDedicated||game.Network?.IsConnectedClient!=true
++                    ||Text(hud.ReadDiagnosticWarningPaints(),"server_id")!=server){automaticWarningSkipped++;return;}
++                CheckAdmissionEnvelope(); // Срабатывает и до Avatar Ready: первый GUI кадр не ждёт poll/ACK.
++                if(SystemInfo.graphicsDeviceType==GraphicsDeviceType.Null)return;
++                if(automaticWarningWriting||automaticWarningAttempts>=AutomaticWarningFrameLimit)return;
++                automaticWarningWriting=true;int attempt=++automaticWarningAttempts;
++                StartCoroutine(CaptureFirstWarningFrame(frame,warningKey,attempt));
++            }
++            catch(Exception){automaticWarningWriting=false;automaticWarningSkipped++;}
++        }
++        IEnumerator CaptureFirstWarningFrame(int expectedFrame,string warningKey,int attempt)
++        {
++            // Первый actual OnGUI Repaint → конец ТОГО ЖЕ кадра, независимо от polling/command ACK.
++            yield return new WaitForEndOfFrame();
++            try
++            {
++                if(stopped||game.Network?.IsConnectedClient!=true)throw new IOException("WARNING_CAPTURE_STOPPED");
++                CheckAdmissionEnvelope();
++                var observed=ReadActualFrame($"warning-paint-{attempt:D2}.png",expectedFrame,warningKey);
++                observed["trigger_warning_key"]=warningKey;observed["attempt"]=attempt;observed["status"]="captured";automaticWarningFrames.Add(observed);
++            }
++            catch(Exception)
++            {automaticWarningFrames.Add(new JObject{["attempt"]=attempt,["status"]="frame_or_readback_unavailable",
++                ["trigger_warning_key"]=warningKey,["expected_frame"]=expectedFrame,["observed_frame"]=Time.frameCount,["actual_screen_readback"]=false});}
++            finally{automaticWarningWriting=false;}
++        }
++        IEnumerator Capture()
++        {
++            yield return new WaitForEndOfFrame();
++            try
++            {
++                if(complete||stopped||Time.realtimeSinceStartupAsDouble>=deadline)throw new IOException("CAPTURE_DEADLINE");
++                capture=ReadActualFrame($"step-{sequence:D4}.png");Finish("capture_written");
+             }
+             catch(Exception){if(!stopped)Finish("capture_failed");}
+-            finally {if(frame!=null)Destroy(frame);writingFrame=false;}
++            finally{writingFrame=false;}
+         }
+         JObject Snapshot(bool full=true)
+         {
+             var result=new JObject{["purpose"]=Purpose,["run_id"]=run,["server_id"]=server,["version"]=S1Game.Version,["protocol"]=204,["sequence"]=sequence,["status"]=status,["failure"]=failure,["complete"]=complete,["ready"]=Ready(),["owner_public_id"]=owner,["unix_seconds"]=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()/1000d,["frame"]=Time.frameCount,["metrics_only"]=!full};
++            result["application_focused"]=Application.isFocused;result["graphics_device"]=SystemInfo.graphicsDeviceType.ToString();
++            result["warning_capture_enabled"]=automaticWarningCaptureEnabled;
++            result["warning_paint_attach_frame"]=warningPaintAttachFrame;result["warning_paint_entries_at_attach"]=warningPaintEntriesAtAttach;
++            if(full){result["warning_paint"]=hud?.ReadDiagnosticWarningPaints();result["automatic_warning_frames"]=automaticWarningFrames.DeepClone();
++                result["automatic_warning_frame_limit"]=AutomaticWarningFrameLimit;result["automatic_warning_attempts"]=automaticWarningAttempts;
++                result["automatic_warning_skipped"]=automaticWarningSkipped;}
+             result["game_found"]=game!=null;result["network_connected"]=game?.Network?.IsConnectedClient??false;result["player_found"]=player!=null;result["avatar_ready"]=player?.Avatar?.Ready.Value??false;result["body_count"]=player?.BodyHealth?.Count??0;
+             if(full){result["server_packet"]=lastPacket.DeepClone();result["response"]=response?.DeepClone();result["capture"]=capture?.DeepClone();
+                 Vector3 pointer=Input.mousePosition;var pointerInfo=new JObject{["x"]=pointer.x,["y"]=pointer.y,["width"]=Screen.width,["height"]=Screen.height,["focused"]=Application.isFocused,["lock"]=Cursor.lockState.ToString()};
+@@ -334,6 +409,7 @@
+             if(!Ready())return result;
+             var avatar=player.Avatar;var diagnostic=avatar.NativeDiagnostics;
+             result["life"]=player.Life.Value;result["arrival_selection_allowed"]=player.ArrivalSelectionAllowed.Value;result["s3_control_blocked"]=player.S3ControlBlocked.Value;
++            result["actor_message"]=player.Message.Value.ToString(); // Получение NV не означает показ на экране.
+             result["money"]=player.Money.Value;result["shots"]=player.Shots.Value;result["level"]=player.Level.Value;result["skills"]=new JObject{["medicine"]=player.MedicineSkill.Value,["repair"]=player.RepairSkill.Value,["crafting"]=player.CraftingSkill.Value};
+             result["fatigue"]=player.Fatigue.Value;result["hunger"]=player.Hunger.Value;result["thirst"]=player.Thirst.Value;result["sleeping"]=player.Sleeping.Value;result["stamina"]=player.Stamina.Value;result["blood"]=player.Blood.Value;
+             result["last_weapon_operation"]=player.LastWeaponOperation.Value.ToString();result["last_weapon_result"]=(int)player.LastWeaponResult.Value;result["weapon_action"]=player.WeaponAction.Value;result["weapon_template"]=player.WeaponTemplate.Value;result["weapon_bolt"]=(int)player.WeaponBolt.Value;result["weapon_chamber"]=(int)player.WeaponChamber.Value;
+@@ -377,7 +453,13 @@
+                 player=game?.LocalPlayer;
+                 if(manual!=manualInput){manualInput=manual;if(manual)player?.Avatar?.ClearDiagnosticInput();}
+                 if(!manual&&(complete||Text(command,"kind")!="move"))Neutral();
+-                var next=game?.GetComponent<S3Hud>();if(next!=hud){if(hud!=null)hud.ResponseReceived-=Receive;hud=next;if(hud!=null)hud.ResponseReceived+=Receive;}
++                var next=game?.GetComponent<S3Hud>();if(next!=hud)
++                {
++                    if(hud!=null){hud.ResponseReceived-=Receive;hud.DiagnosticWarningFirstRepaint-=FirstWarningRepaint;}
++                    hud=next;warningPaintAttachFrame=Time.frameCount;warningPaintEntriesAtAttach=-1;
++                    if(hud!=null){hud.ResponseReceived+=Receive;if(automaticWarningCaptureEnabled)hud.DiagnosticWarningFirstRepaint+=FirstWarningRepaint;
++                        warningPaintEntriesAtAttach=(int?)hud.ReadDiagnosticWarningPaints()["history_count"]??-1;}
++                }
+                 if(!Ready()){if(owner.Length>0)throw new IOException("OWNER_CONNECTION_LOST");if(Time.realtimeSinceStartupAsDouble>bootDeadline)throw new IOException("OWNER_READY_TIMEOUT");}
+                 else {CheckAdmission();Poll();Act();}
+                 if(Time.unscaledTime>=nextStatus){nextStatus=Time.unscaledTime+statusInterval;S3PrivateFiles.Json(Path.Combine(directory,"status.json"),Snapshot(!metricsOnly));}
+@@ -389,7 +471,7 @@
+                 Fail(reason);try{WriteStep();S3PrivateFiles.Json(Path.Combine(directory,"status.json"),Snapshot());}catch(Exception){}
+             }
+         }
+-        void OnDestroy(){if(player?.Avatar!=null)player.Avatar.ClearDiagnosticInput();if(game!=null)game.VerificationOwnsGameplayInput=false;if(hud!=null)hud.ResponseReceived-=Receive;}
++        void OnDestroy(){if(player?.Avatar!=null)player.Avatar.ClearDiagnosticInput();if(game!=null)game.VerificationOwnsGameplayInput=false;if(hud!=null){hud.ResponseReceived-=Receive;hud.DiagnosticWarningFirstRepaint-=FirstWarningRepaint;}}
+     }
+ }
+ #endif
+--- a/tools/s3/gameplay-probe.py
++++ b/tools/s3/gameplay-probe.py
+@@ -354,6 +354,11 @@
+     if (route.get('purpose') != PURPOSE or not isinstance(steps, list) or not 1 <= len(steps) <= 255
+             or route.get('run_id', values['run_id']) != values['run_id']):
+         raise ValueError('ROUTE_SCHEMA')
++    capture_warning_first_repaint = route.get('capture_warning_first_repaint', False)
++    if type(capture_warning_first_repaint) is not bool:
++        raise ValueError('WARNING_CAPTURE_FLAG_TYPE')
++    if capture_warning_first_repaint and args.headless:
++        raise ValueError('WARNING_CAPTURE_REQUIRES_RENDERED_CLIENT')
+     identifiers = {'initial'}
+     for step in steps:
+         if (not isinstance(step, dict) or step.get('kind') not in {'request', 'snapshot', 'move', 'wait', 'manual', 'arrival', 'menu', 'capture', 'item-action', 'ui-button', 'fire', 'weapon-action'}
+@@ -381,6 +386,7 @@
+     summary = {'purpose': PURPOSE, 'profile': PROFILE, 'network_protocol': 204,
+         'run_id': values['run_id'], 'server_id': values['server'], 'ordinal': args.ordinal,
+         'synthetic_initial_state': True, 'fixture_gameplay_progress': False, 'headless': args.headless,
++        'capture_warning_first_repaint': capture_warning_first_repaint,
+         'steps': [], 'failure': None, 'not_verified': ['Windows runtime', '50 active / 30 cluster', '8 hour soak'],
+         'evidence_directory': str(directory)}
+     owner = args.expected_owner or ''
+@@ -418,9 +424,12 @@
+ 
+     try:
+         # Начальная read-only команда существует до запуска, чтобы helper не принимал произвольный путь.
+-        write_private(directory / 'control.json', {'purpose': PURPOSE, 'run_id': values['run_id'],
++        initial_control = {'purpose': PURPOSE, 'run_id': values['run_id'],
+             'server_id': values['server'], 'sequence': 0, 'expected_owner': '', 'kind': 'snapshot',
+-            'expires_unix_seconds': time.time() + 30})
++            'expires_unix_seconds': time.time() + 30}
++        if capture_warning_first_repaint:
++            initial_control['capture_warning_first_repaint'] = True
++        write_private(directory / 'control.json', initial_control)
+         await asyncio.wait_for(client.start(), min(25, args.seconds))
+         initial = await command(0, {'kind': 'snapshot'}, 30, existing=True)
+         if not initial.get('owner_public_id') or (owner and initial['owner_public_id'] != owner):

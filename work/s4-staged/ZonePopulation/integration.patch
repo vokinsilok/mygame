@@ -1,0 +1,71 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs
+@@ -7,7 +7,9 @@
+ 
+ namespace DevGame.S1
+ {
+-    public enum S1ItemTemplate : byte { Rifle=1, Magazine, Ammo, Torso, Pants, Boots, Backpack, Knife, Food, Water, Bandage, Medkit, Detector, Battery, ArtifactCase, Artifact, Cloth, RepairKit, Metal, Saline, Sedative, Splint, Painkiller, Antiseptic, Enterosorbent, Antibiotic, Radio, ArmorVest, Helmet, M700, M700FixedMagazine, Ammo308 }
++    public enum S1ItemTemplate : byte { Rifle=1, Magazine, Ammo, Torso, Pants, Boots, Backpack, Knife, Food, Water, Bandage, Medkit, Detector, Battery, ArtifactCase, Artifact, Cloth, RepairKit, Metal, Saline, Sedative, Splint, Painkiller, Antiseptic, Enterosorbent, Antibiotic, Radio, ArmorVest, Helmet, M700, M700FixedMagazine, Ammo308,
++        ZoneDogTail=64, ZoneFleshEye=65, ZoneBoarTusk=66, ZoneTushkanoHide=67, ZoneRatGland=68, ZoneSnorkFoot=69, ZoneBloodsuckerGland=70, ZonePsyDogFang=71,
++        ZoneBayunEar=72, ZoneElkAntler=73, ZoneZombifiedTissue=74, ZoneBurerHand=75, ZoneControllerCortex=76, ZonePoltergeistCore=77, ZoneChimeraClaw=78, ZoneGiantTissue=79 }
+     public enum S1ItemSlot : byte { Storage, Weapon, Torso, Pants, Boots, Backpack, Sheath, CaseMount, Attachment, Hands, Armor, Headgear, Chamber }
+     public sealed class S1InventoryItem
+     {
+@@ -34,6 +36,7 @@
+         public const float BatteryCapacitySeconds=3600, ArtifactCapacitySeconds=36000;
+         public static int UnitGrams(S1ItemTemplate type)
+         {
++            if(Zone.ZonePartCatalog.TryGet(type,out var zonePart))return zonePart.UnitGrams;
+             switch(type)
+             {
+                 case S1ItemTemplate.ArmorVest:return 6000;case S1ItemTemplate.Helmet:return 1200;case S1ItemTemplate.Radio:return 800;case S1ItemTemplate.Saline:return 600;case S1ItemTemplate.Splint:return 250;case S1ItemTemplate.Sedative:case S1ItemTemplate.Painkiller:case S1ItemTemplate.Antiseptic:case S1ItemTemplate.Enterosorbent:case S1ItemTemplate.Antibiotic:return 50;
+@@ -50,7 +53,7 @@
+                 default:throw new InvalidDataException("S1_ITEM_TEMPLATE");
+             }
+         }
+-        public static int StackLimit(S1ItemTemplate type) => type==S1ItemTemplate.Radio ? 1 : type==S1ItemTemplate.Cloth||type==S1ItemTemplate.Metal ? 20 : S3WeaponCatalog.IsAmmo(type) ? 60 :
++        public static int StackLimit(S1ItemTemplate type) => Zone.ZonePartCatalog.TryGet(type,out var zonePart) ? zonePart.StackLimit : type==S1ItemTemplate.Radio ? 1 : type==S1ItemTemplate.Cloth||type==S1ItemTemplate.Metal ? 20 : S3WeaponCatalog.IsAmmo(type) ? 60 :
+             type==S1ItemTemplate.Saline||type==S1ItemTemplate.Sedative||type==S1ItemTemplate.Splint||type==S1ItemTemplate.Painkiller||type==S1ItemTemplate.Antiseptic||type==S1ItemTemplate.Enterosorbent||type==S1ItemTemplate.Antibiotic|| type==S1ItemTemplate.Food || type==S1ItemTemplate.Water || type==S1ItemTemplate.Bandage || type==S1ItemTemplate.Medkit ? 5 : 1;
+         public static Guid DeterministicId(Guid characterId,string role)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs
+@@ -226,6 +226,7 @@
+         }
+         public static string Name(S1ItemTemplate type)
+         {
++            if(Zone.ZonePartCatalog.TryGet(type,out var zonePart))return zonePart.Name;
+             switch(type){
+                 case S1ItemTemplate.M700:case S1ItemTemplate.M700FixedMagazine:case S1ItemTemplate.Ammo308:return S3WeaponCatalog.Name(type);case S1ItemTemplate.Rifle:return "Карабин К-1";case S1ItemTemplate.Magazine:return "Магазин";case S1ItemTemplate.Ammo:return "Патроны5,45×39";
+                 case S1ItemTemplate.Torso:return "Куртка";case S1ItemTemplate.Pants:return "Брюки";case S1ItemTemplate.Boots:return "Ботинки";case S1ItemTemplate.Backpack:return "Рюкзак";
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
+@@ -317,6 +317,7 @@
+         }
+         static string S3ItemName(S1ItemTemplate template)
+         {
++            if(DevGame.S1.Zone.ZonePartCatalog.TryGet(template,out var zonePart))return zonePart.Name;
+             switch(template)
+             {
+                 case S1ItemTemplate.M700:case S1ItemTemplate.M700FixedMagazine:case S1ItemTemplate.Ammo308:return S3WeaponCatalog.Name(template);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs
+@@ -190,7 +190,7 @@
+                     case S1ItemTemplate.Detector: name = "Детектор"; break;
+                     case S1ItemTemplate.Battery: name = "Батарея"; break;
+                     case S1ItemTemplate.ArtifactCase: name = "Защитный футляр"; break;
+-                    default: name = "Артефакт"; break;
++                    default: name = Zone.ZonePartCatalog.TryGet(item.Template,out var zonePart) ? zonePart.Name : "Артефакт"; break;
+                 }
+                 text.Append(name).Append(" ×").Append(item.Quantity).Append(" · ").Append(item.Id.ToString("N").Substring(0, 8));
+                 if (item.ParentId != Guid.Empty) text.Append(" ↳ ").Append(item.ParentId.ToString("N").Substring(0, 8));
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs
+@@ -264,6 +264,7 @@
+             // BAL-041: выкуп стартового набора значительно ниже100, в том числе патронов.
+             foreach(S1ItemTemplate template in Enum.GetValues(typeof(S1ItemTemplate)))
+             {
++                if(Zone.ZonePartCatalog.IsPart(template))continue; // Части S4 не получают дефолтную цену/stock.
+                 if(template==S1ItemTemplate.M700||template==S1ItemTemplate.M700FixedMagazine||template==S1ItemTemplate.Ammo308)continue;
+                 decimal value=template==S1ItemTemplate.Rifle?60:template==S1ItemTemplate.Magazine?8:template==S1ItemTemplate.Ammo?.2m:template==S1ItemTemplate.Backpack?15:template==S1ItemTemplate.Detector?20:template==S1ItemTemplate.Medkit?10:template==S1ItemTemplate.ArmorVest?200:template==S1ItemTemplate.Helmet?80:template==S1ItemTemplate.Artifact?500:5;
+                 state.Catalog.Add(new S3NpcCatalogRow{Id=template.ToString(),Order=(int)template,Template=template,SellToPlayer=template!=S1ItemTemplate.Battery&&template!=S1ItemTemplate.Artifact,SellMinimum=value*.75m,SellMaximum=value*1.25m,BuyMinimum=value*.2m,BuyMaximum=value*.4m});

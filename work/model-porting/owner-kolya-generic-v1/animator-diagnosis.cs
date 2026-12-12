@@ -1,0 +1,1 @@
+var go=UnityEngine.GameObject.Find("OwnerKolyaGenericV1");var a=go.GetComponent<UnityEngine.Animator>();return new{go=go.name,unityNull=a==null,clrNull=System.Object.ReferenceEquals(a,null),components=go.GetComponents<UnityEngine.Component>().Select(c=>c==null?"missing":c.GetType().FullName)};

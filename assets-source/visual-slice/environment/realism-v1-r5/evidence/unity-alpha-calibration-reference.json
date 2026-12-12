@@ -1,0 +1,27 @@
+{
+  "decision_source": "Прямое назначение куратора после его просмотра actual Unity-сравнения r4 с scene override; это не owner approval и не новый прогон r5 environment-автором.",
+  "selected_standard_alpha": 0.0,
+  "roughness": 0.12,
+  "packed_A_byte": 224,
+  "msaa": 4,
+  "renderer": "Unity Standard / Transparent",
+  "reason": "По наблюдению куратора alpha0 сохраняет отражения/Fresnel и тёмную полость, alpha0.24 даёт серый диффузный слой.",
+  "external_evidence": [
+    {
+      "repository_path": "work/visual-slice-unity/realism-lookdev/glass-rough012/parameters.json",
+      "sha256": "f1483d72d74a9c366a9f888715ecd7134d58ed8fe760ec1e76df416a9532fcbf"
+    },
+    {
+      "repository_path": "work/visual-slice-unity/realism-lookdev/glass-rough012/glass-alpha000.png",
+      "sha256": "88042d7c34da3171aaad1a2fd635f2190f2a753c74cf323c771114ee110a7ba7"
+    },
+    {
+      "repository_path": "work/visual-slice-unity/realism-lookdev/glass-rough012/glass-alpha024.png",
+      "sha256": "18ae2e44fb462602e9f57681ec44a33632e737609fbc767f5857ed7d9575fe27"
+    }
+  ],
+  "limits": [
+    "Файлы остаются в области Unity, здесь сохранены ссылки/хеши; автор r5 не изменял их.",
+    "Standard не обещает полную физическую рефракцию или совпадение Cycles."
+  ]
+}

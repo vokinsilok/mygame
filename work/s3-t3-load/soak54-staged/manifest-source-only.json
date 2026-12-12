@@ -1,0 +1,71 @@
+{
+  "status": "SOURCE_ONLY_FUTURE_SOAK54_NO_NAMESPACE_BINDINGS_OR_EXECUTION",
+  "changes": [
+    {
+      "old": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate54-load-adapters-staged/generated54-r1/Root-live-common-rate2-candidate54-proof-v4.py",
+        "sha256": "2b54b445ed9e2298030f277014ecd4d05057264d24450800fb63eab5865bcd93"
+      },
+      "new": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak54-staged/Root-live-common-rate2-candidate54-soak-proof.py",
+        "sha256": "e55653a94f213804760466a6fdce98afbed4acf0f366ed37bb53cede0f95241c"
+      },
+      "changes": [
+        [
+          "RUN = 't3-load-meshy-r1'",
+          "RUN = 't3-soak-meshy-r1'"
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "old": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak41-staged/prepare-soak-population-r4-candidate41-report2m.py",
+        "sha256": "83f68e5bdfeae40b4c0e6c58e56e01ddfe48561cc03b94a57f47ed03fc3dda86"
+      },
+      "new": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak54-staged/prepare-soak-population-r4-candidate54-report2m.py",
+        "sha256": "980c50f8720203392de2d6b65d24a3084293b2d4976ed0e77579db4998a5aced"
+      },
+      "changes": [
+        [
+          "{'client':'Mac41','server':'LinuxARM64r26'}",
+          "{'client':'Mac54','server':'LinuxARM64r39'}"
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "old": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak-resource-tail-phase-staged/Root-soak-resource-tail-phase.py",
+        "sha256": "ca458ad9ac1f20d5b620744bb9b3c09947a0626025b5bd130fc2d614da7d0dcb"
+      },
+      "new": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak54-staged/Root-soak-resource-tail-phase-r5-drain180.py",
+        "sha256": "04695d1e7869c76b1a5d69d8e5b6510d1a525a6062c791c02b966482c9816a74"
+      },
+      "changes": [
+        [
+          "'drain_cap_seconds': 120",
+          "'drain_cap_seconds': 180"
+        ]
+      ],
+      "full_inverse_exact": true
+    }
+  ],
+  "namespace_creation_or_seed_forbidden_until_full50_original14roles600_AND1320_PASS": true,
+  "planned_runtime_contract": {
+    "count": 50,
+    "cluster": 30,
+    "seconds": 28800,
+    "rest_profile": true,
+    "ramp_cap_seconds": 420,
+    "drain_cap_seconds": 180
+  },
+  "parent_phase30360_primary28800_tail1800_at28500_unchanged": true,
+  "parent_skew5_and_own_cleanup180_already_in_old_accepted_source": true,
+  "drain_contract_metadata120_to180_matches_R5_max164_and_unchanged_awake_outer180": true,
+  "traffic_FPS_physics_cadences_rest_storage_roles_precision_deadlines_unchanged": true,
+  "cache11_and_fixture_seeding_unchanged_no_existing_population_touched": true,
+  "full50_or8h_or_capacity_PASS": false
+}

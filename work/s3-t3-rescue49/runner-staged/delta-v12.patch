@@ -1,0 +1,27 @@
+--- a/work/s3-t3-rescue49/runner-staged/rescue49-v11.py
++++ b/work/s3-t3-rescue49/runner-staged/rescue49-v12.py
+@@ -95,6 +95,7 @@
+     e = module('rescue_economy', ROOT/'tools/s3/economic-route.py');n = e.native
+     metrics = module('rescue_metrics', ROOT/'tools/s3/load-metrics.py')
+     boot = module('rescue_target', ROOT/'work/s3-t3-rescue49/staged/target_boot.py')
++    diagnostic = module('rescue_bootstrap_diagnostics', ROOT/'work/s3-t3-rescue49/bootstrap-diagnostics-staged/recorder.py')
+     values = n.isolated.load('t3-r1');population = n.read_private(n.isolated.run_path('t3-r1')/'private/population.json')
+     runtime = n.read_private(args.runtime);checkpoints = {i: n.read_private(ROOT/own[f'checkpoint{i}']) for i in (48, 49)}
+     need(values['run_id'] == runtime['run_id'] == population['run_id'] and values['server'] == runtime['server_id'] == population['server_id']
+@@ -107,7 +108,7 @@
+         need(len(raw.encode()) <= 65536, 'SUMMARY_64K_CAP');n.isolated.private_write(output/name, raw)
+     lock = os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock', os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW, 0o600)
+     fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+-    marker = n.isolated.run_path('t3-r1')/'private/rescue49-no-fire-clinical-v11-one-attempt.json'
++    marker = n.isolated.run_path('t3-r1')/'private/rescue49-no-fire-clinical-v12-one-attempt.json'
+     n.isolated.private_write(marker, json.dumps({'driver_sha256': args.driver_sha256, 'runtime_sha256': args.runtime_sha256, 'output': str(output)}))
+     args.client = args.client.absolute();args.headless = True;args.probe_metrics_only = False
+     args.probe_command_limit = 600;args.probe_status_interval = .2;args.route_id = 'rescue49-'+uuid.uuid4().hex;args.seconds = 600
+@@ -167,6 +168,7 @@
+         raise ValueError('OFFLINE_ACCESS_LOGOUT_FAILED')
+     loop = asyncio.get_running_loop()
+     for sig in (signal.SIGINT, signal.SIGTERM):loop.add_signal_handler(sig, route.interrupted.set)
++    e.GuardedNative = diagnostic.instrument(e.GuardedNative, n)
+     heartbeat = asyncio.create_task(route.heartbeat());failure = None;cleanup = [];proof = [{'offline_access_cleanup':offline_cleanup}];expected48 = {};observed_clients = {}
+     def medical(sample):
+         m = sample.get('medical', {})

@@ -1,0 +1,64 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs
+@@ -148,40 +148,56 @@
+             if(vehicle.Location!=S4VehicleLocation.Workshop)return false;
+             // Сохраняемый остов на настоящем server workshop station: мотор в гараже не создаётся.
+             var station=s4VehicleSettings.Stations.SingleOrDefault(s=>s.Id==vehicle.StationId&&s.Workshop);
+             var position=new Vector3(vehicle.Pose.X,vehicle.Pose.Y,vehicle.Pose.Z);
+             return station!=null&&(position-entry.VehiclePosition).sqrMagnitude<=.15f*.15f&&s4VehicleStreaming.IsCollisionReady(position,2);
+         }
++        static bool S4StableIssueSupport(RaycastHit hit)
++            =>hit.normal.y>=.9f&&hit.collider!=null&&hit.collider.attachedRigidbody==null&&!(hit.collider is CharacterController)&&
++                hit.collider.GetComponentInParent<Unity.Netcode.NetworkObject>()==null;
++        static bool TryS4LandIssueOrigin(PhysicsScene physics,Vector3 near,Quaternion rotation,Vector3 half,float centerY,out Vector3 origin)
++        {
++            origin=default;
++            if(!physics.Raycast(near+Vector3.up*5,Vector3.down,out var support,12,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)||!S4StableIssueSupport(support))return false;
++            float supportY=support.point.y;
++            // Горизонтальный issue envelope должен быть выше всех реальных опор footprint при yaw станции.
++            foreach(float x in new[]{-half.x,half.x})foreach(float z in new[]{-half.z,half.z})
++            {
++                var corner=near+rotation*new Vector3(x,0,z);
++                if(!physics.Raycast(corner+Vector3.up*5,Vector3.down,out var hit,12,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)||!S4StableIssueSupport(hit))return false;
++                supportY=Mathf.Max(supportY,hit.point.y);
++            }
++            origin=new Vector3(near.x,supportY+half.y-centerY+.1f,near.z);return true;
++        }
+         S4VehicleSpaceReservation ReserveS4VehicleIssue(S3Work work,S4Vehicle vehicle,string stationId,bool reserve=true)
+         {
+             var settings=S4VehicleRequestSettings(work);
+             var content=s4VehicleContent.Resolve(vehicle.ModelId);content.Validate(settings.Models.Single(m=>m.Id==vehicle.ModelId));
+             var category=settings.Models.Single(m=>m.Id==vehicle.ModelId).Category;
+             var station=settings.Stations.SingleOrDefault(s=>s.Id==stationId)??throw new InvalidOperationException("S4_VEHICLE_STATION_NOT_AUTHORED");
+-            var actor=work.Characters[work.Actor];Physics.SyncTransforms();
++            var actor=work.Characters[work.Actor];var rotation=Quaternion.Euler(0,station.Position.Yaw,0);Physics.SyncTransforms();
+             for(int ring=0;ring<4;ring++)for(int sector=0;sector<8;sector++)
+             {
+                 float radians=sector*45*Mathf.Deg2Rad;var near=new Vector3(station.Position.X+Mathf.Sin(radians)*ring*4,station.Position.Y,station.Position.Z+Mathf.Cos(radians)*ring*4);
+                 if(!s4VehicleStreaming.IsCollisionReady(near,content.IssueHalfExtents.magnitude+2))continue;
+                 Vector3 origin;
+                 if(category==S4VehicleCategory.Boat)
+                 {
+                     if(!s4VehicleContent.TrySampleWater(near,out var water)||!water.HasWater)continue;
+                     origin=new Vector3(near.x,water.SurfaceY-content.DraftMetres,near.z);
+                 }
+                 else
+                 {
+-                    if(!Physics.Raycast(near+Vector3.up*5,Vector3.down,out var support,12,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)||support.normal.y<.9f)continue;
+-                    origin=new Vector3(near.x,support.point.y+.1f,near.z);
++                    if(!TryS4LandIssueOrigin(Physics.defaultPhysicsScene,near,rotation,content.IssueHalfExtents,content.IssueCenterY,out origin))continue;
+                 }
+                 Vector3 center=origin+Vector3.up*content.IssueCenterY;
+                 if(actor.NlrZones.Any(z=>z.ExpiresUnixSeconds>work.Now&&Vector3.Distance(origin,new Vector3(z.X,z.Y,z.Z))<300))continue;
+-                if(Physics.OverlapBox(center,content.IssueHalfExtents,Quaternion.Euler(0,station.Position.Yaw,0),Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).Length!=0)continue;
++                if(Physics.OverlapBox(center,content.IssueHalfExtents,rotation,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).Length!=0)continue;
+                 if(reserve)
+                 {
+-                    var reservation=new GameObject("Резерв выдачи транспорта S4");reservation.transform.SetPositionAndRotation(center,Quaternion.Euler(0,station.Position.Yaw,0));
++                    var reservation=new GameObject("Резерв выдачи транспорта S4");reservation.transform.SetPositionAndRotation(center,rotation);
+                     var box=reservation.AddComponent<BoxCollider>();box.size=content.IssueHalfExtents*2;work.Reservations.Add(reservation);Physics.SyncTransforms();
+                 }
+                 return new S4VehicleSpaceReservation{Id=work.Operation,ServerId=worldId,VehicleId=vehicle.Id,RuntimeEpoch=s4VehicleEpoch,StationId=stationId,
+                     SimulationMilliseconds=S4VehicleNow,Pose=S4VehicleRules.PoseFromPhysics(origin.x,origin.y,origin.z,station.Position.Yaw),GeometryClear=true,EnvironmentAllowed=true,NlrAllowed=true};
+             }
+             throw new InvalidOperationException("S4_VEHICLE_ISSUE_SPACE_OCCUPIED");

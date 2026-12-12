@@ -1,0 +1,18 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
+@@ -181,7 +181,14 @@
+             catch(InvalidOperationException error) when(error.Message=="Сессия завершена до принятия действия"){}
+             catch(OperationCanceledException){}
+             catch(Exception error){s4WorldFailed=true;string trace=error.StackTrace??"";Debug.LogError("S4_WORLD_HOST_HOLD "+SafeS3BootCode(error)+" "+error.GetType().Name+"\n"+trace.Substring(0,Math.Min(trace.Length,2048)));if(!s4FrameQuarantined)_ = Shutdown();}
+-            finally{s4SamplingClimate=null;if(!gateHeld)s4WorldGate.Release();s4WorldRunning=false;}
++            finally
++            {
++                s4SamplingClimate=null;if(!gateHeld)s4WorldGate.Release();s4WorldRunning=false;
++                // После завершённого/отменённого до seal cut обычные шаги получают полный интервал.
++                // Незавершённый requested/pending сохраняет прежний быстрый retry и свой deadline.
++                if(!stopping&&!s4WorldFailed&&!s4FrameQuarantined&&!s4FrameRequested&&!s4FramePending)
++                    s4NextWorldStep=Time.realtimeSinceStartupAsDouble+1;
++            }
+         }
+         async Task AdvanceS4EmptyWorld(double sampledNow)
+         {

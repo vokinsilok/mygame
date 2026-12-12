@@ -1,0 +1,536 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "recovery_actor8_old_workshop_complete_v1",
+  "run_id": "BIND_NEW_RECOVERY_RUN_ID_REQUIRED",
+  "steps": [
+    {
+      "id": "continueSavedBody",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 20,
+      "expect": {
+        "owner_public_id": "DG-73e5b8ea724d6440661fc04fab013932",
+        "arrival_selection_allowed": false
+      }
+    },
+    {
+      "id": "waitOwnerAvatar",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 5
+    },
+    {
+      "id": "closeInitialMenu",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "stateBefore",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "owner_public_id": "DG-73e5b8ea724d6440661fc04fab013932",
+        "ready": true,
+        "life": 0,
+        "money": 10401,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "action_ends": 0.0,
+        "avatar_ready": true,
+        "network_connected": true,
+        "inventory_count": 22,
+        "inventory_has_more": false,
+        "inventory": [
+          {
+            "id": "16b6fb0b-3424-4a76-9b9c-4e5b9204a582",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 1,
+            "slot": 1,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "db39932a-b0b6-0d09-a9be-409d722d9121",
+            "parent": "16b6fb0b-3424-4a76-9b9c-4e5b9204a582",
+            "template": 2,
+            "slot": 8,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "da0a564d-f4d2-8393-83cd-330c50d52292",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 2,
+            "slot": 0,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "170949f6-eea5-91ea-609a-b09ce19b1ace",
+            "parent": "db39932a-b0b6-0d09-a9be-409d722d9121",
+            "template": 3,
+            "slot": 8,
+            "quantity": 30,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "b9681885-5832-2b9f-bb00-0bf1fb969e69",
+            "parent": "da0a564d-f4d2-8393-83cd-330c50d52292",
+            "template": 3,
+            "slot": 8,
+            "quantity": 30,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "48e72792-baea-7b01-d51a-9552fa15f715",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 4,
+            "slot": 2,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "b5bea3ac-12df-be67-f8c4-109f3e313f72",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 5,
+            "slot": 3,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "71a8f634-78f3-1c47-eb48-17ec93f60fa5",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 6,
+            "slot": 4,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "2a412826-39f5-6ea5-f969-a8d28ac4c63c",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 7,
+            "slot": 5,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "c5d6c5d5-e227-095f-7c86-45846ee4f381",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 8,
+            "slot": 6,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "da673837-4460-870d-7eb3-a40c8520cbf3",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 9,
+            "slot": 9,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "ed44cadd-cf64-5e09-e69d-1eb3f500d887",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 10,
+            "slot": 0,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 1000.0
+          },
+          {
+            "id": "9e0065ac-2445-caec-fcac-eb5595f073a5",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 11,
+            "slot": 0,
+            "quantity": 2,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "a2b23027-4032-bbd1-218f-a6098289874a",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 12,
+            "slot": 0,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "b87aa641-840a-4f4f-817b-b4c8ad6b6fbc",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 13,
+            "slot": 0,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "ed730d5c-d43a-6015-4903-b0dca4cebbe1",
+            "parent": "b87aa641-840a-4f4f-817b-b4c8ad6b6fbc",
+            "template": 14,
+            "slot": 8,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 3600.0
+          },
+          {
+            "id": "1db420e1-0648-4b0b-abf7-9f6380631911",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 17,
+            "slot": 0,
+            "quantity": 6,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "44d8d4e7-3968-4fae-84ab-224c54b4fbce",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 19,
+            "slot": 0,
+            "quantity": 6,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "51584c34-7401-958e-4c33-55001d27dd11",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 11,
+            "slot": 0,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "f04f990f-e5ef-1da7-20ab-4da3e8aa0cde",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 11,
+            "slot": 0,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "e374eebe-32ea-6021-0782-d75fb67322aa",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 19,
+            "slot": 0,
+            "quantity": 1,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          },
+          {
+            "id": "219fcc70-9da1-2290-f180-112e33aa38d0",
+            "parent": "00000000-0000-0000-0000-000000000000",
+            "template": 17,
+            "slot": 0,
+            "quantity": 2,
+            "condition": 100.0,
+            "maximum": 100.0,
+            "charge": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "currentView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20,
+      "expect": {
+        "response.server": "157bec0d-ed45-49be-9d32-196f3fa8b555",
+        "response.error": "",
+        "response.self.publicId": "DG-73e5b8ea724d6440661fc04fab013932",
+        "response.self.money": 10401,
+        "response.runs": [
+          {
+            "id": "3a460d1a-0674-867c-2e0e-256cd4b2c52d",
+            "title": "Металл с дороги",
+            "status": 1,
+            "group": false,
+            "objectives": [
+              {
+                "id": "metal",
+                "title": "Личная добыча металла",
+                "count": 3,
+                "required": 3,
+                "template": "Metal"
+              }
+            ],
+            "objectivesHasMore": false
+          },
+          {
+            "id": "ff37b67a-babd-aa16-9cfe-8717db183452",
+            "title": "Запас торговой заставы",
+            "status": 1,
+            "group": false,
+            "objectives": [
+              {
+                "id": "cloth",
+                "title": "Ткань для заставы",
+                "count": 2,
+                "required": 2,
+                "template": "Cloth"
+              }
+            ],
+            "objectivesHasMore": false
+          }
+        ],
+        "response.rewards": []
+      }
+    },
+    {
+      "id": "close_outerDoor",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "outerDoor",
+      "kind": "move",
+      "x": 0,
+      "z": 2.4,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 20
+    },
+    {
+      "id": "close_innerDoor",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "innerDoor",
+      "kind": "move",
+      "x": 0,
+      "z": 5.2,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 20
+    },
+    {
+      "id": "close_traderStance",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "traderStance",
+      "kind": "move",
+      "x": -1.5,
+      "z": 6,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 20
+    },
+    {
+      "id": "nearServices",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20,
+      "expect": {
+        "response.self.publicId": "DG-73e5b8ea724d6440661fc04fab013932",
+        "response.self.money": 10401,
+        "response.runs": [
+          {
+            "id": "3a460d1a-0674-867c-2e0e-256cd4b2c52d",
+            "title": "Металл с дороги",
+            "status": 1,
+            "group": false,
+            "objectives": [
+              {
+                "id": "metal",
+                "title": "Личная добыча металла",
+                "count": 3,
+                "required": 3,
+                "template": "Metal"
+              }
+            ],
+            "objectivesHasMore": false
+          },
+          {
+            "id": "ff37b67a-babd-aa16-9cfe-8717db183452",
+            "title": "Запас торговой заставы",
+            "status": 1,
+            "group": false,
+            "objectives": [
+              {
+                "id": "cloth",
+                "title": "Ткань для заставы",
+                "count": 2,
+                "required": 2,
+                "template": "Cloth"
+              }
+            ],
+            "objectivesHasMore": false
+          }
+        ],
+        "response.traders.0.id": "5ed7cf8a-1319-b59b-bd03-5f3d14a85905",
+        "response.traders.0.near": true
+      }
+    },
+    {
+      "id": "replayOldWorkshopComplete",
+      "kind": "request",
+      "action": "quest-complete",
+      "operation": "8f649b83-0524-519c-8096-7222f4b96f89",
+      "args": {
+        "run": "3a460d1a-0674-867c-2e0e-256cd4b2c52d"
+      },
+      "timeout": 20,
+      "expect": {
+        "response.server": "157bec0d-ed45-49be-9d32-196f3fa8b555",
+        "response.operation": "8f649b83-0524-519c-8096-7222f4b96f89",
+        "response.error": "",
+        "response.replayed": true,
+        "response.self.publicId": "DG-73e5b8ea724d6440661fc04fab013932",
+        "response.self.money": 10401,
+        "response.runs": [
+          {
+            "id": "3a460d1a-0674-867c-2e0e-256cd4b2c52d",
+            "title": "Металл с дороги",
+            "status": 1,
+            "group": false,
+            "objectives": [
+              {
+                "id": "metal",
+                "title": "Личная добыча металла",
+                "count": 3,
+                "required": 3,
+                "template": "Metal"
+              }
+            ],
+            "objectivesHasMore": false
+          },
+          {
+            "id": "ff37b67a-babd-aa16-9cfe-8717db183452",
+            "title": "Запас торговой заставы",
+            "status": 1,
+            "group": false,
+            "objectives": [
+              {
+                "id": "cloth",
+                "title": "Ткань для заставы",
+                "count": 2,
+                "required": 2,
+                "template": "Cloth"
+              }
+            ],
+            "objectivesHasMore": false
+          }
+        ],
+        "response.rewards": []
+      }
+    },
+    {
+      "id": "freshViewAfterReplay",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20,
+      "expect": {
+        "response.server": "157bec0d-ed45-49be-9d32-196f3fa8b555",
+        "response.error": "",
+        "response.self.publicId": "DG-73e5b8ea724d6440661fc04fab013932",
+        "response.self.money": 10401,
+        "response.runs": [
+          {
+            "id": "3a460d1a-0674-867c-2e0e-256cd4b2c52d",
+            "title": "Металл с дороги",
+            "status": 1,
+            "group": false,
+            "objectives": [
+              {
+                "id": "metal",
+                "title": "Личная добыча металла",
+                "count": 3,
+                "required": 3,
+                "template": "Metal"
+              }
+            ],
+            "objectivesHasMore": false
+          },
+          {
+            "id": "ff37b67a-babd-aa16-9cfe-8717db183452",
+            "title": "Запас торговой заставы",
+            "status": 1,
+            "group": false,
+            "objectives": [
+              {
+                "id": "cloth",
+                "title": "Ткань для заставы",
+                "count": 2,
+                "required": 2,
+                "template": "Cloth"
+              }
+            ],
+            "objectivesHasMore": false
+          }
+        ],
+        "response.rewards": []
+      }
+    },
+    {
+      "id": "stateAfter",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "owner_public_id": "DG-73e5b8ea724d6440661fc04fab013932",
+        "ready": true,
+        "life": 0,
+        "money": 10401,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "action_ends": 0.0,
+        "avatar_ready": true,
+        "inventory_count": 22,
+        "inventory_has_more": false,
+        "inventory": {
+          "$ref": "stateBefore.inventory"
+        },
+        "level": {
+          "$ref": "stateBefore.level"
+        },
+        "skills": {
+          "$ref": "stateBefore.skills"
+        }
+      }
+    }
+  ]
+}

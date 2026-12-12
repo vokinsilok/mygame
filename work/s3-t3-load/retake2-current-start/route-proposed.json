@@ -1,0 +1,314 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "run_id": "af7112888c5d475180f010240963802a",
+  "server_id": "b70abf8f-b532-4226-a60b-ed3d4200edce",
+  "route_id": "smoke1-retake2-return0-v1",
+  "steps": [
+    {
+      "id": "continue-saved",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44
+      }
+    },
+    {
+      "id": "before-return-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "response.error": "",
+        "response.self.publicId": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "response.self.money": 100000
+      }
+    },
+    {
+      "id": "current-start-lower",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "current_position.x": {
+          "$gte": 7.8502487
+        },
+        "current_position.y": {
+          "$gte": -0.050000297
+        },
+        "current_position.z": {
+          "$gte": 5.4452695
+        }
+      }
+    },
+    {
+      "id": "current-start-upper",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "current_position.x": {
+          "$lte": 8.0102487
+        },
+        "current_position.y": {
+          "$lte": 0.109999703
+        },
+        "current_position.z": {
+          "$lte": 5.6052695
+        }
+      }
+    },
+    {
+      "id": "return-leg-1",
+      "kind": "move",
+      "x": 7.75,
+      "z": 5.5,
+      "tolerance": 0.08,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "blood": {
+          "$ref": "initial.blood"
+        }
+      }
+    },
+    {
+      "id": "return-leg-2",
+      "kind": "move",
+      "x": 7.75,
+      "z": 3.25,
+      "tolerance": 0.08,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "blood": {
+          "$ref": "initial.blood"
+        }
+      }
+    },
+    {
+      "id": "return-leg-3",
+      "kind": "move",
+      "x": 9.0,
+      "z": 3.25,
+      "tolerance": 0.08,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "blood": {
+          "$ref": "initial.blood"
+        }
+      }
+    },
+    {
+      "id": "return-leg-4",
+      "kind": "move",
+      "x": 9.0,
+      "z": -4.0,
+      "tolerance": 0.08,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "blood": {
+          "$ref": "initial.blood"
+        }
+      }
+    },
+    {
+      "id": "return-leg-5",
+      "kind": "move",
+      "x": -7.8,
+      "z": -4.0,
+      "tolerance": 0.08,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "blood": {
+          "$ref": "initial.blood"
+        }
+      }
+    },
+    {
+      "id": "return-leg-6",
+      "kind": "move",
+      "x": -7.8,
+      "z": -3.0,
+      "tolerance": 0.08,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "blood": {
+          "$ref": "initial.blood"
+        }
+      }
+    },
+    {
+      "id": "settle-neutral",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 5,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44
+      }
+    },
+    {
+      "id": "endpoint-lower",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "blood": {
+          "$ref": "initial.blood"
+        },
+        "current_position.x": {
+          "$gte": -7.88
+        },
+        "current_position.z": {
+          "$gte": -3.08
+        },
+        "current_position.y": {
+          "$gte": -0.050000297
+        }
+      }
+    },
+    {
+      "id": "endpoint-upper",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "blood": {
+          "$ref": "initial.blood"
+        },
+        "current_position.x": {
+          "$lte": -7.72
+        },
+        "current_position.z": {
+          "$lte": -2.92
+        },
+        "current_position.y": {
+          "$lte": 0.109999703
+        }
+      }
+    },
+    {
+      "id": "after-return-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false,
+        "money": 100000,
+        "inventory_count": 44,
+        "response.error": "",
+        "response.self.publicId": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+        "response.self.money": 100000
+      }
+    }
+  ]
+}

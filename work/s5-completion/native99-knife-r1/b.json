@@ -1,0 +1,212 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v99_actor4_knife_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    },
+    {
+      "id": "moveGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-ready",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "stepForFacing",
+      "kind": "move",
+      "x": 103.9,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "faceKnifeOwner",
+      "kind": "move",
+      "x": 103.5,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "baseSettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 5
+    },
+    {
+      "id": "baseSeen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "owner_aim_projection.camera_forward.x": {
+          "$lte": -0.98
+        },
+        "clothing_projection.remote_players.0.held_weapon.public_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "baseView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "knifeGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-knife",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "knifeSettle",
+      "kind": "wait",
+      "seconds": 0.5,
+      "timeout": 5
+    },
+    {
+      "id": "knifeSeen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 1052,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "owner_aim_projection.camera_forward.x": {
+          "$lte": -0.98
+        },
+        "clothing_projection.remote_players.0.knife.public_held": true,
+        "clothing_projection.remote_players.0.knife.visible": true,
+        "clothing_projection.remote_players.0.held_weapon.visible": false
+      }
+    },
+    {
+      "id": "knifeView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "restoreGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-restored",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "restoreSettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 5
+    },
+    {
+      "id": "restoredSeen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "owner_aim_projection.camera_forward.x": {
+          "$lte": -0.98
+        },
+        "clothing_projection.remote_players.0.held_weapon.public_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "restoredView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "exitGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-exited",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "detachSettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 5
+    },
+    {
+      "id": "detachedSeen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "owner_aim_projection.camera_forward.x": {
+          "$lte": -0.98
+        },
+        "clothing_projection.remote_players.0.held_weapon.public_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "detachedView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    }
+  ]
+}

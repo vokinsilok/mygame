@@ -1,0 +1,15 @@
+# Read-only launch physics diagnostic — SOURCE ONLY
+
+Feasible без изменения source459: существующий Launch вызван сразу после rounds.Add; staged patch меняет только S3QaWeaponFault.cs вне canonical459. Before cc7bef2f… → after d2ea1288… (+61 строки). Все добавления под UNITY_SERVER внутри existing DEVELOPMENT_BUILD||UNITY_EDITOR; исключение двух новых блоков даёт прежний файл byte-exact. Mac33/source459/gameplay/metadata не меняются.
+
+Отдельный opt-in DEVGAME_S3_QA_PHYSICS_DIAGNOSTIC=1; existing DEVGAME_S3_QA_WEAPON_FAULT должен быть absent/0. Нужны debug build, DOTNET_ENVIRONMENT=Development, --s1-server, DEVGAME_SYNTHETIC_TEST=1, PURPOSE devgame-s3-qa-v1, exact existing corpse run/server/envWORLD=envSERVER=envQA_SERVER, common loopback5280/host.docker.internal5280. Actor/target — canonical character UUID2/3 из Root owned case, дополнительно фиксированные hash checks; значения в stdout не выводятся.
+
+Future explicit fields: DEVGAME_S3_QA_PHYSICS_ACTOR, DEVGAME_S3_QA_PHYSICS_TARGET, DEVGAME_S3_QA_PHYSICS_OPERATION и --s3-qa-physics-diagnostic <тот же exact operation UUID>. Operation пока unknown/null. Флаг без остальных guards ничего не даёт. Controller/startup здесь не меняется: future Root должен явно передать env/arg в отдельный temporary owned diagnostic Linux image; новых запусков/образа эта поставка не разрешает.
+
+Однократное наблюдение: один matching active S1Dedicated/world/network204; readonly fixed-field reflection rounds≤64/sessions≤50; exact round Operation+Shooter; unique live actor/target sessions, spawned server players того же NetworkManager. Записываются реальные round origin/velocity, authoritative server transform/eye/yaw/CC enabled/layer/height/radius/center/skin/bounds и один Physics.Raycast по actual velocity на5м DefaultRaycastLayers/IgnoreTriggers. Никаких SyncTransforms/Set/Move/health/store/RPC/AI/UI изменений. Query показывает launch-time straight ray, не фактическую gravity/drag trajectory/StepProjectiles hit и не новый ACK/receipt.
+
+Prefix S3_QA_PHYSICS_TRACE; максимум одна diagnostic row/process/exactop, JSON вместе с prefix≤16KiB, strings≤128, identifiers только hash. Player collider names скрыты, world-name GUIDs редактируются. Exceptions дают только bounded typename/error; внешний catch в Launch не позволяет диагностике прервать обычный Shoot/Launch. При missing reflection/round/CC — diagnostic_error, не успех. IL2CPP reflection/компиляция/runtime здесь не проверены.
+
+ВАЖНО: current accepted-shot cap1 уже израсходован committed4fbf…: ammo59/wear/XP/currentposes сохраняются. Пакет НЕ даёт разрешения retryfire/ещё одного accepted shot, не меняет once markers/caps. Любой future controlled intent требует отдельного coherent reviewed plan и сохранённого Root post-miss typed baseline59ammo/wear/здоровья/UID, unknown operation/image/hash bindings. Не строить/поднимать image во время ordinary GUI; Mac33 untouched. No gameplay/math fix, no corpse PASS.
+
+Выполнены только source/hash/reverse-diff checks. Active edits, сборки, tests/imports/SQL/HTTP/Unity/apps/native/services отсутствуют. Root применяет только после review по exact beforeSHA; no actual diagnostics emitted.

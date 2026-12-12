@@ -1,0 +1,28 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "package": "s3-t3-controller-wrong-world-opt-in",
+  "state": "STAGED_ONLY_NOT_RUN",
+  "files": [
+    {
+      "path": "tools/s3/run-isolated.py",
+      "before_sha256": "3d4f731eb1e1dabf01d928424656a2cb80cd0a7553f47e23171e76c5ef510c63",
+      "after_sha256": "0f0a728580a25e6595bc67704808cc30aaadc748fb772efa7acffac84447fd2a"
+    }
+  ],
+  "source_dependencies": {
+    "tools/s3/isolated-world.py": "406c4d50f8e67d8313424abd1575db03618442e228f97b3b552863130fddb078",
+    "work/s3-documents-nav-fix/v2/trace-contract.json": "be928098905ec8c9e7f913d57976e9658119b9dd428f50562819489b310811b6"
+  },
+  "cli": "up --run t3-r1 --qa-wrong-world-trace",
+  "default_enabled": false,
+  "world_env_added_on_explicit_opt_in": {
+    "DEVGAME_SYNTHETIC_TEST": "1",
+    "DEVGAME_S3_QA_WRONG_WORLD_TRACE": "1"
+  },
+  "runtime_opt_in_field": "qa_wrong_world_trace=true, only when explicitly opted in",
+  "restart": "same validated owned namespace; flag retained; fresh actual world_log per startup",
+  "weapon_fault_recording_mic_enabled": false,
+  "active_changed": false,
+  "r8_pins_changed": false,
+  "tests_process_services_sql": "NOT_RUN"
+}

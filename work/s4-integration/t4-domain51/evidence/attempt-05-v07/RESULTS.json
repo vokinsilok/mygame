@@ -1,0 +1,59 @@
+{
+  "schema": "devgame-t4-domain51-results-v1",
+  "synthetic": true,
+  "existingSaveRead": false,
+  "resourceSignature": "e1af3b9ed972ae14c8358e08a827d1aa59d04e863d109aa9919d5cbc1cede2c0",
+  "manifestSha256": "a9c17faf057db826f3fb40bd29a9b1e419fee16c177999e3b6aa24d634e141ab",
+  "scenarios": [
+    {
+      "id": "V07",
+      "name": "work stale part/body/continuity and engine field service refuse",
+      "status": "PASS",
+      "assertions": 9
+    }
+  ],
+  "rejections": [
+    {
+      "scenario": "V07",
+      "message": "installed UID changed",
+      "expected": "S4_VEHICLE_PART_CHANGED:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_PART_CHANGED: Узел изменён после начала работы"
+    },
+    {
+      "scenario": "V07",
+      "message": "context is different body",
+      "expected": "S4_VEHICLE_LIFE:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_LIFE: Требуется текущее сознательное тело"
+    },
+    {
+      "scenario": "V07",
+      "message": "work current body changed",
+      "expected": "S4_VEHICLE_WORK:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_WORK: Работа принадлежит другому телу/запуску"
+    },
+    {
+      "scenario": "V07",
+      "message": "continuity",
+      "expected": "S4_VEHICLE_CONTINUITY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_CONTINUITY: Сервер не подтвердил непрерывное действие нужной длительности"
+    },
+    {
+      "scenario": "V07",
+      "message": "engine requires workshop",
+      "expected": "S4_VEHICLE_WORKSHOP:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_WORKSHOP: Двигатель/разрушенный узел требуют мастерской"
+    }
+  ],
+  "assertions": 10,
+  "notVerified": [
+    "Unity physics/nav/actual observations",
+    "server quote-token confirmation/admission/deadline wrapper",
+    "durable WorldTransaction/DB atomicity/crash recovery",
+    "real gameplay/native multi-client/visual art"
+  ]
+}

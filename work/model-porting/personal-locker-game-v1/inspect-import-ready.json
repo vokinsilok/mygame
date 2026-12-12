@@ -1,0 +1,88 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "UnityEditor.AssetDatabase.Refresh();var model=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(\"Assets/DevGame/Content/ZoneV01/Props/PersonalLockerGameV1/export/PersonalLocker_game_v1.fbx\");return model.GetComponentsInChildren<UnityEngine.Transform>().Select(t=>new{t.name,parent=t.parent==null?null:t.parent.name,position=t.position.ToString(\"F6\"),rotation=t.eulerAngles.ToString(\"F4\"),scale=t.lossyScale.ToString(\"F6\"),mesh=t.GetComponent<UnityEngine.MeshFilter>()==null?null:t.GetComponent<UnityEngine.MeshFilter>().sharedMesh.name});"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "name": "PersonalLocker_game_v1",
+          "parent": null,
+          "position": "(0.000000, 0.000000, 0.000000)",
+          "rotation": "(270.0198, 0.0000, 0.0000)",
+          "scale": "(1.000000, 1.000000, 1.000000)",
+          "mesh": null
+        },
+        {
+          "name": "Door_Pivot",
+          "parent": "PersonalLocker_game_v1",
+          "position": "(0.278000, 1.000000, 0.286000)",
+          "rotation": "(270.0198, 0.0000, 0.0000)",
+          "scale": "(1.000000, 1.000000, 1.000000)",
+          "mesh": null
+        },
+        {
+          "name": "Locker_Door_LOD0",
+          "parent": "Door_Pivot",
+          "position": "(0.278000, 1.000000, 0.286000)",
+          "rotation": "(270.0198, 0.0000, 0.0000)",
+          "scale": "(1.000000, 1.000000, 1.000000)",
+          "mesh": "Locker_Door_LOD0"
+        },
+        {
+          "name": "Locker_Door_LOD1",
+          "parent": "Door_Pivot",
+          "position": "(0.278000, 1.000000, 0.286000)",
+          "rotation": "(270.0198, 0.0000, 0.0000)",
+          "scale": "(1.000000, 1.000000, 1.000000)",
+          "mesh": "Locker_Door_LOD1"
+        },
+        {
+          "name": "Locker_Door_LOD2",
+          "parent": "Door_Pivot",
+          "position": "(0.278000, 1.000000, 0.286000)",
+          "rotation": "(270.0198, 0.0000, 0.0000)",
+          "scale": "(1.000000, 1.000000, 1.000000)",
+          "mesh": "Locker_Door_LOD2"
+        },
+        {
+          "name": "Locker_Body_LOD0",
+          "parent": "PersonalLocker_game_v1",
+          "position": "(0.000000, 0.000000, 0.000000)",
+          "rotation": "(270.0198, 0.0000, 0.0000)",
+          "scale": "(1.000000, 1.000000, 1.000000)",
+          "mesh": "Locker_Body_LOD0"
+        },
+        {
+          "name": "Locker_Body_LOD1",
+          "parent": "PersonalLocker_game_v1",
+          "position": "(0.000000, 0.000000, 0.000000)",
+          "rotation": "(270.0198, 0.0000, 0.0000)",
+          "scale": "(1.000000, 1.000000, 1.000000)",
+          "mesh": "Locker_Body_LOD1"
+        },
+        {
+          "name": "Locker_Body_LOD2",
+          "parent": "PersonalLocker_game_v1",
+          "position": "(0.000000, 0.000000, 0.000000)",
+          "rotation": "(270.0198, 0.0000, 0.0000)",
+          "scale": "(1.000000, 1.000000, 1.000000)",
+          "mesh": "Locker_Body_LOD2"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

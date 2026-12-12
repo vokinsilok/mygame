@@ -1,0 +1,188 @@
+{
+  "candidate": 75,
+  "sourcePinsSHA256": "19975401533b16512151bc7ddef201c1e73a80ce9f53a0c031bc0dd1a6d49954",
+  "nativeDirectory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-3e2e1d23c9f74b51b505d2a10089016a",
+  "nativeSummarySHA256": "9d39a2516bb1dd3bd803325d93b3300a19a3b71a0df6b9bc29719ad7039390b4",
+  "routeComplete": true,
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "sequence": 1,
+      "evidence": "step-0001.json",
+      "passed": true,
+      "status": "arrival_complete",
+      "elapsed_seconds": 0.627
+    },
+    {
+      "id": "firstView",
+      "kind": "request",
+      "sequence": 2,
+      "evidence": "step-0002.json",
+      "passed": true,
+      "status": "response_received",
+      "elapsed_seconds": 0.209
+    },
+    {
+      "id": "onlineProgress",
+      "kind": "wait",
+      "sequence": 3,
+      "evidence": "step-0003.json",
+      "passed": true,
+      "status": "wait_complete",
+      "elapsed_seconds": 16.236
+    },
+    {
+      "id": "worldContent",
+      "kind": "request",
+      "sequence": 4,
+      "evidence": "step-0004.json",
+      "passed": true,
+      "status": "response_received",
+      "elapsed_seconds": 0.424
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "sequence": 5,
+      "evidence": "step-0005.json",
+      "passed": true,
+      "status": "snapshot_ready",
+      "elapsed_seconds": 0.163
+    },
+    {
+      "id": "frame",
+      "kind": "capture",
+      "sequence": 6,
+      "evidence": "step-0006.json",
+      "passed": true,
+      "status": "capture_written",
+      "elapsed_seconds": 0.211
+    }
+  ],
+  "nativeExitCode": 0,
+  "leaseCleanupConfirmed": true,
+  "actualFrame": {
+    "file": "step-0006.png",
+    "sha256": "743696cc5b587decb9a2583ae750acf0f280b151e3e57baadd9072bdd039a800",
+    "width": 1600,
+    "height": 900,
+    "format": "RGBA32",
+    "frame": 1957,
+    "actual_screen_readback": true,
+    "focused_at_capture": true,
+    "graphics_device": "Metal",
+    "captured_unix_seconds": 1795322923.468,
+    "warning_paint_instance": "46e7c96effc84047bb1b0d0fb2e7420d",
+    "warning_paint_binding_epoch": 1,
+    "avatar_camera_present": true,
+    "owner_ready_at_capture": true,
+    "warning_repaints_in_frame": []
+  },
+  "frameSHA256Exact": true,
+  "worldLog": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/logs/20261122-074539-434037d5-2-s4-world.log",
+  "worldLogSHA256": "b0a69e63cbdfebfda99b30845d4565166285362e05f6895fd100e6904182b2d2",
+  "holdsObserved": false,
+  "onlineMetrics": [
+    {
+      "unix": 1795322906.383,
+      "elapsed": 139.50035785993424,
+      "ticks": 3979,
+      "protocol": 205,
+      "ordinaryParts": {
+        "Survival": 98,
+        "StepS3": 98
+      },
+      "queue": 0
+    },
+    {
+      "unix": 1795322908.384,
+      "elapsed": 141.50105398593425,
+      "ticks": 4041,
+      "protocol": 205,
+      "ordinaryParts": {
+        "Survival": 103,
+        "StepS3": 91
+      },
+      "queue": 0
+    },
+    {
+      "unix": 1795322910.4,
+      "elapsed": 143.51740523693422,
+      "ticks": 4101,
+      "protocol": 205,
+      "ordinaryParts": {
+        "Survival": 102,
+        "StepS3": 90
+      },
+      "queue": 0
+    },
+    {
+      "unix": 1795322912.416,
+      "elapsed": 145.53273332193424,
+      "ticks": 4162,
+      "protocol": 205,
+      "ordinaryParts": {
+        "Survival": 104,
+        "StepS3": 92
+      },
+      "queue": 0
+    },
+    {
+      "unix": 1795322914.419,
+      "elapsed": 147.53555628093423,
+      "ticks": 4222,
+      "protocol": 205,
+      "ordinaryParts": {
+        "Survival": 103,
+        "StepS3": 93
+      },
+      "queue": 0
+    },
+    {
+      "unix": 1795322916.422,
+      "elapsed": 149.53949807393423,
+      "ticks": 4282,
+      "protocol": 205,
+      "ordinaryParts": {
+        "Survival": 100,
+        "StepS3": 92
+      },
+      "queue": 0
+    },
+    {
+      "unix": 1795322918.437,
+      "elapsed": 151.55357849093423,
+      "ticks": 4342,
+      "protocol": 205,
+      "ordinaryParts": {
+        "Survival": 102,
+        "StepS3": 90
+      },
+      "queue": 0
+    },
+    {
+      "unix": 1795322920.442,
+      "elapsed": 153.55908978393424,
+      "ticks": 4402,
+      "protocol": 205,
+      "ordinaryParts": {
+        "Survival": 102,
+        "StepS3": 90
+      },
+      "queue": 0
+    },
+    {
+      "unix": 1795322922.443,
+      "elapsed": 155.56049678493423,
+      "ticks": 4463,
+      "protocol": 205,
+      "ordinaryParts": {
+        "Survival": 89,
+        "StepS3": 76
+      },
+      "queue": 0
+    }
+  ],
+  "scope": "FOCUSED_FIRST_ENTRY_16S_COMMAND_CAPTURE_EXIT; reconnect pending; not full T4 PASS; wall-clock discontinuity means no continuous soak claim"
+}

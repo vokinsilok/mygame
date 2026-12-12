@@ -1,0 +1,71 @@
+{
+  "schema": "devgame.s5.nlr-sanction-proposal.v1",
+  "status": "PROPOSED_SOURCE_ONLY_NOT_APPLIED",
+  "created_on": "2026-12-09",
+  "scope": "NLR-003 ordinary sanctioned death + atomic world-ban + audit; no warning reconnect/map closure",
+  "active_files_changed": false,
+  "runtime_or_compile_validation": "NOT_RUN_BY_INSTRUCTION",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "before_sha256": "8792b16dd94e8b2b6d587c19f4c34e5a9c281833dc759055a02edf637e158036",
+      "proposed_sha256": "f0350202235971e442c3e5a727238f48e11aa5c3437a6a366f31ed9ee1e453ac"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs",
+      "before_sha256": "4f22d51844e84486f0c08eb0e35ae4e4ccc6d985425304ce13277a581af8057f",
+      "proposed_sha256": "f553a5a68f5d27d63c63c5fed86c16f2d57f605101f6a2a208c6906bb45d9472"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "before_sha256": "d49c1d570d2d2284c66fe1ccda117f8d2bbd1f90a5a85907c4f4eda17a7c579a",
+      "proposed_sha256": "6f853b4f708477f06abd7a3ba61fe82705f150c1992a929132b182d4c9a20c75"
+    }
+  ],
+  "patch": {
+    "path": "nlr-sanction.patch",
+    "sha256": "30158e033f5fc6350bcd02701a525b72d5d31180ae7616694a4d9d30d84afdda"
+  },
+  "unchanged_dependency_pins": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "sha256": "c98c8044afe0a4bb372125c0a6485a8c04108729ad6bb809ed94e5e0961b65c8"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CorpseSpaceServer.cs",
+      "sha256": "84d14e0cc86ff79c00a078599d9ac5c8ae4a37e300aac3bdcaa27ae9d97d4fba"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs",
+      "sha256": "ff736faaa80b59d7da6e8cc0337ead923c99f10c880dd0200e6091a6174d2810"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "sha256": "737603ad2c244e53f4fd02efbfaa8b78604097a07a021a4b3531fff480946d36"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "sha256": "285ad13961615be2237af9b750122b4a3fa437c4c418a6832024d6dba0b808ad"
+    },
+    {
+      "path": "packages/com.devgame.world/Runtime/Server/WorldTransaction.cs",
+      "sha256": "abe6f4c257b247932d2b4f3e4dec279154a0d5d91cf7551cf880b590eb337e62"
+    },
+    {
+      "path": "packages/com.devgame.world/Runtime/Server/PostgreSqlWorldTransactions.cs",
+      "sha256": "dc0ed2dac2421adcc7a27171ebfd3afcd0c9b2b289cf05941a6861de2a89b2fa"
+    }
+  ],
+  "artifact_integrity": {
+    "active_preimages_equal": true,
+    "all_dependency_pins_equal": true,
+    "patch_regenerated_from_exact_copies": true,
+    "validation_kind": "artifact/source inspection only; no build, compiler, services, database queries, Unity, native, or gameplay tests"
+  },
+  "known_open_contracts": [
+    "NLR warning timer across detached body and warm reentry remains OPEN; added session fields are audit only.",
+    "Continuous client countdown and owner death/NLR map remain OPEN.",
+    "Unexpected forced relocation recovery and administrative sanction correction remain OPEN."
+  ],
+  "account_binding": "Audit account and world-ban key are derived from s.Ticket.account_id, explicitly validated against current Session.Character and admission server_id/worldId. A future separate character/account model requires deliberate migration."
+}

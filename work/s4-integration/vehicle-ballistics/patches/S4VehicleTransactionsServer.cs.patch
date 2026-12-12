@@ -1,0 +1,70 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
+@@ -330,7 +330,7 @@
+                 var vehicles=contact.Vehicles().ToArray();
+                 var ids=contact.Characters().Select(c=>c.Character)
+                     .Concat(vehicles.SelectMany(v=>s4VehicleIndex.TryGetValue(v.Vehicle,out var current)?current.Seats.Where(s=>s.CharacterId!=Guid.Empty).Select(s=>s.CharacterId):Array.Empty<Guid>()))
+-                    .Concat(vehicles.Select(v=>v.Cause).Where(c=>c.Kind==S4MotionKind.Player).Select(c=>c.Character))
++                    .Concat(contact.Ballistic!=null?new[]{contact.Ballistic.Shooter}:vehicles.Select(v=>v.Cause).Where(c=>c.Kind==S4MotionKind.Player).Select(c=>c.Character))
+                     .Append(contact.Coordinator).Distinct().ToArray();
+                 if(ids.Length>WorldTransaction.MaximumCharacters)throw new InvalidOperationException("S4_COLLISION_PARTICIPANT_BUDGET");
+                 Guid operation=S1InventoryCatalog.DeterministicId(worldId,"s4-vehicle-contact:"+contact.Id.ToString("D"));
+@@ -341,23 +341,31 @@
+                 if(prior!=null)
+                 {
+                     var outcome=JObject.Parse(Encoding.UTF8.GetString(prior.Result));
+-                    if(prior.ActorCharacterId!=contact.Coordinator||(string)outcome["kind"]!="S3_INTENT_1"||(string)outcome["intent"]!=intent)
+-                        throw new InvalidOperationException("S4_COLLISION_OPERATION_BINDING");
+                     var proof=await store.ReadEntityAsync(worldId,contact.Id,lifetime.Token);
+                     if(proof==null||proof.Tombstone||proof.Kind!="s4-vehicle-contact")throw new InvalidOperationException("S4_COLLISION_RECEIPT_PROOF");
+                     var savedProof=JObject.Parse(Encoding.UTF8.GetString(proof.Payload));
+-                    if((string)savedProof["fingerprint"]!=fingerprint||!(savedProof["injuries"] is JArray injuries))throw new InvalidOperationException("S4_COLLISION_RECEIPT_PROOF");
++                    string originalFingerprint=(string)savedProof["fingerprint"];
++                    bool canonical=(string)outcome["kind"]=="S3_INTENT_1"&&(string)outcome["intent"]==S3Hash("S4_VEHICLE_CONTACT_1:"+originalFingerprint)&&
++                        (string)savedProof["contact"]?["Coordinator"]==prior.ActorCharacterId.ToString("D");
++                    bool same=contact.Ballistic==null?prior.ActorCharacterId==contact.Coordinator&&originalFingerprint==fingerprint:
++                        (string)savedProof["contact"]?["Ballistic"]?["Identity"]==contact.Ballistic.Identity;
++                    // Тот же bullet/part receipt остаётся canonical и после ricochet/owner/epoch change/restart.
++                    // Новый current snapshot не заменяет первый at-impact outcome и не наносит второй урон.
++                    if(!canonical||!same)throw new InvalidOperationException("S4_COLLISION_OPERATION_BINDING");
++                    if(!(savedProof["injuries"] is JArray injuries))throw new InvalidOperationException("S4_COLLISION_RECEIPT_PROOF");
+                     work.S4MenuDurableAcknowledged=true; // Receipt подтверждён; любая ошибка публикации требует quarantine.
+                     var result=await ReloadS3EventCommit(ids);
+                     foreach(var session in work.Sessions)
+                         AcceptSurvivor(session,result.Characters[session.Character],result.Versions[session.Character],"Столкновение уже сохранено");
+                     foreach(var character in result.Characters.Values.Where(c=>c.Death!=null))
+                     {var corpse=await store.ReadEntityAsync(worldId,character.Death.CorpseId,lifetime.Token);if(corpse!=null&&!corpse.Tombstone)corpses[corpse.EntityId]=corpse;}
+-                    PublishS4CollisionInjuries(contact.Characters().Where(c=>injuries.Any(j=>(string)j["Character"]==c.Character.ToString("D")&&(string)j["Body"]==c.Body.ToString("D"))));
++                    bool sameRuntime=(string)savedProof["contact"]?["Boot"]==s4WorldBoot.ToString("D")&&(string)savedProof["contact"]?["Epoch"]==s4VehicleEpoch.ToString("D");
++                    if(sameRuntime)PublishS4CollisionInjuries(contact.Characters().Where(c=>injuries.Any(j=>(string)j["Character"]==c.Character.ToString("D")&&
++                        (string)j["Body"]==c.Body.ToString("D")&&(ulong?)j["Avatar"]==c.Avatar&&(string)j["Admission"]==c.Admission)));
+                     AcknowledgeS4VehicleContact(contact.Id);
+                     foreach(var captured in vehicles)if(s4LiveVehicles.TryGetValue(captured.Vehicle,out var live))
+                     {live.Frozen=HasS4VehicleContact(live.Id);live.LastAccounting=-1;live.LastCheckpoint=S4VehicleNow;live.ProjectionPending=true;UpdateS4VehicleMass(live,s3Realm.Vehicles,result.Characters);S4Plan(work).VehicleIds.Add(live.Id);}
+-                    return;
++                    PublishS4BallisticVehicleUi(contact);return;
+                 }
+                 if(s4WorldEditQuarantined)throw new InvalidOperationException("S4_COLLISION_RECOVERY_REQUIRED");
+                 foreach(var captured in vehicles)
+@@ -371,10 +379,10 @@
+                 S4Plan(work).Contacts.Add(contact.Id);
+                 work.AdditionalEntities.Add(new EntityWrite(contact.Id,"s4-vehicle-contact",0,1,
+                     S3Bytes(new{fingerprint,contact,injuries=S4Plan(work).Injuries.Values.ToArray()})));
+-                work.Message="Столкновение сохранено";
++                work.Message=contact.Ballistic==null?"Столкновение сохранено":"Попадание по транспорту сохранено";
+                 double remaining=10-(Time.realtimeSinceStartupAsDouble-s4WorldEditBegan);
+                 if(remaining<=0){QuarantineS4VehicleCollision();throw new TimeoutException("S4_COLLISION_DEADLINE");}
+-                committing=true;await CommitS3Work(work,intent);
++                committing=true;await CommitS3Work(work,intent);PublishS4BallisticVehicleUi(contact);
+             }
+             catch(Exception error)
+             {
+@@ -395,7 +403,7 @@
+         {
+             try
+             {
+-                var contact=s4PendingVehicleContacts.Values.OrderBy(c=>c.SimulationMilliseconds).ThenBy(c=>c.Id).FirstOrDefault();
++                var contact=s4PendingVehicleContacts.Values.OrderBy(c=>c.AcceptedOrder).FirstOrDefault();
+                 if(contact!=null)
+                 {
+                     try{contact=SealS4ContactStep(contact);}catch{QuarantineS4VehicleCollision();throw;}

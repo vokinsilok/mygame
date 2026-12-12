@@ -1,0 +1,77 @@
+{
+  "task": "SCAN-REFERENCE-001",
+  "component": "licensed scan anatomy reference",
+  "contour": "N/A",
+  "server_id": "N/A",
+  "status": "frozen-reference-rd-awaiting-independent-review-and-unity",
+  "frozen": true,
+  "source_commit": "150b6c46ebb6a011b93ed2e0fee9b612df78281b",
+  "source": "SCAN-REFERENCE-001-source.blend",
+  "runtime_input": "SCAN-REFERENCE-001-head.fbx",
+  "runtime_input_sha256": "e304cb332bfac3acbec6c943d17edf052c281ef8b72809601100d72f15adf818",
+  "material_binding": "MATERIAL_BINDING.json",
+  "preview": "SCAN-REFERENCE-001-reimport-preview.blend",
+  "license": "upstream/License.txt",
+  "attribution": "ATTRIBUTION.md",
+  "provenance": "PROVENANCE.json",
+  "evidence": [
+    "reimport-front.png",
+    "reimport-profile.png",
+    "reimport-three-quarter.png"
+  ],
+  "verification": {
+    "actual_fbx_reimport": true,
+    "meshes": 1,
+    "vertices": 8844,
+    "triangles": 17684,
+    "finite_positions": true,
+    "finite_uv": true,
+    "uv_layers": [
+      "uv"
+    ],
+    "source_export_max_vertex_error_m": 6.891787052154541e-08,
+    "bounds_m": [
+      [
+        -0.22605860233306885,
+        -0.13693447411060333,
+        -8.555697483814129e-09
+      ],
+      [
+        0.22605860233306885,
+        0.13693451881408691,
+        0.41999998688697815
+      ]
+    ],
+    "dimensions_m": [
+      0.4521172046661377,
+      0.27386897802352905,
+      0.41999998688697815
+    ],
+    "object_transform_applied": false,
+    "material": "ScanReference_Skin",
+    "materials_restored_from_source_maps": true,
+    "eyes": "closed scan surface, Opaque; alpha regression not applicable",
+    "rigs": 0,
+    "unity_verified": false,
+    "render": {
+      "samples": 64,
+      "denoise": false,
+      "threads": 4,
+      "fixed_light": true
+    }
+  },
+  "normalization": "42cm full cropped bust, deliberately selected physical scale, not calibrated anthropometric measurement",
+  "eyes": "closed scan surface; eye alpha regression N/A",
+  "unity_integration_owner": "curator-assigned Unity role; author does not launch Unity",
+  "independent_review": "pending",
+  "unity_qa": "pending",
+  "owner_approval": false,
+  "scope_limits": [
+    "reference anatomy only",
+    "not own sculpt or final NPC identity",
+    "no merger with r3",
+    "no rig/female/world",
+    "no product or global tool modifications"
+  ],
+  "next_step": "actual Unity separate reference import/comparison by assigned owner, preserve license/attribution, no gameplay avatar replacement"
+}

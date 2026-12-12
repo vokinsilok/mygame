@@ -1,0 +1,90 @@
+{
+  "schema": "devgame-s4-focused-native-retest-v1",
+  "candidate": 75,
+  "sourcePinsSHA256": "19975401533b16512151bc7ddef201c1e73a80ce9f53a0c031bc0dd1a6d49954",
+  "firstPassProof": "/Users/vokinsilok/DevGame/work/s4-integration/native-fairness75/FIRST-PASS.json",
+  "firstPassProofSHA256": "89c5fa125f9462d4e4b513c62508771ded0b0ee1667f5bcc05b97865c380f981",
+  "reconnectDirectory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-995afdea4b79410e8f73f091339fc476",
+  "reconnectSummarySHA256": "2c592da2fd9656560a11ef3d7d0074340d070635ee7a38bc08447c773ba3be56",
+  "reconnectRouteComplete": true,
+  "sameOwner": true,
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "sequence": 1,
+      "evidence": "step-0001.json",
+      "passed": true,
+      "status": "arrival_complete",
+      "elapsed_seconds": 5.32
+    },
+    {
+      "id": "view",
+      "kind": "request",
+      "sequence": 2,
+      "evidence": "step-0002.json",
+      "passed": true,
+      "status": "response_received",
+      "elapsed_seconds": 0.211
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "sequence": 3,
+      "evidence": "step-0003.json",
+      "passed": true,
+      "status": "snapshot_ready",
+      "elapsed_seconds": 0.212
+    },
+    {
+      "id": "frame",
+      "kind": "capture",
+      "sequence": 4,
+      "evidence": "step-0004.json",
+      "passed": true,
+      "status": "capture_written",
+      "elapsed_seconds": 0.21
+    }
+  ],
+  "nativeExitCode": 0,
+  "leaseCleanupConfirmed": true,
+  "actualFrame": {
+    "file": "step-0004.png",
+    "sha256": "f059388f74c7dacad6ee44b4bc74f6d0c17b23b3b97d1279eef71d9d04c35ef2",
+    "width": 1600,
+    "height": 900,
+    "format": "RGBA32",
+    "frame": 818,
+    "actual_screen_readback": true,
+    "focused_at_capture": true,
+    "graphics_device": "Metal",
+    "captured_unix_seconds": 1795411988.971,
+    "warning_paint_instance": "8f812336327a40df8060094b4959f4ff",
+    "warning_paint_binding_epoch": 1,
+    "avatar_camera_present": true,
+    "owner_ready_at_capture": true,
+    "warning_repaints_in_frame": []
+  },
+  "frameSHA256Exact": true,
+  "worldLog": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/logs/20261123-083205-958e29dc-2-s4-world.log",
+  "worldLogSHA256": "d18b6d9f11b0c92a42852b1e5c9dc89f00818572a9a92bff144f9557a9bf1bb5",
+  "worldGracefulStopped": true,
+  "holdsObserved": false,
+  "conservationProof": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/evidence/runtime75-after-reconnect-conservation50.json",
+  "conservationSHA256": "427718c4f7acd43515534806a9d5e13a939e1d03d21928867c88b73439cc7ec3",
+  "conservationSummary": {
+    "characters": 50,
+    "allMoneyExact": true,
+    "allItemUIDsExact": true,
+    "allBodiesExact": true,
+    "allCharactersExact": true,
+    "readOnly": true,
+    "resetOrReseed": false,
+    "changedSnapshotOrdinals": [
+      0
+    ]
+  },
+  "noResetReseedRefund": true,
+  "scope": "FOCUSED_E08_E09_NATIVE_ENTRY_16S_ORDINARY_PROGRESS_CAPTURE_EXIT_RESTART_RECONNECT; not full T4 PASS; not capacity/soak/Windows runtime/owner acceptance",
+  "reviewPending": true
+}

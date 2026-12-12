@@ -1,0 +1,36 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "t4-e01-bank75-replay-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "sameTransfer",
+      "kind": "request",
+      "action": "bank-transfer",
+      "operation": "fe4d590c-0eb1-5475-8355-647a9f9b1a26",
+      "args": {
+        "recipient": "DG-9876b2842f729722e788410932f859d0",
+        "amount": 7,
+        "token": "db759b1ffbca4c9ed39a781a913138985cde8ba6bf08361402db54bd997e8c37"
+      },
+      "retry_busy": true,
+      "timeout": 25,
+      "expect": {
+        "response.replayed": true
+      }
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "money": 99993
+      }
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v97_actor1_visibility_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "stepBackForFacing",
+      "kind": "move",
+      "x": 99.8,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "faceTarget",
+      "kind": "move",
+      "x": 100.2,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "bothReady",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "b-ready",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "sampleWait0",
+      "kind": "wait",
+      "seconds": 0.2,
+      "timeout": 4
+    },
+    {
+      "id": "bodySample0",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "sampleWait1",
+      "kind": "wait",
+      "seconds": 0.2,
+      "timeout": 4
+    },
+    {
+      "id": "bodySample1",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "sampleWait2",
+      "kind": "wait",
+      "seconds": 0.2,
+      "timeout": 4
+    },
+    {
+      "id": "bodySample2",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "sampleWait3",
+      "kind": "wait",
+      "seconds": 0.2,
+      "timeout": 4
+    },
+    {
+      "id": "bodySample3",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "sampleWait4",
+      "kind": "wait",
+      "seconds": 0.2,
+      "timeout": 4
+    },
+    {
+      "id": "bodySample4",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "sampleWait5",
+      "kind": "wait",
+      "seconds": 0.2,
+      "timeout": 4
+    },
+    {
+      "id": "bodySample5",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "sampleWait6",
+      "kind": "wait",
+      "seconds": 0.2,
+      "timeout": 4
+    },
+    {
+      "id": "bodySample6",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "sampleWait7",
+      "kind": "wait",
+      "seconds": 0.2,
+      "timeout": 4
+    },
+    {
+      "id": "bodySample7",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "movingView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 1,
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "shots": 0
+      }
+    },
+    {
+      "id": "view",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

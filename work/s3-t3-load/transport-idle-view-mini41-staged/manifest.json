@@ -1,0 +1,58 @@
+{
+  "purpose": "CONTROLLED_TRANSPORT_IDLE_THEN_VIEW30_DIAGNOSTIC",
+  "status": "SOURCE_ONLY_REVIEW_PENDING",
+  "source_sha256": "7c181f8a43a833a24982f48b2bab1f64b391ec40c55ed6ed6d63ddcae3d35794",
+  "refs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/load-clients-lease-confirmation-v12.py",
+      "sha256": "744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py",
+      "sha256": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-41-diagnostic-approach/source-pins.json",
+      "sha256": "b60d97ff8e8a5105bbc2cf2a2edb4c4eef5eb4fa3a138f78db16c0fd5b5c53c6"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-41-diagnostic-approach/FROZEN_BUILD_HASHES.json",
+      "sha256": "013601ba3588be8d19f6e80c3a01c5872b1dc9c1a9789826d0d74d936489f499"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/retake-capture-3c7e9397850643d8ad5c66627f59a367/baseline-assessment.json",
+      "sha256": "b1d755de89b069f67508a13771af43a0d2282c9da58cf4eb19e57f717fee4e5d"
+    }
+  ],
+  "execution_main_wall_and_monotonic_seconds": 420,
+  "cleanup_seconds": 28,
+  "clock_skew_seconds": 5,
+  "target_stages": [
+    5,
+    10,
+    25,
+    30
+  ],
+  "boot_batches": 5,
+  "idle_stage_seconds": [
+    20,
+    20,
+    20,
+    30
+  ],
+  "readonly_view_waves": 2,
+  "wave_pause_seconds": 15,
+  "final_idle_seconds": 10,
+  "reuse_actual_native_Actor_command_request_and_NativeClient": true,
+  "probe_metrics_only_status_interval_seconds": 5,
+  "per_command_25_and_retry4_same_OP_and_4096_unchanged": true,
+  "gameplay": {
+    "normal_spawn_select_continue": true,
+    "movement_supplies_business_storage_sleep": false,
+    "forced_state": false
+  },
+  "diagnostic": "bounded container /proc/net UDP and eth0 counters + bounded incremental owned world log, every5s; actual packet counters, not perframe/payload trace",
+  "capacity_or_full_profile_credit": false,
+  "once": "transport-idle-view-mini41-r1.once.json",
+  "new_bindings_pending": true
+}

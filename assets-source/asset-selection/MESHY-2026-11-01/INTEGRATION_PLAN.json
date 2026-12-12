@@ -1,0 +1,229 @@
+{
+  "id": "MESHY-INTEGRATION-2026-11-01-v1",
+  "dateMoscow": "2026-11-01",
+  "status": "first-source-prepared-production-continues-game-integration-pending",
+  "scope": "Инструмент производства игровых ассетов на компьютере разработчика; не runtime-зависимость игры, лаунчера, dedicated server или игрового аккаунта.",
+  "choice": {
+    "primary": "Официальный Meshy CLI, фиксированная проверенная версия при установке.",
+    "rationale": "Переиспользовать существующие auth, task journal, wait/resume, download и JSON; локально добавить только паспорт/ID, согласованный бюджет партии и handoff.",
+    "optionalMCP": "Подключать при необходимости интерактивной работы; не устанавливать параллельно ради дублирования функций.",
+    "browser": "Первичный вход и ручной просмотр владельцем.",
+    "unityBridge": "Не основной путь: он пишет в Assets и добавляет объект в открытую сцену.",
+    "customBackendRequired": false,
+    "currentOwnerAuthorizedWorkflow": "Рабочая область Meshy в браузере для операций с бесплатными повторами; CLI остаётся вспомогательным инструментом, исходная рекомендация не обязательна."
+  },
+  "authorization": {
+    "installationRequested": true,
+    "accountConnected": true,
+    "purchaseAuthorized": false,
+    "paidGenerationsAuthorized": true,
+    "spentCredits": 0,
+    "implemented": false,
+    "runtimeModified": false
+  },
+  "account": {
+    "preferredForBoundedProduction": "Отдельный Meshy API key с месячным лимитом у провайдера; хранится только локально вне проекта/чата и не выводится в команды/логи.",
+    "alternative": "CLI поддерживает вход через браузер OAuth; подтверждение владельцем выполняется один раз при реальном подключении.",
+    "separateCredentialsForAgents": false,
+    "autoTopup": false
+  },
+  "minimalProjectLayer": {
+    "concept": "Одна локальная последовательная очередь партии и файловый журнал с блокировкой на запуск; без службы, web UI, внешней БД или скрытых фоновых задач.",
+    "proposedToolScope": "tools/art-sample/meshy/",
+    "proposedSourceScope": "assets-source/meshy/<asset-id>/<version>/",
+    "passportFields": [
+      "assetId",
+      "version",
+      "category",
+      "referencesSHA256",
+      "prompt",
+      "MeshyModel",
+      "parameters",
+      "taskIds",
+      "operationIds",
+      "estimatedCredits",
+      "reservedCredits",
+      "reportedCreditsOrUnknown",
+      "licenseAndGenerationDate",
+      "downloadedFileHashes",
+      "unitsAxesPivot",
+      "meshMaterialRigRequirements",
+      "reviewStatus",
+      "knownLimitations"
+    ],
+    "pollingContext": "Ожидание/скачивание выполняет программа; в агентный контекст передаются итог, ошибка, расход и локальные превью. Не передавать base64, ключи, подписанные URL и сырые логи.",
+    "specialists": "Исполнитель получает только конкретный ассет, референсы, бюджет и контракт. Создание оплачиваемых заданий — у одного координатора партии."
+  },
+  "budget": {
+    "perBatchAndAsset": "Определяется владельцем для конкретной партии до платного запуска; числа пока не согласованы.",
+    "guard": "Проверка бесплатного balance, резерв стоимости перед каждым платным create, суммирование расхода и незавершённых резервов; лимит числа вариантов и запас на последующие этапы.",
+    "cliMakeMaxCredits": "Проверяет оценку make до первого POST; не считать его подтверждённым общим серверным лимитом на все команды/процессы.",
+    "serverSideMonthlyApiKeyLimit": "Использовать для общего жёсткого ограничения, дополнительно к локальной партии.",
+    "apiVsWeb": "Применять именно тариф API. Бесплатные web-повторы не считать доступными в CLI/MCP без подтверждения.",
+    "ambiguousSubmission": "submission_unknown/started не переотправлять. Сначала сверка list и operations resolve; если принадлежность задачи не установлена, сохранить неопределённость и резерв.",
+    "exactOnceClaim": "operation-id защищает локальный повтор того же запроса, но не является серверным ключом идемпотентности.",
+    "retryPolicy": "GET/wait/download продолжать по task ID. Новую геометрию/текстуру считать новой платной операцией в пределах оставшегося бюджета.",
+    "usageLimit": "Не опираться на Studio/Enterprise-only Usage API или metadata на Pro/Premium; если фактический расход не возвращён, помечать unknown, не выдавать оценку за факт."
+  },
+  "productionFlow": [
+    {
+      "step": 1,
+      "name": "Задание на ассет",
+      "output": "Согласованный предмет/внешний вид, назначение, размер, неподвижные или отдельные подвижные детали, референсы и бюджет."
+    },
+    {
+      "step": 2,
+      "name": "Геометрия",
+      "output": "Фиксированный Meshy model/параметры; Image-to-3D should_texture=false. Локальный PNG передаётся data URI без собственного публичного хостинга."
+    },
+    {
+      "step": 3,
+      "name": "Отбор",
+      "output": "Небольшое число вариантов в пределах лимита; реальные 3D-превью спереди/сбоку/сзади. Проверять форму и скрытые стороны до оплаты текстур."
+    },
+    {
+      "step": 4,
+      "name": "Материалы",
+      "output": "Только выбранная геометрия получает UV/PBR-текстуры; не повторять генерацию формы ради продолжения. Для Image-to-3D использовать подходящий endpoint retexture существующей модели, не обещать text-to-3d refine для произвольного image-task."
+    },
+    {
+      "step": 5,
+      "name": "Локальное сохранение",
+      "output": "Сразу сохранить GLB, FBX и карты материалов, паспорт/параметры/хеши; не полагаться на срок жизни подписанных ссылок."
+    },
+    {
+      "step": 6,
+      "name": "Подготовка",
+      "output": "Blender: ручные исправления, метрический масштаб/оси/pivot, UV, LOD, простые коллизии и сокеты; у снаряжения посадка/веса, у оружия раздельные детали/хваты."
+    },
+    {
+      "step": 7,
+      "name": "Unity",
+      "output": "Сначала изолированный образец. Переиспользовать существующий путь материалов Built-in/Linear, включая roughness→smoothness и корректную упаковку каналов; FBX и метаданные сохранять без перезаписи авторских сцен/GUID."
+    },
+    {
+      "step": 8,
+      "name": "Игровой срез",
+      "output": "Перенести стабильный отобранный комплект в согласованное окно интеграции и показать в игре. Полноценные проверки входят в текущий T-гейт; новый шестой гейт не вводить."
+    }
+  ],
+  "initialPilot": {
+    "requestedByOwner": "Владелец сейчас самостоятельно пробует два предоставленных референса.",
+    "items": [
+      {
+        "assetId": "crate",
+        "reference": "assets-source/asset-selection/MESHY-2026-11-01/TEST-INPUTS-v1/metal-crate-v1.png",
+        "criteria": "Прямые стенки, крышка, две защёлки, корректная обратная сторона, металл под освещением."
+      },
+      {
+        "assetId": "backpack",
+        "reference": "assets-source/asset-selection/MESHY-2026-11-01/TEST-INPUTS-v1/olive-backpack-v1.png",
+        "criteria": "Силуэт и карманы, отдельные лямки без слипания, ткань, посадка на тело."
+      }
+    ],
+    "firstConnectionCheck": "Авторизация и бесплатное чтение баланса; реальные кредиты не расходовать в ходе подключения.",
+    "spendAfter": "Только после отдельного разрешения конкретной партии и лимита.",
+    "assetApproval": "Не считать ранее предложенные free-01/free-02 или картинки автоматически принятыми игровыми моделями."
+  },
+  "boundaries": {
+    "CURRENT": "Не менять: принадлежит текущему игровому исполнителю.",
+    "gameplay": "Инвентарь, вес, выдача, серверная логика и сохранения не выводятся из Meshy-модели и остаются по игровым определениям.",
+    "workingScene": "Импорт готового комплекта только у одного владельца Unity Editor.",
+    "testStatus": "Документация и существующий importer просмотрены; CLI не установлен, авторизация и реальные задания не проверены."
+  },
+  "evidence": [
+    "https://www.meshy.ai/cli",
+    "https://github.com/meshy-dev/meshy-cli/blob/main/docs/usage.md",
+    "https://github.com/meshy-dev/meshy-cli/blob/main/docs/scripting.md",
+    "https://docs.meshy.ai/en/api/ai",
+    "https://docs.meshy.ai/en/api/authentication",
+    "https://docs.meshy.ai/en/api/image-to-3d",
+    "https://docs.meshy.ai/en/api/balance",
+    "https://docs.meshy.ai/en/api/asset-retention",
+    "https://docs.meshy.ai/en/api/metadata",
+    "https://intercom.help/meshy/en/articles/16815622-how-many-credits-does-each-meshy-api-task-cost",
+    "https://docs.meshy.ai/en/webapp/plugins/unity/bridge-to-unity"
+  ],
+  "ownerDecision": {
+    "dateMoscow": "2026-11-01",
+    "instruction": "После покупки подписки вернуться к моделям; сейчас продолжать игру без улучшенных моделей и объектов, затем переработать визуал.",
+    "resumeTrigger": "Новое поручение владельца после покупки подписки.",
+    "continueGameplayWithExistingVisuals": true,
+    "artworkIsNotFunctionalSliceBlocker": true,
+    "artAccepted": false
+  },
+  "parallelThread": {
+    "threadId": "01a196c2-0e5f-79f3-80bd-130080a2ceb1",
+    "hostId": "local",
+    "task": "docs/tasks/MESHY-001.md",
+    "statusFile": "work/meshy/STATUS.json",
+    "userExplicitlyRequested": true,
+    "scope": "Подготовка подключения и процесса, без бюджета на платные операции.",
+    "lastResult": "Подготовительный шаг завершён: локальный CLI и два dry-run; вход и бюджет остаются открыты."
+  },
+  "latestOwnerInstruction": {
+    "dateMoscow": "2026-11-01",
+    "instruction": "Продолжить и полностью завершить третий срез; параллельно запустить ещё один чат для Meshy.",
+    "supersedes": "Предыдущее откладывание всей подготовки Meshy; покупка и платные генерации по-прежнему не подтверждены."
+  },
+  "preparationFact": {
+    "dateMoscow": "2026-11-01",
+    "cliVersion": "0.7.3",
+    "versionVerified": true,
+    "dryRuns": 2,
+    "authenticated": false,
+    "paidCalls": 0,
+    "spentCredits": 0,
+    "statusFile": "work/meshy/STATUS.json",
+    "runbook": "tools/art-sample/meshy/README.md",
+    "limitations": [
+      "Dry-run — textured default, не проверка geometry-only запроса/цены",
+      "Резервирование описано, платный runner не реализован/не проверен",
+      "Нет 3D/экспорта/проверки лицензии и Unity"
+    ]
+  },
+  "latestProductionDirection": {
+    "dateMoscow": "2026-11-01",
+    "ownerInstruction": "Проверить Meshy-чат, определить модели всех срезов и заменить все существующие предметы на Meshy.",
+    "trustedCrossChatAuthorization": {
+      "source": "Прямые сообщения владельца в текущем ходе Meshy-чата; без сохранения данных аккаунта.",
+      "perItemCredits": 40,
+      "renewAtCumulativeCredits": 1000,
+      "freeRetry": "Только когда рабочая область явно показывает нулевую стоимость."
+    },
+    "observedBalance": 3100,
+    "workflow": "Браузерная рабочая область Meshy для доступных повторов подписки; CLI для поддерживаемых бесплатных чтений/доставки, не подменять бесплатный webretry платным APIcreate.",
+    "existingTask": "АК74М уже запущен владельцем, забрать без дублирования.",
+    "artTask": "docs/tasks/ART-MESHY-REPLACE.md",
+    "currentItems": "ITEM_REPLACEMENTS.json",
+    "allSlicesCoverage": "MODEL_COVERAGE.json",
+    "rawReadySource": "work/meshy/READY-ASSETS.json",
+    "activeGameReplacementCount": 0,
+    "actualPreparedSources": 1,
+    "firstSourceHandoff": "work/meshy-import/prepared/ak74m-v1/UNITY_HANDOFF.json",
+    "actualGameReplacementCount": 0,
+    "firstSourcePreview": "work/meshy-import/previews/ak74m-v1/ak74m-lod0-source-preview.png",
+    "integrationBoundary": "Сохранить frozenS3функциональные проверки и активные игровые файлы; отдельный presentation-only пакет/окно. GPU/Unity preview и окончательный игровой результат ещё не выполнены."
+  },
+  "latestCandidate": {
+    "id": "MacMeshy-r2",
+    "app": "work/meshy-integration/Builds/MacMeshy-r2/DevGameS3.app",
+    "buildHashes": "work/meshy-integration/Builds/MacMeshy-r2/BUILD_HASHES.json",
+    "compiled": true,
+    "realSourceAssets": [
+      "ak74m/v1",
+      "crate/v1"
+    ],
+    "inGameVerified": true,
+    "nativeEvidence": "work/meshy-integration/evidence/MacMeshy-r2/NATIVE_RESULT.json",
+    "activeProjectChangedByMain": false,
+    "itemsReplacedInPreview": [
+      "Rifle"
+    ],
+    "worldPropsReplacedInPreview": [
+      "Stash"
+    ],
+    "allCurrentItemsReplaced": false,
+    "t3Complete": false
+  }
+}

@@ -1,0 +1,386 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+@@ -18,11 +18,16 @@
+         public S1Game Game;
+         public bool BlocksControl=>Rows("warnings").Any(w=>B(w,"blocks"));
+         public string LastMessage {get;private set;}="Получаем сведения о мире…";
+-        public JToken ReadSection(string key)=>view[key]?.DeepClone();
++        public JToken ReadSection(string key)=>key=="documents"?receivedDocuments.DeepClone():view[key]?.DeepClone();
+         public event Action<JObject> ResponseReceived;
+         NetworkManager network;
+         string serverId="";
+         JObject view=new JObject(),transferQuote,tradeQuote,serviceQuote;
++        readonly JArray receivedDocuments=new JArray();
++        readonly Queue<string> receivedDocumentTokens=new Queue<string>();
++        S1Player privateOwner;
++        string privateOwnerPublicId="",navigationScope="",documentsRecipient="",clientProjectionContext=Guid.NewGuid().ToString("N");
++        long navigationEpoch;
+         JObject dataEditConfirmation;
+         List<string> dataEditChanges;
+         string dataEditAction="",dataEditTitle="",editCatalogId="",editQuestId="",editObjectiveId="",catalogEditorStamp="",questEditorStamp="",objectiveEditorStamp="";
+@@ -132,6 +137,7 @@
+             ResetDiagnosticWarningPaints();
+ #endif
+             network=value;serverId=boundServerId??"";view=new JObject();anonymousAuthor=null;loaded=false;pending=null;deliveries.Clear();paintedWarnings.Clear();transferQuote=null;tradeQuote=null;ClearServiceQuote();ClearDataEditConfirmation();catalogEditorStamp="";questEditorStamp="";objectiveEditorStamp="";nextView=0;
++            ClearS3PrivateViews();privateOwner=null;privateOwnerPublicId="";
+             if(network==null||network.CustomMessagingManager==null||string.IsNullOrEmpty(serverId))return;
+             network.CustomMessagingManager.RegisterNamedMessageHandler("s3-result",(sender,reader)=>{
+                 if(sender!=NetworkManager.ServerClientId||reader.Length-reader.Position>512000)return;
+@@ -141,13 +147,16 @@
+         void OnDestroy(){if(network!=null&&network.CustomMessagingManager!=null)network.CustomMessagingManager.UnregisterNamedMessageHandler("s3-result");}
+         public void Request(string action,JObject args,Guid? operation=null)
+         {
++            ObserveS3PrivateOwner();
+             if(string.IsNullOrEmpty(action)||action.Length>64){LastMessage="Не удалось определить действие.";return;}
+             args=args??new JObject();
+             if(action=="view")
+             {
+                 if(pending!=null||deliveries.Count>0||Time.unscaledTime<nextSend)return;
++                args=(JObject)args.DeepClone();args["clientContext"]=clientProjectionContext;
+                 Send(Make(action,args,operation??Guid.NewGuid(),false));nextView=Time.unscaledTime+5;return;
+             }
++            if(action=="show-documents"){args=(JObject)args.DeepClone();args["clientContext"]=clientProjectionContext;}
+             if(BlocksControl&&action!="warning-delivered"){LastMessage="Сначала дождитесь сохранения доставки предупреждения.";return;}
+             if(IsPaidService(action,args)&&S(args,"token").Length==0)
+             {
+@@ -184,6 +193,11 @@
+             try
+             {
+                 var incoming=JObject.Parse(json);if(S(incoming,"server")!=serverId)return;
++                ObserveS3PrivateOwner();
++                // Unsolicited delivery не завершает чужой pending и не меняет mandatory warnings.
++                if(S(incoming,"type")=="documents-offer"){ReceiveS3OwnDocuments(incoming);return;}
++                if(S(incoming,"type")=="navigation-update"){ReceiveS3Navigation(incoming);return;}
++                FilterS3Navigation(incoming);
+                 Guid.TryParse(S(incoming,"operation"),out var op);Pending completed=null;
+                 if(pending!=null&&pending.Operation==op){completed=pending;pending=null;}
+                 if(deliveries.TryGetValue(op,out var delivered)){completed=delivered;deliveries.Remove(op);}
+@@ -226,9 +240,91 @@
+             }
+             catch(Exception){ClearServiceQuote();ClearDataEditConfirmation();LastMessage="Ответ мира не удалось обработать. Обновите сведения и проверьте состояние действия.";}
+         }
++        void ClearS3GroupNavigation()
++        {
++            view["group"]=JValue.CreateNull();var map=view["map"] as JObject??new JObject();
++            bool groupDestination=Rows(map,"groupMarks").Any(mark=>S(mark,"id")==destinationId);
++            map["members"]=new JArray();map["groupMarks"]=new JArray();view["map"]=map;
++            if(checks.TryGetValue("note-group",out bool groupNote)&&groupNote)
++                foreach(var key in new[]{"note-id","note-text","note-x","note-z"})inputs.Remove(key);
++            groupId=rankId="";if(groupDestination)destinationId="";checks["note-group"]=false;
++        }
++        void ClearS3PrivateViews()
++        {
++            receivedDocuments.Clear();receivedDocumentTokens.Clear();documentsRecipient=destinationId="";
++            view["nearbyDocuments"]=new JArray();view["map"]=new JObject();view.Remove("navigation");
++            foreach(var key in new[]{"note-id","note-text","note-x","note-z"})inputs.Remove(key);
++            clientProjectionContext=Guid.NewGuid().ToString("N");navigationScope="";navigationEpoch=0;ClearS3GroupNavigation();
++        }
++        void ObserveS3PrivateOwner()
++        {
++            var owner=network!=null&&network.IsConnectedClient?Game?.LocalPlayer:null;
++            string publicId=owner?.PublicId.Value.ToString()??"";
++            if(ReferenceEquals(owner,privateOwner)&&publicId==privateOwnerPublicId)return;
++            privateOwner=owner;privateOwnerPublicId=publicId;ClearS3PrivateViews();
++        }
++        bool FilterS3Navigation(JObject incoming)
++        {
++            if(incoming["map"]==null&&incoming["group"]==null)return false;
++            var context=incoming["navigation"] as JObject;string scope=S(context,"scope");long epoch=N(context,"epoch");
++            bool accepted=privateOwnerPublicId.Length>0&&S(context,"owner")==privateOwnerPublicId&&S(context,"clientContext")==clientProjectionContext&&
++                Guid.TryParseExact(scope,"N",out var parsed)&&parsed!=Guid.Empty&&epoch>0&&
++                (navigationScope.Length==0||scope==navigationScope)&&epoch>=navigationEpoch;
++            if(!accepted){incoming.Remove("map");incoming.Remove("group");incoming.Remove("navigation");return false;}
++            if(epoch>navigationEpoch){ClearS3GroupNavigation();navigationScope=scope;navigationEpoch=epoch;}
++            return true;
++        }
++        void ReceiveS3Navigation(JObject incoming)
++        {
++            if(!FilterS3Navigation(incoming))return;
++            foreach(var key in new[]{"map","group","navigation"})if(incoming[key]!=null)view[key]=incoming[key].DeepClone();
++            ResponseReceived?.Invoke((JObject)incoming.DeepClone());
++        }
++        void ReceiveS3OwnDocuments(JObject incoming)
++        {
++            if(privateOwnerPublicId.Length==0||S(incoming,"recipient")!=privateOwnerPublicId||S(incoming,"clientContext")!=clientProjectionContext||
++                !Guid.TryParseExact(S(incoming,"operation"),"D",out var operation)||operation==Guid.Empty||
++                !Guid.TryParseExact(S(incoming,"delivery"),"N",out var token)||token==Guid.Empty)return;
++            var document=incoming["document"] as JObject;
++            if(document==null||document.Count!=3||document.Properties().Any(p=>p.Value.Type!=JTokenType.String||
++                p.Name!="publicId"&&p.Name!="callsign"&&p.Name!="biography"))return;
++            string publicId=S(document,"publicId"),callsign=S(document,"callsign"),biography=S(document,"biography");
++            if(publicId.Length==0||publicId.Length>96||callsign.Length==0||callsign.Length>48||biography.Length>256||
++                (publicId+callsign+biography).Any(c=>char.IsControl(c)||char.GetUnicodeCategory(c)==UnicodeCategory.Format))return;
++            string delivery=token.ToString("N");
++            if(!receivedDocumentTokens.Contains(delivery))
++            {
++                receivedDocuments.FirstOrDefault(row=>S(row,"publicId")==publicId)?.Remove();
++                if(receivedDocuments.Count==8)receivedDocuments.RemoveAt(0);
++                receivedDocuments.Add(document.DeepClone());receivedDocumentTokens.Enqueue(delivery);
++                while(receivedDocumentTokens.Count>32)receivedDocumentTokens.Dequeue();
++            }
++            // Отдельный transport ACK не участвует в очереди gameplay/warning операций.
++            if(network==null||!network.IsConnectedClient||network.CustomMessagingManager==null)return;
++            string wire=new JObject{["server"]=serverId,["operation"]=operation.ToString("D"),["delivery"]=delivery}.ToString(Formatting.None);
++            int size=Encoding.UTF8.GetByteCount(wire)*2+32;if(size>2048)return;
++            try{using(var writer=new FastBufferWriter(size,Allocator.Temp)){writer.WriteValueSafe(wire);network.CustomMessagingManager.SendNamedMessage("s3-documents-ack",NetworkManager.ServerClientId,writer,NetworkDelivery.ReliableFragmentedSequenced);}}
++            catch(Exception){ } // Повтор owner intent доставит ту же карточку/token и повторит ACK.
++        }
++        void DrawS3OwnDocuments()
++        {
++            GUILayout.Label("Показать свои документы",heading);
++            GUILayout.Label("Выберите живого адресата рядом. Ему передаются только ваши публичный ID, позывной и заполненная вами биография.",body);
++            var recipient=Choose(Rows("nearbyDocuments"),ref documentsRecipient,r=>S(r,"callsign")+" · "+S(r,"publicId"),"documents-target","publicId");
++            if(recipient==null)GUILayout.Label("Рядом нет доступных адресатов. Подойдите ближе и обновите сведения.",small);
++            if(Button("documents-show","Показать свои документы",recipient!=null))Request("show-documents",new JObject{["recipient"]=documentsRecipient});
++            if(receivedDocuments.Count==0)return;
++            GUILayout.Label("Полученные документы",heading);
++            foreach(var document in receivedDocuments)
++            {
++                GUILayout.BeginVertical(GUI.skin.box);GUILayout.Label(S(document,"callsign")+" · "+S(document,"publicId"),body);
++                GUILayout.Label(S(document,"biography").Length==0?"Биография не заполнена":S(document,"biography"),body);GUILayout.EndVertical();
++            }
++        }
+         void Update()
+         {
+             if(Game!=null&&Game.IsDedicated)return;
++            ObserveS3PrivateOwner();
+ #if !UNITY_SERVER
+             if(BlocksControl)Game?.LocalPlayer?.Avatar?.SetPresentationBlocked(true);
+ #endif
+@@ -311,6 +407,7 @@
+                 if(Button("bank-confirm","Подтверждаю перевод",matches))Request("bank-transfer",new JObject{["recipient"]=S(transferQuote,"RecipientPublicId"),["amount"]=N(transferQuote,"Amount"),["token"]=S(transferQuote,"Token")});GUILayout.EndVertical();
+             }
+             Title("Контакты и согласие");GUILayout.Label("Контакт появляется у обоих после согласия получателя.",body);
++            DrawS3OwnDocuments();
+             foreach(var contact in Rows("contacts"))
+             {
+                 GUILayout.BeginHorizontal();GUILayout.Label(S(contact,"callsign")+" · "+S(contact,"publicId"),body);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -75,6 +75,7 @@
+         }
+         void InstallS3Messages()
+         {
++            InstallS3DocumentAcknowledgements();
+             game.Network.CustomMessagingManager.RegisterNamedMessageHandler("s3-command",(sender,reader)=>{
+                 if(!s3Ready||!sessions.TryGetValue(sender,out var session)||session.Closing||session.State==null||session.Player==null||session.Authority==null||!session.Authority.IsActive(Time.realtimeSinceStartupAsDouble))return;
+                 if(reader.Length-reader.Position>32768||Time.realtimeSinceStartupAsDouble<session.NextIntent)return;
+@@ -94,10 +95,12 @@
+                 if(actor.Closing||actor.Player==null||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))return;
+                 string action=(string)request["action"]??"";
+                 if(action.Length>64)throw new InvalidOperationException("Неизвестное действие");
+-                if(action=="view"){SendS3(actor,ProjectS3(actor,operation));return;}
++                if(action=="view"){BindS3ClientProjection(actor,request);SendS3(actor,ProjectS3(actor,operation));return;}
+                 string intent=S3Hash(request.ToString(Formatting.None));
++                RejectS3DocumentOperationReuse(operation,action);
+                 var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
+                 if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation);replay["message"]=(string)old["message"];replay["replayed"]=true;if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,replay);return;}
++                if(action=="show-documents"){ShowS3OwnDocuments(actor,operation,request,intent);return;}
+                 var resolved=await ResolveS3Request(request);
+                 var affected=S3AffectedCharacters(actor.Character,resolved).Append(actor.Character).Distinct().ToArray();
+                 work=await LockS3Work(actor.Character,operation,resolved,affected);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs
+@@ -1,4 +1,5 @@
+ using System;
++using System.Collections.Generic;
+ using System.Linq;
+ using System.Text;
+ using System.Threading.Tasks;
+@@ -6,6 +7,9 @@
+ using DevGame.World.Server;
+ using Newtonsoft.Json;
+ using Newtonsoft.Json.Linq;
++using Unity.Collections;
++using Unity.Netcode;
++using UnityEngine;
+ 
+ namespace DevGame.S1.Server
+ {
+@@ -53,8 +57,148 @@
+         // После принятия durable society state, включая kick/dissolve, независимо от инициатора.
+         void SyncS3CommunicationMemberships()
+         {
+-            if (communication == null || !s3Ready || !game.Network.IsListening) return;
++            if (!s3Ready || !game.Network.IsListening) return;
++            SyncS3NavigationMemberships();
++            if (communication == null) return;
+             foreach (var clientId in game.Network.ConnectedClientsIds) communication.SyncGroupChannels(clientId);
++        }
++
++        sealed class S3NavigationContext
++        {
++            public readonly string Scope=Guid.NewGuid().ToString("N");
++            public string Membership,ClientContext="";
++            public S1Player ClientPlayer;
++            public long Epoch;
++        }
++        readonly Dictionary<Session,S3NavigationContext> s3NavigationContexts=new Dictionary<Session,S3NavigationContext>();
++        bool S3SessionBound(Session session)=>game.Network!=null&&game.Network.IsListening&&game.Network.IsServer&&session?.Player!=null&&sessions.TryGetValue(session.Player.OwnerClientId,out var current)&&ReferenceEquals(session,current)&&game.Network.ConnectedClients.ContainsKey(session.Player.OwnerClientId);
++        bool CurrentS3Admission(Session session)=>S3SessionBound(session)&&!session.Closing&&!session.Detached&&session.State!=null&&session.Character==session.State.CharacterId&&session.Authority!=null&&session.Authority.IsActive(Time.realtimeSinceStartupAsDouble);
++        void BindS3ClientProjection(Session session,JObject request)
++        {
++            string clientContext=(string)S3Args(request)["clientContext"];
++            if(!CurrentS3Admission(session)||!Guid.TryParseExact(clientContext,"N",out var parsed)||parsed==Guid.Empty)
++                throw new InvalidOperationException("Обновите сведения текущего персонажа");
++            var context=S3NavigationContextFor(session,out _);context.ClientContext=clientContext;context.ClientPlayer=session.Player;
++        }
++        string S3ClientProjectionContext(Session session)=>CurrentS3Admission(session)&&s3NavigationContexts.TryGetValue(session,out var context)&&ReferenceEquals(context.ClientPlayer,session.Player)?context.ClientContext:"";
++        S3NavigationContext S3NavigationContextFor(Session session,out bool changed)
++        {
++            var group=S3SocietyRules.Membership(s3Realm.Society,session.Character);
++            // Изменение roster отзывает ушедшего и у остальных участников; rank/XP сюда не входят.
++            string membership=group==null?"":S3Hash(group.Id.ToString("D")+":"+string.Join(";",group.Members.OrderBy(m=>m.CharacterId).Select(m=>m.CharacterId.ToString("D")+":"+m.MembershipId.ToString("D"))));
++            if(!s3NavigationContexts.TryGetValue(session,out var context)){context=new S3NavigationContext();s3NavigationContexts.Add(session,context);}
++            changed=context.Epoch==0||context.Membership!=membership;
++            if(changed){context.Epoch=checked(context.Epoch+1);context.Membership=membership;}
++            return context;
++        }
++        JObject S3NavigationEnvelope(Session session)
++        {
++            if(!CurrentS3Admission(session))return new JObject();
++            var context=S3NavigationContextFor(session,out _);
++            return new JObject{["owner"]=session.State.PublicCharacterId,["scope"]=context.Scope,["epoch"]=context.Epoch,["clientContext"]=S3ClientProjectionContext(session)};
++        }
++        void SyncS3NavigationMemberships()
++        {
++            foreach(var stale in s3NavigationContexts.Keys.Where(s=>!S3SessionBound(s)).ToArray())s3NavigationContexts.Remove(stale);
++            long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
++            foreach(var session in sessions.Values.Where(CurrentS3Admission))
++            {
++                S3NavigationContextFor(session,out bool changed);if(!changed)continue;
++                var group=S3SocietyRules.Membership(s3Realm.Society,session.Character);var budget=new S3ProjectionBudget();
++                // Единственный push при переходе membership/roster, без сброса warnings/pending.
++                SendS3(session,new JObject{["type"]="navigation-update",["navigation"]=S3NavigationEnvelope(session),
++                    ["group"]=S3ProjectGroup(group,session.Character,now,budget),["map"]=S3ProjectMap(s3Realm,session.Character,group,now,budget)});
++            }
++        }
++
++        sealed class S3DocumentDelivery
++        {
++            public Guid Operation,Token;
++            public Session Owner,Recipient;
++            public string Intent,OwnerContext,RecipientContext,RecipientPublicId,Error="";
++            public JObject Document;
++            public double Created;
++            public bool Confirmed;
++        }
++        const int S3DocumentDeliveryLimit=256;
++        readonly Dictionary<Guid,S3DocumentDelivery> s3DocumentDeliveries=new Dictionary<Guid,S3DocumentDelivery>();
++        bool S3DocumentAlive(Session session)=>CurrentS3Admission(session)&&session.State.Vitals.Life==S2LifeState.Conscious&&!session.State.Vitals.Sleeping&&session.State.Health>0;
++        bool S3DocumentNear(Session owner,Session recipient)=>S3DocumentAlive(owner)&&S3DocumentAlive(recipient)&&!ReferenceEquals(owner,recipient)&&S3ClientProjectionContext(owner).Length>0&&S3ClientProjectionContext(recipient).Length>0&&Vector3.SqrMagnitude(owner.Player.transform.position-recipient.Player.transform.position)<=9f;
++        IEnumerable<Session> S3DocumentRecipients(Session owner)=>!S3DocumentAlive(owner)?Enumerable.Empty<Session>():sessions.Values.Where(peer=>S3DocumentNear(owner,peer)).OrderBy(peer=>peer.State.PublicCharacterId,StringComparer.Ordinal);
++        void RejectS3DocumentOperationReuse(Guid operation,string action)
++        {
++            if(action!="show-documents"&&s3DocumentDeliveries.ContainsKey(operation))throw new InvalidOperationException("Идентификатор операции уже принадлежит показу документов");
++        }
++        void ShowS3OwnDocuments(Session owner,Guid operation,JObject request,string intent)
++        {
++            ExpireS3DocumentDeliveries();
++            if(!S3DocumentAlive(owner))throw new InvalidOperationException("Показать документы может только присутствующий живой персонаж в сознании");
++            var args=request["args"] as JObject;
++            if(request.Properties().Any(p=>p.Name!="server"&&p.Name!="operation"&&p.Name!="action"&&p.Name!="args")||args==null||args.Count!=2||args["recipient"]?.Type!=JTokenType.String||args["clientContext"]?.Type!=JTokenType.String)
++                throw new InvalidOperationException("Выберите одного получателя рядом");
++            if((string)args["clientContext"]!=S3ClientProjectionContext(owner))throw new InvalidOperationException("Обновите сведения текущего персонажа");
++            string publicId=(string)args["recipient"];
++            if(string.IsNullOrEmpty(publicId)||publicId.Length>96||publicId.Any(char.IsControl))throw new InvalidOperationException("Выберите получателя по публичному ID");
++            if(s3DocumentDeliveries.TryGetValue(operation,out var existing))
++            {
++                if(!ReferenceEquals(existing.Owner,owner)||existing.Intent!=intent||existing.OwnerContext!=S3ClientProjectionContext(owner))throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");
++                if(existing.Error.Length>0)throw new InvalidOperationException(existing.Error);
++                if(existing.Confirmed){ConfirmS3OwnDocuments(existing,true);return;}
++                if(!S3DocumentNear(owner,existing.Recipient))throw new InvalidOperationException("Получатель больше не находится рядом");
++                OfferS3OwnDocuments(existing);return;
++            }
++            var recipient=S3DocumentRecipients(owner).SingleOrDefault(peer=>peer.State.PublicCharacterId==publicId);
++            if(recipient==null)throw new InvalidOperationException("Получатель должен находиться в этом мире рядом, не далее 3 м");
++            if(s3DocumentDeliveries.Count>=S3DocumentDeliveryLimit)throw new InvalidOperationException("Слишком много ожидающих показов документов. Повторите позже");
++            // Только собственные добровольные поля. Domain viewer→target read здесь не вызывается.
++            var document=new JObject{["publicId"]=owner.State.PublicCharacterId,["callsign"]=owner.State.Identity.Callsign,["biography"]=owner.State.Identity.Biography??""};
++            var delivery=new S3DocumentDelivery{Owner=owner,Recipient=recipient,Operation=operation,Token=Guid.NewGuid(),Intent=intent,
++                OwnerContext=S3ClientProjectionContext(owner),RecipientContext=S3ClientProjectionContext(recipient),RecipientPublicId=publicId,Document=document,Created=Time.realtimeSinceStartupAsDouble};
++            s3DocumentDeliveries.Add(operation,delivery);OfferS3OwnDocuments(delivery);
++        }
++        void OfferS3OwnDocuments(S3DocumentDelivery delivery)
++        {
++            if(!S3DocumentNear(delivery.Owner,delivery.Recipient)||delivery.OwnerContext!=S3ClientProjectionContext(delivery.Owner)||delivery.RecipientContext!=S3ClientProjectionContext(delivery.Recipient))throw new InvalidOperationException("Получатель больше не находится рядом");
++            SendS3(delivery.Recipient,new JObject{["type"]="documents-offer",["operation"]=delivery.Operation.ToString("D"),
++                ["delivery"]=delivery.Token.ToString("N"),["recipient"]=delivery.RecipientPublicId,["clientContext"]=delivery.RecipientContext,["document"]=delivery.Document.DeepClone()});
++        }
++        void ConfirmS3OwnDocuments(S3DocumentDelivery delivery,bool replayed)
++        {
++            if(!CurrentS3Admission(delivery.Owner))return;
++            SendS3(delivery.Owner,new JObject{["operation"]=delivery.Operation.ToString("D"),["message"]="Документы переданы клиенту адресата. Это не подтверждение прочтения.",
++                ["replayed"]=replayed,["detail"]=new JObject{["documents"]=new JObject{["recipient"]=delivery.RecipientPublicId,["receivedByClient"]=true}}});
++        }
++        void ExpireS3DocumentDeliveries()
++        {
++            double now=Time.realtimeSinceStartupAsDouble;
++            foreach(var pair in s3DocumentDeliveries.ToArray())
++            {
++                var delivery=pair.Value;
++                if(!delivery.Confirmed&&delivery.Error.Length==0&&(now-delivery.Created>15||!CurrentS3Admission(delivery.Owner)||!CurrentS3Admission(delivery.Recipient)||delivery.OwnerContext!=S3ClientProjectionContext(delivery.Owner)||delivery.RecipientContext!=S3ClientProjectionContext(delivery.Recipient)))
++                {
++                    delivery.Error="Клиент адресата не подтвердил получение документов. Можно начать новый показ рядом";
++                    if(CurrentS3Admission(delivery.Owner))SendS3(delivery.Owner,new JObject{["operation"]=delivery.Operation.ToString("D"),["error"]=delivery.Error});
++                }
++                if(now-delivery.Created>300||!S3SessionBound(delivery.Owner))s3DocumentDeliveries.Remove(pair.Key);
++            }
++        }
++        void InstallS3DocumentAcknowledgements()
++        {
++            game.Network.CustomMessagingManager.RegisterNamedMessageHandler("s3-documents-ack",(sender,reader)=>{
++                if(!s3Ready||reader.Length-reader.Position>2048||!sessions.TryGetValue(sender,out var recipient)||!CurrentS3Admission(recipient))return;
++                try
++                {
++                    reader.ReadValueSafe(out string json);if(string.IsNullOrEmpty(json)||json.Length>1024)return;
++                    var ack=JObject.Parse(json);
++                    if(ack.Count!=3||(string)ack["server"]!=serverId||!Guid.TryParseExact((string)ack["operation"],"D",out var operation)||
++                        !Guid.TryParseExact((string)ack["delivery"],"N",out var token)||!s3DocumentDeliveries.TryGetValue(operation,out var delivery)||
++                        token!=delivery.Token||!ReferenceEquals(delivery.Recipient,recipient)||delivery.Error.Length>0||
++                        !CurrentS3Admission(delivery.Owner)||delivery.OwnerContext!=S3ClientProjectionContext(delivery.Owner)||delivery.RecipientContext!=S3ClientProjectionContext(recipient)||delivery.Confirmed||Time.realtimeSinceStartupAsDouble-delivery.Created>15)return;
++                    // Подтверждается только приём карточки приложением, не внимание/прочтение человека.
++                    delivery.Confirmed=true;ConfirmS3OwnDocuments(delivery,false);
++                }
++                catch(Exception){ }
++            });
+         }
+ 
+         static Guid S3AnonymousReference(JObject args)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
+@@ -54,6 +54,9 @@
+                 reply["self"]=new JObject{["publicId"]=S3ProjectionText(self.PublicCharacterId,96),["callsign"]=S3ProjectionText(self.Identity.Callsign,48),["money"]=self.Money,["level"]=S3ProgressRules.GeneralLevel(self.Skills.GeneralXp),["reserved"]=reserved,["pendingAuctionCredit"]=realm.Auction.PendingCredits.TryGetValue(actor.Character,out var pendingCredit)?pendingCredit:0};
+                 reply["group"]=S3ProjectGroup(group,actor.Character,now,budget);
+                 reply["map"]=S3ProjectMap(realm,actor.Character,group,now,budget);
++                reply["navigation"]=S3NavigationEnvelope(actor);
++                S3ProjectionPage(reply,"nearbyDocuments",S3DocumentRecipients(actor),peer=>new JObject
++                { ["publicId"]=S3ProjectionText(peer.State.PublicCharacterId,96),["callsign"]=S3ProjectionText(peer.State.Identity.Callsign,48) },budget,32);
+ 
+                 S3ProjectionPage(reply,"groups",realm.Society.Groups.Where(g=>!g.Dissolved).OrderBy(g=>g.Name,StringComparer.OrdinalIgnoreCase),g=>new JObject
+                 {
+@@ -124,7 +127,7 @@
+         JObject S3ProjectionEnvelope(Guid operation)
+         {
+             var reply=new JObject{["server"]=serverId,["operation"]=S3ProjectionId(operation),["message"]="",["error"]="",["replayed"]=false,["self"]=new JObject(),["group"]=JValue.CreateNull(),["map"]=new JObject(),["settings"]=new JObject(),["pages"]=new JObject()};
+-            foreach(var key in new[]{"traders","lots","questDefinitions","runs","rewards","groups","contacts","contactRequests","points","bunkers","equipment","containers","audit","warnings","rooms","roomEquipment"})reply[key]=new JArray();
++            foreach(var key in new[]{"traders","lots","questDefinitions","runs","rewards","groups","contacts","contactRequests","nearbyDocuments","points","bunkers","equipment","containers","audit","warnings","rooms","roomEquipment"})reply[key]=new JArray();
+             return reply;
+         }
+         JObject S3ProjectionError(Guid operation,string message)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs
+@@ -13,11 +13,12 @@
+         void SendS3Navigation()
+         {
+             double real=Time.realtimeSinceStartupAsDouble;if(real<s3NextNavigation)return;s3NextNavigation=real+1;
++            ExpireS3DocumentDeliveries();
+             long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+             foreach(var session in sessions.Values.Where(s=>s.Player!=null&&s.State!=null&&!s.Detached&&!s.Closing&&s.Authority!=null&&s.Authority.IsActive(real))){
+                 var group=S3SocietyRules.Membership(s3Realm.Society,session.Character);
+                 var map=S3ProjectMap(s3Realm,session.Character,group,now,new S3ProjectionBudget(24000));
+-                SendS3(session,new JObject{["map"]=map});
++                SendS3(session,new JObject{["type"]="navigation-update",["map"]=map,["navigation"]=S3NavigationEnvelope(session)});
+             }
+         }
+         async Task CheckpointS3PlayedTime()

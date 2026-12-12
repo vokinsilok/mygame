@@ -1,0 +1,172 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v88_fists_a_r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "handsSettle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 4
+    },
+    {
+      "id": "freeHands",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_template": 0,
+        "melee_motion.owner_rig_ready": true,
+        "melee_motion.owner_visible": true
+      }
+    },
+    {
+      "id": "walk1",
+      "kind": "move",
+      "x": 219.32482,
+      "z": 111.068043,
+      "tolerance": 0.3,
+      "sprint": true,
+      "timeout": 30
+    },
+    {
+      "id": "walk2",
+      "kind": "move",
+      "x": 247.05,
+      "z": 100.0,
+      "tolerance": 0.3,
+      "sprint": true,
+      "timeout": 30
+    },
+    {
+      "id": "face",
+      "kind": "move",
+      "x": 249.05,
+      "z": 100,
+      "tolerance": 0.05,
+      "timeout": 10
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "weapon_template": 0,
+        "melee_motion.owner_visible": true
+      }
+    },
+    {
+      "id": "bothReady",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "b-ready",
+        "seconds": 300
+      }
+    },
+    {
+      "id": "hit",
+      "kind": "item-action",
+      "action": "Melee",
+      "operation": "f67a961a-18e4-5823-8d91-1bce736360d8",
+      "melee_owner_commit": true,
+      "timeout": 20,
+      "expect": {
+        "response.result": 1,
+        "response.fresh_owner_ack": true,
+        "response.impact_commit_owner_result": true
+      }
+    },
+    {
+      "id": "hitView",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "afterHit",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "targetRead",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "b-hit-read",
+        "seconds": 300
+      }
+    },
+    {
+      "id": "backOff",
+      "kind": "move",
+      "x": 242,
+      "z": 100,
+      "tolerance": 0.1,
+      "timeout": 12
+    },
+    {
+      "id": "miss",
+      "kind": "item-action",
+      "action": "Melee",
+      "melee_owner_commit": true,
+      "allow_error": true,
+      "timeout": 15,
+      "expect": {
+        "response.result": 2,
+        "response.fresh_owner_ack": true,
+        "response.impact_commit_owner_result": false
+      }
+    },
+    {
+      "id": "returnToRange",
+      "kind": "move",
+      "x": 249.05,
+      "z": 100,
+      "tolerance": 0.05,
+      "timeout": 12
+    },
+    {
+      "id": "sameHitReplay",
+      "kind": "item-action",
+      "action": "Melee",
+      "operation": "f67a961a-18e4-5823-8d91-1bce736360d8",
+      "melee_owner_commit": true,
+      "timeout": 20,
+      "expect": {
+        "response.result": 1,
+        "response.fresh_owner_ack": true,
+        "response.impact_commit_owner_result": true
+      }
+    },
+    {
+      "id": "afterReplay",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "targetReplayRead",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "b-replay-read",
+        "seconds": 300
+      }
+    },
+    {
+      "id": "finalView",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

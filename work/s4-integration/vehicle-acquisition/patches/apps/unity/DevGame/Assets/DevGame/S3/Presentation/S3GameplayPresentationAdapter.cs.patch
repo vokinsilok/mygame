@@ -1,0 +1,32 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
+@@ -298,6 +298,12 @@
+             game.GetComponent<S2Hud>()?.Close();
+             territoryBridge?.Show();
+         }
++        public void ShowVehicleMarket()
++        {
++            if(!IsActive||Capturing||!game.S4WorldProfile||game.LocalPlayer.ArrivalSelectionAllowed.Value||game.LocalPlayer.S3ControlBlocked.Value||game.S3Blocking)return;
++            CloseViews();game.GetComponent<S2Hud>()?.Close();vehicleBridge?.ShowMarket();
++            game.SuppressActionsUntilReleased();ApplyInputBlock();
++        }
+         public void ShowZoneEquipment()
+         {
+             if (!IsActive || Capturing || !game.S4WorldProfile || game.LocalPlayer.ArrivalSelectionAllowed.Value || game.LocalPlayer.S3ControlBlocked.Value || game.S3Blocking) return;
+@@ -790,13 +796,14 @@
+             NavigationButton(rect, "Торговля", 1, ShowTradeCatalog);
+             NavigationButton(rect, "Территории", 2, ShowTerritories);
+             if (game.S4WorldProfile) NavigationButton(rect, "Зона", 3, ShowZoneEquipment);
+-            NavigationButton(rect, "Другие действия · F8", game.S4WorldProfile ? 4 : 3, OpenLegacy);
++            if(game.S4WorldProfile)NavigationButton(rect,"Транспорт",4,ShowVehicleMarket);
++            NavigationButton(rect,game.S4WorldProfile?"Действия · F8":"Другие действия · F8",game.S4WorldProfile?5:3,OpenLegacy);
+         }
+         void NavigationButton(RectTransform parent, string label, int column, Action clicked)
+         {
+             var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
+             var rect = (RectTransform)go.transform; rect.SetParent(parent, false);
+-            float columns = game.S4WorldProfile ? 5f : 4f;
++            float columns = game.S4WorldProfile ? 6f : 4f;
+             rect.anchorMin = new Vector2(column / columns, 0); rect.anchorMax = new Vector2((column + 1) / columns, 1);
+             rect.offsetMin = new Vector2(3, 3); rect.offsetMax = new Vector2(-3, -3);
+             go.GetComponent<Image>().color = PresentationTheme.Raised;

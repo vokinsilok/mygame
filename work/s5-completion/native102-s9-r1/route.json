@@ -1,0 +1,569 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v102_s9_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "timeout": 25,
+      "choice": 0
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    },
+    {
+      "id": "toTrader",
+      "kind": "move",
+      "timeout": 25,
+      "x": -1,
+      "z": 8,
+      "tolerance": 0.3
+    },
+    {
+      "id": "quoteS9",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-quote",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "S9",
+        "quantity": 1
+      },
+      "retry_busy": true
+    },
+    {
+      "id": "buyS9",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-buy",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "S9",
+        "quantity": 1,
+        "token": {
+          "$ref": "quoteS9.response.detail.trade.Token"
+        }
+      },
+      "operation": "e41d7850-39e7-5603-9c2e-4413e14cf56a",
+      "retry_busy": true
+    },
+    {
+      "id": "quoteMagazines",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-quote",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "S9Magazine",
+        "quantity": 2
+      },
+      "retry_busy": true
+    },
+    {
+      "id": "buyMagazines",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-buy",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "S9Magazine",
+        "quantity": 2,
+        "token": {
+          "$ref": "quoteMagazines.response.detail.trade.Token"
+        }
+      },
+      "operation": "a1befd9e-1860-58ce-9a2c-14be3b010eb8",
+      "retry_busy": true
+    },
+    {
+      "id": "quoteAmmo",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-quote",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "Ammo9x19",
+        "quantity": 6
+      },
+      "retry_busy": true
+    },
+    {
+      "id": "buyAmmo",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-buy",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "Ammo9x19",
+        "quantity": 6,
+        "token": {
+          "$ref": "quoteAmmo.response.detail.trade.Token"
+        }
+      },
+      "operation": "b8985c22-cb2a-5541-a25a-405e53480a78",
+      "retry_busy": true
+    },
+    {
+      "id": "inventoryS9",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "inventory"
+    },
+    {
+      "id": "selectS9",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "item:4b154e84-bc2c-5627-1a2a-1d174250e880",
+      "label": "ПП S9",
+      "expect_ack": false
+    },
+    {
+      "id": "takeS9",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "action:TakeInHands",
+      "label": "Взять в руки",
+      "expect_ack": true
+    },
+    {
+      "id": "closeS9Inventory",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "toRange0",
+      "kind": "move",
+      "timeout": 25,
+      "x": 9,
+      "z": -8,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange1",
+      "kind": "move",
+      "timeout": 25,
+      "x": 9,
+      "z": -16,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange2",
+      "kind": "move",
+      "timeout": 25,
+      "x": 35,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange3",
+      "kind": "move",
+      "timeout": 25,
+      "x": 60,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange4",
+      "kind": "move",
+      "timeout": 25,
+      "x": 85,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange5",
+      "kind": "move",
+      "timeout": 25,
+      "x": 100,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "s9Ready",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "weapon_template": 36,
+        "s9_projection.owner_ready": true,
+        "shots": 0
+      }
+    },
+    {
+      "id": "loadFirst0",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "LoadSpareRound",
+      "operation": "1c8e64af-109a-5b58-82a9-c89f6d859a32",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "loadFirst1",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "LoadSpareRound",
+      "operation": "7172bf45-a280-5d3c-875b-5c83eac9e409",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "loadFirst2",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "LoadSpareRound",
+      "operation": "d309fa61-4fea-50c7-96c6-6d82106ea010",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "reloadFirst",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "ReloadMagazine",
+      "operation": "90f7296a-a23a-557e-b057-44389b6b93ff",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "observe_pending": true
+    },
+    {
+      "id": "waitFirstReloadMid",
+      "kind": "wait",
+      "timeout": 25,
+      "seconds": 1.3
+    },
+    {
+      "id": "firstReloadView",
+      "kind": "capture",
+      "timeout": 25
+    },
+    {
+      "id": "waitFirstReloadEnd",
+      "kind": "wait",
+      "timeout": 25,
+      "seconds": 2
+    },
+    {
+      "id": "firstReloadAck",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "last_weapon_operation": "90f7296a-a23a-557e-b057-44389b6b93ff",
+        "last_weapon_result": 1
+      }
+    },
+    {
+      "id": "openFirst",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "OpenBolt",
+      "operation": "818ff1c4-28cb-5e18-b90e-16784753ba27",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "closeFirst",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "CloseBolt",
+      "operation": "b1f299e6-0d46-50fe-9232-8a68813513aa",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "autoGate",
+      "kind": "snapshot",
+      "timeout": 25,
+      "wait_signal": {
+        "name": "fire-ready",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "automaticInput",
+      "kind": "manual",
+      "timeout": 30,
+      "seconds": 15
+    },
+    {
+      "id": "automaticDone",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "weapon_template": 36,
+        "shots": 3,
+        "weapon_bolt": 2,
+        "weapon_chamber": 1,
+        "qa_weapon_input.focused_manual_fire_down_edges": {
+          "$gte": 1
+        },
+        "qa_weapon_input.longest_focused_manual_fire_hold_seconds": {
+          "$gte": 1
+        },
+        "firearm_motion.shot_sequence": 3,
+        "owner_aim_projection.camera_forward.y": {
+          "$gte": 0.4
+        }
+      }
+    },
+    {
+      "id": "automaticView",
+      "kind": "capture",
+      "timeout": 25
+    },
+    {
+      "id": "loadSecond0",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "LoadSpareRound",
+      "operation": "6ee27f4c-39df-56c2-b7b6-803b6c804ea8",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "loadSecond1",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "LoadSpareRound",
+      "operation": "5a40c153-d75f-5079-a79b-ba1efee7e0b3",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "loadSecond2",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "LoadSpareRound",
+      "operation": "39e0d42e-8dbb-5a3f-b98a-7d6451f5be15",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "aimGate",
+      "kind": "snapshot",
+      "timeout": 25,
+      "wait_signal": {
+        "name": "aim-ready",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "aimInput",
+      "kind": "manual",
+      "timeout": 15,
+      "seconds": 5
+    },
+    {
+      "id": "ownerAdsView",
+      "kind": "capture",
+      "timeout": 25,
+      "expect": {
+        "s9_projection.aiming": true
+      }
+    },
+    {
+      "id": "observerGate",
+      "kind": "snapshot",
+      "timeout": 25,
+      "wait_signal": {
+        "name": "observer-ready",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "reloadSecond",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "ReloadMagazine",
+      "operation": "552d77f9-4d86-51af-af54-b68fae871490",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "observe_pending": true
+    },
+    {
+      "id": "waitSecondReloadMid",
+      "kind": "wait",
+      "timeout": 25,
+      "seconds": 1.3
+    },
+    {
+      "id": "secondReloadView",
+      "kind": "capture",
+      "timeout": 25
+    },
+    {
+      "id": "waitSecondReloadEnd",
+      "kind": "wait",
+      "timeout": 25,
+      "seconds": 2
+    },
+    {
+      "id": "secondReloadAck",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "last_weapon_operation": "552d77f9-4d86-51af-af54-b68fae871490",
+        "last_weapon_result": 1
+      }
+    },
+    {
+      "id": "closeSecond",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "CloseBolt",
+      "operation": "d95eca0b-9766-59bf-879d-c1d0dff77970",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "shot4",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "9e8a2a90-6bf6-5c76-b24c-ce9fafc9c51a",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 1,
+      "aim_forward_from": "automaticDone",
+      "aim_vertical": 0.8,
+      "expect": {
+        "shots": 4
+      }
+    },
+    {
+      "id": "gap4",
+      "kind": "wait",
+      "timeout": 25,
+      "seconds": 0.3
+    },
+    {
+      "id": "shot5",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "b553b80a-d2d1-599e-90ba-94df1a8cb47e",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 1,
+      "aim_forward_from": "automaticDone",
+      "aim_vertical": 0.8,
+      "expect": {
+        "shots": 5
+      }
+    },
+    {
+      "id": "gap5",
+      "kind": "wait",
+      "timeout": 25,
+      "seconds": 0.3
+    },
+    {
+      "id": "shot6",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "4c007e8b-bbcb-549b-9ec7-e20baeccdfd9",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 1,
+      "aim_forward_from": "automaticDone",
+      "aim_vertical": 0.8,
+      "expect": {
+        "shots": 6
+      }
+    },
+    {
+      "id": "gap6",
+      "kind": "wait",
+      "timeout": 25,
+      "seconds": 0.3
+    },
+    {
+      "id": "replayShot4",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "9e8a2a90-6bf6-5c76-b24c-ce9fafc9c51a",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "aim": {
+        "$ref": "shot4.response.sent_aim"
+      },
+      "expect": {
+        "shots": 6,
+        "firearm_motion.shot_sequence": 6,
+        "weapon_bolt": 2,
+        "weapon_chamber": 1
+      }
+    },
+    {
+      "id": "emptyS9View",
+      "kind": "capture",
+      "timeout": 25
+    },
+    {
+      "id": "observerDoneGate",
+      "kind": "snapshot",
+      "timeout": 25,
+      "wait_signal": {
+        "name": "observer-done",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "inventoryK1",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "inventory"
+    },
+    {
+      "id": "selectK1",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "item:2a9791e1-c37e-4b9f-904f-05e376b0b509",
+      "label": "Карабин К-1",
+      "expect_ack": false
+    },
+    {
+      "id": "restoreK1",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "action:TakeInHands",
+      "label": "Взять в руки",
+      "expect_ack": true
+    },
+    {
+      "id": "closeFinalInventory",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "shots": 6,
+        "weapon_template": 1
+      }
+    },
+    {
+      "id": "finalView",
+      "kind": "capture",
+      "timeout": 25
+    }
+  ]
+}

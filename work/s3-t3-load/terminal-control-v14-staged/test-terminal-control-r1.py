@@ -1,0 +1,148 @@
+"""Actual extracted command/storage finally: cancel-after-dispatch, terminal/fatal/missing terminal."""
+from pathlib import Path
+import ast,asyncio,collections,hashlib,json,math,tempfile,time,types,uuid
+
+R=Path('/Users/vokinsilok/DevGame');D=Path(__file__).resolve().parent
+OLD=R/'work/s3-t3-load/native-first-response30-staged/load-clients-first-response30-v13.py'
+NEW=D/'load-clients-terminal-drain-v14.py'
+def need(ok,code):
+    if not ok:raise ValueError(code)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+need(sha(OLD)=='13c7d65c95fdc2111ae0f7edbcf164121ce1c1c2e7aeb1f17abcf3f4e5334876','OLD_SOURCE')
+need(sha(NEW)=='a71f81d5c7ab942907aa86e814d04e4ce70e757049ad2a35a582364b12a0f3d7','NEW_SOURCE')
+PROOFS=[]
+def source_class(path,native):
+    raw=path.read_text();tree=ast.parse(raw);actor=next(x for x in tree.body if isinstance(x,ast.ClassDef) and x.name=='Actor')
+    wanted={'command','_await_control_terminal','_bounded_control_terminal','check_inventory','storage_roundtrip'}
+    members=[x for x in actor.body if isinstance(x,(ast.FunctionDef,ast.AsyncFunctionDef)) and x.name in wanted]
+    need({'command','check_inventory','storage_roundtrip'}<={x.name for x in members},'EXTRACT_COMPLETE_METHODS')
+    cls=ast.ClassDef(name='ExtractedActor',bases=[],keywords=[],body=members,decorator_list=[])
+    ns={'asyncio':asyncio,'time':time,'uuid':uuid,'native':native,'PURPOSE':'devgame-s3-qa-v1',
+        'number':lambda value,*a:float(value),'safe_error':lambda error:type(error).__name__,
+        'STORAGE_PERIMETER_POSES':{0:(-7.5,-3.0)},'STORAGE_EAST_APPROACH':((7.75,3.25),)}
+    exec(compile(ast.fix_missing_locations(ast.Module(body=[cls],type_ignores=[])),str(path)+'::actual-extracted','exec'),ns)
+    PROOFS.append({'source':str(path),'sha256':sha(path),'members':[x.name for x in members],
+                   'complete_ast_method_bodies_unmodified':True})
+    return ns['ExtractedActor']
+
+class Native:
+    PROFILE='s3.0.0-dev'
+    def __init__(self,directory,automatic_reverse=True):
+        self.directory=directory;self.active=None;self.writes=[];self.events={};self.dispatched=asyncio.Event()
+        self.overlaps=[];self.terminal=[];self.automatic_reverse=automatic_reverse;self.stops=0
+    def write_private(self,path,value):
+        seq=value['sequence'];self.writes.append(seq);self.events[seq]=asyncio.Event()
+        if self.active is not None:self.overlaps.append((self.active,seq))
+        self.active=seq;path.write_text(json.dumps(value));self.dispatched.set()
+        if seq>0 and self.automatic_reverse:asyncio.get_running_loop().call_soon(self.complete,seq)
+    def read_private(self,path):return json.loads(path.read_text())
+    def complete(self,seq,fatal=False):
+        control=json.loads((self.directory/'control.json').read_text())
+        row=dict(control,complete=True,version=self.PROFILE,protocol=204,ready=True,owner_public_id='DG-test',
+                 status='CONTROL_OVERLAPPED' if fatal else 'movement_arrived',failure='CONTROL_OVERLAPPED' if fatal else None,
+                 inventory=[],inventory_count=0)
+        row['sequence']=seq;(self.directory/f'step-{seq:04}.json').write_text(json.dumps(row))
+        self.terminal.append(seq)
+        if self.active==seq:self.active=None
+        self.events[seq].set()
+    async def tick(self):
+        if self.active is not None:await self.events[self.active].wait()
+        else:await asyncio.sleep(0)
+    async def stop(self):self.stops+=1;self.active=None
+
+class Queue:
+    def __init__(self):self.releases=[];self.owner=0;self.failed_closed=False
+    def release(self,ordinal,returned):
+        need(self.owner==ordinal,'ONE_OWNER');self.releases.append(returned);self.owner=None
+        self.failed_closed=not returned
+
+def actor_instance(cls,native,timeout_seconds=25):
+    a=cls.__new__(cls);a.args=types.SimpleNamespace(status_interval=1);a.values={'run_id':'test-run','server':'test-world'}
+    a.row={'x':-7.5,'z':-3.0};a.ordinal=0;a.owner='DG-test';a.sequence=-1;a.directory=native.directory;a.client=native
+    a.namespace=uuid.UUID('00000000-0000-0000-0000-000000000001');a.steps=collections.deque(maxlen=8)
+    a.counts=collections.Counter();a.completed_commands=0;a.latest={'current_position':{'x':-7.5,'z':-3.0}}
+    a.latest_full=None;a.last_step=None;a._native_terminal_task=None;a._native_control_unusable=False
+    a.storage_wait_started=time.monotonic();a.storage_wait_seconds=a.storage_max_wait_seconds=0
+    a.storage_actual_returned=False;a.storage_phase='queued';a.storage_failure=None;a.storage_deposits=a.storage_withdrawals=0
+    a.initial_material='unused';a.initial_material_quantity=1;a.service_queue=Queue()
+    a.started=True;a.failure=None;a.final_snapshot=None
+    a.observe=lambda:None;a.ingest=lambda value:None
+    async def anchor_move(turn):a.latest={'current_position':{'x':-7.5,'z':-3.0}}
+    a.move=anchor_move
+    if timeout_seconds!=25:
+        original=a.command
+        async def shortened(*args,**kwargs):return await original(*args,timeout=timeout_seconds,**kwargs)
+        a.command=shortened
+    return a
+
+async def spin_until(predicate,seconds=1):
+    end=time.monotonic()+seconds
+    while not predicate():
+        need(time.monotonic()<end,'TEST_CONTROL_BARRIER_DEADLINE');await asyncio.sleep(.001)
+
+async def cancellation(path,expect_overlap):
+    with tempfile.TemporaryDirectory(prefix='cancel-',dir=D) as tmp:
+        native=Native(Path(tmp));cls=source_class(path,native);actor=actor_instance(cls,native)
+        worker=asyncio.create_task(actor.storage_roundtrip(0));await native.dispatched.wait();worker.cancel()
+        await asyncio.sleep(.03)
+        if expect_overlap:
+            need(native.overlaps==[(0,1)] and native.writes==[0,1],'OLD_NEGATIVE_MUST_REPRODUCE_OVERLAP')
+        else:
+            need(native.writes==[0] and not native.overlaps and not actor.service_queue.releases,'NO_NEXT_CONTROL_OR_RELEASE_BEFORE_TERMINAL')
+            native.complete(0);await spin_until(lambda:len(native.writes)==2)
+            need(native.writes==[0,1] and not native.overlaps,'EXACT_ONE_REVERSE_AFTER_TERMINAL')
+        await asyncio.gather(worker,return_exceptions=True)
+        need(actor.service_queue.releases==[True],'RELEASE_ONCE_ONLY_AFTER_ACTUAL_REVERSE')
+        need(not getattr(actor,'storage_first_completed_at',None),'CANCELED_TRANSIT_NO_COVERAGE_CREDIT')
+        return {'writes':native.writes,'overlaps':native.overlaps,'releases':actor.service_queue.releases}
+
+async def fatal_terminal():
+    with tempfile.TemporaryDirectory(prefix='fatal-',dir=D) as tmp:
+        native=Native(Path(tmp));cls=source_class(NEW,native);actor=actor_instance(cls,native)
+        worker=asyncio.create_task(actor.storage_roundtrip(0));await native.dispatched.wait();worker.cancel()
+        native.complete(0,True);result=(await asyncio.gather(worker,return_exceptions=True))[0]
+        need(isinstance(result,BaseException) and native.writes==[0] and actor._native_control_unusable,'FATAL_MUST_BLOCK_REVERSE')
+        need(actor.service_queue.failed_closed and actor.service_queue.releases==[False],'FATAL_FAIL_CLOSED_NO_NEXT_GRANT')
+        return {'writes':native.writes,'failed_closed':True}
+
+async def missing_terminal():
+    with tempfile.TemporaryDirectory(prefix='missing-',dir=D) as tmp:
+        native=Native(Path(tmp));cls=source_class(NEW,native);actor=actor_instance(cls,native,.01)
+        worker=asyncio.create_task(actor.storage_roundtrip(0));await native.dispatched.wait();worker.cancel()
+        result=(await asyncio.wait_for(asyncio.gather(worker,return_exceptions=True),3))[0]
+        need(isinstance(result,BaseException) and native.writes==[0] and actor._native_control_unusable,'NO_TERMINAL_BLOCKS_NEXT_WRITE')
+        need(actor.service_queue.failed_closed and actor.service_queue.releases==[False],'NO_TERMINAL_FAIL_CLOSED')
+        # SDK stop вызывается actual main finally. Исполняем его AST, не копию алгоритма.
+        raw=NEW.read_text();tree=ast.parse(raw);candidates=[n for n in ast.walk(tree) if isinstance(n,ast.Try)
+            and any(isinstance(x,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='cleanup_started' for t in x.targets) for x in n.finalbody)]
+        need(len(candidates)==1,'EXTRACT_ACTUAL_MAIN_FINALLY')
+        final=candidates[0].finalbody
+        clock=types.SimpleNamespace(monotonic=lambda:time.monotonic())
+        class Closed:
+            def close(self):pass
+        native.lease=None;native.metrics={'lease_cleanup_confirmed':True}
+        ns={'asyncio':asyncio,'time':clock,'actors':[actor],'workers':[worker],'start_tasks':[],
+            'live':[],'stop':asyncio.Event(),'measured_at':1,'measured_end':None,'failure':'STORAGE_ROLE_CYCLE_NOT_OBSERVED',
+            'stream':Closed(),'lock':Closed(),'summary':lambda final:{'complete':False},'safe_error':lambda e:type(e).__name__}
+        actor.failure='NATIVE_COMMAND_DEADLINE'
+        fn=ast.AsyncFunctionDef(name='actual_cleanup',args=ast.arguments(posonlyargs=[],args=[],kwonlyargs=[],kw_defaults=[],defaults=[]),
+            body=final+[ast.Return(value=ast.Name(id='failure',ctx=ast.Load()))],decorator_list=[])
+        # Assignment-local failure/measured_end get exact input values at function entry.
+        prefix=ast.parse("failure='STORAGE_ROLE_CYCLE_NOT_OBSERVED'\nmeasured_at=1\nmeasured_end=None").body
+        fn.body=prefix+fn.body
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[fn],type_ignores=[])),str(NEW)+'::actual-finally','exec'),ns)
+        failure=await asyncio.wait_for(ns['actual_cleanup'](),2)
+        need(failure=='STORAGE_ROLE_CYCLE_NOT_OBSERVED' and native.stops==1,'ORIGINAL_FAILURE_FROZEN_OWN_NATIVE_STOP_ONCE')
+        return {'writes':native.writes,'failed_closed':True,'stop_count':native.stops,'failure':failure}
+
+async def main():
+    results={'old_cancel_before_terminal_negative':await cancellation(OLD,True),
+             'new_cancel_before_terminal':await cancellation(NEW,False),
+             'new_fatal_terminal':await fatal_terminal(),
+             'new_missing_terminal_and_actual_finally_stop':await missing_terminal()}
+    report={'status':'ACTUAL_EXTRACTED_CANCEL_TERMINAL_BARRIER_SCOPED_PASS_NOT_RUNTIME_OR_COVERAGE_PASS',
+            'sources':PROOFS,'cases':results,'all_actual_method_bodies_unmodified':True,
+            'test_native_is_controlled_barrier_not_game_or_SQL':True,'no_deadline_or_coverage_relaxation':True}
+    with (D/'terminal-control-tests-result-r1.json').open('x') as f:json.dump(report,f,indent=2);f.write('\n')
+    print(json.dumps({'status':report['status'],'cases':len(results)}))
+asyncio.run(main())

@@ -1,0 +1,11 @@
+# Адресный Metal профиль Mac25 — план, ещё не actual
+
+Обычный signed QA4/ordinary49 install/admission не меняется. Root может добавить только в окружение своего QA launcher процесса `MTL_HUD_ENABLED=1` и `MTL_HUD_LOG_ENABLED=1`; S1GameBridge наследует эти два process-local значения в verified child. Нет launchctl/defaults/systemsettings/global env, новой сборки, PTT/Vox, fault/probe, DB/serverkeys либо ослабления подписи. App/driver файлы и launcher76/Mac311 сохраняются.
+
+Основание — официальная документация Apple: [включение HUD и logging](https://developer.apple.com/documentation/xcode/monitoring-your-metal-apps-graphics-performance), [значение метрик](https://developer.apple.com/documentation/xcode/understanding-metal-performance-hud-metrics). HUD предоставляет показатели собственного Metal приложения; GPU время связано с фактическими command buffers, показатели общей нагрузки GPU из ioreg не заменяют его. Предусмотрен отдельный [отчёт](https://developer.apple.com/documentation/xcode/generating-performance-reports-with-metal-performance-hud), но его создание здесь не заявляется.
+
+Actual capability root 01.11.2026: xcrun --find xctrace exit72 unavailable; ioreg AGXAccelerator PerformanceStatistics доступен безroot (Device/Renderer/TilerUtilization, memory), но при отсутствии ownnative global60/58/17%. Поэтому globalGPU не атрибутируется игре и не является perappPASS. TLS не отключался: systemcurl доверяет официальной странице; Python3.14 CA fetch failed и не использован.
+
+После реального normal arrival/spawn verified child: root через CUA видит собственное игровое окно/HUD/версию и фиксирует кадр. Снять bounded20s real rendered profile, own child PID/executable path/start identity и process-filtered unifiedlog `subsystem == "com.apple.metal.hud"`; не читать логи других приложений. Если own log недоступен/пуст, нужен readable ownHUD screenshot; отсутствие обоих — непроверено. До/после наблюдения actual native остаётся online, без изменения настроек/форсированного GC/сетевых задержек/порогов.
+
+Микрофон выключен. После измерения нормальный childstop/leasecleanup/logout/закрытие QA launcher; process-local HUD исчезает вместе с ним. Это короткий фактический Metal профиль Mac, не GPU нагрузка50headless/8h и не Windows runtime. Root не устанавливает Xcode/дополнительные профилировщики и не меняет безопасность ради данных.

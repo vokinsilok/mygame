@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "status": "quality-hold",
+  "assetId": "pmk4",
+  "source": {
+    "path": "assets-source/meshy/pmk4/v1/raw/pmk4-original.glb",
+    "sha256": "6a64d1aff37b6e50fb1ecb0ee26732c368faed457002ea4ea27710c8073c8fee"
+  },
+  "itemMapping": [],
+  "fbx": "work/meshy-import/s3b/prepared/pmk4/PMK4_StaticLODs.fbx",
+  "fbxSHA256": "801ca100f3372e05f574f65ed08b256e1d9772101ca93bcf9ee8799ad52be17a",
+  "authoringBlend": "work/meshy-import/s3b/prepared/pmk4/PMK4_StaticLODs.blend",
+  "blendSHA256": "380ef40a88736c0816ee33a8a08d0db8b3d347b07c7b04ee4758ebf7201c4f32",
+  "fbxExportAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Полная маска с боковым фильтром; прозрачность визора и fit отдельно.",
+    "targetDimensionAxis": "longest",
+    "targetDimensionMeters": 0.32,
+    "uniformScaleToTarget": 0.16823219092608738,
+    "physicalDimensionsVerified": false
+  },
+  "uniformScaleApplied": 0.16823219092608738,
+  "pivot": "Центр основания bounds до LOD; фактический min каждого LOD указан отдельно.",
+  "maxLodBelowAuthoredBottomMeters": 0.00032138824462890625,
+  "lods": [
+    {
+      "name": "PMK4_LOD0",
+      "budget": 18000,
+      "topology": {
+        "vertices": 8200,
+        "edges": 26997,
+        "faces": 18000,
+        "boundaryEdges": 154,
+        "nonManifoldEdgesIncludingBoundary": 292,
+        "sharpEdges": 8633,
+        "connectedComponents": 1,
+        "triangles": 18000,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.12505756318569183,
+          -0.1597488522529602,
+          -0.00032138824462890625
+        ],
+        "max": [
+          0.12552903592586517,
+          0.16044870018959045,
+          0.26783987879753113
+        ],
+        "size": [
+          0.250586599111557,
+          0.32019755244255066,
+          0.26816126704216003
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.250586599111557,
+        0.26816126704216003,
+        0.32019755244255066
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "PMK4_LOD1",
+      "budget": 6000,
+      "topology": {
+        "vertices": 2256,
+        "edges": 9165,
+        "faces": 6112,
+        "boundaryEdges": 154,
+        "nonManifoldEdgesIncludingBoundary": 292,
+        "sharpEdges": 4514,
+        "connectedComponents": 1,
+        "triangles": 6112,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.12567833065986633,
+          -0.1599804311990738,
+          0.004261404275894165
+        ],
+        "max": [
+          0.11378802359104156,
+          0.15907689929008484,
+          0.2663611173629761
+        ],
+        "size": [
+          0.2394663542509079,
+          0.31905733048915863,
+          0.2620997130870819
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.2394663542509079,
+        0.2620997130870819,
+        0.31905733048915863
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "PMK4_LOD2",
+      "budget": 1800,
+      "topology": {
+        "vertices": 2209,
+        "edges": 9024,
+        "faces": 6018,
+        "boundaryEdges": 154,
+        "nonManifoldEdgesIncludingBoundary": 292,
+        "sharpEdges": 4484,
+        "connectedComponents": 1,
+        "triangles": 6018,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.12567833065986633,
+          -0.1599804311990738,
+          0.004261404275894165
+        ],
+        "max": [
+          0.11378802359104156,
+          0.15907689929008484,
+          0.2663611173629761
+        ],
+        "size": [
+          0.2394663542509079,
+          0.31905733048915863,
+          0.2620997130870819
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.2394663542509079,
+        0.2620997130870819,
+        0.31905733048915863
+      ],
+      "unityAxisMappingVerified": false
+    }
+  ],
+  "materialRemap": [
+    {
+      "fbxMaterialName": "PMK4_M0",
+      "gltfMaterialIndex": 0,
+      "pbrSource": {
+        "name": "material-0",
+        "stagedName": "m000_material-0",
+        "gltfMaterialIndex": 0,
+        "maps": {
+          "BaseColor": "textures/m000_material-0_BaseColor.png",
+          "Normal": "textures/m000_material-0_Normal.png",
+          "MetallicSmoothness": "textures/m000_material-0_MetallicSmoothness.png",
+          "AO": "textures/m000_material-0_AO.png"
+        },
+        "alphaMode": "Opaque",
+        "cutoff": 0.5,
+        "normalStrength": 1.0,
+        "normalConvention": "glTF/OpenGL+Y",
+        "occlusionStrength": 1.0,
+        "doubleSided": true,
+        "textureSlots": {
+          "BaseColor": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "MetallicRoughness": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "Normal": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          }
+        },
+        "factorsBaked": {
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 1.0,
+          "roughness": 1.0
+        },
+        "unityTextureImport": {
+          "BaseColor": {
+            "sRGBTexture": true,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "Normal": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "NormalMap",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "MetallicSmoothness": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "smoothness-data"
+          },
+          "AO": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          }
+        }
+      },
+      "maps": {
+        "BaseColor": "work/meshy-import/s3b/staged/pmk4-v1/textures/m000_material-0_BaseColor.png",
+        "Normal": "work/meshy-import/s3b/staged/pmk4-v1/textures/m000_material-0_Normal.png",
+        "MetallicSmoothness": "work/meshy-import/s3b/staged/pmk4-v1/textures/m000_material-0_MetallicSmoothness.png",
+        "AO": "work/meshy-import/s3b/staged/pmk4-v1/textures/m000_material-0_AO.png"
+      }
+    }
+  ],
+  "modelImporterSettingsSuggested": {
+    "globalScale": 1,
+    "useFileScale": true,
+    "importAnimation": false,
+    "addCollider": false
+  },
+  "rawAndPbrHashesUnchanged": true,
+  "wearableRigFitVerified": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "limitations": [
+    "Только static icon/held/world; rig/носимость не произведены.",
+    "UV сохранены оператором BMesh; для large source лишь ограниченная summary, не full multiset proof.",
+    "Mixed source пока использует общий angle60, не семантическое разделение материалов/панелей.",
+    "LOD0 из welded source, LOD1/2 последовательно из предыдущего LOD для ограничения RAM.",
+    "Размеры рабочие; точной метрической калибровки/fit в исходном reference не было.",
+    "Double-sided/alpha/normal/occlusion policy в PBR source требует точной настройки Unity материала.",
+    "Визор source opaque: прозрачность не произведена этой подготовкой.",
+    "QUALITY HOLD: source/LOD visor opaque with polygonal reflections and local edge holes; actual LOD18000/6112/6018 exceeds far budget. До исправления не включать в стабильный promotion."
+  ],
+  "visualReview": {
+    "disposition": "quality-hold",
+    "findings": "Непрозрачный полигональный визор; локальные щели у верхнего края/фильтра и грубость ремней. LOD1/2 остановились на 6112/6018, дальний LOD почти не уменьшается. Не считать готовой прозрачной/носимой маской.",
+    "source": "Blender LOD0 contacts plus addressed full-size previews",
+    "ownerAccepted": false
+  },
+  "lodBudgetMet": [
+    true,
+    false,
+    false
+  ]
+}

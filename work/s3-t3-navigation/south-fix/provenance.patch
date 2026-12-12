@@ -1,0 +1,76 @@
+--- a/tools/s3/provenance-route.py
++++ b/tools/s3/provenance-route.py
+@@ -7,6 +7,7 @@
+ import hashlib
+ import importlib.util
+ import json
++import math
+ import os
+ from pathlib import Path
+ import re
+@@ -26,6 +27,11 @@
+ S2_ACTION_WIRE = {'Gather': 6, 'CraftBandage': 7}
+ SOURCES = {0: {'x': -8, 'y': .03, 'z': -12, 'template': 17, 'quantity': 2},
+            1: {'x': 8, 'y': .03, 'z': -15, 'template': 19, 'quantity': 2}}
++# Координаты/индексы серверных источников сохраняются; стойка Cloth отделена от fence.
++GATHER_STANDS = {0: (-8, -10), 1: (8, -13.5)}
++SOUTH_FRONT_CLOTH = ((.5, 3.25), (-8, -10))
++SOUTH_FRONT_METAL = ((.5, 3.25), (8, -10), (8, -13.5))
++SOUTH_CLOTH_METAL = ((-8, -10), (8, -10), (8, -13.5))
+ 
+ 
+ def core(view):
+@@ -49,6 +55,7 @@
+         self.craft_replay_gap = False
+         self.sale_total = 0
+         self.interrupted_craft = None
++        self._south_source = None
+ 
+     def operation(self, ordinal, label):
+         return str(uuid.uuid5(uuid.UUID(self.values['run_id']),
+@@ -155,6 +162,10 @@
+         await self.actor.move(0, 2.4, label + '-outer-door')
+ 
+     async def services(self, label):
++        if self._south_source is not None:
++            points = SOUTH_FRONT_CLOTH if self._south_source == 0 else SOUTH_FRONT_METAL
++            await self.actor.walk(points[::-1], label + '-south-return-to-garage-front')
++            self._south_source = None
+         await self.actor.move(0, 2.4, label + '-outer-door')
+         await self.actor.move(0, 5.2, label + '-inner-door')
+         await self.actor.move(-1.5, 6, label + '-trader')
+@@ -162,7 +173,22 @@
+ 
+     async def gather(self, source, label, run):
+         point = SOURCES[source]
+-        await self.actor.move(point['x'], point['z'], label + '-source')
++        if self._south_source is None:
++            points = SOUTH_FRONT_CLOTH if source == 0 else SOUTH_FRONT_METAL
++        elif self._south_source == source:
++            points = (GATHER_STANDS[source],)
++        else:
++            points = SOUTH_CLOTH_METAL if source == 1 else SOUTH_CLOTH_METAL[::-1]
++        await self.actor.walk(points, label + '-source-approach')
++        self._south_source = source
++        arrival = await self.actor.command({'kind': 'snapshot'}, label + '-source-stance-readback')
++        position = arrival.get('current_position', {})
++        require(arrival.get('status') == 'snapshot_ready' and all(type(position.get(axis)) in (int, float)
++                and math.isfinite(position[axis]) for axis in ('x', 'y', 'z')), 'GATHER_STAND_READBACK_SCHEMA')
++        stand = GATHER_STANDS[source]
++        self.check(math.hypot(position['x'] - stand[0], position['z'] - stand[1]) <= .8, 'GATHER_LEGAL_STAND_PRECISION')
++        self.check(math.dist((position['x'], position['y'], position['z']), (point['x'], point['y'], point['z'])) <= 2.5,
++                   'GATHER_ACTUAL_NODE_IN_PRODUCTION_RANGE')
+         await self.actor.refresh(label + '-before')
+         before = core(self.actor.view)
+         op = self.operation(self.actor.ordinal, label)
+@@ -187,7 +213,9 @@
+         self.replays.append({'kind': 'Gather', 'operation': op, 'status': 'timer_cycle_and_unchanged_core',
+                              'fresh_owner_nv_transition': replay['response']['transport_transition_observed']})
+         native.write_private(self.evidence / ('private-' + label + '.json'),
+-                             {'before': before, 'after': after, 'first': sample['response'], 'replay': replay['response']})
++                             {'before': before, 'after': after, 'first': sample['response'], 'replay': replay['response'],
++                              'navigation': {'source_index': source, 'server_node': {axis: point[axis] for axis in ('x', 'y', 'z')},
++                                             'legal_stand': {'x': stand[0], 'z': stand[1]}, 'actual_position': position}})
+         return uid
+ 
+     async def accept(self, quest, title, label):

@@ -1,0 +1,80 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s4_v80_after_world_restart_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "settle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "adoptedContent",
+      "kind": "request",
+      "action": "world-content-view",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.world_content.adopted": true
+      }
+    },
+    {
+      "id": "foundAfterRestart",
+      "kind": "request",
+      "action": "vehicle-market",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.found.applied": true,
+        "response.detail.found.count": 9
+      }
+    },
+    {
+      "id": "originalFoundReplay",
+      "kind": "request",
+      "action": "admin-vehicle-content-activate",
+      "operation": "e7600f31-531e-8429-5ba6-ac1e5bbc701d",
+      "args": {
+        "signature": "a0814642604e3e1e76810ff402ac891ef0dfa8867f535e7bfaa10eb6a370aa35",
+        "contentRevision": "original-002",
+        "revision": 2,
+        "reason": "Активация изготовленного набора транспорта: original-002"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.replayed": true,
+        "response.worldEdit.outcome": "Accepted"
+      }
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0,
+        "arrival_selection_allowed": false,
+        "s4_content.manifest_sha256": "30af5dff5f9b0f178f173af1288fec024761b441cf1e4af87b33e03b08c634e4",
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    },
+    {
+      "id": "actualRestartFrame",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Forward41 после QA steering fix
+
+SOURCE ONLY, execution/runtime null. Восемь helpers перенесены с40 на41: actualsource/build/witness refs, targetlabels, activeQAProbeSHA иcrosspins. Atomic directpinnedPython.app,ownPID/source audits,1320/1380/180/clock5 иновый41once; caps/FIFO/inputHz/precision/physics/protocol unchanged. Guard сохраняетhistoricalimmutablepins идобавляетnewfiles, activeProbeSHA27c. CommonR2 source6/active9/frozen9/DLL4559 unchanged; newreader binds41preflight. V10driver017c/SDKd1fc/route5155 unchanged.
+
+Полныеpreimages8helpers вbefore/, unifiedforward иchangedspans/inverseproofs подтверждаютобратное byteexact. ПервыйgeneratorWIP остановилсядоphase наambiguous literalinverse (overlappingcandidate label paths), helpers неисполнялись; finalinverseusesexplicitspans, phasepaths отдельноchecked. Старые40/FAIL/once неизменны. Coherent41b60/013/f538:3exit0/full311318956/толькоProbe27c; LinuxGAa469 unchanged(!UNITY_SERVER). READY иprivate actualbindings создаётRoot послеsameReviewer; sourcepacket не запускаетSQL/services/tests/runtime. Parserиспользовантолько дляPINSmetadata. Неcapacity/T3PASS.

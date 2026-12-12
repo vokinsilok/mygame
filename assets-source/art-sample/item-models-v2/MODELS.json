@@ -1,0 +1,443 @@
+{
+  "Food": {
+    "itemType": "Food",
+    "templateId": 9,
+    "source": "source/Food.blend",
+    "fbx": "export/Food.fbx",
+    "png": "icons/Food.png",
+    "units": "metres",
+    "fbxAxes": "-Z forward / Y up",
+    "constructionParts": 8,
+    "boundsBlenderZUp": {
+      "min": [
+        -0.041999999433755875,
+        -0.041999999433755875,
+        0.0
+      ],
+      "max": [
+        0.041999999433755875,
+        0.041999999433755875,
+        0.11950700730085373
+      ]
+    },
+    "lods": {
+      "Food_LOD0": {
+        "vertices": 9180,
+        "triangles": 17676
+      },
+      "Food_LOD1": {
+        "vertices": 3633,
+        "triangles": 7069
+      }
+    },
+    "materials": [
+      "IT2_FoodLabel",
+      "IT2_Steel"
+    ],
+    "collision": "collisions/Food.json",
+    "runtimeImported": false,
+    "inGameVerified": false,
+    "render": {
+      "camera": "orthographic",
+      "engine": "CyclesCPU",
+      "samples": 32,
+      "threads": 2,
+      "size": [
+        512,
+        512
+      ],
+      "background": "transparent",
+      "shadow": "physical catcher with bounded fade; object silhouette protected"
+    }
+  },
+  "Water": {
+    "itemType": "Water",
+    "templateId": 10,
+    "source": "source/Water.blend",
+    "fbx": "export/Water.fbx",
+    "png": "icons/Water.png",
+    "units": "metres",
+    "fbxAxes": "-Z forward / Y up",
+    "constructionParts": 6,
+    "boundsBlenderZUp": {
+      "min": [
+        -0.043699998408555984,
+        -0.04427431523799896,
+        0.004000000189989805
+      ],
+      "max": [
+        0.04503636434674263,
+        0.04427431523799896,
+        0.27900001406669617
+      ]
+    },
+    "lods": {
+      "Water_LOD0": {
+        "vertices": 11969,
+        "triangles": 22988
+      },
+      "Water_LOD1": {
+        "vertices": 4815,
+        "triangles": 9195
+      }
+    },
+    "materials": [
+      "IT2_PET",
+      "IT2_Polymer",
+      "IT2_WaterLabel",
+      "IT2_WaterLiquid"
+    ],
+    "collision": "collisions/Water.json",
+    "runtimeImported": false,
+    "inGameVerified": false,
+    "render": {
+      "camera": "orthographic",
+      "engine": "CyclesCPU",
+      "samples": 32,
+      "threads": 2,
+      "size": [
+        512,
+        512
+      ],
+      "background": "transparent",
+      "shadow": "physical catcher with bounded fade; object silhouette protected"
+    }
+  },
+  "Medkit": {
+    "itemType": "Medkit",
+    "templateId": 12,
+    "source": "source/Medkit.blend",
+    "fbx": "export/Medkit.fbx",
+    "png": "icons/Medkit.png",
+    "units": "metres",
+    "fbxAxes": "-Z forward / Y up",
+    "constructionParts": 264,
+    "boundsBlenderZUp": {
+      "min": [
+        -0.11489760130643845,
+        -0.07218994200229645,
+        0.005102388560771942
+      ],
+      "max": [
+        0.11489760130643845,
+        0.054498739540576935,
+        0.2062125951051712
+      ]
+    },
+    "lods": {
+      "Medkit_LOD0": {
+        "vertices": 16466,
+        "triangles": 30914
+      },
+      "Medkit_LOD1": {
+        "vertices": 6933,
+        "triangles": 12364
+      }
+    },
+    "materials": [
+      "IT2_AidLabel",
+      "IT2_CanvasRed",
+      "IT2_Gauze",
+      "IT2_Steel",
+      "IT2_Thread",
+      "IT2_Webbing"
+    ],
+    "collision": "collisions/Medkit.json",
+    "runtimeImported": false,
+    "inGameVerified": false,
+    "render": {
+      "camera": "orthographic",
+      "engine": "CyclesCPU",
+      "samples": 32,
+      "threads": 2,
+      "size": [
+        512,
+        512
+      ],
+      "background": "transparent",
+      "shadow": "physical catcher with bounded fade; object silhouette protected"
+    }
+  },
+  "Bandage": {
+    "itemType": "Bandage",
+    "templateId": 11,
+    "source": "source/Bandage.blend",
+    "fbx": "export/Bandage.fbx",
+    "png": "icons/Bandage.png",
+    "units": "metres",
+    "fbxAxes": "-Z forward / Y up",
+    "constructionParts": 5,
+    "boundsBlenderZUp": {
+      "min": [
+        -0.050609998404979706,
+        -0.09504307806491852,
+        0.001499999314546585
+      ],
+      "max": [
+        0.050609998404979706,
+        0.03150000050663948,
+        0.06450000405311584
+      ]
+    },
+    "lods": {
+      "Bandage_LOD0": {
+        "vertices": 9199,
+        "triangles": 17972
+      },
+      "Bandage_LOD1": {
+        "vertices": 3672,
+        "triangles": 7187
+      }
+    },
+    "materials": [
+      "IT2_BandageLabel",
+      "IT2_Gauze",
+      "IT2_Thread"
+    ],
+    "collision": "collisions/Bandage.json",
+    "runtimeImported": false,
+    "inGameVerified": false,
+    "render": {
+      "camera": "orthographic",
+      "engine": "CyclesCPU",
+      "samples": 32,
+      "threads": 2,
+      "size": [
+        512,
+        512
+      ],
+      "background": "transparent",
+      "shadow": "physical catcher with bounded fade; object silhouette protected"
+    }
+  },
+  "RepairKit": {
+    "itemType": "RepairKit",
+    "templateId": 18,
+    "source": "source/RepairKit.blend",
+    "fbx": "export/RepairKit.fbx",
+    "png": "icons/RepairKit.png",
+    "units": "metres",
+    "fbxAxes": "-Z forward / Y up",
+    "constructionParts": 27,
+    "boundsBlenderZUp": {
+      "min": [
+        -0.14249999821186066,
+        -0.1354999989271164,
+        0.00299999862909317
+      ],
+      "max": [
+        0.14249999821186066,
+        0.08900000154972076,
+        0.12550000846385956
+      ]
+    },
+    "lods": {
+      "RepairKit_LOD0": {
+        "vertices": 2960,
+        "triangles": 5382
+      },
+      "RepairKit_LOD1": {
+        "vertices": 1152,
+        "triangles": 2152
+      }
+    },
+    "materials": [
+      "IT2_PaintOlive",
+      "IT2_RepairLabel",
+      "IT2_Rubber",
+      "IT2_Steel"
+    ],
+    "collision": "collisions/RepairKit.json",
+    "runtimeImported": false,
+    "inGameVerified": false,
+    "render": {
+      "camera": "orthographic",
+      "engine": "CyclesCPU",
+      "samples": 32,
+      "threads": 2,
+      "size": [
+        512,
+        512
+      ],
+      "background": "transparent",
+      "shadow": "physical catcher with bounded fade; object silhouette protected"
+    }
+  },
+  "ArmorVest": {
+    "itemType": "ArmorVest",
+    "templateId": 28,
+    "source": "source/ArmorVest.blend",
+    "fbx": "export/ArmorVest.fbx",
+    "png": "icons/ArmorVest.png",
+    "units": "metres",
+    "fbxAxes": "-Z forward / Y up",
+    "constructionParts": 434,
+    "boundsBlenderZUp": {
+      "min": [
+        -0.18697072565555573,
+        -0.10736595094203949,
+        0.03251098841428757
+      ],
+      "max": [
+        0.18827863037586212,
+        0.11250000447034836,
+        0.46184685826301575
+      ]
+    },
+    "lods": {
+      "ArmorVest_LOD0": {
+        "vertices": 13258,
+        "triangles": 21684
+      },
+      "ArmorVest_LOD1": {
+        "vertices": 5582,
+        "triangles": 8672
+      }
+    },
+    "materials": [
+      "IT2_CanvasOlive",
+      "IT2_Polymer",
+      "IT2_Thread",
+      "IT2_Webbing"
+    ],
+    "collision": "collisions/ArmorVest.json",
+    "runtimeImported": false,
+    "inGameVerified": false,
+    "render": {
+      "camera": "orthographic",
+      "engine": "CyclesCPU",
+      "samples": 32,
+      "threads": 2,
+      "size": [
+        512,
+        512
+      ],
+      "background": "transparent",
+      "shadow": "physical catcher with bounded fade; object silhouette protected"
+    }
+  },
+  "Helmet": {
+    "itemType": "Helmet",
+    "templateId": 29,
+    "source": "source/Helmet.blend",
+    "fbx": "export/Helmet.fbx",
+    "png": "icons/Helmet.png",
+    "units": "metres",
+    "fbxAxes": "-Z forward / Y up",
+    "constructionParts": 21,
+    "boundsBlenderZUp": {
+      "min": [
+        -0.13770000636577606,
+        -0.15765196084976196,
+        -0.054967232048511505
+      ],
+      "max": [
+        0.13770000636577606,
+        0.15759479999542236,
+        0.22899799048900604
+      ]
+    },
+    "lods": {
+      "Helmet_LOD0": {
+        "vertices": 26986,
+        "triangles": 53764
+      },
+      "Helmet_LOD1": {
+        "vertices": 10798,
+        "triangles": 21504
+      }
+    },
+    "materials": [
+      "IT2_PaintOlive",
+      "IT2_Polymer",
+      "IT2_Rubber",
+      "IT2_Steel",
+      "IT2_Webbing"
+    ],
+    "collision": "collisions/Helmet.json",
+    "runtimeImported": false,
+    "inGameVerified": false,
+    "render": {
+      "camera": "orthographic",
+      "engine": "CyclesCPU",
+      "samples": 32,
+      "threads": 2,
+      "size": [
+        512,
+        512
+      ],
+      "background": "transparent",
+      "shadow": "physical catcher with bounded fade; object silhouette protected"
+    }
+  },
+  "M700": {
+    "itemType": "M700",
+    "templateId": 30,
+    "png": "icons/M700.png",
+    "source": "assets-source/art-sample/realism-yard-v1/first-person-v4/source/realism-fp-v4.blend",
+    "geometry": "existing v4 source; not remade",
+    "license": "Stein Games CC0-1.0",
+    "runtimeImported": false,
+    "inGameVerified": false,
+    "render": {
+      "camera": "orthographic",
+      "engine": "CyclesCPU",
+      "samples": 32,
+      "threads": 2,
+      "size": [
+        512,
+        512
+      ],
+      "background": "transparent",
+      "shadow": "physical catcher with bounded fade; object silhouette protected"
+    }
+  },
+  "Ammo308": {
+    "itemType": "Ammo308",
+    "templateId": 32,
+    "png": "icons/Ammo308.png",
+    "source": "assets-source/art-sample/realism-yard-v1/first-person-animation-v1/export/load-round-visual.fbx",
+    "sourceSha256": "592ba95556fd30fed948eac27806a8336d697ed6b173c4fbd478dc8bce7057a5",
+    "sourceContract": "assets-source/art-sample/realism-yard-v1/first-person-animation-v1/ROUND_PROP.json",
+    "geometry": "existing dedicated visual prop; not remade",
+    "materials": [
+      {
+        "materialName": "FP_LoadRound_Brass",
+        "baseColor": [
+          0.36,
+          0.24,
+          0.075,
+          1
+        ],
+        "metallic": 0.85,
+        "roughness": 0.32
+      },
+      {
+        "materialName": "FP_LoadRound_Copper",
+        "baseColor": [
+          0.34,
+          0.13,
+          0.065,
+          1
+        ],
+        "metallic": 0.78,
+        "roughness": 0.31
+      }
+    ],
+    "license": "own DevGame visual prop",
+    "runtimeImported": false,
+    "inGameVerified": false,
+    "render": {
+      "camera": "orthographic",
+      "engine": "CyclesCPU",
+      "samples": 32,
+      "threads": 2,
+      "size": [
+        512,
+        512
+      ],
+      "background": "transparent",
+      "shadow": "physical catcher with bounded fade; object silhouette protected"
+    }
+  }
+}

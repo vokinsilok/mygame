@@ -1,0 +1,56 @@
+{
+  "purpose": "s3-armor47-readonly-durable-reader-source-v1",
+  "state": "FROZEN_SOURCE_PREPARED_PENDING_SAME_REVIEW_AND_ACTUAL_ARMOR_INPUTS",
+  "reader_sha256": "5162b2ce27e6a5bfaad92d7021d0cdbd2f9c73a51e272ea714f00669cd807116",
+  "lines": 187,
+  "source_sha256": {
+    "tools/s3/isolated-world.py": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "tests/s3/ScenarioFixture/Program.cs": "669a9953daf224bfd71c68399872d86e55e130db35f07f111be0473644192c10",
+    "packages/com.devgame.world/Runtime/Server/PostgreSqlWorldTransactions.cs": "dc0ed2dac2421adcc7a27171ebfd3afcd0c9b2b289cf05941a6861de2a89b2fa",
+    "packages/com.devgame.world/Runtime/Server/WorldTransaction.cs": "abe6f4c257b247932d2b4f3e4dec279154a0d5d91cf7551cf880b590eb337e62",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3HistoryServer.cs": "c15befe3e93948ed81da294c1089c99713074100ad45502f8615946c35766512",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs": "a8a9146f9d34b5766edf6789e552ac363fde7b039d20061587a4b78b1a2120df",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs": "cc6d6381730ecd93395533150e27b095e9df671ac5dc3e431755fd28fba940af",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Character.cs": "a444f46265041102e53625d28652129d31c464983bf89ed6df01b952d73cdd52",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs": "82111810f73bbde1ef823d5b32b0b8a7eeee02270260288bcf13ebde0b8b9f4a",
+    "work/s3-t3-visual-armor-staged/runner/armor-phase.py": "17a1ea571baf22639fa602afe602feb061a1708ba6a5cd476b9a098e62489b4d",
+    "work/s3-t3-visual-armor-staged/runner/armor-two.py": "686eee65ab4285b47c9b5414a513a326e6f6f26836c6aa32430c28bd34866096"
+  },
+  "canonical_source_ref": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-32-counter-final/source-pins.json",
+    "sha256": "da4ba0f519c3b0dc7f3116de858b6f0ab6d0f4c0b38f4993ab2e538f47cce5a1"
+  },
+  "execution_ready": false,
+  "files_sha256": {
+    "read-armor.py": "5162b2ce27e6a5bfaad92d7021d0cdbd2f9c73a51e272ea714f00669cd807116",
+    "inputs.pending.json": "56051907e0288f6bfed8325c005cd29bab89ad79d14a200df36aded262488afd",
+    "README.md": "b603b6110f08329db80ebfc4b26dadb9a99a4c74d4444a6dcdc3b4b1d9112e29"
+  },
+  "fixed_namespace": {
+    "run": "t3-r1",
+    "run_id": "a41a03de27c14e63abf94e4d750808a8",
+    "server_id": "157bec0d-ed45-49be-9d32-196f3fa8b555",
+    "buyer": "3c6f5b56-9802-4052-8dec-a933ac0b2b26",
+    "observer": "64f6c1ec-c78e-4f69-9652-bf28b5dda394"
+  },
+  "codec_sources": {
+    "S2_RESULT": "S2PersistenceServer.SurvivalReceipt/ValidateSurvivalReceipt",
+    "S3_RESULT": "S3WorldServer.CommitS3Work/RunS3Request +S3Hud.Make",
+    "WORLD_RECEIPT": "PostgreSqlWorldTransactions.EncodeReceipt/DecodeReceipt/ReadVersions +WorldTransaction maximum128"
+  },
+  "source_bound_request_reconstruction_not_raw_wire": true,
+  "full_Wtx_fingerprint_rehashed": false,
+  "actual_SQL_or_reader_execution": false,
+  "phase_runner_active_source_or_old_packets_written": false,
+  "validation": [
+    "AST only without module import",
+    "source SHA pins exact",
+    "fixednamespace/futureinputsnull",
+    "transaction readonly/startupreadonly/5s/15s/60s and bounded8UUIDops2events query reviewed in source",
+    "input SHA rechecked after read; output pointer assigned only after validated CreateNew directory"
+  ]
+}

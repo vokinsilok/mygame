@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "argv": [
+        "before",
+        "--run",
+        "t3-calendar-r1",
+        "--execute-owned-read-only"
+      ],
+      "exit_code": 2,
+      "argparse_rejected_before_load_or_pg": true,
+      "last_stderr_line": "run.py: error: argument --run: invalid choice: 't3-calendar-r1' (choose from t3-r1)"
+    },
+    {
+      "argv": [
+        "before",
+        "--run",
+        "t3-r1"
+      ],
+      "exit_code": 2,
+      "argparse_rejected_before_load_or_pg": true,
+      "last_stderr_line": "run.py: error: No database connection without --execute-owned-read-only"
+    }
+  ],
+  "database_network_calls": 0
+}

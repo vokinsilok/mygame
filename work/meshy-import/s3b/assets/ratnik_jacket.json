@@ -1,0 +1,113 @@
+{
+  "assetId": "ratnik_jacket",
+  "status": "phase-a-staged-waiting-blender-ack",
+  "itemMapping": [
+    {
+      "itemType": "Torso",
+      "templateId": 4
+    }
+  ],
+  "request": "work/meshy-import/s3b/requests/ratnik_jacket-v1.json",
+  "staging": "work/meshy-import/s3b/staged/ratnik_jacket-v1",
+  "source": {
+    "path": "assets-source/meshy/ratnik_jacket/v1/raw/ratnik_jacket-original.glb",
+    "sha256": "6835f1f2b76f76c887a5f79291a877470eea866eba27151e01d97dc3807a4823"
+  },
+  "meshCount": 1,
+  "primitiveCount": 1,
+  "materialCount": 1,
+  "skins": 0,
+  "animations": 0,
+  "nodeTransformsIdentity": true,
+  "boundsGLTFSource": {
+    "min": [
+      -0.9514170289039612,
+      -0.9192100167274475,
+      -0.41927599906921387
+    ],
+    "max": [
+      0.9505959749221802,
+      0.93231201171875,
+      0.42065200209617615
+    ],
+    "size": [
+      1.9020130038261414,
+      1.8515220284461975,
+      0.83992800116539
+    ]
+  },
+  "topology": {
+    "vertices": 780272,
+    "triangles": 1463862,
+    "edges": 2242925,
+    "connectedComponentsIncludingUVSplits": 1209,
+    "boundaryEdgesIncludingUVSplits": 94264,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 731741,
+    "exactDuplicatePositions": 48531,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "textureSources": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "7d4e8618085b94f768cc93b1db6f6c6d6a10ca205ab5d92223830ab28cf68144"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "fef0f7d36f415da6aac895238b1c951717ce3913e3953442f10dfc6034298bc8"
+    },
+    {
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "4462f76416ebeb7ad590ccc3677b512481ac592e7d4249b8921106de4afcca8a"
+    }
+  ],
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Высота взрослой куртки от воротника до подола; рукава и rig/посадка отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.74,
+    "uniformScaleToTarget": 0.3996711832918402,
+    "physicalDimensionsVerified": false
+  },
+  "scaledSourceXYZMetersIfApplied": [
+    0.7601797878756613,
+    0.74,
+    0.33569501810572155
+  ],
+  "futureLodBudgets": [
+    30000,
+    10000,
+    3000
+  ],
+  "futureNormalMode": "smooth",
+  "wearableRigFitVerified": false,
+  "staticUseOnlyUntilRigFit": true,
+  "notInCurrentCatalog": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "materialDoubleSided": [
+    true
+  ],
+  "limitations": [
+    "Только static icon/held/world подготовка; носимость/скининг/анимация не подтверждены.",
+    "Точные topology после metric weld и качество LOD проверяются только после отдельного ACK Blender.",
+    "ПМК-4: прозрачный визор не гарантирован материалом generated opaque.",
+    "Нет нового ItemTemplate/ID; пустой mapping означает будущую семью/реквизит."
+  ]
+}

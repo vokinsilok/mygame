@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "assetId": "medical_pouch",
+  "version": "v1",
+  "status": "staged-not-unity-verified",
+  "model": "source/raw/medical_pouch-original.glb",
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "pivot": "В staging исходный origin сохранён; производный FBX будет иметь pivot по центру основания bounds. Посадка/хват в Unity не проверены.",
+    "evidence": "Утверждённый references-v2/PROMPTS.json: small pouch about 22cm wide by 15cm tall by 8cm deep. По правилу приоритета референса target longest=0.22 м. glTF meter convention; производная подготовка применит единый коэффициент без подгонки трёх осей отдельно.",
+    "axisConversion": "pending-isolated-verification",
+    "sourceLocalBounds": {
+      "min": [
+        -0.9514089822769165,
+        -0.7043139934539795,
+        -0.461093008518219
+      ],
+      "max": [
+        0.9505540132522583,
+        0.7012959718704224,
+        0.46216198801994324
+      ],
+      "extents": [
+        1.9019629955291748,
+        1.4056099653244019,
+        0.9232549965381622
+      ],
+      "longest": 1.9019629955291748,
+      "accessorMetadataOnly": true
+    },
+    "referenceDimensionsMeters": {
+      "width": 0.22,
+      "height": 0.15,
+      "depth": 0.08
+    },
+    "targetLongestMeters": 0.22,
+    "uniformScaleToReference": 0.1156699686151309,
+    "physicalDimensionsVerified": false,
+    "stagedGeometryUnchanged": true
+  },
+  "targetAxes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "left"
+  },
+  "itemMapping": [
+    {
+      "itemType": "Medkit",
+      "templateId": 12
+    }
+  ],
+  "materials": "MATERIALS.json",
+  "inspection": "INSPECTION.json",
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "accountTierObserved": "Premium",
+    "taskId": "01a19762-b737-759e-b2ff-fdd9ecd0ce05",
+    "taskIdConfirmed": true,
+    "taskIdConfirmationScope": "Совпадает в локальных READY/DELIVERY; API этим инструментом не запрашивался"
+  },
+  "sourceFiles": [
+    {
+      "source": "assets-source/meshy/medical_pouch/v1/READY.json",
+      "staged": "provenance/READY.json",
+      "sha256": "04deb11029fe1eddf4228ebab54b6902eb4053ccc9e57f3f642f1011a2647276"
+    },
+    {
+      "source": "assets-source/meshy/medical_pouch/v1/PASSPORT.json",
+      "staged": "provenance/PASSPORT.json",
+      "sha256": "f7726391428690b67f2dcfcc6cae009e6bc76c7ee7517f6703457346714ad96b"
+    },
+    {
+      "source": "assets-source/meshy/medical_pouch/v1/raw/medical_pouch-original.glb",
+      "staged": "source/raw/medical_pouch-original.glb",
+      "sha256": "a74cfe85bf7dff7a7a839fb336344cfed6c34380b2d5962c44a8d798f95cb55a"
+    }
+  ],
+  "textureSources": [
+    {
+      "original": "textures/original/glb-image-0.bin",
+      "sha256": "471f58884092227e2b3e533e64092df05e517bb9212bd8c10459eace3f11d98a",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-2.bin",
+      "sha256": "1d0bc02008ab5ff48df7ba17ddfe8b5d707bd2ec584c4a9d22dcecb405179229",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-1.bin",
+      "sha256": "a4b8f3b00bc82c71be10e4b0ddcb73d381781743d89edb814a62d5579811ebdb",
+      "role": "glTF-image",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "blockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "limitations": [
+    "Геометрия, масштаб, pivot, UV/LOD/коллизии и скрытые поверхности не проверены",
+    "S3ApprovedItemImporter frozen ItemsV2 не читает этот staging manifest без отдельной адаптации",
+    "Alpha metallic-smoothness — данные; не включать alphaIsTransparency для этой карты",
+    "Исходники сохранены; преобразованы только производные PNG, координаты модели не менялись"
+  ]
+}

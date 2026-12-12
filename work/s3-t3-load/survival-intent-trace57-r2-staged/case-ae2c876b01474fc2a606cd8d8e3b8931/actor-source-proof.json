@@ -1,0 +1,14 @@
+{
+  "driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/paired-callback-rate-v15-staged/load-clients-paired-callback-v15.py",
+    "sha256": "0dbd3b22d83ccbd2b038d7b08597cbf37bba3bbae67a6d91899228d25a5fb7b8"
+  },
+  "actual_class_source_sha256": "95cbba96f46da9ae895297a99ab7a669a4640ccbda13717ffe3fa0b9c522f4a2",
+  "trace_class_source_sha256": "ee27a5983574ac001a7f2ed9241e3081d4994e33229662cb1141703714bc5103",
+  "one_replacement": [
+    "if kind == 'request' and 'operation' in payload:",
+    "if kind in {'request', 'item-action'} and 'operation' in payload:"
+  ],
+  "full_inverse_exact": true,
+  "same_command_deadline25_host_wait_status_interval_and_R5": true
+}

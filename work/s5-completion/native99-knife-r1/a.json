@@ -1,0 +1,229 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v99_actor1_knife_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "stepBackForFacing",
+      "kind": "move",
+      "x": 99.8,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "faceObserver",
+      "kind": "move",
+      "x": 100.2,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-24ab421e625bcdb825a8fcb7ad67afd3",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "baseObservedGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "b-base-seen",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "inventory",
+      "kind": "menu",
+      "menu": "inventory",
+      "timeout": 10
+    },
+    {
+      "id": "selectKnife",
+      "kind": "ui-button",
+      "button_name": "item:7439c322-d166-4a9e-57a5-64f8d5f9baab",
+      "label": "Нож",
+      "expect_ack": false,
+      "timeout": 25
+    },
+    {
+      "id": "unsheathKnife",
+      "kind": "ui-button",
+      "button_name": "action:Unequip",
+      "label": "Снять",
+      "expect_ack": true,
+      "timeout": 25
+    },
+    {
+      "id": "takeKnife",
+      "kind": "ui-button",
+      "button_name": "action:TakeInHands",
+      "label": "Взять в руки",
+      "expect_ack": true,
+      "timeout": 25
+    },
+    {
+      "id": "closeInventory",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "knifePoseSettle",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 5
+    },
+    {
+      "id": "knifeReady",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 0,
+        "knife_projection.visible": true,
+        "knife_projection.public_held": true,
+        "shots": 0
+      }
+    },
+    {
+      "id": "knifeOwnerView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "knifeObservedGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "b-knife-seen",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "airKnife",
+      "kind": "item-action",
+      "action": "Melee",
+      "operation": "5f517f94-585d-5ebd-a9a2-f55037fdbb08",
+      "melee_owner_commit": true,
+      "allow_error": true,
+      "timeout": 20,
+      "expect": {
+        "response.result": 2,
+        "response.fresh_owner_ack": true,
+        "response.impact_commit_owner_result": false,
+        "melee_motion.style": 2,
+        "knife_projection.visible": true
+      }
+    },
+    {
+      "id": "knifeStrikeView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "strikeSettle",
+      "kind": "wait",
+      "seconds": 0.15,
+      "timeout": 5
+    },
+    {
+      "id": "knifeLateView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "restoreInventory",
+      "kind": "menu",
+      "menu": "inventory",
+      "timeout": 10
+    },
+    {
+      "id": "selectK1",
+      "kind": "ui-button",
+      "button_name": "item:704b0216-04c5-40f0-8445-3297c5cd75a8",
+      "label": "Карабин К-1",
+      "expect_ack": false,
+      "timeout": 25
+    },
+    {
+      "id": "restoreK1",
+      "kind": "ui-button",
+      "button_name": "action:TakeInHands",
+      "label": "Взять в руки",
+      "expect_ack": true,
+      "timeout": 25
+    },
+    {
+      "id": "selectKnifeForSheath",
+      "kind": "ui-button",
+      "button_name": "item:7439c322-d166-4a9e-57a5-64f8d5f9baab",
+      "label": "Нож",
+      "expect_ack": false,
+      "timeout": 25
+    },
+    {
+      "id": "sheathKnife",
+      "kind": "ui-button",
+      "button_name": "action:Equip",
+      "label": "Надеть / закрепить",
+      "expect_ack": true,
+      "timeout": 25
+    },
+    {
+      "id": "closeRestoredInventory",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "k1Restored",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 22827,
+        "weapon_template": 1,
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "knife_projection.visible": false,
+        "shots": 0
+      }
+    },
+    {
+      "id": "finalView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "restoreObservedGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "b-restored",
+        "seconds": 180
+      }
+    }
+  ]
+}

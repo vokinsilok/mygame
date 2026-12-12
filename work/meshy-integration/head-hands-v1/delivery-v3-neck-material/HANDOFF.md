@@ -1,0 +1,11 @@
+# S3 — материал нижней шеи, additive v3
+
+03.11.2026. Пакет готов, Main Editor/Blender/native/agents heavy0. Main лично просмотрел actual Mac35: neck gap закрыт, но видна полосатость новой боковины. Эта правка предназначена только для неё; в игре ещё не проверена.
+
+PROMOTION.json: 3файла/4899байт. Все585 активных inputs Mac35 exact перед упаковкой. Существующая цель только Generated/Materials/Head_00.mat, меняется shader GUID. Новые HeadSkinNeck.shader и.meta; новыйGUID9ddcf74baa2e44c7be9969906cb90ff2. После применения union587,584 прежних inputs unchanged. Геометрия, Face/волосы/helmet/сцена/FP-prefab/общий FP-shader/C#/network/save не меняются. Пакетыv1/v2 не переписаны.
+
+Отдельный head shader сохраняет прежние texture/tint/eye-hair свойства. Выше localY−.027 материал и нормали исходного лица сохраняются. На добавленной нижней шее плавно включаются радиальные нормали вместо фасеток extruded ring, плоский tangent-normal и matte smoothness. Цвет берётся из одной спокойной точки исходного skin atlas (NECK_UV_FACT.json); это устраняет растянутые цветные полосы без изменения текстуры. Полный эффект с−.042m. Shared FPshader не изменён и используется руками как прежде.
+
+Main не запускал builder повторно: он перезаписал бы shaderref материала. Выполнены isolated import/Shadercompile и production MetalReview, итог editor-review-20261103-072725-509/REVIEW.json completed/errors0. Лично просмотрены front/side bare+helmet, полосы сглажены; лицо/helmet остались на месте. Ранние normal-only/albedo-only примерки сохранены как промежуточные и не являются поставкой. Эти13EditorPNG не равны игровомуPASS.
+
+Root: тот же boundedT3review этой3fileдельты → guardedapply/before-afterSHA/newcoherentcandidate → одинкороткий finalnative: читаемый bare/helmet/front/side, одинMedkitNoUse совместныйкадр допустим, затемRiflerestore/cleanup/guard. Внешний framer1..2.2m при человеческой читаемости Main разрешил; data/perf/protocolcaps не ослаблять. Отдельный startup latch30s внешнего QA доfirstvalidresponse разрешён Main по подтверждённому ложному раннему12s-stop; послеfirstvalidruntime12s прежний, игровойlauncher/core не менять. Windows runtime не заявлять. ПолныйS3/T3 остаётсяHOLD дооставшихсянагрузок.

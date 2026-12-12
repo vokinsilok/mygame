@@ -1,0 +1,11 @@
+{
+  "before": "eb8a81486fae84dccbd51f9b00be85245636a9db941e505404fa17f48d876867",
+  "after": "dca04fdda6c973b464b3843ebfb8c473612401044ef263273ba91733c806b120",
+  "only_replacement": [
+    "assert all(c['fees']==c['purchases']==c['storage_deposits']==c['storage_withdrawals']==0 for c in summary['clients'])",
+    "assert all(c['fees']==c['purchases']==0 for c in summary['clients'])\ncompleted={0,1,2,3,4,10,21,32,42}\nassert set(summary['traffic_profile']['actual_completed_storage_ordinals'])==completed\nassert sum(c['storage_deposits'] for c in summary['clients'])==sum(c['storage_withdrawals'] for c in summary['clients'])==9\nassert all(c['storage_deposits']==c['storage_withdrawals']==c['storage_cycles']==(1 if c['ordinal'] in completed else 0) for c in summary['clients'])"
+  ],
+  "full_inverse_exact": true,
+  "old_zero_storage_guard_refused_before_assessment_output_retained": true,
+  "no_wallet_change_allowed_no_unbalanced_storage_allowed_all2121fullcanonical_items_still_exact": true
+}

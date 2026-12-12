@@ -1,0 +1,59 @@
+--- read-postmiss-v3.py
++++ read-postmiss-v3a.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Owned readonly post-committed-MISS corpse before/after; no native/service invocation."""
++"""Owned AFTER-only post-committed-MISS corpse readback; original BEFORE stays frozen."""
+ import argparse
+ import hashlib
+ import importlib.util
+@@ -30,7 +30,7 @@
+     with os.fdopen(fd,'wb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ 
+ def main():
+-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute-owned-read-only',action='store_true');p.add_argument('--mode',choices=('before','after'),required=True)
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute-owned-read-only',action='store_true');p.add_argument('--mode',choices=('after',),required=True)
+     for n in ('manifest','manifest-sha256','binding','binding-sha256','output'):p.add_argument('--'+n,required=True)
+     a=p.parse_args();need(a.execute_owned_read_only,'ROOT_READ_ONLY_FLAG_BEFORE_IMPORT_OR_CONNECT');need(Path(a.manifest).parent==HERE,'FIXED_REVIEWED_MANIFEST_DIRECTORY')
+     m=read({'path':a.manifest,'sha256':a.manifest_sha256});need(digest(Path(__file__))==m['reader_sha256'],'PINNED_READER')
+@@ -39,6 +39,7 @@
+     need(all(digest(ROOT/n)==h for n,h in m['source_sha256'].items()),'READER_AND_PRODUCTION_SOURCE_PINS')
+     source=read(b['source_manifest']);build=read(b['build_manifest']);witness=read(b['compile_witness'])
+     need(len(source)==459 and all(digest(ROOT/n)==h for n,h in source.items()) and build['source_flat_pins_sha256']==b['source_manifest']['sha256']==witness['source_flat_pins_sha256'] and witness['build_exit_code']==0 and witness['sources_unchanged'] is True and build['profile']=='s3.0.0-dev' and build['ngo']==204,'EXPLICIT_CANONICAL459_COHERENT')
++    need(b['binary_files']==m['frozen_helper_binary_files'] and digest(HERE/'Program-v3.cs')=='01b970c1716da9fa82e15a557553443f276a11e86e7baf8696587b8ef814b6b4','BEFORE_AND_AFTER_IDENTICAL_COMPILED_HELPER_NO_RECOMPILE')
+     bins=b['binary_files'];need(type(bins) is dict and {'TypedCorpsePostMissV3.dll','TypedCorpsePostMissV3.deps.json','TypedCorpsePostMissV3.runtimeconfig.json','ScenarioFixture.dll','Npgsql.dll','Newtonsoft.Json.dll'}<=set(bins) and 6<=len(bins)<=32 and all(Path(n).name==n for n in bins) and all(re.fullmatch('[0-9a-f]{64}',h) and digest(HERE/'bin-v3/Release/net10.0'/n)==h for n,h in bins.items()),'ROOT_COMPILED_HELPER_ALL_COPIED_DEPENDENCY_SHA')
+     actual=list((HERE/'bin-v3/Release/net10.0').rglob('*'));need(not any(x.is_symlink() for x in actual) and {str(x.relative_to(HERE/'bin-v3/Release/net10.0')):digest(x) for x in actual if x.is_file()}==bins,'EXACT_COMPILED_CACHE_FULL_INVENTORY')
+     need(b['production_fixture_sha256']==bins['ScenarioFixture.dll'] and b['helper_source_sha256']==m['source_sha256'][str((HERE/'Program-v3.cs').relative_to(ROOT))],'COMPILED_PRODUCTION_DECODER_AND_HELPER_SOURCE')
+@@ -48,13 +49,15 @@
+     need(population['run_id']==v['run_id'] and population['server_id']==v['server'] and population['seeded'] is True and len(population['accounts'])==50 and population.get('initial_profile','baseline')=='baseline' and not population.get('sustain_supplies'),'BASELINE50_NO_CALENDAR_OR_SUPPLIES')
+     rows=[next(r for r in population['accounts'] if r['ordinal']==i) for i in (2,3)];accounts=[r['account_id'] for r in rows]
+     need(all(r['world_owner'] is False and r.get('kind')=='society-ready' and r['account_id']!=v['owner_account'] and str(uuid.UUID(r['account_id']))==r['account_id'] for r in rows) and len(set(accounts))==2 and accounts==b['accounts'],'FIXED_TWO_ORDINARY_OWNED_ACCOUNTS')
+-    if a.mode=='before':
+-        need(b.get('before_stopped_world_reviewed') is True and b.get('runtime') is None,'EXPLICIT_STOPPED_WORLD_READONLY_BASELINE_NO_OLD_LIVENESS')
+-        stopped=read(b['stopped_world_proof']);need(stopped['run_id']==v['run_id'] and stopped['server_id']==v['server'] and stopped['source_manifest_sha256']==b['source_manifest']['sha256'] and stopped['world_stopped'] is True and stopped['common_stopped'] is True,'ROOT_BOUND_STOPPED_WORLD_PROOF')
+-    else:
+-        need(m.get('after_cap_plan_ready') is True and re.fullmatch('[0-9a-f]{64}',m.get('runner_sha256') or '') and re.fullmatch('[0-9a-f]{64}',m.get('phase_sha256') or ''),'AFTER_FUTURE_PLAN_SOURCE_PINS_PENDING')
+-        runtime=read(b['runtime']);plan=read(b['future_intent_plan']);need(plan['execution_controller_ready'] is True and plan['execution_fire_ready'] is True and plan['accepted_shots_prior']==1 and plan['new_script_intents_max']==1 and plan['global_accepted_shots_max_after']==2,'EXPLICIT_FUTURE_SCOPE_NOT_GRANTED_BY_READER')
+-        need(runtime['run']==RUN and runtime['run_id']==v['run_id'] and runtime['server_id']==v['server'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and runtime['canonical_default_or_perf_image'] is False and runtime['qa_physics_diagnostic']=={'plan_sha256':b['future_intent_plan']['sha256'],'operation':plan['operation'],'outside459_QA_overlay_sha256':plan['QA_overlay_sha256']} and not any(k.startswith('qa_') and x for k,x in runtime.items() if k!='qa_physics_diagnostic'),'OWN_EXPLICIT_TEMP_DIAGNOSTIC_RUNTIME_NOT_CANONICAL_LIVENESS')
++    need(m.get('after_cap_plan_ready') is True and re.fullmatch('[0-9a-f]{64}',m.get('runner_sha256') or '') and re.fullmatch('[0-9a-f]{64}',m.get('phase_sha256') or ''),'AFTER_FUTURE_PLAN_SOURCE_PINS_PENDING')
++    runtime=read(b['runtime']);controller=read(b['controller_plan']);plan=read(b['future_intent_plan']);op='4d19bd7c-42a6-4d12-a769-80fb73709a84'
++    need(b['before']==m['actual_before'] and b['before']['sha256']=='cf19c0e16b0287916aaf7fbb6c0f2c84985f375ad0b029787bdc77c5ce915219','EXACT_ACTUAL531_POSTMISS_BEFORE_NOT_NEW_CAPTURE')
++    need(controller['purpose']==plan['purpose']=='devgame-s3-root-one-addressed-postMISS-physics-intent-plan-v1' and controller['execution_controller_ready'] is True and controller['execution_fire_ready'] is False and plan['execution_controller_ready'] is True and plan['execution_fire_ready'] is True,'SEPARATE_IMMUTABLE_START_PLAN_AND_POST_RUNTIME_INTENT_APPROVAL')
++    for scoped in (controller,plan):
++        need(scoped['run']==RUN and scoped['run_id']==v['run_id'] and scoped['server_id']==v['server'] and scoped['operation']==op and scoped['accepted_shots_prior']==1 and scoped['new_script_intents_max']==1 and scoped['global_accepted_shots_max_after']==2 and scoped['postmiss_typed_before']==b['before'] and scoped['temporary_server_manifest']==b['server_build_manifest'] and scoped['QA_overlay_sha256']=='d2ea1288110eda081f70c59a5a09c47743f960c26a384f2ca98d222df41d39f6' and scoped['fault_flags_required_off'] is True,'SAME_OWN_WORLD_OPERATION_TYPED_BEFORE_OVERLAY_AND_EXPLICIT_CAPS')
++    need(plan['controller_plan']==b['controller_plan'] and plan['future_actual_runtime']==b['runtime'] and plan['future_source_runner']==m['native_runner_ref'] and plan['future_source_phase']==m['native_phase_ref'],'ADDITIONAL_INTENT_BINDS_START_PLAN_ACTUAL_RUNTIME_AND_NATIVE_SOURCES_NO_HASH_CYCLE')
++    server=read(b['server_build_manifest']);need(server['kind']=='TEMPORARY_PHYSICS_DIAGNOSTIC_NOT_CANONICAL_LOAD_IMAGE' and server['source_flat_pins_sha256']==b['source_manifest']['sha256'] and server['outside459_QA_overlay_sha256']==plan['QA_overlay_sha256'] and server['actual_compile_exit_code']==0,'EXACT_TEMPORARY_SERVER_BUILD_SOURCE_OVERLAY')
++    need(runtime['run']==RUN and runtime['run_id']==v['run_id'] and runtime['server_id']==v['server'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and runtime['canonical_default_or_perf_image'] is False and runtime['qa_physics_diagnostic']=={'plan_sha256':b['controller_plan']['sha256'],'operation':op,'outside459_QA_overlay_sha256':plan['QA_overlay_sha256']} and runtime['world_bundle_manifest']==b['server_build_manifest'] and not any(k.startswith('qa_') and x for k,x in runtime.items() if k!='qa_physics_diagnostic'),'OWN_TEMP_RUNTIME_PINS_CONTROLLER_START_PLAN_NOT_INTENT_PLAN')
+     payload={'run':RUN,'profile':'s3.0.0-dev','protocol':204,'mode':a.mode,'run_id':v['run_id'],'server_id':v['server'],'foreign_server_id':v['foreign_server'],'accounts':accounts,'binary_sha256':bins}
+     fixed=m['fixed_refs'];historical=read(fixed['miss_summary']);miss=read(fixed['miss_progress']);index=read(fixed['miss_index']);shot=read(fixed['miss_fire_step']);ro=read(fixed['miss_readonly'])
+     need(historical['status']=='FAILED' and historical['failure']=='TARGET_DEATH10S_AFTER_AWAIT' and historical['cleanup_errors']==[] and sorted(x['ordinal'] for x in historical['actors'])==[2,3] and all(x['native']['native_exit_code']==0 and x['native']['lease_cleanup_confirmed'] is True for x in historical['actors']),'AUTHENTIC_COMMITTED_MISS_FAILED_TWO_CLEAN')
+@@ -65,7 +68,8 @@
+     if a.mode=='after':
+         before=read(b['before']);need(before['status']=='SCOPED_CORPSE_POSTMISS_BEFORE_TYPED_PASS' and before.get('baseline_kind')=='society-ready-postmiss' and before.get('opening_profile_verified') is True and before.get('current_postmiss_verified') is True and before.get('old_accepted_miss_preserved') is True and before['run_id']==v['run_id'] and before['server_id']==v['server'],'PINNED_PRODUCTION_BEFORE')
+         summary=read(b['native_summary']);native=read(b['native_progress']);index=read(b['native_index']);bound=read(b['native_binding'])
+-        case=Path(b['native_summary']['path']).parent;need(case.parent==ROOT/'work/s3-t3-corpse-visual-staged/runner/runs' and re.fullmatch('corpse-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('native_progress','native_index','native_binding')),'ACTUAL_SINGLE_CASE_PATHS')
++        case=Path(b['native_summary']['path']).parent;need(case.parent==ROOT/'work/s3-t3-corpse-visual-staged/postmiss-native-staged/runs' and re.fullmatch('corpse-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('native_progress','native_index','native_binding')),'ACTUAL_SINGLE_CASE_PATHS')
++        need(bound['controller_plan']==b['controller_plan'] and bound['additional_intent_plan']==b['future_intent_plan'] and bound['phase_ref']==plan['future_source_phase'] and bound['postmiss_typed_before']==b['before'] and bound['temporary_server_manifest_sha256']==b['server_build_manifest']['sha256'] and bound['diagnostic_operation']==op and native['fire_operation']==op,'NATIVE_CASE_EXACT_POST_RUNTIME_INTENT_AND_ORIGINAL_ACTUAL_BEFORE')
+         need(bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['runner_sha256'] and bound['full_source_count']==459 and bound['full_app_count']==311,'ACTUAL_NATIVE_CANONICAL_RUNTIME_LINK')
+         need(summary['status']=='NATIVE_ONE_SHOT_DEAD_FRAMES_ROOT_TYPED_ART_PENDING' and summary['failure'] is None and summary['cleanup_errors']==[] and summary['elapsed_seconds']<=600 and summary['new_purchases']==summary['medical_actions']==0 and summary['script_fire_attempts']==1,'COMPLETE_NATIVE_ONE_SHOT_CASE')
+         need(sorted(r['ordinal'] for r in summary['actors'])==[2,3] and all(r['native']['native_exit_code']==0 and r['native']['lease_cleanup_confirmed'] is True for r in summary['actors']),'BOTH_LEASES_CLOSED')

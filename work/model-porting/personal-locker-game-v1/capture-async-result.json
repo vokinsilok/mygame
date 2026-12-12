@@ -1,0 +1,36 @@
+{
+  "success": true,
+  "command": "command script",
+  "data": {
+    "command": "script",
+    "parameters": {
+      "file": "/Users/vokinsilok/DevGame/work/model-porting/personal-locker-game-v1/CaptureAsync.cs",
+      "entry": "LockerCapture.Main"
+    },
+    "result": {
+      "diagnostics": [
+        {
+          "severity": "error",
+          "message": "'Texture2D' does not contain a definition for 'EncodeToPNG' and no accessible extension method 'EncodeToPNG' accepting a first argument of type 'Texture2D' could be found (are you missing a using directive or an assembly reference?)",
+          "line": 13,
+          "column": 361,
+          "id": "CS1061",
+          "source": "try{if(!render.Create()||!resolved.Create())throw new System.Exception(\"LOCKER_RT_FAILED\");camera.targetTexture=render;camera.Render();render.ResolveAntiAliasedSurface(resolved);UnityEngine.RenderTexture.active=resolved;image.ReadPixels(new UnityEngine.Rect(0,0,width,height),0,0);image.Apply();System.IO.File.WriteAllBytes(output+\"/frames/\"+name+\".png\",image.EncodeToPNG());records.Add(new{name,width,height,distance=UnityEngine.Vector3.Distance(pos,target),fov,unityStatsBatches=UnityEditor.UnityStats.batches,unityStatsSetPass=UnityEditor.UnityStats.setPassCalls,note=\"UnityStats общие Editor counters, не изолированные draw calls камеры\"});}"
+        }
+      ],
+      "compileMs": 14,
+      "executeMs": 0,
+      "assemblyName": "PipelineRunScript_CaptureAsync_b1c468b98d004550ae3490d6b2a390b2",
+      "success": false,
+      "error": "Compilation Failed",
+      "errorDetails": "The script failed to compile. See diagnostics for line/column details."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "package": "REALISM-ENV-001",
+  "version": "1.0.0-r3",
+  "status": "stable-author-export / awaiting-owner / review-pending / Unity-not-verified",
+  "component": "Zone/sample artistic quality proof",
+  "backend": "N/A",
+  "server_id": "N/A",
+  "scope": "one 3x3m facade-window-plinth node and one nearby bucket; contextual ground only",
+  "source": "source/REALISM-ENV-001_r3.blend",
+  "source_recipes": [
+    "source/create_realism.py",
+    "source/finalize_realism_r2.py",
+    "source/finalize_realism_r3.py"
+  ],
+  "exports": [
+    "export/r3/Bucket_32cm.obj",
+    "export/r3/Context_Ground.obj",
+    "export/r3/Facade_Window_3m.obj"
+  ],
+  "geometry_index": "geometry-r3.json",
+  "units": "metres",
+  "source_up_axis": "+Z",
+  "export_up_axis": "+Y",
+  "source_front": "-Y",
+  "export_front": "+Z",
+  "import_scale": 1,
+  "pivot": {
+    "shared_assembly_origin": [
+      0,
+      0,
+      0
+    ],
+    "description": "centre of facade at base; all exports already placed in same local assembly coordinates, import all at zero transform",
+    "bucket_base_centre_in_export_m": [
+      -0.99,
+      0.012,
+      0.49
+    ],
+    "bucket_is_not_centered_standalone_prop": true
+  },
+  "material_registry": "materials-r2.json",
+  "material_binding_schema": "object keyed by exact material slot name; maps.BaseColor/Normal/AO/MetallicSmoothness plus scalar tint/normal_strength/metallic/fallback; paths relative to package root",
+  "standard_binding_guide": "source/STANDARD_BINDING.md",
+  "standard_channels": {
+    "BaseColor": "sRGB on",
+    "Normal": "OpenGL +Y; TextureType NormalMap",
+    "AO": "sRGB off, Standard uses G",
+    "MetallicSmoothness": "sRGB off; R metallic, A smoothness=1-roughness; G/B0",
+    "tiling": "UV0 already metric; leave material tiling at1,1",
+    "glass": "Transparent mode3, alpha.24, Cycles physical transmission differs; Unity confirmation required"
+  },
+  "provenance": "vendor/resource-provenance.json",
+  "passport": "PASSPORT.md",
+  "proof_views": {
+    "facade_close_unchanged": "previews/REALISM-ENV-001_close_r2.png",
+    "assembly_actual_import": "previews/REALISM-ENV-001_mid_r3.png",
+    "prop_actual_import": "previews/REALISM-ENV-001_prop_r3.png"
+  },
+  "author_evidence": [
+    "evidence/export-validation-r3.json",
+    "evidence/blender-validation-r3.json",
+    "evidence/standard-packed-validation.json"
+  ],
+  "author_checks": {
+    "actual_blender_obj_import": true,
+    "actual_import_pbr_binding": true,
+    "actual_import_render_r3": true,
+    "actual_obj_syntax_uv_normals_geometry": "passed",
+    "decoded_png_maps": 49,
+    "vendor_original_maps_md5_sha256_verified": 31,
+    "packed_standard_maps_validated": 13,
+    "unity_import": "not-verified",
+    "independent_review": "pending",
+    "owner_acceptance": "awaiting-owner"
+  },
+  "collision": "not authored for this quality proof",
+  "lod": "not authored for this quality proof",
+  "limitations": [
+    "Static exterior fragment, no gameplay interior/window interaction.",
+    "No collider/LOD/lightmapUV2/runtime performance budget; quality proof not game-ready prefab.",
+    "Context ground is photographic texture with modest mesh displacement; not game vegetation.",
+    "Cycles glass/reflections/light are not identical Unity Standard proof.",
+    "All earlier r1/r2 source/export/images preserved; consume only export/r3 per this handoff.",
+    "No permission to populate whole map or replace terrain/physics."
+  ]
+}

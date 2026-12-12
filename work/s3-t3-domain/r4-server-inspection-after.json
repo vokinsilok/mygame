@@ -1,0 +1,36 @@
+{
+  "mode": "source inspection only; hooks not executed",
+  "unchangedFromBefore": true,
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "sha256": "edc2b2daa1b192bf3ed04a6c4a10f4a370034a185aff17cc93f7eadbc562b504",
+      "selectedLines": [
+        {
+          "line": 129,
+          "text": "if(actor.CombatUntilUnixSeconds>120)S3StorageRules.RecordCombat(realm.Storage,work.Actor,actor.CombatUntilUnixSeconds-120,StorageSettings(realm,work.Characters).CombatPeriodSeconds);"
+        }
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3AvailabilityServer.cs",
+      "sha256": "10217850b5776606bd7e2903c81574e95fdbe4802544dcc9eb7060c8fff27603",
+      "selectedLines": [
+        {
+          "line": 71,
+          "text": "if(context.State.CombatUntilUnixSeconds>120)S3StorageRules.RecordCombat(draft.Storage,context.Session.Character,context.State.CombatUntilUnixSeconds-120,StorageSettings(context.Realm,draft.Characters).CombatPeriodSeconds);"
+        }
+      ]
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3LiveConfigurationServer.cs",
+      "sha256": "e1242ff7dfe5d75747f20c3f7a55b096096dc4cd9a89b72acaead7eb498d5ceb",
+      "selectedLines": [
+        {
+          "line": 34,
+          "text": "foreach(var combat in work.Realm.Storage.Combat)combat.BlockedUntilUnixSeconds=checked(combat.LastCombatUnixSeconds+settings.CombatPeriodSeconds);"
+        }
+      ]
+    }
+  ]
+}

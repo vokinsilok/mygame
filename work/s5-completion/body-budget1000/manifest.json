@@ -1,0 +1,35 @@
+{
+  "status": "BOUNDED_SOURCE_PROPOSAL_NOT_ACTIVE_NATIVE_LOAD_OR_CAPACITY_PASS",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs",
+      "beforeSha256": "21e6be3d0ac9d94bed7966efac400c041e4ddc2604678f4c510d6850af22fe99",
+      "proposedSha256": "71c3bd1a52c5515d0ea30f20787fff14acc2e3f6dbb4ff76aa26e311ea817bc9"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BuildReadiness.cs",
+      "beforeSha256": "deaed6c4ac002fad0b113d25dba6fd38d7d6c60c7838b27e0d5bd02c31f9a618",
+      "proposedSha256": "12b656b135bd34aca22271add89c556eda5da536d3e35ef5cc0568a6233d8a88"
+    }
+  ],
+  "change": "admission and durable frame participant range512→1000; configured default500 unchanged",
+  "unchangedSafetyBounds": {
+    "bodyBatch": 32,
+    "maximumTransactionCharacters": 128,
+    "framePageBytes": 2097152,
+    "maximumFramePages": 96,
+    "maximumPlanBytes": 201326592,
+    "maximumFinalEntityWritesAtFullPageBudget": 100,
+    "maximumTransactionEntities": 128
+  },
+  "codecSha256": "270a0f09ce753029165eea22c2afaf241e82fd6cdbdaf67e6ea58303fe115f81",
+  "newSaveOrFrameFields": false,
+  "UIDOrDataWrites": false,
+  "rollout": "next coherent83 after82; older reader82 refuses pending frames above512, no downgrade during an unresolved larger frame",
+  "remaining": [
+    "validate coherent build",
+    "few-client functional/regression only before final T5",
+    "1000-active/hotspot200 and frame/network/save/memory budgets measured only final T5"
+  ],
+  "activeCandidate82Untouched": true
+}

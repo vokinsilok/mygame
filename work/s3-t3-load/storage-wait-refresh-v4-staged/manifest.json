@@ -1,0 +1,80 @@
+{
+  "schema": "devgame-s3-storage-wait-refresh-v4-source-packet-v1",
+  "status": "SOURCE_PREPARED_REVIEW_PENDING",
+  "execution_ready": false,
+  "actual_execution": false,
+  "write_scope": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-wait-refresh-v4-staged",
+  "profile": "perimeter14-fifo-storage-v4-head-wake-wait-refresh",
+  "files": {
+    "load-clients-storage-wait-refresh-v4.py": {
+      "sha256": "4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc",
+      "bytes": 67778
+    },
+    "before/load-clients-storage-headwake-v3.py": {
+      "sha256": "77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178",
+      "bytes": 67722
+    },
+    "wait-refresh-v4.patch": {
+      "sha256": "febfa80cf25b3f610457a34e0066cf6d64c3b00a5475b3e3ca31fdb5ec95b29a",
+      "bytes": 964
+    },
+    "source-checks.json": {
+      "sha256": "991fb279711e9e5a7bc72d5f042ccfa326ac772fd354a16dd30f50b4a927c851",
+      "bytes": 1509
+    },
+    "README.md": {
+      "sha256": "21d06c7eff385bf3d8a8969371020ade0979afc0c0216dce461d648ea08bbc72",
+      "bytes": 2651
+    }
+  },
+  "inputs": {
+    "frozen_v3_driver": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-headwake-v3-staged/load-clients-storage-headwake-v3.py",
+      "sha256": "77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178"
+    },
+    "frozen_v3_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-headwake-v3-staged/manifest.json",
+      "sha256": "10566bddcf814d3fc451da6588000cf6790057a2eb1c74fdfefb3386de68e777"
+    },
+    "actual_v3_failed_summary": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261103-180451-72a180e8/summary.json",
+      "sha256": "9581d27f1af772a14d74ab308dd3de592c7eb8bb37c0caf0e3a118efdf2bd86b"
+    }
+  },
+  "delta": {
+    "new_behavior_code_lines": 1,
+    "profile_literal_changed": true,
+    "success_only_readonly_snapshot": true,
+    "existing_default_command_timeout_seconds": 25,
+    "existing_wait_seconds": 5,
+    "existing_wait_timeout_seconds": 8,
+    "old_sequence_or_expiry_mutated": false,
+    "queue_worker_routes_roles_caps_unchanged": true,
+    "ROOT_unchanged": "Path(__file__).resolve().parents[3]"
+  },
+  "source_proof": {
+    "inverse_equal_before": true,
+    "inverse_sha256": "77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178",
+    "nourish_restored_exact": true,
+    "AST_executed": false,
+    "project_imports_executed": false,
+    "CLI_executed": false,
+    "tests_executed": false
+  },
+  "future_binding": {
+    "runtime": null,
+    "phase": null,
+    "outer_bridge": null,
+    "outer_driver_sha256": null,
+    "once_marker": null,
+    "RO50": null,
+    "resources": null,
+    "source_review_accepted": false
+  },
+  "claims": {
+    "runtime_PASS": false,
+    "smoke_PASS": false,
+    "T3_PASS": false,
+    "old_failed_runs_and_once_preserved": true
+  }
+}

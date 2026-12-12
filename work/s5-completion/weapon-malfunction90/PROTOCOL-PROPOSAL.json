@@ -1,0 +1,39 @@
+{
+  "status": "STAGED_NOT_APPLIED",
+  "protocol": [
+    207,
+    208
+  ],
+  "semanticChange": "new persisted BoltState.Jammed and distinct appended clear action; prevent old client/server semantics",
+  "S3Protocol": 204,
+  "S4Protocol": 205,
+  "changes": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "beforeSha256": "a9dbe6a55cdd56da7fb5aa4157a0de764cbc911ff7a0252072da7690f364dc51",
+      "proposedSha256": "f992771f913f299a70f35130082ec76d670e68032d1e254fb1c05906d9fd9c62"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "beforeSha256": "9d11da7480f58336f5453cd893cdb9b8ac800c266dfe9bfb354bcd8f6a24f764",
+      "proposedSha256": "bc56711b4622793ad914952d8fa37d37d3e910cd53d62849b40b14547f2e7fb9"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4VehicleClientBridge.cs",
+      "beforeSha256": "2812dc4ec3992aa5e1b3dcd44543372ded951f1096705aa23898e1d56517242c",
+      "proposedSha256": "571ebbcaff9aea094c49e1c0d6853cbf28c7366929e5f63bd772fc900d49d819"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S4/Editor/S4Builder.cs",
+      "beforeSha256": "5651642f3252a200fabf61010a38837b4d25fc05abbd64ac5a105d7cfc151529",
+      "proposedSha256": "2ced4d7cf961aec2124e3c8782ce7c4d5d2a1c18dd5563c6b37865bdef93839b"
+    },
+    {
+      "path": "contracts/platform/GameplayProfileCompatibility.cs",
+      "beforeSha256": "ae245d28f6e79068202cdba9abe301479ce1c43a417cab94ec2e641bf0e0a687",
+      "proposedSha256": "83388fc6b8e692c5957f7a416594d81e1e7d5ba563fc9fa2f54ddf3b2728ea9c"
+    }
+  ],
+  "commonLauncherBinariesNotBuilt": true,
+  "strictDebugOwnerSessionProfileRunLoopbackGuardsPreserved": true
+}

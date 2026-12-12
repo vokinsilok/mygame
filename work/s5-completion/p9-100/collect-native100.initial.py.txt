@@ -1,0 +1,12 @@
+from pathlib import Path
+import argparse,hashlib,json
+R=Path('/Users/vokinsilok/DevGame');S=R/'work/s3-t3-stand/stands/t4-world-migration-r1/private'
+a=argparse.ArgumentParser();a.add_argument('case',choices=['native100-p9-r1','native100-p9-observer-r1','native100-p9-restore-r1']);o=a.parse_args();D=R/'work/s5-completion'/o.case
+H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+lines=[l for l in(D/'native.log').read_text(errors='replace').splitlines()if l.startswith('S4 native evidence: ')];assert len(lines)==1;N=Path(lines[0].split(': ',1)[1]);assert N.parent==S and not N.is_symlink();summary=json.loads((N/'summary.json').read_text());frames=[]
+for step in summary['steps']:
+ p=N/step['evidence'];assert H(p)==step['observed_sha256'];x=json.loads(p.read_text())
+ if step['kind']=='capture'and step['passed']:
+  c=x['capture'];q=N/c['file'];assert c['actual_screen_readback']and H(q)==c['sha256'];frames.append({'step':step['id'],'path':str(q),'sha256':H(q)})
+complete=summary['route_complete']and all(x['passed']for x in summary['steps'])and summary['client']['lease_cleanup_confirmed']and summary['client']['native_exit_code']==0
+proof={'status':'BOUNDED_NATIVE100_ROUTE_COMPLETE_REQUIRES_IMAGE_AND_DURABLE_AUDIT'if complete else 'FAILED_PARTIAL_NATIVE100_RETAINED','directory':str(N),'summarySha256':H(N/'summary.json'),'finished':complete,'steps':len(summary['steps']),'failure':summary.get('failure'),'frames':frames,'fullS5Acceptance':False};out=D/'RESULT.json';assert not out.exists();out.write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps(proof),flush=True);raise SystemExit(0 if complete else 1)

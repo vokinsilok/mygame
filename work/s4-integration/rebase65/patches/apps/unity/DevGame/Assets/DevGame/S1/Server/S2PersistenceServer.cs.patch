@@ -1,0 +1,104 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
+@@ -39,7 +39,7 @@
+         async Task FreezeDetached(Session s)
+         {
+             s.Freezing=true;
+-            try{if(!await SavePose(ulong.MaxValue,s)){s.VulnerableUntil=Time.realtimeSinceStartupAsDouble+1;return;}if(s.Player!=null){var obj=s.Player.GetComponent<NetworkObject>();if(obj.IsSpawned)obj.Despawn(true);else Destroy(s.Player.gameObject);s.Player=null;}var entry=sessions.FirstOrDefault(v=>v.Value==s);if(entry.Value!=null)sessions.Remove(entry.Key);}
++            try{if(!await SavePose(ulong.MaxValue,s)){s.VulnerableUntil=Time.realtimeSinceStartupAsDouble+1;return;}if(s.Player!=null){var obj=s.Player.GetComponent<NetworkObject>();if(obj.IsSpawned){obj.Despawn(true);ForgetS4Despawn(obj);}else Destroy(s.Player.gameObject);s.Player=null;}var entry=sessions.FirstOrDefault(v=>v.Value==s);if(entry.Value!=null)sessions.Remove(entry.Key);}
+             finally{s.Freezing=false;}
+         }
+         void CheckNlr(Session s,double now)
+@@ -77,7 +77,7 @@
+             Guid? entityCursor=null;
+             while(true){
+                 var page=await store.ReadEntitiesPageByKindAsync(worldId,new[]{"harvest","npc-stock","corpse"},entityCursor,128,lifetime.Token);if(page.Count==0)break;
+-                foreach(var record in page){if(record.Kind=="harvest"||record.Kind=="npc-stock")stockAnchors[record.EntityId]=Time.realtimeSinceStartupAsDouble;if(record.Kind=="corpse"&&!record.Tombstone){var body=S2Corpse.Decode(record.Payload);if(body.Id!=record.EntityId)throw new InvalidOperationException("S2_CORPSE_ID");corpses.Add(record.EntityId,record);}entityCursor=record.EntityId;}
++                foreach(var record in page){if(record.Kind=="harvest"||record.Kind=="npc-stock")stockAnchors[record.EntityId]=Time.realtimeSinceStartupAsDouble;if(record.Kind=="corpse"&&!record.Tombstone){var body=DecodeStoredCorpse(record);corpses.Add(record.EntityId,record);}entityCursor=record.EntityId;}
+             }
+             int s3Custody=await CountS3ResourceCustody(field);
+             if(s3Custody>0&&field!=null&&corpses.Values.Any(r=>S2Corpse.Decode(r.Payload).Items.Any(i=>i.Id==field.ItemId)))
+@@ -90,7 +90,12 @@
+                     if(record.Snapshot.FormatVersion<1||record.Snapshot.FormatVersion>ExpeditionState.Format)throw new InvalidOperationException("S1_SAVE_MIGRATION_REQUIRED");
+                     var state=ExpeditionState.Decode(record.Snapshot.State);if(state.CharacterId!=record.CharacterId)throw new InvalidOperationException("S1_SAVE_OWNER_INVALID");
+                     var temporary=new Session{Character=record.CharacterId,State=state,Version=record.Snapshot.Version};await PrepareCharacter(temporary,false);state=temporary.State;RememberS3Identity(state);
+-                    if(state.ArtifactId!=Guid.Empty){if(found||field==null||field.State!=WorldResourceState.Owned||field.ItemId!=state.ArtifactId||field.OwnerCharacterId!=state.CharacterId)throw new InvalidOperationException("S1_RESOURCE_OWNER_INVALID");found=true;}
++                    // В S4 много самостоятельных артефактов. Этот старый ресурсный verifier
++                    // по-прежнему проверяет ровно legacy field UID, а не первый произвольный Artifact.
++                    Guid trackedArtifact=S4WorldEnabled
++                        ? (field!=null&&state.Items.Any(item=>item.Template==S1ItemTemplate.Artifact&&item.Id==field.ItemId)?field.ItemId:Guid.Empty)
++                        : state.ArtifactId;
++                    if(trackedArtifact!=Guid.Empty){if(found||field==null||field.State!=WorldResourceState.Owned||field.ItemId!=trackedArtifact||field.OwnerCharacterId!=state.CharacterId)throw new InvalidOperationException("S1_RESOURCE_OWNER_INVALID");found=true;}
+                     cursor=record.CharacterId;
+                 }
+             }
+@@ -119,7 +124,7 @@
+                             WorldResourceMutation mutation=null;var resource=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);
+                             Guid operation=S1InventoryCatalog.DeterministicId(body.Id,"expiry");
+                             if(resource!=null&&resource.State==WorldResourceState.Owned&&body.Items.Any(i=>i.Id==resource.ItemId))mutation=WorldResourceMutation.RetireOwned(FieldKey,resource.Generation,resource.ItemId,body.OwnerCharacterId,operation);
+-                            var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,body.OwnerCharacterId,operation,new[]{new CharacterWrite(body.OwnerCharacterId,version,ExpeditionState.Format,state.Encode())},new[]{new EntityWrite(body.Id,"corpse",record.Version,S2Corpse.Format,record.Payload,true,record.ExpiresAt)},Encoding.UTF8.GetBytes("S2_CORPSE_EXPIRED"),mutation),lifetime.Token);
++                            var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,body.OwnerCharacterId,operation,new[]{new CharacterWrite(body.OwnerCharacterId,version,ExpeditionState.Format,state.Encode())},new[]{new EntityWrite(body.Id,"corpse",record.Version,record.FormatVersion,record.Payload,true,record.ExpiresAt)},Encoding.UTF8.GetBytes("S2_CORPSE_EXPIRED"),mutation),lifetime.Token);
+                             if(owner!=null)AcceptSurvivor(owner,state,result.Characters[0].Version,"Тело прежнего персонажа исчезло");corpses.Remove(body.Id);
+                             if(mutation!=null){field=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);BroadcastField();}
+                         }finally{if(owner!=null)owner.Busy=false;}
+@@ -240,6 +245,11 @@
+         }
+         void SendItemInspection(Session s,string corpseId,IReadOnlyList<S1InventoryItem> inventory,ulong? target=null)
+         {
++            if(!target.HasValue){
++                if(!Guid.TryParse(corpseId,out var id)||!corpses.TryGetValue(id,out var record))throw new InvalidOperationException("Тело недоступно");
++                var body=DecodeStoredCorpse(record);RequireCorpseAccess(s,record,body);inventory=body.Items;
++            }
++            if(S4WorldEnabled&&target.HasValue&&(!sessions.TryGetValue(target.Value,out var inspected)||S4CharacterSpace(inspected.Character)!=S4CharacterSpace(s.Character)))throw new InvalidOperationException("Персонаж находится в другом помещении");
+             var items=new JArray(inventory.Where(i=>i.ParentId==Guid.Empty).Select(i=>new JObject{["id"]=i.Id.ToString("D"),["name"]=i.Template.ToString(),["quantity"]=i.Quantity}));
+             var payload=new JObject{["corpse_id"]=corpseId,["items"]=items};if(target.HasValue)payload["target_client"]=target.Value;
+             string json=payload.ToString(Newtonsoft.Json.Formatting.None);if(Encoding.UTF8.GetByteCount(json)>16000)throw new InvalidOperationException("S2_CORPSE_VIEW_LIMIT");
+@@ -247,25 +257,33 @@
+         }
+         async Task LootCorpse(Session s,S2ActionJob job,ExpeditionState current)
+         {
+-            if(current.Vitals.Life!=S2LifeState.Conscious||current.Vitals.Sleeping)throw new InvalidOperationException("Обыск сейчас недоступен");
+-            var utc=DateTimeOffset.UtcNow;
+-            var nearby=corpses.Values.Where(r=>!r.Tombstone&&r.ExpiresAt>utc).Select(r=>new{Record=r,Body=S2Corpse.Decode(r.Payload)}).Where(v=>Vector3.Distance(s.Player.transform.position,new Vector3(v.Body.X,v.Body.Y,v.Body.Z))<=2.5f).OrderBy(v=>Vector3.SqrMagnitude(s.Player.transform.position-new Vector3(v.Body.X,v.Body.Y,v.Body.Z)));
+-            if(job.Item==Guid.Empty){
+-                var body=nearby.FirstOrDefault();if(body==null)throw new InvalidOperationException("Рядом нет доступного тела");
+-                SendItemInspection(s,body.Body.Id.ToString("D"),body.Body.Items);return;
+-            }
+-            var chosen=nearby.FirstOrDefault(v=>v.Body.Items.Any(i=>i.Id==job.Item&&i.ParentId==Guid.Empty));if(chosen==null)throw new InvalidOperationException("Предмет недоступен в ближайших телах");
+-            if(!busyEntities.Add(chosen.Body.Id))throw new InvalidOperationException("Тело занято");
+-            try {
+-                var fresh=await store.ReadEntityAsync(worldId,chosen.Body.Id,lifetime.Token);
+-                if(fresh==null||fresh.Tombstone||fresh.ExpiresAt<=utc)throw new InvalidOperationException("Тело исчезло");
+-                var body=S2Corpse.Decode(fresh.Payload);var proposal=S2Corpse.ProposeLoot(body,current,job.Item,utc);
++            // FinishSurvival прочитал сохранённый результат операции до входа в этот метод.
++            RequireNewCorpseLootIntent(s);
++            await s3Lane.WaitAsync(lifetime.Token);
++            Guid locked=Guid.Empty;
++            try{
++                RequireNewCorpseLootIntent(s);
++                var utc=DateTimeOffset.UtcNow;
++                var nearby=corpses.Values.Where(r=>!r.Tombstone&&r.ExpiresAt>utc).Select(r=>new{Record=r,Body=DecodeStoredCorpse(r)})
++                    .Where(v=>SameCorpseSpace(v.Body,s3Realm?.Storage,s.Character)&&Vector3.Distance(s.Player.transform.position,new Vector3(v.Body.X,v.Body.Y,v.Body.Z))<=2.5f)
++                    .OrderBy(v=>Vector3.SqrMagnitude(s.Player.transform.position-new Vector3(v.Body.X,v.Body.Y,v.Body.Z)));
++                var chosen=nearby.FirstOrDefault(v=>job.Item==Guid.Empty||v.Body.Items.Any(i=>i.Id==job.Item&&i.ParentId==Guid.Empty));
++                if(chosen==null)throw new InvalidOperationException("Нет доступного тела или предмета в вашем пространстве. Старому телу может требоваться подтверждение пространства администратором мира");
++                if(!busyEntities.Add(chosen.Body.Id))throw new InvalidOperationException("Тело занято");locked=chosen.Body.Id;
++                var fresh=await store.ReadEntityAsync(worldId,locked,lifetime.Token);if(fresh==null)throw new InvalidOperationException("Тело исчезло");
++                var body=DecodeStoredCorpse(fresh);RequireCorpseAccess(s,fresh,body);
++                corpses[body.Id]=fresh;
++                if(job.Item==Guid.Empty){SendItemInspection(s,body.Id.ToString("D"),body.Items);return;}
++                var proposal=S2Corpse.ProposeLoot(body,current,job.Item,DateTimeOffset.UtcNow);
+                 WorldResourceMutation mutation=null;var resource=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);
+                 if(resource!=null&&resource.State==WorldResourceState.Owned&&proposal.Receiver.Items.Any(i=>i.Id==resource.ItemId)&&!current.Items.Any(i=>i.Id==resource.ItemId))mutation=WorldResourceMutation.TransferOwnership(FieldKey,resource.Generation,resource.ItemId,body.OwnerCharacterId,s.Character);
+-                var result=await CommitWorldDurableAsync(new WorldTransaction(worldId,s.Character,job.Operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,proposal.Receiver.Encode())},new[]{new EntityWrite(body.Id,"corpse",fresh.Version,S2Corpse.Format,proposal.Source.Encode(),false,fresh.ExpiresAt)},SurvivalReceipt(job,"Предмет взят с тела"),mutation),lifetime.Token);
++                RequireCorpseAccess(s,fresh,body);
++                if(s.State.BodyId!=current.BodyId)throw new InvalidOperationException("Тело персонажа изменилось");
++                var request=new WorldTransaction(worldId,s.Character,job.Operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,proposal.Receiver.Encode())},new[]{new EntityWrite(body.Id,"corpse",fresh.Version,S2Corpse.Format,proposal.Source.Encode(),false,fresh.ExpiresAt)},SurvivalReceipt(job,"Предмет взят с тела"),mutation);
++                var result=await CommitWorldDurableAsync(request,lifetime.Token);
+                 AcceptSurvivor(s,proposal.Receiver,result.Characters[0].Version,"Предмет взят с тела");
+                 corpses[body.Id]=await store.ReadEntityAsync(worldId,body.Id,lifetime.Token);if(mutation!=null){field=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);BroadcastField();}
+-            }finally{busyEntities.Remove(chosen.Body.Id);}
++            }finally{if(locked!=Guid.Empty)busyEntities.Remove(locked);s3Lane.Release();}
+         }
+     }
+ }

@@ -1,0 +1,213 @@
+{
+  "schema": "devgame-s3-storage-busy-retry-v7-source-packet-v1",
+  "status": "SOURCE_PREPARED_REVIEW_PENDING",
+  "execution_ready": false,
+  "actual_execution": false,
+  "write_scope": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-busy-retry-v7-staged",
+  "profile": "perimeter14-fifo-storage-v7-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry",
+  "files": {
+    "load-clients-storage-busy-retry-v7.py": {
+      "sha256": "9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276",
+      "bytes": 78091
+    },
+    "before/load-clients-storage-resource-audit-v6.py": {
+      "sha256": "ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b",
+      "bytes": 72452
+    },
+    "before-v1/load-clients-storage-busy-retry-v7.py": {
+      "sha256": "1febbc6e6601511ea0ee0d30c4ee123a4da1d98efb7db032d61923d7b860b0cb",
+      "bytes": 77037
+    },
+    "before-v1/manifest.json": {
+      "sha256": "27a16bce805b3480932d3d950273175ad7f9a5fe702d05df00c5d114fe65679b",
+      "bytes": 7320
+    },
+    "busy-retry-v7.patch": {
+      "sha256": "def55c3f1d33fa885ec1f8909f37a9eabce475f305761badecaeb954547e2693",
+      "bytes": 10127
+    },
+    "terminal-error-retention-v7-v1.patch": {
+      "sha256": "ddf441579437a798a3490bce1b44cc35ba8a005ada6aec3ceffd2ce60364fd2a",
+      "bytes": 6527
+    },
+    "source-checks.json": {
+      "sha256": "2492852905856ea8929d4b22f7ae8d86022559078b84693ad96eba8b5e6f7dee",
+      "bytes": 12057
+    },
+    "README.md": {
+      "sha256": "e5f1011b885505bdb1b6b441a116c466d13325f7c12a27dfa136d3e3854827ed",
+      "bytes": 7991
+    }
+  },
+  "inputs": {
+    "work/s3-t3-load/storage-resource-audit-v6-staged/load-clients-storage-resource-audit-v6.py": {
+      "sha256": "ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b"
+    },
+    "work/s3-t3-load/storage-resource-audit-v6-staged/manifest.json": {
+      "sha256": "1acd18cfc98156b83929db862c7bb8ec2c70e2e1d9ae125ab2bd11d1d5fa3269"
+    },
+    "work/s3-t3-load/t3-load-meshy-smoke1-20261105-124135-d47b8650/summary.json": {
+      "sha256": "23c7f9d94f5a5a219879c344608fbcc7ff48be942e77910ea2822ccd220534b0"
+    },
+    "work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-dad350370695499c95c4b2e1ae281ba7/step-0025.json": {
+      "sha256": "bfb33a342884bedd66bc606e0b01e24fa0e73b28d7f179386860c80e514b5492"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": {
+      "sha256": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": {
+      "sha256": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639"
+    }
+  },
+  "source_contract": {
+    "only_exact_retry_error": "Участник занят другим действием. Повторите позже",
+    "retry_error_is_precommit_actor_busy": true,
+    "business_operation_computed_once_from_old_first_sequence_formula": true,
+    "same_operation_action_args_all_attempts": true,
+    "new_control_sequence_each_attempt": true,
+    "canonical_nonzero_explicit_request_operation_required": true,
+    "implicit_operation_and_item_action_generation_unchanged": true,
+    "request_error_internal_keyword": "_allow_request_error",
+    "keyword_is_wire_field": false,
+    "response_operation_must_match_request": true,
+    "maximum_attempts_total": 4,
+    "delay_between_attempts_seconds": 0.25,
+    "logical_request_budget_seconds": 25,
+    "existing_status_interval_plus1_read_slack_unchanged": true,
+    "old_step_and_old_deadline_rewritten": false,
+    "other_response_error_still_fatal": "NATIVE_ACTION_FAILED",
+    "completed_commands_count": "all validated complete replies including internal request response_error",
+    "actions_count": "successful status only",
+    "busy_aggregate_totals": [
+      "rejections",
+      "retry_attempts",
+      "successful_requests"
+    ],
+    "separate_busy_action_counters": true,
+    "retry_attempt_is_server_commit_proof": false,
+    "proofs_per_actor_extra_maximum": 2,
+    "proof_policy": "first busy only; corresponding same-operation success only",
+    "proof_fields": [
+      "path",
+      "sha256",
+      "sequence",
+      "operation"
+    ],
+    "failure_does_not_claim_success": true,
+    "new_unbounded_event_lists": 0,
+    "new_unconditional_RPC_snapshot_wait_poll_calls": 0,
+    "additional_actual_requests_only_after_exact_busy_reply": true,
+    "supply_use_aggregate_and_RSS_guard_unchanged": true,
+    "terminal_error_proofs_per_actor_extra_maximum": 1,
+    "terminal_error_proof_fields": [
+      "path",
+      "sha256",
+      "sequence",
+      "operation",
+      "status"
+    ],
+    "terminal_error_retention": "on every unsuccessful request exit retain last VALID matching response_error outside deque, before external storage finally; already unpinned first busy is allowed",
+    "terminal_error_separate_from_busy_proofs": true,
+    "successful_request_nonfirst_transient_busy_stays_prunable": true,
+    "matching_response_error_absent_does_not_invent_terminal_proof": true
+  },
+  "invariants": {
+    "measured_seconds": [
+      240,
+      600,
+      28800
+    ],
+    "service_concurrency": 1,
+    "roles": 14,
+    "smoke_roles": 5,
+    "late_credit": 0,
+    "cleanup_drain_seconds": 120,
+    "probe_command_limit": 4096,
+    "ordinary_cycle_seconds": 15,
+    "world_RSS_cap_MiB": 4096,
+    "V5_cleanup_proofs_per_actor": 2,
+    "other_routes_rest_caps_deadlines_unchanged": true
+  },
+  "static_proof": {
+    "inverse_equal_before": true,
+    "inverse_sha256": "ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b",
+    "allowed_blocks": [
+      {
+        "label": "honest_profile_and_finite_retry_constants",
+        "old_sha256": "a03219f4a064cb69f2f418ca194cbe5335e546547298c0ca341db637b64d14b6",
+        "new_sha256": "fb54f1f771b2e9f3904455b2fe3cec8e7aba1d1a153fe82bc20a700da1638e88"
+      },
+      {
+        "label": "bounded_actor_retry_state",
+        "old_sha256": "158f81b09b90f817bd111694ee1c94ec60e8cbaf6adeee2bbf176d3734c6cfd6",
+        "new_sha256": "72dcac320c1abed7e48fce8c9ad1d317229f2ca669bac548c7074269ecf263f9"
+      },
+      {
+        "label": "internal_request_flag_and_canonical_explicit_operation",
+        "old_sha256": "3543277181576a97690df7b7d67b1d536b2f2facdfce064fac30d383257f0aef",
+        "new_sha256": "6cfad8084bd6da9dd559fed5e1e74ef5f1ca11498dc3f7faba3c539845f52923"
+      },
+      {
+        "label": "internal_only_response_error_and_operation_identity",
+        "old_sha256": "45e60a2ae97462d18e3a1c13421f294c5ffc897897ad63fc507b30897ca03ddd",
+        "new_sha256": "9f3f3ce39b704eb1b9df33de46bd9140a77467e2b6d940e4d0a9011b9880affe"
+      },
+      {
+        "label": "all_validated_replies_count_only_successful_actions",
+        "old_sha256": "9dc3903d84ff4635c61bcf746399f6b3d95ef62de439b8207b828b59f66582e7",
+        "new_sha256": "4476b13e506293be89d1942bb2ac0165d8aa11e488bc64b71f7d9245bcb980f7"
+      },
+      {
+        "label": "single_logical_request_budget_and_two_pinned_busy_proofs",
+        "old_sha256": "3e88a80247440388d0f8b8a0d2a3bafb1c9a4402a9b35e853b1c34d38bd570cf",
+        "new_sha256": "7665efda90c1320029ea78b5997abc0a129d20594b7c35d78099031da4d61839"
+      },
+      {
+        "label": "summary_retry_totals_actions_and_minimal_proofs",
+        "old_sha256": "f245b1ded7d64c130293efdaaf57710b71fcb14511cec1ad19abf9d79f044711",
+        "new_sha256": "eb15afbd856b86f151b5da5e968f6749751ac4e49a7f08abb5a72c40615c6323"
+      }
+    ],
+    "finite_diff_opcode_count": 11,
+    "candidate_executed": false,
+    "AST_or_project_imports_executed": false,
+    "tests_CLI_compile_build_SQL_services_GUI_runtime_executed": false,
+    "P2_v1_inverse_equal": true,
+    "P2_v1_inverse_sha256": "1febbc6e6601511ea0ee0d30c4ee123a4da1d98efb7db032d61923d7b860b0cb",
+    "P2_v1_finite_diff_opcode_count": 4
+  },
+  "future_actual_pins": {
+    "required_full_source_count": 587,
+    "full_source587_manifest": null,
+    "full_source587_actual_count": null,
+    "build39_manifest": null,
+    "compile_witness": null,
+    "server_GameAssembly_sha256": null,
+    "runtime": null,
+    "phase": null,
+    "outer_bridge": null,
+    "once_marker": null,
+    "fresh_RO_baseline": null,
+    "fresh_RO_after": null,
+    "resources": null,
+    "source_review_accepted": false
+  },
+  "claims": {
+    "actual_busy_retry_success_verified": false,
+    "durable_consumption_proved": false,
+    "runtime_PASS": false,
+    "smoke_PASS": false,
+    "fifty_awake_PASS": false,
+    "eight_hour_PASS": false,
+    "T3_PASS": false,
+    "P2_runtime_retention_verified": false
+  },
+  "revision": 2,
+  "supersedes": {
+    "driver_sha256": "1febbc6e6601511ea0ee0d30c4ee123a4da1d98efb7db032d61923d7b860b0cb",
+    "manifest_sha256": "27a16bce805b3480932d3d950273175ad7f9a5fe702d05df00c5d114fe65679b",
+    "reason": "P2 terminal failed response_error could be pruned during later ordinary storage finally moves",
+    "v1_adopted": false,
+    "v1_actual_execution": false
+  }
+}

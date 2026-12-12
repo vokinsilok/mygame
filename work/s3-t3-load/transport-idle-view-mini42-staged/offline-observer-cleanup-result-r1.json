@@ -1,0 +1,48 @@
+{
+  "status": "OFFLINE_OBSERVER_P2_CLEANUP_REGRESSION_PASS",
+  "source_pins": {
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/transport-idle-view-mini42-staged/run-mini-r3-startup30-v2.py": "a1308c9e9fbad8d1c1d573473094abbbb50446835559cde6a4246b50136996c4",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/native-first-response30-staged/bind-startup30.py": "b758431c5175e355c6a707302405424717dde38e5c7236f2941a12e4d53f6b57",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b"
+  },
+  "runner_sha256": "7c1fb37597888bb0cf622f07e717673c11aa88f74fb12754858dd041bc7c290f",
+  "cases": [
+    {
+      "case": "early_write_error",
+      "real_sdk_stop_reached": true,
+      "controlled_http_calls": [
+        "sessions/revoke",
+        "sessions/current",
+        "logout"
+      ],
+      "event_count": 1,
+      "error_type": "OSError",
+      "postcleanup_marks_run_failed": true
+    },
+    {
+      "case": "event_bound",
+      "real_sdk_stop_reached": true,
+      "controlled_http_calls": [
+        "sessions/revoke",
+        "sessions/current",
+        "logout"
+      ],
+      "event_count": 2048,
+      "error_type": "AssertionError",
+      "postcleanup_marks_run_failed": true
+    },
+    {
+      "case": "stop_end_write_error",
+      "real_sdk_stop_reached": true,
+      "controlled_http_calls": [
+        "sessions/revoke",
+        "sessions/current",
+        "logout"
+      ],
+      "event_count": 2,
+      "error_type": "OSError",
+      "postcleanup_marks_run_failed": true
+    }
+  ],
+  "ctor_native_network_SQL_or_real_session_actions": false
+}

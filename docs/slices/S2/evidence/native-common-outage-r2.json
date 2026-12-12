@@ -1,0 +1,45 @@
+{
+  "profile": "s2.0.2-dev",
+  "test_only": true,
+  "mode": "common-unavailable",
+  "elapsed_seconds": 35.089,
+  "passed": true,
+  "failure": null,
+  "observed": {
+    "common-stop_acknowledged": true,
+    "common_unavailable_observed": true,
+    "live_grace_after_common_failure": true,
+    "disconnect_after_outage_seconds": 28.628,
+    "common-start_acknowledged": true,
+    "same_character": true,
+    "inventory_preserved": true,
+    "money_preserved": true,
+    "ammunition_preserved": true
+  },
+  "clients": [
+    {
+      "samples": 148,
+      "pongs": 155,
+      "errors": 0,
+      "exit_code": 0,
+      "lease_cleanup_confirmed": true
+    },
+    {
+      "samples": 3,
+      "pongs": 7,
+      "errors": 0,
+      "exit_code": 0,
+      "lease_cleanup_confirmed": true
+    }
+  ],
+  "not_verified": [
+    "real_voice_devices",
+    "Windows_runtime",
+    "second_physical_computer",
+    "full_T2"
+  ],
+  "release": "s2.0.2-dev-macos-r3",
+  "sequence": 26,
+  "client_build": "Macr29",
+  "server_build": "LinuxARM64r19"
+}

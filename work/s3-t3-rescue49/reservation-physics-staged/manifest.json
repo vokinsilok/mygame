@@ -1,0 +1,136 @@
+{
+  "purpose": "devgame-s3-production-reservation-editor-physics-regression-staged",
+  "state": "SOURCE_PREPARED_NOT_INSTALLED_NOT_COMPILED_NOT_RUN",
+  "target_files": [
+    {
+      "staged": "S3ReservationPhysicsRegression.cs",
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3ReservationPhysicsRegression.cs",
+      "sha256": "c3386b86757081eac03e3a553ec9e3803125f1e055d33b1b10e6fe23826f3b73"
+    },
+    {
+      "staged": "S3ReservationPhysicsRegression.cs.meta",
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3ReservationPhysicsRegression.cs.meta",
+      "sha256": "fb31902e2909be8331a1b3d2bb7a4204543ac5c0613aa0dcab015d030604abc0"
+    }
+  ],
+  "lines": 127,
+  "readme_sha256": "f288c158f206fc5e7a3a8e3411d8dc503340480f7c5862cb42654af4b9a8d827",
+  "required_active_calendar_sha256": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311",
+  "active_calendar_sha256_at_source_prep": "27dbc002d288372e32f7987c442163b633a9ff70c46499975a65a63bb5239cbf",
+  "active_calendar_already_matches_candidate": false,
+  "protected_author_scene_meta_sha256_at_prep": {
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity.meta": "d6564fd7e04a80a56207c98bba3e494fbe2e9e78b8964f5f84f3b316c0d6a322",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity.meta": "e56694a3db5c9bb620dcb9971d6aaccadb6907417f1bd97656f3132a7f5adc2b",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity.meta": "34c7dcec0f21b4d34e1effe15e1f7924ca9a4b422305f2fb83c8aa685f895ead"
+  },
+  "read_source_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/DevGame.S1.Server.asmdef": "e9bfe045f2c5c27c55c2f4a1e6573a1c36e3f4f12f94d2638e9bc13bfa06a586",
+    "apps/unity/DevGame/Assets/DevGame/S1/Editor/DevGame.S1.Editor.asmdef": "26cc0cb57dec00ba25e6212daf1b6edc60e2f0ea973e64e43fa384fb7409136b",
+    "apps/unity/DevGame/ProjectSettings/ProjectVersion.txt": "56aead51018c992af406752e47c49e8d9458c70f00b983f4bb603b1b3afc223e",
+    "work/s3-t3-rescue49/reservation-fix-staged/manifest.json": "87723f6dd967ea108d91bb6707a5dbe5d9b3e36cd88758202a1765ac3ccc26a8",
+    "work/s3-t3-rescue49/reservation-fix-staged/after/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311"
+  },
+  "execution_contract": {
+    "environment_flag": "DEVGAME_S3_RESERVATION_QA=1",
+    "output_environment": "DEVGAME_S3_RESERVATION_QA_OUTPUT",
+    "editor_only_batchmode": true,
+    "required_project": "/Users/vokinsilok/DevGame/apps/unity/DevGame",
+    "dirty_scenes_before_after": 0,
+    "fresh_output_parent_empty": true,
+    "symlinks_rejected": true,
+    "private_output_creation": "Root command mktemp -d (700) +umask077 (600 files), output/log separate",
+    "file_mode": "CreateNew",
+    "output_limit_bytes": 65536,
+    "protected_hashes_before_after": "author3scene/meta +active calendar +fixture source/meta byte exact",
+    "new_production_helper": false,
+    "production_type_resolution": "AppDomain loaded assemblies only, no live NetworkManager/no assembly path search",
+    "real_private_invokes": [
+      "S1Dedicated.ReserveS3Point",
+      "S1Dedicated.UnlockS3Work"
+    ]
+  },
+  "physics_case": {
+    "floor_top_y": 0,
+    "owner_position": [
+      0,
+      0.03,
+      0
+    ],
+    "other_position": [
+      2,
+      0.03,
+      0
+    ],
+    "controller_height": 1.8,
+    "controller_radius": 0.3,
+    "controller_skin": 0.08,
+    "production_reserve_searchNearby": false,
+    "owner_gravity_move": [
+      0,
+      -0.01,
+      0
+    ],
+    "owner_XZ_delta_max": 0.01,
+    "owner_disabled_before_query": true,
+    "other_move_before_and_after_cleanup": [
+      -2,
+      0,
+      0
+    ],
+    "actual_cleanup_sessions_cleared": true,
+    "actual_dedicated_sessions_empty": true,
+    "assertions": [
+      "production reservation created/enabled/default layer/non-trigger",
+      "GetIgnoreCollision owner true /other false",
+      "owner gravity Move XZ stable<=.01",
+      "default query sees reservation with owner disabled",
+      "other Move blocked before reservation",
+      "real Unlock disables/query cleanup",
+      "other Move crosses old reservation after cleanup",
+      "temporary objects/scene removed, clean original scene setup restored"
+    ]
+  },
+  "editor_destroy_boundary": {
+    "allowed_message_prefix": "Destroy may not be called from edit mode",
+    "log_capture_only_inside_real_unlock": "exact prefix classified only during production Unlock; log not suppressed",
+    "allowed_reflection_exception": "only known prefix after observed capsule.enabled=false",
+    "other_errors_exceptions_or_log_overflow": "FAILED",
+    "bounded_logs": "<=8 event entries/category plus1 direct known exception, <=1024chars/entry; no stack dumps",
+    "success_status": "SCOPED_PHYSICS_PASS_RUNTIME_DESTROY_UNVERIFIED",
+    "runtime_Destroy_lifecycle_claimed": false
+  },
+  "lifecycle_review": {
+    "S1Dedicated": "only AddComponent while not Play; enabled=false, game null, real sessions empty; Boot/Update not invoked; empty OnDestroy cancels/disposes only",
+    "S1Player": "RequireComponent PrototypeAvatar ->CC+NetworkObject; unspawned; no Game/server or OnNetworkSpawn invoked",
+    "work": "nested S3Work/Session reflection instances only; in-memory fake state; sessions cleared before cleanup prevents Project(unspawned)",
+    "global_physics_simulation_layer_settings_changed": false,
+    "author_scenes_saved_imported": false
+  },
+  "offline_source_checks": {
+    "delimiter_balance_only_not_compile": true,
+    "real_methods_invoked_once_each": true,
+    "production_IgnoreCollision_copy_absent": true,
+    "only_GetIgnoreCollision_assertions": true,
+    "no_Boot_Update_NetworkSpawn_Save_Import_Simulate_IgnoreLayer_calls": true,
+    "cleanup_clear_precedes_real_unlock": true,
+    "active_candidate_guard_precedes_temp_scene": true,
+    "CreateNew_64KiB_cap_present": true
+  },
+  "performed_here": {
+    "source_read_write_staging_only": true,
+    "active_writes": false,
+    "apps_Editor_compile_tests_SQL_services_native": false
+  },
+  "remaining": [
+    "Same reviewer source verdict, root install fixture/meta after calendar fix integration with S3B",
+    "Actual Editor compilation/run and private result/log review",
+    "Cold native Continue48/49 +real native cleanup lifecycle and50bootstrap after coherent canonical build"
+  ]
+}

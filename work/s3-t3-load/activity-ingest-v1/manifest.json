@@ -1,0 +1,120 @@
+{
+  "purpose": "devgame-s3-external-load-activity-ingest-v1",
+  "state": "FROZEN_SOURCE_PREPARED_NOT_EXECUTED_REVIEW_PENDING",
+  "execution_ready": false,
+  "targeted_retest_authorized_by_packet": false,
+  "offline_replay_source_ready": true,
+  "offline_replay_requires_same_review_and_explicit_Root_flag": true,
+  "preimage": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/activity-ingest-v1/before/tools/s3/load-clients.py",
+    "sha256": "f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c"
+  },
+  "active_original": {
+    "path": "/Users/vokinsilok/DevGame/tools/s3/load-clients.py",
+    "sha256": "f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c"
+  },
+  "external_driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-clients-activity-v1.py",
+    "sha256": "5da7f98c4f942cca80e03971b92fc5031dfd77b6d44a6da227d4f8478228a10b"
+  },
+  "external_driver_in_full459": false,
+  "external_driver_parents2_root": "/Users/vokinsilok/DevGame",
+  "compiled_canonical_source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json",
+    "sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14"
+  },
+  "compiled_source_count": 459,
+  "compiled_build_reference": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+    "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+  },
+  "runtime_binding": null,
+  "source_qualification": "active f6a/full459 remain unchanged; external separately pinned same-review carry required before Root addressed retest; no guard/apply/binary changes",
+  "protected_source_writes": [],
+  "source_checks": {
+    "AST_only_no_import_compile_or_replay_execution": true,
+    "exact_reverse_authorized_slices_returns_original_f6a": true,
+    "legacy_identity_freshness_owner_ready_rest_counter_jump_history_body_byte_exact_in_ingest": true,
+    "unchanged_Actor_methods_AST": [
+      "input_hz",
+      "near_cluster",
+      "in_cluster",
+      "sleeping_active",
+      "rest_transition",
+      "check_inventory",
+      "request",
+      "start",
+      "move",
+      "nourish",
+      "rest",
+      "cycle",
+      "storage_roundtrip",
+      "summary"
+    ],
+    "RestQueue_and_ServiceQueue_AST_exact": true,
+    "population_and_main_parser_AST_exact": true,
+    "history_deque_maxlen": 128,
+    "active_window_seconds": 60,
+    "real_motion_threshold_metres": 0.15,
+    "input_threshold_source": "same args.min_input_hz/default5; no override",
+    "view_predicate": "same counts[view]>0",
+    "worker_period_seconds_unchanged": 15,
+    "FIFO_storage_roles_unchanged": 14,
+    "diagnostic_max_bytes": 65536,
+    "diagnostic_max_actors": 50,
+    "diagnostic_mode": "one failure-only attempt; error recorded without replacing interval failure; no raw history/UID/inventory",
+    "gating_predicates": "same ready/life0/notSleep/notArrival/notControl/fresh/status+3/len>1/accepted+server+frame progression/inputHz/motion/view; decision cached once per sample",
+    "unix_clock_semantics": "same time.time wall-clock and freshness-before-older-ignore; no monotonic clock substituted for Unix snapshots",
+    "duplicate_old_timestamp": "strictly greater history time only; older latest ignored as before",
+    "all_other_source_byte_equal_after_reversing_allowed_slices": true,
+    "external_parents2_root": "/Users/vokinsilok/DevGame",
+    "external_not_in_full459": true,
+    "active_f6a_and_flat41bb_exact": true,
+    "new_driver_and_harness_executed": false
+  },
+  "files_sha256": {
+    "README.md": "b5123ffa8058fffceebd742ef67f989bd9bdf412db705fd546942d611afc3f6e",
+    "activity-ingest.patch": "5b2395d590e523fd285b508f2202e128fb6ade07467d1b2adebc3af70fb4fddc",
+    "source-checks.json": "42d910698d725b2c5d312fcb56facda0c5ec602b12cb2b257a49685b8a48c27f",
+    "staging-changes.json": "516a7e013a6c3a0bfefb1289ae29ea51b634c009482b34346ff510c3d88206d3",
+    "replay-source.py": "3d584c9faeb5f8f525d8600f43479c2f91ff92c27988f5f54068000d88962158"
+  },
+  "replay": {
+    "summary": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261102-021434-b13b2577/summary.json",
+      "sha256": "203d74dfca9f28a8dc6dac633d33ce9ad189fdf1c4b61cadd4230f2412bddecd"
+    },
+    "actual_rows": [
+      {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-cd339accfcdd4f73a77d6e93cc1cd3f9/step-0007.json",
+        "sha256": "14907ac2a885a462431acc79a0c1f7f425d1d735019fb1c3c344edb9ae6427f1"
+      },
+      {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-cd339accfcdd4f73a77d6e93cc1cd3f9/step-0008.json",
+        "sha256": "660761b8d2d349cc8ddd1d99cede66c54286ffe816a161d4c92efe07951b8674"
+      },
+      {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-cd339accfcdd4f73a77d6e93cc1cd3f9/step-0009.json",
+        "sha256": "205261ec8616edd3b0c4329c86464ef6577e7057a211328847fe71d156fe492c"
+      },
+      {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-cd339accfcdd4f73a77d6e93cc1cd3f9/step-0010.json",
+        "sha256": "3222f7d0cc71d654164a07c72d3fa7e40fde39694861ae9ce8cb1b7bf5caaa61"
+      },
+      {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-cd339accfcdd4f73a77d6e93cc1cd3f9/step-0011.json",
+        "sha256": "cad63b189dab448d5789466bec64006b01444a8063aff7a2479f42ac7026e122"
+      },
+      {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-cd339accfcdd4f73a77d6e93cc1cd3f9/status.json",
+        "sha256": "03ce958484e72e960e7ff61b28a206e00213e76bc7fea0d6b73c86833a6a5a01"
+      }
+    ],
+    "metrics_source": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/load-metrics.py",
+      "sha256": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271"
+    },
+    "scope": "only retained rows and guard mutations; old periodic history unavailable; no actual runtime/hardware/T3 claim"
+  },
+  "actual_compile_run_import_SQL_native_services_tests": []
+}

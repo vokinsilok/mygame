@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "beforeSha256": "8792b16dd94e8b2b6d587c19f4c34e5a9c281833dc759055a02edf637e158036",
+      "metaSha256": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae",
+      "afterSha256": "6d02818ca74f3f8722da744686f4beb446c9e2e895d4cd8d260d65e9b26ff035",
+      "metaUnchanged": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs",
+      "beforeSha256": "3023d6ca7362dd2687a118e9119aa978892cc7aafbfe8558c676f70b21f3537f",
+      "metaSha256": "36fc8e6cf119296ef6a7f3187bee855c9bc9b5eb5e1b212f55fad471631b245e",
+      "afterSha256": "808fea69e50dd016ce138854e9e31eb9f7f02308b07ecc37410f6ebe750cb829",
+      "metaUnchanged": true
+    }
+  ],
+  "failedCandidate": 78,
+  "readyObserved": false,
+  "failure": "S4_INTEREST_PREPARE_UNSPAWNED",
+  "frozenSourcesNeverRewritten": true,
+  "status": "APPLIED_SOURCE_REQUIRES_NEW_CANDIDATE_ACTUAL_BOOT",
+  "netcodeSource": "Library/PackageCache/com.unity.netcode.gameobjects@277a288a1cea/Runtime/Spawning/NetworkSpawnManager.cs:1571",
+  "netcodeSweepIncludes": "pre-instantiated registered NetworkObjects; FindObjects.ByType default excludes inactive",
+  "s4InterestGuardChanged": false,
+  "databaseWrittenByPatch": false,
+  "npcPropsOrAvatarsChanged": false,
+  "lifecycleGap": "One synchronous StartServer turn after durable restore/seat exits, before motor bind/publication/READY; no await/physics step",
+  "s5NlrMergeNote": "S1Dedicated preimage now differs from staged NLR package; integrate only its Session field hunk and retain this boot fix."
+}

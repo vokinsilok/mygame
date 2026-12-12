@@ -1,0 +1,338 @@
+{
+  "kind": "vehicle",
+  "model_id": "bicycle",
+  "label_ru": "Велосипед",
+  "seats": 1,
+  "empty_chassis_kg": 16,
+  "wheel_rigs": [
+    {
+      "index": 0,
+      "mesh": "Wheel_00",
+      "pivot": "WheelAnchor_00",
+      "position_unity_m": [
+        0,
+        0.35,
+        0.66
+      ],
+      "radius_m": 0.35,
+      "width_m": 0.048,
+      "steering": true,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-0"
+    },
+    {
+      "index": 1,
+      "mesh": "Wheel_01",
+      "pivot": "WheelAnchor_01",
+      "position_unity_m": [
+        0,
+        0.35,
+        -0.66
+      ],
+      "radius_m": 0.35,
+      "width_m": 0.048,
+      "steering": false,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-1"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "WheelAnchor_00",
+      "parent": "bicycle",
+      "local_position_unity_m": [
+        0,
+        0.35,
+        0.66
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WheelAnchor_01",
+      "parent": "bicycle",
+      "local_position_unity_m": [
+        0,
+        0.35,
+        -0.66
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_00",
+      "parent": "bicycle",
+      "local_position_unity_m": [
+        0,
+        0.94,
+        -0.2
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_00",
+      "parent": "Seat_00",
+      "local_position_unity_m": [
+        0,
+        0.69,
+        0.08
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_00",
+      "parent": "bicycle",
+      "local_position_unity_m": [
+        -0.95,
+        0.1,
+        -0.15
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SteeringPivot",
+      "parent": "bicycle",
+      "local_position_unity_m": [
+        0,
+        0.99,
+        0.48
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "CargoAnchor",
+      "parent": "bicycle",
+      "local_position_unity_m": [
+        0,
+        0.65,
+        -0.8
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "mechanical_meshes": {
+    "wheels": [
+      "Wheel_00",
+      "Wheel_01"
+    ],
+    "steering": "SteeringHandlebar",
+    "rotor": [],
+    "propeller": []
+  },
+  "collision_recommendation": {
+    "type": "compound_box_capsule_convex_hull; exclude glazing, cabin interior, fine details and spinning blades",
+    "wheel_colliders": "Use WheelAnchor_## centres and measured wheel radii, keep render meshes separate",
+    "mass_kg": 16,
+    "draft_m": 0,
+    "convex_hull_authoring_pending": true
+  },
+  "source_method": "original metric panel/loft/tube geometry, open glazing, driver dashboard/pedals and individual seats, separate service nodes; no external meshes",
+  "integration_status": "Blender/FBX осмотрены; Unity импорт, controller, shader, коллизии и игра не проверены",
+  "lods": [
+    {
+      "level": 0,
+      "screen_relative_transition_height": 0.45,
+      "triangles": 11984,
+      "vertices": 6168,
+      "bounds_unity_m": {
+        "min": [
+          -0.3712,
+          -0.01575,
+          -1.02575
+        ],
+        "max": [
+          0.3712,
+          1.11568,
+          1.02575
+        ],
+        "size": [
+          0.7424,
+          1.13143,
+          2.0515
+        ]
+      },
+      "meshes": [
+        "Wheel_00",
+        "Wheel_01",
+        "FrameTube",
+        "FrameTube.001",
+        "FrameTube.002",
+        "FrameTube.003",
+        "FrameTube.004",
+        "FrameTube.005",
+        "Fork",
+        "FootRest",
+        "Fork.001",
+        "FootRest.001",
+        "Saddle",
+        "CrankAxis",
+        "CrankArm",
+        "Pedal",
+        "CrankArm.001",
+        "Pedal.001",
+        "Chainring",
+        "ChainUpper",
+        "ChainLower",
+        "SteeringHandlebar"
+      ]
+    },
+    {
+      "level": 1,
+      "screen_relative_transition_height": 0.16,
+      "triangles": 6212,
+      "vertices": 3282,
+      "bounds_unity_m": {
+        "min": [
+          -0.3712,
+          -0.01549,
+          -1.02552
+        ],
+        "max": [
+          0.3712,
+          1.11791,
+          1.02551
+        ],
+        "size": [
+          0.7424,
+          1.1334,
+          2.05103
+        ]
+      },
+      "meshes": [
+        "Wheel_00_LOD1",
+        "Wheel_01_LOD1",
+        "FrameTube_LOD1",
+        "FrameTube.001_LOD1",
+        "FrameTube.002_LOD1",
+        "FrameTube.003_LOD1",
+        "FrameTube.004_LOD1",
+        "FrameTube.005_LOD1",
+        "Fork_LOD1",
+        "FootRest_LOD1",
+        "Fork.001_LOD1",
+        "FootRest.001_LOD1",
+        "Saddle_LOD1",
+        "CrankAxis_LOD1",
+        "CrankArm_LOD1",
+        "Pedal_LOD1",
+        "CrankArm.001_LOD1",
+        "Pedal.001_LOD1",
+        "Chainring_LOD1",
+        "ChainUpper_LOD1",
+        "ChainLower_LOD1",
+        "SteeringHandlebar_LOD1"
+      ]
+    },
+    {
+      "level": 2,
+      "screen_relative_transition_height": 0.045,
+      "triangles": 2976,
+      "vertices": 1664,
+      "bounds_unity_m": {
+        "min": [
+          -0.3712,
+          -0.01499,
+          -1.02524
+        ],
+        "max": [
+          0.3712,
+          1.11791,
+          1.02499
+        ],
+        "size": [
+          0.7424,
+          1.1329,
+          2.05023
+        ]
+      },
+      "meshes": [
+        "Wheel_00_LOD2",
+        "Wheel_01_LOD2",
+        "FrameTube_LOD2",
+        "FrameTube.001_LOD2",
+        "FrameTube.002_LOD2",
+        "FrameTube.003_LOD2",
+        "FrameTube.004_LOD2",
+        "FrameTube.005_LOD2",
+        "Fork_LOD2",
+        "FootRest_LOD2",
+        "Fork.001_LOD2",
+        "FootRest.001_LOD2",
+        "Saddle_LOD2",
+        "CrankAxis_LOD2",
+        "CrankArm_LOD2",
+        "Pedal_LOD2",
+        "CrankArm.001_LOD2",
+        "Pedal.001_LOD2",
+        "Chainring_LOD2",
+        "ChainUpper_LOD2",
+        "ChainLower_LOD2",
+        "SteeringHandlebar_LOD2"
+      ]
+    }
+  ],
+  "export": {
+    "unit": "metre",
+    "scale": 1,
+    "authoring": "Blender X right / -Y forward / Z up",
+    "fbx_axis_forward": "-Z",
+    "fbx_axis_up": "Y",
+    "apply_unit_scale": true,
+    "apply_scale_options": "FBX_SCALE_UNITS",
+    "add_leaf_bones": false,
+    "root_identity": true,
+    "unity_expected": "Y up / +Z forward; verify imported dimensions against bounds_unity_m"
+  },
+  "license": "../../LICENSE.txt",
+  "provenance": "Собственная геометрия/rig/keyframes/пиксели DevGame, 21.11.2026; сторонние ассеты не переносились",
+  "art_status": "рабочий игровой контент для интеграции; художественная и игровая приёмка не выполнены",
+  "generator_source_sha256": "dbfba3fc25f9092e521aaba22f0d237fbeafdacefe573c1edc388ceb79a7f79b",
+  "materials": [
+    "Paint_ServiceOlive",
+    "Steel_Dark",
+    "Steel_Edge",
+    "TyreRubber_PBR"
+  ],
+  "files": {
+    "blend": "vehicles/bicycle/bicycle.blend",
+    "fbx": "vehicles/bicycle/bicycle.fbx",
+    "blend_sha256": "645180c6128ded2844ea3f12c46370df0237d378ad76a4e7412259b734e87f54",
+    "fbx_sha256": "38f003d6706ae6ab62f3778147da6feb574dd6908fa512951f952e04fc1dd80a"
+  },
+  "preview": "previews/bicycle.png",
+  "interchange_inspection": {
+    "source_reopened": true,
+    "fbx_reimported": true,
+    "foreign_roots": 0,
+    "max_dimension_delta_m": 1.3373124598814456e-06,
+    "uv_present": true,
+    "root_identity": true,
+    "report": "../../../work/s4-integration/content-production/export-inspection.json"
+  }
+}

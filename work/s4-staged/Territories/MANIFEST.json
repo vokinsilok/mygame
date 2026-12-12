@@ -1,0 +1,87 @@
+{
+  "format": "devgame-s4-territories-source-v1",
+  "date_msk": "2026-11-07",
+  "status": "Написано; НЕ собиралось; НЕ проверялось в игре; независимого review не было",
+  "write_scope": "work/s4-staged/Territories/",
+  "active_runtime_changed": false,
+  "active_freeze_reference": "Mac40 / Windows18 / LinuxARM64r25 / source587",
+  "verification": {
+    "static_source_api_read": true,
+    "compiled": false,
+    "tests_written": false,
+    "tests_run": false,
+    "editor_import": false,
+    "gameplay_run": false,
+    "independent_review": false,
+    "services_started": false,
+    "downloads": false
+  },
+  "contracts": [
+    "TER-001..012",
+    "GRP-003",
+    "GRP-004",
+    "GRP-006",
+    "BAL-060..063",
+    "BAL-010"
+  ],
+  "outer_transaction": {
+    "existing_maximum_characters": 128,
+    "limit_changed": false,
+    "personal_awards": "immutable outcome entitlements; automatic durable delivery batches <=128, never login/menu gated",
+    "perrecipient_operation": "DeterministicId(right.Id, s4-personal-award)"
+  },
+  "input_pins_at_handoff": {
+    "CURRENT.md": "f5911bc773dbc8171f9956b00ed161225f807455bdcc02f3bfa5f85430787dce",
+    "docs/tasks/S4.md": "5e29bd7316aa591c70eb3375922347dd42b808535a19819a3819c6928bd8ac7a",
+    "agents/game/AGENTS.md": "94ab49cc6db39b05c392503bdfec30af90842a32e37799b398f14f099bc177e4",
+    "docs/spec/09-groups-territories.md": "89c0d0f4bb960ff1832783d0709eb7b14b5b1b0d9f32a20687d72ff2347d0013",
+    "docs/spec/18-balance.md": "48f33877a79e685ffa68ef6575b88016a67eac59dfd00d5fff0db2213105aad9",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs.meta": "8ce8b0bf1905c2afe8fe8a3b9380f63bd2ac8c3576e4a9c3d53592bc1d9e18c9",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Character.cs": "a444f46265041102e53625d28652129d31c464983bf89ed6df01b952d73cdd52",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs": "15af2f02e23af4970d434c008e28cb5e1093ea85175fba72fbc377872a62a439",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs": "c89f800ec65b0046b924f5af41578640d71634daabcb84855d5cfff07bdda860",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+    "packages/com.devgame.world/Runtime/Server/WorldTransaction.cs": "abe6f4c257b247932d2b4f3e4dec279154a0d5d91cf7551cf880b590eb337e62"
+  },
+  "coordinator_verified_input": "WorldTransaction.cs:45 MaximumCharacters=128; content not modified",
+  "artifacts": {
+    "HANDOFF.md": {
+      "sha256": "56faab07d6410ae48d5e174757668fb9158bf9cafc629976f2f718c72fd40c2c",
+      "bytes": 5242
+    },
+    "INTEGRATION.md": {
+      "sha256": "031dabd3cab6108fc79b3af28c46c02df3c5cc79d33a6ac70f841d43f092a208",
+      "bytes": 16788
+    },
+    "source/Assets/DevGame/S1/Runtime/S4Territories.cs": {
+      "sha256": "7b7cd01aa9414ce9a3017c0a447a5253dc7b87311296275a6516488df17cc1cf",
+      "bytes": 13444
+    },
+    "source/Assets/DevGame/S1/Runtime/S4Territories.cs.meta": {
+      "sha256": "4b6796bd2bb536a3a008f088b9f458e159ea3a5ef906de5ac8446c62a7690686",
+      "bytes": 60
+    },
+    "source/Assets/DevGame/S1/Runtime/S4TerritoryRewards.cs": {
+      "sha256": "203d53c90e0bf74ce9363e38c9c9c49dadfd4b97277334b281179e3391257a1f",
+      "bytes": 27739
+    },
+    "source/Assets/DevGame/S1/Runtime/S4TerritoryRewards.cs.meta": {
+      "sha256": "ba09ae5a0ea46811c31f29150e17f3a0c593129acb4ac46bdbdab448e897106c",
+      "bytes": 60
+    },
+    "source/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs": {
+      "sha256": "e2c675e37fe4d0077dce425c8ea0116d889bb9cc33a2cf65a9768d589aec669e",
+      "bytes": 48384
+    },
+    "source/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs.meta": {
+      "sha256": "39d204aa4dc433d825a433a323fbaf1a3a3c922f7babbfd897f7fcd8013a3d09",
+      "bytes": 60
+    }
+  }
+}

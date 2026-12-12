@@ -1,0 +1,78 @@
+{
+  "schema": "devgame-s4-native-ack-work-replay-v1",
+  "candidate": 75,
+  "release": "s4.0.0-dev-qa-r19",
+  "frozenManifestSHA256": "0f292ea876fd10278297037dc0d28811a759d19beed84918735f87efd63db154",
+  "phase": "work",
+  "operation": "fe4d590c-0eb1-5475-8355-647a9f9b1a26",
+  "realQuote": {
+    "evidence": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-8ea69b8a25e04e13919933f8d4e7e763/step-0002.json",
+    "sha256": "3569cfa628e8b60fc854533ac9e8e6477a91806fb334f21eb5c9e77822cd294e",
+    "amount": 7,
+    "fee": 0,
+    "total": 7
+  },
+  "sameOriginalIntentArgsAndOperation": true,
+  "replayRouteSHA256": "05f73e72d855c26bbc295f521fd5499b47bf3cd903f6309983fd98d257321b2f",
+  "adapterSHA256": "5f8cdd5bbaf5e1404a91764b12fbc70d873f08217ea69f118d940578d7197436",
+  "originalArgsSHA256": "993f2924a66a4e8c74e5163ce0ccf525aa8dd2640172218b6e1cf6b52f877bfc",
+  "beforeReceiptProof": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/evidence/t4-ack-before-qa19-bank75.json",
+    "sha256": "523d7ad47d31af001cbc87e6bb1c668b306fd408531697376b379089bdb7d36b"
+  },
+  "afterReceiptProof": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/evidence/t4-ack-after-qa19-bank75.json",
+    "sha256": "e59cf19d18df54a95038bfa69c276b3429f93b3b6c1674ed5c418651feb2e645",
+    "pgRamWrittenBytesMatch": true,
+    "writtenCharacters": 2,
+    "eachWrittenWasOnline": true
+  },
+  "firstNative": {
+    "directory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-8ea69b8a25e04e13919933f8d4e7e763",
+    "summarySHA256": "19b3d08b25dc82a5a68c4cbe2d3df522818d64be4400b6ef30fadf3eb3a6675e",
+    "routeComplete": true,
+    "terminal": {
+      "accepted": true,
+      "outcome": "committed",
+      "deliveryPending": true,
+      "replayed": false
+    },
+    "nativeExitCode": 0,
+    "leaseCleanupConfirmed": false
+  },
+  "replayNative": {
+    "directory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-c40a73cc493940aaad48dfe2ebadd258",
+    "summarySHA256": "af1a1afe31d1128df72978d0f92e423a1445d5b15429fc2bed3c8b0da4ec8c40",
+    "routeComplete": true,
+    "replayed": true,
+    "nativeExitCode": 0,
+    "leaseCleanupConfirmed": true
+  },
+  "replayReceiptProof": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/evidence/t4-ack-after-qa19-bank75-replay.json",
+    "sha256": "598a3f50cfe27caa5b0f167393a3724e0f376a2499166dd2e12f301bd11c92e5",
+    "receiptUnchanged": true
+  },
+  "conservation50": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/evidence/bank75-after-replay-conservation50.json",
+    "sha256": "d9be5f5099a8d194bc42782634e499e78845aed4c2084a78930794974206def6",
+    "summary": {
+      "characters": 50,
+      "allMoneyMatchesExpectedOnce": true,
+      "allBodiesExact": true,
+      "allCharactersExact": true,
+      "allFullItemsExact": true,
+      "receiptUnchangedAfterReplay": true,
+      "amount": 7,
+      "fee": 0,
+      "expectedMoneyDeltaOrdinals": [
+        0,
+        1
+      ],
+      "readOnly": true,
+      "resetReseedRefund": false
+    }
+  },
+  "scope": "ACTUAL_POST_DB_ACK_PUBLICATION_FAULT_TWO_ONLINE_WRITES_QUARANTINE_RESTART_SAME_INTENT_REPLAY; work phase only; not client network ACK loss/event/direct fault/combat prior/capacity/full T4/owner acceptance",
+  "reviewPending": true
+}

@@ -1,0 +1,93 @@
+{
+  "purpose": "devgame-s3-owner-reservation-self-collision-fix-staged",
+  "state": "STAGED_SOURCE_PREPARED_REVIEW_PENDING",
+  "targets": 1,
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "before_path": "work/s3-t3-rescue49/reservation-fix-staged/before/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "before_sha256": "27dbc002d288372e32f7987c442163b633a9ff70c46499975a65a63bb5239cbf",
+      "after_path": "work/s3-t3-rescue49/reservation-fix-staged/after/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "after_sha256": "da008b173df1c047f9820bb58f587c1127bca3f0168f9c290fe5aa24eb5ed311"
+    }
+  ],
+  "patch": {
+    "path": "work/s3-t3-rescue49/reservation-fix-staged/change.patch",
+    "sha256": "b79cbc1d5a589c2a13758e7463d831107cce484465c02c3efd30640e33c9db79",
+    "hunks": 1,
+    "removed_lines": 1,
+    "added_lines": 4,
+    "net_lines": 3
+  },
+  "readme_sha256": "a118b32a65b2cdb516cd24d34fac478492f5b86265c327c84d61a3021d7c42e5",
+  "source_and_historical_inputs_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs": "aa455c3ab47bf183950e3a3bedfddb35189f88c363c4fa50c07e4b480ef424f9",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0",
+    "apps/unity/DevGame/Assets/DevGame/S1/Prefabs/S1Player.prefab": "daff863e35f50940dea3585af9c02d4fb9b86db70c25dc3eed9b240c4a299c78",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs": "4c5691732377a5bf10143f3d304328096e7d5f0c71e1aae934444ecfc22a752d",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/DevGame.S1.Server.asmdef": "e9bfe045f2c5c27c55c2f4a1e6573a1c36e3f4f12f94d2638e9bc13bfa06a586",
+    "apps/unity/DevGame/ProjectSettings/ProjectVersion.txt": "56aead51018c992af406752e47c49e8d9458c70f00b983f4bb603b1b3afc223e",
+    "work/s3-t3-rescue49/runner-staged/rescue49-v8.py": "220ad51c30fc3dcc7750683bf75b2cf4b24d10640888dd4c956c69cab9e2dbd0",
+    "work/s3-t3-rescue49/runner-staged/rescue49-v9.py": "d8c717db192a31cfb308975e59ac78a575c01711e8353ac8c0ff4c2960af31d5",
+    "work/s3-t3-rescue49/runner-staged/runs/rescue-80745afc7ac34f8ab2f18b1559e9c435/summary.json": "20655cf2f7b8b3ce3dbfe580cf441ebb7b90bb873f5f705144ab3ffb3d742dfd",
+    "work/s3-t3-rescue49/runner-staged/runs/rescue-676720af78554b64a1f539ab0515a3cd/summary.json": "72fcb8c0092e2b680b4044fe076462ebc958ce159c6630f0e28b67c062a45918"
+  },
+  "source_callpath": {
+    "continue": "S3SpawnServer.ApplyS3SpawnSelection:49 -> ReserveS3Point with original pose, searchNearby=false",
+    "work_lock": "S3WorldServer.LockS3Work:237: Busy=true/ServerMovementAllowed=false",
+    "async_window": "S3WorldServer request:214 await CommitS3Work; finally:225 UnlockS3Work",
+    "gravity_move": "PrototypeAvatar.cs:293 disallows horizontal only; :348 calls MoveExtended; Locomotion:198–201 applies gravity and CC.Move",
+    "cleanup_unchanged": "S3WorldServer.UnlockS3Work:254 disables reservation Collider then Destroy",
+    "owner_root": "S1Player [RequireComponent PrototypeAvatar], Avatar=GetComponent; PrototypeAvatar [RequireComponent CharacterController]; prefab root fileID2657942205386467508 contains all3"
+  },
+  "change_contract": {
+    "pair_only": [
+      "new reservation CapsuleCollider",
+      "owner.GetComponent<CharacterController>()"
+    ],
+    "ignore": true,
+    "configured_before_final_SyncTransforms_and_any_await": true,
+    "reservation_registered_for_existing_finally_before_ignore_call": true,
+    "owner_null_or_no_CC": "skip IgnoreCollision; preserve prior behavior",
+    "other_characters_ignored": false,
+    "global_layer_ignore": false,
+    "layer_trigger_dimensions_queries_lifetime_changed": false,
+    "body_pose_money_items_or_requests_changed": false,
+    "no_new_driver": true,
+    "native_0_5m_guards_changed": false
+  },
+  "source_checks": {
+    "active_preimage_equals_staged_before_bytes": true,
+    "reverse_normalization_byte_exact": true,
+    "single_diff_hunk_exact": true,
+    "only_one_pair_ignore_call": true,
+    "no_IgnoreLayerCollision": true,
+    "query_lines_and_geometry_tokens_preserved": true,
+    "active_root_target_not_written": true,
+    "old_V8_V9_sources_and_fail_evidence_pinned_not_written": true
+  },
+  "api_availability": {
+    "project_unity": "6000.3.27f1",
+    "source_signature": "Physics.IgnoreCollision(Collider,Collider,bool); CharacterController : Collider",
+    "new_assembly_or_package_dependency": false,
+    "primary_docs": [
+      "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physics/ignorecollision",
+      "https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/charactercontroller"
+    ],
+    "compile_observed": false,
+    "runtime_collision_behavior_observed": false
+  },
+  "execution": {
+    "active_write": false,
+    "apps_Unity_compile_tests_SQL_services_native_executed": false,
+    "validation_kind": "read-only source comparison/hash/API documentation, no runtime/helper/framework"
+  },
+  "remaining": [
+    "Same independent source review and root exact preimage integration with S3B",
+    "Coherent canonical client/server compile",
+    "Addressed actual Continue no self-push, reservation blocks other actors/query as before, cleanup after work",
+    "Fresh clinical continuation new candidate; preserve .5m guard and all historical FAILs"
+  ]
+}

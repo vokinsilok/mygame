@@ -1,0 +1,20 @@
+{
+  "purpose": "devgame-s3-remote-equipment-own-network-manager-lookup-fix",
+  "status": "STAGED_NOT_APPLIED_PENDING_REVIEW_AND_TYPED_BOUNDARY",
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+  "before_sha256": "dcc85b724f9216f9b0c4008c8229102bcd650787aad507e9d870e451d83c890c",
+  "after_sha256": "45d9ebec809c1d8d9e8d8cdc3c6765c4d22c5e8903e488e3f68bd2c9e3ab5169",
+  "target_meta_sha256": "25ab648f8e2c98daa8837d13294d1198fb3af9afb965b2eeec242645d7a74d40",
+  "payload": "work/s3-t3-armor-remote-fix/staged/S1Player.cs",
+  "one_line_only": true,
+  "unchanged_source_map_sha256": "da4ba0f519c3b0dc7f3116de858b6f0ab6d0f4c0b38f4993ab2e538f47cce5a1",
+  "rationale": "Client remote S1Player.Game is never assigned (S1Game167 onlylocal); own associated NGO NetworkManager is on same GameObject as S2PresentationController. Resolve that existing component without global search, authority assignment or new RPC/NV/DTO/asset state. Existing Apply/Retry/haircover/ownfalse semantics remain.",
+  "actual_failure_summary_sha256": "0856acbffaa0ed980ac9a317c08f6c37909b735ac24a3ab7756b1fff3731b4ec",
+  "actual_remote_front_frame_sha256": "e334059adb66f71c38262bfd4075a4f15faaf22fda78d7b165e4f9f4994588d6",
+  "actual_inventory_good_frame_sha256": "f6eba5013517f9828bb33d37075472d17ec9a200d4f1a0c26026b9ce79ce00cf",
+  "authoritative_state_changes": false,
+  "scene_asset_or_meta_changes": false,
+  "network_protocol_changed": false,
+  "execute_before_actual_RO_complete": false,
+  "retest": "New coherent33/Windows11/Linux18; existing20UID/9720 buyer47,17/9985 observer48. Equip purchasedArmor+Helmet only/no buys; verify actualremote frontside/rear+inventorypreview+restore slots, typedUID/wallet/XP exact."
+}

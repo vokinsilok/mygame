@@ -1,0 +1,18 @@
+{
+  "before": "660c883cb843d89e2b0639911f9e86284f882cd541783205a08eb36e294f7f67",
+  "after": "fcc6e341fbc2d0f68614f59ae5199660ce0e19d7e7d9ab6132109da52252e0a3",
+  "full_inverse_exact_including_explicit_pinned_native95_96_97_extraUse0": true,
+  "added_block": "  // Последний Use0 подтверждён native97, но aggregate обновлялся только после wait98, прерванного cutoff.\n  if(o==0){\n   var pre=Read(P+\"native-dac5fc481fe042519d3e9c6fb48ec5ad/step-0095.json\",\"7d97f53a638cd12ef8ddba1782a7279129eab8684990f14620fbfed4e8e43d39\");\n   var hands=Read(P+\"native-dac5fc481fe042519d3e9c6fb48ec5ad/step-0096.json\",\"68e3f34afb2692a9422b8d9df1cda34bd8e8a320b14d7d1fdf0c60be23d6a79d\");\n   var used=Read(P+\"native-dac5fc481fe042519d3e9c6fb48ec5ad/step-0097.json\",\"6a161068efc2769e10c8b94ae2054fdb7c9b7073c8555d4151e9dd25f0decda3\");\n   Guid uid=Guid.Parse(\"133b6a12-3132-4ce8-8691-f4dfe2b4743d\");\n   foreach(var n in new[]{pre,hands,used})Need((string)n[\"run_id\"]==(string)a[\"run_id\"]&&(string)n[\"server_id\"]==(string)a[\"server_id\"]&&(string)n[\"owner_public_id\"]==(string)client[\"owner_public_id\"]&&(int)n[\"protocol\"]==204,\"EXTRA_USE0_NAMESPACE_OWNER\");\n   Need((int)hands[\"sequence\"]==96&&(string)hands[\"status\"]==\"item_action_confirmed\"&&(int)hands[\"last_action_result\"]==1&&(string)hands[\"last_action_operation\"]==\"0765f207-33c6-5e45-9cb5-aead21ed82a8\",\"EXACT_EXTRA_HANDS0_ACK\");\n   Need((int)used[\"sequence\"]==97&&(string)used[\"status\"]==\"item_action_confirmed\"&&(int)used[\"last_action_result\"]==1&&(string)used[\"last_action_operation\"]==\"8cd28587-18c7-5ef3-a33f-5b3d870583af\"&&(string)used[\"actor_message\"]==\"Вода выпита\",\"EXACT_EXTRA_USE0_ACK\");\n   foreach(var pair in new[]{(pre,0,750),(hands,9,750),(used,9,500)}){\n    var i=((JArray)pair.Item1[\"inventory\"]).Single(i=>(string)i[\"id\"]==uid.ToString(\"D\"));Need((int)i[\"template\"]==10&&(int)i[\"quantity\"]==1&&(int)i[\"slot\"]==pair.Item2&&(int)i[\"charge\"]==pair.Item3,\"EXACT_EXTRA_USE0_ITEM_DELTA\");\n   }\n   Need(expected.Items.Single(i=>i.Id==uid).WaterMl==750,\"EXTRA_USE0_CANONICAL_PRE\");expected=S2Rules.ProposeHands(expected,uid);string message;expected=S2Rules.ProposeUse(expected,uid,S2BodyPart.Chest,out message);expected.Validate();water+=250;actorWater+=250;uses++;\n  }\n",
+  "totals_replacements": [
+    [
+      "food==23&&water==8250&&uses==56",
+      "food==23&&water==8500&&uses==57"
+    ],
+    [
+      "food23 water8250ml uses56",
+      "food23 water8500ml uses57"
+    ]
+  ],
+  "old_failure_and_binary_retained": true,
+  "no_arbitrary_inventory_or_money_exceptions": true
+}

@@ -1,0 +1,159 @@
+{
+  "version": "realism-fp-v2",
+  "units": "metres",
+  "unity_axes": {
+    "right": "+X",
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "source_blender_axes": {
+    "right": "+X",
+    "up": "+Z",
+    "forward": "+Y"
+  },
+  "source_conversion": "B=(Ux,Uz,Uy), reflection with face winding corrected. Camera looks +Y Blender; right-hand weapon appears on screen right.",
+  "camera": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "forward": [
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "vertical_fov_degrees": 70,
+    "near_clip": 0.025,
+    "note": "Dedicated FP camera recommended; game world camera near .1 can clip close sleeves."
+  },
+  "WeaponRoot": {
+    "camera_relative_position": [
+      0.1899999976158142,
+      -0.17000000178813934,
+      0.36000001430511475
+    ],
+    "euler_degrees": [
+      0,
+      0,
+      0
+    ],
+    "bounds_world_unity": {
+      "min": [
+        0.1354999989271164,
+        -0.4859776198863983,
+        0.10900002717971802
+      ],
+      "max": [
+        0.24799999594688416,
+        -0.03700000047683716,
+        1.2785000801086426
+      ]
+    }
+  },
+  "sockets_weapon_local": {
+    "RightHandGrip": [
+      0.039,
+      -0.058,
+      0.06
+    ],
+    "LeftHandGrip": [
+      -0.04,
+      -0.1,
+      0.495
+    ],
+    "Muzzle": [
+      0,
+      -0.005,
+      0.922
+    ],
+    "Eject": [
+      0.039,
+      0.001,
+      0.315
+    ],
+    "ADS": [
+      0,
+      0.099,
+      0.251
+    ],
+    "RearIron": [
+      0,
+      0.086,
+      0.123
+    ],
+    "FrontIron": [
+      0,
+      0.086,
+      0.662
+    ]
+  },
+  "moving_pivots_weapon_local": {
+    "MagazinePivot": [
+      0,
+      -0.104,
+      0.305
+    ],
+    "BoltPivot": [
+      0.032,
+      0.001,
+      0.318
+    ],
+    "TriggerPivot": [
+      0,
+      -0.065,
+      0.187
+    ]
+  },
+  "arms": {
+    "r": {
+      "wrist_unity": [
+        0.2290000021457672,
+        -0.2280000001192093,
+        0.41999998688697815
+      ],
+      "elbow_unity": [
+        0.41999998688697815,
+        -0.47999998927116394,
+        0.14000000059604645
+      ],
+      "source_uv_preserved": true,
+      "source_weight_limit": 8,
+      "pose": "Baked articulated source finger joints into holding rest pose; rig retained with same influences"
+    },
+    "l": {
+      "wrist_unity": [
+        0.15000000596046448,
+        -0.27000001072883606,
+        0.8550000190734863
+      ],
+      "elbow_unity": [
+        -0.23000000417232513,
+        -0.4399999976158142,
+        0.36000001430511475
+      ],
+      "source_uv_preserved": true,
+      "source_weight_limit": 8,
+      "pose": "Baked articulated source finger joints into holding rest pose; rig retained with same influences"
+    }
+  },
+  "bounds_all_unity": {
+    "min": [
+      -0.2847481966018677,
+      -0.5470269918441772,
+      0.09182610362768173
+    ],
+    "max": [
+      0.4822808802127838,
+      -0.03700000047683716,
+      1.2785000801086426
+    ]
+  },
+  "placement_note": "FBX axis conversion -Z forward/Y up. A single import wrapper stays at camera origin with scale1. FP_ArmsRig vertices are already camera-relative; WeaponRoot inside FBX already has (.19,-.17,.36). Do not apply this offset twice. Native Unity orientation/skinning verification is pending.",
+  "geometry_note": "v2 receiver profile/ejection pocket/bevel normals revised; v1 rig, arm UV, bind hold and socket/pivot transforms preserved. Bounds remain conservative inherited v1 bounds."
+}

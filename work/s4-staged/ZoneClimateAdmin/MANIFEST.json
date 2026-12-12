@@ -1,0 +1,195 @@
+{
+  "package": "S4_ZONE_CLIMATE_ADMIN_1",
+  "date": "2026-11-07",
+  "written": true,
+  "mode": "source-only-staged",
+  "active_applied": false,
+  "siblings_written": false,
+  "compiled": false,
+  "tested": false,
+  "unity_imported": false,
+  "game_verified": false,
+  "independent_review": "not-run; unified T4",
+  "parent_manifests": {
+    "WorldHost": {
+      "path": "work/s4-staged/WorldHost/MANIFEST.json",
+      "sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968"
+    },
+    "LiveProfiles": {
+      "path": "work/s4-staged/LiveProfiles/MANIFEST.json",
+      "sha256": "4160498aa73fdb52b5b347cafe6b8050664a70d3bbda03bb643d74322aadc88d"
+    },
+    "Source03": {
+      "path": "work/s4-staged/composed/source-03/COMPOSITION.json",
+      "sha256": "381502ce8398fb5a8d231d2129e4cb066adb30abe696427b5e69d4e7e0c7e611"
+    },
+    "DurableWorldFrames": {
+      "path": "work/s4-staged/DurableWorldFrames/MANIFEST.json",
+      "sha256": "c1c411878cfefec7c232fc115998dfc08743f151ed3647642b687c7c8492da4c"
+    },
+    "ArtifactRestoreDependency": {
+      "path": "work/s4-staged/ArtifactRestore/MANIFEST.json",
+      "sha256": "0404b2afbaf2bf588d26857c9092ee34194d8dc8656ba606ffa66b8532ebc62b"
+    }
+  },
+  "counts": {
+    "modified_csharp": 17,
+    "new_csharp": 2,
+    "new_meta": 2,
+    "numeric_zone_climate_settings": 88
+  },
+  "patch": "integration.patch",
+  "baselines": "COMPOSE_BASELINES.json",
+  "copy_mapping": "copy_mapping.json",
+  "checks_performed": [
+    "targeted source reading and source authoring",
+    "baseline/output SHA256 inventory and patch packaging only"
+  ],
+  "checks_not_performed": [
+    "compiler",
+    "tests",
+    "Unity",
+    "services/DB/UI",
+    "independent review",
+    "game",
+    "capacity"
+  ],
+  "remaining": [
+    "guarded composition after T3 and coherent build",
+    "unified T4 review/game/durable/race/UNKNOWN/phase/dose checks",
+    "compose Main ArtifactRestore exact legacy-UID verifier; advanced births/census remains separate",
+    "unlisted authored content/live knobs remain outside this packet"
+  ],
+  "outputs": [
+    {
+      "path": "CHECKPOINT.json",
+      "sha256": "af7ce929a402069b942018f8160eef2d7a1f7c875462582e1c6024d4d9bbeaff",
+      "bytes": 653
+    },
+    {
+      "path": "COMPOSE_BASELINES.json",
+      "sha256": "95858b0ba682ebbe8e94b2d93eded599f01487703b959891ec4bb970983bbdfd",
+      "bytes": 14055
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "7b8d2d863bc0479b38dfd4919ca8180439e568c10c7d2a0e54bff00c706c418a",
+      "bytes": 16599
+    },
+    {
+      "path": "copy_mapping.json",
+      "sha256": "8c926b7803f4bd250f2608e16165b426ef6a2678b9562a4045ba4e4245bba4ff",
+      "bytes": 707
+    },
+    {
+      "path": "integration.patch",
+      "sha256": "9d3ca1c9af4068c9b03c7b918bf6c5c6df5c0736a538cc358df5559d1d18b664",
+      "bytes": 87874
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs",
+      "sha256": "a9ae795470b91f468c693d08e3034cfc402a094393feaed817cddc8d6246cb97",
+      "bytes": 10138
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "sha256": "f865f9f2097fd62b0de82649e701c8abb0f9b79fe146d2d31332fc4063e625b1",
+      "bytes": 109970
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs",
+      "sha256": "202c2346ba35cb38c2455093350c113f2d87cc7d21f4f52f024e5db46e1dbda5",
+      "bytes": 17551
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4LiveConfiguration.cs",
+      "sha256": "a07892ebedf43980b1806be02d12ee2db039c909d587b238299f71236099968f",
+      "bytes": 17121
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs",
+      "sha256": "7936fb6e918aa63f3310201b5fc800c0cc8f58d8dace07004f33cbb7fbbb3e3a",
+      "bytes": 13003
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs",
+      "sha256": "a30e62a143bf752777ac26efb403bcc9f7adb6599f11710075892a41e83e34df",
+      "bytes": 10008
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs",
+      "sha256": "18712c9bfacef5596f0100f151988b73e179d4e041c2a83d2e978ebde282d542",
+      "bytes": 11153
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs",
+      "sha256": "b02f2f82952ac3bb0c132a797348ac6ac22744a9d4477a740d9bd3ab08ad0fe8",
+      "bytes": 13549
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "sha256": "c82046e1c95a422cd95c77803610dcbe6f7aa423efa42cd6b3975218a6eea7b8",
+      "bytes": 37599
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "sha256": "0ee5ef686b6d138dd99659cc7c56356cf7c1b84b880e626c733b2f4395ce5976",
+      "bytes": 13538
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "sha256": "a9a18cab2e193460fb895b2cec246cbb739320446c064b0a181c46848659791f",
+      "bytes": 25520
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "sha256": "15c0e9ab6a93baa77294acc4cf60e638e8af65b3ca157b8f7828e6ecf695096e",
+      "bytes": 33909
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "sha256": "e82ff0d6d96af81f1e8623e2cb647d4d9fd0861b99b9d85653613dcf6dd1ac6a",
+      "bytes": 28500
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs",
+      "sha256": "f30c275c60741716242d176e8f7deaaff47e1ea50cc083228346fccfbba73471",
+      "bytes": 2874
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4LiveConfigurationServer.cs",
+      "sha256": "3f2fffd48c2e0212ddc61a878b14bb642af6b6f5f1800a2255c124d990775cb0",
+      "bytes": 4738
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "sha256": "23239e995521630e584b1c98b374390268b54a4d3ee4c8b1c9afc0939a9e84de",
+      "bytes": 27521
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs",
+      "sha256": "80ed84bd433e2879ebc099d087fa18fc8c0ead6a1f53b0fb40a9838334ee5128",
+      "bytes": 19509
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneClimateConfiguration.cs",
+      "sha256": "0bf6ed21f86608ea1da3fc695785b6e812bf411f38bcd686a7449ca16ff99336",
+      "bytes": 17528
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneClimateConfiguration.cs.meta",
+      "sha256": "8d35d596f86ad93e772efd9408e52e5c6be64bbf994e4844ba96ae7c8ddfa77e",
+      "bytes": 60
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneClimateAdministrationServer.cs",
+      "sha256": "43d3351752a6e52ce788a9929d71336f30fa5e51d8620a80e4835bc5c0dbd018",
+      "bytes": 16047
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneClimateAdministrationServer.cs.meta",
+      "sha256": "70419060316ad49bf22e7026f8cfded03e1e62d8564ab9bb265a9fbd409596ac",
+      "bytes": 60
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "devgame.s5.completion-work.v1",
+  "date_msk": "2026-12-09",
+  "status": "S4/T4 incomplete; S5 source preparation only",
+  "packages": [
+    {
+      "package": "ammo-state",
+      "patch": "work/s5-completion/ammo-state/ammo-state.patch",
+      "patch_sha256": "bfe91c502f7f583c992cc88ac3366cc462de99a3df956a913e623461b415f5af",
+      "scope": "INV-002/WPN-005 state integrity",
+      "status": "integrated-by-gameplay-root; uncompiled/unverified",
+      "verified_in_game": false,
+      "active_source_sha256": "ff2a09caad068616aaf6df866157bcf69b17f9529d3a62cba957bb07c447ec1f"
+    },
+    {
+      "package": "nlr-sanction",
+      "patch": "work/s5-completion/nlr-sanction/nlr-sanction.patch",
+      "patch_sha256": "30158e033f5fc6350bcd02701a525b72d5d31180ae7616694a4d9d30d84afdda",
+      "scope": "NLR-002/003 atomic death and world-ban",
+      "status": "prepared-not-integrated",
+      "verified_in_game": false
+    },
+    {
+      "package": "death-map",
+      "patch": "work/s5-completion/death-map/death-map.patch",
+      "patch_sha256": "b33ef75a3f267d5f375c0fc71be2795bea3e27949367162c0c38dec8d4775417",
+      "scope": "NLR-001 owner-only map",
+      "status": "prepared-not-integrated",
+      "verified_in_game": false
+    },
+    {
+      "package": "fatigue",
+      "patch": "work/s5-completion/fatigue/fatigue.patch",
+      "patch_sha256": "985b254caf77a1002518e40e16f4afe45fff7a45f82a3e837b2d32f0950d4eb1",
+      "scope": "HP-004 fatigue effects only",
+      "status": "prepared-not-integrated",
+      "verified_in_game": false
+    }
+  ],
+  "design_only": [
+    "k1-chamber/migration-design.json"
+  ],
+  "gap_matrices": [
+    "character-gaps.json",
+    "weapons-gaps.json"
+  ],
+  "runtime_blocker": "Unity Hub terms decision pending; no fresh Editor compile or game run",
+  "tests": "No tests or Unity launches in this source batch; final T5 pending",
+  "active_product_source_changes_by_main": false
+}

@@ -1,0 +1,32 @@
+"""Индекс стабильных файлов и предложение композиции, без изменения terrain."""
+from __future__ import annotations
+import hashlib,json
+from pathlib import Path
+ROOT=Path('/Users/vokinsilok/DevGame/assets-source/visual-slice/environment')
+assets=[]
+for part in ['architecture','vegetation']:
+    for asset in json.loads((ROOT/'v1'/f'geometry-{part}.json').read_text()):
+        for item in asset['lods']+([asset['collision']] if asset['collision'] else []):item['path']='v1/'+item['path']
+        asset['pivot']={'position':[0,0,0],'description':'ground-centred; Y=0 — опорная поверхность, дом включает фундамент/ступени; +Y вверх, фасад дома -Z'}
+        asset['lod_proposal']={'LOD0_screen_relative_height':.18 if asset['category']=='architecture' else .09,'LOD1_screen_relative_height':.025 if asset['category']=='architecture' else .015,'cull_screen_relative_height':.008,'status':'не проверено в Unity, подобрать интегратору по фактическому кадру'}
+        asset['collision_policy']='static non-convex MeshCollider from *_COL only; renderer disabled' if asset['collision'] else 'none: растительность декоративная; road uses existing terrain collision'
+        assets.append(asset)
+placements=[]
+def add(asset,x,z,yaw=0,scale=1):placements.append({'asset':asset,'local_position_m':[x,0,z],'yaw_degrees':yaw,'uniform_scale':scale,'height_policy':'предложение; integrator привязывает Y к существующему terrain без его редактирования'})
+for z in range(-36,37,12):add('road_asphalt_12m',0,z)
+for a,x,z,r in [('cottage_ivory',-11,-19,-90),('cottage_sage',11,-2,90),('cottage_clay',-10,16,-90),('shed_timber',16,13,90),('shed_timber',-17,-2,-90),('woodpile',8,7,90),('woodpile',-8,24,-90)]:add(a,x,z,r)
+for x,z in [(-6.5,-25),(-6.5,-21),(-6.5,-13),(-6.5,-9),(6.5,-10),(6.5,-6),(6.5,2),(6.5,6),(-6.5,10),(-6.5,14),(-6.5,22),(-6.5,26)]:add('fence_picket_4m',x,z,90)
+for x,z in [(-6.5,-17),(6.5,-2),(-6.5,18)]:add('gate_closed_34m',x,z,90)
+for x,z,s in [(-7,-30,1),(8,-17,.9),(-16,-13,1.13),(17,5,1.12),(-8,29,.94),(13,25,1.08),(-24,26,1.2),(23,-30,1.1),(-24,-28,1.15)]:add('birch_young',x,z,33*z,s)
+for x,z in [(-5.1,-23),(-5.1,-11),(5.1,-8),(5.1,5),(-5.1,13),(-5.1,25),(14,11),(-20,0)]:add('shrub_wild',x,z,z*13)
+for i in range(40):
+    z=-39+i*2;add('grass_verge',(-1 if i%2 else 1)*(3.45+(i%4)*.31),z,i*113,.8+(i%5)*.12)
+proposal={'status':'proposal-only, not approved geography/placement','extent_m':[100,100],'coordinate_system':'local XZ, Yup/metres; origin условный центр sample, road follows localZ','preserves_map006':True,'route_clearance':'проезжая часть [-2.8,+2.8]X; трава начинается >3.45m от оси; ограды на6.5m, дома >10m; высоту/склон/проход подтверждает world+Unity','limitations':['Road is a straight flat crowned overlay module; follow existing road/terrain, do not flatten terrain to this proposal.','Closed gates and house doors are static decorative boundaries; no enterable interior, opening gameplay or navigation promise.','No world/server coordinates are specified.'],'placements':placements}
+(ROOT/'v1/assembly-placement-proposal.json').write_text(json.dumps(proposal,indent=2,ensure_ascii=False)+'\n')
+handoff={'schema_version':1,'package':'VIS-002-environment','version':'ENVIRONMENT-KIT-1.0.0','state':'stable-export; Unity integration/review/QA/owner acceptance pending','component':'Zone/sample artistic content','backend':'N/A','server_id':'N/A for asset production; prototype-zone for integration only','approved_direction':{'path':'assets-source/visual-proposals/VIS-DIR-001/v1/environment-eye-level.png','sha256':'74cf4eb8a6237ee46448373a46725c2d5c845f4d1caa26b0ce9153b8775138b7','scope':'direction only'},'path_base':'assets-source/visual-slice/environment; all listed paths relative to this package root','units':'metres','up_axis':'+Y','forward_axis':'house facade -Z; road length Z','handedness':'right-handed vertex coordinates / OBJ outward winding; Unity importer orientation must be checked','scale_import':1.0,'source':'v1/source/build_environment.py','material_registry':'v1/materials.json','wavefront_mtl':'v1/materials.mtl','asset_index':assets,'placement_proposal':'v1/assembly-placement-proposal.json','standard_import':{'shader':'Standard (Builtin)','normal_texture_type':'NormalMap','normal_map_convention':'OpenGL +Y','base_color_srgb':True,'metallic_smoothness_srgb':False,'metallic_channel':'R','smoothness_channel':'A','normal_scale':.35,'texture_wrap':'Repeat','mesh_normals':'Import','mesh_tangents':'Calculate MikkTSpace','generate_lightmap_uvs':'enable for static architecture if baked lighting used; UV0 supplied, UV2 not authored','mtl_only':'MTL carries albedo and legacy bump references; full PBR from materials.json must be bound by Unity integrator','submesh_material_budget':'houses 10/11 materials, vegetation2/3; needs actual batching/profile, no performance claim'},'checks':{'actual_export_validation':'work/visual-slice-environment/export-validation.json','actual_blender_preview':'work/visual-slice-environment/architecture-export-preview.png','blender_preview_is_not_unity':True,'unity_import':'not-verified, next owner Unity integrator','independent_review':'pending, assigned by curator','owner_acceptance':'awaiting-owner after actual Unity screenshots'},'limitations':['Static exterior-only houses with closed doors/windows, no interior or door interaction.','House collision is simplified shell/foundation/entry steps; eaves/chimney/roof are visual-only and require decision if climbing is later implemented.','Vegetation is double-sided geometric leaves/blades with static branches; no wind/season shader/plant interaction.','Road mesh is an overlay asset; existing terrain remains authoritative, integration must avoid Z-fighting/floating edges and adapt to existing profile.','No actual Unity scale/collision/LOD/performance/light/night/fog acceptance performed by this author.','Authoring preview assembly is an illustrative composition, not approved geography.']}
+(ROOT/'HANDOFF.json').write_text(json.dumps(handoff,indent=2,ensure_ascii=False)+'\n')
+manifest={}
+for p in sorted(ROOT.rglob('*')):
+    if p.is_file() and p.name!='manifest-sha256.json' and '__pycache__' not in p.parts:manifest[str(p.relative_to(ROOT))]=hashlib.sha256(p.read_bytes()).hexdigest()
+(ROOT/'manifest-sha256.json').write_text(json.dumps({'algorithm':'SHA-256','version':handoff['version'],'files':manifest},indent=2)+'\n')
+print(json.dumps({'assets':len(assets),'lod0_triangles':sum(a['lods'][0]['triangles'] for a in assets),'manifest_files':len(manifest)},ensure_ascii=False))

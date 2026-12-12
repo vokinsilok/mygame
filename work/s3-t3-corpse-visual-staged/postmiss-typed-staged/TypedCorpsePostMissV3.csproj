@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup><BaseIntermediateOutputPath>obj-v3/</BaseIntermediateOutputPath></PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><NuGetAudit>false</NuGetAudit><EnableDefaultCompileItems>false</EnableDefaultCompileItems><DefineConstants>$(DefineConstants);DEVGAME_S3_CORPSE_POSTMISS_TYPED_V3</DefineConstants><AssemblyName>TypedCorpsePostMissV3</AssemblyName><OutputPath>bin-v3/$(Configuration)/net10.0/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program-v3.cs" />
+    <Reference Include="ScenarioFixture"><HintPath>/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/typed-reader/bin-v2/Release/net10.0/ScenarioFixture.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Npgsql"><HintPath>/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/typed-reader/bin-v2/Release/net10.0/Npgsql.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>/Users/vokinsilok/DevGame/work/s3-t3-corpse-visual-staged/typed-reader/bin-v2/Release/net10.0/Newtonsoft.Json.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

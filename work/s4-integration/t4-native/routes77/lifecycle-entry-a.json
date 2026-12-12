@@ -1,0 +1,85 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s4_v77_lifecycle_entry_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "entrySettle",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 3.6
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "viewSettle",
+      "kind": "wait",
+      "seconds": 0.4,
+      "timeout": 3.4
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0,
+        "arrival_selection_allowed": false,
+        "s4_content.manifest_sha256": "003021739da298c42c1afea758bbea21a2a36862d48b3f65e9db053811be350d",
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    },
+    {
+      "id": "normalWorldTicks",
+      "kind": "wait",
+      "seconds": 16,
+      "timeout": 19
+    },
+    {
+      "id": "contentQuery",
+      "kind": "request",
+      "action": "world-content-view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "ownerAfter",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.error": ""
+      }
+    },
+    {
+      "id": "after",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0,
+        "arrival_selection_allowed": false,
+        "s4_content.manifest_sha256": "003021739da298c42c1afea758bbea21a2a36862d48b3f65e9db053811be350d",
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    },
+    {
+      "id": "entryFrame",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

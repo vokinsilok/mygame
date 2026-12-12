@@ -1,0 +1,15 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -270,9 +270,10 @@
+             for(int i=0;i<S3DocumentNames.Length;i++){var version=result.Entities.FirstOrDefault(x=>x.Id==S3Entity(S3DocumentNames[i]));if(version!=null)s3Versions[S3DocumentNames[i]]=version.Version;}
+             foreach(var saved in result.Characters){var live=work.Sessions.FirstOrDefault(s=>s.Character==saved.Id);if(live==null)continue;
+                 var next=work.Characters[saved.Id];var previous=ExpeditionState.Decode(work.Before[saved.Id]);bool moved=Math.Abs(next.X-previous.X)>.1f||Math.Abs(next.Y-previous.Y)>.1f||Math.Abs(next.Z-previous.Z)>.1f;
+-                if(saved.Id==work.Actor&&(string)work.Request["action"]=="spawn-select"){arrivalChosenThisRun.Add(saved.Id);if(live.Player!=null)live.Player.ArrivalSelectionAllowed.Value=false;}
++                bool actorSpawnSelection=saved.Id==work.Actor&&(string)work.Request["action"]=="spawn-select";
++                if(actorSpawnSelection){arrivalChosenThisRun.Add(saved.Id);if(live.Player!=null)live.Player.ArrivalSelectionAllowed.Value=false;}
+                 bool system=(string)work.Request["action"]=="played-time"||((string)work.Request["action"]??"").StartsWith("calendar-",StringComparison.Ordinal);
+                 AcceptSurvivor(live,next,saved.Version,system?live.Player?.Message.Value.ToString()??"":saved.Id==work.Actor?work.Message:"Имущество обновлено");
+-                if(moved&&live.Player!=null)live.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);
++                if(live.Player!=null&&(moved||(actorSpawnSelection&&!live.Player.Avatar.Ready.Value)))live.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);
+             }
+             PresentS3Geometry(s3Realm);

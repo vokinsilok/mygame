@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "assetId": "pmk4",
+  "version": "v1",
+  "status": "staged-not-unity-verified",
+  "model": "source/raw/pmk4-original.glb",
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Полная маска с боковым фильтром; прозрачность визора и fit отдельно.",
+    "targetDimensionAxis": "longest",
+    "targetDimensionMeters": 0.32,
+    "uniformScaleToTarget": 0.16823219092608738,
+    "physicalDimensionsVerified": false
+  },
+  "targetAxes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "left"
+  },
+  "itemMapping": [],
+  "materials": "MATERIALS.json",
+  "inspection": "INSPECTION.json",
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "taskId": "01a197f5-242d-727e-b1e5-8ac083aaf4b8",
+    "taskIdConfirmed": true
+  },
+  "sourceFiles": [
+    {
+      "source": "assets-source/meshy/pmk4/v1/READY.json",
+      "staged": "provenance/READY.json",
+      "sha256": "7ee4a619314b7d9272771ddea315648967c3828ec32c2b3c641a9d728cbb0423"
+    },
+    {
+      "source": "assets-source/meshy/pmk4/v1/PASSPORT.json",
+      "staged": "provenance/PASSPORT.json",
+      "sha256": "5a22b25a966ca393daa81538e9453770e7de51e515b1e75afa9804319ce98c0f"
+    },
+    {
+      "source": "assets-source/meshy/pmk4/v1/raw/pmk4-original.glb",
+      "staged": "source/raw/pmk4-original.glb",
+      "sha256": "6a64d1aff37b6e50fb1ecb0ee26732c368faed457002ea4ea27710c8073c8fee"
+    }
+  ],
+  "textureSources": [
+    {
+      "original": "textures/original/glb-image-0.bin",
+      "sha256": "86a3a210090cf5e5676e1f9567a181c59d5b5ebb4cea5aa0befc4775f0ab24da",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-2.bin",
+      "sha256": "b47e82ea7c9f8b610f3840d26f9491ac9d0389c213dbae8baf89aa4cc2248536",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-1.bin",
+      "sha256": "2a9ff35122d37b7a6b9fca002871cf2bbd37f027c220c748e5887034dc545c49",
+      "role": "glTF-image",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "blockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "limitations": [
+    "Геометрия, масштаб, pivot, UV/LOD/коллизии и скрытые поверхности не проверены",
+    "S3ApprovedItemImporter frozen ItemsV2 не читает этот staging manifest без отдельной адаптации",
+    "Alpha metallic-smoothness — данные; не включать alphaIsTransparency для этой карты",
+    "Исходники сохранены; преобразованы только производные PNG, координаты модели не менялись"
+  ]
+}

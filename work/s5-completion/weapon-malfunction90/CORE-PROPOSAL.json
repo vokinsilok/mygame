@@ -1,0 +1,31 @@
+{
+  "status": "STAGED_NOT_COMPILED_NOT_APPLIED",
+  "changes": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs",
+      "beforeSha256": "a3abf1276ee6910dd9723e4576a441da004ce7ac039e81930fa5531e72650c49",
+      "proposedSha256": "cca4f1ab8c9df67ec2b177b74576b09b4de5a2994bfe62168631b109ce253924"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs",
+      "beforeSha256": "20559fb06457e0c2c4b4bcb8e5cce07f0d84eaf6a81957af5401da95c5cb570d",
+      "proposedSha256": "f7000eb8ed490650326d210037f475eb551d4e812420112a02ba985c3f3d5de7"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "beforeSha256": "9eb1aba3a322b5e3d78ce9ecf1ccbb4c9186174f567a3e747f835d7c7d226bf2",
+      "proposedSha256": "5a862ef2edad4e4749b17af403ec11ce31c1d29675f72e80d12b8718745a2c73"
+    }
+  ],
+  "plannedCharacterFormat": 8,
+  "plannedCorpseFormat": 6,
+  "plannedProtocol": 208,
+  "bytesLayoutUnchangedOnlyFormatTagAndNewValidatedBoltValue": true,
+  "unwrittenRandomSamplePolicy": "server-only single private draw before first immutable send; no new draw on replay or accepted retry",
+  "chanceTuning": "H>=95 =>0, quadratic wear capped25%, minimum weapon/mag H",
+  "newAction": "ClearWeaponMalfunction appended after all previous action IDs",
+  "clearBehavior": "existing ejection+feed tuple/UID/capacity-safe pure proposals, K1 closes/feeds, M700 left open empty",
+  "runtimeAndFpsAnimationServerGuiReaderMigrationStillPending": true,
+  "dataWritten": false,
+  "lastIntegrationUpdate": "validated forced proposal for one/two explicit local QA Fire IDs; clear first-send body/pose/damage/weapon-stamp fence"
+}

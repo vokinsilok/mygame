@@ -1,0 +1,156 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "execution_ready": false,
+  "run_id": null,
+  "server_id": null,
+  "route_id": "precision-posture-one-short-approach-pending",
+  "runtime_ref": null,
+  "candidate_ref": null,
+  "source_ref": null,
+  "current_typed_CP_ref": null,
+  "expected_owner": null,
+  "Root_current_goal_proposal_only": {
+    "x": -7.8,
+    "z": -2.97,
+    "not_a_latency_or_geometry_guarantee": true
+  },
+  "anchor_expected_unchanged": {
+    "x": -7.8,
+    "z": -3,
+    "axis_tolerance": 0.08
+  },
+  "steps": [
+    {
+      "id": "continue-saved",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "owner_public_id": null,
+        "life": 0,
+        "sleeping": false,
+        "arrival_selection_allowed": false,
+        "s3_control_blocked": false
+      }
+    },
+    {
+      "id": "close-initial",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 20
+    },
+    {
+      "id": "before-short-approach",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "owner_public_id": null,
+        "owner_aim_projection.stance": 0,
+        "current_position.x": null,
+        "current_position.y": null,
+        "current_position.z": null,
+        "money": null,
+        "inventory_count": null
+      }
+    },
+    {
+      "id": "one-prone-short-approach",
+      "kind": "move",
+      "x": null,
+      "z": null,
+      "tolerance": 0.05,
+      "stance": 2,
+      "sprint": false,
+      "timeout": 25,
+      "expect": {
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "shots": 0
+      }
+    },
+    {
+      "id": "neutral-prone-settle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 20
+    },
+    {
+      "id": "fresh-prone-settled",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "shots": 0,
+        "owner_aim_projection.stance": 2
+      }
+    },
+    {
+      "id": "explicit-standing-zero-delta",
+      "kind": "move",
+      "x": {
+        "$ref": "fresh-prone-settled.current_position.x"
+      },
+      "z": {
+        "$ref": "fresh-prone-settled.current_position.z"
+      },
+      "tolerance": 0.05,
+      "stance": 0,
+      "sprint": false,
+      "timeout": 20,
+      "expect": {
+        "current_position.x": {
+          "$ref": "fresh-prone-settled.current_position.x"
+        },
+        "current_position.z": {
+          "$ref": "fresh-prone-settled.current_position.z"
+        }
+      }
+    },
+    {
+      "id": "neutral-standing-settle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 20
+    },
+    {
+      "id": "standing-endpoint-lower",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "shots": 0,
+        "owner_aim_projection.stance": 0,
+        "current_position.x": {
+          "$gte": -7.88
+        },
+        "current_position.z": {
+          "$gte": -3.08
+        }
+      }
+    },
+    {
+      "id": "standing-endpoint-upper",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "shots": 0,
+        "owner_aim_projection.stance": 0,
+        "current_position.x": {
+          "$lte": -7.72
+        },
+        "current_position.z": {
+          "$lte": -2.92
+        }
+      }
+    }
+  ]
+}

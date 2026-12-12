@@ -1,0 +1,87 @@
+{
+  "status": "ACTUAL_EXTRACTED_PREFIX_AND_RECEIPT_METHODS_PASS",
+  "cases": [
+    {
+      "name": "actual_committed_food_receipt_without_item_replays_ACK1_without_timer_or_effect",
+      "passed": true
+    },
+    {
+      "name": "Aid_saved_receipt_needs_no_mutable_item_or_patient",
+      "passed": true
+    },
+    {
+      "name": "receipt_owner_mismatch_rejects_without_begin",
+      "passed": true
+    },
+    {
+      "name": "receipt_action_mismatch_rejects_without_begin",
+      "passed": true
+    },
+    {
+      "name": "receipt_item_mismatch_rejects_without_begin",
+      "passed": true
+    },
+    {
+      "name": "receipt_target_mismatch_rejects_without_begin",
+      "passed": true
+    },
+    {
+      "name": "receipt_part_mismatch_rejects_without_begin",
+      "passed": true
+    },
+    {
+      "name": "new_operation_defers_to_original_begin_after_busy_release_once",
+      "passed": true
+    },
+    {
+      "name": "suspended_lookup_authority_guard",
+      "passed": true
+    },
+    {
+      "name": "suspended_lookup_session_guard",
+      "passed": true
+    },
+    {
+      "name": "suspended_lookup_player_guard",
+      "passed": true
+    },
+    {
+      "name": "suspended_lookup_body_guard",
+      "passed": true
+    },
+    {
+      "name": "suspended_lookup_pending_guard",
+      "passed": true
+    },
+    {
+      "name": "suspended_lookup_survival_guard",
+      "passed": true
+    },
+    {
+      "name": "suspended_lookup_control_guard",
+      "passed": true
+    },
+    {
+      "name": "suspended_lookup_arrival_guard",
+      "passed": true
+    },
+    {
+      "name": "suspended_lookup_combat_guard",
+      "passed": true
+    },
+    {
+      "name": "inactive_entry_no_database_read",
+      "passed": true
+    },
+    {
+      "name": "corrupt_receipt_closes_same_active_session_without_ACK_or_begin",
+      "passed": true
+    },
+    {
+      "name": "database_failure_closes_same_active_session_and_releases_busy",
+      "passed": true
+    }
+  ],
+  "actual_receipt_sha256": "2e7747a5d162da1d1b12b03b69a75735337081f583fc82a62b6650a1fe961a7b",
+  "no_Unity_SQL_native_services_or_capacity_PASS": true
+}

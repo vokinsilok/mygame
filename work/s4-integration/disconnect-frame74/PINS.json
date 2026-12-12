@@ -1,0 +1,57 @@
+{
+  "schema": "devgame-isolated-source-packet-v1",
+  "packet": "disconnect-frame74",
+  "status": "RELEASED_SOURCE_ONLY_WRITER_RELEASED",
+  "activeWritten": false,
+  "executed": false,
+  "targets": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs",
+      "beforeSHA256": "92bf0147720425936f17e9ba4e01f0a32b90164b8d221f92fd7f9da0c28f06be",
+      "afterSHA256": "21e6be3d0ac9d94bed7966efac400c041e4ddc2604678f4c510d6850af22fe99",
+      "metaBeforeSHA256": "6893a52fa55af7c0ae41805b1900ccdf1c382cc797f10eaa5922a02dba2ce84e",
+      "metaAfterSHA256": "6893a52fa55af7c0ae41805b1900ccdf1c382cc797f10eaa5922a02dba2ce84e",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs",
+      "patch": "patches/S4DurableWorldFramesServer.cs.patch",
+      "patchSHA256": "b4311378009d5d2198ae86a1df3522099db260e083ceac1fe88376e90ccd9741"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4FrameSchedulingServer.cs",
+      "sha256": "03279f92ad6337c4a2627bb5069d01b683420734212771f1453b20b0d1df428b"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "sha256": "bdeee5b3c4deadb91054445d7a67ed76f0842abe95bcf7f777e805fa91aef68d"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "sha256": "ca45fa4674e33ad09bb1259c100c97c3d2d9bacfc43d38b535845c648f773d8d"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs",
+      "sha256": "044443ccc2981d5b3c223c1766655aea80fe2b38364a31d3668d89cab149caea"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs",
+      "sha256": "f46fe892ac9eb62d798a6163c4e12a5be58876ddfecfe0c48bae02acd9452b8a"
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs",
+      "sha256": "7cb358f3059583fe4ed3e01e538c60f3627a740c3f4808547cb5dd6f4fcb5c6e"
+    }
+  ],
+  "actualCause": "type-only runtime log; precise reachable pre-seal disconnect counterexample identified; actual runtime throw site unproven",
+  "artifacts": [
+    {
+      "path": "HANDOFF.md",
+      "sha256": "04291afbd419df080fd8a32091d7bbede11ba0382e40d10a4b09b9cc97143ee9"
+    },
+    {
+      "path": "preimages/DEPENDENCIES.json",
+      "sha256": "d9017d1718b5bebb8925e3ad9960edefd80dd873ad517e5413a46f6e6620bef2"
+    }
+  ]
+}

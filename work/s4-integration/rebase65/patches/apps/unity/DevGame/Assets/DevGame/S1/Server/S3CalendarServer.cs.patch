@@ -1,0 +1,57 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
+@@ -15,27 +15,31 @@
+             if(!s3Ready||actor?.Player==null||s3Presentation==null)return false;
+             var visit=s3Realm.Storage.Visits.FirstOrDefault(v=>v.CharacterId==actor.Character&&v.InvalidSinceUnixSeconds==0);
+             if(visit==null)return false;var room=s3Realm.Storage.Bunkers.FirstOrDefault(b=>b.Id==visit.BunkerId);
+-            return room!=null&&S3StorageRules.CanEnter(s3Realm.Society,s3Realm.Storage,room,actor.Character,DateTimeOffset.UtcNow.ToUnixTimeSeconds())&&s3Presentation.IsRoomCollisionReady(actor.Player.transform.position,.3f);
++            return room!=null&&S3StorageRules.CanEnter(s3Realm.Society,s3Realm.Storage,room,actor.Character,DateTimeOffset.UtcNow.ToUnixTimeSeconds())&&(S4WorldEnabled?s3Presentation.IsRoomCollisionReady(room.Id,actor.Player.transform.position,.3f):s3Presentation.IsRoomCollisionReady(actor.Player.transform.position,.3f));
+         }
+         void PresentS3Geometry(S3Realm realm)
+         {
+             if(s3Presentation==null)s3Presentation=game.GetComponent<S3WorldPresentation>()??game.gameObject.AddComponent<S3WorldPresentation>();
++            if(S4WorldEnabled)s3Presentation.ConfigureS4RoomScope(worldId,S4Content.GeometryGeneration);
+             s3Presentation.ApplyRooms(realm.Storage.Bunkers);s3Presentation.ApplyEquipment(realm.Storage.Equipment);
+         }
+-        S3StoragePoint ReserveS3Point(S3Work work,Guid characterId,S3StoragePoint around,bool searchNearby=true)
++        S3StoragePoint ReserveS3Point(S3Work work,Guid characterId,S3StoragePoint around,bool searchNearby=true,Guid destinationRoom=default)
+         {
+             var state=work.Characters[characterId];var owner=work.Sessions.FirstOrDefault(s=>s.Character==characterId)?.Player;
+             var offsets=searchNearby?new[]{Vector2.zero,new Vector2(1.5f,0),new Vector2(-1.5f,0),new Vector2(0,1.5f),new Vector2(0,-1.5f),new Vector2(3,0),new Vector2(-3,0)}:new[]{Vector2.zero};
++            if(!RequireS4Destination(work,characterId,destinationRoom,new Vector3(around.X,around.Y,around.Z),destinationRoom==Guid.Empty?(searchNearby?6:2):.5f))return null;
+             Physics.SyncTransforms();
++            var physics=S4PhysicsScene(S4WorldBootstrap.Space(destinationRoom));
+             foreach(var offset in offsets){
+                 Vector3 near=new Vector3(around.X+offset.x,around.Y,around.Z+offset.y);
+-                var supports=Physics.RaycastAll(near+Vector3.up*4,Vector3.down,10,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).Where(h=>h.normal.y>=.7f).OrderBy(h=>Math.Abs(h.point.y-near.y));
++                if(S4WorldEnabled&&!S4Content.CollisionReady(S4WorldBootstrap.Space(destinationRoom),near,.4f))continue;
++                var supports=S4PhysicsQuery.RaycastAll(physics,near+Vector3.up*4,Vector3.down,10,Physics.DefaultRaycastLayers).Where(h=>h.normal.y>=.7f).OrderBy(h=>Math.Abs(h.point.y-near.y));
+                 foreach(var hit in supports){
+                     var foot=new Vector3(near.x,hit.point.y+.09f,near.z);
+                     if(state.NlrZones.Any(z=>z.ExpiresUnixSeconds>work.Now&&Vector3.Distance(foot,new Vector3(z.X,z.Y,z.Z))<300))continue;
+-                    var hits=Physics.OverlapCapsule(foot+Vector3.up*.34f,foot+Vector3.up*1.5f,.3f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
++                    var hits=S4PhysicsQuery.OverlapCapsule(physics,foot+Vector3.up*.34f,foot+Vector3.up*1.5f,.3f,Physics.DefaultRaycastLayers);
+                     if(hits.Any(c=>owner==null||!c.transform.IsChildOf(owner.transform)))continue;
+-                    var reservation=new GameObject("Резерв перехода S3");reservation.transform.position=foot+Vector3.up*.9f;var capsule=reservation.AddComponent<CapsuleCollider>();capsule.height=1.8f;capsule.radius=.32f;work.Reservations.Add(reservation);
++                    var reservation=new GameObject("Резерв перехода S3");if(S4WorldEnabled)S4Content.PhysicsSpaces.MoveTransient(reservation,S4WorldBootstrap.Space(destinationRoom));reservation.transform.position=foot+Vector3.up*.9f;var capsule=reservation.AddComponent<CapsuleCollider>();capsule.height=1.8f;capsule.radius=.32f;work.Reservations.Add(reservation);
+                     var ownerController=owner!=null?owner.GetComponent<CharacterController>():null;
+                     if(ownerController!=null)Physics.IgnoreCollision(capsule,ownerController,true);
+                     Physics.SyncTransforms();
+@@ -58,7 +62,7 @@
+             PresentS3Geometry(realm);
+             if(command.Action==S3StorageAction.EnterBunker){
+                 var bunker=realm.Storage.Bunkers.SingleOrDefault(b=>b.Id==command.BunkerId)??throw new InvalidOperationException("Помещение не найдено");var entrance=settings.Entrances.Single(e=>e.Id==bunker.EntranceId);
+-                var destination=ReserveS3Point(work,work.Actor,S3StorageRules.InteriorPoint(bunker,entrance.Interior),false)??throw new InvalidOperationException("Вход занят. Дождитесь освобождения");
++                var destination=ReserveS3Point(work,work.Actor,S3StorageRules.InteriorPoint(bunker,entrance.Interior),false,bunker.Id)??throw new InvalidOperationException("Вход занят. Дождитесь освобождения");
+                 entrance.Interior=new S3StoragePoint{X=destination.X-bunker.InteriorOrigin.X,Y=destination.Y-bunker.InteriorOrigin.Y,Z=destination.Z-bunker.InteriorOrigin.Z};
+             }
+             if(command.Action==S3StorageAction.ExitBunker){
+@@ -113,7 +117,7 @@
+         {
+             long timingWait=S3TimingBegin();var timingLaneWait=s3Lane.WaitAsync(lifetime.Token);S3TimingWaiting(timingLaneWait);await timingLaneWait;S3TimingEnd(S3TimingPart.CalendarWait,timingWait);
+             long timingHold=S3TimingBegin();S3TimingOwn(S3TimingPart.CalendarHold,timingHold);
+-            try{if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count>0)await SettleOneS3Lot();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0){long timingPart=S3TimingBegin();await MaintainS3Calendar(true);S3TimingEnd(S3TimingPart.CalendarMaintain,timingPart);}long timingPlayed=S3TimingBegin();await CheckpointS3PlayedTime();S3TimingEnd(S3TimingPart.PlayedCheckpoint,timingPlayed);}
++            try{await DispatchS4ZoneCalendar();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count>0)await SettleOneS3Lot();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0){long timingPart=S3TimingBegin();await MaintainS3Calendar(true);S3TimingEnd(S3TimingPart.CalendarMaintain,timingPart);}long timingPlayed=S3TimingBegin();await CheckpointS3PlayedTime();S3TimingEnd(S3TimingPart.PlayedCheckpoint,timingPlayed);await CheckpointS4Territories();KickS4AwardDelivery();}
+             catch(OperationCanceledException){}
+             catch(Exception e){Debug.LogWarning("S3_CALENDAR_PENDING "+e.GetType().Name);}
+             finally{s3MaintenanceRunning=false;S3TimingRelease(S3TimingPart.CalendarHold,timingHold);s3Lane.ReleaseInline();}

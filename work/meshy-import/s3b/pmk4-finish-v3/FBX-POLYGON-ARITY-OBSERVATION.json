@@ -1,0 +1,28 @@
+{
+  "method": "Read-only FBX binary PolygonVertexIndex arity count; no Blender or exports",
+  "fbxPath": "PMK4_StaticDisplay_LOD0.fbx",
+  "fbxSHA256": "f249ea60f5b01f37afb0a900c6705ab9299d6ff501720f5648052aeb2161747c",
+  "fbxVersion": 7400,
+  "polygonArityCounts": {
+    "3": 16746,
+    "4": 522
+  },
+  "triangleFormula": "sum((polygonArity - 2) * polygonCount)",
+  "canonicalFBXPolygonArityTri": 17790,
+  "unityTriangleImportObservation": {
+    "path": "work/meshy-integration/PreviewProject/MeshyPreviewEvidence/S3B/PMK4_UNITY_AREA_DIAGNOSTIC.json",
+    "sha256": "4e78e4312686b0739ed14788a26273f0b248bec10b8fbc4fab440299a925f9f2",
+    "totalTriangles": 17790,
+    "repeatedIndexTriangles": 0,
+    "nearZeroAreaTriangles": 0
+  },
+  "observedBlenderRoundTripTri": 17785,
+  "historicalObservationEvidence": {
+    "path": "STATIC-DISPLAY-VERIFY.json",
+    "sha256": "825597e73992fdc62f332415a3938877d814017d310ead67fc632194ba7c2259"
+  },
+  "contradiction": "Blender roundtrip previously reported 17785; direct FBX polygon arity and Unity import both give 17790. Difference 5 remains an observed importer disagreement; no cause inferred.",
+  "unityVerified": false,
+  "inGameVerified": false,
+  "processesActive": false
+}

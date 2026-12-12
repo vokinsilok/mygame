@@ -1,0 +1,105 @@
+{
+  "purpose": "devgame-s3-s3b-load-sites-binding-staged",
+  "state": "STAGED_SOURCE_PREPARED_REVIEW_PENDING_NO_EDITOR_RUN",
+  "target_count": 2,
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs",
+      "before": "work/s3-t3-load/s3b-layout-staged/before/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs",
+      "before_sha256": "719ce0ea552bd35d5874c6a6fe361335536354ca2eed26f4c89725e8bc694b8c",
+      "after": "work/s3-t3-load/s3b-layout-staged/after/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs",
+      "after_sha256": "21c4e9c226fa731c60efb3ae6c5ad2eeea38be089ed1e9ebbbdfb615af337e1b"
+    },
+    {
+      "path": "tools/s3/isolated-world.py",
+      "before": "work/s3-t3-load/s3b-layout-staged/before/tools/s3/isolated-world.py",
+      "before_sha256": "5b31b72eefb261c9ee6f26c40f61fa614709aeab98f6f1e8331fcbb882300d9e",
+      "after": "work/s3-t3-load/s3b-layout-staged/after/tools/s3/isolated-world.py",
+      "after_sha256": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3"
+    }
+  ],
+  "patch_sha256": "be4d93beba7384886d4b57ef1c79bd34e85801c0f87736ff26666e1c760b4780",
+  "readme_sha256": "91080477651b97a5204d4bbf4c08e941de8a96792eb63bb93b6109d2d3d4c85b",
+  "diff": {
+    "hunks": 2,
+    "removed_lines": 2,
+    "added_lines": 2,
+    "net_lines": 0,
+    "only_literal_replacements": true
+  },
+  "expected_source_scene": "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity",
+  "expected_exact_author_hash_tuple": {
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity": "89a6749dc8d70dd8d4f1451d3a945c41731fe02be6886266fbc838e8dcf86da6"
+  },
+  "source_builder_binding": {
+    "path": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3Builder.cs",
+    "sha256": "a6792dd3ad94f6614365292bd5cd260fb6722196a08a2b2505ad76d3b6d9a617",
+    "PresentationScenePath": "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity"
+  },
+  "validator_contract": {
+    "scene_identity_exact": true,
+    "hash_keys": "protected3 author scenes +new S3B scene; exactly4 keys",
+    "hash_equality": "report.author_sha_before == report.author_sha_after == current four source file SHA256 dictionary",
+    "hash_computation_and_all_remaining_validator_code_byte_preserved": true,
+    "no_baked_hash_framework_or_auto_fallback": true
+  },
+  "report": {
+    "new_path": "work/s3-t3-load/load-sites-s3b-r1.json",
+    "new_exists_at_prep": false,
+    "new_sha256": null,
+    "editor_execute_method": "DevGame.S1.Editor.S3NavigationDiagnostics.DumpLoadSites",
+    "CreateNew_first_only": true,
+    "required_runtime_verified": false,
+    "old_reports_sha256_retained": {
+      "work/s3-t3-load/load-sites.json": "f52f1d7cca61c0bdcbf440fdf5d94251c75cfce3e7a240264b88f4b4520ebb09",
+      "work/s3-t3-load/load-sites-meshy-r1.json": "231307d37516d143c095bbcec909f0913a8b5934905ff79dbe77427eb0514d1f"
+    },
+    "editor_actual_run_by_prep": false
+  },
+  "driver": {
+    "path": "tools/s3/load-clients.py",
+    "untouched_sha256": "a7bc97640dc1aec1adeec8720097cc544bbf599a09e1fb13647a13fa854f442a",
+    "current_TRAFFIC_LAYOUT_SHA256": "231307d37516d143c095bbcec909f0913a8b5934905ff79dbe77427eb0514d1f",
+    "new_TRAFFIC_LAYOUT_SHA256": null,
+    "manual_single_literal_rebind_pending_actual_report_and_same_review": true,
+    "no_auto_discovery_rebind_or_guessed_hash": true
+  },
+  "unchanged_guards": [
+    "Exact project/nonPlay/dirty scene checks",
+    "Real MeshCollider/TerrainCollider ground support and slope/height/raycast checks",
+    "Capsule and bidirectional corridor checks /55 candidates/ordered passed.Take(50)",
+    "Author hash before/after and finally exact preservation",
+    "Report FileMode.CreateNew/exists rejection/runtime_verified=false",
+    "Report SHA/path/ownership/no symlink/maxsize/mode guards",
+    "Contract equality /all threshold numbers/selected50/count/candidate grid/spacing checks",
+    "loadclients fixed14storage roles/FIFO/pending latch/storage completion cutoff600s",
+    "50active/30designatedcluster/command/timing/resource thresholds unchanged"
+  ],
+  "source_checks": {
+    "both_active_preimages_match_staged_before": true,
+    "reverse_normalization_byte_exact_for_each_target": true,
+    "Python_AST_only_no_import_or_execution": true,
+    "all_other_CSharp_and_Python_bytes_preserved": true,
+    "old_reports_and_driver_hashes_checked_readonly": true,
+    "new_report_absent_checked_readonly": true
+  },
+  "required_sequence": [
+    "Same reviewer source acceptance",
+    "Root exact preimage apply2targets",
+    "Root actual Editor Dump to fresh load-sites-s3b-r1.json BEFORE final source freeze",
+    "Readonly exacttuple/contract/selected50/ordered50 known-pose review",
+    "Manual reviewed singleliteral load-clients TRAFFIC_LAYOUT_SHA256 rebind to actual report SHA",
+    "Root full source snapshot with actual file count",
+    "Canonical Mac29/Linux14/Win7 builds; actual runtime/load/soak gates later"
+  ],
+  "final_source_file_count": null,
+  "executed_here": {
+    "active_write": false,
+    "Unity_apps_SQL_services_native_seed_load_compile_tests": false
+  },
+  "other_writer_QA_helper_or_asmdef_touched_or_invoked": false,
+  "freeze": "Staged2targets/patch/README/manifest frozen; unknown actual reportSHA and driver rebind remain pending."
+}

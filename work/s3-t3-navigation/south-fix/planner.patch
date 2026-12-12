@@ -1,0 +1,36 @@
+--- a/work/s3-t3-navigation/plan-path.py
++++ b/work/s3-t3-navigation/plan-path.py
+@@ -20,15 +20,17 @@
+     parser.add_argument('--start', type=coordinate, required=True)
+     parser.add_argument('--goal', type=coordinate, required=True)
+     parser.add_argument('--radius', type=float, default=.65)
++    parser.add_argument('--min-z', type=float, default=-5, help='Нижняя граница внутри actual dump; south uses -20')
+     parser.add_argument('--out', type=Path, required=True)
+     args = parser.parse_args()
+-    assert .35 <= args.radius <= 1 and not args.out.exists()
++    assert .35 <= args.radius <= 1 and -20 <= args.min_z <= -5 and not args.out.exists()
+     data = json.loads(args.dump.read_text())
++    assert data['selection']['min_z'] <= args.min_z and data['selection']['max_z'] >= 22
+     blocks, ignored = [], []
+     for c in data['colliders']:
+         lo, hi = c['min'], c['max']
+         # Плоский пол/ступени и крыши не являются стенами на уровне тела.
+-        reason = ('below_body' if hi['y'] <= .55 else 'above_body' if lo['y'] >= 2.2 else
++        reason = ('below_body' if hi['y'] <= .35 else 'above_body' if lo['y'] >= 2.2 else
+                   'ground_surface_not_a_wall' if c['type'] == 'TerrainCollider' or
+                   hi['x']-lo['x'] > 25 and hi['z']-lo['z'] > 25 else None)
+         if reason:
+@@ -44,11 +46,12 @@
+         return [name for a,b,c,d,name in blocks if a <= x <= b and c <= z <= d]
+     def free(p):
+         x, z = world(p)
+-        return -18 <= x <= 18 and -5 <= z <= 22 and not blockers(p)
++        return -18 <= x <= 18 and args.min_z <= z <= 22 and not blockers(p)
+     start, goal = grid(args.start), grid(args.goal)
+     report = {'kind': 'static_bounds_planning_only', 'native_verified': False,
+               'start': args.start, 'goal': args.goal, 'grid_metres': step,
+               'expanded_radius_metres': args.radius, 'standing_body_top_metres': 2.2, 'blockers': len(blocks),
++              'minimum_z': args.min_z, 'ignored_below_metres': .35,
+               'ignored': ignored, 'start_blocked_by': blockers(start),
+               'goal_blocked_by': blockers(goal), 'waypoints': []}
+     if not free(start) or not free(goal):

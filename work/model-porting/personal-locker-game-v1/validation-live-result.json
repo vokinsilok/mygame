@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var root=DevGame.LockerPort.EditorTools.LockerPort.Root;var preview=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();var prefab=UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(root+\"/LockerClosed.prefab\"));UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(prefab,preview);UnityEngine.Physics.SyncTransforms();try{var renderers=prefab.GetComponentsInChildren<UnityEngine.MeshRenderer>();var levels=new System.Collections.Generic.List<object>();\nfor(int n=0;n<3;n++){\n var selected=renderers.Where(r=>r.name.EndsWith(\"LOD\"+n)).ToArray();int tris=selected.Sum(r=>r.GetComponent<UnityEngine.MeshFilter>().sharedMesh.triangles.Length/3);if(tris!=new[]{30414,5940,2620}[n]||selected.Length!=2||selected.Sum(r=>r.sharedMaterials.Length)!=8)throw new System.Exception(\"LOCKER_LOD_COUNTS\");\n levels.Add(new{level=n,tris,meshes=selected.Length,slots=selected.Sum(r=>r.sharedMaterials.Length),vertices=selected.Sum(r=>r.GetComponent<UnityEngine.MeshFilter>().sharedMesh.vertexCount),normalsFinite=selected.All(r=>r.GetComponent<UnityEngine.MeshFilter>().sharedMesh.normals.All(v=>float.IsFinite(v.x)&&v.sqrMagnitude>.5f)),uvRange=selected.Select(r=>new{r.name,min=r.GetComponent<UnityEngine.MeshFilter>().sharedMesh.uv.Aggregate(UnityEngine.Vector2.Min).ToString(),max=r.GetComponent<UnityEngine.MeshFilter>().sharedMesh.uv.Aggregate(UnityEngine.Vector2.Max).ToString()})});\n}\nvar data=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(root+\"/COLLISION_PROPOSALS.json\"));var boxes=prefab.GetComponentsInChildren<UnityEngine.BoxCollider>();\nvar collision=data[\"volumes\"].Select(b=>{var c=boxes.Single(x=>x.name==(string)b[\"name\"]);var sz=b[\"size\"];var wanted=new UnityEngine.Vector3((float)sz[0],(float)sz[2],(float)sz[1]);float centerError=UnityEngine.Vector3.Distance(c.transform.TransformPoint(c.center),DevGame.LockerPort.EditorTools.LockerPort.Convert(b[\"center\"]));float sizeError=UnityEngine.Vector3.Distance(c.bounds.size,wanted);if(centerError>1e-5f||sizeError>1e-5f)throw new System.Exception(\"LOCKER_COLLISION_COORDINATES\");return new{name=c.name,centerError,sizeError,parent=c.transform.parent.name};}).ToArray();\nvar t=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(root+\"/Derived/Paint_MetalSmooth.png\");var rt=new UnityEngine.RenderTexture(t.width,t.height,0,UnityEngine.RenderTextureFormat.ARGBFloat,UnityEngine.RenderTextureReadWrite.Linear);var active=UnityEngine.RenderTexture.active;var read=new UnityEngine.Texture2D(t.width,t.height,UnityEngine.TextureFormat.RGBAFloat,false,true);var samples=new System.Collections.Generic.List<object>();\ntry{rt.Create();UnityEngine.Graphics.Blit(t,rt);UnityEngine.RenderTexture.active=rt;read.ReadPixels(new UnityEngine.Rect(0,0,t.width,t.height),0,0);read.Apply();foreach(var pos in new[]{new UnityEngine.Vector2Int(0,0),new UnityEngine.Vector2Int(256,500),new UnityEngine.Vector2Int(900,900)}){var c=read.GetPixel(pos.x,pos.y);samples.Add(new{x=pos.x,y=pos.y,r=c.r,g=c.g,b=c.b,a=c.a});}}finally{UnityEngine.RenderTexture.active=active;UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(read);}\nvar textures=UnityEditor.AssetDatabase.FindAssets(\"t:Texture2D\",new[]{root}).Select(UnityEditor.AssetDatabase.GUIDToAssetPath).Select(p=>{var i=(UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath(p);return new{path=p,i.sRGBTexture,type=i.textureType.ToString(),alpha=i.alphaSource.ToString(),i.alphaIsTransparency,i.flipGreenChannel,wrap=i.wrapMode.ToString(),compression=i.textureCompression.ToString()};}).ToArray();\nvar result=new{version=UnityEngine.Application.unityVersion,levels,collision,samples,textures,lodThresholds=prefab.GetComponent<UnityEngine.LODGroup>().GetLODs().Select(l=>l.screenRelativeTransitionHeight),materials=renderers.SelectMany(r=>r.sharedMaterials).Distinct().Select(m=>new{m.name,shader=m.shader.name,m.shader.isSupported,metallic=m.GetFloat(\"_Metallic\"),gloss=m.GetFloat(\"_Glossiness\")}),play=UnityEditor.EditorApplication.isPlaying,dirty=UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene().isDirty};\nSystem.IO.File.WriteAllText(DevGame.LockerPort.EditorTools.LockerPort.Output+\"/validation.json\",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return new{counts=true,colliders=collision.Length,gpuSamples=samples.Count};\n\n}finally{UnityEngine.Object.DestroyImmediate(prefab);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);}\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "counts": true,
+        "colliders": 13,
+        "gpuSamples": 3
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

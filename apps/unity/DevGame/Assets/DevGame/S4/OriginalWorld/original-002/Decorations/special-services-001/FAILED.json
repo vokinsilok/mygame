@@ -1,0 +1,30 @@
+{
+  "schema": "devgame-s4-special-services-v1",
+  "sourceManifestSha256": "0d6c21e472e377b73afc2bfd1be623890f010647b40ad2d94b9aaf474aff5f75",
+  "waterRegions": {
+    "count": 1024,
+    "wet": 43,
+    "ownership": "half-open XZ; full-height disjoint tile cells",
+    "wetCoverage": "actual world transformed water triangles",
+    "flow": "explicit zero until measured flow authoring"
+  },
+  "dockMeasurementSurvey": [
+    {
+      "tile": "surface-21-26",
+      "surfaceY": 72.4086456,
+      "trianglesChecked": 2,
+      "wetEnvelopePassed": 2,
+      "bedClearancePassed": 1,
+      "dryShoreHits": 5,
+      "minimumShoreAboveWater": -1.98646545,
+      "maximumShoreAboveWater": 2.01504517,
+      "lastMeasuredShore": {
+        "x": 3618.97046,
+        "y": 72.94056,
+        "z": 6805.637
+      }
+    }
+  ],
+  "error": "System.IO.InvalidDataException: S4_DOCK_PILE_SUPPORT_RANGE\n  at DevGame.S4.SceneAuthoring.S4SceneAuthoringShared.Require (System.Boolean value, System.String reason) [0x0000a] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs:32 \n  at DevGame.S4.SceneAuthoring.S4SceneBindingsCreateNew.CreateSpecialServicesNew () [0x00551] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SpecialVehicleServicesCreateNew.cs:54 ",
+  "completedMutations": []
+}

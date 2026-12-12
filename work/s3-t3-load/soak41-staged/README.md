@@ -1,0 +1,5 @@
+# Source-подготовка отдельного soak41
+
+Никакойnamespace/seed/runtime не создавался: доactual50PASS этоисточникидляsameT3review. Common41reader меняетТОЛЬКОфиксированныйRUN наt3-soak-meshy-r1,6/9/9/source/launchconstraints прежние. Seedhelper клонируетreviewedreport2m39: толькоexplicit41/26buildlabels иhistoricalCACHE_SCOPEfixedнастарыйfixture-scene-fix-staged, чтобыпереноспапкине сменилcache11. ActualSOURCE/build/witness/freshcommonready/privatebinding Rootподставляетпосле50PASS; старый historicalcache11/исходныйproductionpopulation seeding/2MiBreportcap/180s/once/noexistingdata иall587/fullbundlechecks прежние. Обаfullinverse exact.
+
+CurrentG41collectors ужеaccept28800/1800/soak/soak-tail. Oldca458Soaksequencer genericbuildrefs/readysources поддерживаетclockgap5 иmain30360; прииспользованииparentтребуетсяDIRECTpinnedPython.APPimage, такчтобыself+childrenpsidentity не проходилиFrameworklaunchertransition. Этоотдельныйsource/invocationcarryдляsameReviewer, никакого8hPASS. Privateactualbindings/nullnamespaceздесьотсутствуют.

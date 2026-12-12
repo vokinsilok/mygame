@@ -1,0 +1,30 @@
+--- canonical33-host-resource/host-resource.py
++++ canonical37-host-resource/host-resource.py
+@@ -15,10 +15,10 @@
+ import uuid
+ 
+ ROOT=Path('/Users/vokinsilok/DevGame')
+-SOURCE=ROOT/'work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json'
+-SOURCE_SHA='41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14'
+-BUILD_SHA='9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e'
+-GA='bc24911dcae8cea36fc4d3085d94fbb9709a21fad00bc832a3fde39349adebb1'
++SOURCE=ROOT/'work/s3-t3-integration/candidate-37-lower-neck-fit/source-pins.json'
++SOURCE_SHA='3b8c77618dc633c736d0e9b4336b8d999b6854e7fb4ba9f8d8b22a9477eda64b'
++BUILD_SHA='c33dda2ab5de06632ec9e487787b1a37201e6367d28c66fd2399646be574ddf8'
++GA='316efb2f740d2e697de70c9a38d8ef38e9c0671fbdee230cd12c623045d97aa0'
+ 
+ def need(ok,code):
+     if not ok:raise ValueError(code)
+@@ -55,9 +55,9 @@
+     a=p.parse_args();need(a.execute_owned_readonly,'EXPLICIT_ROOT_READONLY')
+     bref={'path':str(Path(a.binding).absolute()),'sha256':a.binding_sha256};b=read(bref)
+     need(set(b)=={'purpose','execution_ready','collector_sha256','canonical_source','canonical_build','runtime','docker_observer_binding','seconds','phase','host_disk','pg_directories'},'BOUND_SCHEMA_NO_CREDENTIAL_FIELDS')
+-    need(b['purpose']=='devgame-s3-canonical33-host-resource-v1' and b['execution_ready'] is True and digest(Path(__file__).absolute())==b['collector_sha256'],'REVIEWED_BINDING_PENDING')
+-    need(b['canonical_source']=={'path':str(SOURCE),'sha256':SOURCE_SHA} and len(read(b['canonical_source']))==459,'CANONICAL_SOURCE459')
+-    need(b['canonical_build']=={'path':str(SOURCE.parent/'FROZEN_BUILD_HASHES.json'),'sha256':BUILD_SHA},'CANONICAL_BUILD33');read(b['canonical_build'])
++    need(b['purpose']=='devgame-s3-canonical37-host-resource-v1' and b['execution_ready'] is True and digest(Path(__file__).absolute())==b['collector_sha256'],'REVIEWED_BINDING_PENDING')
++    need(b['canonical_source']=={'path':str(SOURCE),'sha256':SOURCE_SHA} and len(read(b['canonical_source']))==587,'CANONICAL_SOURCE587')
++    need(b['canonical_build']=={'path':str(SOURCE.parent/'FROZEN_BUILD_HASHES.json'),'sha256':BUILD_SHA},'CANONICAL_BUILD37');read(b['canonical_build'])
+     runtime=read(b['runtime']);rp=Path(b['runtime']['path']);info=rp.stat()
+     need(stat.S_IMODE(info.st_mode)==0o600 and info.st_uid==os.getuid() and info.st_nlink==1,'OWN_PRIVATE_RUNTIME')
+     need(re.fullmatch('t3-(?:load|soak)-[a-z0-9-]{1,32}',runtime['run']) and re.fullmatch('[0-9a-f]{32}',runtime['run_id']) and str(uuid.UUID(runtime['server_id']))==runtime['server_id'],'LOAD_SOAK_NAMESPACE')

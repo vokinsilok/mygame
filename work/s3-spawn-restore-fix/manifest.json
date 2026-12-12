@@ -1,0 +1,36 @@
+{
+  "purpose": "S3/T3: staged generic bounded restoration of an obstructed stored pose",
+  "state": "STAGED_SOURCE_ONLY_RUNTIME_NOT_CHECKED",
+  "files": [
+    {
+      "target": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs",
+      "before": "work/s3-spawn-restore-fix/before/PrototypeAvatar.cs",
+      "after": "work/s3-spawn-restore-fix/after/PrototypeAvatar.cs",
+      "before_sha256": "7889872abd2e3f41a71cedba979d8fcaf077209cc153b7f9790aa3ccf0fb88a7",
+      "after_sha256": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690"
+    },
+    {
+      "target": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs",
+      "before": "work/s3-spawn-restore-fix/before/PrototypeAvatarLocomotion.cs",
+      "after": "work/s3-spawn-restore-fix/after/PrototypeAvatarLocomotion.cs",
+      "before_sha256": "a038e2c69d322bffc400f5568d4fba82414bcbe1b82f50eb80262ce2561c2317",
+      "after_sha256": "4c5691732377a5bf10143f3d304328096e7d5f0c71e1aae934444ecfc22a752d"
+    }
+  ],
+  "active_changed": false,
+  "compile": "not_run",
+  "unity_physics": "not_run",
+  "review": "pending_existing_T3_reviewer",
+  "authority_input_protocol_changed": false,
+  "unchanged_read_dependencies": [
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/CapsulePoseRestore.cs",
+      "sha256": "9a824db61f6d02b3955fe26cf2bfff828d19ec55c81213eb1870c73361f434f5"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Prefabs/S1Player.prefab",
+      "sha256": "daff863e35f50940dea3585af9c02d4fb9b86db70c25dc3eed9b240c4a299c78"
+    }
+  ],
+  "patch_sha256": "febbb86a3f2cf7446f56bd06c7e37ef8230f85fd88a474009484f33c777c4a57"
+}

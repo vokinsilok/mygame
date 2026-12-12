@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "assetId": "field_trousers",
+  "version": "v1",
+  "status": "staged-not-unity-verified",
+  "model": "source/raw/field_trousers-original.glb",
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Центр основания static bounds; rig/посадка не произведены.",
+    "evidence": "Прямое рабочее решение root: длина альтернативных полевых брюк около 0.98 м для static display; не замена Pants5 и не метрическая сертификация.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.98,
+    "uniformScaleToTarget": 0.5154254274202587,
+    "physicalDimensionsVerified": false
+  },
+  "targetAxes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "left"
+  },
+  "itemMapping": [],
+  "materials": "MATERIALS.json",
+  "inspection": "INSPECTION.json",
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "taskId": "01a19830-21c6-74f6-b4ea-2efa7d2b6fae",
+    "taskIdConfirmed": true
+  },
+  "sourceFiles": [
+    {
+      "source": "assets-source/meshy/field_trousers/v1/READY.json",
+      "staged": "provenance/READY.json",
+      "sha256": "f9c4f29c06df4d311f9ba29dcf492e0b05da3e110e52e20a51843063eaf35016"
+    },
+    {
+      "source": "assets-source/meshy/field_trousers/v1/PASSPORT.json",
+      "staged": "provenance/PASSPORT.json",
+      "sha256": "f6aea132878ade4a6fa3fdca83fa72b4a88a68c11caf8fa73d844da3d52be241"
+    },
+    {
+      "source": "assets-source/meshy/field_trousers/v1/raw/field_trousers-original.glb",
+      "staged": "source/raw/field_trousers-original.glb",
+      "sha256": "ffd0a420641e995d6e41ff1abf324a2ba3d94b9980b196b93828d1bfeb85fa4a"
+    }
+  ],
+  "textureSources": [
+    {
+      "original": "textures/original/glb-image-0.bin",
+      "sha256": "71af4c3ed2d06a0e73be6ff2532afbad641e42ea8fc7ec8c884fec1e3bceafe4",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-2.bin",
+      "sha256": "4b362b3752c16b24a74ce2d9e2a0e605a7c619c688fe3dcffc1954186855e8d4",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-1.bin",
+      "sha256": "1631f6c4aa6f5f9d87ff0f9ad921a40e3d66b676e9d1260a6a7d736bfb068c17",
+      "role": "glTF-image",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "blockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "limitations": [
+    "Геометрия, масштаб, pivot, UV/LOD/коллизии и скрытые поверхности не проверены",
+    "S3ApprovedItemImporter frozen ItemsV2 не читает этот staging manifest без отдельной адаптации",
+    "Alpha metallic-smoothness — данные; не включать alphaIsTransparency для этой карты",
+    "Исходники сохранены; преобразованы только производные PNG, координаты модели не менялись"
+  ]
+}

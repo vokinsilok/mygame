@@ -1,0 +1,36 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var result=new System.Collections.Generic.List<object>();foreach(string name in new[]{\"Idle\",\"Walk\"}){var clip=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.AnimationClip>(DevGame.VisualSlice.EditorTools.OwnerKolyaGenericSample.Root+\"/\"+name+\".anim\");int before=0,after=0,changed=0;foreach(var b in UnityEditor.AnimationUtility.GetCurveBindings(clip)){var c=UnityEditor.AnimationUtility.GetEditorCurve(clip,b);before+=c.length;var k=c.keys;if(k.Length>2&&k.Max(v=>v.value)-k.Min(v=>v.value)<.000001f){var simple=new UnityEngine.AnimationCurve(new UnityEngine.Keyframe(0,k[0].value),new UnityEngine.Keyframe(clip.length,k[0].value));UnityEditor.AnimationUtility.SetEditorCurve(clip,b,simple);after+=2;changed++;}else after+=c.length;}clip.EnsureQuaternionContinuity();UnityEditor.EditorUtility.SetDirty(clip);result.Add(new{name,before,after,changed});}UnityEditor.AssetDatabase.SaveAssets();return result;\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "name": "Idle",
+          "before": 142296,
+          "after": 10563,
+          "changed": 1107
+        },
+        {
+          "name": "Walk",
+          "before": 43512,
+          "after": 4627,
+          "changed": 1111
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,10 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3LiveConfigurationServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3LiveConfigurationServer.cs
+@@ -34,6 +34,7 @@
+             foreach(var combat in work.Realm.Storage.Combat)combat.BlockedUntilUnixSeconds=checked(combat.LastCombatUnixSeconds+settings.CombatPeriodSeconds);
+             S3StorageRules.RefreshCalendar(work.Realm.Storage,work.Now,settings);
+             S3StorageRules.Validate(work.Realm.Storage);
++            RefreshS4LiveConfiguration(work);
+         }
+     }
+ }

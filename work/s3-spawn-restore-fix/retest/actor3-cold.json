@@ -1,0 +1,72 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "restore-actor3-cold-v1",
+  "steps": [
+    {
+      "id": "before-arrival",
+      "kind": "snapshot"
+    },
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "settle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 5
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "garage-front",
+      "kind": "move",
+      "x": 0.5,
+      "z": 8.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "yard-front",
+      "kind": "move",
+      "x": 0.5,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "yard-west",
+      "kind": "move",
+      "x": -1.5,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "after-movement",
+      "kind": "snapshot",
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    }
+  ]
+}

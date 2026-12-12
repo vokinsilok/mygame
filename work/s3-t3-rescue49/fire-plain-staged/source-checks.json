@@ -1,0 +1,23 @@
+{
+  "header_SERVER_excluded_exact": true,
+  "strict_weapon_action_byte_exact": true,
+  "CONTROL_OVERLAPPED_line_exact": true,
+  "Snapshot_and_metrics_tail_byte_exact": true,
+  "legacy_count_only_response_exact": true,
+  "added_ownerNV_or_NPC_writes": false,
+  "ownerNV_success_requires": [
+    "freshUUID != beforeOwnerOperation",
+    "actualownerOperation == UUID",
+    "actualOwnerResult == 1",
+    "Shots == beforeShots+1"
+  ],
+  "ownerNV_reject_status": "fire_commit_rejected",
+  "ack_observed_new_mode": false,
+  "raw_trace_required_or_observed": false,
+  "server_NV_production_write_source": {
+    "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+    "sha256": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+    "line": 547
+  },
+  "compile_or_runtime_executed": false
+}

@@ -1,0 +1,33 @@
+# С5 — полная игра и подтверждённый масштаб
+
+10.12.2026, МСК. Поручение владельца — довести С5 до работающей игры. Срез не завершён и не принят автоматически. Текущее состояние стенда и сборок — CURRENT.md. Старые AGENTS отменены владельцем 09.12; эта карточка их не восстанавливает. Разрешены принятие условий Unity Hub и официальное обновление CLI до 1.3.0; редактор проекта остаётся 6000.3.27f1.
+
+Адресные игровые проверки выполняем на нескольких клиентах. Массовую нагрузку и длительный прогон оставляем для заключительного Т5. Продолжение реализации после исправления С4 не требует новой команды. Сохранения, деньги, UID, владение и replay сохраняются; новой found activation, refund или reset не выполняем.
+
+## Фактическое состояние 10.12
+
+- Ground81 actual Editor/native21/21 с тремя просмотренными кадрами устранил адресную seam; author/collision/Nav сохранены. Native80/81 проверили восстановление после настоящего world restart и original e760 replay,50 персонажей и fleet9VehicleUID/71PartUID/states. Это ограниченные проверки.
+- Candidate86:26450 единых frozen inputs, ARM69/Mac86/Windows62 exit0, sources unchanged; manifest2cde3825…/witnessdf072cb6…. S5/protocol206. QA29 TEST_ONLY подписана и установлена launcher36,5437 файлов exact/codesign0. Native86 saved-dead→Depot respawn и exact replay прошли; два PNG просмотрены. Observer видит dead remote peer без standing visual. Initial dead suppression проверен, следующий live→dead переход ещё требует кадра. GUI лаунчера и Windows runtime не проверены; Windows исключён владельцем только дляС2/С3.
+- K1 независимый chamber/bolt/autofeed/reload, атомарный ReceiveTree/cap128 активны с82; Coldboot82 проверил50 миграцийFormat6→7,49 ожидаемых новых chamberUID, все прежние UID/деньги/body/боезапас/масса сохранены. Полные backups двух БД до первой миграции и до83. СтарыйFormat6 writer сюда не запускать. Native84 K1cycle18/18 и один реальный выстрел/отдача прошли, точные операции/боезапас/масса/H wear подтверждены.
+-85 actual PvP hit и ordinary death подтверждены server query trace+native+DB: один shot receipt и один damage receipt, fee100000→95000,19 предметов точны в одном corpse,48 остальных snapshot/state exact, shooterammo58→57/mass−11g/H wear/XP+5. Неудачные первые попытки сохранены. Часовой corpse TTL позднее истёк штатно; без фикстурного восстановления.86 исправляет ошибочную привязку двух баз к соседним legacy transforms: используются измеренные anchors Заставы/Депо/Станции полного мира; существующие preload/геометрия/NLR/occupancy/kit guards сохранены.
+- Native86 auditfc5f63ff…:48 остальных точны, observer inventory/money/body/XP точны; target получил новое тело и17 уникальных предметов, money95000/XP сохранены. Один kit issue и один durable receipt. Повтор exact spawn operation вернул replayed:true и не изменил предметы/деньги/body. Owner death/NLR1800с видны на своей карте и отсутствуют у observer. NLR warning/detach/reentry/restart/4h ban/moderation positive/negative/replay ещё открыты.
+- Активны clothing/H/wetness→climate/water/energy, fatigue, атомарная NLR санкция и durable warning, strict moderation correction с reason/version/adminrevision/originalreceipt и ban-tombstone+subject audit. Bodyframecap1000 сохраняет batch/transaction/memory guards. Это source/compile, не доказательство всех маршрутов или нагрузки.
+- Recoil K1/M700 и barrel/muzzle obstruction активны с84:38 pure recoil checks,124 actual Unity physics checks/12 сценариев, native K1 shot. Все контексты/near-wall game и прочие WPN классы/боеприпасы/модули/jams/lag compensation открыты. Fists core отдельно staged:96 pure/exact legacy receipt checks,4 scoped assemblies; анимация/rollout/native ещё нужны.
+- Неиспользуемые installed QA22–QA26 и старые frozen runtimes удалены после hash/use checks; metadata/evidence сохранены. Пока сохраняются QA27/84, QA28/85, QA29/86, исходная QA13 и frozen85/86. Полезные art sources не удаляются. World/common86 штатно остановлены после проверки; Docker/PG доступны.
+
+Пакеты и доказательства: work/s5-completion и work/s4-integration; актуальное состояние — CURRENT.md. Различаем подготовлено, интегрировано, собралось, проверено в игре и принято владельцем. Ни chamber, ни кодовыйcap1000 не означают завершенияС5/Т5.
+
+## Работа до Т5
+
+- Полная матрица CHR/LIF/HP/DTH/NLR/SPN, INV/WPN/CRA/REP: все движения, физиология/спасение/смерть, классы оружия/модули/баллистика/броня, разные предметы/ремонт/изготовление и настоящий визуальный контент. Перечень типов, экспорт и generic cube не доказывают готовность класса. Временные технические ограничения (например byte template/число предметов) согласовать с полным наполнением и безопасными миграциями.
+- ECO/TRD/AUC/QST/PRO/GRP/BUN/TRV/COM/NAV/TER/VEH/WRL/ZON/ADM: законченный игровой и административный маршрут, hot settings существующих экземпляров, цена/права/состояние перепроверяются сервером. Сохранность UID/денег/владения/replay, pending и старых персонажей обязательна; новые версии не означают wipe.
+- Большой мир/все категории контента/согласованный визуал всехGUI, модели/анимации/FP/звук с лицензиями и provenance. Закрыть remaining из С4, включая реальную geometry/materials/LOD/rigs/RPC/host/UI, а не объявить их выполненными по source пакету.
+- Установка/repair/update/совместимость/recovery, диагностика/backup/restore/runbook и права. Источник — docs/spec/16-platforms-quality-operations.md,17-release-contracts.md и DEVELOPMENT_PLAN.md S5→T5. Точные миграции/паспорта станут частью конкретной реализации; не создавать новый backend/вебадминку/сайт.
+
+## Единственные заключительные ворота Т5
+
+Пороговая матрица — BAL-085…089/планS5, не новая произвольная программа тестов. До запуска закрепить реальные ОС/железо/1080p/качество/плотность/активность, frame/tick/network/save budgets. Предварительные ориентиры Windows60FPS/Mac30FPS требуют настоящего измерения, компиляцияWindows не заменяетnative-сеанс.
+
+Один server_id/мир:1000активных клиентов, hotspot200 и полный профиль контента/голоса/экономики,72часа смешанной нагрузки, сбои/recovery/накопленные сохранения. Скриптовые клиенты и итоговые метрики; реальный массовый сеанс дополняет ботов. Нет нужного оборудования/участников — конкретный пункт «не проверен», без выдуманногоpassed/масштаба. Пока можно реализовывать/исправлять независимо от такого ограничения, работа продолжается. Не заказывать платные ресурсы/productiondeploy/реальныеплатежи без поручения.
+
+Исправления и адресные повторения остаются вТ5; не вводитьТ6/тест после каждой низкорисковой правки. Результат показать в реальной игре с версией, кадрами/видео и воспроизводимым запуском. Различать написано/собирается/проверено/принято владельцем; итог — заполненная матрица и фактические ограничения.

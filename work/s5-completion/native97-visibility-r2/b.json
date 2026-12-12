@@ -1,0 +1,152 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v97_actor4_visibility_r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0
+      }
+    },
+    {
+      "id": "moveGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-ready",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "turn0_0",
+      "kind": "move",
+      "x": 110.09,
+      "z": -24.4,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "turn0_1",
+      "kind": "move",
+      "x": 110.7,
+      "z": -24.4,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "turn0_2",
+      "kind": "move",
+      "x": 110.7,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "turn0_3",
+      "kind": "move",
+      "x": 110.09,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "turn1_0",
+      "kind": "move",
+      "x": 110.09,
+      "z": -24.4,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "turn1_1",
+      "kind": "move",
+      "x": 110.7,
+      "z": -24.4,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "turn1_2",
+      "kind": "move",
+      "x": 110.7,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "turn1_3",
+      "kind": "move",
+      "x": 110.09,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "faceShooter",
+      "kind": "move",
+      "x": 109.8,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "afterTurns",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 28,
+        "clothing_projection.remote_players.0.matching_renderers": 6
+      }
+    },
+    {
+      "id": "shooterViewGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-exited",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "detachSettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "view",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0
+      }
+    }
+  ]
+}

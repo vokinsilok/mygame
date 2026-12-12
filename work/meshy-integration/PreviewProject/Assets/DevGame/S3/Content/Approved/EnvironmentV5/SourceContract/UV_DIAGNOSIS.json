@@ -1,0 +1,42 @@
+{
+  "sourceFBX_SHA256": "a5dd2e5ee7a215d57aeae86f744463435fc6b7237e28a308558f86bf9baca2b6",
+  "ground": [
+    {
+      "mesh": "GEO_Ground_HeroYard",
+      "uvLayer": "UVMap",
+      "loops": 36864,
+      "maxAtlasUVError": 2.9802322387695312e-08,
+      "uvRange": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "mapping": "UV0=((yardX+16)/32,(yardZ+16)/32). На HeroYard v4 ST=1/0 корректен; Approach имеет V<0 и при Repeat заворачивает атлас."
+    },
+    {
+      "mesh": "GEO_Ground_GateApproach",
+      "uvLayer": "UVMap",
+      "loops": 2304,
+      "maxAtlasUVError": 2.9802322387695312e-08,
+      "uvRange": [
+        [
+          0.675000011920929,
+          0.918749988079071
+        ],
+        [
+          -0.0625,
+          0.13437500596046448
+        ]
+      ],
+      "mapping": "UV0=((yardX+16)/32,(yardZ+16)/32). На HeroYard v4 ST=1/0 корректен; Approach имеет V<0 и при Repeat заворачивает атлас."
+    }
+  ],
+  "v4ReadyMaterial": "MacroTex/MacroMask назначены; ST scale1/offset0; macro color sRGB, mask Linear, alpha сохраняется.",
+  "finding": "Главный HeroYard имеет правильные UV0/ST; отсутствие выраженных луж не доказано как ошибка UV0. Wetness>.4 покрывает2,207%, >.6 только0,381%. У GateApproach V<0 при Repeat — конкретный дефект заворачивания, исправлен clamp(rawAtlas,halfTexel,1-halfTexel) в v5.",
+  "v5Fix": "Явный raw UV0 для macro; физический detail получен из32м atlas вместо worldXZ; macro ограничен. Поэтому ST/перенос/поворот не сдвигают материал относительно mesh. Влажность согласована с цветом, normal и уплотнённой геометрией."
+}

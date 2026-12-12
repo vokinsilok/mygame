@@ -1,0 +1,103 @@
+--- a/tools/s3/isolated-world.py
++++ b/tools/s3/isolated-world.py
+@@ -126,7 +126,7 @@
+         raise RuntimeError('Неверный QA профиль запасов')
+     if values.get('initial_profile', 'baseline') not in ('baseline', 'calendar-offline-v1'):
+         raise RuntimeError('S3_QA_INITIAL_PROFILE_REJECTED')
+-    if values.get('initial_profile') == 'calendar-offline-v1' and (name != 't3-calendar-r1' or values.get('sustain_supplies')):
++    if values.get('initial_profile') == 'calendar-offline-v1' and (name not in ('t3-calendar-r1', 't3-calendar-r2') or values.get('sustain_supplies')):
+         raise RuntimeError('S3_QA_CALENDAR_NEW_RUN_ONLY')
+     return values
+ 
+@@ -183,7 +183,7 @@
+ def create(name, initial_profile='baseline'):
+     if initial_profile not in ('baseline', 'calendar-offline-v1'):
+         raise RuntimeError('S3_QA_INITIAL_PROFILE_REJECTED')
+-    if initial_profile == 'calendar-offline-v1' and name != 't3-calendar-r1':
++    if initial_profile == 'calendar-offline-v1' and name not in ('t3-calendar-r1', 't3-calendar-r2'):
+         raise RuntimeError('S3_QA_CALENDAR_NEW_RUN_ONLY')
+     private_directory(BASE, True)
+     directory = run_path(name)
+@@ -362,7 +362,7 @@
+     calendar = initial_profile == 'calendar-offline-v1'
+     if initial_profile not in ('baseline', 'calendar-offline-v1') or values.get('initial_profile', 'baseline') != initial_profile:
+         raise RuntimeError('S3_QA_INITIAL_PROFILE_MISMATCH')
+-    if calendar and (values['run'] != 't3-calendar-r1' or not prepare_population or sustain_supplies
++    if calendar and (values['run'] not in ('t3-calendar-r1', 't3-calendar-r2') or not prepare_population or sustain_supplies
+                      or values.get('owner_account') or values.get('sustain_supplies')):
+         raise RuntimeError('S3_QA_CALENDAR_FIRST_PREPARE_ONLY')
+     directory = run_path(values['run'])
+--- a/tools/s3/run-isolated.py
++++ b/tools/s3/run-isolated.py
+@@ -363,10 +363,10 @@
+         parser.error('--qa-wrong-world-trace: только готовый owned t3-r1/dedicated, без prepare/supplies/calendar/common-only/weapon-fault')
+     if args.initial_profile == 'calendar-offline-v1':
+         prepared = isolated.load(args.run)
+-        if (not args.prepare_population or args.sustain_supplies or args.run != 't3-calendar-r1'
++        if (not args.prepare_population or args.sustain_supplies or args.run not in ('t3-calendar-r1', 't3-calendar-r2')
+                 or prepared.get('initial_profile') != args.initial_profile or prepared.get('owner_account')
+                 or (isolated.run_path(args.run) / 'private/population.json').exists()):
+-            parser.error('calendar-offline-v1: только first --prepare-population нового t3-calendar-r1')
++            parser.error('calendar-offline-v1: только first --prepare-population нового t3-calendar-r1/t3-calendar-r2')
+     if args.prepare_population and isolated.load(args.run).get('initial_profile', 'baseline') != args.initial_profile:
+         parser.error('initial-profile не совпадает с новым namespace')
+     if args.qa_weapon_fault_plan and (args.common_only or args.prepare_population):
+--- a/tools/s3/calendar-route.py
++++ b/tools/s3/calendar-route.py
+@@ -619,7 +619,7 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--run', choices=['t3-calendar-r1'], required=True)
++    parser.add_argument('--run', choices=['t3-calendar-r1', 't3-calendar-r2'], required=True)
+     parser.add_argument('--client', type=Path, required=True)
+     parser.add_argument('--client-sha256', required=True)
+     parser.add_argument('--phases', type=Path, required=True)
+--- a/tools/s3/calendar-native.py
++++ b/tools/s3/calendar-native.py
+@@ -23,7 +23,7 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--run', choices=['t3-calendar-r1'], required=True)
++    parser.add_argument('--run', choices=['t3-calendar-r1', 't3-calendar-r2'], required=True)
+     parser.add_argument('--index', type=Path, required=True, help='Private calendar index.json')
+     parser.add_argument('--route', required=True, help='Точное имя JSON из index.routes')
+     parser.add_argument('--client', type=Path, required=True)
+--- a/tools/s3/calendar-materialize.py
++++ b/tools/s3/calendar-materialize.py
+@@ -29,7 +29,7 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('--run', choices=['t3-calendar-r1'], required=True)
++    parser.add_argument('--run', choices=['t3-calendar-r1', 't3-calendar-r2'], required=True)
+     parser.add_argument('--phase', choices=['live', 'collect', 'rent-recovery', 'withdraw'], required=True)
+     parser.add_argument('--world', type=Path, help='Существующий private inspect-world; обязательно после live')
+     parser.add_argument('--label', required=True, help='Новое evidence имя без перезаписи')
+@@ -113,7 +113,11 @@
+             replay = dict(collect, id='collect-replay', expect={'response.replayed': True})
+             route(ordinal, key, [
+                 {'id': 'auction-close', 'kind': 'menu', 'menu': 'close'},
+-                {'id': 'auction-walk', 'kind': 'move', 'x': 10, 'z': 10, 'tolerance': .6, 'timeout': 25},
++                *[{'id': f'auction-walk-{i}', 'kind': 'move', 'x': x,
++                   'z': {'$ref': 'before.current_position.z'} if z is None else z,
++                   'tolerance': .15, 'sprint': False, 'timeout': 25}
++                  for i, (x, z) in enumerate(((.625, None), (.625, 5.2), (.5, 3.25),
++                      (7.75, 3.25), (7.75, 4), (9.5, 5.75), (9.5, 7.75), (8.5, 8.75), (8.5, 9)))],
+                 collect, replay,
+                 request(ordinal, 'collect-new-operation', 'auction-collect', params, allow_error=True, expect={'status': 'response_error'}),
+                 request(ordinal, 'after', 'view', {})])
+--- a/tests/s3/ScenarioFixture/Program.cs
++++ b/tests/s3/ScenarioFixture/Program.cs
+@@ -237,8 +237,8 @@
+     bool calendar = initialProfile == "calendar-offline-v1";
+     Require(initialProfile == ((string)population["initial_profile"] ?? "baseline")
+         && initialProfile == (Environment.GetEnvironmentVariable("DEVGAME_S3_QA_INITIAL_PROFILE") ?? "baseline"), "INITIAL_PROFILE");
+-    Require(!calendar || (Env("DEVGAME_S3_QA_RUN_NAME") == "t3-calendar-r1"
+-        && (string)population["run"] == "t3-calendar-r1"), "CALENDAR_NEW_RUN_ONLY");
++    Require(!calendar || ((Env("DEVGAME_S3_QA_RUN_NAME") is "t3-calendar-r1" or "t3-calendar-r2")
++        && (string)population["run"] == Env("DEVGAME_S3_QA_RUN_NAME")), "CALENDAR_NEW_RUN_ONLY");
+     bool sustainSupplies = args.Contains("--sustain-supplies");
+     Require(!calendar || !sustainSupplies, "CALENDAR_PROFILE_EXCLUSIVE");
+     Require(sustainSupplies == ((bool?)population["sustain_supplies"] ?? false)

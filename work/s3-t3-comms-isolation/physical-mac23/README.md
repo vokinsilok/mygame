@@ -1,0 +1,28 @@
+# COM Mac23: физические подходы и настоящий возврат actor3
+
+Только подготовлено: два приватных JSON, проверка формата/ссылок и статическая геометрия. Native, приложения, сеть и БД этим пакетом не запускались. Active-файлы не менялись. Это не runtime PASS и не T3 GO.
+
+`routes/actor3-return-main.json` предназначен только для ordinary actor3 канонического `t3-r1`: исходное сохранение backup около `(0,.09,380)`, money `99400`. Он проходит обычный arrival Continue, сетевым движением подходит к `(6.75,380)`, запрашивает `service-quote` для `storage/Travel`, затем передаёт **полученный** `service.Token` в настоящий `storage` intent: point `guide-backup`, route `road-camp`, destination `main`. Нет подмены позы, seed/reset или фиксированной цены. `Charged` должен совпасть с `Personal` котировки, `Treasury=0`, `UsesTreasury=false`; котировка должна помещаться в исходные деньги. Последующие snapshots и view связывают итоговые деньги и PublicId.
+
+Плата и серверный перенос — реальные изменения мира при будущем запуске root. Stable operation выводится штатным gameplay-probe из run/ordinal/route_id/step; route_id заморожен. JSON одноразовый по исходной позиции/сумме: после успешного возврата повторный запуск остановится до нового платежа. При неясном результате сначала прочитать evidence/receipt прежней попытки; не менять route_id ради повторной оплаты. Точную разницу `99400 - final.money == quote.Personal` и расстояние final snapshot до `detail.storage.Position` root дополнительно сверяет по evidence: у ordinary JSON expectation нет арифметики/евклидова сравнения. Наличие успешных отдельных bound-checks само по себе не заменяет эту сверку.
+
+Сервер резервирует доступную main-позу, поэтому проверяется область X `[-3.25,3.25]`, Z `[4.25,7.75]`, а не выдуманное точное `(0,6)`. Перед COM root должен посмотреть фактический итог и обычной игрой подтвердить выход на front-проход; contacts-план ниже рассчитан от номинального `(0,6)`. Нет fallback, обходящего право или геометрию. Backup Z380 находится вне Editor bounds export: подход длиной6.75м там не объявляется статически проверенным.
+
+Будущий запуск root после освобождения собственных actor3 native/lease:
+
+```sh
+python3 tools/s3/gameplay-probe.py --run t3-r1 --ordinal 3 --client "$S3_MAC23_CLIENT" --route work/s3-t3-comms-isolation/physical-mac23/routes/actor3-return-main.json --seconds 300 --headless
+```
+
+`S3_MAC23_CLIENT` — уже проверенный Mac23 executable, SHA256 `f27b06e9e4c56df6e3b554d66cbb59a705d2bbe0e00298c37046407b7e0d195d`. Эта команда здесь **не выполнялась**. Root сопоставляет owner PublicId с прежним actor3 evidence и передаёт `--expected-owner`, если использует этот дополнительный guard; значения аккаунтов/билетов в пакет не включены. По итогам нужны route_complete, все steps passed, exit0 и cleanup без остаточных leases.
+
+`routes/com-physical-plan.json` передаётся существующему COM runner через `--physical-plan`. Его точный формат: корни `contacts/storage`, ключи actors `"1"/"3"` с массивами `[x,z]`; storage дополнительно `point="storage-main"`. `physical()` двигает сначала1, затем3, только ordinary сетевым move с текущей tolerance .15. Actor2 не двигается.
+
+- Contacts: actor1 из `(-2,2.4)` в `(-.6,2.75)`, actor3 из main через `(0,5.2)` и `(.5,3.25)` в `(.75,3.25)`. Расстояние1↔3≈1.440м. Member2 остаётся `(2,2.4)` и рядом с owner≈2.623м; с консервативной разницей Y≤.35 и суммарной погрешностью XZ .30 расстояние остаётся<3м. Он не становится адресатом документов. Настоящие проверки consent, proximity, nonreceipt третьего и обязательного предупреждения runner не изменены.
+- Storage: логическая точка `(4,0,6)`. Owner1 приходит в `(6,6)` через южный двор, минуя parked actor3/member2 и crate; actor3 обходит guide с востока/севера и приходит в `(5.35,7.18)`. XZ до storage соответственно2.000/1.793м; при |ΔY|≤.35 и отклонении .15 обе дистанции<2.5м, хотя production radius сейчас3м. Между телами1.347м, после двух tolerance .15 остаётся1.047м. Не использована предложенная `(5.9,7.1)` с меньшим запасом. Собственный Deposit/Withdraw outsider остаётся обязательным положительным контролем перед чужим UID denial; expectations не ослаблены.
+
+`geometry.json` содержит каждый сегмент и ближайшее плановое чужое тело. Проверка: actual south Editor export200 colliders, segment против XZ AABB с расширением `.35 body + .03 skin + .15 tolerance = .53`. Низкие поверхности `maxY<=.35`, высокие `minY>=2.2`, Terrain/огромная ground-плита исключены: это только консервативная проверка горизонтальных препятствий, **не** capsule physics/ground/slope/actual Y proof. Проверены SHA всех трёх авторских сцен и before==after exporter. Для фиксированных других тел минимальное расстояние центра на всём сегменте должно быть>1м; реальные позы после reconnect/polling здесь не наблюдались.
+
+Источники маршрута: scene-colliders200/157, исходный `physical()`/Actor.move, storage guide/point/destination contracts, reviewed `runtime-source-mac23.json`, north native-v4 и сообщение root о полном ECON/R4. Native9 movement-only summary `b172c181…` используется для canonical run namespace и как прежнее source evidence, а не как доказательство новых COM отрезков. Новые диагонали/северный обход guide и фактический backup RETURN нужно выполнить root; source/static результат этого не заменяет.
+
+Для воспроизведения **только** подготовки: `python3 -B work/s3-t3-comms-isolation/physical-mac23/prepare.py`. Скрипт не импортирует runners, не вызывает их и не подключается к службам. Сначала сверяет все reviewed runtime source pins и immutable Native9 artifact; при изменении — отказ. Права own-папок0700, JSON/исходник/README/manifest0600. Manifest содержит SHA зависимостей и пакета; внешние active/private evidence неизменны. Собственных долгоживущих процессов нет.

@@ -1,0 +1,39 @@
+--- a/r3.py
++++ b/r3-v2.py
+@@ -38,16 +38,22 @@
+     policy=module('mini_existing_accepted_startup30',factory_path)
+     startup_events={};startup_flushed={};account_ordinals={row['account_id']:row['ordinal'] for row in pop['accounts']}
+     def startup_note(client,kind,**fields):
+-        ordinal=account_ordinals[client.account];events=startup_events.setdefault(ordinal,[])
+-        assert len(events)<2048
+-        now=time.monotonic();events.append(dict(elapsed_seconds=now-t0,kind=kind,**fields))
+-        if kind in {'first-valid-response','tick-failure','stop-end'} or kind.startswith('http-') or now-startup_flushed.get(ordinal,0)>=5:
+-            n.write_private(out/f'startup-{ordinal:02}.json',{'ordinal':ordinal,'events':events,'packet_bodies_or_credentials_recorded':False})
+-            startup_flushed[ordinal]=now
++        try:
++            if client.metrics.get('startup_observer_failed'):return
++            ordinal=account_ordinals[client.account];events=startup_events.setdefault(ordinal,[])
++            assert len(events)<2048
++            now=time.monotonic();events.append(dict(elapsed_seconds=now-t0,kind=kind,**fields))
++            if kind in {'first-valid-response','tick-failure','stop-end'} or kind.startswith('http-') or now-startup_flushed.get(ordinal,0)>=5:
++                n.write_private(out/f'startup-{ordinal:02}.json',{'ordinal':ordinal,'events':events,'packet_bodies_or_credentials_recorded':False})
++                startup_flushed[ordinal]=now
++        except Exception as error:
++            client.metrics['startup_observer_failed']=True
++            client.metrics['startup_observer_error_type']=type(error).__name__
+     n.NativeClient=policy.bind(n,startup_note)
+     world_log=Path(rt['world_log']);cid=pre['live_container_id']
+     def check():
+         elapsed=time.monotonic()-t0
++        if any(x.client.metrics.get('startup_observer_failed') for x in actors):raise ValueError('MINI_STARTUP_OBSERVER_FAILED')
+         for task in keepers.values():
+             if task.done():task.result();raise ValueError('MINI_NEUTRAL_KEEPER_STOPPED')
+         if stop.is_set() or elapsed>420 or time.time()-w0>420 or abs((time.time()-w0)-elapsed)>5:raise ValueError('MINI_INTERRUPTED_CLOCK_OR_420_DEADLINE')
+@@ -136,6 +142,7 @@
+         for x,c in zip(actors,cleanup):
+             terminal=x.directory/'status.json';v=n.read_private(terminal) if terminal.exists() else {}
+             status.append({'ordinal':x.ordinal,'native_directory':str(x.directory),'commands':x.completed_commands,'owner_confirmed':bool(x.owner),'cleanup':x.client.metrics,'cleanup_exception':type(c).__name__ if isinstance(c,BaseException) else None,'terminal':{k:v.get(k) for k in ('status','sequence','ready','game_found','network_connected','player_found','avatar_ready','body_count')}})
++        if any(x.client.metrics.get('startup_observer_failed') for x in actors):failure=failure or 'MINI_STARTUP_OBSERVER_FAILED'
+         result={'purpose':'TRANSPORT_IDLE_VIEW_MINI_NOT_CAPACITY','failure':failure,'binding':ref(a.binding),'source':ref(Path(__file__).resolve()),'elapsed_seconds':time.monotonic()-t0,'stage_reached':stage,'started':len(actors),'owner_confirmed':sum(bool(x.owner) for x in actors),'normal_arrival_complete':len(connected),'actors':status,'startup30_runtime12_policy':ref(factory_path),'local_neutral_wait5_per_actor_serial_control':True,'sample_count':len(samples),'packet_queue_full_lines':sum(x['packet_queue_full_lines'] for x in samples),'pipeline_minus5_lines':sum(x['pipeline_minus5_lines'] for x in samples),'no_gameplay_business_move_supply_or_forced_state':True,'capacity_50_or_T3_PASS':False}
+         save(out/'summary.json',result);print(json.dumps({'output':str(out),'failure':failure,'started':len(actors),'owners':len(connected),'summary_sha256':sha(out/'summary.json')}))
+     return 1 if failure else 0

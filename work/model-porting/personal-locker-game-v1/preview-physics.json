@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var s=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();try{return new{valid=s.GetPhysicsScene().IsValid(),same=s.GetPhysicsScene().Equals(UnityEngine.Physics.defaultPhysicsScene)};}finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(s);}"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "valid": true,
+        "same": false
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

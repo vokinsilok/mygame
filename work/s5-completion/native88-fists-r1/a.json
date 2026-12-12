@@ -1,0 +1,301 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v88_fists_a_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "inventory",
+      "kind": "menu",
+      "menu": "inventory",
+      "timeout": 5
+    },
+    {
+      "id": "selectRifle",
+      "kind": "ui-button",
+      "button_name": "item:1a854e89-094b-4898-bed8-492b635f3bc3",
+      "label": "Карабин К-1",
+      "timeout": 10
+    },
+    {
+      "id": "stow",
+      "kind": "ui-button",
+      "button_name": "action:StowHands",
+      "label": "Убрать из рук",
+      "expect_ack": true,
+      "timeout": 20
+    },
+    {
+      "id": "closeInventory",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "handsSettle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 4
+    },
+    {
+      "id": "freeHands",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_template": 0,
+        "melee_motion.owner_rig_ready": true,
+        "melee_motion.owner_visible": true
+      }
+    },
+    {
+      "id": "walk1",
+      "kind": "move",
+      "x": 92.80333333333334,
+      "z": 14.533333333333331,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk2",
+      "kind": "move",
+      "x": 118.10666666666667,
+      "z": 42.06666666666666,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk3",
+      "kind": "move",
+      "x": 143.41000000000003,
+      "z": 69.60000000000001,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk4",
+      "kind": "move",
+      "x": 168.71333333333334,
+      "z": 97.13333333333333,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk5",
+      "kind": "move",
+      "x": 194.01666666666665,
+      "z": 124.66666666666666,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk6",
+      "kind": "move",
+      "x": 219.32000000000002,
+      "z": 152.20000000000002,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk7",
+      "kind": "move",
+      "x": 244.62333333333333,
+      "z": 179.73333333333335,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk8",
+      "kind": "move",
+      "x": 269.9266666666667,
+      "z": 207.26666666666665,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk9",
+      "kind": "move",
+      "x": 295.23,
+      "z": 234.79999999999998,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk10",
+      "kind": "move",
+      "x": 320.5333333333333,
+      "z": 262.3333333333333,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk11",
+      "kind": "move",
+      "x": 345.83666666666664,
+      "z": 289.8666666666666,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk12",
+      "kind": "move",
+      "x": 371.14000000000004,
+      "z": 317.40000000000003,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk13",
+      "kind": "move",
+      "x": 396.4433333333333,
+      "z": 344.93333333333334,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk14",
+      "kind": "move",
+      "x": 421.74666666666667,
+      "z": 372.4666666666667,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk15",
+      "kind": "move",
+      "x": 447.05,
+      "z": 400.0,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "face",
+      "kind": "move",
+      "x": 449.05,
+      "z": 400,
+      "tolerance": 0.05,
+      "timeout": 10
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "weapon_template": 0,
+        "melee_motion.owner_visible": true
+      }
+    },
+    {
+      "id": "bothReady",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "b-ready",
+        "seconds": 300
+      }
+    },
+    {
+      "id": "hit",
+      "kind": "item-action",
+      "action": "Melee",
+      "operation": "99b66117-b6c4-5c0e-95ab-a85dbe28abe2",
+      "melee_owner_commit": true,
+      "timeout": 20,
+      "expect": {
+        "response.result": 1,
+        "response.fresh_owner_ack": true,
+        "response.impact_commit_owner_result": true
+      }
+    },
+    {
+      "id": "hitView",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "afterHit",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "targetRead",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "b-hit-read",
+        "seconds": 300
+      }
+    },
+    {
+      "id": "backOff",
+      "kind": "move",
+      "x": 442,
+      "z": 400,
+      "tolerance": 0.1,
+      "timeout": 12
+    },
+    {
+      "id": "miss",
+      "kind": "item-action",
+      "action": "Melee",
+      "melee_owner_commit": true,
+      "allow_error": true,
+      "timeout": 15,
+      "expect": {
+        "response.result": 2,
+        "response.fresh_owner_ack": true,
+        "response.impact_commit_owner_result": false
+      }
+    },
+    {
+      "id": "returnToRange",
+      "kind": "move",
+      "x": 449.05,
+      "z": 400,
+      "tolerance": 0.05,
+      "timeout": 12
+    },
+    {
+      "id": "sameHitReplay",
+      "kind": "item-action",
+      "action": "Melee",
+      "operation": "99b66117-b6c4-5c0e-95ab-a85dbe28abe2",
+      "melee_owner_commit": true,
+      "timeout": 20,
+      "expect": {
+        "response.result": 1,
+        "response.fresh_owner_ack": true,
+        "response.impact_commit_owner_result": true
+      }
+    },
+    {
+      "id": "afterReplay",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "targetReplayRead",
+      "kind": "snapshot",
+      "timeout": 10,
+      "wait_signal": {
+        "name": "b-replay-read",
+        "seconds": 300
+      }
+    },
+    {
+      "id": "finalView",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

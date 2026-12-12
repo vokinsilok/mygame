@@ -1,0 +1,90 @@
+{
+  "purpose": "devgame-s3-return0-braking-v3-observed-model",
+  "actual_v2": {
+    "stage_arrived": [
+      -7.801897,
+      0.0299998224,
+      -5.01298428
+    ],
+    "stage_settled": [
+      -7.88676548,
+      0.0299998224,
+      -5.594019
+    ],
+    "final_target_XZ": [
+      -7.8,
+      -3.4592
+    ],
+    "final_arrived": [
+      -7.798919,
+      0.0299997628,
+      -3.43260455
+    ],
+    "final_settled": [
+      -7.77767229,
+      0.0299997628,
+      -2.909836
+    ],
+    "yaw": 2.32742023,
+    "postneutral_Z": 0.52276855,
+    "postneutral_distance_rounded": 0.5232,
+    "endpoint_Z_minus_command_target_Z": 0.549364,
+    "upper_Z_guard_excess": 0.010164,
+    "two_endpoint_snapshots_agree": true,
+    "macro_failure": "EXPECT_NUMERIC_BOUND",
+    "exit_code": 0,
+    "lease_cleanup": true,
+    "shots": 0
+  },
+  "revised": {
+    "final_target_XZ": [
+      -7.8,
+      -3.55
+    ],
+    "anchor_XZ": [
+      -7.8,
+      -3
+    ],
+    "same_stage_target_XZ": [
+      -7.8,
+      -5
+    ],
+    "same_settles_seconds": [
+      1,
+      1,
+      1
+    ],
+    "same_move_tolerance": 0.05,
+    "same_final_axis_tolerance": 0.08,
+    "observed_q_prediction_Z": -3.000636,
+    "conditional_q_shift_metres": [
+      -0.064,
+      0.064
+    ],
+    "conditional_endpoint_Z_range": [
+      -3.064636,
+      -2.936636
+    ],
+    "necessary_total_q_Z_interval_for_original_acceptance": [
+      0.47,
+      0.63
+    ],
+    "allowed_unmodelled_error_after_one_tick_shift_metres_about_prediction": [
+      -0.015364,
+      0.016636
+    ],
+    "source_fullspeed_step_metres": 0.064,
+    "minimum_stage_to_revised_stop_target_metres": 1.6,
+    "fullspeed_acceleration_distance_metres": 0.672
+  },
+  "conditions": [
+    "actual cold Continue/start matches new Root-bound postFAIL CP; no owner/body/inventory/health change",
+    "same stage box, Standing/nonsprint, neutral settle and source movement law, no collision or body push",
+    "q=settled_Z-command_target_Z includes arrival-window error, neutral delivery/braking and heading; q remains in [.47,.63]",
+    "the narrow predicted range assumes total q differs from observed .549364 by at most one .064m fixedstep; arrival/heading changes are NOT independently bounded by source",
+    "X/Y still must pass unchanged original endpoint box; model is not permission to accept another pose"
+  ],
+  "runtime_or_source_verified_by_packet": false,
+  "guarantee_for_arbitrary_delays": false,
+  "extra_moves_or_correction_loop": false
+}

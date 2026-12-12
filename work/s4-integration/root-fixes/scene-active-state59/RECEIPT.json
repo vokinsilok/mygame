@@ -1,0 +1,17 @@
+{
+  "proof": "work/s4-integration/scene-lifecycle58.json",
+  "proofSha256": "66a0d055c3d90090c8daa39b231807116053c98c6a8bc54fe3c899b0766bbfdc",
+  "reason": "isolated own dummy lifecycle proves SetActiveScene returns false when already active; validate actual loaded/active handle state instead. Closing exact clean empty target then SaveAs preserves targetGUID and dummy source bytes",
+  "changes": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneBindingsCreateNew.cs",
+      "before": "ebf0e1c43ec174c0759f3711a64c7200e72df2568cb4381090e04ce697e0c26f",
+      "after": "c1a4bed3aca9c28cf1487f57c4a862c2eeaca169cd29afbe45977919345b4c17"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs",
+      "before": "917572facdfafb88f3f6c1b47fd9eb056d8791fbcc641f55b99c526b542f57f3",
+      "after": "e030214d46e20dfd9135b4e8eb10210abd9975950c71e3c4dc1d95afe7201238"
+    }
+  ]
+}

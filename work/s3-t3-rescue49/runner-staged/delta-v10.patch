@@ -1,0 +1,67 @@
+--- a/work/s3-t3-rescue49/runner-staged/rescue49-v9.py
++++ b/work/s3-t3-rescue49/runner-staged/rescue49-v10.py
+@@ -46,8 +46,14 @@
+     need(args.binding_manifest.absolute().parent == HERE and re.fullmatch(r'[0-9a-f]{64}',args.binding_manifest_sha256) and sha(args.binding_manifest) == args.binding_manifest_sha256, 'EXPLICIT_REVIEWED_BINDING_MANIFEST')
+     own = json.loads(args.binding_manifest.read_text())
+     need(sha(Path(__file__)) == args.driver_sha256 == own['driver_sha256'], 'EXPLICIT_REVIEWED_DRIVER_SHA')
+-    need(own.get('execution_ready') is True and own.get('runtime_rebind_pending') is False,
+-         'SOURCE_PREPARED_NOT_EXECUTABLE_RUNTIME_REBIND_PENDING')
++    need(own.get('execution_ready') is True and own.get('canonical_rebind_pending') is False and own.get('runtime_rebind_pending') is False,
++         'SOURCE_PREPARED_NOT_EXECUTABLE_CANONICAL_REBIND_PENDING')
++    counts = own.get('expected_counts')
++    need(type(counts) is dict and all(type(counts.get(k)) is int for k in ('source_files','full_bundle_files')), 'EXPLICIT_ROOT_EXACT_COUNTS_REQUIRED')
++    witness = own.get('compile_witness')
++    need(type(witness) is str and not Path(witness).is_absolute() and '..' not in Path(witness).parts
++         and re.fullmatch(r'[0-9a-f]{64}', str(own['input_sha256'].get(witness))), 'PINNED_ROOT_COMPILE_WITNESS_REQUIRED')
++    need(args.build_key == own['client_reference']['build_key'] == 'Mac29', 'FIXED_CANONICAL_MAC29_BUILD_KEY')
+     dead_evidence = own.get('npc_dead_evidence')
+     need(type(dead_evidence) is dict and dead_evidence.get('same_reviewer_status') == 'ACCEPTED'
+          and type(dead_evidence.get('path')) is str and not Path(dead_evidence['path']).is_absolute() and '..' not in Path(dead_evidence['path']).parts
+@@ -61,9 +67,10 @@
+         need(str(path) == own['actual_binding'][field]['path'] and expected == own['actual_binding'][field]['sha256'], 'FIXED_ACTUAL_BINDING_MANUAL_REBIND_ONLY')
+         pins[path] = expected
+     need(str(args.runtime.absolute()) == own['runtime_path'] and args.runtime_sha256 == own['runtime_sha256'], 'FIXED_CURRENT_RUNTIME_MANUAL_REBIND_ONLY')
+-    need(args.helper_sha256 == own['expected_active_helper_sha256'], 'REVIEWED_HELPER_COMPILEFIX_SHA')
++    need(args.helper_sha256 == own['expected_active_helper_sha256'] == own['required_helper_source_sha256'], 'REVIEWED_CANONICAL_HELPER_SHA')
+     sources = json.loads(args.source_manifest.read_text())
+     need(type(sources) is dict and sources and all(isinstance(k, str) and re.fullmatch(r'[0-9a-f]{64}', v) for k, v in sources.items()), 'FLAT_FULL_SOURCE_MAP_REQUIRED')
++    need(len(sources) == counts['source_files'], 'EXACT_ROOT_SOURCE_COUNT')
+     for name, expected in sources.items():
+         path = ROOT/name;need(not Path(name).is_absolute() and '..' not in Path(name).parts, 'SOURCE_SCOPE')
+         need(path not in pins or pins[path] == expected, 'SOURCE_PIN_CONFLICT');pins[path] = expected
+@@ -72,7 +79,7 @@
+     build_manifest = json.loads(args.client_build_manifest.read_text());build = build_manifest['builds'][args.build_key]
+     need(build_manifest['profile'] == 's3.0.0-dev' and build_manifest['ngo'] == 204 and build_manifest['character_format'] == 6 and build_manifest['corpse_format'] == 3 and build_manifest['source_flat_pins_sha256'] == args.source_manifest_sha256, 'CANONICAL_BUILD_SOURCE_BINDING')
+     tree = Path(build['path']);files = build['files']
+-    need(tree.is_absolute() and type(files) is dict and len(files) == own['client_reference']['full_app_files'], 'EXPLICIT_COMPILED_BUILD_SCHEMA')
++    need(tree.is_absolute() and type(files) is dict and len(files) == counts['full_bundle_files'], 'EXPLICIT_COMPILED_BUILD_SCHEMA')
+     need(args.client.absolute() == tree/build['executable'] and sha(args.client) == args.client_sha256 == build['executable_sha256'], 'EXACT_CANONICAL_CLIENT_EXECUTABLE')
+     pins[tree.parent/'s3-build.json'] = build['marker_sha256']
+     def verify():
+@@ -81,7 +88,7 @@
+         need(actual == files, 'FULL_CLIENT_BUNDLE_DRIFT')
+     verify()
+     compatibility = json.loads((ROOT/own['compile_witness']).read_text())
+-    need(compatibility['build_exit_code'] == 0 and compatibility['source_files'] == 201 and compatibility['sources_unchanged'] is True and compatibility['full_bundle_files'] == 311, 'ACTUAL_ROOT_COMPILE_SOURCE_WITNESS')
++    need(compatibility['build_exit_code'] == 0 and compatibility['source_files'] == counts['source_files'] == len(sources) and compatibility['sources_unchanged'] is True and compatibility['full_bundle_files'] == counts['full_bundle_files'] == len(files), 'ACTUAL_ROOT_COMPILE_SOURCE_WITNESS')
+     e = module('rescue_economy', ROOT/'tools/s3/economic-route.py');n = e.native
+     metrics = module('rescue_metrics', ROOT/'tools/s3/load-metrics.py')
+     boot = module('rescue_target', ROOT/'work/s3-t3-rescue49/staged/target_boot.py')
+@@ -97,7 +104,7 @@
+         need(len(raw.encode()) <= 65536, 'SUMMARY_64K_CAP');n.isolated.private_write(output/name, raw)
+     lock = os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock', os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW, 0o600)
+     fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+-    marker = n.isolated.run_path('t3-r1')/'private/rescue49-no-fire-medical-v9-one-attempt.json'
++    marker = n.isolated.run_path('t3-r1')/'private/rescue49-no-fire-clinical-v10-one-attempt.json'
+     n.isolated.private_write(marker, json.dumps({'driver_sha256': args.driver_sha256, 'runtime_sha256': args.runtime_sha256, 'output': str(output)}))
+     args.client = args.client.absolute();args.headless = True;args.probe_metrics_only = False
+     args.probe_command_limit = 600;args.probe_status_interval = .2;args.route_id = 'rescue49-'+uuid.uuid4().hex;args.seconds = 600
+@@ -288,7 +295,7 @@
+         try:verify()
+         except Exception:failure=failure or 'FINAL_SOURCE_CLIENT_INPUT_DRIFT'
+         if time.monotonic()-started > 600:failure=failure or 'TOTAL600_INCLUDING_CLEANUP'
+-        save('binding.json',{'inputs':{str(p):h for p,h in pins.items()},'client_sha256':args.client_sha256,'client_build_manifest_sha256':args.client_build_manifest_sha256,'source_manifest_sha256':args.source_manifest_sha256,'helper_sha256':args.helper_sha256,'runtime_sha256':args.runtime_sha256,'driver_sha256':args.driver_sha256,'binding_manifest_sha256':args.binding_manifest_sha256,'full_bundle_files':len(files)})
++        save('binding.json',{'inputs':{str(ROOT/p):h for p,h in own['input_sha256'].items()},'driver':str(Path(__file__)),'driver_sha256':args.driver_sha256,'binding_manifest':str(args.binding_manifest.absolute()),'binding_manifest_sha256':args.binding_manifest_sha256,'source_manifest':str(args.source_manifest.absolute()),'source_manifest_sha256':args.source_manifest_sha256,'verified_source_files':len(sources),'client_build_manifest':str(args.client_build_manifest.absolute()),'client_build_manifest_sha256':args.client_build_manifest_sha256,'full_bundle_files':len(files),'client_sha256':args.client_sha256,'helper_manifest':str(args.helper_manifest.absolute()),'helper_manifest_sha256':args.helper_manifest_sha256,'helper_sha256':args.helper_sha256,'runtime':str(args.runtime.absolute()),'runtime_sha256':args.runtime_sha256})
+         save('summary.json',{'status':'NATIVE_RESCUE_TYPED_AFTER_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in (medic,patient)],'actual_owner_client_ids':observed_clients,'scope':'NO_FIRE_MEDICAL_CONTINUATION_AFTER_V8_NPC_DEATH','historical_six_shot_cap_status':'FAILED_EXHAUSTED','historical_corrected_V8_shots':1,'new_shots':0,'new_purchases':0,'direct_body_id_observed':False,'typed_after':'ROOT_REQUIRED','t3_go':False})
+         fcntl.flock(lock,fcntl.LOCK_UN);os.close(lock)
+     print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_RESCUE_TYPED_AFTER_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}))

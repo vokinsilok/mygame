@@ -1,0 +1,9 @@
+# UI-001 — состояние
+
+30.10.2026. **Дизайн VIS-2026-10-30-v1/44GUI одобрен владельцем «да нормально». Первый approved runtime готов к передаче gameplay.** [Решение](../../assets-source/design-approval/VIS-2026-10-30-v1/APPROVAL.json); принято оформление, не игровая реализация/T3.
+
+- [approved-runtime-v1 / 0.3.0](../../assets-source/ui/UI-001/approved-runtime-v1/README.md): 13 C#, настоящие Roboto Condensed400/600/OFL. Компактный HUD09, inventory10, trader15–16 в uGUI/TMP. Прежние API/события сохранены; новые HUD/preview поля необязательные. [SUPPLY/API/hashes](../../assets-source/ui/UI-001/approved-runtime-v1/SUPPLY.json), [handoff](HANDOFF.md).
+- Целевая компиляция: **13 approved + 21 staged C#, exit0** против Unity6000.3.27f1 UI/TMP/TextCore. Active0.2.0 и утверждённая галерея/media/44PNG не менялись. Шрифты статические, cmap кириллицы/₽ проверен. Это не Unity import/player/native просмотр.
+- Item/character previews пока partial без готовых Sprite/RenderTexture. AI-atlas только design reference, в runtime не скопирован. Карта/радио/chat/ammo ждут настоящих разрешённых полей адаптера; примеров/фиктивных игровых значений нет. Транспорт/кошелёк/устойчивый Operation остаются у игры.
+- Следующий шаг — согласованное окно замены активного пакета и адресный native-просмотр первого комплекта с gameplay в том же T3: fonts/materials, реальные ассеты, pointer/keyboard/focus, quote/ACK/reject/pending и возврат управления. Затем перенос утверждённых journal/group/storage и остальных staged композиций. Совместимая компиляция не означает готовность всех44 GUI.
+- Основной Editor/сцены/manifest/адаптеры/CURRENT не правились; UI не запускал Unity/игрока/сервер. Новых агентов, чатов, goals или автоматизаций нет. Прежний временный design preview ограничен60минутами, нового постоянного сервиса нет.

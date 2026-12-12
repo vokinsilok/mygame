@@ -1,0 +1,11 @@
+Fresh R4 material SOURCE sibling от frozen31dc/9b64, ONLY `t3-load-meshy-r1` и `t3-soak-meshy-r1`. Saved smoke сюда не передавать. Current source587/R4 674c actual закреплены, build/witness/counts/common-ready/runtime/binding неизвестны, ready=false. Old source/build/report/FAIL/once и active Fixture669 не менялись.
+
+Delta: explicit sibling `--manifest`, current587 source/build/witness/full inventory guards с Mac36/LinuxARM64r21/counts из actual Root manifest, layout filename/SHA→actualR4, текущие refs в audit. Normal common-only/fresh0/roles/supplies/50/accounts/7docs/one original transaction/first-only marker/180s+fixture120/ps5/private-output и `iso.FIXTURE` try/finally byte-identical. `load_sites_report` обычный, без bridge/заменыvalidator. Полный patch приложен.
+
+Cache11/d31 и compile-proof9a6/f457 остаются **историческим** scene-literal fixture build под source459, не новым compile под587. Все34productioninputs/cache11/activeoldFixture pins по-прежнему проверяются; отдельно проверяются current587 и новые game bundles. Старую proof не переписывать и не называть source587-compilePASS. Cache не rebuild и не копировать поверх активного.
+
+Root после actual gamebuild создаёт НОВЫЙ ready manifest/binding в этой папке; source manifest immutable. Затем original `create`→`run-isolated up --common-only` только для absent exactfresh namespace; actualcommon READY/listener PID/start-command SHA/worldnull/native0/clearheavy proof в binding. Один wrapper:
+```sh
+python3 -B /Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/fresh-phases-r4-material/prepare-fresh-population-r4.py --run EXACT_FRESH_RUN --execute-owned-fresh-population --manifest /Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/fresh-phases-r4-material/manifest-current.ready.json --manifest-sha256 ROOT_MANIFEST_SHA --binding ROOT_FRESH_BINDING_ABS --binding-sha256 ROOT_BINDING_SHA --output /Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/fresh-phases-r4-material/private/fresh-EXACT_FRESH_RUN-ROOT_UUID32
+```
+После actual seedreport+RO50/doc7 review — `world-start` в том же controller, new runtime/fullpreflight и external V3 traffic wrapper. Partial/once сохраняются, no repair/retry/reseed/suffix. Здесь AST/source/hash only; imports/CLI/SQL/services/native/Unity/tests0, actual current build/population/load PASS не заявлен.

@@ -1,0 +1,20 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs
+@@ -9,13 +9,16 @@
+         public static int Price(S1ItemTemplate type){switch(type){case S1ItemTemplate.ArmorVest:return 250;case S1ItemTemplate.Helmet:return 120;default:throw new InvalidOperationException("Нет такого снаряжения");}}
+         public static S1ItemSlot EquipmentSlot(S1ItemTemplate type)
+         {
+-            switch(type){case S1ItemTemplate.ArmorVest:return S1ItemSlot.Armor;case S1ItemTemplate.Helmet:return S1ItemSlot.Headgear;case S1ItemTemplate.Backpack:return S1ItemSlot.Backpack;case S1ItemTemplate.Torso:return S1ItemSlot.Torso;case S1ItemTemplate.Pants:return S1ItemSlot.Pants;case S1ItemTemplate.Boots:return S1ItemSlot.Boots;case S1ItemTemplate.M700:case S1ItemTemplate.Rifle:return S1ItemSlot.Weapon;case S1ItemTemplate.Knife:return S1ItemSlot.Sheath;case S1ItemTemplate.ArtifactCase:return S1ItemSlot.CaseMount;default:throw new InvalidOperationException("Для этой вещи нет слота экипировки");}
++            switch(type){case S1ItemTemplate.ArtifactBelt:return S1ItemSlot.ArtifactBelt;case S1ItemTemplate.EmissionProtection:return S1ItemSlot.Armor;case S1ItemTemplate.PsiProtection:return S1ItemSlot.Headgear;case S1ItemTemplate.ArmorVest:return S1ItemSlot.Armor;case S1ItemTemplate.Helmet:return S1ItemSlot.Headgear;case S1ItemTemplate.Backpack:return S1ItemSlot.Backpack;case S1ItemTemplate.Torso:return S1ItemSlot.Torso;case S1ItemTemplate.Pants:return S1ItemSlot.Pants;case S1ItemTemplate.Boots:return S1ItemSlot.Boots;case S1ItemTemplate.M700:case S1ItemTemplate.Rifle:return S1ItemSlot.Weapon;case S1ItemTemplate.Knife:return S1ItemSlot.Sheath;case S1ItemTemplate.ArtifactCase:return S1ItemSlot.CaseMount;default:throw new InvalidOperationException("Для этой вещи нет слота экипировки");}
+         }
+     }
+     public static partial class S2Rules
+     {
+         public static ExpeditionState ProposeEquip(ExpeditionState current,Guid uid,bool equip)
+         {
++            current.Validate();var zoneItem=current.Items.SingleOrDefault(i=>i.Id==uid);
++            if(zoneItem?.Template==S1ItemTemplate.ArtifactBelt)return S4ZoneArtifactRules.EquipBelt(current,uid,equip);
++            if(zoneItem?.Template==S1ItemTemplate.EmissionProtection||zoneItem?.Template==S1ItemTemplate.PsiProtection)return S4ZoneArtifactRules.EquipProtection(current,uid,equip);
+             var n=Edit(current);var item=Item(n,uid);Free(n,uid);if(item.ParentId!=Guid.Empty)throw new InvalidOperationException("Нельзя экипировать вложенную вещь");var slot=S2CombatCatalog.EquipmentSlot(item.Template);
+             if(equip)
+             {if(item.Slot==slot)throw new InvalidOperationException("Вещь уже экипирована");if(item.H<=0)throw new InvalidOperationException("Разрушенное снаряжение недоступно");if(n.Items.Any(i=>i.Id!=uid&&i.Slot==slot))throw new InvalidOperationException("Слот занят; сначала снимите прежнюю вещь");item.Slot=slot;}

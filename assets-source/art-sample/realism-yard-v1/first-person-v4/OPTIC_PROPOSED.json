@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "version": "realism-fp-v4-optic-proposed",
+  "status": "Предложенный отдельный 1× модуль; Blender source/export готовы; Unity/ADS/reticle не проверены",
+  "sourceBaseUnchanged": true,
+  "baseFbxSha256": "acb7d78a7b23f508d18df66ba7546d932d3f465fa02a973c36cb1941a244eb3d",
+  "attachTo": "WeaponRoot",
+  "attachLocalPosition": [
+    0,
+    0,
+    0
+  ],
+  "attachLocalEuler": [
+    0,
+    0,
+    0
+  ],
+  "attachLocalScale": [
+    1,
+    1,
+    1
+  ],
+  "socketsWeaponLocal": {
+    "ADS_Optic": [
+      0,
+      0.083,
+      0.145
+    ],
+    "Optic1x_ReticleAnchor": [
+      0,
+      0.083,
+      0.147
+    ]
+  },
+  "forwardDirection": "normalize(Muzzle.worldPosition - WeaponRoot.worldPosition)",
+  "AimWeaponRootPosition": [
+    0,
+    -0.083,
+    0.18
+  ],
+  "AimDeltaFromHip": [
+    -0.16,
+    0.087,
+    -0.24
+  ],
+  "AimNote": "Передвигать общий wrapper/руки на одну дельту; не менять внутренний offset второй раз. Legacy ADS относится к bare M700 и не является прицелом.",
+  "materials": [
+    {
+      "materialName": "FP_Optic1x_Anodized",
+      "baseColor": [
+        0.017999999225139618,
+        0.023000000044703484,
+        0.02500000037252903,
+        1.0
+      ],
+      "metallic": 0.8500000238418579,
+      "roughness": 0.38999998569488525,
+      "alphaMode": "Opaque"
+    },
+    {
+      "materialName": "FP_Optic1x_Steel",
+      "baseColor": [
+        0.07500000298023224,
+        0.07900000363588333,
+        0.07999999821186066,
+        1.0
+      ],
+      "metallic": 0.8999999761581421,
+      "roughness": 0.33000001311302185,
+      "alphaMode": "Opaque"
+    },
+    {
+      "materialName": "FP_Optic1x_Rubber",
+      "baseColor": [
+        0.012000000104308128,
+        0.014000000432133675,
+        0.014000000432133675,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.8199999928474426,
+      "alphaMode": "Opaque"
+    },
+    {
+      "materialName": "FP_Optic1x_Lens",
+      "baseColor": [
+        0.07,
+        0.18,
+        0.2,
+        0.07
+      ],
+      "metallic": 0.0,
+      "roughness": 0.054999999701976776,
+      "alphaMode": "Transparent",
+      "sourceBlenderBaseColor": [
+        0.36000001430511475,
+        0.6200000047683716,
+        0.6499999761581421,
+        1.0
+      ],
+      "runtimeShader": "DevGame/Proposed/Optic1xReticle",
+      "shaderSource": "source/Optic1xReticle.shader",
+      "shaderProperties": {
+        "_GlassColor": [
+          0.07,
+          0.18,
+          0.2,
+          0.07
+        ],
+        "_ReticleColor": [
+          5,
+          0.025,
+          0.01,
+          1
+        ],
+        "_AngularRadius": 0.00058
+      },
+      "forwardProperty": "_OpticForwardWS = normalize(Muzzle.position - WeaponRoot.position), update after root movement"
+    }
+  ],
+  "reticle": "source/Optic1xReticle.shader — предложенный непроверенный Unity shader; forward WS должен обновляться из actual Muzzle direction. Запечённой точки на ближнем стекле нет.",
+  "meshes": [
+    {
+      "name": "Optic1x_Body_LOD0",
+      "vertices": 1504,
+      "triangles": 2984,
+      "material": "FP_Optic1x_Anodized"
+    },
+    {
+      "name": "Optic1x_Steel_LOD0",
+      "vertices": 2080,
+      "triangles": 4132,
+      "material": "FP_Optic1x_Steel"
+    },
+    {
+      "name": "Optic1x_Rubber_LOD0",
+      "vertices": 1472,
+      "triangles": 2920,
+      "material": "FP_Optic1x_Rubber"
+    },
+    {
+      "name": "Optic1x_Lens_LOD0",
+      "vertices": 74,
+      "triangles": 144,
+      "material": "FP_Optic1x_Lens"
+    }
+  ],
+  "files": {
+    "source/realism-fp-v4-optic-proposed.blend": {
+      "bytes": 1074394,
+      "sha256": "29cea0ffcf1a3323a682a9f50633f2401642d519b07933cdb05a0c5dc26c46d1"
+    },
+    "export/optic-1x-proposed.fbx": {
+      "bytes": 801164,
+      "sha256": "36b6788f6b8c05b76d943f65d3d482f59ea13eba1a5fcc55a8cfe3311fdf14a3"
+    }
+  },
+  "notReady": [
+    "Unity import/material assignment/tangent check",
+    "native ADS alignment and camera clipping",
+    "source reticle shader compile and rendered parallax test",
+    "game attachment and gameplay stats",
+    "hand bolt/reload clips"
+  ],
+  "authoredPartCount": 24,
+  "blenderRoundtrip": {
+    "meshes": {
+      "Optic1x_Body_LOD0": {
+        "vertices": 1504,
+        "triangles": 2984,
+        "maxWorldVertexErrorMetres": 3.729943998109775e-08
+      },
+      "Optic1x_Lens_LOD0": {
+        "vertices": 74,
+        "triangles": 144,
+        "maxWorldVertexErrorMetres": 2.686345013103164e-08
+      },
+      "Optic1x_Rubber_LOD0": {
+        "vertices": 1472,
+        "triangles": 2920,
+        "maxWorldVertexErrorMetres": 4.218798821398195e-08
+      },
+      "Optic1x_Steel_LOD0": {
+        "vertices": 2080,
+        "triangles": 4132,
+        "maxWorldVertexErrorMetres": 4.218798821398195e-08
+      }
+    },
+    "maxAdsSocketErrorMetres": 2.6863450374185958e-08,
+    "sourceShaUnchanged": true,
+    "unityVerified": false
+  }
+}

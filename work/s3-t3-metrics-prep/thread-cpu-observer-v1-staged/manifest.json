@@ -1,0 +1,115 @@
+{
+  "purpose": "devgame-s3-thread-cpu-observer-source-package-v1",
+  "status": "SOURCE_READY_UNTESTED",
+  "scope": "Bounded read-only observer потоков Unity server в explicit own fresh50 worldcontainer; actual запускает Root.",
+  "actual_runtime_executed": false,
+  "tests_or_compilation_executed": false,
+  "Docker_or_proc_probe_executed": false,
+  "SQL_or_services_executed": false,
+  "cpu_cap_or_improvement_claimed": false,
+  "performance_or_T3_PASS": false,
+  "files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/thread-cpu-observer-v1-staged/observe-thread-cpu.py",
+      "sha256": "e29d4f6ce3069a152aad07493ee5ac3043220243e45bb299d61e9fe0d8b8b286",
+      "bytes": 19964
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/thread-cpu-observer-v1-staged/README.md",
+      "sha256": "8f6ee5bbe55f58ea2b30c363eec9980e36ae26a686583b56a35550cdbb78d3b6",
+      "bytes": 9410
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/thread-cpu-observer-v1-staged/observe-thread-cpu.v1-historical.py",
+      "sha256": "7f854b95da7461f76b1697bb145968cd9bd5456221eee514efcd075171f3a9cd",
+      "bytes": 19495
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/Root-preflight-current39-live-pid.py",
+      "sha256": "cb1e4b1c4c6540fb235934131419c7c8d74b84aaefbefbb49d2bc1475f719e44",
+      "bytes": 5642
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py",
+      "sha256": "515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb",
+      "bytes": 28449
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/tools/s1/Dockerfile.linux-server",
+      "sha256": "95e74df43f0b386a110770b41804efdf9fae189e37ed852e191c2d4696a92ca0",
+      "bytes": 753
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/tools/s1/runtime-image.arm64.lock.json",
+      "sha256": "802d4f74252c0989de565d35f61b96c629684fd35a4c9cc29262ae4df895d492",
+      "bytes": 367
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py",
+      "sha256": "df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839",
+      "bytes": 5837
+    }
+  ],
+  "selection": {
+    "run": "t3-load-meshy-r1",
+    "docker_context": "desktop-linux",
+    "container": "Explicit full64hex ID/StartedAt из pinned actual Root preflight; name/image/QA run+owner labels/restart0 проверяются адресно.",
+    "process": "Ровно один direct child initPID1 из /proc/1/task/1/children; exact /proc/PID/exe=/game/DevGameS1Server; init/server StartTicks и PID повторно проверяются.",
+    "root_preflight_workers2_actual_required": true,
+    "existing_default_preflight_not_workers2_proof": true,
+    "latest_or_general_process_scan": false,
+    "worker2_reader_sha256": "df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839",
+    "proof_server_job_worker_count": 2,
+    "proof_actual_server_argv": [
+      "-batchmode",
+      "-nographics",
+      "-logFile",
+      "-",
+      "--s1-server",
+      "-job-worker-count",
+      "2"
+    ],
+    "proof_actual_binary_arguments_verified_required": true
+  },
+  "bounds": {
+    "seconds_min": 10,
+    "seconds_max": 1320,
+    "interval_target_seconds": 2,
+    "final_reserve_seconds": 3,
+    "thread_limit": 256,
+    "sample_limit": 661,
+    "command_timeout_seconds_max": 2.5,
+    "sample_stdout_bytes_max": 131072,
+    "inspect_stdout_bytes_max": 8192,
+    "row_bytes_max": 131072,
+    "total_evidence_bytes_max": 33554432,
+    "metrics_bytes_max": 33357824
+  },
+  "metrics": {
+    "numeric_per_thread_utime_stime_delta": true,
+    "clock_ticks_from_container_getconf": true,
+    "clock_ticks_availability_runtime_verified": false,
+    "host_UTC_and_monotonic_read_brackets": true,
+    "CPU_percent": "100*(delta utime+stime)/CLK_TCK/delta monotonic midpoint;100%=одно ядро.",
+    "comm": "Печатный ASCII, ограничен64символами; без argv/env/log.",
+    "new_or_reused_thread_delta_unavailable": true,
+    "exited_thread_CPU_not_fully_attributed": true,
+    "no_stack_or_hot_function_claim": true
+  },
+  "source_availability_findings": [
+    "V9 route использует --init: PID1 является init, а не Unity. Root явно расширил scope до единственного direct child с exact exe.",
+    "Dockerfile основан на Ubuntu24 ARM64, USER10001, entrypoint/game/DevGameS1Server; route использует read-only mount.",
+    "Наличие awk/getconf/cat/readlink/proc children и права чтения фактического образа не доказаны source-only; недоступность приводит к bounded FAILED без установки."
+  ],
+  "validation": "Чтение фактической схемы worker2 reader df496503… и ручной адресный source review/сравнение bytes. Только5 добавленных строк рабочего Python; bounds/timing/CPU/proc неизменны. Runtime/tests/compilation/actual bindings отсутствуют; продолжение того же независимого review.",
+  "revision": 2,
+  "previous_revision_manifest_sha256": "d7ea7bafdfd89065a0160dcda60227477ade5cf86d1f366d437a7fc7c6d88fe0",
+  "historical_source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/thread-cpu-observer-v1-staged/observe-thread-cpu.v1-historical.py",
+    "sha256": "7f854b95da7461f76b1697bb145968cd9bd5456221eee514efcd075171f3a9cd",
+    "bytes": 19495
+  },
+  "addressed_finding": "P2: generic strong preflight допускал default argv. Revision2 fail-closed требует integer workers2, точный argv7 и pinned worker2 reader; отсутствующие поля/старый default proof отклоняются до output."
+}

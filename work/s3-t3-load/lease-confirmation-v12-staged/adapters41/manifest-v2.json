@@ -1,0 +1,123 @@
+{
+  "purpose": "V12_LEASE_CONFIRMATION_LITERAL_ADAPTERS41",
+  "changes": [
+    {
+      "old": "/Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/adapters41/load-material-r4-v11-world-view-common-rate2-candidate41.py",
+      "old_sha256": "27dab469fb351d6eec8bd40e97afb273efeb60cc01a28d6781c7b0fa5dddcef5",
+      "new": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/adapters41/load-material-r4-v12-lease-common-rate2-candidate41.py",
+      "new_sha256": "445cf47618b0e934cab33fb5c8cb770e81d252f2b8b555d69245436a0d34b9cf",
+      "replacements": [
+        [
+          "work/s3-t3-load/world-view-busy-v11-staged/load-clients-world-view-busy-v11.py",
+          "work/s3-t3-load/lease-confirmation-v12-staged/load-clients-lease-confirmation-v12.py"
+        ],
+        [
+          "52a5f898fbd6c4ff05c64d2a3d736c7a88596062f5b6ddc5777f5b07b1f03846",
+          "744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b"
+        ],
+        [
+          "material_world_view_busy_v11_candidate41",
+          "material_lease_confirmation_v12_candidate41"
+        ],
+        [
+          "load-material-r4-v11-world-view-common-rate2-candidate41-started.once.json",
+          "load-material-r4-v12-lease-common-rate2-candidate41-started.once.json"
+        ],
+        [
+          "perimeter14-fifo-storage-v11-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock-exact-world-view-retry",
+          "perimeter14-fifo-storage-v12-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-host-receipt-clock-exact-world-view-retry-lease-confirmation"
+        ]
+      ],
+      "inverse_exact": true
+    },
+    {
+      "old": "/Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/adapters41/run_atomic_awake_phase_candidate41_v11.py",
+      "old_sha256": "ea017f147cce5bd71fbd064adf93852d1cc3a684141f02006f4784ccee7f73d7",
+      "new": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/adapters41/run_atomic_awake_phase_candidate41_v12.py",
+      "new_sha256": "3020017e6bd6ec798364090c259c373ad82884af1c2372d5160511b42e4a0f06",
+      "replacements": [
+        [
+          "work/s3-t3-load/world-view-busy-v11-staged/adapters41",
+          "work/s3-t3-load/lease-confirmation-v12-staged/adapters41"
+        ],
+        [
+          "load-material-r4-v11-world-view-common-rate2-candidate41",
+          "load-material-r4-v12-lease-common-rate2-candidate41"
+        ],
+        [
+          "27dab469fb351d6eec8bd40e97afb273efeb60cc01a28d6781c7b0fa5dddcef5",
+          "445cf47618b0e934cab33fb5c8cb770e81d252f2b8b555d69245436a0d34b9cf"
+        ],
+        [
+          "run_atomic_awake_phase_candidate41_v11.py",
+          "run_atomic_awake_phase_candidate41_v12.py"
+        ]
+      ],
+      "inverse_exact": true
+    }
+  ],
+  "guard_old_sha256": "68d2ec49b2154f678e5acd3e80d67f37458a6f9bcd084d6a20c13b569bdb4651",
+  "guard_new_sha256": "e34bbd2cac1fbb3a97ecd40856f5e794708bee7b93e0fd80652b8751e288a8ce",
+  "historical_guard_pins_unchanged": true,
+  "new_guard_pins": {
+    "work/s3-t3-load/lease-confirmation-v12-staged/manifest.json": "337abb469e61cfc3fdee606e3b06a6773adfe9d5845eaf86947f2b54deda0f6f",
+    "work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b",
+    "work/s3-t3-load/lease-confirmation-v12-staged/load-clients-lease-confirmation-v12.py": "744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b",
+    "work/s3-t3-load/lease-confirmation-v12-staged/Root-native-bootstrap30-bounds-lease-confirmation.py": "f1a2c08684dadcd59e3a65d15ca432b319b63a4f20d255236546dd3d2ec6c802",
+    "work/s3-t3-load/lease-confirmation-v12-staged/offline-cleanup-regression.py": "5e77f519435e078d66beff54f59936246d47d0bc29161a3e04ed25f57ab5f750",
+    "work/s3-t3-load/lease-confirmation-v12-staged/offline-request-regression.py": "c0de03aba1463aa1ff7e468acf7ee5806408e5ca8f066bb6c0a25ae5cd07649e",
+    "work/s3-t3-load/lease-confirmation-v12-staged/adapters41/load-material-r4-v12-lease-common-rate2-candidate41.py": "445cf47618b0e934cab33fb5c8cb770e81d252f2b8b555d69245436a0d34b9cf",
+    "work/s3-t3-load/lease-confirmation-v12-staged/adapters41/run_atomic_awake_phase_candidate41_v12.py": "3020017e6bd6ec798364090c259c373ad82884af1c2372d5160511b42e4a0f06"
+  },
+  "guard_pin_count": 91,
+  "source_pin_count": 91,
+  "template_sha256": "c0be925de0ebcd2f34904f6a673882e7aed298dd7b9621cc40cecbfb2babb639",
+  "resource_dir_unchanged": true,
+  "runtime_bindings_created": false,
+  "old_once_retained_new_once_unstarted": true,
+  "previous_template_preserved": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/adapters41/Root-manifest-candidate41-v12-lease-template.json",
+    "sha256": "ed79195f430f7df4db13e1da3e26d605f148755a3e5a34f363d4b401c4b68b34"
+  },
+  "template_file": "Root-manifest-candidate41-v12-lease-template-v2.json",
+  "worker_experiment_binding_forward": {
+    "before": {
+      "native_sdk": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py",
+        "sha256": "d1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f"
+      },
+      "driver": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/load-clients-world-view-busy-v11.py",
+        "sha256": "52a5f898fbd6c4ff05c64d2a3d736c7a88596062f5b6ddc5777f5b07b1f03846"
+      },
+      "guard": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/adapters41/guard-preliminary-v11-world-view-candidate41.py",
+        "sha256": "68d2ec49b2154f678e5acd3e80d67f37458a6f9bcd084d6a20c13b569bdb4651"
+      },
+      "phase_driver": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/world-view-busy-v11-staged/adapters41/run_atomic_awake_phase_candidate41_v11.py",
+        "sha256": "ea017f147cce5bd71fbd064adf93852d1cc3a684141f02006f4784ccee7f73d7"
+      },
+      "once_filename": "load-material-r4-v11-world-view-common-rate2-candidate41-started.once.json"
+    },
+    "after": {
+      "native_sdk": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py",
+        "sha256": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b"
+      },
+      "driver": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/load-clients-lease-confirmation-v12.py",
+        "sha256": "744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b"
+      },
+      "guard": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/adapters41/guard-preliminary-v12-lease-candidate41.py",
+        "sha256": "e34bbd2cac1fbb3a97ecd40856f5e794708bee7b93e0fd80652b8751e288a8ce"
+      },
+      "phase_driver": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/adapters41/run_atomic_awake_phase_candidate41_v12.py",
+        "sha256": "3020017e6bd6ec798364090c259c373ad82884af1c2372d5160511b42e4a0f06"
+      },
+      "once_filename": "load-material-r4-v12-lease-common-rate2-candidate41-started.once.json"
+    }
+  }
+}

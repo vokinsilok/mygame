@@ -1,0 +1,179 @@
+{
+  "schema": "devgame-s3-fresh-baseline-offline-decoder-source-v1",
+  "status": "SOURCE_PREPARED_REVIEW_PENDING_NOT_COMPILED",
+  "execution_ready": false,
+  "actual_execution": false,
+  "write_scope": "/Users/vokinsilok/DevGame/work/s3-t3-load/fresh-baseline-decoder-staged",
+  "files": {
+    "Program.cs": {
+      "sha256": "4b9260cee35ec3bf9ea06a2c6607e58e8e91ab3d2ba1f8ede9f1841997761a7c",
+      "bytes": 8637
+    },
+    "FreshBaselineDecoder.csproj": {
+      "sha256": "ce1d16f799ef103016105f7d952e36c2395d954fe7a850ccfac7a6d3ea1e4acf",
+      "bytes": 979
+    },
+    "NuGet.Config": {
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74
+    },
+    "before/Program.cs": {
+      "sha256": "99a873873bbf5a4cfadc52a436195a1fbcce4ae3a81dcd1597446a12786e2f9b",
+      "bytes": 8088
+    },
+    "before/RetakeBaselineDecoder.csproj": {
+      "sha256": "c8df9b4eb687bee51e420e5f6de091d0c24f35bcc51184abb61dcc0916c16fe3",
+      "bytes": 918
+    },
+    "fresh-decoder.patch": {
+      "sha256": "c779bbbe836cfc52582690c18b5036a86c1d4d771d19e19fdc79200009a49cba",
+      "bytes": 6100
+    },
+    "source-checks.json": {
+      "sha256": "152fe7970bcb8943eef84bb7d45dde730fb41ea4fa24afba0458b4cc8c1a80e0",
+      "bytes": 2284
+    },
+    "README.md": {
+      "sha256": "4bd496a147672e47deff36eaa31c6ebbb8e82875f8e90f5bdba07956818eac94",
+      "bytes": 3724
+    }
+  },
+  "source_inputs": {
+    "old_Program": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake-baseline-decoder/Program.cs",
+      "sha256": "99a873873bbf5a4cfadc52a436195a1fbcce4ae3a81dcd1597446a12786e2f9b"
+    },
+    "old_project": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake-baseline-decoder/RetakeBaselineDecoder.csproj",
+      "sha256": "c8df9b4eb687bee51e420e5f6de091d0c24f35bcc51184abb61dcc0916c16fe3"
+    },
+    "old_NuGet": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake-baseline-decoder/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    "old_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake-baseline-decoder/manifest.json",
+      "sha256": "fca3b8f2516888ede7dfb8988b769c771a6bb4c6b1cc62049fcc431934061648"
+    },
+    "old_README": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake-baseline-decoder/README.md",
+      "sha256": "d521c68274337800ab428f970c598e3ae3ac36cc37116c72ad52678db617fb3c"
+    },
+    "fresh_capture": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/fresh-ro50-staged/capture-fresh-ro50.py",
+      "sha256": "9087e429e454758667b9ae908c447fb893a5a7166099d3358e4aa2ee551be2d7"
+    },
+    "fresh_capture_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/fresh-ro50-staged/manifest.json",
+      "sha256": "1dd87ed2e2b33e7750b934a07e73fb9eebe758a27267ac4237a1c5ba2dca90e9"
+    }
+  },
+  "production_dependencies": {
+    "ScenarioFixture": {
+      "path": "/Users/vokinsilok/DevGame/tests/s3/ScenarioFixture/bin/Release/net10.0/ScenarioFixture.dll",
+      "sha256": "debaf6f2753f4bd1b9ef03e52be45219b17182ea551624b88badc27e7cf32507"
+    },
+    "Newtonsoft": {
+      "path": "/Users/vokinsilok/DevGame/tests/s3/ScenarioFixture/bin/Release/net10.0/Newtonsoft.Json.dll",
+      "sha256": "7292d3eb508652d14726749dd27094f2d481aeccf2db6427b62f68a71460897e"
+    },
+    "source_pins_historical_unchanged": {
+      "tests/s3/ScenarioFixture/Program.cs": "669a9953daf224bfd71c68399872d86e55e130db35f07f111be0473644192c10",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs": "15af2f02e23af4970d434c008e28cb5e1093ea85175fba72fbc377872a62a439",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs": "c89f800ec65b0046b924f5af41578640d71634daabcb84855d5cfff07bdda860",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Character.cs": "a444f46265041102e53625d28652129d31c464983bf89ed6df01b952d73cdd52"
+    },
+    "new_production_compile": false,
+    "actual_loaded_validation_in_helper": true,
+    "loaded_runtime_verification_performed_here": false
+  },
+  "CLI": {
+    "argument_count": 8,
+    "fixed_flag_order": [
+      "--run",
+      "--expected-run-id",
+      "--expected-server",
+      "--population-sha256"
+    ],
+    "allowed_runs": [
+      "t3-load-meshy-r1",
+      "t3-soak-meshy-r1"
+    ],
+    "run_id": "32lowerhex nonzero",
+    "server": "canonical lower Guid D nonzero",
+    "population_sha256": "64lowerhex",
+    "stdin_purpose_unchanged": "devgame-s3-load-retake-decoder-input-v1",
+    "identity_bound_before_production_decode": [
+      "stdin.run_id",
+      "stdin.server_id",
+      "population rawSHA",
+      "population.run",
+      "population.run_id",
+      "population.server_id"
+    ]
+  },
+  "caps": {
+    "input_bytes": 2097152,
+    "output_bytes": 2097152,
+    "json_depth": 64,
+    "character_rows": 50,
+    "items_per_character_max": 64,
+    "state_bytes_each_max": 16384,
+    "progress_bytes_max": 1048576,
+    "internal_clock_seconds": 30,
+    "read_cancellation_seconds": 30,
+    "required_host_timeout_seconds": 30,
+    "output_CreateNew_mode": "0600"
+  },
+  "source_proof": {
+    "Program_inverse_equal_before": true,
+    "Program_inverse_sha256": "99a873873bbf5a4cfadc52a436195a1fbcce4ae3a81dcd1597446a12786e2f9b",
+    "project_inverse_equal_before": true,
+    "project_inverse_sha256": "c8df9b4eb687bee51e420e5f6de091d0c24f35bcc51184abb61dcc0916c16fe3",
+    "NuGet_byte_equal_before": true,
+    "Program_allowed_deltas": [
+      "remove_fixed_retake_identity",
+      "fixed_eight_cli_arguments",
+      "strict_cli_before_read_decode",
+      "exact_population_run_name"
+    ],
+    "project_allowed_deltas": [
+      "new_cache_output",
+      "new_program_only",
+      "new_assembly_name"
+    ],
+    "CS_XML_text_checks_only": true,
+    "compiled_AST_or_imports_executed": false
+  },
+  "future_actual_pins": {
+    "run": null,
+    "run_id": null,
+    "server_id": null,
+    "population_sha256": null,
+    "source39_manifest": null,
+    "source39_count": null,
+    "build39_manifest": null,
+    "decoder_input_path": null,
+    "decoder_input_sha256": null,
+    "compiled_helper_sha256": null,
+    "cache_inventory": null,
+    "actual_cache_file_count": null,
+    "required_reviewed_cache_file_count": 13,
+    "output_path": null,
+    "output_sha256": null,
+    "source_review_accepted": false
+  },
+  "claims": {
+    "SQL_executed_by_decoder": false,
+    "SQL_execution_proof_not_supplied_by_decoder": true,
+    "common_generation_lease_proof_required_separately": true,
+    "seed1_or_generation0_assumed": false,
+    "compile_PASS": false,
+    "runtime_PASS": false,
+    "T3_PASS": false
+  }
+}

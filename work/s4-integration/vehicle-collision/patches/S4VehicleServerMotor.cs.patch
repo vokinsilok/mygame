@@ -1,0 +1,88 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleServerMotor.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleServerMotor.cs
+@@ -67,6 +67,15 @@
+                 !Finite(now)||identity.LeaseExpiresMonotonicSeconds<=now||lastInputAt>=0&&now-lastInputAt>profile.DeadmanSeconds)return false;
+             generation=controlGeneration;sequence=acceptedSequence;return true;
+         }
++        ulong collisionSequence;
++        long physicsContinuity;
++        bool captureWasSuspended;
++        // Фактический seat anchor, ещё до принятия intent; позиция клиента/старый avatar transform не используется.
++        public bool TryCaptureDriverPosition(out Vector3 point)
++        {
++            point=default;if(!ServerBound||body==null||body.isKinematic||seatAnchors==null||seatAnchors.Length<1||seatAnchors[0]==null)return false;
++            point=seatAnchors[0].position;return Finite(point);
++        }
+         public ulong LastAcceptedSequence=>acceptedSequence;
+         public ulong AcceptedInputs { get; private set; }
+         public ulong RejectedInputs { get; private set; }
+@@ -103,6 +112,7 @@
+                 if(lastInputAt>=0&&now-lastInputAt>profile.DeadmanSeconds){RevokeControl();return Reject();}
+                 if(intent.RuntimeEpoch!=runtimeEpoch||intent.ControlGeneration==Guid.Empty||intent.ControlGeneration!=controlGeneration||!Bounded(intent)||intent.Sequence==0||intent.Sequence<=acceptedSequence||intent.Sequence-acceptedSequence>profile.MaximumSequenceGap)return Reject();
+                 if(lastInputAt>=0&&now-lastInputAt<profile.MinimumInputIntervalSeconds)return Reject();
++                if(!authority.TryAcceptControlCause(vehicleId,intent,sender))return Reject();
+                 input=intent;acceptedSequence=intent.Sequence;lastInputAt=now;AcceptedInputs++;accepted=true;
+             }
+             catch(Exception){Status=S4VehicleMotorStatus.MissingAuthority;RevokeControl();HoldPhysics(false);}
+@@ -112,7 +122,9 @@
+ 
+         void FixedUpdate()
+         {
+-            if(S4PhysicsSpaces.ServerCaptureSuspended)return;
++            if(S4PhysicsSpaces.ServerCaptureSuspended)
++            {if(!captureWasSuspended){physicsContinuity=checked(physicsContinuity+1);captureWasSuspended=true;}return;}
++            captureWasSuspended=false;
+             if(!ServerBound){RevokeControl();HoldPhysics(true);return;}
+             try
+             {
+@@ -220,7 +232,7 @@
+         {
+             if(wheels!=null)foreach(var wheel in wheels)if(wheel?.Collider!=null){wheel.Collider.motorTorque=0;wheel.Collider.brakeTorque=0;if(disableWheels)wheel.Collider.enabled=false;}
+             if(body==null)return;
+-            if(!body.isKinematic){body.linearVelocity=Vector3.zero;body.angularVelocity=Vector3.zero;body.isKinematic=true;}
++            if(!body.isKinematic){physicsContinuity=checked(physicsContinuity+1);body.linearVelocity=Vector3.zero;body.angularVelocity=Vector3.zero;body.isKinematic=true;}
+         }
+         void ResumePhysics()
+         {if(body.isKinematic){body.isKinematic=false;body.linearVelocity=Vector3.zero;body.angularVelocity=Vector3.zero;body.WakeUp();}}
+@@ -276,6 +288,18 @@
+             bool powered=Status==S4VehicleMotorStatus.Simulating&&RefreshDriver(frame,vehicle,now)&&lastInputAt>=0&&now-lastInputAt<=profile.DeadmanSeconds;
+             sample=BuildSample(frame,vehicle,powered);return true;
+         }
++        // Снимок фактического удержанного body для collision commit. Busy не означает restore старой pose.
++        // Не меняет grant/driver и не подменяет время старого контакта текущим.
++        public bool TryCaptureCollisionFence(out S4VehiclePhysicsSample sample)
++        {
++            sample=null;
++            if(!ServerBound||!ReadClock(out _)||!ReadFrame(out var frame,out var vehicle)||frame.State.RuntimeEpoch!=runtimeEpoch||
++                frame.RestoreRevision!=appliedRestoreRevision||vehicle.Location!=S4VehicleLocation.World||!PhysicsPoseFinite()||
++                !streaming.IsCollisionReady(body.position,profile.CollisionEnvelopeMetres+profile.CollisionSkinMetres))return false;
++            sample=BuildSample(frame,vehicle,false);return true;
++        }
++        static bool ActiveIntent(S4VehicleControlIntent value)=>Math.Abs(value.Throttle)>.01f||Math.Abs(value.Steer)>.01f||
++            Math.Abs(value.Pitch)>.01f||Math.Abs(value.Roll)>.01f||value.Collective>.01f;
+         S4VehiclePhysicsSample BuildSample(S4VehiclePhysicsFrame frame,S4Vehicle vehicle,bool powered)
+         {
+             Vector3 euler=body.rotation.eulerAngles;
+@@ -289,18 +313,18 @@
+                 Observation=new S4VehicleObservation{ServerId=frame.State.ServerId,VehicleId=vehicleId,RuntimeEpoch=runtimeEpoch,SimulationMilliseconds=frame.SimulationMilliseconds,LastCombatUnixSeconds=frame.LastCombatUnixSeconds,
+                     Pose=S4VehicleRules.PoseFromPhysics(body.position.x,body.position.y,body.position.z,euler.y,euler.x,euler.z),SpeedMetersPerSecond=body.isKinematic?0:body.linearVelocity.magnitude},
+                 Seats=occupants,LinearVelocityMetresPerSecond=body.isKinematic?Vector3.zero:body.linearVelocity,AngularVelocityRadiansPerSecond=body.isKinematic?Vector3.zero:body.angularVelocity,
+-                ControlGeneration=controlGeneration,LastAcceptedSequence=acceptedSequence,Powered=powered,MotorStatus=Status,Throttle=powered?input.Throttle:0,Collective=powered?input.Collective:0
++                ControlGeneration=controlGeneration,LastAcceptedSequence=acceptedSequence,PhysicsContinuity=physicsContinuity,Powered=powered,ActiveControl=powered&&ActiveIntent(input),MotorStatus=Status,Throttle=powered?input.Throttle:0,Collective=powered?input.Collective:0
+             };
+         }
+         void OnCollisionEnter(Collision collision)
+         {
+             try
+             {
+-                if(!ServerBound||body==null||body.isKinematic||collision==null||!ReadFrame(out var frame,out var vehicle)||frame.TransactionPaused||frame.State.RuntimeEpoch!=runtimeEpoch||vehicle.Location!=S4VehicleLocation.World)return;
++                if(!ServerBound||body==null||body.isKinematic||collision==null||S4PhysicsSpaces.ServerCaptureSuspended||!ReadFrame(out var frame,out var vehicle)||frame.RestoreRevision!=appliedRestoreRevision||frame.State.RuntimeEpoch!=runtimeEpoch||vehicle.Location!=S4VehicleLocation.World)return;
+                 var contact=collision.contactCount>0?collision.GetContact(0):default;
+                 if(!Finite(collision.impulse)||!Finite(collision.relativeVelocity)||!Finite(contact.point)||!Finite(contact.normal))throw new InvalidOperationException("S4_MOTOR_COLLISION_DATA");
+-                authority.PublishCollision(new S4VehicleCollisionSample{ServerId=frame.State.ServerId,RuntimeEpoch=frame.State.RuntimeEpoch,VehicleId=vehicleId,SimulationMilliseconds=frame.SimulationMilliseconds,
+-                    ImpulseNewtonSeconds=collision.impulse,RelativeVelocityMetresPerSecond=collision.relativeVelocity,ContactPoint=collision.contactCount>0?contact.point:body.position,ContactNormal=contact.normal,ContactCount=collision.contactCount,OtherColliderInstanceId=collision.collider!=null?collision.collider.GetInstanceID():0});
++                authority.PublishCollision(new S4VehicleCollisionSample{ServerId=frame.State.ServerId,RuntimeEpoch=frame.State.RuntimeEpoch,VehicleId=vehicleId,SimulationMilliseconds=frame.SimulationMilliseconds,RestoreRevision=appliedRestoreRevision,FixedTime=Time.fixedTimeAsDouble,ContactSequence=checked(++collisionSequence),
++                    ImpulseNewtonSeconds=collision.impulse,RelativeVelocityMetresPerSecond=collision.relativeVelocity,ContactPoint=collision.contactCount>0?contact.point:body.position,ContactNormal=contact.normal,ContactCount=collision.contactCount},collision.collider);
+             }
+             catch(Exception){StopAtSafePose(S4VehicleMotorStatus.MissingAuthority);}
+         }

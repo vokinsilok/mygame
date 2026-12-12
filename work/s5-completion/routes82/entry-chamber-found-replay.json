@@ -1,0 +1,126 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v82_entry_chamber_found_replay_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "settle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "content",
+      "kind": "request",
+      "action": "world-content-view",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.world_content.adopted": true
+      }
+    },
+    {
+      "id": "foundOriginalReplay",
+      "kind": "request",
+      "action": "admin-vehicle-content-activate",
+      "operation": "e7600f31-531e-8429-5ba6-ac1e5bbc701d",
+      "args": {
+        "signature": "a0814642604e3e1e76810ff402ac891ef0dfa8867f535e7bfaa10eb6a370aa35",
+        "contentRevision": "original-002",
+        "revision": 2,
+        "reason": "Активация изготовленного набора транспорта: original-002"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.replayed": true,
+        "response.worldEdit.outcome": "Accepted"
+      }
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "canonicalK1",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0,
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "s4_content.manifest_sha256": "e6e1573923554cc1425b73ae773073d15122a7e4cc8f1578f6d05ec51ee3cd49",
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    },
+    {
+      "id": "chamberView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "openBolt",
+      "kind": "weapon-action",
+      "action": "OpenBolt",
+      "expect_result": 1,
+      "expect_shots_delta": 0,
+      "timeout": 20
+    },
+    {
+      "id": "openState",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_bolt": 2,
+        "weapon_chamber": 1
+      }
+    },
+    {
+      "id": "cannotFireOpen",
+      "kind": "weapon-action",
+      "action": "Fire",
+      "expect_result": 2,
+      "expect_shots_delta": 0,
+      "timeout": 20
+    },
+    {
+      "id": "closeBolt",
+      "kind": "weapon-action",
+      "action": "CloseBolt",
+      "expect_result": 1,
+      "expect_shots_delta": 0,
+      "timeout": 20
+    },
+    {
+      "id": "closedState",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "money": 99393,
+        "life": 0
+      }
+    },
+    {
+      "id": "afterBoltView",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

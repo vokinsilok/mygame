@@ -1,0 +1,13 @@
+{
+  "schema": "devgame-t4-diagnostic-forwarding-composition-v1",
+  "target": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+  "beforeSha256": "0a1f6a5967237b80d71d192d2ffdec02ace56ea9608909ea4ab1d24de8a24a74",
+  "standaloneAfterSha256": "b797c48326a3f7020680f9317d524cbb04b7036c61c664906fd408123a599852",
+  "basePreimage": "preimages/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+  "patch": "patches/S3GameplayPresentationAdapter.diagnostic-forwarding.patch",
+  "patchSha256": "19f9b78cd78fc105d88b54c41ff6aef80696e81dff9f6f17c908b6cbd558dd1a",
+  "insertionBefore": "        public bool IsActive =>",
+  "insertion": "#if (DEVELOPMENT_BUILD || UNITY_EDITOR) && !UNITY_SERVER\n        public bool TryDiagnosticVehicleInput(float throttle,float steer,float brake,float collective,float pitch,float roll,float seconds)\n            => vehicleBridge!=null&&vehicleBridge.TryDiagnosticInput(throttle,steer,brake,collective,pitch,roll,seconds);\n        public void StopDiagnosticVehicleInput()=>vehicleBridge?.StopDiagnosticInput();\n        public JObject ReadDiagnosticVehicleInput()=>vehicleBridge!=null?vehicleBridge.ReadDiagnosticInput():new JObject{[\"available\"]=false};\n#endif\n",
+  "insertionSha256": "8028a92b63de7b1412035298bc65369bc0af27cbc5cf6d746b4f3329ef49a2d0",
+  "integration": "Root merges exact insertion with sibling world-resources changes; no full target copy; preserve sibling methods/fields and meta"
+}

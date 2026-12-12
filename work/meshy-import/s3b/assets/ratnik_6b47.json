@@ -1,0 +1,113 @@
+{
+  "assetId": "ratnik_6b47",
+  "status": "phase-a-staged-waiting-blender-ack",
+  "itemMapping": [
+    {
+      "itemType": "Helmet",
+      "templateId": 29
+    }
+  ],
+  "request": "work/meshy-import/s3b/requests/ratnik_6b47-v1.json",
+  "staging": "work/meshy-import/s3b/staged/ratnik_6b47-v1",
+  "source": {
+    "path": "assets-source/meshy/ratnik_6b47/v1/raw/ratnik_6b47-original.glb",
+    "sha256": "e33cfe49335d4f672b737fd9af5fa39fbf1ec55b66eb8cdc8011decfb6ae41c1"
+  },
+  "meshCount": 1,
+  "primitiveCount": 1,
+  "materialCount": 1,
+  "skins": 0,
+  "animations": 0,
+  "nodeTransformsIdentity": true,
+  "boundsGLTFSource": {
+    "min": [
+      -0.8262379765510559,
+      -0.762844979763031,
+      -0.9508569836616516
+    ],
+    "max": [
+      0.8173689842224121,
+      0.7585150003433228,
+      0.9506539702415466
+    ],
+    "size": [
+      1.643606960773468,
+      1.5213599801063538,
+      1.9015109539031982
+    ]
+  },
+  "topology": {
+    "vertices": 758992,
+    "triangles": 1441930,
+    "edges": 2200242,
+    "connectedComponentsIncludingUVSplits": 680,
+    "boundaryEdgesIncludingUVSplits": 74694,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 720937,
+    "exactDuplicatePositions": 38055,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "textureSources": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "8000a702738fc8554338750e7fe5e074689a165b511424bc3acc0c33024d34ec"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "a43d835655a5d7995ec642e4092a87c6d49e58027b627401d40593d842b6e977"
+    },
+    {
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "feb54a56cbdf4f8ff8f4bf888fddcbc8c36321f3d1de7efea88c35b7f1db1b07"
+    }
+  ],
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Компактный взрослый шлем; подвес/охват головы и fit отдельно.",
+    "targetDimensionAxis": "longest",
+    "targetDimensionMeters": 0.3,
+    "uniformScaleToTarget": 0.15776927257988982,
+    "physicalDimensionsVerified": false
+  },
+  "scaledSourceXYZMetersIfApplied": [
+    0.25931067460847357,
+    0.24002385739353507,
+    0.3
+  ],
+  "futureLodBudgets": [
+    18000,
+    6000,
+    1800
+  ],
+  "futureNormalMode": "angle60",
+  "wearableRigFitVerified": false,
+  "staticUseOnlyUntilRigFit": true,
+  "notInCurrentCatalog": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "materialDoubleSided": [
+    true
+  ],
+  "limitations": [
+    "Только static icon/held/world подготовка; носимость/скининг/анимация не подтверждены.",
+    "Точные topology после metric weld и качество LOD проверяются только после отдельного ACK Blender.",
+    "ПМК-4: прозрачный визор не гарантирован материалом generated opaque.",
+    "Нет нового ItemTemplate/ID; пустой mapping означает будущую семью/реквизит."
+  ]
+}

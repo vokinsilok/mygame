@@ -1,0 +1,22 @@
+{
+  "before": "45fc9ba6216df1eb19e3c020c46f2b945979fe90e499b74068c82f04d4f67d32",
+  "after": "de2ab18a769fb0fcfbad3f5aeae9488787a9a930667967ccc0627825454f504c",
+  "full_inverse_exact_including_bounded_removed_Hands7_block": true,
+  "whole64hex_substitutions_only": true,
+  "literal_replacements": {
+    "retake-capture-0f7da127809745fb917475d891fd60f5": "retake-capture-7c5a4e6e28c24bd3a7a05eb6074d0ab8",
+    "retake-capture-5c2bab46b67b48128cd52c9dbc42e051": "retake-capture-162b3dfd373e4c03999cd3685f6a0699",
+    "ad541b913b5f5ce193a37476712da9d615f4fee2d585986fd189b684eba5288a": "e2de61ce275a5602c0ebf03e386bfb395aebf3577ba0f9daf70a10ec7cc5a732",
+    "f46348da1c8092ef27a1a064e1ca4f1a8f2823b5ecb7e29b06793793edc54921": "161df0b626466f71ba7248e1508abb7e5fd0213b51bef9dcc7c750b5147b2f67",
+    "t3-load-meshy-r1-20261107-230727-95082e5d": "t3-load-meshy-r1-20261107-235331-5d6d7d50",
+    "44553dd3bf58f9a851cef9000bf0cbb585565788173a8ba74a566cd6d3781545": "196352f9bd7d7e6a4cebed5f544fb2e5b6673b61f4d9b80c4e61ccd757c90531",
+    "food==0&&water==2000&&uses==8&&handsOnly==1&&depletedWater==3": "food==1&&water==1250&&uses==6&&handsOnly==0&&depletedWater==5",
+    "ROOT51_FAILED_FULL35": "ROOT52_FAILED_FULL30",
+    "2160": "2154",
+    "food0 water2000ml uses8": "food1 water1250ml uses6"
+  },
+  "removed_old_Hands7_block_verbatim": "  // Прогон остановлен после Hands ACK у7 при неподтверждённом Use; replay только settled Hands. Траты не угадываются.\n  if(o==7){\n   var n5=Read(P+\"native-291df6f437ac411e93b537b3bf85496d/step-0010.json\",\"26bb617d7ac518f6f967b5cef3a2af7ba1549850ecb8dea945202e35e1c2343c\");\n   var n6=Read(P+\"native-291df6f437ac411e93b537b3bf85496d/step-0011.json\",\"875dbbe0ff120a14aee2acc5bed6b83e88dc3ce4ab125b85fc82dd083aca13c5\");\n   Need((int)n6[\"sequence\"]==11&&(string)n6[\"status\"]==\"item_action_confirmed\"&&(int)n6[\"last_action_result\"]==1&&(string)n6[\"last_action_operation\"]==\"42fcdf8c-b607-5181-a970-2ed803b86dfb\",\"EXACT_HANDS_ACK7\");\n   Need((string)n5[\"owner_public_id\"]==(string)n6[\"owner_public_id\"]&&(string)n6[\"owner_public_id\"]==(string)client[\"owner_public_id\"]&&(bool)n6[\"response\"][\"ack_observed\"]&&(string)n6[\"response\"][\"operation\"]==(string)n6[\"last_action_operation\"],\"HAND_ACK_OWNER_OPERATION\");\n   Need((string)n6[\"actor_message\"]==\"Предмет выбран в руки\"&&acks.Count==0,\"HAND_ONLY_NO_CONFIRMED_USE\");\n   var held=((JArray)n6[\"inventory\"]).Single(i=>(int)i[\"slot\"]==9);Guid heldId=Guid.Parse((string)held[\"id\"]);\n   Need((int)held[\"template\"]==10&&(int)held[\"quantity\"]==1&&(int)held[\"charge\"]==250,\"EXACT_HANDS_WATER_ITEM\");\n   var pre=((JArray)n5[\"inventory\"]).Single(i=>(string)i[\"id\"]==(string)held[\"id\"]);Need((int)pre[\"slot\"]==0&&(int)pre[\"charge\"]==250&&expected.Items.Single(i=>i.Id==heldId).WaterMl==250,\"EXACT_HANDS_BEFORE\");\n   expected=S2Rules.ProposeHands(expected,heldId);expected.Validate();handsOnly++;\n  }\n",
+  "new_comment": "  // В этом actual52 нет дополнительного settled Hands: replay только шесть подтверждённых Uses; все13 fields затем сравниваются.\n",
+  "removed_old_extraHands7_output_field": "[\"hands_only_native7_operation\"]=\"42fcdf8c-b607-5181-a970-2ed803b86dfb\",",
+  "all_actual_ItemDTO13_bit_weight_guards_retained": true
+}

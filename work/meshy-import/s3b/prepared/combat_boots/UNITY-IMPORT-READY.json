@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "status": "static-preview-reviewed-awaiting-unity-review",
+  "assetId": "combat_boots",
+  "source": {
+    "path": "assets-source/meshy/combat_boots/v1/raw/combat_boots-original.glb",
+    "sha256": "f3a4dd6fdd12618f8ca67e376691675df507b286f4d9414e21c9ac895204403b"
+  },
+  "itemMapping": [
+    {
+      "itemType": "Boots",
+      "templateId": 6
+    }
+  ],
+  "fbx": "work/meshy-import/s3b/prepared/combat_boots/Boots_StaticLODs.fbx",
+  "fbxSHA256": "f2d5b75f1a2774ecb287d6f36782d9c0c6f244c0e65514fe8b34dea08fbbc2a2",
+  "authoringBlend": "work/meshy-import/s3b/prepared/combat_boots/Boots_StaticLODs.blend",
+  "blendSHA256": "4d58cf353b9fed0be04b93916252e22fed4ead2b52e9fc5cc8184c10506e6e2b",
+  "fbxExportAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Высота пары ботинок; размер/длина стопы и пригодность пары требуют fit.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.28,
+    "uniformScaleToTarget": 0.18649410320571075,
+    "physicalDimensionsVerified": false
+  },
+  "uniformScaleApplied": 0.18649410320571075,
+  "pivot": "Центр основания bounds до LOD; фактический min каждого LOD указан отдельно.",
+  "maxLodBelowAuthoredBottomMeters": 0,
+  "lods": [
+    {
+      "name": "Boots_LOD0",
+      "budget": 25000,
+      "topology": {
+        "vertices": 12408,
+        "edges": 37495,
+        "faces": 24999,
+        "boundaryEdges": 6,
+        "nonManifoldEdgesIncludingBoundary": 17,
+        "sharpEdges": 5704,
+        "connectedComponents": 2,
+        "triangles": 24999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.1633523553609848,
+          -0.1773906648159027,
+          0.00010560452938079834
+        ],
+        "max": [
+          0.163455531001091,
+          0.17739087343215942,
+          0.28009849786758423
+        ],
+        "size": [
+          0.3268078863620758,
+          0.35478153824806213,
+          0.27999289333820343
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.3268078863620758,
+        0.27999289333820343,
+        0.35478153824806213
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "Boots_LOD1",
+      "budget": 9000,
+      "topology": {
+        "vertices": 4408,
+        "edges": 13495,
+        "faces": 8999,
+        "boundaryEdges": 6,
+        "nonManifoldEdgesIncludingBoundary": 17,
+        "sharpEdges": 3069,
+        "connectedComponents": 2,
+        "triangles": 8999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.1633523553609848,
+          -0.177791565656662,
+          0.0004282146692276001
+        ],
+        "max": [
+          0.16318002343177795,
+          0.17732226848602295,
+          0.2794509530067444
+        ],
+        "size": [
+          0.32653237879276276,
+          0.35511383414268494,
+          0.2790227383375168
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.32653237879276276,
+        0.2790227383375168,
+        0.35511383414268494
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "Boots_LOD2",
+      "budget": 2500,
+      "topology": {
+        "vertices": 1158,
+        "edges": 3745,
+        "faces": 2499,
+        "boundaryEdges": 6,
+        "nonManifoldEdgesIncludingBoundary": 17,
+        "sharpEdges": 1114,
+        "connectedComponents": 2,
+        "triangles": 2499,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.16394490003585815,
+          -0.17757418751716614,
+          0.0012166202068328857
+        ],
+        "max": [
+          0.16295984387397766,
+          0.17667654156684875,
+          0.2794259190559387
+        ],
+        "size": [
+          0.3269047439098358,
+          0.3542507290840149,
+          0.27820929884910583
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.3269047439098358,
+        0.27820929884910583,
+        0.3542507290840149
+      ],
+      "unityAxisMappingVerified": false
+    }
+  ],
+  "materialRemap": [
+    {
+      "fbxMaterialName": "Boots_M0",
+      "gltfMaterialIndex": 0,
+      "pbrSource": {
+        "name": "material-0",
+        "stagedName": "m000_material-0",
+        "gltfMaterialIndex": 0,
+        "maps": {
+          "BaseColor": "textures/m000_material-0_BaseColor.png",
+          "Normal": "textures/m000_material-0_Normal.png",
+          "MetallicSmoothness": "textures/m000_material-0_MetallicSmoothness.png",
+          "AO": "textures/m000_material-0_AO.png"
+        },
+        "alphaMode": "Opaque",
+        "cutoff": 0.5,
+        "normalStrength": 1.0,
+        "normalConvention": "glTF/OpenGL+Y",
+        "occlusionStrength": 1.0,
+        "doubleSided": true,
+        "textureSlots": {
+          "BaseColor": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "MetallicRoughness": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "Normal": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          }
+        },
+        "factorsBaked": {
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 1.0,
+          "roughness": 1.0
+        },
+        "unityTextureImport": {
+          "BaseColor": {
+            "sRGBTexture": true,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "Normal": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "NormalMap",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "MetallicSmoothness": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "smoothness-data"
+          },
+          "AO": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          }
+        }
+      },
+      "maps": {
+        "BaseColor": "work/meshy-import/s3b/staged/combat_boots-v1/textures/m000_material-0_BaseColor.png",
+        "Normal": "work/meshy-import/s3b/staged/combat_boots-v1/textures/m000_material-0_Normal.png",
+        "MetallicSmoothness": "work/meshy-import/s3b/staged/combat_boots-v1/textures/m000_material-0_MetallicSmoothness.png",
+        "AO": "work/meshy-import/s3b/staged/combat_boots-v1/textures/m000_material-0_AO.png"
+      }
+    }
+  ],
+  "modelImporterSettingsSuggested": {
+    "globalScale": 1,
+    "useFileScale": true,
+    "importAnimation": false,
+    "addCollider": false
+  },
+  "rawAndPbrHashesUnchanged": true,
+  "wearableRigFitVerified": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "limitations": [
+    "Только static icon/held/world; rig/носимость не произведены.",
+    "UV сохранены оператором BMesh; для large source лишь ограниченная summary, не full multiset proof.",
+    "Mixed source пока использует общий angle60, не семантическое разделение материалов/панелей.",
+    "LOD0 из welded source, LOD1/2 последовательно из предыдущего LOD для ограничения RAM.",
+    "Размеры рабочие; точной метрической калибровки/fit в исходном reference не было.",
+    "Double-sided/alpha/normal/occlusion policy в PBR source требует точной настройки Unity материала."
+  ],
+  "visualReview": {
+    "disposition": "static-preview-reviewed",
+    "findings": "Оба ботинка связны по отдельности; в front/back крупных разрывов не видно. Подошва/шнуровка сохранились; rig/размер стопы не проверены.",
+    "source": "Blender LOD0 contacts plus addressed full-size previews",
+    "ownerAccepted": false
+  },
+  "lodBudgetMet": [
+    true,
+    true,
+    true
+  ]
+}

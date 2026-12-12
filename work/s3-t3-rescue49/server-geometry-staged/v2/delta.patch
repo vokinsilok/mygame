@@ -1,0 +1,11 @@
+--- v1/Assets/DevGame/S1/Editor/S3ServerGeometryReadback.cs
++++ v2/Assets/DevGame/S1/Editor/S3ServerGeometryReadback.cs
+@@ -40,7 +40,7 @@
+             Vector3 right=Quaternion.Euler(0,180,0)*Vector3.right,baseMuzzle=eye-Vector3.up*.205f+right*.22f,from=baseMuzzle+aim*1.37f;
+             float forward=Vector3.Dot(center-from,aim),length=Vector3.Distance(from,center)+.65f,cross=Vector3.Cross(center-from,aim).magnitude;
+             var all=Physics.RaycastAll(from,aim,length,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).OrderBy(h=>h.distance).ToArray();
+-            return new{receipt_ordinal=ordinal,operation=(string)receipt["operation_id"],receipt_sha256=(string)receipt["receipt_sha256"],mode,yaw_degrees=180,counterfactual=false,
++            return new{receipt_ordinal=ordinal,operation=(string)receipt["operation_id"],receipt_sha256=(string)receipt["receipt_sha256"],mode,yaw_degrees=180,counterfactual=mode=="corrected_base_muzzle",
+                 pose_assumption=V(pose),eye_assumption=V(eye),base_muzzle=V(baseMuzzle),from=V(from),aim=V(aim),target_center=V(center),ray_length=length,extension_past_center_m=.65f,
+                 analytic_center_forward_m=forward,analytic_cross_track_m=cross,analytic_static_sphere_radius_m=.65f,hit_count=all.Length,hits_truncated=all.Length>8,
+                 first8=all.Take(8).Select(h=>new{distance=h.distance,point=V(h.point),collider=C(h.collider)}).ToArray()};

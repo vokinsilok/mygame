@@ -1,0 +1,42 @@
+{
+  "status": "PASS targeted R4 domains; partial T3, not GO",
+  "checks": 32,
+  "scenarios": [
+    {
+      "name": "r4-combat-live-periods",
+      "status": "PASS",
+      "checks": 21
+    },
+    {
+      "name": "r4-combat-reload-late-extension",
+      "status": "PASS",
+      "checks": 11
+    }
+  ],
+  "fullSuiteRerun": false,
+  "tested": [
+    "guide.combat.seconds 120→60→240→60 via current live settings and actual Travel",
+    "timestamp boundaries59/60/61 and239/240/241",
+    "extend to240 after old120 expiry at180",
+    "synthetic disk JSON LastCombat and Format5 CombatUntil reload",
+    "domain RecordCombat reconstruction from reloaded CombatUntil−120",
+    "stale-event replay and new event timer reset"
+  ],
+  "serverHooks": "Source inspection only, not executed: command/availability reconstruct without now-expiry guard; live refresh recalculates cached BlockedUntil",
+  "fixturesSha256": {
+    "work/s3-t3-domain/r4-combat/combat-storage-fixture.json": "6f4077f499c661247683c07e8eaf81be50825de5e9f8d5ac3e6f25ad37369b96",
+    "work/s3-t3-domain/r4-combat/combat-character-format5.bin": "a209365d34dc1cc863fdb52f9c83999a5175de8661649a9cb83b95b293539a3b"
+  },
+  "sourceManifests": [
+    "r4-combat/sources-before.json",
+    "r4-combat/sources-after.json",
+    "r4-server-inspection-before.json",
+    "r4-server-inspection-after.json"
+  ],
+  "excluded": [
+    "Unity/dedicated server hooks execution",
+    "WorldTransaction persistence/restart/crash recovery",
+    "UI publication and runtime ACK",
+    "load/soak"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "status": "BLOCKED_RELIABLE_LENS_TOPOLOGY_SELECTION",
+  "assetId": "pmk4",
+  "sourceDerivedV1": "work/meshy-import/s3b/prepared/pmk4/PMK4_StaticLODs.blend",
+  "sourceV1SHA256": "380ef40a88736c0816ee33a8a08d0db8b3d347b07c7b04ee4758ebf7201c4f32",
+  "analysis": "work/meshy-import/s3b/prepared/pmk4-repaired-v2/ROI-ANALYSIS.json",
+  "blocker": "work/meshy-import/s3b/prepared/pmk4-repaired-v2/BLOCKER.json",
+  "beforeContact": "work/meshy-import/s3b/prepared/pmk4-repaired-v2/ROI-BEFORE-CONTACT.png",
+  "roi": {
+    "min": [
+      -0.1,
+      -0.105,
+      0.185
+    ],
+    "max": [
+      0.075,
+      -0.07,
+      0.22
+    ],
+    "units": "meters Blender Z up",
+    "meaning": "Верхняя кромка предполагаемой лицевой линзы; задана по front preview и face centroid/normal."
+  },
+  "facts": {
+    "facesInROI": 1114,
+    "frontFacingFaces": 524,
+    "backFacingFaces": 414,
+    "closedBoundaryLoopsInROI": 0,
+    "closedBoundaryLoopsWholeMesh": 0,
+    "roiOpenBoundaryChains": 9,
+    "maxRoiChainSpanMm": 0.5156397819519043,
+    "v1BoundaryEdges": 154,
+    "v1NonManifoldEdgesIncludingBoundary": 292
+  },
+  "reason": "Верхние чёрные разрывы не образуют замкнутых boundary loops: в ROI лишь короткие открытые цепочки 1–2 edges, а не контур видимого отверстия. Применение holes_fill не обосновано. Видимый дефект может включать winding/overlap/nonmanifold facets; по bounds/normal/albedo нельзя надёжно отделить всю lens surface от frame и внутренней носовой части.",
+  "repairOrExportPerformed": false,
+  "rawPbrAndV1SHAUnchanged": true,
+  "firstAttemptHistory": "ATTEMPT-1.json",
+  "retryProcess": {
+    "pid": 3579,
+    "exitCode": 0,
+    "peakObservedGiB": 0.578094482421875,
+    "guardStopped": null,
+    "elapsedSeconds": 56.50197792053223,
+    "processActive": false
+  },
+  "sampler": {
+    "imageSize": [
+      4096,
+      4096
+    ],
+    "foreachGetCalls": 1,
+    "bufferType": "array('f')",
+    "bufferBytes": 268435456
+  },
+  "processesActive": false,
+  "unityVerified": false,
+  "next": "Нужна надёжная face-level разметка границы линзы/корпуса и диагностика winding/overlap/nonmanifold в указанной ROI. Blanket holes_fill и прозрачность всего маска не применены. PMK4 остаётся HOLD, остальные 8 static candidates сохранены."
+}

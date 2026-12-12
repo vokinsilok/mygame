@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "createdUtc": "2026-11-03T07:28:22.404057+00:00",
+  "scope": "material-only correction of new lower-neck color/normal shading; no geometry mutation",
+  "base": "Mac35/Windows13/LinuxARM64r20",
+  "source585Manifest": "work/s3-t3-integration/candidate-35-neck-v2/source-pins.json",
+  "source585ManifestSHA256": "41eb1fa054454ce99fdab6742e8e5a3781dc6325c9ea7d48b3f8925dcc4529d4",
+  "all585ActiveExactBeforePackaging": true,
+  "files": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S3/Content/HeadsHandsV1/HeadSkinNeck.shader",
+      "source": "work/meshy-integration/head-hands-v1/delivery-v3-neck-material/payload/apps/unity/DevGame/Assets/DevGame/S3/Content/HeadsHandsV1/HeadSkinNeck.shader",
+      "beforeSHA256": null,
+      "afterSHA256": "ae2aa68eb7b61b53c7d4dbfd4a11c8eb854de0838ada6d5ab9e08994b3595b7e",
+      "bytes": 3115
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S3/Content/HeadsHandsV1/HeadSkinNeck.shader.meta",
+      "source": "work/meshy-integration/head-hands-v1/delivery-v3-neck-material/payload/apps/unity/DevGame/Assets/DevGame/S3/Content/HeadsHandsV1/HeadSkinNeck.shader.meta",
+      "beforeSHA256": null,
+      "afterSHA256": "38678cebbcfb440aead60b6ffd0a0f3adf08964a138e173acf928cdbec987036",
+      "bytes": 204
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S3/Content/HeadsHandsV1/Generated/Materials/Head_00.mat",
+      "source": "work/meshy-integration/head-hands-v1/delivery-v3-neck-material/payload/apps/unity/DevGame/Assets/DevGame/S3/Content/HeadsHandsV1/Generated/Materials/Head_00.mat",
+      "beforeSHA256": "b7ddacaccc6ad6806f034afd13b675a4c874592836fbb965f2a6332529ef0dec",
+      "afterSHA256": "5ea3a1e57db1c0ce9257ee028c7c32f03f5b9fcfab7159d7a4e52d0848aeb553",
+      "bytes": 1580
+    }
+  ],
+  "fileCount": 3,
+  "bytes": 4899,
+  "unchangedBaseInputs": 584,
+  "addedSourcePaths": 2,
+  "expectedSourceUnionCount": 587,
+  "newShaderGUID": "9ddcf74baa2e44c7be9969906cb90ff2",
+  "protected": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2AvatarCosmetics.cs",
+      "sha256": "be411644f17edf49996c4a13cd7a48d1cb1241836c33058a7b21d816e5b3c880"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S2/Content/Runtime/S2UsePresentation.cs",
+      "sha256": "177ecc10c76976ccb9838d9d29c4d6aab3ee2e910829c1bb57a9424dcc49a427"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Content/HeadsHandsV1/Generated/Materials/Head_00.mat.meta",
+      "sha256": "f2511949c21a3795fef13410901063206e8fb84d070c1229712121dcb9464636"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Content/HeadsHandsV1/HeadHandsPbr.shader",
+      "sha256": "c2e2a72ae4a0999942d9bc93ed7050a86bdce7f8218192ecc5f180a2056883d4"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity",
+      "sha256": "11e28c88999b6272eb2cac69f2163624e2137d1366798c3608acfe61bc9cd773"
+    }
+  ],
+  "sharedFPShaderUnchanged": true,
+  "geometryTransformsFaceHairHelmetCSharpNetworkAndSavesUnchanged": true,
+  "editorReview": "work/meshy-integration/head-hands-v1/integration/editor-review-20261103-072725-509/REVIEW.json",
+  "editorReviewSHA256": "cad5216773cfe6605e9fe2107ac8e0bc7b1c4ee4afe5b33fbc9800f3a001ca70",
+  "editorCompleted": true,
+  "editorErrors": 0,
+  "mainFourHeadAnglesViewed": true,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "mainHeavyProcesses": 0,
+  "note": "Only skin material Head_00 switches to dedicated head shader. New lower wall uses smooth radial vertex normals, flat tangent normal/matte shading and one quiet constant-UV albedo sample; lerp localY below-.027 to full at-.042. Old face/hair vertices above cutoff and old shared FP shader remain untouched. Final game proof pending."
+}

@@ -1,0 +1,168 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "run_id": "4ecfdf74f82b4ea8aef81413cc001ef4",
+  "route_id": "no_fire_shape_viewer_3_v1",
+  "steps": [
+    {
+      "id": "continue_saved",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "owner_view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "owner_snapshot",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "neutral_wait_1",
+      "kind": "wait",
+      "seconds": 10,
+      "timeout": 12,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "readonly_snapshot_1",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "neutral_wait_2",
+      "kind": "wait",
+      "seconds": 10,
+      "timeout": 12,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "readonly_snapshot_2",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "neutral_wait_3",
+      "kind": "wait",
+      "seconds": 10,
+      "timeout": 12,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "readonly_snapshot_3",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "neutral_wait_4",
+      "kind": "wait",
+      "seconds": 5,
+      "timeout": 7,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    },
+    {
+      "id": "readonly_snapshot_4",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "owner_public_id": "DG-77f4db2a1813a1e999ae8e6ae1747080",
+        "ready": true,
+        "life": 0,
+        "sleeping": false,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0
+      }
+    }
+  ]
+}

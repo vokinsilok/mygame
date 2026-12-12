@@ -1,0 +1,78 @@
+{
+  "purpose": "devgame-s2-isolated-synthetic-v1",
+  "profile": "s2.0.2-dev",
+  "mode": "water-restart",
+  "restart_kind": "graceful",
+  "synthetic_initial_state": true,
+  "fixture_gameplay_progress": false,
+  "verified": {
+    "active_at_stop_request": {
+      "stage": "water",
+      "duration_seconds": 5,
+      "remaining_lower_bound_seconds": 4.4966,
+      "sample_age_seconds": 0.112
+    },
+    "inventory": {
+      "exact_original_uids_and_expected_fields": true,
+      "uids_unchanged_after_reconnect": true,
+      "added_bandage_uids": 1,
+      "deltas": {
+        "money": 0,
+        "ammunition": 0,
+        "loaded_ammo": 0,
+        "water_ml": 0,
+        "weight_grams": -150
+      },
+      "skill_delta": {
+        "general": 5,
+        "medicine": 0,
+        "crafting": 5,
+        "repair": 0
+      },
+      "original_uids_sha256": "a39bb66f2e0e6def8817bc64f7b6dcf576282cf7e260eed506f3715990767d40",
+      "final_uids_sha256": "d01024d0fa131d080adce3fcacf43972450e020f3fac0dcf40e8c770f3cc48bd"
+    },
+    "native_reconnect": {
+      "same_owner": true,
+      "action_ends": 0,
+      "hunger": 0,
+      "thirst": 0,
+      "cloth": 2,
+      "bandages": 3,
+      "water_ml": 1000,
+      "food": 1
+    },
+    "restart_cancellation": {
+      "persistent_craft_null": true,
+      "no_late_result": true,
+      "no_relief": true,
+      "natural_hp_drift": true,
+      "before_state_sha256": "ffbe3c5517c1d499949ac41e93028467e56165d6350ea61e0583ef3c3e6670ab",
+      "after_state_sha256": "fc7174e5059a9a5a6864487a9c4449359b2bf896113d979c9bbe7aa500b08cb9"
+    }
+  },
+  "failure": null,
+  "not_verified": [],
+  "elapsed_seconds": 48.423,
+  "passed": true,
+  "clients": [
+    {
+      "samples": 37,
+      "errors": 0,
+      "pongs": 16,
+      "lease_cleanup_confirmed": true,
+      "exit_code": 0
+    }
+  ],
+  "paused_runner": {
+    "exit_code": 1,
+    "passed": false,
+    "expected_not_verified": true,
+    "native_exit_code": 0,
+    "lease_cleanup_confirmed": true
+  },
+  "release": "s2.0.2-dev-macos-r2",
+  "sequence": 25,
+  "client_build": "Macr28",
+  "server_build": "LinuxARM64r18"
+}

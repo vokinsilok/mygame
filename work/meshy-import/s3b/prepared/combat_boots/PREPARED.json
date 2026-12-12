@@ -1,0 +1,301 @@
+{
+  "assetId": "combat_boots",
+  "status": "derived-static-awaiting-visual-review",
+  "source": {
+    "path": "assets-source/meshy/combat_boots/v1/raw/combat_boots-original.glb",
+    "sha256": "f3a4dd6fdd12618f8ca67e376691675df507b286f4d9414e21c9ac895204403b"
+  },
+  "itemMapping": [
+    {
+      "itemType": "Boots",
+      "templateId": 6
+    }
+  ],
+  "fbx": "Boots_StaticLODs.fbx",
+  "fbxSHA256": "f2d5b75f1a2774ecb287d6f36782d9c0c6f244c0e65514fe8b34dea08fbbc2a2",
+  "blend": "Boots_StaticLODs.blend",
+  "blendSHA256": "4d58cf353b9fed0be04b93916252e22fed4ead2b52e9fc5cc8184c10506e6e2b",
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Высота пары ботинок; размер/длина стопы и пригодность пары требуют fit.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.28,
+    "uniformScaleToTarget": 0.18649410320571075,
+    "physicalDimensionsVerified": false
+  },
+  "uniformScaleApplied": 0.18649410320571075,
+  "normalMode": "angle60",
+  "sharpAngleDegrees": 60,
+  "weldDistanceMeters": 2e-05,
+  "topologyBefore": {
+    "vertices": 649422,
+    "triangles": 1224012,
+    "edges": 1872632,
+    "connectedComponentsIncludingUVSplits": 802,
+    "boundaryEdgesIncludingUVSplits": 73228,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 611918,
+    "exactDuplicatePositions": 37504,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "weldedBeforeLOD": {
+    "vertices": 611911,
+    "edges": 1836004,
+    "faces": 1224005,
+    "boundaryEdges": 6,
+    "nonManifoldEdgesIncludingBoundary": 17,
+    "sharpEdges": 7197,
+    "connectedComponents": 2
+  },
+  "customNormalsRemovedBeforeWeld": true,
+  "uvBefore": {
+    "UVMap": {
+      "loopCount": 3672036,
+      "summaryMode": "ordered-stream-hash",
+      "valuesRead": 7344072,
+      "orderedOrSampleSHA256": "6aece5262be941013d4a7240caea324a455e8fcea437bc873c3b710b9a699d42",
+      "allReadValuesFinite": true,
+      "fullUVMultisetCompared": false
+    }
+  },
+  "uvAfterWeld": {
+    "UVMap": {
+      "loopCount": 3672015,
+      "summaryMode": "ordered-stream-hash",
+      "valuesRead": 7344030,
+      "orderedOrSampleSHA256": "017cbde75066715b7e9b6f55cc762e2ea6532aa6c6d019b712f21430d8c936f3",
+      "allReadValuesFinite": true,
+      "fullUVMultisetCompared": false
+    }
+  },
+  "uvReunwrap": false,
+  "fullUVMultisetCompared": false,
+  "lods": [
+    {
+      "name": "Boots_LOD0",
+      "budget": 25000,
+      "topology": {
+        "vertices": 12408,
+        "edges": 37495,
+        "faces": 24999,
+        "boundaryEdges": 6,
+        "nonManifoldEdgesIncludingBoundary": 17,
+        "sharpEdges": 5704,
+        "connectedComponents": 2,
+        "triangles": 24999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.1633523553609848,
+          -0.1773906648159027,
+          0.00010560452938079834
+        ],
+        "max": [
+          0.163455531001091,
+          0.17739087343215942,
+          0.28009849786758423
+        ],
+        "size": [
+          0.3268078863620758,
+          0.35478153824806213,
+          0.27999289333820343
+        ]
+      },
+      "visualQualityVerified": false
+    },
+    {
+      "name": "Boots_LOD1",
+      "budget": 9000,
+      "topology": {
+        "vertices": 4408,
+        "edges": 13495,
+        "faces": 8999,
+        "boundaryEdges": 6,
+        "nonManifoldEdgesIncludingBoundary": 17,
+        "sharpEdges": 3069,
+        "connectedComponents": 2,
+        "triangles": 8999,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.1633523553609848,
+          -0.177791565656662,
+          0.0004282146692276001
+        ],
+        "max": [
+          0.16318002343177795,
+          0.17732226848602295,
+          0.2794509530067444
+        ],
+        "size": [
+          0.32653237879276276,
+          0.35511383414268494,
+          0.2790227383375168
+        ]
+      },
+      "visualQualityVerified": false
+    },
+    {
+      "name": "Boots_LOD2",
+      "budget": 2500,
+      "topology": {
+        "vertices": 1158,
+        "edges": 3745,
+        "faces": 2499,
+        "boundaryEdges": 6,
+        "nonManifoldEdgesIncludingBoundary": 17,
+        "sharpEdges": 1114,
+        "connectedComponents": 2,
+        "triangles": 2499,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.16394490003585815,
+          -0.17757418751716614,
+          0.0012166202068328857
+        ],
+        "max": [
+          0.16295984387397766,
+          0.17667654156684875,
+          0.2794259190559387
+        ],
+        "size": [
+          0.3269047439098358,
+          0.3542507290840149,
+          0.27820929884910583
+        ]
+      },
+      "visualQualityVerified": false
+    }
+  ],
+  "materialRemap": [
+    {
+      "fbxMaterialName": "Boots_M0",
+      "gltfMaterialIndex": 0,
+      "pbrSource": {
+        "name": "material-0",
+        "stagedName": "m000_material-0",
+        "gltfMaterialIndex": 0,
+        "maps": {
+          "BaseColor": "textures/m000_material-0_BaseColor.png",
+          "Normal": "textures/m000_material-0_Normal.png",
+          "MetallicSmoothness": "textures/m000_material-0_MetallicSmoothness.png",
+          "AO": "textures/m000_material-0_AO.png"
+        },
+        "alphaMode": "Opaque",
+        "cutoff": 0.5,
+        "normalStrength": 1.0,
+        "normalConvention": "glTF/OpenGL+Y",
+        "occlusionStrength": 1.0,
+        "doubleSided": true,
+        "textureSlots": {
+          "BaseColor": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "MetallicRoughness": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "Normal": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          }
+        },
+        "factorsBaked": {
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 1.0,
+          "roughness": 1.0
+        },
+        "unityTextureImport": {
+          "BaseColor": {
+            "sRGBTexture": true,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "Normal": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "NormalMap",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "MetallicSmoothness": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "smoothness-data"
+          },
+          "AO": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          }
+        }
+      }
+    }
+  ],
+  "pbrManifest": "work/meshy-import/s3b/staged/combat_boots-v1/MATERIALS.json",
+  "fbxAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "rawUnchanged": true,
+  "peakProcessGiB": 1.591339111328125,
+  "wearableRigFitVerified": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "limitations": [
+    "Только static icon/held/world; rig/носимость не произведены.",
+    "UV сохранены оператором BMesh; для large source лишь ограниченная summary, не full multiset proof.",
+    "Mixed source пока использует общий angle60, не семантическое разделение материалов/панелей.",
+    "LOD0 из welded source, LOD1/2 последовательно из предыдущего LOD для ограничения RAM."
+  ]
+}

@@ -1,0 +1,7 @@
+Новый guard-v4 ONLYMac32/LinuxARM64r17, source459/acceptedR3. Delta кv3 толькоdriver3cc→f6a03/reportR2→R3(44634)/2buildkeys; whole-source reverse возвращаетv3. cm+sm sourceEq/flat derivedsceneSHA/current4authorSHA/fullinventories/markers/profile/private runtime/run/owner guards unchanged. Old31/guard11807 immutable.
+
+Root передал ACTUALcoherent32/Windows10/Linux17 exit0/source459 beforeafterexact. FROZENed585…/witness436be…/source da4ba0… вручнуюпроверены; actualMac311/server956, exe bf43…/realmarker8298…/GA379c… изmanifestdirect. Вpendingbinding этифакты заполнены, но все3acceptanceflags=false/3loadruntimesnull, поэтомуFINAL_PINS_PENDING до source/binary/runtime I/O. Runtime/visual acceptance/performance не заявляются. Root создаёт новыйreviewed final sibling, neverlatest/clinicalt3-r1.
+
+Futurecommands ROOT-COMMANDS.md: всеguardcalls canonical32-ready/guard-final-pins-v4.py и--load-sites r3. Smoke5cluster5/240→50awake30cluster600→50connectedmixedrest28800, caps/FIFO14/cutoffs unchanged. Observermain900/1320/28800+tail1800через28500/overlap300 иactualsamecontainer fullmeasured8hcoverage, no capraise. Всеresource/admissionpreguards прежние.
+
+Толькоsource/JSON/SHA checks, guard/CLI/projectimports/apps/tests/HTTP/SQL/services/native/load не запускались. Guard dynamicfullinventory/runtime checks Root выполнитпозже; binaries entry/marker/GA здесь толькоreadonly hash verified. Никакихactive/CURRENT/review/oldpacket writes.

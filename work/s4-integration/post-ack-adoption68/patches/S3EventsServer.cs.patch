@@ -1,0 +1,116 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
+@@ -14,6 +14,7 @@
+         sealed class S3EventCommitResult
+         {
+             public bool Replayed;
++            public bool Acknowledged;public Guid Operation;public Session[] Online=Array.Empty<Session>();
+             // false для найденного до обработки receipt; true после подтверждённой отправки нашего request.
+             // Replayed отдельно описывает способ получения сохранённого состояния, а не запуск runtime эффекта.
+             public bool CommitAttempted;
+@@ -28,28 +29,30 @@
+             IDictionary<Guid,ExpeditionState> poststates,IList<S3AuthoritativeEvent> events,
+             IDictionary<Guid,ExpeditionState> consumedBefore=null,Action<S3Realm> edit=null,Func<bool> preDispatchGuard=null)
+         {
++            var acknowledgementScope=CaptureS3AcknowledgementScope(raw.Characters.Select(c=>c.CharacterId));
+             long timingWait=S3TimingBegin();var timingLaneWait=s3Lane.WaitAsync(lifetime.Token);S3TimingWaiting(timingLaneWait);await timingLaneWait;S3TimingEnd(S3TimingPart.EventsWait,timingWait);
+             long timingHold=S3TimingBegin();S3TimingOwn(S3TimingPart.EventsHold,timingHold);
+             S3Work work=null;
+             try{
+                 if(!s3Ready||s3Realm==null)throw new InvalidOperationException("S3_EVENT_WORLD_NOT_READY");
+                 var prior=await store.LoadWorldOperationAsync(worldId,raw.OperationId,lifetime.Token);
+-                if(prior!=null){if(prior.ActorCharacterId!=raw.ActorCharacterId||!prior.Result.SequenceEqual(raw.Result))throw new InvalidOperationException("S3_EVENT_OPERATION_BINDING");return await ReloadS3EventCommit(poststates.Keys);}
++                if(prior!=null){if(prior.ActorCharacterId!=raw.ActorCharacterId||!prior.Result.SequenceEqual(raw.Result))throw new InvalidOperationException("S3_EVENT_OPERATION_BINDING");return await ReloadS3EventCommit(prior.Characters.Select(c=>c.Id),prior,raw.OperationId,acknowledgementScope);}
+                 var prepared=await PrepareS3EventCommit(raw,poststates,events,consumedBefore,edit);
+                 work=prepared.Work;var request=prepared.Request;
+                 // Последняя проверка только перед первой отправкой. После неё immutable request
+                 // принадлежит durable retry: revoke/disconnect не отменяет неизвестный/принятый исход.
+                 if(preDispatchGuard!=null&&!preDispatchGuard())throw new InvalidOperationException("Сессия завершена до принятия действия");
++                var acknowledgement=PrepareS3Acknowledgement(request,work,acknowledgementScope.Concat(CaptureS3AcknowledgementScope(request.Characters.Select(c=>c.CharacterId))).GroupBy(s=>s.Session).Select(g=>g.First()).ToArray());
+                 var committed=await CommitWorldDurableAsync(request,lifetime.Token);
++                work.S4MenuDurableAcknowledged=true;work.S4MenuDurableResult=committed;
+                 // prior==null, Busy и s3Lane удерживаются. Store проверил точный fingerprint;
+-                // receipt содержит все written character/entity versions и при replay. Наш work
+-                // поэтому уже является подтверждённым poststate; дополнительного read/await здесь нет.
+-                s3Realm=work.Realm;s3WeaponCatalogPending=false;
+-                foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
+-                CompleteS4VehicleCommit(work);
+-                CompleteS4TerritoryCommit(work);
+-                return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version),EntityVersions=committed.Entities.ToDictionary(x=>x.Id,x=>x.Version)};
+-            }finally{AbortS4VehicleWork(work);S3TimingRelease(S3TimingPart.EventsHold,timingHold);s3Lane.Release();}
++                // receipt содержит все written character/entity versions и при replay. States декодированы
++                // из sealed request, а не mutable work read-cache; дополнительного read/await здесь нет.
++                var accepted=AdoptS3Acknowledgement(acknowledgement,committed);
++                try{if(s4WorldEditQuarantined)throw new InvalidOperationException("S3_ACK_WORLD_RECOVERY_REQUIRED");FaultS3AcknowledgedPublication(raw.OperationId,committed.Replayed,"event",accepted);CompleteS4VehicleCommit(work);CompleteS4TerritoryCommit(work);}
++                catch(Exception error){QuarantineS3Acknowledgement(raw.OperationId,error);throw new S3CommittedRecoveryRequired(raw.OperationId,committed.Replayed,error);}
++                return accepted;
++            }finally{if(!s3AcknowledgementQuarantined){AbortS4VehicleWork(work);S3TimingRelease(S3TimingPart.EventsHold,timingHold);s3Lane.Release();}}
+         }
+ 
+         sealed class S3PreparedEventCommit
+@@ -111,15 +114,42 @@
+             }
+         }
+ 
+-        async Task<S3EventCommitResult> ReloadS3EventCommit(IEnumerable<Guid> characters)
+-        {
+-            var records=new List<WorldEntityRecord>();
+-            foreach(var name in S3DocumentNames)records.Add(await store.ReadEntityAsync(worldId,S3Entity(name),lifetime.Token));
+-            var realm=CreateS3Realm(records,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+-            var result=new S3EventCommitResult{Replayed=true};
+-            foreach(var id in characters){var saved=await store.LoadAsync(worldId,id,lifetime.Token);if(saved==null)throw new InvalidDataException("S3_EVENT_REPLAY_CHARACTER_MISSING");result.Characters[id]=ExpeditionState.Decode(saved.State);result.Versions[id]=saved.Version;}
+-            s3Realm=realm;for(int i=0;i<S3DocumentNames.Length;i++)s3Versions[S3DocumentNames[i]]=records[i]?.Version??0;
+-            CompleteS4VehicleReload(result.Characters);return result;
++        async Task<S3EventCommitResult> ReloadS3EventCommit(IEnumerable<Guid> characters,WorldTransactionResult acknowledged=null,Guid operation=default,S3AcknowledgementScope[] retained=null)
++        {
++            var ids=(acknowledged==null?characters:acknowledged.Characters.Select(v=>v.Id)).Distinct().ToArray();
++            var scope=(retained??Array.Empty<S3AcknowledgementScope>()).Concat(CaptureS3AcknowledgementScope(ids)).GroupBy(s=>s.Session).Select(g=>g.First()).ToArray();
++            try
++            {
++                if(ids.Length==0||acknowledged!=null&&(acknowledged.Characters.Count!=ids.Length||acknowledged.Characters.Any(v=>v.Version<=0)))throw new InvalidDataException("S3_ACK_REPLAY_WRITE_SET");
++                var records=new List<WorldEntityRecord>();foreach(var name in S3DocumentNames)records.Add(await store.ReadEntityAsync(worldId,S3Entity(name),lifetime.Token));
++                var result=new S3EventCommitResult{Replayed=true,Acknowledged=true,Operation=operation,EntityVersions=acknowledged?.Entities.ToDictionary(v=>v.Id,v=>v.Version)??new Dictionary<Guid,long>()};
++                foreach(var id in ids)
++                {
++                    var saved=await store.LoadAsync(worldId,id,lifetime.Token);
++                    if(saved==null||saved.Version<=0||acknowledged!=null&&saved.Version<acknowledged.Characters.Single(v=>v.Id==id).Version)throw new InvalidDataException("S3_EVENT_REPLAY_CHARACTER_MISSING_OR_OLDER");
++                    result.Characters[id]=ExpeditionState.Decode(saved.State);result.Versions[id]=saved.Version;
++                }
++                var realm=CreateS3Realm(records,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
++                var versions=S3DocumentNames.Select((name,i)=>new {name,version=records[i]?.Version??0}).ToDictionary(v=>v.name,v=>v.version);
++                if(acknowledged!=null)foreach(var name in S3DocumentNames){var prior=acknowledged.Entities.FirstOrDefault(v=>v.Id==S3Entity(name));if(prior!=null&&versions[name]<prior.Version)throw new InvalidDataException("S3_ACK_REPLAY_DOCUMENT_OLDER");}
++                if(S4WorldEnabled&&realm.Zone!=null)foreach(var state in result.Characters.Values)S4ZoneArtifactRules.Bind(state,realm.Zone.LiveSettings);
++                PublishS3AcknowledgedState(operation,result,realm,versions,scope);
++                try
++                {
++                    if(s4WorldEditQuarantined)throw new InvalidOperationException("S3_ACK_WORLD_RECOVERY_REQUIRED");
++                    CompleteS4VehicleReload(result.Characters);PresentS3Geometry(s3Realm);
++                    foreach(var live in result.Online)
++                    {
++                        bool moved=live.Acknowledged.Moved;bool changed=BindS4CommittedSpace(live);var next=result.Characters[live.Character];
++                        AcceptSurvivor(live,next,result.Versions[live.Character],live.Player?.Message.Value.ToString()??"");
++                        if(live.Player!=null&&(moved||changed))live.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);
++                    }
++                }
++                catch(Exception error){QuarantineS3Acknowledgement(operation,error);throw new S3CommittedRecoveryRequired(operation,true,error);}
++                return result;
++            }
++            catch(S3CommittedRecoveryRequired){throw;}
++            catch(Exception error){QuarantineS3Acknowledgement(operation,error);throw new S3CommittedRecoveryRequired(operation,true,error);}
+         }
+ 
+         static void MarkS3Combat(ExpeditionState state,long now)
+@@ -167,9 +197,11 @@
+             return CommitDirect();
+             async Task<S3EventCommitResult> CommitDirect()
+             {
++                var plan=PrepareS3Acknowledgement(raw,null,CaptureS3AcknowledgementScope(raw.Characters.Select(c=>c.CharacterId),new[]{s}));
+                 var result=await CommitWorldDurableAsync(raw,lifetime.Token);
+-                if(result.Replayed){var saved=await store.LoadAsync(worldId,s.Character,lifetime.Token);return new S3EventCommitResult{Replayed=true,Characters=new Dictionary<Guid,ExpeditionState>{{s.Character,ExpeditionState.Decode(saved.State)}},Versions=new Dictionary<Guid,long>{{s.Character,saved.Version}}};}
+-                return new S3EventCommitResult{Characters=chars,Versions=result.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
++                var accepted=AdoptS3Acknowledgement(plan,result);
++                try{if(s4WorldEditQuarantined)throw new InvalidOperationException("S3_ACK_WORLD_RECOVERY_REQUIRED");FaultS3AcknowledgedPublication(raw.OperationId,result.Replayed,"direct",accepted);}catch(Exception error){QuarantineS3Acknowledgement(raw.OperationId,error);throw new S3CommittedRecoveryRequired(raw.OperationId,result.Replayed,error);}
++                return accepted;
+             }
+         }
+ 

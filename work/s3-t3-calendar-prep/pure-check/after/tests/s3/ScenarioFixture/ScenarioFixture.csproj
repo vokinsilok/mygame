@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="[10.0.3]" />
+    <Compile Include="../../../packages/com.devgame.world/Runtime/Server/*.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory*.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Radio.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2SupplyCatalog.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Progression.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Character.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2RepairCatalog.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Auction.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LiveConfiguration.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>../../../apps/unity/DevGame/Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

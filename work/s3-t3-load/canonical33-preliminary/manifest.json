@@ -1,0 +1,132 @@
+{
+  "purpose": "devgame-s3-preliminary-load33-source-v1",
+  "state": "SOURCE_ONLY_MEASUREMENT_AUTHORIZATION_SEPARATE_FROM_FINAL_ACCEPTANCE",
+  "root_reviewed_preliminary_measurement": false,
+  "execution_ready": false,
+  "final_candidate_accepted": false,
+  "client_server_pair_reviewed": false,
+  "pending_final_gates": [
+    "corpse_visual_runtime",
+    "ordinary_launcher_install_login_installed_child_cleanup",
+    "installed_child_metal20s"
+  ],
+  "files_sha256": {
+    "guard-preliminary-v1.py": "6dd72a2b4e4f60031ccef06b68ea63bd7ebe7f7632f904b8bdaed72a258f9f12",
+    "bindings-preliminary.pending.json": "9072be858d1c9a6e8d19b3a3b6a1e11fb93414aa0d2e7ea0eeccda9756d9faa9",
+    "README.md": "573a0b908123ca09185feb88aa8f4ce346d8455ee3e35244485b3c47f2e81f90",
+    "ROOT-COMMANDS.md": "eb25af1aa3f181479bef6e40071eb655b4d675f2afee1ae4688f9f281c366384",
+    "qualification.patch": "6b38ae3e08970e0f2d32a4d2cbe7feaacd864ad5feabab3c06d5d2a9a78815d7"
+  },
+  "immutable_final_v5": {
+    "work/s3-t3-load/canonical33-ready/manifest.json": "c6f6d2b153088478cc1d53dd4396652925afb4d2094bb6795af1ea460ac4c79e",
+    "work/s3-t3-load/canonical33-ready/guard-final-pins-v5.py": "1a7166b51739c83ab9e477e40d277351a4c6953c75cf25718aee91986be29b67",
+    "work/s3-t3-load/canonical33-ready/bindings-v5.pending.json": "5e57f462a4dc7b0226665e57d33bcec0274f43cd426184f1a68b796fc87c4d3c",
+    "work/s3-t3-load/canonical33-ready/ROOT-COMMANDS.md": "0256892f59c1adf4f949b0b1f62f8277652899a96014d2f9b9590899d923c3d6"
+  },
+  "qualification_only_reverse_entire_guard_exact": true,
+  "binding": {
+    "purpose": "devgame-s3-preliminary-headless-load33-binding-v1",
+    "execution_ready": false,
+    "final_candidate_accepted": false,
+    "client_server_pair_reviewed": false,
+    "guard_sha256": "6dd72a2b4e4f60031ccef06b68ea63bd7ebe7f7632f904b8bdaed72a258f9f12",
+    "source_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json",
+      "sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14"
+    },
+    "client_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+      "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+    },
+    "client_build_key": "Mac33",
+    "server_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+      "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+    },
+    "server_build_key": "LinuxARM64r18",
+    "game_assembly_sha256": "bc24911dcae8cea36fc4d3085d94fbb9709a21fad00bc832a3fde39349adebb1",
+    "compile_witness": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/compile-witness.json",
+      "sha256": "e1a2fa38aa8f24370995a917df40553896c990a31f7109ecd743fce21d316e1c"
+    },
+    "expected_counts": {
+      "source_files": 459,
+      "client_full_bundle_files": 311,
+      "server_full_bundle_files": 956
+    },
+    "load_layout": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-sites-s3b-r3.json",
+      "sha256": "44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64"
+    },
+    "phase_load_runtimes": {
+      "t3-load-meshy-smoke1": null,
+      "t3-load-meshy-r1": null,
+      "t3-soak-meshy-r1": null
+    },
+    "note": "Preliminary measurement authorization is separate from finalcandidate acceptance. Root explicitly authorized staging; code+actualperphasebinding review required before true. Three legacy finalflags remainfalse; phase runtimes allnull. Game33 exact, no runtime reused fromgear/corpse. No T3GO/Corpse/ordinaryLauncher/Metal acceptance.",
+    "root_reviewed_preliminary_measurement": false,
+    "measurement_mode": "headless-measurement-only-not-final-candidate-acceptance",
+    "pending_final_gates": [
+      "corpse_visual_runtime",
+      "ordinary_launcher_install_login_installed_child_cleanup",
+      "installed_child_metal20s"
+    ],
+    "accepted_scoped_visual_proofs": {
+      "main_Mac32_scoped_carry33": {
+        "path": "/Users/vokinsilok/DevGame/work/meshy-integration/evidence/Mac32-S3B-final/RESULT.json",
+        "sha256": "1964eedf54155758f76191dc335301648abb5177ebf66351b2d33192d1082303"
+      },
+      "clothing_Mac31_scoped_carry33": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-visual-two-client-staged/runner/v2-typed-and-receipts-link.json",
+        "sha256": "80e52e8b29d89496a40622b27789dd83f5dd84954353e5bc93048e28750fe3ec"
+      },
+      "gear_Mac33_actual_angle_classification": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-visual-armor-staged/evidence/Mac33-existing-gear-v2/CLASSIFICATION.json",
+        "sha256": "c464c07ede05b8ad98f00340a9a42191fc163abf1bf7d5c07cd3e3bcbc378017"
+      },
+      "gear_Mac33_actual_durable": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/gear-durable-d981abfdf86749f6ab35c9d6df5a283e/summary.json",
+        "sha256": "3ef369647369f8aa87f974779e0a08e6abda9753db8a5c9d55de33aaf98c1a12"
+      }
+    },
+    "selected_measurement_pid": null,
+    "selected_measurement_world_log": null
+  },
+  "accepted_scoped_visual_refs": {
+    "main_Mac32_scoped_carry33": {
+      "path": "/Users/vokinsilok/DevGame/work/meshy-integration/evidence/Mac32-S3B-final/RESULT.json",
+      "sha256": "1964eedf54155758f76191dc335301648abb5177ebf66351b2d33192d1082303"
+    },
+    "clothing_Mac31_scoped_carry33": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-visual-two-client-staged/runner/v2-typed-and-receipts-link.json",
+      "sha256": "80e52e8b29d89496a40622b27789dd83f5dd84954353e5bc93048e28750fe3ec"
+    },
+    "gear_Mac33_actual_angle_classification": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-visual-armor-staged/evidence/Mac33-existing-gear-v2/CLASSIFICATION.json",
+      "sha256": "c464c07ede05b8ad98f00340a9a42191fc163abf1bf7d5c07cd3e3bcbc378017"
+    },
+    "gear_Mac33_actual_durable": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/gear-durable-d981abfdf86749f6ab35c9d6df5a283e/summary.json",
+      "sha256": "3ef369647369f8aa87f974779e0a08e6abda9753db8a5c9d55de33aaf98c1a12"
+    }
+  },
+  "phase_absence_metadata": {
+    "t3-load-meshy-smoke1": true,
+    "t3-load-meshy-r1": true,
+    "t3-soak-meshy-r1": true
+  },
+  "caps_policy_and_core_guards_changed": false,
+  "checks_performed": [
+    "Python AST only",
+    "exact finalv5 reverse identity",
+    "pinned scopedproof file SHA/read-only JSON metadata",
+    "3phase directory absence metadata"
+  ],
+  "not_executed": [
+    "imports/CLI/tests",
+    "apps/Unity/native/Editor",
+    "HTTP/SQL/services",
+    "smoke/load/soak",
+    "crypto/package/sign/publish/GUI"
+  ]
+}

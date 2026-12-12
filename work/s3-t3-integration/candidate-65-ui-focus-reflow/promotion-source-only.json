@@ -1,0 +1,27 @@
+{
+  "purpose": "S3_T3_ADDRESS_FOCUSED_BUTTON_AFTER_DRAFT_FONT_REFLOW",
+  "base_source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-64-ui-text-bounds/source-pins.json",
+    "sha256": "1a42b879f5e72a186fb3c0494cfa62b7dd313ef0460237b55e9e004591e660f1"
+  },
+  "files": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs": {
+      "before": "814e447133a25c6323aa052474f9276a1c131095daa61023025e9129fdfe05fe",
+      "after": "626b53314b685bdd1261838146190673216380bf25f120552afd4628dee2ff0d"
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2HudNavigation.cs": {
+      "before": "cdf4ddbb09f199c259cb87f4c077c3dd9773e1e69e2dbfa98bb8c079e24a2013",
+      "after": "5c2f4916395f7de624035854deefc45d818d8b2daf95730198302b0d0afacfe9"
+    }
+  },
+  "new_flat_pins_for_preexisting_changed_source_and_unchanged_GUID": [
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2HudNavigation.cs",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2HudNavigation.cs.meta"
+  ],
+  "finding_evidence": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-current64-visual-20261121/INDEX.json",
+    "sha256": "f39cee0a3c0b8f17357a1bd2b1a149f3cf0264ac522dbc774d69637e4a5d2327"
+  },
+  "scope": "Keep focused hud action visible only when its rendered bounds or actual viewport changes. Navigation/source existed but was outside previous619 flatmap, nowexplicitlypinned. Existing actions/input/data/physics unchanged.",
+  "not_runtime_verified": true
+}

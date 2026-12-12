@@ -1,0 +1,12 @@
+{"purpose":"devgame-s3-qa-v1","route_id":"s4_v75_walk_market_a","steps":[
+  {"kind":"arrival","id":"continue","choice":0,"timeout":30},
+  {"kind":"request","id":"owner_barrier","action":"view","args":{},"timeout":30},
+  {"kind":"menu","id":"close","menu":"close","timeout":5},
+  {"kind":"snapshot","id":"walk_start","timeout":10},
+  {"kind":"move","id":"frontage_1","x":10,"z":6,"tolerance":0.5,"sprint":false,"timeout":30},
+  {"kind":"move","id":"frontage_2","x":10,"z":-12,"tolerance":0.5,"sprint":false,"timeout":30},
+  {"kind":"move","id":"frontage_3","x":32,"z":-12,"tolerance":0.5,"sprint":false,"timeout":30},
+  {"kind":"move","id":"station_approach","x":42,"z":-12,"tolerance":0.5,"sprint":false,"timeout":30},
+  {"kind":"request","id":"market","action":"vehicle-market","args":{},"timeout":30,"expect":{"response.type":"vehicle-market","response.detail.contract":"VAC1","response.detail.offers":{"$exists":true}}},
+  {"kind":"capture","id":"station_frame","timeout":15}
+]}

@@ -1,0 +1,100 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -235,6 +235,7 @@
+             public Dictionary<Guid,Guid> S4BeforeRooms=new Dictionary<Guid,Guid>();
+             public HashSet<Guid> RequiredCharacterWrites=new HashSet<Guid>();
+             public S4TerritoryContext S4Context;
++            public bool S3AcknowledgedAdopted;
+             public bool S4MenuDurableAcknowledged;
+             public WorldTransactionResult S4MenuDurableResult;
+             public long S4AdvancedThrough=-1;
+@@ -420,7 +421,7 @@
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+             ObserveS3AuctionRace(actor,operation,request,"lane_start");
+ #endif
+-            S3Work work=null;
++            S3Work work=null;bool acknowledgedReplay=false;string acknowledgedMessage=null;
+             try{
+                 if(actor.Closing||actor.Player==null||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))return;
+                 string action=(string)request["action"]??"";
+@@ -440,7 +441,7 @@
+                 string intent=S3Hash(request.ToString(Formatting.None));
+                 RejectS3DocumentOperationReuse(operation,action);
+                 long timingStage=S3TimingBegin();var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);S3TimingEnd(S3TimingPart.Lookup,timingStage);
+-                if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation,S3TimingPart.ProjectionRequestReply);replay["message"]=(string)old["message"];replay["replayed"]=true;if(old["vehicleAcquisition"] is JObject acquisition)replay["detail"]=new JObject{["vehicleAcquisition"]=acquisition.DeepClone()};if(action=="admin-corpse-scope-resolve")await RefreshResolvedCorpse(S3Id(S3Args(request),"corpse"));if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,S4WorldEditReply(request,operation,replay,"Accepted"));return;}
++                if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");acknowledgedReplay=true;acknowledgedMessage=(string)old["message"];await ReloadS3EventCommit(previous.Characters.Select(v=>v.Id),previous,operation);var replay=ProjectS3(actor,operation,S3TimingPart.ProjectionRequestReply);replay["message"]=(string)old["message"];replay["replayed"]=true;if(old["vehicleAcquisition"] is JObject acquisition)replay["detail"]=new JObject{["vehicleAcquisition"]=acquisition.DeepClone()};if(action=="admin-corpse-scope-resolve")await RefreshResolvedCorpse(S3Id(S3Args(request),"corpse"));if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,S4WorldEditReply(request,operation,replay,"Accepted"));return;}
+                 if(action=="show-documents"){ShowS3OwnDocuments(actor,operation,request,intent);return;}
+                 // Исходный точный request hash/receipt проверен выше, ДО lookup/expiry token.
+                 if(vehicleFence!=null)RequireS4VehicleRequestFence(actor,vehicleFence);
+@@ -459,8 +460,11 @@
+                     if(actor.Closing||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))throw new InvalidOperationException("Сессия завершена до подтверждения");
+                     timingStage=S3TimingBegin();await CommitS3Work(work,intent);S3TimingEnd(S3TimingPart.Commit,timingStage);
+                 }
++                if(work.S4MenuDurableAcknowledged&&s3AcknowledgementQuarantined){SendS3AcknowledgedTerminal(actor,operation,request,work,work.S4MenuDurableResult?.Replayed??false,work.Message);return;}
+                 var reply=ProjectS3(actor,operation,S3TimingPart.ProjectionRequestReply);if(work.Detail["transfer"] is JObject transfer){transfer.Remove("SenderId");transfer.Remove("RecipientId");}if(work.Detail["trade"] is JObject trade)trade.Remove("ActorId");reply["detail"]=work.Detail;reply["message"]=work.Message;SendS3(actor,S4WorldEditReply(request,operation,reply,"Accepted",work));
+-            }catch(InvalidOperationException e){SendS3(actor,S4WorldEditReply(request,operation,new JObject{["operation"]=operation.ToString("D"),["error"]=e.Message},"Rejected",work));}
++            }catch(Exception error) when(work?.S4MenuDurableAcknowledged==true||acknowledgedReplay)
++            {QuarantineS3Acknowledgement(operation,error);SendS3AcknowledgedTerminal(actor,operation,request,work,acknowledgedReplay||work?.S4MenuDurableResult?.Replayed==true,work?.Message??acknowledgedMessage);}
++            catch(InvalidOperationException e){SendS3(actor,S4WorldEditReply(request,operation,new JObject{["operation"]=operation.ToString("D"),["error"]=e.Message},"Rejected",work));}
+             catch(DBConcurrencyException){SendS3(actor,S4WorldEditReply(request,operation,new JObject{["operation"]=operation.ToString("D"),["error"]="Объект изменился. Обновите окно и подтвердите заново"},"Rejected",work));}
+             catch(OperationCanceledException){}
+             catch(Exception e){Debug.LogWarning("S3_REQUEST_FAILED "+e.GetType().Name);SendS3(actor,S4WorldEditReply(request,operation,new JObject{["operation"]=operation.ToString("D"),["error"]="Операция не подтверждена. Повторите с тем же идентификатором"},"RetrySameOperation",work));}
+@@ -468,7 +472,12 @@
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+                 ObserveS3AuctionRace(actor,operation,request,"terminal");
+ #endif
+-                if(!s4WorldEditQuarantined){UnlockS3Work(work);ReleaseS4RequestPhysics(operation);S3TimingRelease(S3TimingPart.RequestHold,timingHold);s3Queued--;s3Lane.ReleaseInline();}
++                if(!s4WorldEditQuarantined)
++                {
++                    UnlockS3Work(work);
++                    if(!s3AcknowledgementQuarantined){ReleaseS4RequestPhysics(operation);S3TimingRelease(S3TimingPart.RequestHold,timingHold);s3Queued--;s3Lane.ReleaseInline();}
++                    else s3Queued--;
++                }
+                 else s3Queued--;}
+         }
+         async Task<S3Work> LockS3Work(Guid actor,Guid operation,JObject request,IEnumerable<Guid> affected)
+@@ -501,7 +510,7 @@
+             }catch{UnlockS3Work(work);throw;}
+         }
+         void UnlockS3Work(S3Work work)
+-        {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);foreach(var id in work.CorpseLocks)busyEntities.Remove(id);AbortS4VehicleWork(work);ProjectS4VehicleSeatsAfterUnlock(work);ReleaseS4WorkPins(work);}
++        {if(work==null||s3AcknowledgementQuarantined)return;try{foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);foreach(var id in work.CorpseLocks)busyEntities.Remove(id);AbortS4VehicleWork(work);ProjectS4VehicleSeatsAfterUnlock(work);ReleaseS4WorkPins(work);}catch(Exception error) when(work.S4MenuDurableAcknowledged){QuarantineS3Acknowledgement(work.Operation,error);}}
+         async Task CommitS3Work(S3Work work,string intent)
+         {
+             StageS4FactoryArtifactMetadata(work);
+@@ -522,22 +531,23 @@
+             if(work.VehicleRequestFence!=null)RequireS4VehicleRequestFence(work.Sessions.Single(s=>s.Character==work.Actor),work.VehicleRequestFence);
+             WorldTransactionResult result;
+             if(work.S4ResourceFence!=null)RequireS4ResourceFence(work.S4ResourceFence);
++            var acknowledgement=PrepareS3Acknowledgement(request,work,CaptureS3AcknowledgementScope(request.Characters.Select(c=>c.CharacterId),work.Sessions));
+             try{result=await CommitWorldDurableAsync(request,lifetime.Token);}
+             catch(Exception error)when((work.S4VehicleAcquisition||work.S4ResourceMutation)&&(error is OperationCanceledException||UncertainStoreFailure(error)))
+             {if(work.S4ResourceMutation)QuarantineS4WorldResources();else QuarantineS4VehicleAcquisition();throw;}
+             work.S4MenuDurableAcknowledged=true; // До публикации/presentation/Complete: durable ACK уже получен.
+             work.S4MenuDurableResult=result;
++            var adopted=AdoptS3Acknowledgement(acknowledgement,result);
+             // Replay того же immutable request также подтверждает исход при потере ответа commit.
+             try
+             {
+                 if(s4WorldEditQuarantined)throw new InvalidOperationException("S4_ADMIN_COMMIT_RECOVERY_REQUIRED");
+-                s3Realm=work.Realm;s3WeaponCatalogPending=false;
++                FaultS3AcknowledgedPublication(work.Operation,result.Replayed,"work",adopted);
+                 PublishS4ZoneClimateAfterAck();
+-                for(int i=0;i<S3DocumentNames.Length;i++){var version=result.Entities.FirstOrDefault(x=>x.Id==S3Entity(S3DocumentNames[i]));if(version!=null)s3Versions[S3DocumentNames[i]]=version.Version;}
+                 ReleaseS4AcquisitionReservationsAfterAck(work);
+                 CompleteS4VehicleCommit(work);
+                 PresentS3Geometry(s3Realm); // Durable realm уже принят; новое помещение создаётся до physical transfer.
+-                foreach(var saved in result.Characters){var live=work.Sessions.FirstOrDefault(s=>s.Character==saved.Id);if(live==null)continue;
++                foreach(var live in adopted.Online){var saved=result.Characters.Single(v=>v.Id==live.Character);
+                     var next=work.Characters[saved.Id];var previous=ExpeditionState.Decode(work.Before[saved.Id]);bool moved=Math.Abs(next.X-previous.X)>.1f||Math.Abs(next.Y-previous.Y)>.1f||Math.Abs(next.Z-previous.Z)>.1f;
+                     bool spaceChanged=BindS4CommittedSpace(live);
+                     bool actorSpawnSelection=saved.Id==work.Actor&&(string)work.Request["action"]=="spawn-select";
+@@ -554,7 +564,7 @@
+                 await RefreshS4VehicleCorpsesAfterAck(work);
+                 await RefreshResolvedCorpses(work);
+             }
+-            catch{if(work.S4ResourceMutation)QuarantineS4WorldResources();else if(work.S4VehicleAcquisition)QuarantineS4VehicleAcquisition();throw;}
++            catch(Exception error){QuarantineS3Acknowledgement(work.Operation,error);}
+         }
+         void SendS3(Session session,JObject message)
+         {

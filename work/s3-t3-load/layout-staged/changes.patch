@@ -1,0 +1,478 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs
+@@ -40,6 +40,87 @@
+         }
+         public static void Dump() => DumpTo("scene-colliders.json", -5);
+         public static void DumpSouth() => DumpTo("scene-colliders-south.json", -20);
++        const float LoadHeight=1.8f,LoadRadius=.35f,LoadSkin=.03f,LoadAmplitude=.3f,LoadTolerance=.08f;
++        sealed class LoadPoint
++        {
++            public float x,z;
++            public float? y,ground_y,slope;
++            public bool supported;
++            public string reason="",support="",support_type="";
++            public string[] blockers=Array.Empty<string>();
++        }
++        static LoadPoint ProbeLoadPoint(Scene scene,float x,float z)
++        {
++            var result=new LoadPoint{x=x,z=z};
++            var hits=Physics.RaycastAll(new Vector3(x,8,z),Vector3.down,12,~0,QueryTriggerInteraction.Ignore)
++                .Where(h=>h.collider!=null).OrderBy(h=>h.distance).ThenBy(h=>Hierarchy(h.collider.transform),StringComparer.Ordinal).ToArray();
++            if(hits.Length==0){result.reason="NO_GROUND";return result;}
++            var hit=hits[0];var support=hit.collider;float slope=Vector3.Angle(hit.normal,Vector3.up);
++            result.ground_y=hit.point.y;result.slope=slope;result.support=Hierarchy(support.transform);result.support_type=support.GetType().Name;
++            if(support.gameObject.scene!=scene||support.attachedRigidbody!=null||support.GetComponentInParent<CharacterController>()!=null||support.GetComponentInParent<DevGame.S1.S1Player>()!=null)
++            {result.reason="DYNAMIC_AVATAR_OR_FOREIGN_SUPPORT";return result;}
++            if(!(support is MeshCollider)&&!(support is TerrainCollider)){result.reason="SUPPORT_NOT_GROUND_MESH";return result;}
++            if(float.IsNaN(hit.point.y)||float.IsInfinity(hit.point.y)||float.IsNaN(slope)||float.IsInfinity(slope)||hit.normal.sqrMagnitude<.5f||hit.point.y<-.1f||hit.point.y>.4f||slope>45)
++            {result.reason="GROUND_HEIGHT_OR_SLOPE";return result;}
++            // Y получен из настоящего raycast. Дополнительный1см оставляет skin вне support.
++            float y=hit.point.y+LoadSkin+.01f;result.y=y;
++            var bottom=new Vector3(x,y+LoadRadius,z);var top=new Vector3(x,y+LoadHeight-LoadRadius,z);
++            var blockers=Physics.OverlapCapsule(bottom,top,LoadRadius+LoadSkin,~0,QueryTriggerInteraction.Ignore)
++                .Where(c=>c!=null).Select(c=>Hierarchy(c.transform)).Distinct().OrderBy(p=>p,StringComparer.Ordinal).ToArray();
++            if(blockers.Length>0){result.reason="CAPSULE_BLOCKED";result.blockers=blockers;return result;}
++            if(Vector3.Distance(new Vector3(x,y,z),new Vector3(0,0,6))>12)
++            {result.reason="OUTSIDE_TRADER_CAMP_RADIUS";return result;}
++            result.supported=true;return result;
++        }
++        static string LoadCorridorBlocker(LoadPoint from,LoadPoint to)
++        {
++            var start=new Vector3(from.x,from.y.Value,from.z);var delta=new Vector3(to.x,to.y.Value,to.z)-start;
++            if(Physics.CapsuleCast(start+Vector3.up*LoadRadius,start+Vector3.up*(LoadHeight-LoadRadius),LoadRadius+LoadSkin,
++                delta.normalized,out var hit,delta.magnitude,~0,QueryTriggerInteraction.Ignore))return Hierarchy(hit.collider.transform);
++            return "";
++        }
++        public static void DumpLoadSites()
++        {
++            if(EditorApplication.isPlayingOrWillChangePlaymode||Path.GetFullPath(Application.dataPath)!=Project+"/Assets")
++                throw new InvalidOperationException("S3_NAV_EXACT_EDITOR_PROJECT_REQUIRED");
++            for(int i=0;i<SceneManager.sceneCount;i++)if(SceneManager.GetSceneAt(i).isDirty)throw new InvalidOperationException("S3_NAV_DIRTY_SCENE");
++            string output=Path.Combine(Repository,"work/s3-t3-load/load-sites.json");
++            if(File.Exists(output)||Directory.Exists(output))throw new IOException("S3_NAV_OUTPUT_EXISTS");
++            var before=Hashes();var passed=new List<object>();var failed=new List<object>();
++            try
++            {
++                var scene=EditorSceneManager.OpenScene(S3ApprovedVisualBuilder.ScenePath,OpenSceneMode.Single);
++                if(!scene.IsValid()||!scene.isLoaded)throw new InvalidOperationException("S3_NAV_SCENE_NOT_LOADED");
++                Physics.SyncTransforms();int candidate=0;
++                foreach(float z in new[]{-3f,-1.5f,0f,1.5f,3f})foreach(float x in new[]{-7.5f,-6f,-4.5f,-3f,-1.5f,0f,1.5f,3f,4.5f,6f,7.5f})
++                {
++                    var center=ProbeLoadPoint(scene,x,z);var minus=ProbeLoadPoint(scene,x-LoadAmplitude,z);var plus=ProbeLoadPoint(scene,x+LoadAmplitude,z);
++                    string reason="",blocker="";
++                    if(!center.supported||!minus.supported||!plus.supported)reason="POINT_REJECTED";
++                    else if(new[]{center.y.Value,minus.y.Value,plus.y.Value}.Max()-new[]{center.y.Value,minus.y.Value,plus.y.Value}.Min()>.35f)reason="STEP_HEIGHT";
++                    else{blocker=LoadCorridorBlocker(minus,center);if(blocker.Length==0)blocker=LoadCorridorBlocker(center,plus);
++                        if(blocker.Length==0)blocker=LoadCorridorBlocker(plus,center);if(blocker.Length==0)blocker=LoadCorridorBlocker(center,minus);if(blocker.Length>0)reason="CORRIDOR_BLOCKED";}
++                    var row=new{candidate=candidate++,center,minus,plus,reason,corridor_blocker=blocker};
++                    if(reason.Length==0)passed.Add(row);else failed.Add(row);
++                }
++                if(scene.isDirty)throw new InvalidOperationException("S3_NAV_SCENE_DIRTIED_DURING_READ");
++                var after=Hashes();AssertHashes(before,after);bool sufficient=passed.Count>=50;
++                var payload=new{purpose="devgame-s3-qa-v1",kind="editor-load-sites-v1",scene=scene.path,
++                    unity_version=Application.unityVersion,unix_ms=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
++                    editor_physics_checked=true,corridor_checked_bidirectional=true,runtime_verified=false,status=sufficient?"supported50":"insufficient_sites",
++                    author_sha_before=before,author_sha_after=after,
++                    contract=new{height=LoadHeight,radius=LoadRadius,skin=LoadSkin,amplitude=LoadAmplitude,tolerance=LoadTolerance,
++                        center_spacing=1.5f,ground_min=-.1f,ground_max=.4f,maximum_slope=45,maximum_step=.35f,trader_radius=12,
++                        cluster_x=0,cluster_z=0,cluster_radius=10},candidate_count=candidate,
++                    poses=sufficient?passed.Take(50).ToArray():Array.Empty<object>(),passed_candidates=passed,failed_candidates=failed};
++                Directory.CreateDirectory(Path.GetDirectoryName(output));
++                using(var file=new FileStream(output,FileMode.CreateNew,FileAccess.Write,FileShare.None))
++                using(var writer=new StreamWriter(file,new UTF8Encoding(false)))writer.Write(JsonConvert.SerializeObject(payload,Formatting.Indented));
++                Debug.Log("S3_LOAD_SITES status="+payload.status+" supported="+passed.Count+" selected="+payload.poses.Length+" path="+output);
++                if(!sufficient)throw new InvalidOperationException("S3_LOAD_SITES_FEWER_THAN_50");
++            }
++            finally{AssertHashes(before,Hashes());}
++        }
+         static void DumpTo(string outputName, int minZ)
+         {
+             if (EditorApplication.isPlayingOrWillChangePlaymode || Path.GetFullPath(Application.dataPath) != Project + "/Assets")
+--- a/tools/s3/isolated-world.py
++++ b/tools/s3/isolated-world.py
+@@ -4,6 +4,7 @@
+ import fcntl
+ import hashlib
+ import json
++import math
+ import os
+ from pathlib import Path
+ import re
+@@ -154,6 +155,8 @@
+         env['DEVGAME_WORLD_OWNER_CHARACTER_ID'] = values['owner_account']
+     if values.get('sustain_supplies'):
+         env['DEVGAME_S3_QA_SUSTAIN_SUPPLIES'] = '1'
++        env['DEVGAME_S3_QA_LOAD_SITES_SHA256'] = values.get('load_sites_sha256', '')
++        env['DEVGAME_S3_QA_LOAD_SCENE_SHA256'] = values.get('load_sites_scene_sha256', '')
+     return env
+ 
+ 
+@@ -268,26 +271,94 @@
+     return report
+ 
+ 
+-def initial_position(index, sustain_supplies=False):
++def load_sites_report(path, expected_sha256=None):
++    path = Path(path).absolute()
++    if (not (path.is_relative_to(ROOT / 'work/s3-t3-load') or path.is_relative_to(BASE))
++            or any(part.is_symlink() for part in (path, *path.parents))):
++        raise RuntimeError('S3_QA_LOAD_SITES_SCOPE')
++    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), 'rb') as stream:
++        info = os.fstat(stream.fileno())
++        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1 or info.st_size > 1048576
++                or path.is_relative_to(BASE) and stat.S_IMODE(info.st_mode) != 0o600):
++            raise RuntimeError('S3_QA_LOAD_SITES_FILE')
++        raw = stream.read(1048577)
++    if len(raw) > 1048576:
++        raise RuntimeError('S3_QA_LOAD_SITES_FILE')
++    sha256 = hashlib.sha256(raw).hexdigest()
++    if expected_sha256 is not None and sha256 != expected_sha256:
++        raise RuntimeError('S3_QA_LOAD_SITES_SHA')
++    report = json.loads(raw)
++    scene = 'Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity'
++    scenes = ('Assets/DevGame/S2/Scenes/ZastavaSurvival.unity', 'Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity', scene)
++    current = {name: hashlib.sha256((ROOT / 'apps/unity/DevGame' / name).read_bytes()).hexdigest() for name in scenes}
++    if (not isinstance(report, dict) or report.get('purpose') != PURPOSE or report.get('kind') != 'editor-load-sites-v1' or report.get('scene') != scene
++            or report.get('status') != 'supported50' or report.get('editor_physics_checked') is not True or report.get('corridor_checked_bidirectional') is not True
++            or report.get('runtime_verified') is not False or report.get('candidate_count') != 55
++            or report.get('author_sha_before') != current or report.get('author_sha_after') != current):
++        raise RuntimeError('S3_QA_LOAD_SITES_EDITOR_SCENE_PROOF')
++    def finite(value):
++        return type(value) in (int, float) and math.isfinite(value)
++    expected = dict(height=1.8, radius=.35, skin=.03, amplitude=.3, tolerance=.08, center_spacing=1.5,
++                    ground_min=-.1, ground_max=.4, maximum_slope=45, maximum_step=.35, trader_radius=12,
++                    cluster_x=0, cluster_z=0, cluster_radius=10)
++    contract = report.get('contract', {})
++    if set(contract) != set(expected) or any(not finite(contract[k]) or abs(contract[k] - v) > .000001 for k, v in expected.items()):
++        raise RuntimeError('S3_QA_LOAD_SITES_CONTRACT')
++    poses, passed, failed = report.get('poses'), report.get('passed_candidates'), report.get('failed_candidates')
++    if (not all(isinstance(rows, list) for rows in (poses, passed, failed)) or len(poses) != 50
++            or not 50 <= len(passed) <= 55 or len(passed) + len(failed) != 55 or poses != passed[:50]
++            or any(not isinstance(row, dict) or type(row.get('candidate')) is not int for row in passed + failed)
++            or [row['candidate'] for row in passed] != sorted(row['candidate'] for row in passed)
++            or sorted(row.get('candidate', -1) for row in passed + failed) != list(range(55))):
++        raise RuntimeError('S3_QA_LOAD_SITES_COUNT')
++    for row in passed:
++        candidate = row['candidate']
++        x, z = -7.5 + 1.5 * (candidate % 11), -3 + 1.5 * (candidate // 11)
++        if row.get('reason') != '' or row.get('corridor_blocker') != '':
++            raise RuntimeError('S3_QA_LOAD_SITES_REJECTED')
++        for key, dx in (('center', 0), ('minus', -.3), ('plus', .3)):
++            p = row.get(key, {})
++            if (not isinstance(p, dict) or p.get('supported') is not True or p.get('reason') != '' or p.get('blockers') != []
++                    or not isinstance(p.get('support'), str) or not p['support'] or len(p['support']) > 2048 or p.get('support_type') not in ('MeshCollider', 'TerrainCollider')
++                    or not all(finite(p.get(k)) for k in ('x', 'y', 'z', 'ground_y', 'slope'))
++                    or abs(p['x'] - (x + dx)) > .00001 or abs(p['z'] - z) > .00001
++                    or not -.100001 <= p['ground_y'] <= .400001 or not 0 <= p['slope'] <= 45
++                    or abs(p['y'] - p['ground_y'] - .04) > .00001
++                    or math.sqrt(p['x'] ** 2 + p['y'] ** 2 + (p['z'] - 6) ** 2) > 12.00001
++                    or math.hypot(p['x'], p['z']) > 10):
++                raise RuntimeError('S3_QA_LOAD_SITES_POINT')
++        if max(row[k]['y'] for k in ('center', 'minus', 'plus')) - min(row[k]['y'] for k in ('center', 'minus', 'plus')) > .350001:
++            raise RuntimeError('S3_QA_LOAD_SITES_STEP')
++    centers = [row['center'] for row in poses]
++    if any(math.hypot(a['x'] - b['x'], a['z'] - b['z']) < 1.49999
++           for i, a in enumerate(centers) for b in centers[i + 1:]):
++        raise RuntimeError('S3_QA_LOAD_SITES_SPACING')
++    return report, sha256
++
++
++def initial_position(index, sustain_supplies=False, load_sites=None):
++    if sustain_supplies:
++        if load_sites is None or type(index) is not int or not 0 <= index < 50:
++            raise RuntimeError('S3_QA_SUSTAIN_LOAD_SITES_REQUIRED')
++        p = load_sites['poses'][index]['center']
++        return p['x'], p['y'], p['z'], 'cluster-30' if index < 30 else 'load-local'
+     if index < 30:
+         x, z, placement = -3.125 + 1.25 * (index % 6), 10 + 1.25 * (index // 6), 'cluster-30'
+     else:
+         points = [(4, 6), (8, 6), (-6, 6), (-10, 6)]
+         x, z = points[(index - 30) % 4]
+-        if sustain_supplies:
+-            # Перед объектами услуг; не на NPC/портале/ступенях. Шаг тел >=1.25м.
+-            offsets = [(0, -2.5), (-1.25, -2.5), (1.25, -2.5), (-.625, -3.75), (.625, -3.75)]
+-            dx, dz = offsets[(index - 30) // 4]
+-            x, z = x + dx, z + dz
+-        else:
+-            z += 1.25 * ((index - 30) // 4)
++        z += 1.25 * ((index - 30) // 4)
+         placement = 'service-nearby'
+-    return x, 1.12 if sustain_supplies else .09, z, placement
+-
+-
+-def population(values, sustain_supplies=False, prepare_population=False, initial_profile='baseline'):
++    return x, .09, z, placement
++
++
++def population(values, sustain_supplies=False, prepare_population=False, initial_profile='baseline', load_sites=None):
+     if sustain_supplies and not prepare_population:
+         raise RuntimeError('S3_QA_SUSTAIN_REQUIRES_PREPARE_POPULATION')
++    if sustain_supplies and not re.fullmatch(r't3-(load|soak)-[a-z0-9][a-z0-9-]{0,35}', values['run']):
++        raise RuntimeError('S3_QA_SUSTAIN_LOAD_NEW_STAND_ONLY')
++    if load_sites is not None and not sustain_supplies:
++        raise RuntimeError('S3_QA_LOAD_SITES_SUSTAIN_ONLY')
+     calendar = initial_profile == 'calendar-offline-v1'
+     if initial_profile not in ('baseline', 'calendar-offline-v1') or values.get('initial_profile', 'baseline') != initial_profile:
+         raise RuntimeError('S3_QA_INITIAL_PROFILE_MISMATCH')
+@@ -308,11 +379,22 @@
+                 or not saved.get('seeded')):
+             raise RuntimeError('S3_QA_PARTIAL_POPULATION_RETAINED; повторный seed не выполняется')
+         return load(values['run'])
++    layout = None
++    if sustain_supplies:
++        if values.get('owner_account') or values.get('sustain_supplies') or load_sites is None:
++            raise RuntimeError('S3_QA_SUSTAIN_NEW_STAND_REPORT_REQUIRED')
++        layout, layout_sha = load_sites_report(load_sites)
+     prove_common(values)
+     if sustain_supplies:
+         if values.get('owner_account') or values.get('sustain_supplies'):
+             raise RuntimeError('S3_QA_SUSTAIN_REQUIRES_NEW_STAND')
++        with os.fdopen(os.open(private / 'load-sites.json', os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), 'wb') as stream:
++            stream.write(Path(load_sites).read_bytes())
++        if hashlib.sha256((private / 'load-sites.json').read_bytes()).hexdigest() != layout_sha:
++            raise RuntimeError('S3_QA_LOAD_SITES_CHANGED_DURING_PREPARE')
+         values['sustain_supplies'] = True
++        values['load_sites_sha256'] = layout_sha
++        values['load_sites_scene_sha256'] = layout['author_sha_before'][layout['scene']]
+         replace_private(config_path(values['run']), values)
+         replace_private(directory / 'manifest.json', public_manifest(values))
+     # 50x CREATE, без LOGIN/issue. Частичный сбой сохраняется для адресной диагностики.
+@@ -320,13 +402,15 @@
+             'synthetic_initial_state': True, 'gameplay_progress_claimed': False,
+             'sustain_supplies': sustain_supplies, 'initial_profile': initial_profile, 'run': values['run'],
+             'seeded': False, 'accounts': []}
++    if sustain_supplies:
++        plan.update(load_sites_sha256=layout_sha, load_sites_scene_sha256=values['load_sites_scene_sha256'])
+     private_write(path, json.dumps(plan, indent=2) + '\n')
+     for index in range(50):
+         login = 's3_' + secrets.token_hex(10)
+         credentials = {'login': login, 'email': login + '@invalid', 'password': secrets.token_urlsafe(32)}
+         private_write(private / f'client-{index:02}.json', json.dumps(credentials) + '\n')
+         account = str(uuid.UUID(api(values, 'accounts', credentials)['account_id']))
+-        x, y, z, placement = initial_position(index, sustain_supplies)
++        x, y, z, placement = initial_position(index, sustain_supplies, layout)
+         plan['accounts'].append({'ordinal': index, 'account_id': account,
+                                  'kind': 'society-ready' if index < 8 else 'economy-basic',
+                                  'world_owner': index == 0, 'placement': placement,
+@@ -336,7 +420,7 @@
+     replace_private(config_path(values['run']), values)
+     arguments = ['seed-population', '--population', str(path)]
+     if sustain_supplies:
+-        arguments.append('--sustain-supplies')
++        arguments += ['--sustain-supplies', '--load-sites', str(private / 'load-sites.json')]
+     if calendar:
+         arguments += ['--initial-profile', initial_profile]
+     report = invoke_fixture(values, arguments)
+@@ -361,6 +445,7 @@
+         elif action == 'population':
+             command.add_argument('--prepare-population', action='store_true')
+             command.add_argument('--sustain-supplies', action='store_true')
++            command.add_argument('--load-sites', type=Path, help='Actual Editor DumpLoadSites report; only new sustain load/soak stand')
+             command.add_argument('--initial-profile', choices=('baseline', 'calendar-offline-v1'), default='baseline')
+         elif action in ('inspect', 'inspect-world'):
+             if action == 'inspect':
+@@ -384,7 +469,7 @@
+             fcntl.flock(lock, fcntl.LOCK_UN)
+             os.execvpe(command[0], command, child_environment(values))
+         elif args.action == 'population':
+-            population(values, args.sustain_supplies, args.prepare_population, args.initial_profile)
++            population(values, args.sustain_supplies, args.prepare_population, args.initial_profile, args.load_sites)
+         else:
+             if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,47}', args.label):
+                 raise RuntimeError('Неверная evidence label')
+--- a/tools/s3/load-clients.py
++++ b/tools/s3/load-clients.py
+@@ -154,11 +154,14 @@
+             return 0
+         return (points[-1][1] - points[0][1]) / (points[-1][2] - points[0][2])
+ 
+-    def in_cluster(self):
+-        if self.ordinal >= self.args.cluster or not self.latest:
++    def near_cluster(self):
++        if not self.latest:
+             return False
+         pos = self.latest['current_position']
+-        return math.hypot(pos['x'], pos['z'] - 12.5) <= 10
++        return math.hypot(pos['x'] - self.args.cluster_x, pos['z'] - self.args.cluster_z) <= 10
++
++    def in_cluster(self):
++        return self.ordinal < self.args.cluster and self.near_cluster()
+ 
+     def sleeping_active(self):
+         if (not self.latest or self.latest.get('sleeping') is not True or self.latest.get('life') != 0
+@@ -269,9 +272,8 @@
+ 
+     async def move(self, turn):
+         direction = 1 if turn % 2 else -1
+-        amplitude = .8 if self.ordinal < self.args.cluster else 1.2
+-        await self.command('move', x=self.row['x'] + direction * amplitude,
+-                           z=self.row['z'] - direction * amplitude, tolerance=.25, sprint=False)
++        await self.command('move', x=self.row['x'] + direction * .3,
++                           z=self.row['z'], tolerance=.08, sprint=False)
+ 
+     async def nourish(self):
+         for metric, template, catalog in (('thirst', 10, 'Water'), ('hunger', 9, 'Food')):
+@@ -415,6 +417,13 @@
+             or result.get('server_id') != values['server'] or result.get('seeded') is not True
+             or not isinstance(rows, list) or len(rows) != 50):
+         raise ValueError('SEEDED_POPULATION_REQUIRED')
++    if (result.get('sustain_supplies') is not True or not re.fullmatch(r'[0-9a-f]{64}', values.get('load_sites_sha256', ''))
++            or result.get('load_sites_sha256') != values['load_sites_sha256']
++            or result.get('load_sites_scene_sha256') != values.get('load_sites_scene_sha256')):
++        raise ValueError('VALIDATED_LOAD_LAYOUT_REQUIRED')
++    layout, _ = native.isolated.load_sites_report(private / 'load-sites.json', values['load_sites_sha256'])
++    if layout['author_sha_before'][layout['scene']] != values['load_sites_scene_sha256']:
++        raise ValueError('LOAD_LAYOUT_SCENE_MISMATCH')
+     identities = set()
+     for ordinal, row in enumerate(rows):
+         if row.get('ordinal') != ordinal:
+@@ -425,6 +434,13 @@
+         identities.add(account)
+         for key in ('x', 'z'):
+             number(row.get(key))
++        expected = native.isolated.initial_position(ordinal, True, layout)
++        if (any(abs(number(row.get(key)) - expected[i]) > .00001 for i, key in enumerate(('x', 'y', 'z')))
++                or row.get('placement') != expected[3]):
++            raise ValueError('LOAD_POPULATION_POSE_MISMATCH')
++        if ordinal < args.cluster and any(math.hypot(p['x'] - args.cluster_x, p['z'] - args.cluster_z) > 10
++                                         for p in (layout['poses'][ordinal][key] for key in ('center', 'minus', 'plus'))):
++            raise ValueError('DESIGNATED_LOAD_CLUSTER_CENTER_INVALID')
+         credential = native.read_private(private / f'client-{ordinal:02}.json', 2048)
+         if (set(credential) != {'login', 'email', 'password'}
+                 or not re.fullmatch(r's3_[0-9a-f]{20}', credential.get('login', ''))
+@@ -456,6 +472,12 @@
+ 
+ async def run(args):
+     values = native.isolated.load(args.run)
++    if values.get('sustain_supplies') is not True or not re.fullmatch(r't3-(load|soak)-[a-z0-9][a-z0-9-]{0,35}', args.run):
++        raise ValueError('NEW_VALIDATED_SUSTAIN_LOAD_STAND_REQUIRED')
++    helper = (ROOT / 'apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs').read_text()
++    minimum = re.findall(r'\btolerance\s*<\s*(\d*\.?\d+)f\b', helper)
++    if len(minimum) != 1 or not 0 < float(minimum[0]) <= .08:
++        raise ValueError('QA_HELPER_MOVE_TOLERANCE_008_REQUIRED')
+     await asyncio.to_thread(native.owned_common_preflight, values)
+     telemetry = world_log(args, values)
+     executable = args.client.absolute()
+@@ -505,6 +527,10 @@
+             'version': native.PROFILE, 'protocol': 204, 'synthetic_initial_state': True,
+             'fixture_gameplay_progress': False, 'client_sha256': client_sha256,
+             'requested_count': args.count, 'requested_cluster': args.cluster, 'requested_seconds': args.seconds,
++            'initial_layout_sha256': values['load_sites_sha256'], 'initial_layout_scene_sha256': values['load_sites_scene_sha256'],
++            'local_move': {'axis': 'x', 'amplitude': .3, 'tolerance': .08, 'z_constant': True},
++            'cluster_measurement': {'x': args.cluster_x, 'z': args.cluster_z, 'radius': 10,
++                'designated_first_ordinals': args.cluster, 'claim': 'at_least_designated_count', 'exact_total_claimed': False},
+             'elapsed_total_seconds': round(time.monotonic() - started, 3), 'measured_seconds': round(elapsed, 3),
+             'ramp': stages, 'failure': failure, 'final': final,
+             'profile': 'connected-mixed-rest' if args.rest_profile else 'strict-awake',
+@@ -592,6 +618,9 @@
+         transitions = sum(not actor.active(now) and not actor.sleeping_active() and actor.rest_transition(now) for actor in live)
+         cluster_connected = sum(actor.in_cluster() for actor in live)
+         cluster_sleeping = sum(actor.in_cluster() and actor.sleeping_active() for actor in live)
++        cluster_actual = sum(actor.near_cluster() for actor in live)
++        cluster_others = sum(actor.ordinal >= args.cluster and actor.near_cluster() for actor in live)
++        cluster_actual_awake = sum(actor.near_cluster() and actor.active(now) for actor in live)
+         rest_measured = args.rest_profile and measured
+         roles_healthy = (active + sleeping_active + transitions == require_count if rest_measured else active == require_count)
+         cluster_healthy = (cluster_connected == min(args.cluster, require_count) if rest_measured and require_count is not None
+@@ -613,6 +642,8 @@
+                'awake_active': active, 'sleeping_connected': sleeping, 'sleeping_active': sleeping_active,
+                'rest_transition_connected': transitions, 'rest_waiting': len(rest_queue.waiting),
+                'cluster_connected': cluster_connected, 'cluster_awake_active': cluster, 'cluster_sleeping_active': cluster_sleeping,
++               'cluster_actual_near_connected': cluster_actual, 'cluster_others_near_connected': cluster_others,
++               'cluster_actual_near_awake_active': cluster_actual_awake,
+                'authoritative_online': last_world['authoritative_online'],
+                'rss_bytes': resource['rss_bytes'], 'cpu_percent': resource['cpu_percent'],
+                'disk_free_bytes': resources['disk_free_bytes'], 'world': last_world,
+@@ -631,17 +662,19 @@
+             observed = [item for item in observed if metrics.finite(item)]
+             row['client_' + key + '_max'] = max(observed) if observed else None
+         stream.write(json.dumps(row, allow_nan=False, separators=(',', ':')) + '\n')
+-        for key in ('active', 'cluster', 'authoritative_online', 'rss_bytes', 'cpu_percent', 'tick_hz', 'network_hz'):
++        for key in ('active', 'cluster', 'cluster_actual_near_connected', 'cluster_others_near_connected',
++                    'cluster_actual_near_awake_active', 'authoritative_online', 'rss_bytes', 'cpu_percent', 'tick_hz', 'network_hz'):
+             series.setdefault(key, metrics.Series()).add(row.get(key))
+         if measured:
+             for key in ('authoritative_online', 'awake_active', 'sleeping_connected', 'sleeping_active',
+                         'rest_transition_connected', 'cluster_connected', 'cluster_awake_active', 'cluster_sleeping_active',
++                        'cluster_actual_near_connected', 'cluster_others_near_connected', 'cluster_actual_near_awake_active',
+                         'input_accepted_hz_min', 'awake_input_accepted_hz_min', 'sleeping_input_accepted_hz_min',
+                         'fatigue_max', 'fatigue_min'):
+                 measured_series.setdefault(key, metrics.Series()).add(row.get(key))
+         if now >= next_summary:
+             summary()
+-            print(f'S3 load: {row["phase"]} clients={len(live)} awake_active={active} sleeping={sleeping} cluster={cluster_connected} '
++            print(f'S3 load: {row["phase"]} clients={len(live)} awake_active={active} sleeping={sleeping} designated_cluster={cluster_connected} actual_near={cluster_actual} others_near={cluster_others} '
+                   f'world={last_world["authoritative_online"]} elapsed={round(now-started)}s', flush=True)
+             next_summary = now + args.summary_interval
+         return healthy
+@@ -774,6 +807,8 @@
+     parser.add_argument('--seconds', type=int, default=600, help='Измеренный interval после ramp;8h=28800')
+     parser.add_argument('--count', type=int, default=50)
+     parser.add_argument('--cluster', type=int, default=30)
++    parser.add_argument('--cluster-x', type=float, default=0)
++    parser.add_argument('--cluster-z', type=float, default=0)
+     parser.add_argument('--rest-profile', action='store_true', help='Отдельный8h RP профиль:50 connected, настоящий сон; не50 awake')
+     parser.add_argument('--ramp-seconds', type=int, default=420)
+     parser.add_argument('--stage-seconds', type=int, default=20)
+@@ -805,12 +840,13 @@
+             and 16 <= args.max_private_mb <= 512 and 32 <= args.max_logs_mb <= 2048
+             and 50 <= args.max_frame_ms <= 2000 and 1 <= args.min_network_hz <= 30
+             and 1 <= args.min_input_hz <= 20
+-            and all(metrics.finite(value) and abs(value) < 1000 for value in (args.trader_x, args.trader_z))):
++            and all(metrics.finite(value) and abs(value) < 1000 for value in (args.trader_x, args.trader_z, args.cluster_x, args.cluster_z))):
+         parser.error('Недопустимые bounded limits/count/seconds; maximum8h,50clients,30cluster')
+     try:
+         return asyncio.run(run(args))
+-    except Exception:
+-        print('S3 load: setup rejected; проверьте stand/build/owned private world log; секреты не выведены', file=sys.stderr)
++    except Exception as error:
++        code = str(error) if isinstance(error, ValueError) and re.fullmatch(r'[A-Z][A-Z0-9_]{2,95}', str(error)) else 'SETUP_REJECTED'
++        print('S3 load: ' + code + '; проверьте stand/build/owned private world log; секреты не выведены', file=sys.stderr)
+         return 1
+ 
+ 
+--- a/tests/s3/ScenarioFixture/Program.cs
++++ b/tests/s3/ScenarioFixture/Program.cs
+@@ -243,6 +243,27 @@
+     Require(!calendar || !sustainSupplies, "CALENDAR_PROFILE_EXCLUSIVE");
+     Require(sustainSupplies == ((bool?)population["sustain_supplies"] ?? false)
+         && sustainSupplies == (Environment.GetEnvironmentVariable("DEVGAME_S3_QA_SUSTAIN_SUPPLIES") == "1"), "SUPPLIES_PROFILE");
++    JArray? sustainPoses = null;
++    if (sustainSupplies)
++    {
++        Require(Regex.IsMatch(Env("DEVGAME_S3_QA_RUN_NAME"), "^t3-(load|soak)-[a-z0-9][a-z0-9-]{0,35}$")
++            && (string)population["run"] == Env("DEVGAME_S3_QA_RUN_NAME"), "SUPPLIES_LOAD_NEW_STAND_ONLY");
++        string sitesPath = Path.GetFullPath(Arg("--load-sites"));
++        Require(sitesPath == Path.Combine(info.DirectoryName!, "load-sites.json"), "SUPPLIES_LOAD_SITES_PATH");
++        var sitesInfo = new FileInfo(sitesPath);
++        Require(sitesInfo.Exists && sitesInfo.LinkTarget == null && sitesInfo.Length is > 0 and < 1048576, "SUPPLIES_LOAD_SITES_FILE");
++        if (!OperatingSystem.IsWindows()) Require(File.GetUnixFileMode(sitesPath) == (UnixFileMode.UserRead | UnixFileMode.UserWrite), "SUPPLIES_LOAD_SITES_FILE");
++        byte[] sitesBytes = await File.ReadAllBytesAsync(sitesPath);
++        Require(Hash(sitesBytes) == Env("DEVGAME_S3_QA_LOAD_SITES_SHA256") && Hash(sitesBytes) == (string)population["load_sites_sha256"], "SUPPLIES_LOAD_SITES_SHA");
++        var sites = JObject.Parse(Encoding.UTF8.GetString(sitesBytes));
++        const string loadScene = "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity";
++        Require((string)sites["purpose"] == Purpose && (string)sites["kind"] == "editor-load-sites-v1" && (string)sites["scene"] == loadScene
++            && (string)sites["status"] == "supported50" && (bool?)sites["editor_physics_checked"] == true && (bool?)sites["corridor_checked_bidirectional"] == true && (bool?)sites["runtime_verified"] == false
++            && JToken.DeepEquals(sites["author_sha_before"], sites["author_sha_after"])
++            && (string)sites["author_sha_before"]![loadScene] == Env("DEVGAME_S3_QA_LOAD_SCENE_SHA256")
++            && (string)population["load_sites_scene_sha256"] == Env("DEVGAME_S3_QA_LOAD_SCENE_SHA256"), "SUPPLIES_LOAD_SITES_PROOF");
++        sustainPoses = sites["poses"] as JArray; Require(sustainPoses?.Count == 50, "SUPPLIES_LOAD_SITES_COUNT");
++    }
+     var rows = population["accounts"] as JArray;
+     Require(rows?.Count == 50, "POPULATION_COUNT");
+     var accounts = rows!.Select(row => Guid.ParseExact((string)row["account_id"]!, "D")).ToArray();
+@@ -300,7 +321,13 @@
+         string kind = (string)rows[i]["kind"]!;
+         Require(kind is "society-ready" or "economy-basic", "POPULATION_KIND");
+         float x = Coordinate("x", 100000), y = Coordinate("y", 10000), z = Coordinate("z", 100000);
+-        if (sustainSupplies) Require(Math.Abs(y - 1.12f) < .0001f && z >= 2 && z <= 16, "SUPPLIES_CAMP_POSITION");
++        if (sustainSupplies)
++        {
++            var center = sustainPoses![i]["center"]!;
++            Require(Math.Abs(x - (float)center["x"]!) < .00001f && Math.Abs(y - (float)center["y"]!) < .00001f && Math.Abs(z - (float)center["z"]!) < .00001f
++                && Math.Abs(x) <= 7.50001f && Math.Abs(z) <= 3.00001f && y >= -.06001f && y <= .44001f
++                && Math.Abs(x / 1.5f - MathF.Round(x / 1.5f)) < .00001f && Math.Abs(z / 1.5f - MathF.Round(z / 1.5f)) < .00001f, "SUPPLIES_VALIDATED_LOAD_POSITION");
++        }
+         var prepared = Initial(accounts[i], kind, x, y, z, sustainSupplies);
+         var baseline = prepared.Baseline;
+         var state = prepared.Character;

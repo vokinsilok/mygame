@@ -1,0 +1,19 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs
+@@ -262,6 +262,7 @@
+         public S1ItemTemplate ItemTemplate;
+         public int Quantity;
+         public long TradeTurnover, DamageMilliHp;
++        public long HealedMilliHp; // Фактический delta Parts HP подтверждённого heal/rescue, не Quantity/анимация.
+         public int AttackPenalty;
+         public bool Successful, Hostile, Killed, AwardSimpleActionXp;
+         public S3Skill Skill;
+@@ -593,7 +594,7 @@
+                 {
+                     int count=Math.Min(left,S1InventoryCatalog.StackLimit(reward.Template));
+                     var item=new S1InventoryItem{Id=S1InventoryCatalog.DeterministicId(right.Id,reward.Id+":"+index),Template=reward.Template,Quantity=count,Slot=S1ItemSlot.Storage,Origin="quest",
+-                        WaterMl=reward.Template==S1ItemTemplate.Water?checked(count*1000):0};
++                        WaterMl=reward.Template==S1ItemTemplate.Water?checked(count*1000):0,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(reward.Template)};
+                     c.ReplaceInventory(c.Items.Concat(new[]{item}));left-=count;index+=count;
+                 }
+                 right.ItemsClaimed[reward.Id]=checked(already+choice.Quantity);RequireRewardCapacity(p.State,c);

@@ -1,0 +1,65 @@
+{
+  "purpose": "devgame-s2-isolated-synthetic-v1",
+  "profile": "s2.0.2-dev",
+  "mode": "stock-race",
+  "synthetic_initial_state": true,
+  "fixture_gameplay_progress": false,
+  "verified": {
+    "stock_race": {
+      "initial_count": 5,
+      "ordinary_preparation_claims": 4,
+      "before_race_count": 1,
+      "after_race_count": 0,
+      "concurrent_active_jobs": 2,
+      "request_spread_seconds": 0.0036,
+      "winners": 1,
+      "new_race_water_uids": 1
+    },
+    "durable_conservation": [
+      {
+        "exact_original_uids_and_expected_fields": true,
+        "added_water_uids": 5,
+        "inventory_money_ammo_weight_xp_conserved": true,
+        "body_hp_blood_not_refilled": true,
+        "item_uids_sha256": "26c92cd586608cdcd0e97a0c17e7c19b935bd10c125f34537b6bd3d363353f04"
+      },
+      {
+        "exact_original_uids_and_expected_fields": true,
+        "added_water_uids": 0,
+        "inventory_money_ammo_weight_xp_conserved": true,
+        "body_hp_blood_not_refilled": true,
+        "item_uids_sha256": "faf48af585926710eb1f8f70468dcf5a03525fe7236d75ba683e7fb64b534d83"
+      }
+    ]
+  },
+  "failure": null,
+  "not_verified": [],
+  "elapsed_seconds": 30.477,
+  "passed": true,
+  "clients": [
+    {
+      "samples": 287,
+      "errors": 0,
+      "pongs": 58,
+      "lease_cleanup_confirmed": true,
+      "boundary_cleanup_fallback": false,
+      "boundary_terminate_attempts": 0,
+      "boundary_kill_attempts": 0,
+      "exit_code": 0
+    },
+    {
+      "samples": 287,
+      "errors": 0,
+      "pongs": 58,
+      "lease_cleanup_confirmed": true,
+      "boundary_cleanup_fallback": false,
+      "boundary_terminate_attempts": 0,
+      "boundary_kill_attempts": 0,
+      "exit_code": 0
+    }
+  ],
+  "release": "s2.0.2-dev-macos-r3",
+  "sequence": 26,
+  "client_build": "Macr29",
+  "server_build": "LinuxARM64r19"
+}

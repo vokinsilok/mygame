@@ -1,0 +1,287 @@
+{
+  "id": "MESHY-FP-ARMS-STAGED-v1",
+  "dateMoscow": "2026-11-01",
+  "status": "source-inspected-editor-helper-written-not-run-not-compiled-not-rigvalidated",
+  "helper": "work/meshy-integration/arms-staged/S3MeshyFpArmsBuilder.cs",
+  "helperSHA256": "afc378926b4927d894ecc2d19dcbf0e1baf7395eea83f7e4a7b100d4983b6dc8",
+  "copyTo": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3MeshyFpArmsBuilder.cs",
+  "writeScope": [
+    "work/meshy-integration/arms-staged/S3MeshyFpArmsBuilder.cs",
+    "work/meshy-integration/arms-staged/HANDOFF.json"
+  ],
+  "activeWrites": [],
+  "processesStarted": [],
+  "inputs": {
+    "packages/com.devgame.realism-sample/Ready/Prefabs/FirstPerson.prefab": "27d2cc611cd7cd992678ec9fa5bd748089b68ab87a4464151f711ca17248961a",
+    "packages/com.devgame.realism-sample/Content/first-person/realism-fp-v4.fbx": "acb7d78a7b23f508d18df66ba7546d932d3f465fa02a973c36cb1941a244eb3d",
+    "packages/com.devgame.realism-sample/Content/first-person/realism-fp-v4.fbx.meta": "6b15664899fa5cf1d7683242b367fc4400199b71c57d60a36351ea1a6f1f72eb",
+    "packages/com.devgame.realism-sample/Ready/Materials/MI_tor_ban_01_a_01.mat": "50b9d3b81047d00947c737c2fcad4ca634b37e040cfedcee5cbb8fc50dbb9057",
+    "packages/com.devgame.realism-sample/Ready/Materials/MI_thr_01_a.mat": "1d97e206fac88165c55d80cb070da544adcc6b32f716bb25ba67fea8ab61b01b",
+    "packages/com.devgame.realism-sample/Ready/Materials/MI_han_01_a_01.mat": "794a4b6a62ce27ff51da73005fb4d705abd615b6d8629a5b2ec933eece0ad663",
+    "packages/com.devgame.realism-sample/Ready/Materials/MI_glo_gen_01_a_01.mat": "9203928ba4325e04eb43a9ccaaa32b12fcaa806e6c680c8440603f9495fe7a24",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3M700Animation.cs": "bdefdd1e60430a566df9580730ce1d9d33acf5e0cda6f82a05e10ddf043dfc34",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/M700SourceActionPlayer.cs": "bfd5ada9d3a6a933a15e578d0846a0505af30bb580d2de71f972f9b2985777d2",
+    "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3ApprovedVisualBuilder.cs": "1cd3f69bfbecff80bbf06a1201ba0a5242f4fb90171d02d27ddf2a45570cddef"
+  },
+  "provenance": {
+    "armsRights": "assets-source/art-sample/realism-yard-v1/first-person-v4/ASSET_PASSPORT.md: анатомические руки/рукава/перчатки — заказная модель владельца, права подтверждены23.10.2026; первичный паспорт ../first-person/ASSET_PASSPORT.md.",
+    "preserve": "Сохранять исходный package FBX, материалы/карты и provenance. FBX-контейнер также содержит M700; helper ссылается только на два arms mesh subasset, не переносит M700 hierarchy/weapon skins/weapon bones/actions."
+  },
+  "sourceStructure": {
+    "prefab": "Packages/com.devgame.realism-sample/Ready/Prefabs/FirstPerson.prefab",
+    "confirmation": "S3ApprovedVisualBuilder.cs: Package + Ready/Prefabs/FirstPerson.prefab; этот же источник становится M700Gameplay.prefab.",
+    "outer": "FirstPerson, identity, один внутренний child.",
+    "inner": "FirstPerson/FirstPerson, фиксированная Y180 коррекция импортированной basis; сохраняется дословно.",
+    "rig": "FirstPerson/FirstPerson/FP_ArmsRig/FP_Root; обе arm/forearm/roll/hand/finger chains.",
+    "skins": [
+      "FP_L_Sleeve_Glove_LOD0",
+      "FP_R_Sleeve_Glove_LOD0"
+    ],
+    "perSkin": "48 bones, rootBone FP_Root, четыре общих материала, собственный импортированный sharedMesh/bindposes.",
+    "materials": [
+      "MI_tor_ban_01_a_01",
+      "MI_thr_01_a",
+      "MI_han_01_a_01",
+      "MI_glo_gen_01_a_01"
+    ],
+    "excludedBranches": [
+      "WeaponRoot и M700_WeaponRig/механизм/сокеты/optic",
+      "M700_Rifle_LOD0",
+      "M700_ReceiverRail",
+      "Local recoil light"
+    ],
+    "excludedComponents": [
+      "Animator/Animation",
+      "MonoBehaviour (включая OpticReticleDirection/GunFeedback/S3M700Animation)",
+      "Collider/Rigidbody/Light",
+      "NetworkObject/прочие runtime компоненты"
+    ]
+  },
+  "implementation": {
+    "method": "AssetDatabase.LoadAssetAtPath читает исходный asset без Instantiate или LoadPrefabContents полного M700. Создаются новые Transform для inner basis/всего FP_ArmsRig и два SkinnedMeshRenderer.",
+    "preserved": [
+      "Все исходные localPosition/localRotation/localScale skeleton и пальцев; whole-arm scale остаётся1.",
+      "SharedMesh и его bindposes, материалы, порядок/remap bones, rootBone, blendshape weights, localBounds, quality и основные rendering flags.",
+      "Обе sleeve/glove skin geometry; cloth/skin/glove материалы остаются прежними."
+    ],
+    "failurePolicy": "SHA prefab/FBX и известный rig/skin контракт проверяются до создания; неизвестные компоненты/внешние bones или probe anchor вызывают ошибку. Новый prefab создаётся только в существующей Assets-папке и не перезаписывает существующий файл.",
+    "output": "Meshy_FP_Arms_Static/FirstPerson/{FP_ArmsRig,FP_L_Sleeve_Glove_LOD0,FP_R_Sleeve_Glove_LOD0}; только Transform +2SkinnedMeshRenderer.",
+    "noAutomaticExecution": "Нет MenuItem, InitializeOnLoad, фоновой работы и runtime behaviour. Helper выполняется только прямым вызовом интегратора.",
+    "scenePlacement": "CreateForRifle явно перемещает собранный arms root в scene rifleRoot (включая LoadPrefabContents preview scene) перед parenting; source assets/сцены не открывает и не сохраняет."
+  },
+  "usage": {
+    "saveReusablePrefab": "S3MeshyFpArmsBuilder.SaveNewStaticArmsPrefab(\"Assets/DevGame/S3/Content/Meshy/Shared/FPArmsStatic.prefab\", 30); // папка должна существовать; путь должен быть новым",
+    "attachInExistingBuildRifle": "После выключения старых carbine renderers, до SavePrefab: S3MeshyFpArmsBuilder.CreateForRifle(clone.transform, Vector(item.heldPosition), clone.layer); // helper переносит root в scene clone до SetParent и назначает RifleLocalOffset; whole-arm rotation identity/scale1",
+    "whenUsingSavedPrefab": "Вместо CreateForRifle можно PrefabUtility.InstantiatePrefab уже stripped arms-only asset под clone.transform, затем назначить тот же RifleLocalOffset. Полный source FirstPerson.prefab для этого не инстанцировать.",
+    "layer": "Default30 соответствует существующему M700 FP. Для текущего CarbineVisual builder может передать clone.layer (сейчас0), чтобы совпасть с действующей rifle geometry; helper не меняет слой rifle parent/camera mask.",
+    "forbiddenReapplication": "Руки добавляются sibling к Meshy weapon geometry под RifleGameplay, не child geometry с Y90. Source innerY180 сохранён; ни geometryY90, ни rifle camera mount повторно на руки не накладывать.",
+    "actions": "S3M700Animation и M700SourceActionPlayer не использовать: action JSON рассчитан на M700 closed bind, WeaponRoot и weighted bolt/round paths. Здесь сохраняется статический исходный хват без action JSON/LoadRoundVisual. S1Game/gunFeedback/muzzle/серверные действия не менять.",
+    "serverMuzzle": "Существующий K1 server profile muzzle (.22,-.205,1.37) сохраняется. Main совмещает Meshy geometry muzzle с текущим контрактом; helper не меняет rifle root, GunFeedback, socket и server logic."
+  },
+  "initialPose": {
+    "purpose": "Конкретная исходная примерка статического хвата/опоры вокруг АК с сохранением анатомических кистей/пальцев; не подтверждённый AK grip.",
+    "sourceWeaponAnchor": [
+      0.16,
+      -0.17,
+      0.42
+    ],
+    "akGeometryRotationEuler": [
+      0,
+      90,
+      0
+    ],
+    "akGeometryLengthMeters": 0.943,
+    "rifleCameraMount": [
+      0.22,
+      -0.25,
+      0.5
+    ],
+    "akHeldPosition": [
+      0,
+      -0.155,
+      0.408
+    ],
+    "armsRootLocalPosition": [
+      -0.16,
+      0.015,
+      -0.012
+    ],
+    "formula": "armsRootLocalPosition = akHeldPosition - sourceWeaponAnchor; source WeaponRoot anchor попадает в AK held pivot. Важно: AK pivot — bottom centre bounds, не откалиброванный grip socket.",
+    "approximateSourceWristCameraPositions": {
+      "right": [
+        0.194,
+        -0.165,
+        0.3
+      ],
+      "left": [
+        0.06,
+        -0.23,
+        0.615
+      ]
+    },
+    "approximateCandidateWristCameraPositions": {
+      "right": [
+        0.254,
+        -0.4,
+        0.788
+      ],
+      "left": [
+        0.12,
+        -0.465,
+        1.103
+      ]
+    },
+    "coordinateEvidence": "Source CAMERA_AND_SOCKETS.json + текущий mounted/held контракт; candidate координаты — арифметическая оценка translation, не Unity-измерение.",
+    "serverMuzzleCameraLocal": [
+      0.22,
+      -0.205,
+      1.37
+    ],
+    "poseUpdatePolicy": "Приведённые wrists относятся к исходной примерке heldPosition(0,-.155,.408). При уточнении geometry muzzle alignment использовать актуальный item.heldPosition в CreateForRifle; численные wrists нужно заново считать/измерять в native, не менять server profile ради арта."
+  },
+  "whatCanBeShownNow": [
+    "После выполнения helper root может показать настоящие исходные skin arms/рукава/перчатки с rig и статическими артикулированными пальцами рядом с MeshyAK; нынешний CarbineVisual рук не содержит.",
+    "Это устраняет отсутствие FP-рук в presentation-кандидате при сохранении уже существующего gun feedback и gameplay.",
+    "Без runtime-просмотра нельзя утверждать правильный хват, контакт пальцев, поддержку цевья, отсутствие пересечений, итоговый силуэт или rigvalidated."
+  ],
+  "notVerified": [
+    "C# compile/Unity execution/save нового prefab: helper только написан.",
+    "Реальная skin deformation/material rendering в новом arms-only prefab; source pose и weights только прочитаны/сохранены кодом.",
+    "Контакт AK pistol grip/trigger/fore-end, near-clip/FOV/clipping/освещение/порядок отображения; AKpivot пока не grip.",
+    "AK reload/fire/ADS/moving parts/weapon-specific FP animation и отдельный rig: этим helper не добавляются.",
+    "Unity/Blender/тесты/native/UI не запускались; T3/приёмка владельцем не подтверждены."
+  ],
+  "nextStep": "Root объединяет helper с новым presentation-кандидатом, компилирует и делает целевой native first-person просмотр. При необходимости корректирует только статическую arms root/arm pose или visual geometry pose в производном candidate, не сеть/сервер/сохранения/существующие сокеты.",
+  "contactCalculation": {
+    "method": "Read-only произведение Unity YAML local TRS по иерархии, quaternion нормализованы; innerY180 сохранён. Source wrists совпали с CAMERA_AND_SOCKETS.json до1e-6м. Unity/Blender/тесты не запускались.",
+    "pathPrefix": "FirstPerson/FirstPerson/FP_ArmsRig/FP_Root/jnt_{r|l}_arm/jnt_{r|l}_fore_arm/jnt_{r|l}_hand",
+    "points": [
+      {
+        "bone": "jnt_r_hand",
+        "sourceCamera": [
+          0.194,
+          -0.165,
+          0.3
+        ],
+        "currentCamera": [
+          0.254,
+          -0.4,
+          0.788
+        ]
+      },
+      {
+        "bone": "jnt_r_hand/jnt_r_hand_index_meta",
+        "sourceCamera": [
+          0.185617,
+          -0.151506,
+          0.340324
+        ],
+        "currentCamera": [
+          0.245617,
+          -0.386506,
+          0.828324
+        ],
+        "localPosition": [
+          -0.028468,
+          0.003336,
+          0.032509
+        ]
+      },
+      {
+        "bone": "jnt_r_hand/jnt_r_hand_index_meta/jnt_r_hand_index_01",
+        "sourceCamera": [
+          0.187944,
+          -0.174294,
+          0.373972
+        ],
+        "currentCamera": [
+          0.247944,
+          -0.409294,
+          0.861972
+        ],
+        "localPosition": [
+          -0.039251,
+          -1.192e-06,
+          -0.010716
+        ]
+      },
+      {
+        "bone": "jnt_l_hand",
+        "sourceCamera": [
+          0.06,
+          -0.23,
+          0.615
+        ],
+        "currentCamera": [
+          0.12,
+          -0.465,
+          1.103
+        ]
+      },
+      {
+        "bone": "jnt_l_hand/jnt_l_hand_index_meta",
+        "sourceCamera": [
+          0.102089,
+          -0.235208,
+          0.606068
+        ],
+        "currentCamera": [
+          0.162089,
+          -0.470208,
+          1.094068
+        ],
+        "localPosition": [
+          -0.04119,
+          -0.003342,
+          0.013062
+        ]
+      },
+      {
+        "bone": "jnt_l_hand/jnt_l_hand_index_meta/jnt_l_hand_index_01",
+        "sourceCamera": [
+          0.155473,
+          -0.236293,
+          0.627673
+        ],
+        "currentCamera": [
+          0.215473,
+          -0.471293,
+          1.115673
+        ],
+        "localPosition": [
+          -0.050133,
+          -1.982e-06,
+          -0.028364
+        ]
+      }
+    ],
+    "palmProxy": {
+      "definition": "Отдельной palm bone нет. Только численный proxy: centroid index/middle/ring/pinky_meta; это не поверхность ладони/контакта.",
+      "rightSource": [
+        0.198514,
+        -0.168159,
+        0.331126
+      ],
+      "rightCurrent": [
+        0.258514,
+        -0.403159,
+        0.819126
+      ],
+      "leftSource": [
+        0.090191,
+        -0.224409,
+        0.622502
+      ],
+      "leftCurrent": [
+        0.150191,
+        -0.459409,
+        1.110502
+      ]
+    },
+    "currentTransform": "Rifle mount(.22,-.25,.5)+arms offset(-.16,.015,-.012): source→camera translation(.06,-.235,.488). AK held pivot camera(.22,-.405,.908). Y90: AK source(x,y,z)→camera(.22+z,-.405+y,.908-x), при geometryPosition0/scale1.",
+    "hypotheticalAKContacts": "По грубой подсказке grip sourceX=+.20 продольный targetZ=.708. Условное цевьё sourceX=-.20 даёт targetZ1.108. SourceY/Z, surface и фактические sockets не измерены; X/Y контактов и finger clearance этим не определены.",
+    "longitudinalFinding": "Current right palm-proxyZ.819126 на11.1см впереди условного gripZ.708; left palm-proxyZ1.110502 рядом с условным fore-endZ1.108. Один общий arms root translation не решает оба контакта.",
+    "nativeStartingSuggestion": "Сначала увидеть текущий вид. Если правая кисть действительно слишком впереди, опциональная общая примерка armsRoot(-.16,.015,-.062), то есть5см назад: right palmZ.769126, left1.060502. Точное right-only совмещение palm-proxy с условным grip требовало бы дельтыZ≈-.111126 только правой arm branch; это гипотеза для статической подгонки, не готовый подтверждённый pose и не новая правка helper.",
+    "unchanged": "Helper и active/isolated prefab не менялись этим расчётом. K1 server muzzle(.22,-.205,1.37) сохраняется; контакт и итоговый pose проверяет main native."
+  }
+}

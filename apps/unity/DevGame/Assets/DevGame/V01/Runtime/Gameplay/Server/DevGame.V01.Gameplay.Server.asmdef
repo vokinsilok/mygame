@@ -1,0 +1,22 @@
+{
+  "name": "DevGame.V01.Gameplay.Server",
+  "references": [
+    "DevGame.V01.Admission",
+    "DevGame.V01.Admission.Dedicated",
+    "DevGame.Prototype.Core",
+    "Unity.Netcode.Runtime",
+    "DevGame.V01.Gameplay",
+    "DevGame.CheckpointCodec",
+    "DevGame.V01.Vitals",
+    "DevGame.V01.VitalsRuntime",
+    "DevGame.CheckpointRecovery"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "UNITY_EDITOR || UNITY_SERVER"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ]
+}

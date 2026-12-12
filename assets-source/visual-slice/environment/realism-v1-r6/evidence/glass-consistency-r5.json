@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "baseline_r4_mismatch_reproduced": {
+    "shader_effective_roughness": 0.11999999731779099,
+    "registry_roughness_fallback": 0.75,
+    "coherent": false,
+    "expected_smoothness": 0.880000002682209,
+    "standard_alpha": null
+  },
+  "r5_real_producer": {
+    "shader_effective_roughness": 0.11999999731779099,
+    "registry_roughness_fallback": 0.12,
+    "coherent": true,
+    "expected_smoothness": 0.880000002682209,
+    "standard_alpha": 0.0
+  },
+  "actual_blend_physical_glass": {
+    "roughness": 0.11999999731779099,
+    "transmission": 1.0,
+    "ior": 1.5199999809265137,
+    "alpha": 1.0
+  },
+  "r5_registry_roughness": 0.12,
+  "packed_pixels": 256,
+  "packed_alpha_range": [
+    0.8784314393997192,
+    0.8784314393997192
+  ],
+  "expected_smoothness": 0.88,
+  "quantization_tolerance": 0.00392156862745098,
+  "source_blend_changed": false,
+  "glass_standard_alpha": 0.0,
+  "actual_obj_reimport": [
+    {
+      "path": "export/r5/Bucket_32cm.obj",
+      "mesh_parts": 7,
+      "triangles": 5484,
+      "material_slots_bound_to_source": 7,
+      "missing_bindings": []
+    },
+    {
+      "path": "export/r5/Context_Ground.obj",
+      "mesh_parts": 2,
+      "triangles": 8638,
+      "material_slots_bound_to_source": 2,
+      "missing_bindings": []
+    },
+    {
+      "path": "export/r5/Facade_Window_3m.obj",
+      "mesh_parts": 71,
+      "triangles": 18552,
+      "material_slots_bound_to_source": 71,
+      "missing_bindings": []
+    }
+  ],
+  "limits": [
+    "Standard alpha0/Transparent — выбранный куратором renderer fallback; не гарантирует совпадение Cycles transmission/рефракции/окружения.",
+    "Unity/GUI/рендер не запускались в этой регрессии; frozen r3/r4 не менялись.",
+    "Повторный импорт подтверждает открытие прежней геометрии и material slots; Standard shader в Blender не исполняется."
+  ]
+}

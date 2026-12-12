@@ -1,0 +1,61 @@
+--- a/apps/launcher/DevGame.Launcher/S1GameBridge.cs
++++ b/apps/launcher/DevGame.Launcher/S1GameBridge.cs
+@@ -12,6 +12,10 @@
+     private readonly SemaphoreSlim writer=new(1,1);
+     private readonly CancellationTokenSource lifetime=new();
+     private DateTime lastPong=DateTime.UtcNow;
++    private enum BootstrapState { AwaitingBootstrap, Ready, Expired }
++    private readonly object bootstrapGate=new();
++    private readonly Stopwatch bootstrapClock=new();
++    private BootstrapState bootstrapState=BootstrapState.AwaitingBootstrap;
+     private S1Lease? lease;
+     private Task? reader;
+     private Task? heartbeat;
+@@ -44,13 +48,27 @@
+         info.Environment.Remove("DEVGAME_PLATFORM_DB");
+         info.Environment.Remove("DEVGAME_WORLD_DB");
+         lastPong=DateTime.UtcNow;
++        lock(bootstrapGate) { bootstrapState=BootstrapState.AwaitingBootstrap; bootstrapClock.Restart(); }
+         game=Process.Start(info) ?? throw new InvalidOperationException("Игра не запущена");
+         game.Exited+=(_,_)=>status("Игра завершена");
+         game.EnableRaisingEvents=true;
+         // stderr не сохраняется: Unity/плагины могут случайно вывести чувствительные данные.
+         game.ErrorDataReceived+=(_,_)=>{}; game.BeginErrorReadLine();
+         await Write(new {kind="bootstrap",nonce,common_url=platform.BaseUri.ToString()});
+-        reader=Read(); heartbeat=Heartbeat();
++        heartbeat=Heartbeat(); reader=Read();
++    }
++    private BootstrapState ObserveBootstrap(string? kind=null)
++    {
++        lock(bootstrapGate) {
++            if(bootstrapState==BootstrapState.AwaitingBootstrap) {
++                if(bootstrapClock.Elapsed>=TimeSpan.FromSeconds(30)) bootstrapState=BootstrapState.Expired;
++                else if(kind is "catalog" or "pong") {
++                    lastPong=DateTime.UtcNow;
++                    bootstrapState=BootstrapState.Ready;
++                }
++            }
++            return bootstrapState;
++        }
+     }
+     private async Task Write(object value)
+     {
+@@ -69,6 +87,9 @@
+                 using(data) {
+                     var root=data.RootElement;
+                     if(!root.TryGetProperty("nonce",out var n) || n.GetString()!=nonce || !root.TryGetProperty("kind",out var k)) continue;
++                    var bootstrap=ObserveBootstrap(k.GetString());
++                    if(bootstrap==BootstrapState.Expired) { await Stop(); break; }
++                    if(bootstrap!=BootstrapState.Ready) continue;
+                     switch(k.GetString()) {
+                         case "pong": lastPong=DateTime.UtcNow; break;
+                         case "catalog":
+@@ -93,7 +114,7 @@
+     }
+     private async Task Heartbeat()
+     {
+-        try { while(Running && !lifetime.IsCancellationRequested) { await Task.Delay(2000,lifetime.Token); if(DateTime.UtcNow-lastPong>TimeSpan.FromSeconds(10)) { await Stop(); break; } await Write(new {kind="ping",nonce}); } }
++        try { while(Running && !lifetime.IsCancellationRequested) { await Task.Delay(2000,lifetime.Token); var bootstrap=ObserveBootstrap(); if(bootstrap==BootstrapState.Expired || (bootstrap==BootstrapState.Ready && DateTime.UtcNow-lastPong>TimeSpan.FromSeconds(10))) { await Stop(); break; } await Write(new {kind="ping",nonce}); } }
+         catch(Exception e) when(e is IOException or OperationCanceledException or InvalidOperationException) { await Revoke(); }
+     }
+     private async Task Revoke() { var current=lease; lease=null; if(current is not null) try {await platform.Revoke(current);} catch(Exception e) when(e is HttpRequestException or InvalidOperationException or TaskCanceledException) {} }

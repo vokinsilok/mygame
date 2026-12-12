@@ -1,0 +1,36 @@
+{
+  "old": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/single-hands-canonical-audit/assess-protected50.py",
+    "sha256": "611ab5d38a4306b938128868722e363dbbbf422cbfaafc03bbbeed1e950b25cb"
+  },
+  "new": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/single-hands-canonical-audit/assess-protected50-r2-metadata10.py",
+    "sha256": "d43b11890c71004865156fec01ba0f385718932808fbe5ef6e56d0a9a51c3cf0"
+  },
+  "ordered_replacements": [
+    [
+      "exclude={'row_version','state_sha256','position','position_single_bits','vitals','played_seconds','items','item_single_bits'};changed=[];uids=set()",
+      "exclude={'row_version','state_sha256','position','position_single_bits','vitals','played_seconds','items','item_single_bits'};changed=[];uids=set();metadata=[]"
+    ],
+    [
+      " if i!=5:assert n==o,('OTHER49_ENTIRE_PAYLOAD_AND_ROWVERSION',i)",
+      " if i!=5:\n  assert {k:v for k,v in n.items() if k!='row_version'}=={k:v for k,v in o.items() if k!='row_version'},('OTHER49_IDENTICAL_PAYLOAD',i)\n  if n['row_version']!=o['row_version']:assert i==10 and n['row_version']==o['row_version']+1;metadata.append(i)"
+    ],
+    [
+      "assert changed==[5] and len(uids)==2104",
+      "assert changed==[5] and len(uids)==2104 and metadata==[10]"
+    ],
+    [
+      "'PROTECTED50_EXACT_ONE_CANONICAL_HANDS_OTHER49_ENTIRE_EXACT'",
+      "'PROTECTED50_ONE_CANONICAL_HANDS_OTHER49_PAYLOADS_EXACT_META10_PLUS1'"
+    ],
+    [
+      "'other49_every_decoded_field_and_rowversion_entire_exact':True",
+      "'other49_payloads_entire_exact_metadata10_rowversion_plus1_explicit':True,'no_cause_attribution_for_identical_payload_rewrite':True"
+    ]
+  ],
+  "full_inverse_exact": true,
+  "initial_strict_other49_rowversion_refusal_retained_not_overwritten": true,
+  "no_payload_or_inventory_or_wallet_exception": true,
+  "exact_actor10_delta_plus1_same_stateSHA_and_every_payloadfield_required": true
+}

@@ -1,0 +1,184 @@
+{
+  "status": "SOURCE_ONLY_B0_V2_BRIDGE_ELISION_WITH_PROPERTY_PROOFS_REVIEW_PENDING_NOT_APPLIED",
+  "changes": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "before_sha256": "7cce22a24a3a37abcbfa4f1d4e5943662a34771173d3ca3e71b9a56d98cfb6ee",
+      "after_sha256": "4f09fefa0e5fe7ef40cd8a97a4e805e9d22221b19529f08423d44f7625bcba14",
+      "meta_sha256": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af",
+      "full_inverse_exact": true,
+      "replacements": [
+        [
+          "        readonly SemaphoreSlim s3Lane=new SemaphoreSlim(1,1);",
+          "        readonly S3MainThreadLane s3Lane=new S3MainThreadLane(()=>Time.frameCount,System.Diagnostics.Stopwatch.GetTimestamp,System.Diagnostics.Stopwatch.Frequency);\n        // Только main thread меняет очередь/владение. Отмена ticket потокобезопасно завершает лишь его Task.\n        sealed class S3MainThreadLane\n        {\n            sealed class Ticket\n            {\n                public readonly TaskCompletionSource<bool> Completion=new TaskCompletionSource<bool>();\n                public CancellationTokenRegistration Cancellation;\n            }\n            readonly Queue<Ticket> pending=new Queue<Ticket>();\n            readonly Func<int> frame;\n            readonly Func<long> clock;\n            readonly long frameBudgetTicks;\n            int mainThread,budgetFrame,yieldFrame;\n            long spentTicks;\n            bool held,pumping,reserved,yieldRequested,closed;\n\n            public S3MainThreadLane(Func<int> frame,Func<long> clock,long frequency)\n            {\n                this.frame=frame??throw new ArgumentNullException(nameof(frame));\n                this.clock=clock??throw new ArgumentNullException(nameof(clock));\n                if(frequency<=0)throw new ArgumentOutOfRangeException(nameof(frequency));\n                frameBudgetTicks=Math.Max(1,frequency/125); // 8 ms на добавленную передачу queued owners за кадр.\n            }\n            void Main()\n            {\n                int current=Thread.CurrentThread.ManagedThreadId;\n                if(mainThread==0)mainThread=current;\n                else if(mainThread!=current)throw new InvalidOperationException(\"S3_LANE_MAIN_THREAD_REQUIRED\");\n            }\n            int RefreshBudget()\n            {\n                int current=frame();\n                if(current!=budgetFrame){budgetFrame=current;spentTicks=0;}\n                return current;\n            }\n            public Task WaitAsync(CancellationToken token)\n            {\n                if(SynchronizationContext.Current==null)throw new InvalidOperationException(\"S3_LANE_MAIN_CONTEXT_REQUIRED\");\n                Main();\n                if(closed)return Task.FromCanceled(new CancellationToken(true));\n                if(token.IsCancellationRequested)return Task.FromCanceled(token);\n                if(!held&&!pumping&&!reserved&&pending.Count==0){held=true;return Task.CompletedTask;}\n                var ticket=new Ticket();pending.Enqueue(ticket);\n                if(token.CanBeCanceled)ticket.Cancellation=token.Register(()=>ticket.Completion.TrySetCanceled(token));\n                return ticket.Completion.Task;\n            }\n            // Events публикуют Session в вызывающем await-коде. Их обычный Release всегда оставляет fence.\n            public void Release()=>ReleaseCore(false);\n            // Только Request/Calendar: подтверждённые Session/Realm и cleanup уже опубликованы до вызова.\n            public void ReleaseInline()=>ReleaseCore(true);\n            void ReleaseCore(bool inline)\n            {\n                Main();\n                if(!held)throw new InvalidOperationException(\"S3_LANE_RELEASE_WITHOUT_OWNER\");\n                held=false;reserved=true;\n                if(closed){reserved=false;return;}\n                if(!inline){yieldRequested=true;yieldFrame=frame();}\n                if(pumping||!inline)return;\n                Drain();\n            }\n            // LateUpdate идёт после Unity delayed tasks; same-frame calls не снимают publication/budget fence.\n            public void Tick()\n            {\n                if(closed)return;\n                Main();RefreshBudget();\n                if(held||pumping||!reserved&&pending.Count==0)return;\n                Drain();\n            }\n            void Drain()\n            {\n                if(pumping)return;\n                pumping=true;reserved=true;\n                try\n                {\n                    while(true)\n                    {\n                        int current=RefreshBudget();\n                        if(closed){reserved=false;return;}\n                        if(held){reserved=false;return;}\n                        if(yieldRequested)\n                        {\n                            if(current==yieldFrame)return;\n                            yieldRequested=false;\n                        }\n                        if(spentTicks>=frameBudgetTicks){yieldRequested=true;yieldFrame=current;return;}\n                        while(pending.Count>0&&pending.Peek().Completion.Task.IsCanceled)\n                        {var canceled=pending.Dequeue();canceled.Cancellation.Dispose();}\n                        if(pending.Count==0){reserved=false;return;}\n                        var ticket=pending.Dequeue();held=true;reserved=false;\n                        long began=clock();\n                        try\n                        {\n                            // Cancel до этой линейризации побеждает grant; cancel после неё не отзывает owner.\n                            if(!ticket.Completion.TrySetResult(true)){held=false;reserved=true;}\n                        }\n                        finally\n                        {\n                            long elapsed=clock()-began;\n                            if(elapsed>0)spentTicks=elapsed>=frameBudgetTicks-spentTicks?frameBudgetTicks:spentTicks+elapsed;\n                            ticket.Cancellation.Dispose();\n                        }\n                        // Синхронный следующий owner вызывает Release внутри TrySetResult. Trampoline не растит stack.\n                    }\n                }\n                finally{pumping=false;}\n            }\n            public void Close()\n            {\n                Main();\n                if(closed)return;\n                closed=true;reserved=false;yieldRequested=false;\n                while(pending.Count>0)\n                {var ticket=pending.Dequeue();ticket.Completion.TrySetCanceled(new CancellationToken(true));ticket.Cancellation.Dispose();}\n                // Уже выданный owner освобождает свой permit в обычном finally.\n            }\n        }\n"
+        ],
+        [
+          "UnlockS3Work(work);S3TimingRelease(S3TimingPart.RequestHold,timingHold);s3Lane.Release();s3Queued--;",
+          "UnlockS3Work(work);S3TimingRelease(S3TimingPart.RequestHold,timingHold);s3Queued--;s3Lane.ReleaseInline();"
+        ]
+      ]
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "before_sha256": "3a3cef2309b39ce8b82abbb62be0ef46b3abcbb78729779dd6ccae70c2c06eb6",
+      "after_sha256": "605d484ce5313f10662713ef9ffe87444fb60ca68417e72bdefc95695e7aed5d",
+      "meta_sha256": "a4e1eee3e7090601d3e007d4f7ee891b19bd8dbddfeebf144bc6647a062cdde7",
+      "full_inverse_exact": true,
+      "replacements": [
+        [
+          "s3MaintenanceRunning=false;S3TimingRelease(S3TimingPart.CalendarHold,timingHold);s3Lane.Release();",
+          "s3MaintenanceRunning=false;S3TimingRelease(S3TimingPart.CalendarHold,timingHold);s3Lane.ReleaseInline();"
+        ]
+      ]
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "before_sha256": "c104496124766374e9801aa6bdf2dffd02382bf72eb27d3aa24a6ccb1af05396",
+      "after_sha256": "41e4699cd7727cf7808dadcd344b4eb2a8fbe28e39df1a4c776452bca38f0fe0",
+      "meta_sha256": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae",
+      "full_inverse_exact": true,
+      "replacements": [
+        [
+          "        void OnDestroy()\n",
+          "        void LateUpdate(){s3Lane.Tick();}\n\n        void OnDestroy()\n"
+        ],
+        [
+          "lifetime.Cancel(); http.Dispose(); lifetime.Dispose();",
+          "lifetime.Cancel(); s3Lane.Close(); http.Dispose(); lifetime.Dispose();"
+        ]
+      ]
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "before_sha256": "bbdaf58bf30cf2f7336c2630e65f1c4b38a810bd0d08301055c677a51237b7bd",
+      "after_sha256": "9a7a34f1e74cd566927683c9906a9824f7674a7a6f6d688f0f6cde28ce860d56",
+      "meta_sha256": "a837134ece4ccfa3f8f2be5388c3f0100cf0dd880bd758d1712b348c11535838",
+      "full_inverse_exact": true,
+      "replacements": [
+        [
+          "        async Task<S3EventCommitResult> CommitSurvivalResult(",
+          "        Task<S3EventCommitResult> CommitSurvivalResult("
+        ],
+        [
+          "            if(e!=null||reserve)return await CommitS3EventsAsync(",
+          "            // Передаём тот же Task: Accept вызывающего должен попасть до следующего LateUpdate drain.\n            if(e!=null||reserve)return CommitS3EventsAsync("
+        ],
+        [
+          "            var result=await CommitWorldDurableAsync(raw,lifetime.Token);\n            if(result.Replayed){var saved=await store.LoadAsync(worldId,s.Character,lifetime.Token);return new S3EventCommitResult{Replayed=true,Characters=new Dictionary<Guid,ExpeditionState>{{s.Character,ExpeditionState.Decode(saved.State)}},Versions=new Dictionary<Guid,long>{{s.Character,saved.Version}}};}\n            return new S3EventCommitResult{Characters=chars,Versions=result.Characters.ToDictionary(x=>x.Id,x=>x.Version)};",
+          "            return CommitDirect();\n            async Task<S3EventCommitResult> CommitDirect()\n            {\n                var result=await CommitWorldDurableAsync(raw,lifetime.Token);\n                if(result.Replayed){var saved=await store.LoadAsync(worldId,s.Character,lifetime.Token);return new S3EventCommitResult{Replayed=true,Characters=new Dictionary<Guid,ExpeditionState>{{s.Character,ExpeditionState.Decode(saved.State)}},Versions=new Dictionary<Guid,long>{{s.Character,saved.Version}}};}\n                return new S3EventCommitResult{Characters=chars,Versions=result.Characters.ToDictionary(x=>x.Id,x=>x.Version)};\n            }"
+        ]
+      ]
+    }
+  ],
+  "default_event_release_deferred": true,
+  "inline_optin_only_request_calendar": true,
+  "shared_frame_budget_ms": 8,
+  "tick_hook": "S1Dedicated.LateUpdate after delayed tasks, no ready/boot guard",
+  "no_context_Post_busyspin": true,
+  "no_FIFO_caps_physics_cadences_deadline_or_saved_data_changes": true,
+  "runtime_or_framecap_fix_proven": false,
+  "property_source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/Program.cs",
+    "sha256": "9114bf4e44b61d243c85aa0c695c0a47cc485da56059a725ec5a0c339b48e85f"
+  },
+  "test_project": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/GateExperiment.csproj",
+    "sha256": "572db32f1917ca2c05eea9d77929b1ac641712f019a8c0c42acb60fb309ba1c1"
+  },
+  "actual_extracted_gate": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/GateExtracted.cs",
+    "sha256": "5e622bba86cb8cd954fcac7a8db12d2bd0356a5cac59635c4be1055b69d07cbb"
+  },
+  "extraction_proof": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-staged/extraction-proof.json",
+    "sha256": "5c9a11cc6bcf146063026d1eda8a557129efd0f5d5f286d1f90fe47d8889bc8d"
+  },
+  "compiled_test_binary": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/bin/Release/net10.0/GateExperiment.dll",
+    "sha256": "bf23d58ce3bc89e694edd574ed5f66dd3c94ce963b9d59e388077acc276df18c"
+  },
+  "test_compile_log": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/build.log",
+    "sha256": "58ee1b2c10561126bbaba495d93f8e664e5d5570ff6170ebf23ecdcd4e6080e3"
+  },
+  "test_run_log": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/run.log",
+    "sha256": "830a4cefa57a24016ce3e8c125a66b18a36118430ab9022c45b211530e7f0d12"
+  },
+  "source58748_exact": true,
+  "limitations": [
+    "Verbatim algorithm under deterministic frame/clock and copyable snapshot-task synchronization context; notUnity runtime",
+    "Does not prove actualUnityinline execution, throughput, 500ms framecap,50active,physics,data persistence orT3",
+    "8ms constrains added synchronous queued handoff work per frame; cannot preempt one owner longer than8ms or500ms",
+    "TCS same-frame continuation and LateUpdate/delayed-task actualUnity ordering still need targeted actualruntime proof",
+    "DefaultEvents release stays deferred/reserved including reentrant eventRelease; no neweventcaller publication/shot/ACK moves",
+    "Immediate uncontended acquisition retains previous synchronous behavior; framebudget counts added queued-owner drain only"
+  ],
+  "primary_reference_links": [
+    "https://raw.githubusercontent.com/Unity-Technologies/UnityCsReference/master/Runtime/Export/Scripting/UnitySynchronizationContext.cs",
+    "https://raw.githubusercontent.com/Unity-Technologies/UnityCsReference/master/Runtime/Export/PlayerLoop/PlayerLoop.bindings.cs"
+  ],
+  "publication_contract": "All eight current CommitS3Events direct callers publish before first additional await; CommitSurvivalResult returns exact same event Task without async bridge. Fixed-frame fence valid only for audited direct-await publisher shape, not arbitrary nested wrappers.",
+  "v1_counterexample": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-staged/nested-bridge-counterexample/property-result.json",
+    "sha256": "52a3ec94bfd390adf39dd5b4d358e45ecb6348fa67b81ed6514cf3e9e4f86114"
+  },
+  "property_proof": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/property-result.json",
+    "sha256": "5567ebfa7be088c7e1c1abba01624d09e2e7a4065c43aa2b4bb6790c67a84169"
+  },
+  "actual_extracted_complete_bridge": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/BridgeExtracted.cs",
+    "sha256": "c34d6bf7f020b553ba3e6f56bd5b03c79f43f61ceb78f181a9c7d1dce7385c58"
+  },
+  "bridge_boundary_fixture": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/BridgeFixture.cs",
+    "sha256": "7331471061db512e9a5f05dcbe48504fb20ca57a7147a819d68745dcca40ad06"
+  },
+  "bridge_extraction_proof": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/main-thread-lane-b0-v2-staged/tests/bridge-extraction-proof.json",
+    "sha256": "1323db2b4205d21673129b82f096b41c831c84853b2fd91a80ded2769bb09b2a"
+  },
+  "actual_callers_audit": [
+    {
+      "source": "S1Dedicated.cs",
+      "site": "ExecuteIntent state/version/detector/shoot publication before resourceLoad await"
+    },
+    {
+      "source": "S2SurvivalServer.cs",
+      "site": "paired action actorAccept/patientAccept before return"
+    },
+    {
+      "source": "S2SurvivalServer.cs",
+      "site": "RegisterDeathLocked Accept before corpse read await"
+    },
+    {
+      "source": "S2SurvivalServer.cs",
+      "site": "GatherSurvival stock anchor/Accept before finally"
+    },
+    {
+      "source": "S2CombatServer.cs",
+      "site": "CommitCombat injury/Accept victim+actor before corpse read await"
+    },
+    {
+      "source": "S3EventsServer.cs",
+      "site": "CommitSurvivalResult returns same event Task directly; WriteSurvivor Accept after direct await"
+    },
+    {
+      "source": "S3EventsServer.cs",
+      "site": "ReleaseS3JobReservation Accept after direct await"
+    },
+    {
+      "source": "S3EventsServer.cs",
+      "site": "RecoverS3EventReservations startup offline no session publication"
+    }
+  ],
+  "additional_limitations": [
+    "Fixed-frame fence NOT a general arbitrary-await publication barrier; current8calls audited; extra bridge demonstrated unsafe",
+    "Production bridge complete member verbatim; surrounding domain/IO explicit test stubs; not actual transaction/domain/runtime proof",
+    "Event runtime fence needs actual event+concurrent view; full50 with EventsHold0 does not prove event path",
+    "Full49 raw N>F>=0 demonstrates at least one same-frame Unity handoff; no new synthetic probe gate"
+  ],
+  "events_source_before_sha256": "bbdaf58bf30cf2f7336c2630e65f1c4b38a810bd0d08301055c677a51237b7bd",
+  "events_source_proposed_sha256": "9a7a34f1e74cd566927683c9906a9824f7674a7a6f6d688f0f6cde28ce860d56"
+}

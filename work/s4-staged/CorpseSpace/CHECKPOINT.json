@@ -1,0 +1,14 @@
+{
+  "packet": "S4_CORPSE_SPACE_1",
+  "date": "2026-11-07",
+  "status": "written-source-only-not-integrated-not-compiled-not-tested-not-game",
+  "write_scope": "work/s4-staged/CorpseSpace/",
+  "active_writes": false,
+  "services_tests_compilers_ui": false,
+  "central_helper": "S2CorpseSpaceServer.PrepareCorpseScopes(raw,beforeStorage,poststates)",
+  "seams": ["DurableWorldFrames.PrepareS3EventCommit final request before seal", "WorldLifecycle.CommitS3Work final request", "S2 RegisterDeath startup durable storage snapshot", "PopulationHost existing CommitS3Events raw corpse; no PopulationHost changes"],
+  "format": "S2Corpse4; legacy1..3 Unknown; explicit world+surface/room",
+  "legacy_resolution": "actual S3Hud World admin form; private32/32 pages; version/revision/reason; same transaction receipt+audit",
+  "next": "Main merges packet as a unit against final T3 freeze, preserves timing43/queue and PopulationHost; coherent T4 compile/review/game/fault/audit gates only",
+  "not_checked": ["compilation", "independent review", "tests", "Unity import", "native runtime", "gameplay", "capacity"]
+}

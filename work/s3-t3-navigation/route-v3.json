@@ -1,0 +1,556 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s3-navigation-bounds-v3",
+  "steps": [
+    {
+      "id": "continue-existing-body",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "recover-to-known-front",
+      "kind": "move",
+      "x": 8.5,
+      "z": 2.4,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-00",
+      "kind": "move",
+      "x": 8.5,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-01",
+      "kind": "move",
+      "x": 7.75,
+      "z": 4.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-02",
+      "kind": "move",
+      "x": 7.75,
+      "z": 5.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-03",
+      "kind": "move",
+      "x": 7.25,
+      "z": 6.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-04",
+      "kind": "move",
+      "x": 6.5,
+      "z": 6.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-05",
+      "kind": "move",
+      "x": 6.5,
+      "z": 7.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-06",
+      "kind": "move",
+      "x": 7.25,
+      "z": 8.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-07",
+      "kind": "move",
+      "x": 7.25,
+      "z": 8.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-08",
+      "kind": "move",
+      "x": 7.5,
+      "z": 9.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "east-registrar-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "registrar-storage-v2-00",
+      "kind": "move",
+      "x": 7.25,
+      "z": 8.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-storage-v2-01",
+      "kind": "move",
+      "x": 7.25,
+      "z": 8.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-storage-v2-02",
+      "kind": "move",
+      "x": 6.5,
+      "z": 7.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-storage-v2-03",
+      "kind": "move",
+      "x": 6.5,
+      "z": 7.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-storage-v2-04",
+      "kind": "move",
+      "x": 6.25,
+      "z": 6.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-storage-v2-05",
+      "kind": "move",
+      "x": 6.25,
+      "z": 6.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-storage-v2-06",
+      "kind": "move",
+      "x": 6.0,
+      "z": 6.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-storage-v2-07",
+      "kind": "move",
+      "x": 6.0,
+      "z": 6.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "registrar-storage-v2-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-00",
+      "kind": "move",
+      "x": 7.25,
+      "z": 6.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-01",
+      "kind": "move",
+      "x": 7.75,
+      "z": 5.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-02",
+      "kind": "move",
+      "x": 7.75,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-03",
+      "kind": "move",
+      "x": 0.5,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-04",
+      "kind": "move",
+      "x": 0.5,
+      "z": 11.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-05",
+      "kind": "move",
+      "x": -5.25,
+      "z": 11.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-06",
+      "kind": "move",
+      "x": -5.25,
+      "z": 9.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-07",
+      "kind": "move",
+      "x": -5.5,
+      "z": 9.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-08",
+      "kind": "move",
+      "x": -5.5,
+      "z": 8.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-09",
+      "kind": "move",
+      "x": -5.75,
+      "z": 8.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-10",
+      "kind": "move",
+      "x": -5.75,
+      "z": 6.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-11",
+      "kind": "move",
+      "x": -6.0,
+      "z": 6.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-12",
+      "kind": "move",
+      "x": -6.0,
+      "z": 6.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "storage-shared-v2-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-00",
+      "kind": "move",
+      "x": -5.75,
+      "z": 6.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-01",
+      "kind": "move",
+      "x": -5.75,
+      "z": 8.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-02",
+      "kind": "move",
+      "x": -5.5,
+      "z": 8.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-03",
+      "kind": "move",
+      "x": -5.5,
+      "z": 9.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-04",
+      "kind": "move",
+      "x": -5.25,
+      "z": 9.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-05",
+      "kind": "move",
+      "x": -5.25,
+      "z": 11.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-06",
+      "kind": "move",
+      "x": 0.5,
+      "z": 11.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-07",
+      "kind": "move",
+      "x": 0.5,
+      "z": 8.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-08",
+      "kind": "move",
+      "x": -1.25,
+      "z": 7.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-09",
+      "kind": "move",
+      "x": -1.5,
+      "z": 7.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-10",
+      "kind": "move",
+      "x": -1.75,
+      "z": 6.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-11",
+      "kind": "move",
+      "x": -2.0,
+      "z": 6.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-12",
+      "kind": "move",
+      "x": -2.25,
+      "z": 6.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-13",
+      "kind": "move",
+      "x": -2.5,
+      "z": 6.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "shared-workbench-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-00",
+      "kind": "move",
+      "x": -1.25,
+      "z": 5.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-01",
+      "kind": "move",
+      "x": -1.25,
+      "z": 5.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-02",
+      "kind": "move",
+      "x": -1.0,
+      "z": 4.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-03",
+      "kind": "move",
+      "x": -1.0,
+      "z": 4.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-04",
+      "kind": "move",
+      "x": -0.75,
+      "z": 4.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-05",
+      "kind": "move",
+      "x": -0.75,
+      "z": 4.0,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-06",
+      "kind": "move",
+      "x": -0.5,
+      "z": 3.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-07",
+      "kind": "move",
+      "x": -0.5,
+      "z": 3.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-08",
+      "kind": "move",
+      "x": -0.25,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-09",
+      "kind": "move",
+      "x": -0.25,
+      "z": 2.75,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-10",
+      "kind": "move",
+      "x": 0.0,
+      "z": 2.5,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "workbench-garage-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25
+    }
+  ]
+}

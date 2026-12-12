@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "roads_rejected_inputs": [
+    "truncated",
+    "wrong_type",
+    "index_mismatch"
+  ],
+  "entity_height_samples": 122840,
+  "orientation_comparison": {
+    "native": {
+      "median_absolute_error_m": 1.0356031954288483,
+      "correlation": 0.8001702893002324
+    },
+    "flip_z": {
+      "median_absolute_error_m": 8.51935625076294,
+      "correlation": -0.07899461890007539
+    },
+    "flip_x": {
+      "median_absolute_error_m": 9.221742630004883,
+      "correlation": 0.01668265413229407
+    },
+    "transpose": {
+      "median_absolute_error_m": 8.773918390274048,
+      "correlation": 0.021290401559542354
+    }
+  },
+  "limitations": [
+    "Не проверены игровые меши, коллизии и запуск DayZ/Unity.",
+    "Оси сверены по данным, а не по измерению в запущенной игре."
+  ]
+}

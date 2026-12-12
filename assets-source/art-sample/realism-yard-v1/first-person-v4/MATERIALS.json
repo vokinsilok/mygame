@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "pathBase": "repo-root",
+  "materials": [
+    {
+      "materialName": "MI_tor_ban_01_a_01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.84,
+      "metallic": 0,
+      "normalStrength": 0.55,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_tor_ban_01_a_D.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_tor_ban_01_a_N.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/first-person-v4/textures/FPv4_Fabric_MetallicSmoothness.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/first-person-v2/textures/FPv2_NeutralAO.png"
+      }
+    },
+    {
+      "materialName": "MI_thr_01_a",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.84,
+      "metallic": 0,
+      "normalStrength": 0.55,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_thr_01_D.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_tor_ban_01_a_N.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/first-person-v4/textures/FPv4_Fabric_MetallicSmoothness.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/first-person-v2/textures/FPv2_NeutralAO.png"
+      }
+    },
+    {
+      "materialName": "MI_han_01_a_01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.5449999999999999,
+      "metallic": 0,
+      "normalStrength": 0.75,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_han_01_a_01_D.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_han_01_a_01_N.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/first-person-v4/textures/FPv4_Skin_MetallicSmoothness.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/first-person-v2/textures/FPv2_NeutralAO.png"
+      }
+    },
+    {
+      "materialName": "MI_glo_gen_01_a_01",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.73,
+      "metallic": 0,
+      "normalStrength": 0.75,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_glo_gen_01_a_01_D.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_glo_gen_01_a_01_N.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/first-person-v4/textures/FPv4_Gloves_MetallicSmoothness.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/first-person-v2/textures/FPv2_NeutralAO.png"
+      }
+    },
+    {
+      "materialName": "FP_M700",
+      "baseColor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "roughness": 0.5,
+      "metallic": 1,
+      "normalStrength": 1,
+      "alphaMode": "Opaque",
+      "maps": {
+        "BaseColor": "assets-source/art-sample/realism-yard-v1/vendor/stein-m700/extracted/Assets/T_SniperR700_C.png",
+        "Normal": "assets-source/art-sample/realism-yard-v1/vendor/stein-m700/extracted/Assets/T_SniperR700_N.png",
+        "MetallicSmoothness": "assets-source/art-sample/realism-yard-v1/first-person-v3/textures/T_M700_MetallicSmoothness.png",
+        "AO": "assets-source/art-sample/realism-yard-v1/first-person-v3/textures/T_M700_AO.png"
+      }
+    }
+  ],
+  "normalConvention": "Original RGB; OpenGL-style +Y tangent-space interpretation in Blender NormalMap, no green flip; direct v3 comparison retained. Unity tangent/native verification pending.",
+  "notes": [
+    "Оружие M700, его shader/maps и каналы из frozen v3 сохранены.",
+    "Arm roughness remap отделяет матовую ткань, потёртую кожу перчаток и кожу пальцев; source UV/color/normal разрешение не менялись.",
+    "Normal/MS/AO linear, BaseColor sRGB; Standard MS.R=metal,MS.A=1-roughness."
+  ],
+  "sourceContract": "HANDOFF.md",
+  "textureConventions": {
+    "BaseColor": "sRGB",
+    "Normal": "Linear RGB tangent OpenGL +Y, importer flipGreenChannel=false",
+    "MetallicSmoothness": "Linear RGBA, R=metallic, A=smoothness=1-roughness, no second inversion",
+    "AO": "Linear grayscale RGB"
+  },
+  "channelValidation": "source/material-verification.json"
+}

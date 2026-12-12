@@ -1,0 +1,80 @@
+{
+  "status": "RELEASED_SOURCE_ONLY_NOT_APPLIED_NOT_COMPILED_NOT_TESTED",
+  "base_source75_sha256": "19975401533b16512151bc7ddef201c1e73a80ce9f53a0c031bc0dd1a6d49954",
+  "base_build_manifest75_sha256": "0f292ea876fd10278297037dc0d28811a759d19beed84918735f87efd63db154",
+  "base_builds": {
+    "Mac": 75,
+    "Windows": 51,
+    "LinuxARM64": 58
+  },
+  "base_qa": 19,
+  "writer": "RELEASED",
+  "read_dependencies_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldLifecycleServer.cs": "cccffdef59bb028bb19cc95195cb0dbde123431b41cc2dd12a94571ac6344d33",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldLifecycleServer.cs.meta": "9ed24a857a0ccc06da253f389a0d88ca3ac3dec38d570f1b951d471c66c49886",
+    "CURRENT.md": "c669bb73553b994b8ff1a178e037a1256f750b400426f07484772f8e9d6c19b7",
+    "agents/game/AGENTS.md": "94ab49cc6db39b05c392503bdfec30af90842a32e37799b398f14f099bc177e4",
+    "docs/tasks/S4.md": "8d2f9e5cb63ae952fa64b83ab386cf2c8aac518234ce577e8462a5e543cfd997",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "5493d6c7c5f04d5d20da4e560a02982862ec680f242ab347b5f4e5d156374aa7",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "967fb23cc946236f564f9cbad2bb1a0e3a7c41aee31b436fbe4741bfef06e3fb",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ServiceOffersServer.cs": "655dae9bb508465b3fc3639737c8b0be4a1adb8d7ccd7cdbc66d8b15790bb7b4",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs": "2424f4e9f04c6ddfa895c048d3d458737d128e8709d9ea95b085efdfd7f50a7f",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+    "work/s3-t3-stand/stands/t4-world-migration-r1/private/native-9b12e36d430d4521bbdfab48dd58f840/summary.json": "d1bb771e2e196fabee8d31a73d5aba713338d19d732f0ad59db524e1889cace2",
+    "work/s3-t3-stand/stands/t4-world-migration-r1/private/native-9b12e36d430d4521bbdfab48dd58f840/step-0005.json": "a9bac23d0cd57bc3d4529569d0f2df29d086b3ddff86699721a5de7da5c40443",
+    "work/s3-t3-stand/stands/t4-world-migration-r1/private/native-9b12e36d430d4521bbdfab48dd58f840/step-0007.json": "a04d03844c430af71c98682544304976f2606735f0c29d24cea3ddffc7d24512",
+    "work/s3-t3-stand/stands/t4-world-migration-r1/private/native-9b12e36d430d4521bbdfab48dd58f840/step-0008.json": "36ebc16f5e01835c9e27911e01bf94ecb016f6b0f641bf2dc43e3a59f65dae76",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ServiceOffersServer.cs.meta": "3d8a133b6ab20d794943f73644b5671e44dc39f2bb26f340c2527ccafc1498ca"
+  },
+  "observed_baseline75": {
+    "cold_step": 5,
+    "cold_status": "response_error",
+    "cold_error": "Нет свободной безопасной точки назначения",
+    "cold_response_seconds": 0.207,
+    "warm_step": 7,
+    "warm_status": "response_received",
+    "warm_response_seconds": 0.414,
+    "wait_seconds": 2.264,
+    "quote_response_path": "response.detail.service",
+    "Token_present": true,
+    "Total": 200,
+    "Personal": 200,
+    "Treasury": 0,
+    "UsesTreasury": false,
+    "money_before_after": 99993,
+    "native_exit_code": 0,
+    "lease_cleanup_confirmed": true,
+    "proposal_executed": false
+  },
+  "targets": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldLifecycleServer.cs",
+      "preimage_sha256": "cccffdef59bb028bb19cc95195cb0dbde123431b41cc2dd12a94571ac6344d33",
+      "proposed_sha256": "9823c9fb9af124558e6e77f65d30b29fe37619cf3cabecc9a24806453a1df7ac",
+      "unchanged_meta_sha256": "9ed24a857a0ccc06da253f389a0d88ca3ac3dec38d570f1b951d471c66c49886",
+      "patch_hunks": 1,
+      "patch": "patches/S4WorldLifecycleServer.patch",
+      "patch_sha256": "db34e7dfc64e99348cbd7fec6fc3b2739a2a943eda77d52cea8bcfefaca3b59b"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ServiceOffersServer.cs",
+      "preimage_sha256": "655dae9bb508465b3fc3639737c8b0be4a1adb8d7ccd7cdbc66d8b15790bb7b4",
+      "proposed_sha256": "fd9caab1ec6dd19bd9af7c0ac41ae1fc20b7b467ef837198d1c5646d543c6f49",
+      "unchanged_meta_sha256": "3d8a133b6ab20d794943f73644b5671e44dc39f2bb26f340c2527ccafc1498ca",
+      "patch_hunks": 1,
+      "patch": "patches/S3ServiceOffersServer.patch",
+      "patch_sha256": "3d959dc996f562b7a26643b13ffc923da1ec2b38767534ab65595b357b63abdc"
+    }
+  ],
+  "combined_patch_hunks": 2,
+  "combined_patch_sha256": "f0d1630d335c706dea394916c497398d8d8ca30d62ae62334006f63d79e165f9",
+  "ownership_proof": {
+    "draft_list_previously_distinct": "S3WorldServer.cs S3Work.S4CollisionPins initializes new List<Guid>; S3ServiceOffers draft initializer omitted it",
+    "pending_pin_infinity": "RequireS4Destination adds to draft.S4CollisionPins then sets pin.Expires=PositiveInfinity",
+    "normal_cleanup_owner": "RunS3Request finally -> UnlockS3Work(original work) -> ReleaseS4WorkPins(original work)",
+    "proposed_owner": "draft.S4CollisionPins and original work.S4CollisionPins reference exactly the same existing list; original work remains lifecycle owner",
+    "request_pins": "s4RequestPins(operation) remains separate and unchanged",
+    "quarantine": "existing normal ACK/UNKNOWN retention and recovery guards are unchanged"
+  },
+  "handoff_sha256": "11c7f2c7f8da0cdbf450a767a6782b1bf154dd1fd7584c645a4b48ee840de582"
+}

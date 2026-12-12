@@ -1,0 +1,274 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v101_p9_aim_reload_r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "timeout": 25,
+      "choice": 0
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "money": 10736,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    },
+    {
+      "id": "atTrader",
+      "kind": "capture",
+      "timeout": 25
+    },
+    {
+      "id": "quoteRound",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-quote",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "Ammo9x19",
+        "quantity": 1
+      },
+      "retry_busy": true
+    },
+    {
+      "id": "buyRound",
+      "kind": "request",
+      "timeout": 25,
+      "action": "shop-buy",
+      "args": {
+        "trader": "5f9635cf-f6c0-2fae-8f1a-0d9d22336238",
+        "catalog": "Ammo9x19",
+        "quantity": 1,
+        "token": {
+          "$ref": "quoteRound.response.detail.trade.Token"
+        }
+      },
+      "operation": "c5a698d6-7035-51fc-a0c5-0f42edc0ebe1",
+      "retry_busy": true
+    },
+    {
+      "id": "toRange0",
+      "kind": "move",
+      "timeout": 25,
+      "x": 9,
+      "z": -8,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange1",
+      "kind": "move",
+      "timeout": 25,
+      "x": 9,
+      "z": -16,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange2",
+      "kind": "move",
+      "timeout": 25,
+      "x": 35,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange3",
+      "kind": "move",
+      "timeout": 25,
+      "x": 60,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange4",
+      "kind": "move",
+      "timeout": 25,
+      "x": 85,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "toRange5",
+      "kind": "move",
+      "timeout": 25,
+      "x": 100,
+      "z": -25,
+      "tolerance": 0.3
+    },
+    {
+      "id": "inventoryP9",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "inventory"
+    },
+    {
+      "id": "selectP9",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "item:3c19f67b-06d7-0fd1-acef-e2711641f026",
+      "label": "Пистолет P9",
+      "expect_ack": false
+    },
+    {
+      "id": "takeP9",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "action:TakeInHands",
+      "label": "Взять в руки",
+      "expect_ack": true
+    },
+    {
+      "id": "closeP9Inventory",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "p9Ready",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "shots": 0,
+        "weapon_template": 33,
+        "weapon_bolt": 2,
+        "weapon_chamber": 1,
+        "p9_projection.owner_ready": true
+      }
+    },
+    {
+      "id": "carry101",
+      "kind": "capture",
+      "timeout": 25
+    },
+    {
+      "id": "keyboardReadyGate",
+      "kind": "snapshot",
+      "timeout": 25,
+      "wait_signal": {
+        "name": "keyboard-ready",
+        "seconds": 150
+      }
+    },
+    {
+      "id": "keyboardAim",
+      "kind": "manual",
+      "timeout": 30,
+      "seconds": 25
+    },
+    {
+      "id": "ownerP9Ads101",
+      "kind": "capture",
+      "timeout": 25,
+      "expect": {
+        "p9_projection.aiming": true,
+        "owner_aim_projection.camera_forward.y": {
+          "$gte": 0.4
+        }
+      }
+    },
+    {
+      "id": "keyboardLower",
+      "kind": "manual",
+      "timeout": 15,
+      "seconds": 6
+    },
+    {
+      "id": "lowered101",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "p9_projection.aiming": false
+      }
+    },
+    {
+      "id": "reloadReadyGate",
+      "kind": "snapshot",
+      "timeout": 25,
+      "wait_signal": {
+        "name": "reload-ready",
+        "seconds": 150
+      }
+    },
+    {
+      "id": "keyboardLoadAndReload",
+      "kind": "manual",
+      "timeout": 30,
+      "seconds": 29
+    },
+    {
+      "id": "reloaded101",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "last_weapon_result": 1,
+        "weapon_template": 33,
+        "weapon_bolt": 2,
+        "weapon_chamber": 1,
+        "shots": 0
+      }
+    },
+    {
+      "id": "reloadedView101",
+      "kind": "capture",
+      "timeout": 25
+    },
+    {
+      "id": "inventoryK1",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "inventory"
+    },
+    {
+      "id": "selectK1",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "item:704b0216-04c5-40f0-8445-3297c5cd75a8",
+      "label": "Карабин К-1",
+      "expect_ack": false
+    },
+    {
+      "id": "restoreK1",
+      "kind": "ui-button",
+      "timeout": 25,
+      "button_name": "action:TakeInHands",
+      "label": "Взять в руки",
+      "expect_ack": true
+    },
+    {
+      "id": "closeFinalInventory",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "shots": 0,
+        "weapon_template": 1,
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "p9_projection.owner_ready": false
+      }
+    },
+    {
+      "id": "finalView101",
+      "kind": "capture",
+      "timeout": 25
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-01",
+  "assetId": "crate",
+  "version": "v1",
+  "status": "staged-not-unity-verified",
+  "stageInvocations": 1,
+  "request": "tools/art-sample/meshy-import/requests/crate-v1.json",
+  "staging": "work/meshy-import/staged/crate/v1",
+  "report": "work/meshy-import/staged/crate/v1/STAGING.json",
+  "materials": "work/meshy-import/staged/crate/v1/MATERIALS.json",
+  "files": "work/meshy-import/staged/crate/v1/FILES.json",
+  "sourceRefsAtStart": {
+    "source": {
+      "path": "assets-source/meshy/crate/v1/raw/crate-original.glb",
+      "sha256": "d92abcf94da95dced82434dca767d31beb58e8fce5e31e00235390d150f4c0f5"
+    },
+    "ready": {
+      "path": "assets-source/meshy/crate/v1/READY.json",
+      "sha256": "424128cad8adac1074144be8546bce841869412b79fc20e48eaf68802915ac0c"
+    },
+    "passport": {
+      "path": "assets-source/meshy/crate/v1/PASSPORT.json",
+      "sha256": "eff7b2d9611f6dd19f66f471ba44c3b40aae3f0e0cb8b458bcfc98b5365a6733"
+    },
+    "delivery": {
+      "path": "assets-source/meshy/crate/v1/DELIVERY.json",
+      "sha256": "2295e5d517e628367911229c56bc80db91fc93e306651604abab57db4b420ec6"
+    }
+  },
+  "sourceHashesUnchangedAfter": true,
+  "stagedOriginalMatchesSource": true,
+  "hashedOutputFiles": 14,
+  "totalFilesIncludingFilesManifest": 15,
+  "totalStagedBytes": 93967060,
+  "textures": {
+    "BaseColor": {
+      "size": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA"
+    },
+    "Normal": {
+      "size": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA"
+    },
+    "MetallicSmoothness": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA"
+    },
+    "AO": {
+      "size": [
+        1,
+        1
+      ],
+      "mode": "RGBA"
+    }
+  },
+  "pbrReadback": {
+    "metallicRMatchesSourceB": true,
+    "smoothnessAMatchesOneMinusSourceG": true,
+    "smoothnessAlphaRange": [
+      73,
+      168
+    ],
+    "baseColorSrgbOnly": true,
+    "normalAndMasksAreData": true,
+    "maskAlphaTransparency": false,
+    "AO": "Нейтральная белая: исходный glTF occlusion slot отсутствует"
+  },
+  "visualUse": {
+    "kind": "existing-world-stash-visual",
+    "itemTemplateRequired": false,
+    "note": "Мировой ящик; ItemTemplate/templateId не назначается."
+  },
+  "itemTemplateAssigned": false,
+  "transform": {
+    "sourceLongest": 1.9024420380592346,
+    "metersPerSourceUnit": 1,
+    "targetLongestMeters": 0.6,
+    "uniformScaleToReference": 0.3153841157820958,
+    "scaledSourceXYZIfApplied": [
+      0.6,
+      0.31632741739601944,
+      0.3915452880176351
+    ],
+    "referenceDimensionsMeters": {
+      "length": 0.6,
+      "width": 0.36,
+      "height": 0.32
+    },
+    "geometryUnchanged": true,
+    "physicalDimensionsVerified": false,
+    "note": "Целевой longest 0.6 м принят по референсу; коэффициент сохранён, геометрия не масштабирована. Пропорции raw не растягивались до точных трёх размеров. Оси/pivot требуют отдельного verified export."
+  },
+  "blockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "licenseSelectionObserved": "Private",
+    "accountTierObserved": "Premium",
+    "taskId": "01a19713-5afc-71f0-9265-85609bb9d243",
+    "taskIdConfirmed": true
+  },
+  "taskIdConfirmationScope": "ID совпадает в локальных READY/DELIVERY; API не запрашивался",
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "limitations": [
+    "S3ApprovedItemImporter frozen ItemsV2 не читает этот staging напрямую",
+    "DELIVERY.json привязан SHA в REQUEST/HANDOFF; его исходный файл не изменён",
+    "Unity/Blender/сервисы/main scripts не запускались и не изменялись"
+  ],
+  "next": "Root готовит отдельный экспорт/предпросмотр в согласованное окно; проверяет масштаб/pivot/оси/LOD/коллизии и shader doubleSided перед заменой мирового stash visual."
+}

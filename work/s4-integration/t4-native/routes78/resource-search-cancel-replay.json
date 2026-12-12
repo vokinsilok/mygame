@@ -1,0 +1,224 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s4_v78_resource_search_cancel_replay_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "settleEntry",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 3.6
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "viewSettled",
+      "kind": "wait",
+      "seconds": 0.4,
+      "timeout": 3.4
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "southOfHouse",
+      "kind": "move",
+      "x": 12,
+      "z": -27,
+      "tolerance": 1.0,
+      "timeout": 30
+    },
+    {
+      "id": "searchApproach",
+      "kind": "move",
+      "x": -8.7,
+      "z": -29.0,
+      "tolerance": 0.4,
+      "timeout": 30
+    },
+    {
+      "id": "stopMoving",
+      "kind": "wait",
+      "seconds": 0.5,
+      "timeout": 3.5
+    },
+    {
+      "id": "nearby",
+      "kind": "request",
+      "action": "resource-nearby",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.resources.kind": "nearby",
+        "response.detail.resources.sources.0.near": true,
+        "response.detail.resources.sources.0.water": false
+      }
+    },
+    {
+      "id": "openCancelled",
+      "kind": "request",
+      "action": "resource-open",
+      "args": {
+        "source": {
+          "$ref": "nearby.response.detail.resources.sources.0.id"
+        }
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.resources.kind": "holding"
+      }
+    },
+    {
+      "id": "partialSearch",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 4
+    },
+    {
+      "id": "cancel",
+      "kind": "request",
+      "action": "resource-cancel",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.resources.kind": "nearby"
+      }
+    },
+    {
+      "id": "cancelledWindow",
+      "kind": "request",
+      "action": "resource-window",
+      "args": {
+        "source": {
+          "$ref": "nearby.response.detail.resources.sources.0.id"
+        }
+      },
+      "timeout": 30,
+      "expect": {
+        "response.error": "Сначала завершите обыск источника"
+      },
+      "allow_error": true
+    },
+    {
+      "id": "openFresh",
+      "kind": "request",
+      "action": "resource-open",
+      "args": {
+        "source": {
+          "$ref": "nearby.response.detail.resources.sources.0.id"
+        }
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.resources.kind": "holding"
+      }
+    },
+    {
+      "id": "searchDelay",
+      "kind": "wait",
+      "seconds": 10,
+      "timeout": 13
+    },
+    {
+      "id": "stock",
+      "kind": "request",
+      "action": "resource-window",
+      "args": {
+        "source": {
+          "$ref": "nearby.response.detail.resources.sources.0.id"
+        }
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.resources.kind": "stock",
+        "response.detail.resources.items.0.id": {
+          "$exists": true
+        }
+      }
+    },
+    {
+      "id": "take",
+      "kind": "request",
+      "action": "resource-take",
+      "args": {
+        "source": {
+          "$ref": "nearby.response.detail.resources.sources.0.id"
+        },
+        "revision": {
+          "$ref": "stock.response.detail.resources.revision"
+        },
+        "item": {
+          "$ref": "stock.response.detail.resources.items.0.id"
+        }
+      },
+      "timeout": 30
+    },
+    {
+      "id": "takeReplay",
+      "kind": "request",
+      "action": "resource-take",
+      "args": {
+        "source": {
+          "$ref": "nearby.response.detail.resources.sources.0.id"
+        },
+        "revision": {
+          "$ref": "stock.response.detail.resources.revision"
+        },
+        "item": {
+          "$ref": "stock.response.detail.resources.items.0.id"
+        }
+      },
+      "timeout": 30,
+      "expect": {
+        "response.replayed": true
+      },
+      "operation": {
+        "$ref": "take.response.operation"
+      }
+    },
+    {
+      "id": "afterStock",
+      "kind": "request",
+      "action": "resource-window",
+      "args": {
+        "source": {
+          "$ref": "nearby.response.detail.resources.sources.0.id"
+        }
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.resources.kind": "stock"
+      }
+    },
+    {
+      "id": "ownerAfter",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "itemsAfter",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "sourceFrame",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

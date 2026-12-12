@@ -1,0 +1,114 @@
+{
+  "purpose": "devgame-s3-canonical38-preliminary-static-source-packet-v1",
+  "state": "FROZEN_SOURCE_PREPARED_NOT_EXECUTED",
+  "execution_ready": false,
+  "actual_execution": false,
+  "predecessor": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/canonical37-preliminary/guard-preliminary-v1.py",
+    "sha256": "804cc8d273d7dcee49b20298af8c8adfde28833c9fcd7c0549ff4d6abb216284"
+  },
+  "guard_sha256": "e6f6f736bef4d0eedc65bda818c1c35c0a219ead72381ac725ba5737f373158c",
+  "expected_refs": {
+    "source_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/source-pins.json",
+      "sha256": "f1ed11f7e58ef50227d9ba7a535d85994c27a0bf16637affe726781ceec07632"
+    },
+    "client_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/FROZEN_BUILD_HASHES.json",
+      "sha256": "950aa861133eea7f28d1400a099e624e11e3ba397e90a613d0401d0b671c859f"
+    },
+    "server_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/FROZEN_BUILD_HASHES.json",
+      "sha256": "950aa861133eea7f28d1400a099e624e11e3ba397e90a613d0401d0b671c859f"
+    },
+    "compile_witness": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/compile-witness.json",
+      "sha256": "d1f196acf8a2d0ad5510dc1784c634ba9a6eae744e4f3c13479ce01e95f079a6"
+    }
+  },
+  "expected_counts": {
+    "source_files": 587,
+    "client_full_bundle_files": 311,
+    "server_full_bundle_files": 956
+  },
+  "game_assembly_sha256": "316efb2f740d2e697de70c9a38d8ef38e9c0671fbdee230cd12c623045d97aa0",
+  "new_probe_SHA": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639",
+  "outer38_source_ref": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/material-final-load-staged/load-material-r4-v3-candidate38.py",
+    "sha256": "3428d01636e06a2403229996ebf037ed72019e177b5fa0101a40a26fbaba1d4e"
+  },
+  "outer38_source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/material-final-load-staged/manifest-candidate38.json",
+    "sha256": "f00d6b97d33946c725eb89ac02efd3a3aebe33e2b076f627b0447bfa51b5afbc"
+  },
+  "metadata_replacements": [
+    {
+      "before": "candidate-37-lower-neck-fit",
+      "after": "candidate-38-posture-qa",
+      "occurrences": 4
+    },
+    {
+      "before": "3b8c77618dc633c736d0e9b4336b8d999b6854e7fb4ba9f8d8b22a9477eda64b",
+      "after": "f1ed11f7e58ef50227d9ba7a535d85994c27a0bf16637affe726781ceec07632",
+      "occurrences": 1
+    },
+    {
+      "before": "c33dda2ab5de06632ec9e487787b1a37201e6367d28c66fd2399646be574ddf8",
+      "after": "950aa861133eea7f28d1400a099e624e11e3ba397e90a613d0401d0b671c859f",
+      "occurrences": 2
+    },
+    {
+      "before": "a5429e3ed683dce5d11823999707271d1d9ba0a8f73c4c79fa132fef5fb01376",
+      "after": "d1f196acf8a2d0ad5510dc1784c634ba9a6eae744e4f3c13479ce01e95f079a6",
+      "occurrences": 1
+    },
+    {
+      "before": "load-material-r4-v3-candidate37.py",
+      "after": "load-material-r4-v3-candidate38.py",
+      "occurrences": 1
+    },
+    {
+      "before": "caa522bb6068aa97bfc5b3d5ed400d3a4d992426872e9307c203e6142ad574a6",
+      "after": "3428d01636e06a2403229996ebf037ed72019e177b5fa0101a40a26fbaba1d4e",
+      "occurrences": 1
+    },
+    {
+      "before": "'Mac37'",
+      "after": "'Mac38'",
+      "occurrences": 2
+    },
+    {
+      "before": "'LinuxARM64r22'",
+      "after": "'LinuxARM64r23'",
+      "occurrences": 2
+    }
+  ],
+  "added_PIN": {
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639"
+  },
+  "inverse_proof": {
+    "exact_original_bytes_restored": true,
+    "original_sha256": "804cc8d273d7dcee49b20298af8c8adfde28833c9fcd7c0549ff4d6abb216284",
+    "restored_sha256": "804cc8d273d7dcee49b20298af8c8adfde28833c9fcd7c0549ff4d6abb216284"
+  },
+  "runtime_by_phase": {
+    "t3-load-meshy-smoke1": null,
+    "t3-load-meshy-r1": null,
+    "t3-soak-meshy-r1": null
+  },
+  "all_three_final_flags_false": true,
+  "scoped_art37_ordinaryGUI5c_installed37_only_not_new_GUI38": true,
+  "methods_checks_caps_unchanged": true,
+  "new_runtime_or_resource_samples_claimed": false,
+  "source_only_AST_and_metadata_sha": true,
+  "protected_scope_not_written": true,
+  "files_sha256": {
+    "bindings-preliminary.pending.json": "c076ca0182321fa1d9b5d87c0b014170e255229f955acc4a9031a9832742f13c",
+    "guard-preliminary-v1.py": "e6f6f736bef4d0eedc65bda818c1c35c0a219ead72381ac725ba5737f373158c",
+    "metadata-only.patch": "f453a8e700e7e6fb8f4285cdf0109231143c969f6105933f4e0d00bf77b0459c",
+    "README.md": "cc6c8e17f54b92a7688f6c84d0d1bbf091729a47fcf323bd233f0eb37479c0d3",
+    "source-checks.json": "ad6cbcd09f0257102458e8296b7c6a095d301fa6f15d6086265bb810f46f8c84"
+  },
+  "README_sha256": "cc6c8e17f54b92a7688f6c84d0d1bbf091729a47fcf323bd233f0eb37479c0d3",
+  "source_checks_sha256": "ad6cbcd09f0257102458e8296b7c6a095d301fa6f15d6086265bb810f46f8c84"
+}

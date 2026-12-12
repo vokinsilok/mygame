@@ -1,0 +1,53 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "restore-actor3-reconnect-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    },
+    {
+      "id": "east",
+      "kind": "move",
+      "x": 0.5,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "west",
+      "kind": "move",
+      "x": -1.5,
+      "z": 3.25,
+      "tolerance": 0.15,
+      "sprint": false,
+      "timeout": 25
+    },
+    {
+      "id": "after",
+      "kind": "snapshot",
+      "expect": {
+        "avatar_ready": true,
+        "life": 0,
+        "sleeping": false
+      }
+    }
+  ]
+}

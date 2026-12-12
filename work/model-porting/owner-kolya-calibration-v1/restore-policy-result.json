@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var i=(UnityEditor.ModelImporter)UnityEditor.AssetImporter.GetAtPath(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Model);var d=i.humanDescription;d.upperArmTwist=.5f;d.lowerArmTwist=.5f;d.upperLegTwist=.5f;d.lowerLegTwist=.5f;i.humanDescription=d;i.SaveAndReimport();System.IO.File.WriteAllText(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Root+\"/ReferencePose.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{editor=UnityEngine.Application.unityVersion,status=\"partial-not-retarget-ready\",d.upperArmTwist,d.lowerArmTwist,d.upperLegTwist,d.lowerLegTwist,mapping=d.human.Select(h=>new{h.humanName,h.boneName,h.limit.useDefaultValues}),skeleton=d.skeleton.Select(b=>new{b.name,position=new[]{b.position.x,b.position.y,b.position.z},rotation=new[]{b.rotation.x,b.rotation.y,b.rotation.z,b.rotation.w},scale=new[]{b.scale.x,b.scale.y,b.scale.z}})},Newtonsoft.Json.Formatting.Indented));return true;\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": true
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

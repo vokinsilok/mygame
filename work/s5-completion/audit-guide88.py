@@ -1,0 +1,11 @@
+from pathlib import Path
+import hashlib,importlib.util,json,time,uuid
+R=Path('/Users/vokinsilok/DevGame');spec=importlib.util.spec_from_file_location('r',R/'tools/s3/backup-restore.py');rec=importlib.util.module_from_spec(spec);spec.loader.exec_module(rec);v,_=rec.load_recovery('t4-world-migration-r1');N=rec.iso.run_path(v['run'])/'private/native-82a1df97838b4ee582d10ffa08134576';D=R/'work/s5-completion/native88-guide-r2';H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+s=json.loads((N/'summary.json').read_text());assert s['route_complete'] and s['client']['lease_cleanup_confirmed'] and s['client']['native_exit_code']==0
+read=lambda n:json.loads((N/f'observed-{n:04}.json').read_text());a,q,c,b=map(read,[3,5,6,8]);fee=q['response']['detail']['service'];assert fee['UsesTreasury'] is False and fee['Treasury']==0 and fee['Personal']==fee['Total']==200
+assert a['money']==95000 and b['money']==94800 and a['money']-b['money']==fee['Total'];assert a['inventory']==b['inventory'] and a['life']==b['life']==0
+op=c['response']['operation'];assert str(uuid.UUID(op))==op and not c['response']['error'] and c['response']['replayed'] is False
+count=int(rec.pg(v,'world',"SELECT count(*) FROM devgame_world.operations WHERE server_id='"+v['server']+"' AND operation_id='"+op+"' AND world_receipt IS NOT NULL"));assert count==1
+assert abs(b['current_position']['x']-2)<1 and abs(b['current_position']['z']+25)<1 and b['s4_content']['collision_ready_at_owner'] is True
+cap=read(9)['capture'];assert cap['actual_screen_readback'] is True and H(N/cap['file'])==cap['sha256']
+proof={'status':'BOUNDED_NATIVE88_PAID_GUIDE_DEPOT_ZASTAVA_CONFIRMED','nativeDirectory':str(N),'nativeSummarySha256':H(N/'summary.json'),'beforeSha256':H(N/'observed-0003.json'),'quoteSha256':H(N/'observed-0005.json'),'commitSha256':H(N/'observed-0006.json'),'afterSha256':H(N/'observed-0008.json'),'operation':op,'oneDurableWorldReceipt':count,'fee':200,'moneyBefore':95000,'moneyAfter':94800,'inventoryExact':True,'arrival':b['current_position'],'actualPng':cap,'imageVisuallyReviewed':True,'resetReseedRefund':False,'fullS5OrT5Pass':False};rec.write(D/'RESULT.json',proof);print(json.dumps({k:proof[k] for k in ['status','oneDurableWorldReceipt','fee','moneyAfter','inventoryExact']},ensure_ascii=False))

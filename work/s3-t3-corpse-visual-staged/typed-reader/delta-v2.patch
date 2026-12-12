@@ -1,0 +1,123 @@
+--- Program.cs
++++ Program-v2.cs
+@@ -1,3 +1,4 @@
++#if DEVGAME_S3_CORPSE_TYPED_V2
+ using System.Data;
+ using System.Globalization;
+ using System.Security.Cryptography;
+@@ -9,7 +10,7 @@
+ using Newtonsoft.Json.Linq;
+ using Npgsql;
+ 
+-static class Reader
++static class ReaderV2
+ {
+     static int checks;
+     static void Need(bool ok,string code){if(!ok)throw new InvalidOperationException(code);checks++;}
+@@ -46,7 +47,7 @@
+         string raw=Console.In.ReadToEnd();
+         Need(Encoding.UTF8.GetByteCount(raw)<=262144,"INPUT256K");
+         var b=JObject.Parse(raw);
+-        foreach(var assembly in new[]{typeof(Reader).Assembly,typeof(ExpeditionState).Assembly,typeof(NpgsqlConnection).Assembly,typeof(JsonConvert).Assembly})Need(Hash(File.ReadAllBytes(assembly.Location))==(string?)b["binary_sha256"]![Path.GetFileName(assembly.Location)],"ACTUAL_LOADED_PRODUCTION_BINARY_SHA");
++        foreach(var assembly in new[]{typeof(ReaderV2).Assembly,typeof(ExpeditionState).Assembly,typeof(NpgsqlConnection).Assembly,typeof(JsonConvert).Assembly})Need(Hash(File.ReadAllBytes(assembly.Location))==(string?)b["binary_sha256"]![Path.GetFileName(assembly.Location)],"ACTUAL_LOADED_PRODUCTION_BINARY_SHA");
+         string mode=(string)b["mode"]!,run=(string)b["run_id"]!;
+         Guid world=Id(b["server_id"]),foreign=Id(b["foreign_server_id"]);
+         Need((string?)b["run"]=="t3-visual-corpse-s3b-r1"&&(string?)b["profile"]=="s3.0.0-dev"&&(int?)b["protocol"]==204&&(mode is "before" or "after")&&Regex.IsMatch(run,"\\A[0-9a-f]{32}\\z")&&Guid.ParseExact(run,"N")!=Guid.Empty&&foreign!=world&&world.ToString("D")!="75e6925e-44e7-4786-9a25-6cb21ff6f904"&&foreign.ToString("D")!="75e6925e-44e7-4786-9a25-6cb21ff6f904","FIXED_FRESH_NAMESPACE");
+@@ -98,14 +99,17 @@
+         var capture=new JObject{["characters"]=chars,["corpses"]=corpses,["progress"]=p,["receipts"]=receipts,["events"]=eventRows};
+         if(mode=="before"){
+             Need(corpses.Count==0&&receipts.Count==0,"BEFORE_CORPSES_ZERO");
+-            foreach(var s in states){Need(s.Death==null&&s.Money==10000&&s.Ammunition==60&&s.Health==100&&s.Vitals.Life==S2LifeState.Conscious&&s.Vitals.BloodMl==5000&&s.Vitals.Shock==0&&s.Vitals.Pain==0&&!s.Vitals.Sleeping&&s.Vitals.Fractures==0&&s.Vitals.Bleeding.All(x=>x==0)&&Enum.GetValues<S2BodyPart>().All(x=>s.Vitals.Parts[(int)x]==S2Vitals.Maximum(x)),"BEFORE_DEFAULT_HEALTHY");
+-        Need(s.Items.Count==18&&s.Skills.GeneralXp==0&&Enum.GetValues<S3Skill>().Where(x=>x!=S3Skill.None).All(x=>s.GetSkillXp(x)==0)&&s.Items.All(i=>i.Template is not S1ItemTemplate.ArmorVest and not S1ItemTemplate.Helmet)&&s.HeldFirearm?.Template==S1ItemTemplate.Rifle,"BEFORE_DEFAULT18_XP0_RIFLE_HANDS_NO_ARMOR");}
++            foreach(var s in states){Need(s.Death==null&&s.Money==100000&&s.Ammunition==60&&s.Health==100&&s.Vitals.Life==S2LifeState.Conscious&&s.Vitals.BloodMl==5000&&s.Vitals.Shock==0&&s.Vitals.Pain==0&&!s.Vitals.Sleeping&&s.Vitals.Fractures==0&&s.Vitals.Bleeding.All(x=>x==0)&&Enum.GetValues<S2BodyPart>().All(x=>s.Vitals.Parts[(int)x]==S2Vitals.Maximum(x)),"BEFORE_SOCIETY_READY_HEALTHY");
++        Need(s.Items.Count==18&&s.Skills.GeneralXp==100000&&Enum.GetValues<S3Skill>().Where(x=>x!=S3Skill.None).All(x=>s.GetSkillXp(x)==80000)&&s.Items.All(i=>i.Template is not S1ItemTemplate.ArmorVest and not S1ItemTemplate.Helmet)&&s.HeldFirearm?.Template==S1ItemTemplate.Rifle,"BEFORE_SOCIETY_READY18_OPENING_XP_RIFLE_HANDS_NO_ARMOR");
++                Need(pg.Characters.TryGetValue(s.CharacterId,out var opening)&&opening.CharacterId==s.CharacterId&&opening.PlayedSeconds==86400&&opening.CompletedQuestIds.SequenceEqual(new[]{"zastava-supply","zastava-workshop"})&&opening.Access.Count==0&&opening.Reputation.Count==2
++                     &&opening.Reputation.All(x=>x.GroupId==Guid.Empty&&x.TradeRemainder==0&&x.DamageMilliHpRemainder==0)&&opening.Reputation.Count(x=>x.NpcId==S3ProgressRules.RegistrarNpcId&&x.Value==200)==1&&opening.Reputation.Count(x=>x.NpcId==S3ProgressRules.TraderNpcId&&x.Value==100)==1,"EXACT_SOCIETY_READY_PROGRESS_OPENING_PREHISTORY");}
+             Need(states.SelectMany(s=>s.Items).Select(i=>i.Id).Distinct().Count()==36,"BEFORE_GLOBAL36_UIDS_UNIQUE");
+         }else{
+             var before=(JObject)b["before"]!;
+-        Need((string?)before["run_id"]==run&&Id(before["server_id"])==world&&(string?)before["status"]=="SCOPED_CORPSE_BEFORE_TYPED_PASS"&&(int)before["corpse_entities_count"]! ==0,"AUTHENTIC_SAME_NAMESPACE_BEFORE");
++        Need((string?)before["run_id"]==run&&Id(before["server_id"])==world&&(string?)before["status"]=="SCOPED_CORPSE_BEFORE_TYPED_PASS"&&(string?)before["baseline_kind"]=="society-ready"&&(bool?)before["opening_profile_verified"]==true&&(int)before["corpse_entities_count"]! ==0,"AUTHENTIC_SAME_NAMESPACE_BEFORE");
+             var old=((JArray)before["capture"]!["characters"]!).ToArray();
+         var a=actors.Select(id=>Decode(old.Single(r=>Id(r["id"])==id),id)).ToArray();
++        Need(a.All(s=>s.Money==100000&&s.Skills.GeneralXp==100000&&s.Ammunition==60&&s.Items.Count==18&&Enum.GetValues<S3Skill>().Where(x=>x!=S3Skill.None).All(x=>s.GetSkillXp(x)==80000)),"ACTUAL_CAPTURED_BEFORE_SOCIETY_READY_OPENING_VALUES");
+             Need(states.Select(s=>s.BodyId).SequenceEqual(a.Select(s=>s.BodyId))&&states.Select(s=>s.BodyId).SequenceEqual(((JArray)b["bodies"]!).Select(Id)),"SAME_PERSISTENT_BODIES");
+             for(int i=0;i<2;i++)Need(states[i].PublicCharacterId==a[i].PublicCharacterId&&JToken.DeepEquals(Json(a[i].Identity),Json(states[i].Identity)),"EXACT_PUBLIC_ID_FULL_IDENTITY");
+             Need(corpses.Count==1&&eventRows.Count==2&&receipts.Count==3&&ops.All(id=>receipts.Count(r=>Id(r["operation"])==id)==1),"UNIQUE_ONE_CORPSE_THREE_ACTUAL_OPERATIONS");
+@@ -117,13 +121,13 @@
+         var death=victim.Death;
+             Need(body.Id==corpse&&Id(cr["id"])==corpse&&body.OwnerCharacterId==actors[1]&&body.BodyId==a[1].BodyId&&body.DeathOperationId==damage&&death!=null&&death.CorpseId==corpse&&death.OperationId==damage&&death.BodyId==body.BodyId&&death.DeathUnixSeconds==body.DeathUnixSeconds&&death.RespawnAvailableUnixSeconds==body.DeathUnixSeconds+180,"PRODUCTION_DAMAGE_CORPSE_DEATH_LINK");
+             Need((long)cr["expiry"]! ==body.ExpiresUnixSeconds&&body.ExpiresUnixSeconds==body.DeathUnixSeconds+3600&&body.X==death!.X&&body.Y==death.Y&&body.Z==death.Z&&body.Appearance==a[1].Identity.Appearance&&body.SkinTone==a[1].Identity.SkinTone&&body.Hair==a[1].Identity.Hair,"CORPSE_EXPIRY_POSITION_APPEARANCE");
+-            Need(victim.Vitals.Life==S2LifeState.Dead&&victim.Vitals.Parts[(int)S2BodyPart.Head]==0&&victim.Items.Count==0&&victim.Money==a[1].Money-a[1].Money/20&&victim.Money==9500,"DEAD_HEAD0_EMPTY_CHARACTER_FIVE_PERCENT_FEE");
++            Need(victim.Vitals.Life==S2LifeState.Dead&&victim.Vitals.Parts[(int)S2BodyPart.Head]==0&&victim.Items.Count==0&&victim.Money==a[1].Money-a[1].Money/20,"DEAD_HEAD0_EMPTY_CHARACTER_FIVE_PERCENT_FEE");
+         EqualItems(a[1].Items,body.Items,"ALL18_VICTIM_UID_TREE_FIELDS_ORIGIN_EXACT_ON_CORPSE");Need(victim.Vitals.Parts.Skip(1).SequenceEqual(a[1].Vitals.Parts.Skip(1)),"ONLY_ACTUAL_HEAD_HEALTH_LOST");
+             var rifle=a[0].HeldFirearm!;
+         var fired=ExpeditionRules.Propose(a[0],ExpeditionAction.Fire,out _);fired=S2Rules.ProposeWeaponWear(fired,rifle.Id);
+         var expected=S2Rules.ProposeHands(fired,Guid.Empty);
+             EqualItems(expected.Items,states[0].Items,"PRODUCTION_ONE_AMMO_SINGLE_BITS_WEAR_AND_STOW_EXACT");
+-        Need(states[0].Items.Single(i=>i.Id==rifle.Id).Slot==S1ItemSlot.Weapon&&states[0].HandsId==Guid.Empty&&states[0].Ammunition==59&&states[0].Money==a[0].Money&&states[0].Vitals.Life==S2LifeState.Conscious&&states[0].Health==100&&states[0].Vitals.BloodMl==5000&&states[0].Vitals.Shock==0&&states[0].Vitals.Pain==0&&states[0].Vitals.Fractures==0&&states[0].Vitals.Bleeding.All(x=>x==0)&&Enum.GetValues<S2BodyPart>().All(x=>states[0].Vitals.Parts[(int)x]==S2Vitals.Maximum(x)),"SHOOTER_UNHARMED_MONEY10000_AMMO59_STOW_WEAPON1");
++        Need(states[0].Items.Single(i=>i.Id==rifle.Id).Slot==S1ItemSlot.Weapon&&states[0].HandsId==Guid.Empty&&states[0].Ammunition==59&&states[0].Money==a[0].Money&&states[0].Vitals.Life==S2LifeState.Conscious&&states[0].Health==100&&states[0].Vitals.BloodMl==5000&&states[0].Vitals.Shock==0&&states[0].Vitals.Pain==0&&states[0].Vitals.Fractures==0&&states[0].Vitals.Bleeding.All(x=>x==0)&&Enum.GetValues<S2BodyPart>().All(x=>states[0].Vitals.Parts[(int)x]==S2Vitals.Maximum(x)),"SHOOTER_UNHARMED_SAME_WALLET_AMMO59_STOW_WEAPON1");
+             Need(body.Items.Concat(states.SelectMany(s=>s.Items)).Select(i=>i.Id).Distinct().Count()==36&&states.Sum(s=>s.Items.Count)+body.Items.Count==36,"SCOPED36_UID_CUSTODY_EXACTLY_ONCE");
+             for(int i=0;i<2;i++){Need(states[i].Skills.GeneralXp==a[i].Skills.GeneralXp+(i==0?5:0),"SOURCE_COMBAT_GENERAL_XP_ONLY5");
+         foreach(var skill in Enum.GetValues<S3Skill>().Where(x=>x!=S3Skill.None))Need(states[i].GetSkillXp(skill)==a[i].GetSkillXp(skill)+(i==0&&skill==S3Skill.Weapons?5:0),"SOURCE_WEAPONS5_ALL_OTHER_SKILLS_EXACT");}
+@@ -164,8 +168,9 @@
+             capture["verified_receipts"]=verified;capture["corpse_typed"]=Json(body);capture["all18_corpse_item_fields"]=Items(body.Items);
+         }
+         await tx.RollbackAsync(token);
+-        var output=new JObject{["purpose"]="devgame-s3-corpse-readonly-v1",["status"]=mode=="before"?"SCOPED_CORPSE_BEFORE_TYPED_PASS":"SCOPED_CORPSE_AFTER_TYPED_PASS_ART_REVIEW_PENDING",["run_id"]=run,["server_id"]=world.ToString("D"),["mode"]=mode,["readonly_startup"]=true,["default_transaction_read_only"]="on",["transaction_read_only"]="on",["corpse_entities_count"]=corpses.Count,["checks"]=checks,["capture"]=capture,["owners"]=new JArray(states.Select((s,i)=>new JObject{["ordinal"]=i+2,["account"]=s.CharacterId.ToString("D"),["body"]=s.BodyId.ToString("D"),["public_id"]=s.PublicCharacterId,["money"]=s.Money,["ammo"]=s.Ammunition,["items"]=Items(s.Items)})),["feed_DTO_observed"]=false,["full_world_transaction_history_rehash_proved"]=false,["full_progress_history_exact_proved"]=false,["human_three_frame_review_pending"]=true};
++        var output=new JObject{["purpose"]="devgame-s3-corpse-readonly-v1",["status"]=mode=="before"?"SCOPED_CORPSE_BEFORE_TYPED_PASS":"SCOPED_CORPSE_AFTER_TYPED_PASS_ART_REVIEW_PENDING",["run_id"]=run,["server_id"]=world.ToString("D"),["mode"]=mode,["baseline_kind"]="society-ready",["opening_profile_verified"]=true,["readonly_startup"]=true,["default_transaction_read_only"]="on",["transaction_read_only"]="on",["corpse_entities_count"]=corpses.Count,["checks"]=checks,["capture"]=capture,["owners"]=new JArray(states.Select((s,i)=>new JObject{["ordinal"]=i+2,["account"]=s.CharacterId.ToString("D"),["body"]=s.BodyId.ToString("D"),["public_id"]=s.PublicCharacterId,["money"]=s.Money,["ammo"]=s.Ammunition,["items"]=Items(s.Items)})),["feed_DTO_observed"]=false,["full_world_transaction_history_rehash_proved"]=false,["full_progress_history_exact_proved"]=false,["human_three_frame_review_pending"]=true};
+         string json=output.ToString(Formatting.None);
+         Need(Encoding.UTF8.GetByteCount(json)<=262144,"PRIVATE_OUTPUT256K");Console.WriteLine(json);
+     }
+ }
++#endif
+
+--- read-corpse.py
++++ read-corpse-v2.py
+@@ -39,19 +39,19 @@
+     need(all(digest(ROOT/n)==h for n,h in m['source_sha256'].items()),'READER_AND_PRODUCTION_SOURCE_PINS')
+     source=read(b['source_manifest']);build=read(b['build_manifest']);witness=read(b['compile_witness'])
+     need(len(source)==459 and all(digest(ROOT/n)==h for n,h in source.items()) and build['source_flat_pins_sha256']==b['source_manifest']['sha256']==witness['source_flat_pins_sha256'] and witness['build_exit_code']==0 and witness['sources_unchanged'] is True and build['profile']=='s3.0.0-dev' and build['ngo']==204,'EXPLICIT_CANONICAL459_COHERENT')
+-    bins=b['binary_files'];need(type(bins) is dict and {'TypedCorpse.dll','TypedCorpse.deps.json','TypedCorpse.runtimeconfig.json','ScenarioFixture.dll','Npgsql.dll','Newtonsoft.Json.dll'}<=set(bins) and 6<=len(bins)<=32 and all(Path(n).name==n for n in bins) and all(re.fullmatch('[0-9a-f]{64}',h) and digest(HERE/'bin/Release/net10.0'/n)==h for n,h in bins.items()),'ROOT_COMPILED_HELPER_ALL_COPIED_DEPENDENCY_SHA')
+-    need(b['production_fixture_sha256']==bins['ScenarioFixture.dll'] and b['helper_source_sha256']==m['source_sha256'][str((HERE/'Program.cs').relative_to(ROOT))],'COMPILED_PRODUCTION_DECODER_AND_HELPER_SOURCE')
++    bins=b['binary_files'];need(type(bins) is dict and {'TypedCorpseV2.dll','TypedCorpseV2.deps.json','TypedCorpseV2.runtimeconfig.json','ScenarioFixture.dll','Npgsql.dll','Newtonsoft.Json.dll'}<=set(bins) and 6<=len(bins)<=32 and all(Path(n).name==n for n in bins) and all(re.fullmatch('[0-9a-f]{64}',h) and digest(HERE/'bin-v2/Release/net10.0'/n)==h for n,h in bins.items()),'ROOT_COMPILED_HELPER_ALL_COPIED_DEPENDENCY_SHA')
++    need(b['production_fixture_sha256']==bins['ScenarioFixture.dll'] and b['helper_source_sha256']==m['source_sha256'][str((HERE/'Program-v2.cs').relative_to(ROOT))],'COMPILED_PRODUCTION_DECODER_AND_HELPER_SOURCE')
+     spec=importlib.util.spec_from_file_location('corpse_readonly_isolation',ROOT/'tools/s3/isolated-world.py');iso=importlib.util.module_from_spec(spec);spec.loader.exec_module(iso)
+     v=iso.load(RUN);need(v['run_id']==b['run_id'] and v['server']==b['server_id'] and v.get('initial_profile','baseline')=='baseline' and not v.get('sustain_supplies'),'FRESH_BASELINE_NAMESPACE')
+     population_path=iso.run_path(RUN)/'private/population.json';need(str(population_path)==b['population']['path'],'CANONICAL_POPULATION_PATH');population=read(b['population'])
+     need(population['run_id']==v['run_id'] and population['server_id']==v['server'] and population['seeded'] is True and len(population['accounts'])==50 and population.get('initial_profile','baseline')=='baseline' and not population.get('sustain_supplies'),'BASELINE50_NO_CALENDAR_OR_SUPPLIES')
+     rows=[next(r for r in population['accounts'] if r['ordinal']==i) for i in (2,3)];accounts=[r['account_id'] for r in rows]
+-    need(all(r['world_owner'] is False and r['account_id']!=v['owner_account'] and str(uuid.UUID(r['account_id']))==r['account_id'] for r in rows) and len(set(accounts))==2 and accounts==b['accounts'],'FIXED_TWO_ORDINARY_OWNED_ACCOUNTS')
++    need(all(r['world_owner'] is False and r.get('kind')=='society-ready' and r['account_id']!=v['owner_account'] and str(uuid.UUID(r['account_id']))==r['account_id'] for r in rows) and len(set(accounts))==2 and accounts==b['accounts'],'FIXED_TWO_ORDINARY_OWNED_ACCOUNTS')
+     runtime=read(b['runtime']);need(runtime['run']==RUN and runtime['run_id']==v['run_id'] and runtime['server_id']==v['server'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(k.startswith('qa_') and x for k,x in runtime.items()),'OWN_DEFAULT_RUNTIME_IDENTITY')
+     payload={'run':RUN,'profile':'s3.0.0-dev','protocol':204,'mode':a.mode,'run_id':v['run_id'],'server_id':v['server'],'foreign_server_id':v['foreign_server'],'accounts':accounts,'binary_sha256':bins}
+     refs={};frames=[]
+     if a.mode=='after':
+-        before=read(b['before']);need(before['status']=='SCOPED_CORPSE_BEFORE_TYPED_PASS' and before['run_id']==v['run_id'] and before['server_id']==v['server'],'PINNED_PRODUCTION_BEFORE')
++        before=read(b['before']);need(before['status']=='SCOPED_CORPSE_BEFORE_TYPED_PASS' and before.get('baseline_kind')=='society-ready' and before.get('opening_profile_verified') is True and before['run_id']==v['run_id'] and before['server_id']==v['server'],'PINNED_PRODUCTION_BEFORE')
+         summary=read(b['native_summary']);native=read(b['native_progress']);index=read(b['native_index']);bound=read(b['native_binding'])
+         case=Path(b['native_summary']['path']).parent;need(case.parent==ROOT/'work/s3-t3-corpse-visual-staged/runner/runs' and re.fullmatch('corpse-two-[0-9a-f]{32}',case.name) and all(Path(b[k]['path']).parent==case for k in ('native_progress','native_index','native_binding')),'ACTUAL_SINGLE_CASE_PATHS')
+         need(bound['runtime_sha256']==b['runtime']['sha256'] and bound['source_manifest_sha256']==b['source_manifest']['sha256'] and bound['driver_sha256']==m['runner_sha256'] and bound['full_source_count']==459 and bound['full_app_count']==311,'ACTUAL_NATIVE_CANONICAL_RUNTIME_LINK')
+@@ -63,7 +63,7 @@
+             matches=[r for r in index if r['label']==label];need(len(matches)==1 and matches[0]['evidence']==ref['path'],'FRESH_NATIVE_INDEX_EVIDENCE_LINK');refs[label]=read(ref)
+         shot=refs['ONE-real-ordinary-fire'];stow=refs['normal-stow-for-corpse-view-ordinary-UI'];dead=refs['final-target-dead'];op=native['fire_operation']
+         need(shot['complete'] is True and shot['status']=='fire_commit_observed' and shot['owner_public_id']==before['owners'][0]['public_id'] and shot['last_weapon_operation']==op and shot['last_weapon_result']==1 and shot['shots']==1 and shot['response']['operation']==op and shot['response']['owner_NV_observed'] is True and shot['response']['ack_observed'] is False,'REAL_OWNER_NV_COMMIT_NOT_WIRE_ACK')
+-        need(stow['status']=='ui_action_confirmed' and stow['last_action_result']==1 and stow['response']['owner_action_ack'] is True and stow['response']['operation']==stow['last_action_operation'] and dead['owner_public_id']==before['owners'][1]['public_id'] and dead['life']==2 and dead['inventory']==[] and dead['money']==9500,'REAL_STOW_ACK_AND_TARGET_DEAD_READBACK')
++        need(stow['status']=='ui_action_confirmed' and stow['last_action_result']==1 and stow['response']['owner_action_ack'] is True and stow['response']['operation']==stow['last_action_operation'] and dead['owner_public_id']==before['owners'][1]['public_id'] and dead['life']==2 and dead['inventory']==[] and dead['money']==before['owners'][1]['money']-before['owners'][1]['money']//20,'REAL_STOW_ACK_AND_TARGET_DEAD_READBACK')
+         proof=[r for r in native['proof'] if r.get('UI_action')=='StowHands'];need(len(proof)==len(native['proof'])==1 and proof[0]['actual_owner_ACK_operation']==stow['last_action_operation'],'NO_EXTRA_ITEM_UI_OPERATIONS')
+         for f in native['frames']:
+             path=Path(f['file']);meta=f['capture'];need(meta.get('actual_screen_readback') is True and meta.get('graphics_device')=='Metal' and meta.get('focused_at_capture') is True and meta.get('owner_ready_at_capture') is True and meta.get('avatar_camera_present') is True and path.parent.parent==iso.run_path(RUN)/'private' and re.fullmatch('native-[0-9a-f]{32}',path.parent.name) and f['camera_ground_target_dot']>=.85 and f['view'] in ('front','side','back') and path.is_file() and path.stat().st_size<=33554432 and digest(path)==meta['sha256'],'ACTUAL_THREE_PNG_SHA');frames.append({'path':str(path),'sha256':meta['sha256']})
+@@ -74,11 +74,11 @@
+     need(not any(q.is_symlink() for q in (output.parent,*output.parents)),'NO_SYMLINK_OUTPUT');output.mkdir(mode=0o700,parents=True,exist_ok=False);os.chmod(output.parent,0o700)
+     save(output/'binding.json',{'binding':{'path':a.binding,'sha256':a.binding_sha256},'manifest':{'path':a.manifest,'sha256':a.manifest_sha256},'input_refs':b,'frames':frames})
+     env={k:os.environ[k] for k in ('PATH','HOME','DOTNET_ROOT','TMPDIR','LANG') if k in os.environ};env.update(CORPSE_READ_ONLY='1',CORPSE_WORLD_DATABASE=iso.connection(v,'world'),CORPSE_COMMON_DATABASE=iso.connection(v,'common'))
+-    raw=json.dumps(payload,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=262144,'PRIVATE_HELPER_INPUT256K');result=subprocess.run(['dotnet',str(HERE/'bin/Release/net10.0/TypedCorpse.dll')],input=raw,text=True,capture_output=True,timeout=15,env=env)
++    raw=json.dumps(payload,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=262144,'PRIVATE_HELPER_INPUT256K');result=subprocess.run(['dotnet',str(HERE/'bin-v2/Release/net10.0/TypedCorpseV2.dll')],input=raw,text=True,capture_output=True,timeout=15,env=env)
+     need(len(result.stdout.encode())<=262144 and len(result.stderr.encode())<=16384,'HELPER_OUTPUT_BOUNDS');decoded=json.loads(result.stdout);save(output/'helper-output.json',decoded)
+     if result.stderr:save(output/'stderr-metadata.json',{'byte_count':len(result.stderr.encode()),'sha256':hashlib.sha256(result.stderr.encode()).hexdigest()})
+     need(result.returncode==0 and decoded['status']==('SCOPED_CORPSE_BEFORE_TYPED_PASS' if a.mode=='before' else 'SCOPED_CORPSE_AFTER_TYPED_PASS_ART_REVIEW_PENDING'),'PRODUCTION_READONLY_HELPER_REJECTED')
+-    need(all(digest(ROOT/n)==h for n,h in m['source_sha256'].items()) and all(digest(HERE/'bin/Release/net10.0'/n)==h for n,h in bins.items()) and digest(Path(a.binding))==a.binding_sha256,'SOURCE_BINARY_BINDING_UNCHANGED_AFTER_READ')
++    need(all(digest(ROOT/n)==h for n,h in m['source_sha256'].items()) and all(digest(HERE/'bin-v2/Release/net10.0'/n)==h for n,h in bins.items()) and digest(Path(a.binding))==a.binding_sha256,'SOURCE_BINARY_BINDING_UNCHANGED_AFTER_READ')
+     save(output/'summary.json',{'status':decoded['status'],'checks':decoded['checks'],'corpse_entities_count':decoded['corpse_entities_count'],'capture_sha256':digest(output/'helper-output.json'),'feed_DTO_observed':False,'human_frame_review_pending':True,'whole_T3_pass':False})
+     print(json.dumps({'status':decoded['status'],'checks':decoded['checks'],'corpses':decoded['corpse_entities_count'],'output':str(output),'summary_sha256':digest(output/'summary.json')}))
+ 

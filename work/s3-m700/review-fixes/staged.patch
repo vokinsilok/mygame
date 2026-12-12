@@ -1,0 +1,263 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -372,68 +372,108 @@
+         }
+         public void Intent(S1Player player, string operation, int action, Vector3 aim)
+         {
+-            if (!sessions.TryGetValue(player.OwnerClientId, out Session s) || s.Busy || HasQueuedCombat(s) || s.Closing ||
+-                s.Authority == null || !s.Authority.IsActive(Time.realtimeSinceStartupAsDouble) || !Guid.TryParse(operation, out Guid id) ||
+-                !Enum.IsDefined(typeof(ExpeditionAction), action)) return;
+-            if(s.State.Vitals.Life!=S2LifeState.Conscious||s.State.Vitals.Sleeping||player.ArrivalSelectionAllowed.Value||player.S3ControlBlocked.Value){AckWeapon(s,id,true);return;}
+-            var kind = (ExpeditionAction)action;
+-            if(s.State.HeldFirearm?.Template==S1ItemTemplate.M700&&(kind==ExpeditionAction.ReloadMagazine||kind==ExpeditionAction.LoadSpareRound)){Say(s,"M700 снаряжается по одному патрону при открытом затворе");AckWeapon(s,id,true);return;}
+-            if(kind==ExpeditionAction.AimWeapon||kind==ExpeditionAction.LowerWeapon){player.WeaponAiming.Value=kind==ExpeditionAction.AimWeapon&&s.State.HeldFirearm?.Template==S1ItemTemplate.M700&&s.State.HeldFirearm.H>0&&s.Pending==null;return;}
+-            if (kind == ExpeditionAction.ToggleDetector) {
+-                if (s.Pending != null) CancelExpeditionPending(s,"Действие прервано");
+-                SurvivalIntent(player,operation,(int)S2Action.Hands,(s.Detector?s.State.RifleId:s.State.DetectorId).ToString("D"),0,0); return;
+-            }
+-            if(s.SurvivalJob!=null){var cancelled=s.SurvivalJob;s.SurvivalJob=null;_ = CancelSurvivalJob(s,cancelled);return;}
+-            if (kind == ExpeditionAction.Fire && (s.State.HeldFirearmId == Guid.Empty)) { player.Message.Value = new FixedString512Bytes("Возьмите огнестрельное оружие в руки");AckWeapon(s,id,true); return; }
+-            if (kind == ExpeditionAction.Fire && s.Detector) { player.Message.Value = new FixedString512Bytes("Уберите детектор: оружие требует обе руки");AckWeapon(s,id,true); return; }
+-            if (kind == ExpeditionAction.RecoverArtifact && !s.Detector) { player.Message.Value = new FixedString512Bytes("Возьмите работающий детектор в руки"); return; }
+-            if (s.Pending != null) {
+-                if(s.Pending.Operation==id&&s.Pending.Action==kind&&s.Pending.Aim==aim)return;
+-                if (kind == ExpeditionAction.Fire) CancelExpeditionPending(s,"Действие прервано выстрелом");
+-                else return;
+-            }
+-            Vector3 target;
+-            switch (kind) {
+-                case ExpeditionAction.TakeQuest: case ExpeditionAction.CompleteQuest: target = S2WorldLayout.Nearest(player.transform.position,S2WorldLayout.Traders); break;
+-                case ExpeditionAction.SearchStash: target = game.stash.position; break;
+-                case ExpeditionAction.RecoverArtifact: target = game.artifact.position; break;
+-                default: target = player.transform.position; break;
+-            }
+-            if (Vector3.Distance(player.transform.position, target) > 3 ||
+-                float.IsNaN(aim.sqrMagnitude) || float.IsInfinity(aim.sqrMagnitude)){AckWeapon(s,id,true);return;}
+-            if (kind == ExpeditionAction.Fire) {
+-                if (rounds.Count >= 64 || Time.realtimeSinceStartupAsDouble < s.NextFire || aim.sqrMagnitude < .9f || aim.sqrMagnitude > 1.1f ||
+-                    Vector3.Dot(Quaternion.Euler(0, player.Avatar.Yaw.Value, 0) * Vector3.forward, new Vector3(aim.x, 0, aim.z).normalized) < .5f){AckWeapon(s,id,true);return;}
+-                Vector3 shoulder = player.Avatar.ServerEyePosition - Vector3.up * .205f;
+-                if (Physics.Linecast(shoulder, Muzzle(player, aim), Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) {
+-                    player.Message.Value = new FixedString512Bytes("Опустите ствол: перед оружием препятствие");AckWeapon(s,id,true); return;
+-                }
+-                s.NextFire = Time.realtimeSinceStartupAsDouble + .22 * Math.Min(2,s.State.Vitals.ArmStabilityMultiplier());
+-            }
+-            double duration = S3WeaponRules.IsM700Action(kind)?(kind==ExpeditionAction.LoadFixedRound?S3WeaponCatalog.LoadRoundSeconds:S3WeaponCatalog.BoltSeconds):kind == ExpeditionAction.SearchStash ? 5 : kind == ExpeditionAction.ReloadMagazine ? 3 : kind == ExpeditionAction.LoadSpareRound ? .8 : 0;
+-            if (duration > 0) {
+-                if (s.Detector) { player.Message.Value = new FixedString512Bytes("Сначала уберите детектор");AckWeapon(s,id,true); return; }
+-                if(S3WeaponRules.IsM700Action(kind)&&(s.State.HeldFirearm?.Template!=S1ItemTemplate.M700||s.State.HeldFirearm.H<=0)){AckWeapon(s,id,true);Say(s,"Возьмите исправную M700 в руки");return;}
+-                player.WeaponAiming.Value=false;
+-                s.Pending = new PendingAction { Operation = id, Action = kind, Position = player.transform.position, ExternalDamageRevision = s.ExternalDamageRevision,
+-                    Aim = aim, Due = Time.realtimeSinceStartupAsDouble + duration,Weapon=S3WeaponRules.IsM700Action(kind)?s.State.HeldFirearmId:Guid.Empty,WeaponStamp=S3WeaponRules.IsM700Action(kind)?s.State.S3ExportTree(s.State.HeldFirearmId).Stamp():null };
+-                player.ActionDuration.Value=(float)duration;player.ActionEnds.Value=(float)(game.Network.ServerTime.Time+duration);player.WeaponAction.Value=S3WeaponRules.IsM700Action(kind)?(int)kind:-1;
+-                player.Message.Value = new FixedString512Bytes(S3WeaponRules.IsM700Action(kind)?(kind==ExpeditionAction.LoadFixedRound?"Снаряжение .308: 1,9 с…":"Затвор M700: 1,9 с…"):kind == ExpeditionAction.SearchStash ? "Обыск: 5 с…" : kind == ExpeditionAction.ReloadMagazine ? "Смена магазина: 3 с…" : "Снаряжение патрона: 0,8 с…");
+-                return;
+-            }
+-            _ = Execute(s, id, kind, aim);
+-        }
+-        async Task Execute(Session s, Guid operation, ExpeditionAction action, Vector3 aim,Guid expectedWeapon=default,string expectedStamp=null)
++            if (stopping || !sessions.TryGetValue(player.OwnerClientId,out Session s) || !ReferenceEquals(s.Player,player) ||
++                s.State==null || s.Busy || HasQueuedCombat(s) || s.Closing || s.Authority==null ||
++                !s.Authority.IsActive(Time.realtimeSinceStartupAsDouble) || !Guid.TryParse(operation,out Guid id) || id==Guid.Empty ||
++                !Enum.IsDefined(typeof(ExpeditionAction),action) || float.IsNaN(aim.sqrMagnitude) || float.IsInfinity(aim.sqrMagnitude))return;
++            var kind=(ExpeditionAction)action;
++            var pendingAtEntry=s.Pending;
++            // Retry активного pending не должен пересекать await: movement cancellation остаётся окончательной.
++            if(pendingAtEntry!=null&&pendingAtEntry.Operation==id){
++                if(!SamePendingIntent(pendingAtEntry,kind,aim)){Say(s,"S1_OPERATION_PAYLOAD_CHANGED");AckWeapon(s,id,true);}return;
++            }
++            // Поза и переключение S2 не являются этим durable Expedition intent.
++            if(kind==ExpeditionAction.AimWeapon||kind==ExpeditionAction.LowerWeapon||kind==ExpeditionAction.ToggleDetector){
++                if(s.State.Vitals.Life!=S2LifeState.Conscious||s.State.Vitals.Sleeping||player.ArrivalSelectionAllowed.Value||player.S3ControlBlocked.Value){AckWeapon(s,id,true);return;}
++                if(kind!=ExpeditionAction.ToggleDetector){player.WeaponAiming.Value=kind==ExpeditionAction.AimWeapon&&s.State.HeldFirearm?.Template==S1ItemTemplate.M700&&s.State.HeldFirearm.H>0&&s.Pending==null;return;}
++                if(s.Pending!=null)CancelExpeditionPending(s,"Действие прервано");
++                SurvivalIntent(player,operation,(int)S2Action.Hands,(s.Detector?s.State.RifleId:s.State.DetectorId).ToString("D"),0,0);return;
++            }
++            _ = ResolveExpeditionIntent(s,player,player.OwnerClientId,s.Authority,id,kind,aim,pendingAtEntry);
++        }
++        static bool SamePendingIntent(PendingAction pending,ExpeditionAction kind,Vector3 aim)
++        {return pending.Action==kind&&pending.Aim.x==aim.x&&pending.Aim.y==aim.y&&pending.Aim.z==aim.z;}
++        bool IntentSessionActive(Session s,S1Player player,ulong client,AuthorityWindow authority)
++        {
++            return !stopping && player!=null && !s.Closing && s.State!=null &&
++                sessions.TryGetValue(client,out var current) && ReferenceEquals(current,s) && ReferenceEquals(s.Player,player) &&
++                player.OwnerClientId==client && ReferenceEquals(s.Authority,authority) && authority!=null && authority.IsActive(Time.realtimeSinceStartupAsDouble);
++        }
++        async Task ResolveExpeditionIntent(Session s,S1Player player,ulong client,AuthorityWindow authority,Guid id,ExpeditionAction kind,Vector3 aim,PendingAction pendingAtEntry)
++        {
++            // До первого await захватываем Busy: lookup не открывает гонку с новой мутацией/сменой сессии.
++            s.Busy=true;bool busyTransferred=false;
++            try{
++                var old=await store.LoadOperationAsync(worldId,id,lifetime.Token);
++                if(!IntentSessionActive(s,player,client,authority))return;
++                if(old!=null){
++                    if(old.CharacterId!=s.Character)throw new InvalidOperationException("S1_OPERATION_OWNER");
++                    string prior=ReadReceipt(old.Result,kind,aim);
++                    player.Project(s.State,prior);AckWeapon(s,id,false);return;
++                }
++                if(s.State.Vitals.Life!=S2LifeState.Conscious||s.State.Vitals.Sleeping||player.ArrivalSelectionAllowed.Value||player.S3ControlBlocked.Value){AckWeapon(s,id,true);return;}
++                if(s.State.HeldFirearm?.Template==S1ItemTemplate.M700&&(kind==ExpeditionAction.ReloadMagazine||kind==ExpeditionAction.LoadSpareRound)){Say(s,"M700 снаряжается по одному патрону при открытом затворе");AckWeapon(s,id,true);return;}
++                if(s.SurvivalJob!=null){var cancelled=s.SurvivalJob;s.SurvivalJob=null;busyTransferred=true;_ = CancelSurvivalJob(s,cancelled);return;}
++                if (kind == ExpeditionAction.Fire && (s.State.HeldFirearmId == Guid.Empty)) { player.Message.Value = new FixedString512Bytes("Возьмите огнестрельное оружие в руки");AckWeapon(s,id,true); return; }
++                if (kind == ExpeditionAction.Fire && s.Detector) { player.Message.Value = new FixedString512Bytes("Уберите детектор: оружие требует обе руки");AckWeapon(s,id,true); return; }
++                if (kind == ExpeditionAction.RecoverArtifact && !s.Detector) { player.Message.Value = new FixedString512Bytes("Возьмите работающий детектор в руки"); return; }
++                if(pendingAtEntry!=null&&kind!=ExpeditionAction.Fire)return;
++                if (s.Pending != null) {
++                    if(s.Pending.Operation==id){if(!SamePendingIntent(s.Pending,kind,aim)){Say(s,"S1_OPERATION_PAYLOAD_CHANGED");AckWeapon(s,id,true);}return;}
++                    if (kind == ExpeditionAction.Fire) CancelExpeditionPending(s,"Действие прервано выстрелом");
++                    else return;
++                }
++                Vector3 target;
++                switch (kind) {
++                    case ExpeditionAction.TakeQuest: case ExpeditionAction.CompleteQuest: target = S2WorldLayout.Nearest(player.transform.position,S2WorldLayout.Traders); break;
++                    case ExpeditionAction.SearchStash: target = game.stash.position; break;
++                    case ExpeditionAction.RecoverArtifact: target = game.artifact.position; break;
++                    default: target = player.transform.position; break;
++                }
++                if (Vector3.Distance(player.transform.position, target) > 3 ||
++                    float.IsNaN(aim.sqrMagnitude) || float.IsInfinity(aim.sqrMagnitude)){AckWeapon(s,id,true);return;}
++                if (kind == ExpeditionAction.Fire) {
++                    if (rounds.Count >= 64 || Time.realtimeSinceStartupAsDouble < s.NextFire || aim.sqrMagnitude < .9f || aim.sqrMagnitude > 1.1f ||
++                        Vector3.Dot(Quaternion.Euler(0, player.Avatar.Yaw.Value, 0) * Vector3.forward, new Vector3(aim.x, 0, aim.z).normalized) < .5f){AckWeapon(s,id,true);return;}
++                    Vector3 shoulder = player.Avatar.ServerEyePosition - Vector3.up * .205f;
++                    if (Physics.Linecast(shoulder, Muzzle(player, aim), Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) {
++                        player.Message.Value = new FixedString512Bytes("Опустите ствол: перед оружием препятствие");AckWeapon(s,id,true); return;
++                    }
++                    s.NextFire = Time.realtimeSinceStartupAsDouble + .22 * Math.Min(2,s.State.Vitals.ArmStabilityMultiplier());
++                }
++                double duration = S3WeaponRules.IsM700Action(kind)?(kind==ExpeditionAction.LoadFixedRound?S3WeaponCatalog.LoadRoundSeconds:S3WeaponCatalog.BoltSeconds):kind == ExpeditionAction.SearchStash ? 5 : kind == ExpeditionAction.ReloadMagazine ? 3 : kind == ExpeditionAction.LoadSpareRound ? .8 : 0;
++                if (duration > 0) {
++                    if (s.Detector) { player.Message.Value = new FixedString512Bytes("Сначала уберите детектор");AckWeapon(s,id,true); return; }
++                    if(S3WeaponRules.IsM700Action(kind)&&(s.State.HeldFirearm?.Template!=S1ItemTemplate.M700||s.State.HeldFirearm.H<=0)){AckWeapon(s,id,true);Say(s,"Возьмите исправную M700 в руки");return;}
++                    player.WeaponAiming.Value=false;
++                    s.Pending = new PendingAction { Operation = id, Action = kind, Position = player.transform.position, ExternalDamageRevision = s.ExternalDamageRevision,
++                        Aim = aim, Due = Time.realtimeSinceStartupAsDouble + duration,Weapon=S3WeaponRules.IsM700Action(kind)?s.State.HeldFirearmId:Guid.Empty,WeaponStamp=S3WeaponRules.IsM700Action(kind)?s.State.S3ExportTree(s.State.HeldFirearmId).Stamp():null };
++                    player.ActionDuration.Value=(float)duration;player.ActionEnds.Value=(float)(game.Network.ServerTime.Time+duration);player.WeaponAction.Value=S3WeaponRules.IsM700Action(kind)?(int)kind:-1;
++                    player.Message.Value = new FixedString512Bytes(S3WeaponRules.IsM700Action(kind)?(kind==ExpeditionAction.LoadFixedRound?"Снаряжение .308: 1,9 с…":"Затвор M700: 1,9 с…"):kind == ExpeditionAction.SearchStash ? "Обыск: 5 с…" : kind == ExpeditionAction.ReloadMagazine ? "Смена магазина: 3 с…" : "Снаряжение патрона: 0,8 с…");
++                    return;
++                }
++                busyTransferred=true;_ = Execute(s,id,kind,aim,receiptChecked:true);
++            }
++            catch(InvalidOperationException exception){if(IntentSessionActive(s,player,client,authority)){Say(s,exception.Message);AckWeapon(s,id,true);}}
++            catch(Exception){Close(client,s);}
++            finally{if(!busyTransferred)s.Busy=false;}
++        }
++        async Task Execute(Session s, Guid operation, ExpeditionAction action, Vector3 aim,Guid expectedWeapon=default,string expectedStamp=null,bool receiptChecked=false)
+         {
+             s.Busy = true;
++            var requestPlayer=s.Player;var requestAuthority=s.Authority;
++            ulong requestClient=requestPlayer==null?ulong.MaxValue:requestPlayer.OwnerClientId;
+             try
+             {
+-                PersistedOperation old = await store.LoadOperationAsync(worldId, operation, lifetime.Token);
+-                if (old != null) {
+-                    if (old.CharacterId != s.Character) throw new InvalidOperationException("S1_OPERATION_OWNER");
+-                    string prior = ReadReceipt(old.Result, action, aim);
+-                    if (!s.Closing && s.Player != null) {s.Player.Project(s.State, prior);AckWeapon(s,operation,false);}
+-                    return;
++                if(!IntentSessionActive(s,requestPlayer,requestClient,requestAuthority))return;
++                if(!receiptChecked){
++                    PersistedOperation old=await store.LoadOperationAsync(worldId,operation,lifetime.Token);
++                    if(!IntentSessionActive(s,requestPlayer,requestClient,requestAuthority))return;
++                    if(old!=null){
++                        if(old.CharacterId!=s.Character)throw new InvalidOperationException("S1_OPERATION_OWNER");
++                        string prior=ReadReceipt(old.Result,action,aim);
++                        requestPlayer.Project(s.State,prior);AckWeapon(s,operation,false);return;
++                    }
+                 }
+                 ExpeditionState current = s.State.Copy(); Capture(s, current);
+                 WorldResourceMutation resourceChange = null;
+@@ -460,7 +500,14 @@
+                 else next=ExpeditionRules.Propose(current, action, out message, sourceItem);
+                 S3WeaponProfile shotProfile=action==ExpeditionAction.Fire?S3WeaponCatalog.Profile(current.HeldFirearm.Template):null;
+                 if (action == ExpeditionAction.Fire) { next = S2Rules.ProposeWeaponWear(next, next.HeldFirearmId); MarkS3Combat(next,DateTimeOffset.UtcNow.ToUnixTimeSeconds()); }
+-                Vector3 shotOrigin = action == ExpeditionAction.Fire ? Muzzle(s.Player, aim,shotProfile) : Vector3.zero;
++                Vector3 shotOrigin = action == ExpeditionAction.Fire ? Muzzle(requestPlayer,aim,shotProfile) : Vector3.zero;
++                Vector3 shotAim=aim;uint shotSequence=0;bool shotProtected=false;
++                if(action==ExpeditionAction.Fire){
++                    shotSequence=unchecked(requestPlayer.Shots.Value+1u);
++                    float instability=(.1f+Math.Max(0,current.Vitals.ArmStabilityMultiplier()-1))*current.WeaponInstabilityMultiplier;
++                    shotAim=Quaternion.AngleAxis(Mathf.Sin(shotSequence*2.399f)*.3f*instability,Vector3.up)*aim;
++                    shotProtected=S2WorldLayout.TraderDistance(requestPlayer.transform.position)<=12;
++                }
+                 if (action == ExpeditionAction.Fire && Physics.Linecast(s.Player.Avatar.ServerEyePosition - Vector3.up * .205f, shotOrigin, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                     throw new InvalidOperationException("Опустите ствол: перед оружием препятствие");
+                 var events=new List<S3AuthoritativeEvent>();
+@@ -469,23 +516,28 @@
+                     next.AwardGeneralXp(5);next.AddSkillXp(action==ExpeditionAction.RecoverArtifact?S3Skill.ArtifactSearch:S3Skill.Gathering,5);
+                     var evt=ResultEvent(operation,next,S3ProgressEventKind.Gather,action==ExpeditionAction.RecoverArtifact?S3Skill.ArtifactSearch:S3Skill.Gathering,item.Quantity,action==ExpeditionAction.RecoverArtifact?"artifact-recovered":"stash-recovered");evt.ItemId=item.Id;evt.ItemTemplate=item.Template;events.Add(evt);
+                 }else if(action==ExpeditionAction.Fire)events.Add(ResultEvent(operation,next,S3ProgressEventKind.WorldAction,S3Skill.None,1,"fire"));
+-                var result=await CommitS3EventsAsync(new WorldTransaction(worldId,s.Character,operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,next.Encode())},Array.Empty<EntityWrite>(),Receipt(action,aim,message),resourceChange),new Dictionary<Guid,ExpeditionState>{{s.Character,next}},events);
++                if(!IntentSessionActive(s,requestPlayer,requestClient,requestAuthority))return;
++                var result=await CommitS3EventsAsync(new WorldTransaction(worldId,s.Character,operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,next.Encode())},Array.Empty<EntityWrite>(),Receipt(action,aim,message),resourceChange),new Dictionary<Guid,ExpeditionState>{{s.Character,next}},events,preDispatchGuard:()=>IntentSessionActive(s,requestPlayer,requestClient,requestAuthority));
+                 next=result.Characters[s.Character];s.State = next; s.Version = result.Versions[s.Character]; s.NextSnapshot = 0; s.SimulationDirty = false;
+                 s.DetectorChargedAt = s.CapturedAt;
+                 if (next.DetectorChargeSeconds <= 0) s.Detector = false;
+-                if (s.Player != null) { s.Player.DetectorActive.Value = s.Detector; s.Player.Project(next, s.Player.Message.Value.ToString()); }
+-                if (resourceChange != null) { field = await store.LoadResourceAsync(worldId, FieldKey, lifetime.Token); BroadcastField(); }
+-                if (!s.Closing && s.Authority.IsActive(Time.realtimeSinceStartupAsDouble) && s.Player != null) {
+-                    s.Player.Project(next, message);AckWeapon(s,operation,false);
+-                    if (action == ExpeditionAction.Fire && !result.Replayed) { s.Player.Shots.Value++; float instability=(.1f+Math.Max(0,s.State.Vitals.ArmStabilityMultiplier()-1))*s.State.WeaponInstabilityMultiplier; var shotAim=Quaternion.AngleAxis(Mathf.Sin(s.Player.Shots.Value*2.399f)*.3f*instability,Vector3.up)*aim; Shoot(shotOrigin, shotAim, s.Character, operation, S2WorldLayout.TraderDistance(s.Player.transform.position)<=12,shotProfile); }
+-                }
++                // Receipt уже был исключён до proposal; CommitAttempted означает подтверждённый
++                // исход отправленного здесь immutable request, в том числе после потерянного DB response.
++                // Accepted выстрел не отменяется последующим disconnect/revoke: pose/profile/protection захвачены до I/O.
++                if(action==ExpeditionAction.Fire&&result.CommitAttempted){
++                    Shoot(shotOrigin,shotAim,current.CharacterId,operation,shotProtected,shotProfile);
++                    if(requestPlayer!=null)requestPlayer.Shots.Value=shotSequence;
++                }
++                if(IntentSessionActive(s,requestPlayer,requestClient,requestAuthority)){requestPlayer.DetectorActive.Value=s.Detector;requestPlayer.Project(next,requestPlayer.Message.Value.ToString());}
++                if(resourceChange!=null){field=await store.LoadResourceAsync(worldId,FieldKey,lifetime.Token);BroadcastField();}
++                if(IntentSessionActive(s,requestPlayer,requestClient,requestAuthority)){requestPlayer.Project(next,message);AckWeapon(s,operation,false);}
+             }
+             catch (System.Data.DBConcurrencyException exception) when (exception.Message == "WORLD_RESOURCE_CONFLICT") {
+                 try { field = await store.LoadResourceAsync(worldId, FieldKey, lifetime.Token); BroadcastField(); } catch (Exception) { }
+                 if (s.Player != null) s.Player.Message.Value = new FixedString512Bytes("Артефакт уже забрал другой игрок");
+             }
+-            catch (InvalidOperationException exception) { AckWeapon(s,operation,true);if (s.Player != null) s.Player.Message.Value = new FixedString512Bytes(exception.Message); }
+-            catch (Exception) { Close(s.Player == null ? ulong.MaxValue : s.Player.OwnerClientId, s); }
++            catch(InvalidOperationException exception){if(IntentSessionActive(s,requestPlayer,requestClient,requestAuthority)){AckWeapon(s,operation,true);Say(s,exception.Message);}}
++            catch(Exception){Close(requestClient,s);}
+             finally { s.Busy = false; }
+         }
+         static byte[] Receipt(ExpeditionAction action,Vector3 aim,string message)=>S3WeaponReceipt.Encode(action,aim.x,aim.y,aim.z,message);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
+@@ -13,6 +13,9 @@
+         sealed class S3EventCommitResult
+         {
+             public bool Replayed;
++            // false для найденного до обработки receipt; true после подтверждённой отправки нашего request.
++            // Replayed отдельно описывает способ получения сохранённого состояния, а не запуск runtime эффекта.
++            public bool CommitAttempted;
+             public Dictionary<Guid,ExpeditionState> Characters=new Dictionary<Guid,ExpeditionState>();
+             public Dictionary<Guid,long> Versions=new Dictionary<Guid,long>();
+         }
+@@ -21,7 +24,7 @@
+         // последующий Accept не может заменить начисленный XP прежним локальным next.
+         async Task<S3EventCommitResult> CommitS3EventsAsync(WorldTransaction raw,
+             IDictionary<Guid,ExpeditionState> poststates,IList<S3AuthoritativeEvent> events,
+-            IDictionary<Guid,ExpeditionState> consumedBefore=null,Action<S3Realm> edit=null)
++            IDictionary<Guid,ExpeditionState> consumedBefore=null,Action<S3Realm> edit=null,Func<bool> preDispatchGuard=null)
+         {
+             await s3Lane.WaitAsync(lifetime.Token);
+             try{
+@@ -55,11 +58,16 @@
+                 entities.AddRange(work.AdditionalEntities);
+                 // Один неизменяемый request на все неопределённые повторы durable helper.
+                 var request=new WorldTransaction(raw.ServerId,raw.ActorCharacterId,raw.OperationId,writes,entities,raw.Result,raw.OptionalResourceMutation,raw.OptionalIdentityWrite);
++                // Последняя проверка только перед первой отправкой. После неё immutable request
++                // принадлежит durable retry: revoke/disconnect не отменяет неизвестный/принятый исход.
++                if(preDispatchGuard!=null&&!preDispatchGuard())throw new InvalidOperationException("Сессия завершена до принятия действия");
+                 var committed=await CommitWorldDurableAsync(request,lifetime.Token);
+-                if(committed.Replayed)return await ReloadS3EventCommit(poststates.Keys);
++                // prior==null, Busy и s3Lane удерживаются. Store проверил точный fingerprint;
++                // receipt содержит все written character/entity versions и при replay. Наш work
++                // поэтому уже является подтверждённым poststate; дополнительного read/await здесь нет.
+                 s3Realm=work.Realm;s3WeaponCatalogPending=false;
+                 foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
+-                return new S3EventCommitResult{Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
++                return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
+             }finally{s3Lane.Release();}
+         }
+ 

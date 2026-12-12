@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-01",
+  "assetId": "medical_pouch",
+  "version": "v1",
+  "status": "derived-files-ready-for-unity-review",
+  "stageInvocations": 1,
+  "request": "tools/art-sample/meshy-import/requests/medical_pouch-v1.json",
+  "staging": "work/meshy-import/staged/medical_pouch/v1",
+  "sourceRefsAtStart": {
+    "source": {
+      "path": "assets-source/meshy/medical_pouch/v1/raw/medical_pouch-original.glb",
+      "sha256": "a74cfe85bf7dff7a7a839fb336344cfed6c34380b2d5962c44a8d798f95cb55a"
+    },
+    "ready": {
+      "path": "assets-source/meshy/medical_pouch/v1/READY.json",
+      "sha256": "04deb11029fe1eddf4228ebab54b6902eb4053ccc9e57f3f642f1011a2647276"
+    },
+    "passport": {
+      "path": "assets-source/meshy/medical_pouch/v1/PASSPORT.json",
+      "sha256": "f7726391428690b67f2dcfcc6cae009e6bc76c7ee7517f6703457346714ad96b"
+    },
+    "delivery": {
+      "path": "assets-source/meshy/medical_pouch/v1/DELIVERY.json",
+      "sha256": "18302fa64a98def4db541e9155dc6d9be8b64ffcd4bf3a527d7c91f2984e7300"
+    }
+  },
+  "sourceHashesUnchangedAfterStage": true,
+  "hashedOutputFiles": 14,
+  "textures": {
+    "BaseColor": {
+      "size": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA"
+    },
+    "Normal": {
+      "size": [
+        4096,
+        4096
+      ],
+      "mode": "RGBA"
+    },
+    "MetallicSmoothness": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA"
+    },
+    "AO": {
+      "size": [
+        1,
+        1
+      ],
+      "mode": "RGBA"
+    }
+  },
+  "pbrReadback": {
+    "metallicRMatchesSourceB": true,
+    "smoothnessAMatchesOneMinusSourceG": true,
+    "smoothnessAlphaRange": [
+      37,
+      152
+    ],
+    "onlyBaseColorSrgb": true,
+    "maskAlphaTransparency": false,
+    "AO": "Нейтральная белая: glTF occlusion slot отсутствует"
+  },
+  "itemMapping": [
+    {
+      "itemType": "Medkit",
+      "templateId": 12
+    }
+  ],
+  "targetLongestMeters": 0.22,
+  "dimensionEvidence": "Утверждённый references-v2/PROMPTS.json: small pouch about 22cm wide by 15cm tall by 8cm deep. По правилу приоритета референса target longest=0.22 м. glTF meter convention; производная подготовка применит единый коэффициент без подгонки трёх осей отдельно.",
+  "rawUnchanged": true,
+  "blockers": [
+    "Проверка качества decimation 513810→8000/2500/800 и UV/normals в просмотре",
+    "Применение точного material remap и texture import policy в Unity",
+    "Решение shader/culling для исходного doubleSided=true",
+    "Проверка физических размеров/осей/pivot/посадки и коллизии в Unity; у LOD min ниже authored bottom до 1.42 мм"
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "stagingBlockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "sourceHashesUnchangedAfterBlender": true,
+  "blenderInvocations": 1,
+  "blenderThreads": 2,
+  "blenderExit": 0,
+  "prepared": "work/meshy-import/prepared/medical_pouch-v1",
+  "preparedReport": "work/meshy-import/prepared/medical_pouch-v1/PREPARED.json",
+  "unityImportReady": "work/meshy-import/prepared/medical_pouch-v1/UNITY-IMPORT-READY.json",
+  "preparedFilesManifest": "work/meshy-import/prepared/medical_pouch-v1/FILES.json",
+  "fbx": "work/meshy-import/prepared/medical_pouch-v1/Medkit_StaticLODs.fbx",
+  "fbxSHA256": "18997a3c95e4d80b4c1acf3ba7dda77030ff0dd739ed559afea1d9a7c4645872",
+  "authoringBlend": "work/meshy-import/prepared/medical_pouch-v1/Medkit_StaticLODs.blend",
+  "initialTriangles": 513810,
+  "lodTriangles": [
+    8000,
+    2500,
+    800
+  ],
+  "materialRemap": [
+    {
+      "name": "Medkit_M0",
+      "gltfMaterialIndex": 0
+    }
+  ],
+  "metric": {
+    "targetLongestMeters": 0.22,
+    "uniformScaleApplied": 0.1156699686151309,
+    "lod0ExpectedDimensionsUnityYUpMeters": [
+      0.2199699878692627,
+      0.16460447013378143,
+      0.10945741832256317
+    ],
+    "maxLodBelowAuthoredBottomMeters": 0.001417495310306549,
+    "physicalDimensionsVerified": false
+  },
+  "processesActive": false,
+  "mainScriptsChanged": false,
+  "next": "Root импортирует отдельный presentation-only FBX/материалы по UNITY-IMPORT-READY.json в согласованное окно и проверяет качество/оси/pivot/посадку/doubleSided. Активные Unity файлы исполнителем не менялись."
+}

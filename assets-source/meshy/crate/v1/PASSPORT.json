@@ -1,0 +1,108 @@
+{
+  "assetId": "crate",
+  "version": "v1",
+  "status": "создано Meshy, локальный источник поставлен",
+  "category": "prop",
+  "reference": {
+    "path": "assets-source/asset-selection/MESHY-2026-11-01/TEST-INPUTS-v1/metal-crate-v1.png",
+    "sha256": "5f098b57ffa55b21a75451e2da4e470163ec48d6bd0ecdc40edbed1f58118873",
+    "origin": "built-in image_gen.imagegen",
+    "sourceRecord": "assets-source/asset-selection/MESHY-2026-11-01/TEST-INPUTS-v1/PROMPTS.json"
+  },
+  "prompt": "Reconstruct the pictured closed olive metal crate as one standalone game prop. Preserve its proportions, lid seams, and two front latches. Use realistic PBR materials. Keep unseen surfaces simple; add no text, logos, contents, or extra fittings.",
+  "promptUse": "Критерий формы; Image-to-3D не имеет geometry prompt. Для будущего retexture — отдельный texture-prompt.",
+  "MeshyModel": "meshy-7.1",
+  "parameters": {
+    "ai_model": "meshy-7.1",
+    "model_type": "standard",
+    "geometry_resolution": "standard",
+    "should_texture": false,
+    "image_enhancement": false,
+    "target_formats": [
+      "glb",
+      "fbx"
+    ]
+  },
+  "operationIds": [
+    "devgame-test-v1-crate-geometry-01"
+  ],
+  "taskIds": [
+    "01a19708-bb85-702e-9414-386ced7701b0",
+    "01a19713-5afc-71f0-9265-85609bb9d243"
+  ],
+  "estimatedCredits": null,
+  "reservedCredits": 0,
+  "reportedCreditsOrUnknown": {
+    "value": 35,
+    "basis": "Списания UI и разница баланса"
+  },
+  "licenseAndGenerationDate": {
+    "generatedAt": null,
+    "license": "Не определена до проверки условий аккаунта и генерации"
+  },
+  "downloadedFileHashes": [
+    {
+      "path": "raw/crate-original.glb",
+      "bytes": 27334500,
+      "sha256": "d92abcf94da95dced82434dca767d31beb58e8fce5e31e00235390d150f4c0f5"
+    },
+    {
+      "path": "textures/embedded-00.jpg",
+      "bytes": 11306627,
+      "sha256": "3b437de424d48c456517c03acc5510d41dc8f037edbf26f153612e99c96d77e1"
+    },
+    {
+      "path": "textures/embedded-01.jpg",
+      "bytes": 2129737,
+      "sha256": "25212c18381db44045a2e01132c31142ec86e43a09433255596160d064ba1d8b"
+    },
+    {
+      "path": "textures/embedded-02.jpg",
+      "bytes": 8525440,
+      "sha256": "9327b72f024c045b43fa6b29b0f13806446d409f0d780d99524fd76dcfd47092"
+    },
+    {
+      "path": "previews/meshy-textured-front.jpg",
+      "bytes": 85925,
+      "sha256": "093e5dee15fa2f37f37dbfd57d738102d387abcad15561e62f66846bd28b272c"
+    }
+  ],
+  "unitsAxesPivot": {
+    "units": "метры после подготовки",
+    "axes": "проверить при поставке",
+    "pivot": "crate: основание по центру; backpack: крепление к спине, требует проверки"
+  },
+  "meshMaterialRigRequirements": [
+    "Проверить обратную сторону/толщину/раздельность ручек и лямок",
+    "Масштаб/UV/LOD/простые коллизии; для рюкзака посадка и веса отдельно",
+    "Built-in/Linear; карты через существующий tools/art-sample/prepare.py"
+  ],
+  "reviewStatus": {
+    "authorized": true,
+    "createdMeshy": true,
+    "reworked": false,
+    "unityVerified": false
+  },
+  "knownLimitations": [
+    "Один PNG не подтверждает скрытые поверхности",
+    "make dry-run оценивает иной textured default; geometry-only цена ещё не подтверждена"
+  ],
+  "referenceApproval": {
+    "approved": true,
+    "dateMoscow": "2026-11-01",
+    "scope": "2D-референс",
+    "ownerStatement": "Ящик и рюкзак одобряю."
+  },
+  "actualDelivery": "DELIVERY.json",
+  "verifiedServiceMetadata": {
+    "created_at": 1793535990989,
+    "started_at": 1793535991009,
+    "finished_at": 1793536028649,
+    "hd_texture": true,
+    "texture_resolution": "4k",
+    "remove_lighting": false,
+    "taskId": "01a19713-5afc-71f0-9265-85609bb9d243",
+    "apiConsumedCredits": 0,
+    "consumptionNote": "ДляwebзадачиAPIвернул0; фактическиеUIсписаниянеобнулять."
+  }
+}

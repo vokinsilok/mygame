@@ -1,0 +1,27 @@
+{
+  "purpose": "devgame-s3-canonical38-host-resource-interrupt-source-fix-v2",
+  "state": "SOURCE_ONLY_FUTURE_PHASES_NO_ACTUAL_CLEANUP_CLAIM",
+  "execution_ready": false,
+  "prototype": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical38-host-resource/Root-bound-host-resource.py",
+    "sha256": "d66508915a0503636aa6b7ba6542a7ac097b24a5b016e588c3a81dec4e8d0c01"
+  },
+  "new_collector": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical38-host-resource/Root-bound-host-resource-v2-interrupt.py",
+    "sha256": "c6b2695915ba913a19231080409f97aa0518e1cc22c2ecdada2e6f7961f85799"
+  },
+  "only_replacement": {
+    "before": "raise InterruptedError('OWN_CAPTURE_INTERRUPTED')",
+    "after": "raise RuntimeError('OWN_CAPTURE_INTERRUPTED')"
+  },
+  "inverse_one_line_restores_prototype_bytes": true,
+  "AST_other_than_callback_exception_type_equal": true,
+  "methods_caps_schema_sampling_pins_window_cleanup_unchanged": true,
+  "interpretation": "Signal callback now raises RuntimeError instead of InterruptedError, so selector InterruptedError retry handling should not consume it; existing outer Exception/finally is intended to terminate/wait its own iostat child. This is source interpretation, not observed cleanup.",
+  "actual_collector_import_CLI_OS_samples_signals_tests_services_SQL_executed": false,
+  "running_prototype_touched_or_signalled": false,
+  "current_partial_window_preserved": true,
+  "live_binding": null,
+  "selfpin_pending_for_Root": true,
+  "actual_clean_exit_claimed": false
+}

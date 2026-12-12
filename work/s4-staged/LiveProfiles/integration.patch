@@ -1,0 +1,292 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs
+@@ -54,7 +54,7 @@
+             new S3SettingDefinition("trader.step","Изменение запаса",20,1,200,"шт.",S3WorldPermission.Economy,true),
+             new S3SettingDefinition("trader.break","Перерыв на границе запаса",900,1,31536000,"с",S3WorldPermission.Economy,true),
+             new S3SettingDefinition("guide.fee","Услуга проводника",200,1,1000000,"₽",S3WorldPermission.Economy,true)
+-        }.Concat(S3LiveConfiguration.Definitions).ToArray();
++        }.Concat(S3LiveConfiguration.Definitions).Concat(S4LiveConfiguration.Definitions).ToArray();
+         public static S3AdministrationState Create(Guid server,Guid owner)
+         {
+             if(server==Guid.Empty)throw new ArgumentException("Не указан игровой мир");
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LiveConfiguration.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LiveConfiguration.cs
+@@ -104,6 +104,7 @@
+                 if(definition.Unit=="кг"&&decimal.Truncate(value*1000)!=value*1000)
+                     throw new InvalidOperationException("Вместимость задаётся с точностью до одного грамма: "+definition.Name);
+             }
++            S4LiveConfiguration.Validate(administration);
+             // Group completion and dissolution load all participants in one durable world transaction.
+             decimal maxLevel=Read(administration,"group.maximum.level");
+             foreach(string kind in new[]{"faction","squad"})if(Read(administration,"group."+kind+".members.base")+(maxLevel-1)*Read(administration,"group."+kind+".members.per.level")>128)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3LiveConfigurationServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3LiveConfigurationServer.cs
+@@ -34,6 +34,7 @@
+             foreach(var combat in work.Realm.Storage.Combat)combat.BlockedUntilUnixSeconds=checked(combat.LastCombatUnixSeconds+settings.CombatPeriodSeconds);
+             S3StorageRules.RefreshCalendar(work.Realm.Storage,work.Now,settings);
+             S3StorageRules.Validate(work.Realm.Storage);
++            RefreshS4LiveConfiguration(work);
+         }
+     }
+ }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Territories.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Territories.cs
+@@ -11,7 +11,8 @@
+     public enum S4TerritoryAction
+     {
+         BeginRun, Advance, DefineTerritory, ChangeOwner, SetGroupLimit, Declare, Cancel,
+-        InviteAlly, ConfirmAlly, WithdrawAlly, Abandon, RecordContribution, DeliverAwards, ClaimItems
++        InviteAlly, ConfirmAlly, WithdrawAlly, Abandon, RecordContribution, DeliverAwards, ClaimItems,
++        Reconfigure, ResetGroupLimit
+     }
+     public enum S4TerritoryContributionKind { Damage, Heal, Rescue }
+ 
+@@ -39,6 +40,9 @@
+         public double X,Y,Z, Radius=60, HalfWidth=60, HalfDepth=60, LowerOffset=-10, UpperOffset=20;
+         public List<S4TerritoryWindow> Windows=new List<S4TerritoryWindow>{new S4TerritoryWindow()};
+         public S4TerritoryBenefits Benefits=new S4TerritoryBenefits();
++        // Отсутствие флагов в старом документе сохраняет авторские значения.
++        // Новый editor intent без соответствующих полей явно включает привязку к глобальному профилю.
++        public bool UseGlobalBenefits, UseGlobalWindows, UseGlobalGeometry;
+         public S4TerritoryDefinition Copy()
+         {
+             var n=(S4TerritoryDefinition)MemberwiseClone();
+@@ -73,12 +77,30 @@
+         public decimal MaximumProgress=100, ProgressPerDifferencePerSecond=0.2m;
+         public int MaximumCountDifference=5;
+         public S4TerritoryRewardSettings Rewards=new S4TerritoryRewardSettings();
++        public double DefaultRadius=60, DefaultLowerOffset=-10, DefaultUpperOffset=20;
++        public List<S4TerritoryWindow> DefaultWindows=new List<S4TerritoryWindow>{new S4TerritoryWindow()};
++        public S4TerritoryBenefits DefaultBenefits=new S4TerritoryBenefits();
++        public S4TerritorySettings Copy()
++        {
++            var n=(S4TerritorySettings)MemberwiseClone();n.Rewards=Rewards.Copy();
++            n.DefaultWindows=DefaultWindows.Select(x=>x.Copy()).ToList();n.DefaultBenefits=DefaultBenefits.Copy();return n;
++        }
+         public void Validate()
+         {
+             if(FactionLimit<0||SquadLimit<0||MaximumParallelMainBattles<1||DeclarationFee<0||MinimumLeadMilliseconds<0||
+                 PlanningHorizonMilliseconds<MinimumLeadMilliseconds||RestMilliseconds<0||BattleMilliseconds<1||
+                 MaximumProgress<=0||ProgressPerDifferencePerSecond<=0||MaximumCountDifference<1||Rewards==null)
+                 throw new InvalidOperationException("S4_TERRITORY_SETTINGS: недопустимый профиль");
++            if(double.IsNaN(DefaultRadius)||double.IsInfinity(DefaultRadius)||DefaultRadius<=0||
++                double.IsNaN(DefaultLowerOffset)||double.IsInfinity(DefaultLowerOffset)||
++                double.IsNaN(DefaultUpperOffset)||double.IsInfinity(DefaultUpperOffset)||DefaultLowerOffset>=DefaultUpperOffset||
++                DefaultWindows==null||DefaultWindows.Count==0||DefaultWindows.Any(x=>x==null||x.StartMinute<0||x.EndMinute>1440||x.StartMinute>=x.EndMinute)||
++                DefaultBenefits==null||DefaultBenefits.CaptureMoney<0||DefaultBenefits.CaptureGroupXp<0||DefaultBenefits.MoneyPerHour<0||DefaultBenefits.GroupXpPerHour<0||
++                DefaultBenefits.PayoutPeriodMilliseconds<60000||DefaultBenefits.PayoutPeriodMilliseconds>2592000000L||DefaultBenefits.SupplyBonusPercent<0)
++                throw new InvalidOperationException("S4_TERRITORY_DEFAULTS: недопустимый профиль территории");
++            var windows=DefaultWindows.OrderBy(x=>x.StartMinute).ToArray();
++            for(int i=1;i<windows.Length;i++)if(windows[i].StartMinute<windows[i-1].EndMinute)
++                throw new InvalidOperationException("S4_TERRITORY_DEFAULTS: пересекающиеся окна");
+             var r=Rewards;
+             if(r.ZonePointsPerSecond<0||r.UsefulPointsPerSecond<0||r.DamagePointsPerHp<0||r.KillPoints<0||r.HealPointsPerHp<0||
+                 r.RescuePoints<0||r.MinimumPoints<0||r.TopCount<1||r.MoneyBase<0||r.MoneyCap<r.MoneyBase||r.XpBase<0||r.XpCap<r.XpBase||
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4TerritoryRules.cs
+@@ -67,6 +67,12 @@
+                     var limit=state.GroupLimits.SingleOrDefault(x=>x.GroupId==command.GroupId);
+                     if(limit==null){limit=new S4TerritoryGroupLimit{GroupId=command.GroupId};state.GroupLimits.Add(limit);}limit.Limit=command.Limit;
+                     ReconcileLimits(w,now);w.Result.EntityId=command.GroupId;break;
++                case S4TerritoryAction.ResetGroupLimit:
++                    RequireAdmin(w);Group(w,command.GroupId);state.GroupLimits.RemoveAll(x=>x.GroupId==command.GroupId);
++                    ReconcileLimits(w,now);w.Result.EntityId=command.GroupId;break;
++                case S4TerritoryAction.Reconfigure:
++                    RequireSystem(w);SettleIncome(w,now);RefreshGlobalDefaults(w,now);ReconcileLimits(w,now);
++                    Schedule(w,now,context.UptimeMilliseconds);w.Result.Message="Профиль территорий применён";break;
+                 case S4TerritoryAction.Declare: ReconcileLimits(w,now);Declare(w,command,now);break;
+                 case S4TerritoryAction.Cancel:
+                     var cancel=Battle(w,command.BattleId);RequirePermission(Group(w,cancel.AttackerGroupId),actor,S3SocietyPermission.Attacks);
+@@ -98,13 +104,15 @@
+             }
+             s.RunId=c.RunId;s.BootUnixMilliseconds=c.BootUnixMilliseconds;s.LastAdvanceUptimeMilliseconds=c.UptimeMilliseconds;
+             foreach(var battle in s.Battles.Where(x=>x.Status==S4TerritoryBattleStatus.Running))battle.Status=S4TerritoryBattleStatus.Suspended;
+-            SettleIncome(w,c.NowUnixMilliseconds);ReconcileLimits(w,c.NowUnixMilliseconds);
++            SettleIncome(w,c.NowUnixMilliseconds);RefreshGlobalDefaults(w,c.NowUnixMilliseconds);ReconcileLimits(w,c.NowUnixMilliseconds);
+             w.Result.Message="Подготовка до 25-й реальной минуты запуска; остаток боёв сохранён";
+         }
+ 
+         static void Define(Work w,S4TerritoryDefinition definition,long now)
+         {
+-            ValidateDefinition(definition);var copy=definition.Copy();var t=w.State.Territories.SingleOrDefault(x=>x.Definition.Id==definition.Id);
++            if(definition==null)Fail("DEFINITION","Разметка территории отсутствует");
++            var copy=S4LiveConfiguration.ResolveDefinition(definition,w.Settings);ValidateDefinition(copy);
++            var t=w.State.Territories.SingleOrDefault(x=>x.Definition.Id==definition.Id);
+             if(t==null)
+             {
+                 t=new S4Territory{Definition=copy,CreatedUnixMilliseconds=now,IncomeThroughUnixMilliseconds=now,
+@@ -314,6 +322,16 @@
+         }
+         static decimal Speed(S4TerritoryBattle b,int difference)=>checked(b.ProgressPerDifferencePerSecond*Math.Min(difference,b.MaximumCountDifference));
+ 
++        static void RefreshGlobalDefaults(Work w,long now)
++        {
++            // До вызова весь старый доход рассчитан в now по прежним ставкам.
++            // Define также сохраняет числители, проверяет запрет геометрии начатого боя
++            // и переносит следующий payout только при изменении периода.
++            foreach(var territory in w.State.Territories.OrderBy(x=>Key(x.Definition.Id),StringComparer.Ordinal).ToArray())
++                if(territory.Definition.UseGlobalBenefits||territory.Definition.UseGlobalWindows||territory.Definition.UseGlobalGeometry)
++                    Define(w,territory.Definition,now);
++        }
++
+         static void ReconcileLimits(Work w,long now)
+         {
+             foreach(var group in w.Society.Groups.Where(x=>!x.Dissolved).OrderBy(x=>Key(x.Id),StringComparer.Ordinal))
+@@ -437,7 +455,7 @@
+             string payload=c.Action==S4TerritoryAction.DeliverAwards?
+                 JsonConvert.SerializeObject(new{Action=c.Action,AwardIds=c.AwardIds.OrderBy(Key,StringComparer.Ordinal).ToArray()},Formatting.None):JsonConvert.SerializeObject(c,Formatting.None);
+             string body="S4_TERRITORY_INTENT_1\n"+Key(actor)+"\n"+payload;
+-            if(c.Action==S4TerritoryAction.BeginRun||c.Action==S4TerritoryAction.Advance)
++            if(c.Action==S4TerritoryAction.BeginRun||c.Action==S4TerritoryAction.Advance||c.Action==S4TerritoryAction.Reconfigure)
+             {
+                 body+="\n"+Key(ctx.RunId)+":"+ctx.BootUnixMilliseconds.ToString(System.Globalization.CultureInfo.InvariantCulture)+":"+ctx.UptimeMilliseconds.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                 body+="\n"+JsonConvert.SerializeObject(settings,Formatting.None);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryServer.cs
+@@ -97,6 +97,7 @@
+             if(s4SampledThrough<S4TerritoryRules.PreparationMilliseconds)return false;
+             if(state.Battles.Any(b=>b.Status==S4TerritoryBattleStatus.Suspended))return true;
+             long now=checked(s4BootUnixMilliseconds+s4SampledThrough);
++            int maximumParallel=S4Profile(s3Realm).MaximumParallelMainBattles;
+             foreach(var b in state.Battles.Where(b=>b.Status==S4TerritoryBattleStatus.Waiting&&b.ScheduledUnixMilliseconds<=now))
+             {
+                 var t=state.Territories.Single(t=>t.Definition.Id==b.TerritoryId);
+@@ -106,9 +107,9 @@
+                         string.CompareOrdinal(older.Id.ToString("N"),b.Id.ToString("N"))<0)&&
+                     (older.TerritoryId==b.TerritoryId||older.AttackerGroupId==b.AttackerGroupId||older.DefenderGroupId==b.AttackerGroupId||
+                         b.DefenderGroupId!=Guid.Empty&&(older.AttackerGroupId==b.DefenderGroupId||older.DefenderGroupId==b.DefenderGroupId))))continue;
+-                if(state.Battles.Any(other=>(other.Status==S4TerritoryBattleStatus.Running||other.Status==S4TerritoryBattleStatus.Suspended)&&
+-                    (other.TerritoryId==b.TerritoryId||other.AttackerGroupId==b.AttackerGroupId||other.DefenderGroupId==b.AttackerGroupId||
+-                    b.DefenderGroupId!=Guid.Empty&&(other.AttackerGroupId==b.DefenderGroupId||other.DefenderGroupId==b.DefenderGroupId))))continue;
++                var started=state.Battles.Where(other=>other.Status==S4TerritoryBattleStatus.Running||other.Status==S4TerritoryBattleStatus.Suspended);
++                if(started.Any(other=>other.TerritoryId==b.TerritoryId)||new[]{b.AttackerGroupId,b.DefenderGroupId}.Where(id=>id!=Guid.Empty)
++                    .Any(id=>started.Count(other=>other.AttackerGroupId==id||other.DefenderGroupId==id)>=maximumParallel))continue;
+                 return true;
+             }
+             return false;
+@@ -324,9 +325,10 @@
+                 case "territory-define":
+                     RequireS4Args(args,"definition","revision","reason");RequireS4WorldEdit(work,args);
+                     if(!(args["definition"] is JObject definition))throw new InvalidOperationException("Требуется разметка территории");
+-                    command.Action=S4TerritoryAction.DefineTerritory;command.Definition=definition.ToObject<S4TerritoryDefinition>();break;
++                    command.Action=S4TerritoryAction.DefineTerritory;command.Definition=S4DefinitionFromEditor(definition,S4MenuSettings(work.Realm));break;
+                 case "territory-change-owner": RequireS4Args(args,"territory","owner","revision","reason");RequireS4WorldEdit(work,args);command.Action=S4TerritoryAction.ChangeOwner;command.TerritoryId=S3Id(args,"territory");command.TargetGroupId=S3Id(args,"owner",true);break;
+                 case "territory-group-limit": RequireS4Args(args,"group","limit","revision","reason");RequireS4WorldEdit(work,args);command.Action=S4TerritoryAction.SetGroupLimit;command.GroupId=S3Id(args,"group");command.Limit=checked((int)RequiredS4Long(args,"limit"));break;
++                case "territory-group-limit-reset": RequireS4Args(args,"group","revision","reason");RequireS4WorldEdit(work,args);command.Action=S4TerritoryAction.ResetGroupLimit;command.GroupId=S3Id(args,"group");break;
+                 case "territory-main-trader": ApplyS4MainTraderAssignment(work,args);return true;
+                 default:throw new InvalidOperationException("Неизвестное действие территории");
+             }
+@@ -334,7 +336,7 @@
+             var result=S4TerritoryRules.Apply(work.Realm.Territories,work.Realm.Society,work.Realm.Progress,work.Realm.Storage,work.Characters,
+                 work.Actor,work.Operation,command,work.S4Context,S4MenuSettings(work.Realm));
+             AddS4Result(work,result);work.Message=result.Message;work.Detail["territory"]=new JObject{["entity"]=result.EntityId.ToString("D")};
+-            if(action=="territory-define"||action=="territory-change-owner"||action=="territory-group-limit")
++            if(action=="territory-define"||action=="territory-change-owner"||action=="territory-group-limit"||action=="territory-group-limit-reset")
+                 RecordS4WorldEdit(work,args,action,JObject.FromObject(command));
+             ApplyS4TerritoryServices(work.Realm,work.Now);return true;
+         }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4TerritoryMenuServer.cs
+@@ -22,9 +22,8 @@
+             public string Fingerprint;
+         }
+ 
+-        // Тот же профиль, что ApplyS4TerritoryIntent; patch переводит его вызов на этот accessor.
+-        // Источник глобального S4 profile пока штатный S4TerritorySettings, без параллельной конфигурации.
+-        S4TerritorySettings S4MenuSettings(S3Realm realm)=>new S4TerritorySettings();
++        // Menu, preflight, confirmation, maintenance и awards читают один revision/world profile.
++        S4TerritorySettings S4MenuSettings(S3Realm realm)=>S4Profile(realm).Territories();
+ 
+         S3Work S4MenuReadWork(Session actor)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleValidation.cs
+@@ -44,7 +44,7 @@
+             foreach(var vehicle in state.Vehicles)
+             {
+                 if(vehicle==null||vehicle.Id==Guid.Empty||!allIds.Add(vehicle.Id)||!Enum.IsDefined(typeof(S4VehicleOwnerKind),vehicle.OwnerKind)||!Enum.IsDefined(typeof(S4VehicleLocation),vehicle.Location)||!Enum.IsDefined(typeof(S4VehicleLock),vehicle.Lock)||
+-                    (vehicle.OwnerKind==S4VehicleOwnerKind.Common?vehicle.OwnerId!=Guid.Empty:vehicle.OwnerId==Guid.Empty)||vehicle.OwnerId==vehicle.Id||vehicle.Seats==null||vehicle.Access==null||vehicle.Cargo==null||vehicle.Cargo.Count>settings.MaximumCargoItems||
++                    (vehicle.OwnerKind==S4VehicleOwnerKind.Common?vehicle.OwnerId!=Guid.Empty:vehicle.OwnerId==Guid.Empty)||vehicle.OwnerId==vehicle.Id||vehicle.Seats==null||vehicle.Access==null||vehicle.Cargo==null||vehicle.Cargo.Count>100000||
+                     !Finite(vehicle.LockHealth)||vehicle.LockHealth<0||vehicle.LockHealth>100||vehicle.LockRevision<0||vehicle.LastPoseSimulationMilliseconds<0||vehicle.EvacuationRemainingMilliseconds<0||vehicle.EmptyWreckAgeMilliseconds<0||vehicle.EmptyWreckAgeMilliseconds>settings.EmptyWreckMilliseconds)Fail("STATE","Повреждена запись транспорта");
+                 var model=Model(settings,vehicle.ModelId);Point(vehicle.Pose);
+                 if(vehicle.Seats.Count!=model.Seats||vehicle.Seats.Any(x=>x==null||x.Index<0||x.Index>=model.Seats)||vehicle.Seats.Select(x=>x.Index).Distinct().Count()!=model.Seats)Fail("SEATS","Повреждены места");
+@@ -93,7 +93,9 @@
+             foreach(var vehicle in state.Vehicles)
+             {
+                 var body=Installed(state,vehicle.Id,"body");if(body==null||vehicle.Wreck!=(body.Health<=0))Fail("BODY","Корпус и состояние остова расходятся");
+-                if(CargoCount(state,vehicle)>settings.MaximumCargoItems||CargoGrams(state,vehicle)>Model(settings,vehicle.ModelId).CargoGrams)Fail("CAPACITY","Перегруз сохраняемого груза");
++                // Live уменьшение admission cap не повреждает сохранённый UID/груз.
++                // PutCargo/PutPart проверяют новый предел; существующий перегруз можно разгрузить/выдать из гаража.
++                if(CargoCount(state,vehicle)>100000)Fail("CAPACITY","Превышен структурный предел сохраняемого груза");
+                 if(vehicle.EngineOn&&!Operational(state,vehicle,Model(settings,vehicle.ModelId)))Fail("ENGINE","Двигатель работает без обязательного узла/топлива");
+             }
+             var jobs=new HashSet<Guid>();var workers=new HashSet<Guid>();var workedVehicles=new HashSet<Guid>();
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs
+@@ -36,7 +36,7 @@
+         readonly Dictionary<Guid,GameObject> s4RetainedExitReservations=new Dictionary<Guid,GameObject>();
+         readonly Dictionary<Guid,S4VehicleWorkContinuity> s4VehicleWork=new Dictionary<Guid,S4VehicleWorkContinuity>();
+         S4VehicleState s4IndexedFleet;
+-        S4VehicleSettings s4VehicleSettings;
++        S4VehicleSettings s4VehicleBaseSettings;
+         S4VehicleContent s4VehicleContent;
+         IPrototypeWorldStreaming s4VehicleStreaming;
+         Guid s4VehicleEpoch=Guid.NewGuid();
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs
+@@ -16,7 +16,8 @@
+         async Task RestoreS4Vehicles(S4VehicleContent content,IPrototypeWorldStreaming streaming)
+         {
+             if(content==null||streaming==null||!content.IsRegistered(game.Network))throw new InvalidOperationException("S4_VEHICLE_CONTENT_NOT_REGISTERED");
+-            s4VehicleContent=content;s4VehicleStreaming=streaming;s4VehicleSettings=content.CreateSettings(worldId);
++            s4VehicleContent=content;s4VehicleStreaming=streaming;s4VehicleBaseSettings=content.CreateSettings(worldId);
++            s4PublishedProfile=null;s4VehiclePublishedProfile=null;s4VehiclePublishedSettings=null;
+             S4VehicleRules.Validate(s3Realm.Vehicles,s4VehicleSettings);RefreshS4VehicleIndex();
+             s4VehicleClockOrigin=S4Uptime;
+             foreach(var vehicle in s3Realm.Vehicles.Vehicles.Where(v=>v.Location==S4VehicleLocation.World))CreateS4VehicleObject(vehicle);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleIntentsServer.cs
+@@ -66,7 +66,7 @@
+                 context.ActiveWorkId=continuity.Id;context.ContinuousWorkSinceSimulationMilliseconds=continuity.Since;
+                 context.HackRoll=continuity.Roll;
+             }
+-            var result=S4VehicleRules.ApplyIntent(work.Realm.Vehicles,work.Realm.Society,work.Characters,work.Operation,command,context,s4VehicleSettings,SocietySettings(work.Realm,work.Characters));
++            var result=S4VehicleRules.ApplyIntent(work.Realm.Vehicles,work.Realm.Society,work.Characters,work.Operation,command,context,S4VehicleSettingsFor(work.Realm),SocietySettings(work.Realm,work.Characters));
+             if(command.Action==S4VehicleAction.Exit)
+             {
+                 var exit=context.ExitPose;work.S4Vehicles.Exits.Add(new S4VehicleExit{Character=work.Actor,Body=actor.BodyId,Vehicle=vehicle.Id,
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
+@@ -135,7 +135,7 @@
+         void ValidateS4VehicleCommit(S3Work work)
+         {
+             if(s4VehicleSettings==null)return; // Старые world restore/deadline commits предшествуют vehicle bootstrap.
+-            StageS4VehicleBodyChanges(work);S4VehicleRules.Validate(work.Realm.Vehicles,s4VehicleSettings);
++            StageS4VehicleBodyChanges(work);S4VehicleRules.Validate(work.Realm.Vehicles,S4VehicleSettingsFor(work.Realm));
+             S4VehicleRules.ValidateCustody(work.Realm.Vehicles,work.Characters,null);
+             foreach(var state in work.Characters.Values)
+                 if(S4VehicleRules.AdditionalCarriedGrams(work.Realm.Vehicles,state.CharacterId)>0&&(long)state.WeightGrams+S4VehicleRules.AdditionalCarriedGrams(work.Realm.Vehicles,state.CharacterId)>state.CarryLimitGrams)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+@@ -680,7 +680,9 @@
+             string previous=adminKey;var entry=Choose(Rows(settings,"entries"),ref adminKey,e=>S(e,"name")+" · "+S(e,"value")+" "+S(e,"unit"),"setting","key");
+             if(entry!=null)
+             {
+-                if(previous!=adminKey)inputs["admin-value"]=S(entry,"value");GUILayout.Label(S(entry,"name")+" · допустимо "+S(entry,"min")+"…"+S(entry,"max")+" "+S(entry,"unit"),body);
++                if(previous!=adminKey)inputs["admin-value"]=S(entry,"value");GUILayout.Label(S(entry,"name")+" · допустимо "+S(entry,"min")+"…"+S(entry,"max")+" "+S(entry,"unit")+
++                    ((bool?)entry["integer"]==true?" · целое число":"")+" · исходное "+S(entry,"initial"),body);
++                if(entry["initial"]!=null&&Button("admin-initial","Подставить исходное значение"))inputs["admin-value"]=S(entry,"initial");
+                 string value=Field("admin-value","Новое значение",S(entry,"value"),32),reason=Field("admin-reason","Основание изменения","",256);
+                 if(Button("admin-change","Применить изменение",rights!=0)&&DecimalValue(value,out var number))Request("admin-change",new JObject{["revision"]=N(settings,"revision"),["key"]=adminKey,["value"]=number,["reason"]=reason.Trim()});
+             }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
+@@ -296,7 +296,7 @@
+             var admin=realm.Administration;S3WorldPermission rights=S3WorldPermission.None;
+             foreach(var permission in new[]{S3WorldPermission.Moderation,S3WorldPermission.Economy,S3WorldPermission.World,S3WorldPermission.Content,S3WorldPermission.Audit,S3WorldPermission.Roles})if(S3Administration.Has(admin,worldId,actor,permission))rights|=permission;
+             var settings=new JObject{["revision"]=rights==S3WorldPermission.None?0:admin.Revision,["rights"]=(int)rights};
+-            S3ProjectionPage(settings,"entries",S3Administration.Definitions.Where(d=>S3Administration.Has(admin,worldId,actor,d.Permission)),d=>new JObject{["key"]=d.Key,["name"]=S3ProjectionText(d.Name,100),["value"]=S3Administration.Value(admin,d.Key),["min"]=d.Minimum,["max"]=d.Maximum,["unit"]=S3ProjectionText(d.Unit,48)},budget);
++            S3ProjectionPage(settings,"entries",S3Administration.Definitions.Where(d=>S3Administration.Has(admin,worldId,actor,d.Permission)),d=>new JObject{["key"]=d.Key,["name"]=S3ProjectionText(d.Name,100),["value"]=S3Administration.Value(admin,d.Key),["initial"]=d.Initial,["integer"]=d.Integer,["min"]=d.Minimum,["max"]=d.Maximum,["unit"]=S3ProjectionText(d.Unit,48)},budget);
+             reply["settings"]=settings;
+             if(S3Administration.Has(admin,worldId,actor,S3WorldPermission.Audit))S3ProjectionPage(reply,"audit",admin.RecentAudit.OrderByDescending(e=>e.Unix).ThenByDescending(e=>e.Revision),e=>new JObject
+             { ["unix"]=e.Unix,["actor"]=S3ProjectionCallsign(e.Actor),["action"]=S3ProjectionText(e.Action,160),["reason"]=S3ProjectionText(e.Reason,256),["before"]=S3ProjectionText(e.Before,256),["after"]=S3ProjectionText(e.After,256) },budget);

@@ -1,0 +1,54 @@
+{
+  "purpose": "devgame-s3-rescue49-fire-plain-qa-staged-v1",
+  "state": "SOURCE_READY_ROOT_REVIEW_MAC27_COMPILE_NATIVE_PENDING",
+  "target": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+  "before_sha256": "add847aa5de97ad986428150df3a7c12a2a3e9e43e2e7c10b7b4325cb82b0393",
+  "after_sha256": "baab557f36505c58934139a4807d67f62b2aa173d6f947916934ff5daa56ab65",
+  "input_sha256": {
+    "work/s3-t3-rescue49/fire-plain-staged/before/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "add847aa5de97ad986428150df3a7c12a2a3e9e43e2e7c10b7b4325cb82b0393",
+    "work/s3-t3-rescue49/fire-plain-staged/after/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "baab557f36505c58934139a4807d67f62b2aa173d6f947916934ff5daa56ab65",
+    "work/s3-t3-rescue49/fire-plain-staged/README.md": "4be905dd1df0e5e8389242fd59cb2815ad66b6f670561952cd3101809aa1f7e4",
+    "work/s3-t3-rescue49/fire-plain-staged/combined.patch": "449b05e5254671ff64e91cc86086a0b0d71b3f2c4292fa78d8babac94dcf8c02",
+    "work/s3-t3-rescue49/fire-plain-staged/source-checks.json": "1ad4b82f95623f67eed37567296483f76e2f5cbbce05a4ee11ea60f557cc4681",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0"
+  },
+  "diff_lines": {
+    "added": 24,
+    "removed": 2
+  },
+  "checks": {
+    "header_SERVER_excluded_exact": true,
+    "strict_weapon_action_byte_exact": true,
+    "CONTROL_OVERLAPPED_line_exact": true,
+    "Snapshot_and_metrics_tail_byte_exact": true,
+    "legacy_count_only_response_exact": true,
+    "added_ownerNV_or_NPC_writes": false,
+    "ownerNV_success_requires": [
+      "freshUUID != beforeOwnerOperation",
+      "actualownerOperation == UUID",
+      "actualOwnerResult == 1",
+      "Shots == beforeShots+1"
+    ],
+    "ownerNV_reject_status": "fire_commit_rejected",
+    "ack_observed_new_mode": false,
+    "raw_trace_required_or_observed": false,
+    "server_NV_production_write_source": {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "sha256": "652bd1bb9aec55a76fd99812147fc4f91b6a7ae75015a44b0bc9f6ec9b4f3224",
+      "line": 547
+    },
+    "compile_or_runtime_executed": false
+  },
+  "future_client_executable_sha256": null,
+  "must_preserve": [
+    "strict_weapon-action",
+    "CONTROL_OVERLAPPED",
+    "faulttrace defaultoff",
+    "server/NGO/domain",
+    "models/scene/metadata",
+    "full/metrics snapshots",
+    "V4actual andV5FAILED_SOURCE artifacts"
+  ],
+  "active_write_or_ownSQL_Unity_native_services": false
+}

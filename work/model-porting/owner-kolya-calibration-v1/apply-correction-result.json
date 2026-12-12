@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var source=(UnityEditor.ModelImporter)UnityEditor.AssetImporter.GetAtPath(DevGame.VisualSlice.EditorTools.OwnerKolyaRigValidation.Model);var importer=(UnityEditor.ModelImporter)UnityEditor.AssetImporter.GetAtPath(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Model);\nvar model=UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Model));model.name=\"OwnerKolyaCalibration\";var preview=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(model,preview);\ntry{var tool=typeof(UnityEditor.Editor).Assembly.GetType(\"UnityEditor.AvatarSetupTool\");var flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;\n tool.GetMethod(\"TransferDescriptionToPose\",flags,null,new[]{typeof(UnityEditor.SerializedObject),typeof(UnityEngine.Transform)},null).Invoke(null,new object[]{new UnityEditor.SerializedObject(source),model.transform});\n var d=source.humanDescription;var map=d.human.ToDictionary(h=>h.humanName,h=>h.boneName);var bones=model.GetComponentsInChildren<UnityEngine.Transform>().ToDictionary(t=>t,t=>true);var method=tool.GetMethods(flags).Single(m=>m.Name==\"GetHumanBones\"&&m.GetParameters()[0].ParameterType==typeof(System.Collections.Generic.Dictionary<string,string>));var wrappers=method.Invoke(null,new object[]{map,bones});tool.GetMethod(\"MakePoseValid\",flags).Invoke(null,new[]{wrappers});d.skeleton=(UnityEngine.SkeletonBone[])tool.GetMethod(\"GetSkeletonBones\",flags).Invoke(null,new object[]{model.transform});d.upperArmTwist=1;d.lowerArmTwist=1;d.upperLegTwist=1;d.lowerLegTwist=1;importer.humanDescription=d;importer.SaveAndReimport();\n return UnityEditor.AssetDatabase.LoadAllAssetsAtPath(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Model).OfType<UnityEngine.Avatar>().Select(a=>new{a.isValid,a.isHuman}).ToArray();\n}finally{UnityEngine.Object.DestroyImmediate(model);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);}\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "isValid": true,
+          "isHuman": true
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

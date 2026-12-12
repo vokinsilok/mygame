@@ -1,0 +1,54 @@
+--- rescue49-v12.py
++++ rescue49-v13.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""No-fire clinical continuation after V10 committed bandage; source preparation is not native PASS."""
++"""No-fire continuation after V12 first sedative; permit owned medicine already in Hands."""
+ import argparse
+ import asyncio
+ import fcntl
+@@ -108,7 +108,7 @@
+         need(len(raw.encode()) <= 65536, 'SUMMARY_64K_CAP');n.isolated.private_write(output/name, raw)
+     lock = os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock', os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW, 0o600)
+     fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+-    marker = n.isolated.run_path('t3-r1')/'private/rescue49-no-fire-clinical-v12-one-attempt.json'
++    marker = n.isolated.run_path('t3-r1')/'private/rescue49-no-fire-clinical-v13-one-attempt.json'
+     n.isolated.private_write(marker, json.dumps({'driver_sha256': args.driver_sha256, 'runtime_sha256': args.runtime_sha256, 'output': str(output)}))
+     args.client = args.client.absolute();args.headless = True;args.probe_metrics_only = False
+     args.probe_command_limit = 600;args.probe_status_interval = .2;args.route_id = 'rescue49-'+uuid.uuid4().hex;args.seconds = 600
+@@ -203,7 +203,7 @@
+     def quantity(actor, template):return sum(r['quantity'] for r in e.inventory(actor.view) if r['template'] == template)
+     def owned_item(actor, template):
+         return e.find([r for r in e.inventory(actor.view) if r['template'] == template and r['quantity'] >= 1
+-                       and r['parent'] == str(uuid.UUID(int=0)) and r['slot'] in (0,1)][:1],lambda r:True,'OWNED_ACCESSIBLE_MEDICAL_ITEM')
++                       and r['parent'] == str(uuid.UUID(int=0)) and r['slot'] in (0,1,9)][:1],lambda r:True,'OWNED_ACCESSIBLE_MEDICAL_ITEM')
+     async def action(actor, action_name, uid, label, target=None, part=None):
+         actor.idle_ready = False
+         if actor.idle_task:await actor.idle_task
+@@ -247,7 +247,7 @@
+         route.max_online = 1;await medic.boot();initial = await snap(medic, 'healthy48-boot')
+         before = checkpoints[48]['result']['snapshot'];need(e.money(medic.view) == before['money'] and e.ids(medic.view) == {r['uid'] for r in before['items']} and all(next(x['quantity'] for x in e.inventory(medic.view) if x['id'] == r['uid']) == r['quantity'] for r in before['items']), 'MEDIC_INITIAL_UID_MONEY')
+         need(distance(initial['current_position'],before['position']) <= .5 and -.1 <= initial['current_position']['y'] <= .45, 'ADDRESSED_PATIENT_SIDE_CURRENT_POSE')
+-        need(quantity(medic,11) == 1 and quantity(medic,12) == 1 and quantity(medic,21) == 3 and e.money(medic.view) == 9985, 'PRIOR_MEDICAL_PURCHASE_PRESERVED_NO_REPEAT')
++        need(quantity(medic,11) == 1 and quantity(medic,12) == 1 and quantity(medic,21) == 2 and e.money(medic.view) == 9985, 'PRIOR_MEDICAL_PURCHASE_PRESERVED_NO_REPEAT')
+         dead = n.read_private(ROOT/dead_evidence['path'])
+         need(dead['readonly'] == 'on' and uuid.UUID(dead['run']) == uuid.UUID(values['run_id'])
+              and len(dead['rows']) == 1 and dead['rows'][0]['kind'] == 'combat-mutant' and dead['rows'][0]['format_version'] == 1
+@@ -271,7 +271,7 @@
+         for part in range(7):
+             target = await snap(patient,'bleed-'+str(part))
+             if medical(target)['body_bleeding'][part]:target=await treatment(11,'Aid',part);need(medical(target)['body_bleeding'][part] == 0,'ACTUAL_BLEED_STOPPED')
+-        for dose in range(3):
++        for dose in range(2):
+             target=await snap(patient,'shock-'+str(dose));shock=medical(target)['shock']
+             if shock < 40:break
+             target=await treatment(21,'Aid',1);need(medical(target)['shock'] <= shock-30,'ACTUAL_SEDATIVE_SHOCK_RELIEF')
+@@ -300,7 +300,7 @@
+         except Exception:failure=failure or 'FINAL_SOURCE_CLIENT_INPUT_DRIFT'
+         if time.monotonic()-started > 600:failure=failure or 'TOTAL600_INCLUDING_CLEANUP'
+         save('binding.json',{'inputs':{str(ROOT/p):h for p,h in own['input_sha256'].items()},'driver':str(Path(__file__)),'driver_sha256':args.driver_sha256,'binding_manifest':str(args.binding_manifest.absolute()),'binding_manifest_sha256':args.binding_manifest_sha256,'source_manifest':str(args.source_manifest.absolute()),'source_manifest_sha256':args.source_manifest_sha256,'verified_source_files':len(sources),'client_build_manifest':str(args.client_build_manifest.absolute()),'client_build_manifest_sha256':args.client_build_manifest_sha256,'full_bundle_files':len(files),'client_sha256':args.client_sha256,'helper_manifest':str(args.helper_manifest.absolute()),'helper_manifest_sha256':args.helper_manifest_sha256,'helper_sha256':args.helper_sha256,'runtime':str(args.runtime.absolute()),'runtime_sha256':args.runtime_sha256})
+-        save('summary.json',{'status':'NATIVE_RESCUE_TYPED_AFTER_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in (medic,patient)],'actual_owner_client_ids':observed_clients,'scope':'NO_FIRE_MEDICAL_CONTINUATION_AFTER_V10_COMMITTED_BANDAGE','historical_six_shot_cap_status':'FAILED_EXHAUSTED','historical_corrected_V8_shots':1,'new_shots':0,'new_purchases':0,'direct_body_id_observed':False,'typed_after':'ROOT_REQUIRED','t3_go':False})
++        save('summary.json',{'status':'NATIVE_RESCUE_TYPED_AFTER_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in (medic,patient)],'actual_owner_client_ids':observed_clients,'scope':'NO_FIRE_MEDICAL_CONTINUATION_AFTER_V12_FIRST_SEDATIVE','historical_six_shot_cap_status':'FAILED_EXHAUSTED','historical_corrected_V8_shots':1,'new_shots':0,'new_purchases':0,'direct_body_id_observed':False,'typed_after':'ROOT_REQUIRED','t3_go':False})
+         fcntl.flock(lock,fcntl.LOCK_UN);os.close(lock)
+     print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_RESCUE_TYPED_AFTER_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}))
+     return 1 if failure or cleanup else 0

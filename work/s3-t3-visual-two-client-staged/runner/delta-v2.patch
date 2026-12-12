@@ -1,0 +1,32 @@
+--- visual-two.py
++++ visual-two-v2.py
+@@ -143,7 +143,7 @@
+     lock=os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     try:
+         route.live();need(telemetry.sample(time.monotonic())['authoritative_online']==0,'FRESH_ZERO_BEFORE_BOTH_NATIVE')
+-        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/visual-two-clothing-v1-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
++        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/visual-two-clothing-v2-framing-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
+         loop=asyncio.get_running_loop()
+         for sig in (signal.SIGINT,signal.SIGTERM):loop.add_signal_handler(sig,route.interrupted.set)
+         heartbeat=asyncio.create_task(route.heartbeat())
+@@ -154,11 +154,19 @@
+                 cam=s.get('owner_aim_projection',{});need(all(type(cam.get(k)) is dict and all(type(cam[k].get(x)) in (int,float) and math.isfinite(cam[k][x]) for x in ('x','y','z')) for k in ('camera_position','camera_forward')),'ACTUAL_OWNER_CAMERA_PROJECTION')
+                 await a.refresh('sealed-initial-inventory');need(item_core(e.inventory(a.view))==item_core(checkpoints[i]['items'],True) and e.money(a.view)==checkpoints[i]['money'],'INITIAL_ALL_NATIVE_VISIBLE_UID_FIELDS_MONEY')
+                 baseline[i]=phase.fields(e,a)
+-            a=route.actors[47];await a.move(5.958838,6.5,'ordinary-short-east-trader-parking')
++            for i,points in ((47,((8,2.5),(9,-1),(9,.2))),(48,((8,2.5),(9,5.5),(9,4)))):
++                for index,(x,z) in enumerate(points):await route.actors[i].move(x,z,'ordinary-clear-view-'+str(i)+'-'+str(index))
++            await asyncio.sleep(.75);route.live()
+             parked={i:await route.actors[i].command({'kind':'snapshot'},'actual-distinct-parking') for i in (47,48)}
+             for s in parked.values():
+                 phase.health(s);need(-.1<=s['current_position']['y']<=.45 and distance(s['current_position'],{'x':0,'y':0,'z':6})<=12,'REAL_FREE_GROUND_SAFE_TRADER')
+             need(2.5<=distance(parked[47]['current_position'],parked[48]['current_position'])<=5,'TWO_DISTINCT_SAFE_STANCES')
++            for i in (47,48):
++                camera=parked[i]['owner_aim_projection'];peer=parked[48 if i==47 else 47]['current_position']
++                delta=[peer[k]+(1.2 if k=='y' else 0)-camera['camera_position'][k] for k in ('x','y','z')]
++                length=math.sqrt(sum(x*x for x in delta));dot=sum(delta[j]*camera['camera_forward'][k] for j,k in enumerate(('x','y','z')))/length
++                need(math.isfinite(dot) and dot>=.85,'ACTUAL_OWNER_CAMERA_FACES_PEER_AFTER_ORDINARY_WALK')
++                proof.append({'actor':i,'ordinary_camera_peer_dot':dot,'framing_pixels_review_pending':True})
+             config={'execution_ready':True,'post_clinical48_reviewed':own['post_clinical48_reviewed'],'new_purchases_allowed':False,
+                     'owner_public_ids':{str(i):checkpoints[i]['public_id'] for i in (47,48)},'expected_uids':{str(i):[x['uid'] for x in checkpoints[i]['items']] for i in (47,48)}}
+             phase_result=await phase.clothing_phases(e,route,config)

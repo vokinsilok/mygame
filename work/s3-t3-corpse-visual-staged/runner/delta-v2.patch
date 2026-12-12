@@ -1,0 +1,39 @@
+--- corpse-two.py
++++ corpse-two-v2.py
+@@ -113,7 +113,7 @@
+     for view in ('front','side','back'):
+         points=own['corpse_walk_routes'][view];need(type(points) is list and 1<=len(points)<=8 and all(type(p) is list and len(p)==2 and all(type(x) in (int,float) and math.isfinite(x) and abs(x)<=50 for x in p) for p in points),'EXPLICIT_BOUNDED_NORMAL_CAMERA_WALK')
+     e=module('corpse_economy',ROOT/'tools/s3/economic-route.py');n=e.native
+-    metrics=module('corpse_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('corpse_phase',ROOT/'work/s3-t3-corpse-visual-staged/runner/corpse-phase.py')
++    metrics=module('corpse_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('corpse_phase',ROOT/'work/s3-t3-corpse-visual-staged/runner/corpse-phase-v2.py')
+     proposal=module('corpse_aim_proposal',ROOT/'work/s3-t3-corpse-visual-staged/aim-proposal.py')
+     values=n.isolated.load(args.run);population=n.read_private(n.isolated.run_path(args.run)/'private/population.json');runtime=n.read_private(args.runtime)
+     need(values['ready'] is True and population['seeded'] is True and values['run_id']==population['run_id']==runtime['run_id']
+@@ -123,7 +123,7 @@
+          and len(population['accounts'])==50 and values['run_id']==own['run_id'] and values['server']==own['server_id'],'EXPLICIT_FRESH_BASELINE50_NO_LOAD_CALENDAR_OR_OLD_CLINICAL')
+     before=own['typed_before'];need(before in own['input_sha256'],'ROOT_TYPED_FRESH_ZERO_CORPSE_BEFORE_REQUIRED')
+     fresh=json.loads((ROOT/before).read_text());need(fresh['run_id']==values['run_id'] and fresh['server_id']==values['server'] and fresh['corpse_entities_count']==0
+-         and fresh['readonly_startup'] is True and fresh['transaction_read_only']=='on' and fresh['default_transaction_read_only']=='on','ACTUAL_ROOT_READONLY_BEFORE_NO_EXISTING_CORPSE')
++         and fresh.get('baseline_kind')=='society-ready' and fresh.get('opening_profile_verified') is True and fresh['readonly_startup'] is True and fresh['transaction_read_only']=='on' and fresh['default_transaction_read_only']=='on','ACTUAL_ROOT_READONLY_BEFORE_NO_EXISTING_CORPSE')
+     pre=json.loads((ROOT/outer).read_text())
+     need(pre['runtime_path']==str(args.runtime.absolute()) and pre['runtime_sha256']==args.runtime_sha256 and pre['source_manifest_sha256']==args.source_manifest_sha256
+          and pre['build_manifest_sha256']==args.client_build_manifest_sha256 and pre['server_game_assembly_sha256']==server['game_assembly_sha256']
+@@ -153,7 +153,8 @@
+         need(cp['run_id']==values['run_id'] and cp['server_id']==values['server'] and cp['result']['readonly_inspection'] is True
+              and row['world_owner'] is False and row['account_id']!=values['owner_account'] and row['account_id']==s['character_id']
+              and s['health']==100 and s['blood_ml']==5000 and s['life']=='Conscious','SEALED_ORDINARY_HEALTHY_BASELINE')
+-        need(s['money']==10000 and s['general_xp']==0 and s['ammunition']>=2 and len(s['items'])==18,'PRISTINE_DEFAULT_ORDINARY_KIT_NOT_EARNED_PROGRESS')
++        need(row.get('kind')=='society-ready' and s['money']==100000 and s['general_xp']==100000 and s['ammunition']==60 and len(s['items'])==18
++             and set(s['skills'])=={'Strength','Endurance','Weapons','Medicine','Repair','Crafting','Gathering','Trading','ArtifactSearch'} and all(x==80000 for x in s['skills'].values()),'EXACT_STOCK_SOCIETY_READY_SYNTHETIC_PREHISTORY_NOT_EARNED_PROGRESS')
+         checkpoints[i]=s;credential=n.read_private(n.isolated.run_path(args.run)/f'private/client-{i:02}.json',2048)
+         route.actors[i]=e.Actor(route,i,row,credential)
+     lock=os.open(n.isolated.run_path(args.run)/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+
+--- corpse-phase.py
++++ corpse-phase-v2.py
+@@ -1,4 +1,4 @@
+-"""One real ordinary shot only, then readonly dead/corpse evidence and bounded human-camera windows."""
++"""One real society-ready ordinary shot; wallet fee derives sealed before, never a fixed basic wallet."""
+ import asyncio
+ import hashlib
+ import json

@@ -1,0 +1,114 @@
+{
+  "schema": "devgame-s3-storage-headwake-v3-source-packet-v1",
+  "status": "SOURCE_PREPARED_REVIEW_PENDING",
+  "execution_ready": false,
+  "actual_execution": false,
+  "profile": "perimeter14-fifo-storage-v3-head-wake",
+  "write_scope": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-headwake-v3-staged",
+  "files": {
+    "load-clients-storage-headwake-v3.py": {
+      "sha256": "77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178",
+      "bytes": 67722
+    },
+    "before/load-clients-activity-storage-v2.py": {
+      "sha256": "7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68",
+      "bytes": 64839
+    },
+    "headwake-v3.patch": {
+      "sha256": "97504558b8fa3feb5637bacf28116d1af2f847aa788c1b8e9c8cf7357a97b8a8",
+      "bytes": 6031
+    },
+    "README.md": {
+      "sha256": "265db77c831495765f56ef09db754bb18f1a41cb342f4c3e023e227c874ec7ce",
+      "bytes": 5476
+    },
+    "source-checks.json": {
+      "sha256": "6f51701e8339db8f8250bd2ce47d9c64848759af5c7ffe83e33842824d20941c",
+      "bytes": 1774
+    }
+  },
+  "inputs": {
+    "frozen_v2_driver": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-clients-activity-storage-v2.py",
+      "sha256": "7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68"
+    },
+    "frozen_v2_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/activity-storage-v2/manifest.json",
+      "sha256": "13f59e947019604ac4f7148d9f36687f3e96df66859d14db1df6959a9e36353e"
+    },
+    "active_driver": {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/load-clients.py",
+      "sha256": "f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c"
+    },
+    "canonical_source_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/source-pins.json",
+      "sha256": "f1ed11f7e58ef50227d9ba7a535d85994c27a0bf16637affe726781ceec07632"
+    },
+    "canonical_build_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/FROZEN_BUILD_HASHES.json",
+      "sha256": "950aa861133eea7f28d1400a099e624e11e3ba397e90a613d0401d0b671c859f"
+    },
+    "canonical_compile_witness": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-38-posture-qa/compile-witness.json",
+      "sha256": "d1f196acf8a2d0ad5510dc1784c634ba9a6eae744e4f3c13479ce01e95f079a6"
+    },
+    "actual_failed_v2_summary": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261103-172533-c71cd1f3/summary.json",
+      "sha256": "8c2561eaadca803f9fd8eb3bb74372847a10bd066d8ce7fb3c09b05c32ab7ff6"
+    }
+  },
+  "root_path_delta": {
+    "before": "Path(__file__).resolve().parents[2]",
+    "after": "Path(__file__).resolve().parents[3]",
+    "equivalent_root": "/Users/vokinsilok/DevGame",
+    "parent_explicitly_authorized": true
+  },
+  "source_change_contract": {
+    "head_only_level_event": true,
+    "concurrent_service_limit": 1,
+    "ordinary_cadence_seconds": 15,
+    "idle_floor_seconds": 0.1,
+    "one_anchor_prep_existing_move": true,
+    "no_Actor_delta_beyond_anchor_prep": true,
+    "fifo_roles_and_capacities_unchanged": true,
+    "coverage_deadline_and_actual_return_unchanged": true,
+    "late_credit_zero": true,
+    "active_and_resource_caps_unchanged": true,
+    "new_RPC_or_native_kind": false
+  },
+  "static_proof": {
+    "inverse_sha256": "7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68",
+    "inverse_equal_before": true,
+    "Actor_except_anchor_prep_equal_before": true,
+    "AST_not_executed": true,
+    "tests_not_executed": true
+  },
+  "future_binding": {
+    "runtime": null,
+    "phase": null,
+    "outer_bridge": null,
+    "outer_profile": null,
+    "once_marker": null,
+    "RO50_assessment_path": null,
+    "RO50_assessment_sha256": "b8e8790c772bea70df279d046b0e85659235db30afd2bd1539d7bd058c397d85",
+    "RO50_decoded_path": null,
+    "RO50_decoded_sha256": "1e1ae9038240aa122c7034d704fbac31f4432afba6849245ca39d58f44c8a6be",
+    "resource_binding": null,
+    "source_review_accepted": false
+  },
+  "limits": {
+    "smoke_seconds": 240,
+    "load_seconds": 600,
+    "soak_seconds": 28800,
+    "storage_roles": 14,
+    "smoke_storage_roles": 5,
+    "concurrent_service_limit": 1,
+    "source_only": true
+  },
+  "claims": {
+    "runtime_PASS": false,
+    "T3_PASS": false,
+    "all5_storage_within240_verified": false,
+    "old_failed_run_preserved": true
+  }
+}

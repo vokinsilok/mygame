@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ServiceOffersServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ServiceOffersServer.cs
+@@ -15,7 +15,7 @@
+         {
+             string action=(string)args["action"];var parameters=args["params"] as JObject??throw new InvalidOperationException("Не указана услуга");
+             if(!S3NeedsOffer(action,parameters))throw new InvalidOperationException("Для этого действия предварительная оплата не требуется");
+-            var draft=new S3Work{Actor=work.Actor,Operation=work.Operation,Now=work.Now,Request=work.Request,Realm=work.Realm.Copy(),Characters=work.Characters.ToDictionary(p=>p.Key,p=>p.Value.Copy()),Sessions=work.Sessions,Reservations=work.Reservations};
++            var draft=new S3Work{Actor=work.Actor,Operation=work.Operation,Now=work.Now,Request=work.Request,Realm=work.Realm.Copy(),Characters=work.Characters.ToDictionary(p=>p.Key,p=>p.Value.Copy()),Sessions=work.Sessions,Reservations=work.Reservations,S4CollisionPins=work.S4CollisionPins};
+             ApplyS3ServiceUnchecked(draft,action,parameters);
+             work.Detail["service"]=DescribeS3Service(work.Realm,work.Characters,draft,action,parameters);work.Message="Проверьте услугу, условия и полную стоимость";
+         }

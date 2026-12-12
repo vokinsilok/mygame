@@ -1,0 +1,119 @@
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
+@@ -20,7 +20,7 @@
+         public void ApplyWeaponKick(float amount)
+         {
+ #if !UNITY_SERVER
+-            if(IsOwner&&float.IsFinite(amount))pitch=Mathf.Clamp(pitch-Mathf.Clamp(amount,0,8),-85,85);
++            if(IsOwner&&float.IsFinite(amount)){if(VehicleSeated.Value)ApplyVehicleSeatKick(amount);else pitch=Mathf.Clamp(pitch-Mathf.Clamp(amount,0,8),-85,85);}
+ #endif
+         }
+         public bool ServerIsSprinting { get; private set; }
+@@ -122,10 +122,12 @@
+                 Cursor.visible = false;
+             }
+ #endif
++            VehicleSeatNetworkSpawn();
+         }
+ 
+         public override void OnNetworkDespawn()
+         {
++            VehicleSeatNetworkDespawn();
+             controller.enabled = false;
+             vitals?.Suspend();
+             vitals=null;
+@@ -149,6 +151,7 @@
+         public void SetServerState(Vector3 position, float health)
+         {
+             if (!IsServer) throw new InvalidOperationException("PROTO_SERVER_REQUIRED");
++            ClearVehicleSeatForRestore();
+             controller.enabled = false;
+             ResetLocomotion();
+             transform.position = position;
+@@ -177,7 +180,7 @@
+         [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable, InvokePermission = RpcInvokePermission.Owner)]
+         private void MoveRpc(uint sequence, float x, float z, float yaw, bool sprint, RpcParams rpc = default)
+         {
+-            if (!IsServer || rpc.Receive.SenderClientId != OwnerClientId || !HasServerAuthority()) return;
++            if (!IsServer || rpc.Receive.SenderClientId != OwnerClientId || !HasServerAuthority() || VehicleSeated.Value || vehicleExitPending || Time.realtimeSinceStartupAsDouble < vehicleWalkingAllowedAfter) return;
+             if (inputGate.TryAccept(new MovementIntent(sequence, x, z, yaw, sprint), Time.realtimeSinceStartupAsDouble))
+                 LastAcceptedInputSequence.Value = sequence;
+             else RejectedInputCount.Value++;
+@@ -205,6 +208,7 @@
+         private bool HasLeaseAuthority()
+         {
+             if (IsServer && Authority != null && Authority.IsActive(Time.realtimeSinceStartupAsDouble)) return true;
++            InvalidateServerVehicleSeat("lease");
+             Ready.Value = false;
+             controller.enabled = false;
+             return false;
+@@ -213,15 +217,17 @@
+         public void DetachServerBody()
+         {
+             if (!IsServer) throw new InvalidOperationException("PROTO_SERVER_REQUIRED");
++            InvalidateServerVehicleSeat("disconnect");
+             // Lease больше не даёт управление, но живое оставленное тело остаётся целью мировой физики.
+             restorePending=false;Ready.Value=false;locomotionVelocity=Vector3.zero;verticalSpeed=0;
+             serverLadder=null;vaulting=false;ServerIsMoving=false;ServerIsSprinting=false;
+-            controller.enabled=Health.Value>0;
++            controller.enabled=Health.Value>0&&!vehicleExitPending;
+         }
+ 
+         public void StopServerSimulation()
+         {
+             if (!IsServer) throw new InvalidOperationException("PROTO_SERVER_REQUIRED");
++            InvalidateServerVehicleSeat("simulation-stop");
+             restorePending = false;
+             Ready.Value = false;
+             controller.enabled = false;
+@@ -275,11 +281,13 @@
+             { vitals?.Suspend();return; }
+             if (Health.Value <= 0)
+             {
++                InvalidateServerVehicleSeat("death");
+                 // Сохранённое мёртвое тело доступно для respawn RPC, но не оставляет невидимую стоячую капсулу.
+                 controller.enabled = false; ServerIsMoving = false; ServerIsSprinting = false;
+                 if (restorePending) CompleteRestore();
+                 return;
+             }
++            if (AdvanceVehicleSeat(Time.fixedDeltaTime)) return;
+             float delta = Time.fixedDeltaTime;
+             Vector3 horizontal = Vector3.zero;
+             bool sprintRequested=false;
+@@ -368,7 +376,7 @@
+         private void Update()
+         {
+             if (!IsSpawned) return;
+-            if (!IsServer)
++            if (!IsServer && !VehicleSeated.Value)
+             {
+                 transform.position = Vector3.Lerp(transform.position, Position.Value, 1 - Mathf.Exp(-18 * Time.deltaTime));
+                 transform.rotation = Quaternion.Euler(0, Yaw.Value, 0);
+@@ -378,6 +386,7 @@
+             double now = Time.realtimeSinceStartupAsDouble;
+             if ((diagnosticInput || diagnosticRaw) && now >= diagnosticExpires) ClearDiagnosticInput();
+             CaptureNativeDiagnostics(now);
++            if (VehicleSeated.Value) { UpdateVehicleSeatLook(); return; }
+             if (diagnosticRaw) { NativeDiagnostics.source = "raw-diagnostic"; return; }
+             if (!presentationBlocked && presentationChangedFrame != Time.frameCount && Application.isFocused && Input.GetKeyDown(KeyCode.Escape))
+             {
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs
+@@ -29,7 +29,7 @@
+         public readonly NetworkVariable<bool> ExtendedLocomotionEnabled=new NetworkVariable<bool>();
+         public const float S2WalkSpeed=1.5f,S2RunSpeed=3.2f,S2SprintSpeed=5.5f,S2CrouchSpeed=1.2f,S2ProneSpeed=.5f,S2SwimSpeed=1.2f;
+         public const float JumpStaminaCost=10,VaultStaminaCost=20;
+-        public Vector3 ServerEyePosition=>FootPosition+Vector3.up*EyeHeight(Stance.Value)+(Quaternion.Euler(0,Yaw.Value,0)*Vector3.right)*Lean.Value;
++        public Vector3 ServerEyePosition=>VehicleSeated.Value&&serverVehicleEye!=null?VehicleSeatEyePosition:FootPosition+Vector3.up*EyeHeight(Stance.Value)+(Quaternion.Euler(0,Yaw.Value,0)*Vector3.right)*Lean.Value;
+         private PrototypeLocomotionBindings bindings=new PrototypeLocomotionBindings();
+         public void ConfigureLocomotionBindings(PrototypeLocomotionBindings value){if(value==null)throw new ArgumentNullException(nameof(value));value.Validate();bindings=value.Copy();}
+         public PrototypeLocomotionBindings GetLocomotionBindings()=>bindings.Copy();
+@@ -65,7 +65,7 @@
+         [Rpc(SendTo.Server,Delivery=RpcDelivery.Unreliable,InvokePermission=RpcInvokePermission.Owner)]
+         private void LocomotionRpc(uint sequence,byte stance,bool walk,float lean,float vertical,uint jump,uint vault,bool armed,RpcParams rpc=default)
+         {
+-            if(!IsServer||!ExtendedLocomotion||rpc.Receive.SenderClientId!=OwnerClientId||!HasServerAuthority())return;double now=Time.realtimeSinceStartupAsDouble;
++            if(!IsServer||!ExtendedLocomotion||rpc.Receive.SenderClientId!=OwnerClientId||!HasServerAuthority()||VehicleSeated.Value||vehicleExitPending||Time.realtimeSinceStartupAsDouble<vehicleWalkingAllowedAfter)return;double now=Time.realtimeSinceStartupAsDouble;
+             locomotionTokens=Math.Min(10,locomotionTokens+Math.Max(0,now-locomotionRefill)*40);locomotionRefill=now;if(locomotionTokens<1){RejectedInputCount.Value++;return;}locomotionTokens--;
+             if(stance>2||!float.IsFinite(lean)||!float.IsFinite(vertical)||Mathf.Abs(lean)>1||Mathf.Abs(vertical)>1||hasLocomotionSequence&&unchecked((int)(sequence-lastLocomotionSequence))<=0){RejectedInputCount.Value++;return;}
+             hasLocomotionSequence=true;lastLocomotionSequence=sequence;locomotionReceived=now;intentStance=(PrototypeStance)stance;intentWalk=walk;intentLean=lean;intentVertical=vertical;

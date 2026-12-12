@@ -1,0 +1,228 @@
+{
+  "status": "SOURCE_READY_RUNTIME_NOT_VERIFIED",
+  "run": "t3-calendar-r2",
+  "run_id": "f78798d1c86f419b9a4d4fa711a9a2b3",
+  "server_id": "9ad97ba5-b67b-4e9a-894f-e84f73a7c063",
+  "independent600_failure_sha256": "5d40c9d6083b0a85ae7544c684c6f260596caa5c4962ce8f9f5ad1084ee1cd35",
+  "original900_macro_failed": true,
+  "original600_remaining_complete": false,
+  "only_remaining_ordinals": [
+    4,
+    6
+  ],
+  "routes": [
+    {
+      "ordinal": 4,
+      "file": "04-expired-cupboard-withdraw.json",
+      "original_sha256": "5278f2fba10866c059bff64b740fd274dd95d6d82b1eadce9bb63447a00ae0c2",
+      "new_sha256": "e84128e61a0bb2b8249c3f00b7dd33db2bcfaaec329cab03f51d62f5b19c81aa",
+      "entrance_stance_xz": [
+        -8.5,
+        6
+      ],
+      "old_business_requests_preserved": true,
+      "business": [
+        {
+          "id": "enter",
+          "kind": "request",
+          "action": "storage",
+          "args": {
+            "command": "EnterBunker",
+            "bunker": "e8809aae-6111-9d8d-22b2-9dd1d65c768e",
+            "point": "faction"
+          },
+          "operation": "a8f4abee-aa7b-525b-88a0-baf4a19c6bbf",
+          "timeout": 25
+        },
+        {
+          "id": "expired-deposit",
+          "kind": "request",
+          "action": "storage",
+          "args": {
+            "command": "DepositCupboard",
+            "equipment": "1ee73c4d-6bb7-885d-76e5-66720119c085",
+            "item": "3fb08c59-9242-4b1a-92e1-19e328b70230"
+          },
+          "operation": "dd2b3e37-2b2a-55ca-ae4e-6fc1f56d8169",
+          "timeout": 25,
+          "allow_error": true,
+          "expect": {
+            "status": "response_error"
+          }
+        },
+        {
+          "id": "withdraw-exact-uid",
+          "kind": "request",
+          "action": "storage",
+          "args": {
+            "command": "WithdrawCupboard",
+            "equipment": "1ee73c4d-6bb7-885d-76e5-66720119c085",
+            "item": "2c13ec2f-093a-4637-a061-411b4e158d99"
+          },
+          "operation": "763958bf-17ae-571d-8026-b50bdf55251a",
+          "timeout": 25
+        }
+      ],
+      "new_readonly_permission_operation": "02cc7753-7798-54a9-8bfc-b9d150162740",
+      "origin_bounds": {
+        "x": [
+          -9.5,
+          -8.1
+        ],
+        "y": [
+          -0.1,
+          3.2
+        ],
+        "z": [
+          5.5,
+          6.5
+        ]
+      }
+    },
+    {
+      "ordinal": 6,
+      "file": "06-expired-cupboard-withdraw.json",
+      "original_sha256": "0c84d4295ba6af62a0d395c6bac88978764367b6136cf04f0d29a5e30157d0be",
+      "new_sha256": "2138ea93ec436558854a2d4ddf8919913d2c314e902a868a6fa9212dd4cc1c80",
+      "entrance_stance_xz": [
+        -4.5,
+        6
+      ],
+      "old_business_requests_preserved": true,
+      "business": [
+        {
+          "id": "enter",
+          "kind": "request",
+          "action": "storage",
+          "args": {
+            "command": "EnterBunker",
+            "bunker": "fd2d69c0-775d-b27a-e0ec-4c93681e32c6",
+            "point": "shared"
+          },
+          "operation": "3391d0b8-a2cc-5bf1-a557-83809e6391f6",
+          "timeout": 25
+        },
+        {
+          "id": "expired-deposit",
+          "kind": "request",
+          "action": "storage",
+          "args": {
+            "command": "DepositCupboard",
+            "equipment": "34ab4799-b67b-4ceb-0568-d22fd7c657b8",
+            "item": "9d8bfa80-c525-4f9f-8246-1cf9c65bddc4"
+          },
+          "operation": "e88d7150-3e23-50e3-b404-ac9242409646",
+          "timeout": 25,
+          "allow_error": true,
+          "expect": {
+            "status": "response_error"
+          }
+        },
+        {
+          "id": "withdraw-exact-uid",
+          "kind": "request",
+          "action": "storage",
+          "args": {
+            "command": "WithdrawCupboard",
+            "equipment": "34ab4799-b67b-4ceb-0568-d22fd7c657b8",
+            "item": "04777fc8-4dce-4701-8344-0f4031a2c5c9"
+          },
+          "operation": "23bd5e72-3dd4-540a-8790-d429b3de8f09",
+          "timeout": 25
+        }
+      ],
+      "new_readonly_permission_operation": "ac7d288e-c16c-5b60-b167-ca53b2808bd8",
+      "origin_bounds": {
+        "x": [
+          -5.7,
+          -4.0
+        ],
+        "y": [
+          -0.1,
+          0.6
+        ],
+        "z": [
+          5.5,
+          6.5
+        ]
+      }
+    }
+  ],
+  "renewed_expected": {
+    "4": {
+      "bunker": "e8809aae-6111-9d8d-22b2-9dd1d65c768e",
+      "PaidUntilUnixSeconds": 1794134840,
+      "Debt": 0,
+      "DebtRecorded": false,
+      "cupboard": "1ee73c4d-6bb7-885d-76e5-66720119c085",
+      "item": "2c13ec2f-093a-4637-a061-411b4e158d99",
+      "quantity": 6,
+      "expected_owner": "DG-b056ce88348b7b1c9ac01d0f5a0901a7"
+    },
+    "6": {
+      "bunker": "fd2d69c0-775d-b27a-e0ec-4c93681e32c6",
+      "PaidUntilUnixSeconds": 1794134843,
+      "Debt": 0,
+      "DebtRecorded": false,
+      "cupboard": "34ab4799-b67b-4ceb-0568-d22fd7c657b8",
+      "item": "04777fc8-4dce-4701-8344-0f4031a2c5c9",
+      "quantity": 6,
+      "expected_owner": "DG-53b715d085340b240ee460a39d5096bb"
+    }
+  },
+  "actor4_actual_before": {
+    "owner_public_id": "DG-b056ce88348b7b1c9ac01d0f5a0901a7",
+    "money": 0,
+    "position": {
+      "x": -9.3,
+      "y": 3.02186966,
+      "z": 6.0
+    },
+    "fresh_enter_can": false,
+    "distance_to_entrance": 3.1018859169912285,
+    "production_radius": 3
+  },
+  "actor4_no_enter_deposit_withdraw_RPC_sent": true,
+  "source_fall_review": {
+    "observed_roof_source": "S2 workshop partition x[-9.625,-9.375]/top3; currentfoot3.02187",
+    "target_floor_top": 0.29,
+    "predicted_drop_metres": 2.7,
+    "threshold_or_landing_damage_in_inspected_MoveExtended": "none; gravity/CharacterController.Move only, IPrototypeVitals.Advance has delta/moving/sprint notheight",
+    "runtime_safety_not_claimed": true,
+    "guard": "actuallandingY<=.6/life0/bloodsame and fresh server enter.can=true before stable Enter RPC",
+    "no_QA_teleport_or_HP_reset": true
+  },
+  "files": {
+    "work/s3-t3-stand/stands/t3-calendar-r2/private/calendar-independent-business-ind-r2-49413fc3/summary.json": "5d40c9d6083b0a85ae7544c684c6f260596caa5c4962ce8f9f5ad1084ee1cd35",
+    "work/s3-t3-stand/stands/t3-calendar-r2/evidence/inspect-world-cal-ind-r2-49413fc3-047.json": "f77733c3c4e17073b75624233a09ec68f67a0d9da7bab8f462e8bd2ace49032b",
+    "work/s3-t3-stand/stands/t3-calendar-r2/private/native-9b155d996e9047ccae545e78b4526cfc/step-0003.json": "2523437d9fa1e70f81a93f0e5dc765c83a08df802f262cedf306cd619ee76f5a",
+    "work/s3-t3-stand/stands/t3-calendar-r2/private/native-9b155d996e9047ccae545e78b4526cfc/step-0004.json": "b57dfd0b1fe1b74ffed255e8e127c4afe8ff128aea14503e6c84d47d4fbc9ed3",
+    "work/s3-t3-stand/stands/t3-calendar-r2/private/native-9b155d996e9047ccae545e78b4526cfc/summary.json": "46c61ad4378a9921da8c3394ab9b95eb5e3b367b3337a0c5f6a99156da45b9f0",
+    "work/s3-t3-stand/stands/t3-calendar-r2/private/calendar-ind-r2-49413fc3-withdraw/index.json": "946db5915a16c9ad6aa41bfdf311c7b92ba81db1af5278d2564650048f752e54",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs": "4c5691732377a5bf10143f3d304328096e7d5f0c71e1aae934444ecfc22a752d",
+    "packages/com.devgame.prototype/Runtime/Core/IPrototypeVitals.cs": "3d41bbff03a338a9c5707fd52488d0031da3980c155ed27f6c85b3d43316a5e0",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3WorldPresentation.cs": "07e426b73df49da22437cbc4664b488fe7ef491617edbce5596e6244f67ed8fd",
+    "work/s3-t3-navigation/scene-colliders-south.json": "ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9",
+    "tools/s3/calendar-route.py": "3a0ead14917afe7bf1d9b1f44d616105ee4a8da24f0e07d9a38de35c0097024d",
+    "work/s3-t3-calendar-prep/independent-business-r2/independent-business.py": "b97ba3510ca0d4c060076307c40394f669954ef2451d276b5d4eacc53bd1ea3b",
+    "work/s3-t3-calendar-prep/independent-business-r2/manifest.json": "76e187c814ea549f144f7c0474870da5286fd89b8136d3d81721f04ba8002865"
+  },
+  "fresh_root_postpartial": {
+    "world": "work/s3-t3-stand/stands/t3-calendar-r2/evidence/inspect-world-independent-partial-after.json",
+    "world_sha256": "50d7439f18cd01392e61ddbfd6a0c4adb35bec7c187da5fec3613c6dfd1d84e7",
+    "actor_captures": {
+      "4": {
+        "actual_capture": "work/s3-t3-stand/stands/t3-calendar-r2/evidence/c4a26ac4-46e9-4be5-be4e-8e92881a6e4e-inspect-independent-partial-after-4.json",
+        "actual_capture_sha256": "d6da10cf743a3c1ecc478b2ce13505a220dd7156d73bd4034fff64fb3cdad4cb"
+      },
+      "6": {
+        "actual_capture": "work/s3-t3-stand/stands/t3-calendar-r2/evidence/822901b7-a986-494e-a704-dbabcc362a71-inspect-independent-partial-after-6.json",
+        "actual_capture_sha256": "148880cbf22fb69352e20225b299a7fabfa8dade37094580a585b5dc9382cd0f"
+      }
+    },
+    "money0_rentpaid_debt0_existingCupboardUID6_not_already_withdrawn": true
+  }
+}

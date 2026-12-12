@@ -1,0 +1,44 @@
+--- fresh-phases/prepare-fresh-population.py
++++ fresh-phases-r4-material/prepare-fresh-population-r4.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Fresh awake/soak population once through unchanged production iso.population and external fixture."""
++"""Fresh R4 material candidate once through unchanged production population and historical cache11."""
+ import argparse
+ import fcntl
+ import hashlib
+@@ -47,15 +47,17 @@
+ def main():
+     global OUT
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',choices=RUNS,required=True);p.add_argument('--execute-owned-fresh-population',action='store_true')
+-    for n in ('manifest-sha256','binding','binding-sha256','output'):p.add_argument('--'+n,required=True)
+-    a=p.parse_args();need(a.execute_owned_fresh_population,'EXPLICIT_ROOT_FRESH_POPULATION_FLAG');m=read({'path':str(HERE/'manifest.json'),'sha256':a.manifest_sha256});need(sha(Path(__file__))==m['wrapper_sha256'],'REVIEWED_FRESH_WRAPPER')
++    for n in ('manifest','manifest-sha256','binding','binding-sha256','output'):p.add_argument('--'+n,required=True)
++    a=p.parse_args();need(a.execute_owned_fresh_population and Path(a.manifest).parent==HERE,'EXPLICIT_ROOT_FRESH_POPULATION_FLAG');m=read({'path':a.manifest,'sha256':a.manifest_sha256});need(sha(Path(__file__))==m['wrapper_sha256'] and m.get('execution_ready') is True,'REVIEWED_CURRENT_MANIFEST_PENDING_BEFORE_IMPORT')
+     b=read({'path':a.binding,'sha256':a.binding_sha256});need(b.get('execution_ready') is True and b.get('actual_phase_binding_reviewed') is True and b['run']==a.run,'ROOT_ACTUAL_PHASE_BINDING_PENDING')
+     signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('FRESH_POPULATION180_TIMEOUT')));signal.alarm(180)
+     def preserved():
+-        need(all(sha(Path(n))==h for n,h in m['immutable_sha256'].items()),'SOURCE_AND_ACTIVE_FIXTURE_IMMUTABLE');sources=read(m['source459']);need(len(sources)==459 and all(sha(ROOT/n)==h for n,h in sources.items()),'WHOLE459_GAME33_EXACT')
+-        build=read(m['game_build'])
+-        for key,count in (('Mac33',311),('LinuxARM64r18',956)):
+-            z=build['builds'][key];path=Path(z['path']);need(z['full_file_count']==len(z['files'])==count and {str(q.relative_to(path)):sha(q) for q in path.rglob('*') if q.is_file()}==z['files'],'FULL_MAC33_LINUX18_BYTES')
++        need(all(sha(Path(n))==h for n,h in m['immutable_sha256'].items()),'SOURCE_AND_ACTIVE_FIXTURE_IMMUTABLE');sources=read(m['current_source']);need(len(sources)==m['expected_counts']['source_files']==587 and all(sha(ROOT/n)==h for n,h in sources.items()),'WHOLE_CURRENT587_SOURCE_EXACT')
++        build=read(m['current_build']);witness=read(m['current_compile_witness'])
++        need(build['source_flat_pins_sha256']==witness['source_flat_pins_sha256']==m['current_source']['sha256'] and witness['source_files']==587 and witness['sources_unchanged'] is True and witness['build_exit_code']==witness['linux_build_exit_code']==witness['windows_build_exit_code']==0,'CURRENT587_COHERENT_BUILD_WITNESS')
++        need(build['profile']=='s3.0.0-dev' and build['ngo']==204 and build['character_format']==6 and build['corpse_format']==3 and m['build_keys']=={'client':'Mac36','server':'LinuxARM64r21'},'EXPLICIT_MATERIAL_BUILD_PROFILE')
++        for role in ('client','server'):
++            key=m['build_keys'][role];count=m['expected_counts'][role+'_full_bundle_files'];z=build['builds'][key];path=Path(z['path']);need(type(count) is int and z['full_file_count']==len(z['files'])==count and not any(q.is_symlink() for q in path.rglob('*')) and {str(q.relative_to(path)):sha(q) for q in path.rglob('*') if q.is_file()}==z['files'],'FULL_CURRENT_CLIENT_SERVER_BYTES')
+         cp=read(m['cache_compile_proof']);cache=Path(cp['cache_root']);need(cp['status']=='EXTERNAL_SCENE_FIXED_FIXTURE_COMPILED' and cp['manifest_source_sha256']==m['source_manifest_sha256'] and cp['source459_exact_before_after'] is True and cp['production_inputs34_exact_before_after'] is True and cp['active_fixture_and_corpse_inputs_untouched'] is True and cache==CACHE_SCOPE/'cache/Release/net10.0' and cache.is_dir() and not any(q.is_symlink() for q in (cache,*cache.parents)),'FIXED_ROOT_COMPILED_CACHE')
+         files=list(cache.rglob('*'));need(len(files)==len(cp['cache_files_sha256'])==11 and all(q.parent==cache and q.is_file() and not q.is_symlink() for q in files) and {q.name:sha(q) for q in files}==cp['cache_files_sha256'],'ACTUAL_CACHE11_EXACT_NO_EXTRA_DIR_SYMLINK');return cache/'ScenarioFixture.SceneFixed.dll'
+     fixture=preserved();need(sha(fixture)==b['cache_fixture_sha256']==m['cache_fixture_sha256'],'EXPLICIT_REVIEWED_CACHE_DLL')
+@@ -69,8 +71,8 @@
+         fcntl.flock(stream,fcntl.LOCK_EX|fcntl.LOCK_NB);v=iso.load(a.run);need(v['run_id']==b['run_id'] and v['server']==b['server_id'] and not v.get('owner_account') and not v.get('sustain_supplies'),'STILL_FRESH_UNDER_FIXTURE_LOCK')
+         marker=stand/'private/external-fixture-fresh-population-v1-once.json';report_path=stand/'evidence/population-seed.json';absent=(stand/'private/population.json',stand/'private/load-sites.json',report_path,marker)
+         need(all(not q.exists() and not q.is_symlink() for q in absent) and not list((stand/'private').glob('client-*.json')),'FIRST_PREPARE_ONLY_NO_OLD_POPULATION_CREDENTIALS_REPORT_OR_MARKER')
+-        layout,layout_sha=iso.load_sites_report(Path(m['layout_path']),m['layout_sha256']);need(layout_sha==m['layout_sha256'],'GENUINE_CURRENT4SCENE_R3_REPORT');iso.prove_common(v);preserved()
+-        save(out/'binding.json',{'binding_sha256':a.binding_sha256,'common_ready_proof':b['common_ready_proof'],'cache_fixture_sha256':sha(fixture),'pre_config_sha256':sha(iso.config_path(a.run))});save(marker,{'purpose':'ONE_FRESH_POPULATION_ATTEMPT_NO_RETRY','run':a.run,'run_id':v['run_id'],'server_id':v['server'],'binding_sha256':a.binding_sha256,'output':str(out)})
++        need(m['layout_path']==str(ROOT/'work/s3-t3-load/load-sites-s3b-r4.json'),'FIXED_R4_PATH');layout,layout_sha=iso.load_sites_report(Path(m['layout_path']),m['layout_sha256']);need(layout_sha==m['layout_sha256'],'GENUINE_CURRENT4SCENE_R4_REPORT');iso.prove_common(v);preserved()
++        save(out/'binding.json',{'binding_sha256':a.binding_sha256,'current_source':m['current_source'],'current_build':m['current_build'],'current_R4_sha256':layout_sha,'cache_compile_proof_is_historical459_not_current587':True,'common_ready_proof':b['common_ready_proof'],'cache_fixture_sha256':sha(fixture),'pre_config_sha256':sha(iso.config_path(a.run))});save(marker,{'purpose':'ONE_FRESH_POPULATION_ATTEMPT_NO_RETRY','run':a.run,'run_id':v['run_id'],'server_id':v['server'],'binding_sha256':a.binding_sha256,'output':str(out)})
+         original=iso.FIXTURE
+         try:
+             iso.FIXTURE=fixture;iso.population(v,prepare_population=True,sustain_supplies=True,load_sites=Path(m['layout_path']))

@@ -1,0 +1,51 @@
+# DevGame — текущее состояние
+
+11.12.2026, МСК. Цель владельца: закончить С5 как работающую игру. С5 и Т5 ещё не завершены; приёмка владельцу автоматически не присваивается. Старые переданные AGENTS отменены 09.12. Действуют сохранность данных, адресные проверки на нескольких клиентах, массовая и длительная нагрузка только в заключительном Т5, уборка неиспользуемых бинарников. Новых агентов нет.
+
+## Установленная игра и следующая сборка
+
+Текущая установка **102 / QA43**, protocol211: actual launcher43 installer,5437exact/codesign0; manifest28c4cb9a…/witness059b99c1…. Strict102world/common41 запущены, новые каталоги могут быть приняты обычнымCAS; nativeBeltActor1 в работе. До законченнойconservation50 не считатьnativepass. Предыдущая установка **101 / QA42**, protocol210: actual packaged launcher42 installer, 5437 точных файлов, codesign0. ARM84/Mac101/Windows77 собраны из26635 одинаковых входов, source9805458c…, manifest334f96ca8fec48afbc54e13a7fd8c6098eb582e2ca58d3f03c9cdb7ce9724c44, witness18cc5a99…. Резервная установленная100 / QA41 сохранена. Windows компилируется; native Windows дляС4/С5 не выполнен и не исключён владельцем.
+
+**Active102, protocol211: preflight и coherent ARM85/Mac102/Windows78 завершены, всеexit0/26690inputs/безdrift. Source17b9cdb5d347243908d99ef8d1b29edf1ec11b4e371037637cff3a7754dc647e, manifest28c4cb9a646564d414f67085b92f649ed656ecd57e159957ef533f88eab63c73, witness059b99c1a677834d0284ef309e2888b9ff3fbb4ed34ff78e13a9103c4c2a9049. LocalQA43 готовится к подписи/установке.** Замороженную101 и её manifests не меняли. После freeze102 не менять product sources или pinned evidence до завершения этой тройки. Runtime102/доставка43/установка готовы; начат обычный native102 прогон, фактическое наличие новых предметов ещё сверяется. Старые210иранниеwriter/client сюда больше не запускать.
+
+102 включает:
+
+- Собственный ППС9, template36, магазин37 на30патронов, существующий9×19 template35. Независимый патронник, сохранение старого магазина, затворная задержка, износ/задержка/H/M/Origin. Автоматический огонь0,12с с прежним stable operation/retry и единственным pending; прочее оружие0,22с. Бюджет18000 — только проверенная граница памяти, не доказательство1000клиентов/производительности.
+- Собственная модель5частей/2LOD (16696/6340tris), материалы,2иконки, FP/полный remote prefab. FP stock скрыт только у владельца, прицел не пересекается с прикладом. Canonical muzzle/IK/магазин/затвор проверены.
+- Новый public FirearmMotion29байт: template/flags/pitch/action timeline/ephemeral confirmed-shot sequence/time, безUID/body/ammo/H/M. Серверный owner/session/authority/life/sleep/hand/body контроль сохранён. Эффекты публикуются после реального committed projectile; replay не создаёт новый эффект. S9remote показывает ADS/pitch/reload/bolt/shot. При перезарядке оружие подтягивается к корпусу; после отмены возвращается в firing pose. При detach остаётся физическое тело с оружием, aim/action/pitch очищаются. Полная native репликация ещё не проверена.
+- Реальный пропуск restored Zone каталога исправлен: CreateS3Realm отдельно вызывает EnsureWeaponContent и EnsureZoneContent, общий economyCAS. Предварительная проверка всех конфликтов/дедлайна до мутации. Старыйcatalog34 должен стать41:2S9+5Zone,28новыхstocks у4торговцев. Старый Artifactrow меняет только предусмотренную policy AcceptDestroyed/Buy/Sell+revision; учесть это в сверке, не объявлять все old rows byte exact.
+- Professional repair P9/S9/магазинов/M700fixed; bare composite quest rewards отклоняются при определении, до публикации.
+
+## Доказанные границы102
+
+Actual isolated graphical Editor: **99/99**,26,75с вr8 и итоговыйr9 с кадрами после обновления skinned geometry. Кадры remote ADS/reload и owner ADS/reload действительно просмотрены. [Результат](work/s5-completion/s9-102/actual-s9-102-r9.json), [просмотр](work/s5-completion/s9-102/R9-IMAGE-REVIEW.json). Без Dedicated/БД/сохранений; это не native network proof. Ранние failures сохранены: ошибка кисти в harness, реальный reach deficit9см, compile dependency diagnostics, устаревшие skin matrices при немедленном Camera.Render. Реальный reach deficit устранён движением оружия, а не изменением длины рук или порога.
+
+44 проверки actual active domain PASS; 13 budget reservation checks PASS/cap18000. [Domain](work/s5-completion/s9-102/ACTIVE-PURE-CHECKS.json), [budget](work/s5-completion/s9-102/BUDGET-CHECKS.json). Common41/launcher43 реально собраны; actual binary profile204/205/211 проверен. Не объявлять automatic input/native adoption пройденными по source/Editor.
+
+Временный QAReadiness102 полностью архивирован изAssets в work/s5-completion/s9-102/archived-editor102-r9 перед сборкой. Авторская сцена SHA f2e2aea7a6d90bffd0c0c5a016cf9e5bcc09bbe5b38ae9f1a9f347c6cd1c3bc4 и derived S4 scene53ab5a9f… сохранены.
+
+## Данные и резервная копия
+
+Стенд work/s3-t3-stand/stands/t4-world-migration-r1: world627b1fae-7420-4177-9128-3ad5e7bab657, run8c4c2a9ba40d4535a934201492d8239e, common5380/world8077/PG55432. Без reset/reseed/refund/new found activation. Original founde760 только exact replay исходных аргументов. Actor2 остаётсяDead/money85557/admin6/ban-tombstone2; не пересоздавать тело/санкцию.
+
+Перед102 сделана новая полная копия обеих БД: stand/private/s5-pre-s9-102-20261211-r1/BACKUP.json. Обаpg_dump/TOC,50персонажей/7документов/все application table digests до/после совпали. [Копия](work/s3-t3-stand/stands/t4-world-migration-r1/evidence/s5-pre-s9-102-checkpoint-20261211.json). Старые backups сохранены.
+
+Qualified **readonly11** поддерживает36/37: work/s5-completion/s9-102/readonly-reader11/bin/Release/net10.0/S5ReadOnly11.dll SHA f24a72a7aca60368c6c5f2968b5e6188a4bd85def11b5a936ded313f623114ee. [Qualification](work/s5-completion/s9-102/READER11-QUALIFICATION.json), SHA6d66370ba455d25c7195c8ec397bc77875f942c5f6b492b4ce7c92fe9378bdf3: все50 version/format/state/snapshot,world/life/table digests точны против финального101capture. Толькоinspect/inspect-life/inspect-world; seed/self-check/writer запрещены. Canonical8 неизменён2a039bf6…, НЕ знаетP9/catalog2; reader10 НЕ знаетS9. Только scoped wrapper с SHA guards, без глобальной подмены fixture. ПослеS9данных НЕ запускать protocol210/старше writer/client на этот мир.
+
+Финальный101capture work/s5-completion/native101-restore-r5/AFTER-CAPTURE.json SHA045f17d92de48f662d46d37c70f2b39b8245c3aaafd77b6a014586e51f4c4c14. Actor1 money10712/weight17665/K1Hands restored; P9openemptyStorage, два старыхmagUID сохранены. Один неиспользованный9×19UID5b44b2f8-9687-fc48-cf22-4de204df44ef. Native101 audit eea3d783…:49остальных state/snapshots и все старые itemtrees/UID/H/M/Origin точны. Реальный ADS кадр просмотрен, reload101native frame OPEN. **Повторять101ручныеT/R не нужно**:100functionalreload доказан,101Editor75/контакт доказаны. R1пояс не покупался из-за отсутствовавших Zone80–84;102 должен исправить обычным catalog adoption, неSQL.
+
+## Ближайшая работа
+
+Дождаться coherent102/manifest/witness, подписать local TEST_ONLY QA43, actual install черезlauncher43. Строгий runner102 должен pin manifest/common41/protocol211. Затем обычный coldboot/catalog adoption с readonly11 сверкой, обычная покупка/надеть/снять поясactor1. ДляS9 взятьactor5 (100000₽, здоровье100, старая позиция3.125/.09/10, K1 и все60старых5.45), actor1 не хватает денег наС9. Не выдавать предметы черезфикстуру. Один purposeful native automatic/reload/shot/replay route, до2клиентов дляpublicpose, полный conservation50/UID/денег/старыхitems. Временный полный S2-controls template с remapFire=L доступен work/s5-completion/s9-102/DEFAULT-CONTROLS-TEMPLATE102.json; исходные настройки отсутствуют и должны быть восстановлены отсутствием. QA содержит focused manual input counters/armed/verification flag для точной диагностики, не подмену ввода. Sky keyboard только черезnode_repl; неV/B/VOX/микрофон.
+
+С5 продолжается послеС9. Открыты остальные классы оружия (револьверы/дробовики/луки/гранаты/РПГ), ammo/modules/crafting/clothing/full physiology/movement/animation/GUI/operations и настоящая Windows проверка. ФинальныйТ5:1000active/200hotspot/full voice/economy/72h/реальныеОС/FPS и отложенные нагрузкиС3/С4. Без нужного оборудования конкретный пункт «не проверен», без выдуманногоpass; независимую реализацию продолжать. Не заказывать платные ресурсы/внешнюю публикацию.
+
+## Среда и уборка
+
+UnityCLI1.3.0/Editor6000.3.27f1, разрешённые условия приняты. УправлениеUI: computer-use @oai/sky черезnode_repl, full.app path. get_app_state сам запускает отсутствующийapp — сначала проверить actual native process. GenericnoWindowsAvailable не считать доказанной блокировкойMac. Mac разблокирован владельцем; зарядку не требовать.
+
+TestTLS transport-20261209 leafдо16.12/CAдо08.01.2027, без bypass. Signer outside workspace, не копировать/не печатать.
+
+Retired unused installed99 tree6,432,668,937B, frozen100 runtime16,069,355,276B и archives41 two12,721,756,160B после use/hash/metadata checks. Current installed101/fallback100, frozen101, archives42, originalQA13 и все data/evidence/source сохранены. Перед упаковкой102 проверить свободное место; unused download partial caches можно убирать адресно послеhash/lsof guards.
+
+Предыдущий подробный статус и история: work/s5-completion/active-integration102/CURRENT-before-public-motion.md.txt; work/s5-completion/active-integration101/NEXT.md.

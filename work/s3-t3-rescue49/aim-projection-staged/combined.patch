@@ -1,0 +1,28 @@
+--- before/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ after/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -604,6 +604,25 @@
+                 var bodyBleeding=new JArray();for(int i=0;i<player.BodyBleeding.Count;i++)bodyBleeding.Add((int)player.BodyBleeding[i]);
+                 result["medical"]=new JObject{["shock"]=player.Shock.Value,["pain"]=player.Pain.Value,["body_health"]=bodyHealth,["body_bleeding"]=bodyBleeding,["fractures"]=player.Fractures.Value,["stabilized_fractures"]=player.StabilizedFractures.Value};
+                 result["mutant_projection"]=new JObject{["ready"]=game.MutantProjectionReady,["health"]=game.MutantProjectionReady?(JToken)game.MutantProjectedHealth:JValue.CreateNull(),["position"]=game.MutantProjectionReady?(JToken)new JObject{["x"]=game.MutantProjectedPosition.x,["y"]=game.MutantProjectedPosition.y,["z"]=game.MutantProjectedPosition.z}:JValue.CreateNull()};
++                bool FiniteAim(Vector3 v)=>float.IsFinite(v.x)&&float.IsFinite(v.y)&&float.IsFinite(v.z);
++                JToken AimVector(Vector3 v)=>FiniteAim(v)?(JToken)new JObject{["x"]=v.x,["y"]=v.y,["z"]=v.z}:JValue.CreateNull();
++                JToken AimNumber(float v)=>float.IsFinite(v)?(JToken)v:JValue.CreateNull();
++                var capsule=avatar.GetComponent<CharacterController>();var ownCamera=player.GetComponentInChildren<Camera>();
++                Vector3 eye=capsule!=null?avatar.ServerEyePosition:new Vector3(float.NaN,float.NaN,float.NaN);float yaw=avatar.Yaw.Value;
++                var aimProjection=new JObject{["kind"]="client_derived_own_avatar_pose",["derivation"]="local_capsule_plus_replicated_stance_yaw_lean",["remote_authoritative"]=false,["server_eye_position"]=AimVector(eye),["yaw_degrees"]=AimNumber(yaw),["stance"]=(int)avatar.Stance.Value,["lean"]=AimNumber(avatar.Lean.Value),
++                    ["player_position"]=AimVector(player.transform.position),["player_local_scale"]=AimVector(player.transform.localScale),["camera_position"]=ownCamera!=null?AimVector(ownCamera.transform.position):JValue.CreateNull(),["camera_forward"]=ownCamera!=null?AimVector(ownCamera.transform.forward):JValue.CreateNull(),
++                    ["capsule_center"]=capsule!=null?AimVector(capsule.center):JValue.CreateNull(),["capsule_height"]=capsule!=null?AimNumber(capsule.height):JValue.CreateNull()};
++                var ray=new JObject{["ready"]=false,["geometry_only"]=true,["remote_authoritative"]=false};
++                if(FiniteAim(eye)&&float.IsFinite(yaw)&&game.MutantProjectionReady&&FiniteAim(game.MutantProjectedPosition)){
++                    Vector3 baseMuzzle=eye-Vector3.up*.205f+(Quaternion.Euler(0,yaw,0)*Vector3.right)*.22f,target=game.MutantProjectedPosition+Vector3.up*.65f,delta=target-baseMuzzle;float reach=delta.magnitude;
++                    if(float.IsFinite(reach)&&reach>1.37f){
++                        Vector3 direction=delta/reach,from=baseMuzzle+direction*1.37f;float distance=reach-1.37f;
++                        bool hit=Physics.Raycast(from,direction,out RaycastHit obstacle,distance,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
++                        ray["ready"]=true;ray["base_muzzle"]=AimVector(baseMuzzle);ray["from"]=AimVector(from);ray["target"]=AimVector(target);ray["distance"]=AimNumber(distance);ray["clear"]=!hit;
++                        ray["hit"]=hit?(JToken)new JObject{["collider_name"]=obstacle.collider.name,["layer"]=obstacle.collider.gameObject.layer,["point"]=AimVector(obstacle.point),["distance"]=AimNumber(obstacle.distance)}:JValue.CreateNull();
++                    }
++                }
++                aimProjection["ray_diagnostic"]=ray;result["owner_aim_projection"]=aimProjection;
+             }
+             result["life"]=player.Life.Value;result["arrival_selection_allowed"]=player.ArrivalSelectionAllowed.Value;result["s3_control_blocked"]=player.S3ControlBlocked.Value;
+             result["actor_message"]=player.Message.Value.ToString(); // Получение NV не означает показ на экране.

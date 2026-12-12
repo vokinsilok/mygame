@@ -1,0 +1,169 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleLifecycleServer.cs
+@@ -1,6 +1,7 @@
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
++using DevGame.S2.Communication;
+ using System.Threading.Tasks;
+ using DevGame.Prototype.Core;
+ using DevGame.World.Server;
+@@ -139,62 +140,109 @@
+             if(!s4VehiclesActivated)return true;
+             double deadline=Time.realtimeSinceStartupAsDouble+15;
+             while(s4VehiclePumpRunning&&Time.realtimeSinceStartupAsDouble<deadline)await Task.Delay(25,lifetime.Token);
+-            while(s3Realm.Vehicles.Vehicles.Any(v=>v.Seats.Any(s=>s.CharacterId!=Guid.Empty))&&Time.realtimeSinceStartupAsDouble<deadline)
++            while((s4PendingVehicleContacts.Count>0||s3Realm.Vehicles.Vehicles.Any(v=>v.Seats.Any(s=>s.CharacterId!=Guid.Empty)))&&Time.realtimeSinceStartupAsDouble<deadline)
+             {
+                 s4VehiclePumpRunning=true;await PumpS4VehicleCommit();
+-                if(s3Realm.Vehicles.Vehicles.Any(v=>v.Seats.Any(s=>s.CharacterId!=Guid.Empty)))await Task.Delay(25,lifetime.Token);
+-            }
++                if(s4PendingVehicleContacts.Count>0||s3Realm.Vehicles.Vehicles.Any(v=>v.Seats.Any(s=>s.CharacterId!=Guid.Empty)))await Task.Delay(25,lifetime.Token);
++            }
++            if(s4PendingVehicleContacts.Count>0||s4WorldEditQuarantined)
++            {Debug.LogError("S4_VEHICLE_STOP_UNSAVED_CONTACTS");return false;}
+             if(s3Realm.Vehicles.Vehicles.Any(v=>v.Seats.Any(s=>s.CharacterId!=Guid.Empty)))
+             {Debug.LogError("S4_VEHICLE_STOP_UNSAVED_OCCUPANTS");return false;}
+             foreach(var live in s4LiveVehicles.Values)live.Motor.UnbindServer();
+             return true;
+         }
+-        async Task StageS4VehicleCollisionDamage(S3Work work,S4LiveVehicle live)
+-        {
+-            int count=live.Collisions.Count;if(count==0)return;
+-            var plan=S4Plan(work);var fleet=work.Realm.Vehicles;var vehicle=fleet.Vehicles.Single(v=>v.Id==live.Id);
+-            var oldSeats=vehicle.Seats.Where(s=>s.CharacterId!=Guid.Empty).Select(s=>new S4VehicleSeat{Index=s.Index,CharacterId=s.CharacterId,BodyId=s.BodyId}).ToArray();
+-            for(int i=0;i<count;i++)
+-            {
+-                var hit=live.Collisions[i];
+-                // Наблюдаемая потеря энергии по impulse · relative speed /2. Нет client damage field.
+-                double joules=.5d*Math.Abs(Vector3.Dot(hit.ImpulseNewtonSeconds,hit.RelativeVelocityMetresPerSecond));
+-                double damaging=Math.Max(0,joules-live.Content.CollisionFreeJoules);if(damaging<=0)continue;
+-                Guid damageOperation=S1InventoryCatalog.DeterministicId(work.Operation,"vehicle-impact:"+i);
+-                var body=fleet.Parts.Single(p=>p.HolderId==live.Id&&p.Location==S4VehiclePartLocation.Installed&&p.Kind==S4VehiclePartKind.Body);
+-                var observation=plan.Samples[live.Id].Observation;
+-                // Настоящие узлы/UID; cargo не уничтожается выдуманной процентной потерей.
+-                var displaced=S4VehicleRules.ApplyDamage(fleet,damageOperation,live.Id,new[]{new S4VehicleDamage{PartId=body.Id,Amount=(float)Math.Min(100,damaging/live.Content.JoulesPerBodyHp)}},
+-                    Array.Empty<Guid>(),observation,s4VehicleSettings);
+-                foreach(var seat in oldSeats)
+-                {
+-                    if(!work.Characters.TryGetValue(seat.CharacterId,out var before)||before.BodyId!=seat.BodyId)throw new InvalidOperationException("S4_VEHICLE_IMPACT_BODY_FENCE");
+-                    if(before.Vitals.Life==S2LifeState.Dead)continue;
+-                    var next=S2Rules.ProposeDamage(before,live.Content.ImpactBodyPart,(float)Math.Min(500,damaging/live.Content.JoulesPerOccupantHp),1);
+-                    MarkS3Combat(next,work.Now);work.Characters[seat.CharacterId]=next;work.RequiredCharacterWrites.Add(seat.CharacterId);
+-                    if(next.Vitals.Life==S2LifeState.Dead)
+-                    {
+-                        // Safe body placement и shared S2 corpse/денежная потеря — один world commit.
+-                        var safe=ReserveS4VehicleExit(work,seat.CharacterId,live.Id,true)??throw new InvalidOperationException("S4_VEHICLE_IMPACT_NO_SAFE_BODY");
+-                        next.X=safe.X;next.Y=safe.Y;next.Z=safe.Z;
+-                        Guid deathOperation=S1InventoryCatalog.DeterministicId(damageOperation,"death:"+seat.CharacterId);
+-                        var death=S2LifeRules.ProposeDeath(next,deathOperation,S1InventoryCatalog.DeterministicId(deathOperation,"corpse"),DateTimeOffset.FromUnixTimeSeconds(work.Now));
+-                        work.Characters[seat.CharacterId]=death.Character;
+-                        work.AdditionalEntities.Add(new EntityWrite(death.Corpse.Id,"corpse",0,S2Corpse.Format,death.Corpse.Encode(),false,DateTimeOffset.FromUnixTimeSeconds(death.Corpse.ExpiresUnixSeconds)));
+-                        S4VehicleRules.DropCarriedParts(fleet,seat.CharacterId,seat.BodyId,death.Corpse.Id);S4VehicleRules.ReleaseOccupant(fleet,seat.CharacterId,seat.BodyId);
+-                        plan.Exits.Add(new S4VehicleExit{Character=seat.CharacterId,Body=seat.BodyId,Vehicle=live.Id,Position=new Vector3(safe.X,safe.Y,safe.Z),Yaw=safe.Yaw});
+-                    }
+-                    else if(displaced.Contains(seat.CharacterId))StageS4VehicleRelease(work,seat.CharacterId,seat.BodyId,live.Id,true);
+-                    float hp=Math.Max(0,before.Vitals.Parts.Sum()-work.Characters[seat.CharacterId].Vitals.Parts.Sum());
+-                    if(hp>0)
+-                    {
+-                        var e=ResultEvent(S1InventoryCatalog.DeterministicId(damageOperation,"occupant:"+seat.CharacterId),work.Characters[seat.CharacterId],S3ProgressEventKind.WorldAction,S3Skill.None,Math.Max(1,(int)Math.Ceiling(hp)),"vehicle-impact-taken");
+-                        await VerifyS3EventUnclaimedAsync(e.Id);AddS3EventReceipt(work,e);StageS4TerritoryEvents(work,new[]{e});
+-                        ApplyProgress(work,S3ProgressRules.ApplyEvent(work.Realm.Progress,work.Characters,e.Actor,S1InventoryCatalog.DeterministicId(e.Id,"progress"),work.Now,e,ProgressAccess(work.Realm,e.Actor,work.Characters),ProgressSettings(work.Realm)));
+-                    }
+-                }
+-            }
+-            plan.Collisions[live.Id]=count;
++        static bool S4ContactDamagesCharacter(S4MotionCause cause,S4ContactCharacter target,Guid epoch)
++        {
++            if(cause.Kind==S4MotionKind.Unknown)return false;
++            if(cause.Kind==S4MotionKind.Environment)return true;
++            if(cause.Epoch!=epoch||cause.Character==Guid.Empty||cause.Body==Guid.Empty||string.IsNullOrEmpty(cause.Admission))return false;
++            return cause.Character==target.Character||!cause.ProtectedAtAttack&&!target.ProtectedAtImpact;
++        }
++        static bool S4ContactDamagesProperty(S4MotionCause cause,S4ContactVehicle target,Guid epoch)
++        {
++            if(target.OwnerKind==S4VehicleOwnerKind.Common)return true;
++            if(cause.Kind==S4MotionKind.Unknown)return false;
++            if(cause.Kind==S4MotionKind.Environment)return true;
++            if(cause.Epoch!=epoch||cause.Character==Guid.Empty||cause.Body==Guid.Empty||string.IsNullOrEmpty(cause.Admission))return false;
++            return target.OwnerKind==S4VehicleOwnerKind.Character&&target.Owner==cause.Character||!cause.ProtectedAtAttack&&!target.ProtectedAtImpact;
++        }
++        bool S4ContactBodyCurrent(S3Work work,S4ContactCharacter target)
++        {
++            if(!work.Characters.TryGetValue(target.Character,out var state)||state.BodyId!=target.Body||state.Vitals.Life==S2LifeState.Dead||
++                S4WorldEnabled&&CurrentBunkerId(work.Realm,target.Character)!=Guid.Empty)return false;
++            var current=work.Sessions.FirstOrDefault(s=>s.Character==target.Character);
++            // Offline исходное тело всё ещё может получить принятый удар. Новый avatar/admission — другое поколение.
++            return current==null||current.Player?.Avatar!=null&&current.Player.Avatar.NetworkObjectId==target.Avatar&&
++                S2Communication.AdmissionScope((string)current.Ticket?["session_id"],(string)current.Ticket?["generation"])==target.Admission;
++        }
++        void StageS4ContactCharacterDamage(S3Work work,S4CollisionContact contact,S4ContactCharacter target,S4MotionCause cause,float amount,Guid damageOperation)
++        {
++            if(amount<=0||!S4ContactDamagesCharacter(cause,target,contact.Epoch)||!S4ContactBodyCurrent(work,target))return;
++            var before=work.Characters[target.Character];var next=S2Rules.ProposeDamage(before,target.Part,amount,1);
++            if(!HasExternalInjury(before,next))return;
++            var plan=S4Plan(work);plan.Injuries[target.Character]=target;
++            var session=work.Sessions.FirstOrDefault(s=>s.Character==target.Character);
++            if(session?.SurvivalJob!=null&&session.SurvivalJob.BunkerId!=Guid.Empty)EditS3JobReservation(work.Realm,session.SurvivalJob,false);
++            if(cause.Kind==S4MotionKind.Player&&cause.Character!=target.Character)
++            {
++                MarkS3Combat(next,contact.UnixSeconds);
++                if(work.Characters.TryGetValue(cause.Character,out var source)&&source.BodyId==cause.Body&&source.Vitals.Life!=S2LifeState.Dead)
++                {MarkS3Combat(source,contact.UnixSeconds);work.RequiredCharacterWrites.Add(source.CharacterId);}
++            }
++            work.Characters[target.Character]=next;work.RequiredCharacterWrites.Add(target.Character);
++            if(next.Vitals.Life!=S2LifeState.Dead)return;
++            S4VehiclePose safe=null;
++            bool attached=target.SeatVehicle!=Guid.Empty&&session?.Player?.Avatar!=null&&s4LiveVehicles.TryGetValue(target.SeatVehicle,out var carrier)&&
++                session.Player.Avatar.ServerHasVehicleSeat(carrier.Network.NetworkObjectId,target.SeatIndex)&&session.Player.Avatar.ServerVehicleSeatBindingId==target.SeatBinding;
++            if(attached)
++            {
++                safe=ReserveS4VehicleExit(work,target.Character,target.SeatVehicle,true)??throw new InvalidOperationException("S4_COLLISION_NO_SAFE_BODY");
++                next.X=safe.X;next.Y=safe.Y;next.Z=safe.Z;
++            }
++            var death=S2LifeRules.ProposeDeath(next,damageOperation,S1InventoryCatalog.DeterministicId(damageOperation,"corpse"),DateTimeOffset.FromUnixTimeSeconds(work.Now));
++            work.Characters[target.Character]=death.Character;
++            work.AdditionalEntities.Add(new EntityWrite(death.Corpse.Id,"corpse",0,S2Corpse.Format,death.Corpse.Encode(),false,DateTimeOffset.FromUnixTimeSeconds(death.Corpse.ExpiresUnixSeconds)));
++            S4VehicleRules.DropCarriedParts(work.Realm.Vehicles,target.Character,target.Body,death.Corpse.Id);
++            S4VehicleRules.ReleaseOccupant(work.Realm.Vehicles,target.Character,target.Body);
++            if(safe!=null)plan.Exits.Add(new S4VehicleExit{Character=target.Character,Body=target.Body,Vehicle=target.SeatVehicle,Position=new Vector3(safe.X,safe.Y,safe.Z),Yaw=safe.Yaw});
++        }
++        Task StageS4VehicleCollisionDamage(S3Work work,S4CollisionContact contact,string fingerprint)
++        {
++            var fleet=work.Realm.Vehicles;
++            foreach(var target in contact.Vehicles())
++            {
++                // Для A/B входящий источник A — B, и наоборот. Стена/AI/пешеход не превращают свой кузов в PvP.
++                var incoming=contact.Second!=null?(target.Vehicle==contact.First.Vehicle?contact.Second.Cause:contact.First.Cause):
++                    contact.KnownEnvironment||contact.Pedestrian!=null?S4MotionCause.Environment:S4MotionCause.Unknown;
++                double damaging=Math.Max(0,contact.Joules-target.FreeJoules);if(damaging<=0)continue;
++                var current=fleet.Vehicles.Single(v=>v.Id==target.Vehicle);
++                if(current.OwnerKind!=target.OwnerKind||current.OwnerId!=target.Owner||
++                    !fleet.Parts.Any(p=>p.Id==target.Hull&&p.HolderId==target.Vehicle&&p.Location==S4VehiclePartLocation.Installed&&p.Kind==S4VehiclePartKind.Body))
++                    throw new InvalidOperationException("S4_COLLISION_PROPERTY_GENERATION_FENCE");
++                var seats=current.Seats.Where(s=>s.CharacterId!=Guid.Empty).Select(s=>new S4VehicleSeat{Index=s.Index,CharacterId=s.CharacterId,BodyId=s.BodyId}).ToArray();
++                var displaced=new List<Guid>();
++                if(S4ContactDamagesProperty(incoming,target,contact.Epoch))
++                    displaced=S4VehicleRules.ApplyCollisionDamage(fleet,S1InventoryCatalog.DeterministicId(work.Operation,"hull:"+target.Vehicle),target.Vehicle,target.Hull,
++                        (float)Math.Min(100,damaging/target.BodyJoules),fingerprint,S4VehicleSettingsFor(work.Realm));
++                var other=contact.Second==null?null:target.Vehicle==contact.First.Vehicle?contact.Second:contact.First;
++                var occupantCause=other!=null?(other.DynamicAtImpact?incoming:target.Cause):
++                    contact.NonPlayerActor?S4MotionCause.Environment:contact.KnownEnvironment||contact.Pedestrian!=null?target.Cause:S4MotionCause.Unknown;
++                foreach(var occupant in target.Occupants)
++                    StageS4ContactCharacterDamage(work,contact,occupant,occupantCause,(float)Math.Min(500,damaging/target.OccupantJoules),
++                        S1InventoryCatalog.DeterministicId(work.Operation,"injury:"+occupant.Body));
++                // Wreck освобождает фактических текущих occupants, но не ранит появившееся после контакта тело.
++                foreach(var seat in seats.Where(s=>displaced.Contains(s.CharacterId)))
++                    if(work.Characters[seat.CharacterId].BodyId==seat.BodyId&&work.Characters[seat.CharacterId].Vitals.Life!=S2LifeState.Dead)
++                        StageS4VehicleRelease(work,seat.CharacterId,seat.BodyId,target.Vehicle,true);
++            }
++            if(contact.Pedestrian!=null)
++            {
++                double damaging=Math.Max(0,contact.Joules-contact.First.FreeJoules);
++                StageS4ContactCharacterDamage(work,contact,contact.Pedestrian,contact.First.Cause,(float)Math.Min(500,damaging/contact.First.OccupantJoules),
++                    S1InventoryCatalog.DeterministicId(work.Operation,"injury:"+contact.Pedestrian.Body));
++            }
++            return Task.CompletedTask;
+         }
+     }
+ }

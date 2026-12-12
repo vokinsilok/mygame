@@ -1,0 +1,491 @@
+{
+  "sourceBlendSHA256": "274245721fed94ab1301a86acfbbd347b424eda4017fd2c936df35f49705853d",
+  "materials": [
+    {
+      "materialName": "MI_tor_ban_01_a_01",
+      "images": [
+        {
+          "image": "T_tor_ban_01_a_D.png.001",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_tor_ban_01_a_D.png",
+          "rolesMatchedToContract": [
+            "BaseColor"
+          ],
+          "exists": true,
+          "size": [
+            4096,
+            4096
+          ],
+          "colorSpace": "sRGB",
+          "sha256": "68369f245014327ac7aea7b35b04c9a5e5917e121f875ad2bc620a5c4aa8572f",
+          "outputsLinked": [
+            "Color->BSDF_PRINCIPLED.Base Color"
+          ]
+        },
+        {
+          "image": "T_tor_ban_01_a_N.png.001",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_tor_ban_01_a_N.png",
+          "rolesMatchedToContract": [
+            "Normal"
+          ],
+          "exists": true,
+          "size": [
+            4096,
+            4096
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "7dec49a30226b72518420eb24cc82e750634d0018952224a2590652d1eea0657",
+          "outputsLinked": [
+            "Color->NORMAL_MAP.Color"
+          ]
+        },
+        {
+          "image": "FPv4_Fabric_MetallicSmoothness.png",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/textures/FPv4_Fabric_MetallicSmoothness.png",
+          "rolesMatchedToContract": [
+            "MetallicSmoothness"
+          ],
+          "exists": true,
+          "size": [
+            4096,
+            4096
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "d8fb2fa9b860742c637b5d5e9ecdbac39462561d57a759b7a5a4273630ade569",
+          "outputsLinked": [
+            "Alpha->MATH.Value"
+          ]
+        }
+      ],
+      "shaderInputs": {
+        "Base Color": [
+          "TEX_IMAGE.Color"
+        ],
+        "Metallic": [],
+        "Roughness": [
+          "MATH.Value"
+        ],
+        "Normal": [
+          "NORMAL_MAP.Normal"
+        ]
+      },
+      "allLinks": [
+        "BSDF_PRINCIPLED.BSDF->OUTPUT_MATERIAL.Surface",
+        "TEX_IMAGE.Color->BSDF_PRINCIPLED.Base Color",
+        "TEX_IMAGE.Color->NORMAL_MAP.Color",
+        "NORMAL_MAP.Normal->BSDF_PRINCIPLED.Normal",
+        "TEX_IMAGE.Alpha->MATH.Value",
+        "MATH.Value->BSDF_PRINCIPLED.Roughness"
+      ]
+    },
+    {
+      "materialName": "MI_thr_01_a",
+      "images": [
+        {
+          "image": "T_thr_01_D.png.001",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_thr_01_D.png",
+          "rolesMatchedToContract": [
+            "BaseColor"
+          ],
+          "exists": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "colorSpace": "sRGB",
+          "sha256": "0248ff531c4898825ffca0b5840b80aa710b720f522ed1d9b34f004f8df46b9e",
+          "outputsLinked": [
+            "Color->BSDF_PRINCIPLED.Base Color"
+          ]
+        },
+        {
+          "image": "T_tor_ban_01_a_N.png.001",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_tor_ban_01_a_N.png",
+          "rolesMatchedToContract": [
+            "Normal"
+          ],
+          "exists": true,
+          "size": [
+            4096,
+            4096
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "7dec49a30226b72518420eb24cc82e750634d0018952224a2590652d1eea0657",
+          "outputsLinked": [
+            "Color->NORMAL_MAP.Color"
+          ]
+        },
+        {
+          "image": "FPv4_Fabric_MetallicSmoothness.png",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/textures/FPv4_Fabric_MetallicSmoothness.png",
+          "rolesMatchedToContract": [
+            "MetallicSmoothness"
+          ],
+          "exists": true,
+          "size": [
+            4096,
+            4096
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "d8fb2fa9b860742c637b5d5e9ecdbac39462561d57a759b7a5a4273630ade569",
+          "outputsLinked": [
+            "Alpha->MATH.Value"
+          ]
+        }
+      ],
+      "shaderInputs": {
+        "Base Color": [
+          "TEX_IMAGE.Color"
+        ],
+        "Metallic": [],
+        "Roughness": [
+          "MATH.Value"
+        ],
+        "Normal": [
+          "NORMAL_MAP.Normal"
+        ]
+      },
+      "allLinks": [
+        "BSDF_PRINCIPLED.BSDF->OUTPUT_MATERIAL.Surface",
+        "TEX_IMAGE.Color->BSDF_PRINCIPLED.Base Color",
+        "TEX_IMAGE.Color->NORMAL_MAP.Color",
+        "NORMAL_MAP.Normal->BSDF_PRINCIPLED.Normal",
+        "TEX_IMAGE.Alpha->MATH.Value",
+        "MATH.Value->BSDF_PRINCIPLED.Roughness"
+      ]
+    },
+    {
+      "materialName": "MI_han_01_a_01",
+      "images": [
+        {
+          "image": "T_han_01_a_01_D.png.001",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_han_01_a_01_D.png",
+          "rolesMatchedToContract": [
+            "BaseColor"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "sRGB",
+          "sha256": "e057a3e40329c6f0116735060f7a7043f6a4a5fdbf97bc9fbed639fa137ce755",
+          "outputsLinked": [
+            "Color->BSDF_PRINCIPLED.Base Color"
+          ]
+        },
+        {
+          "image": "T_han_01_a_01_N.png.001",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_han_01_a_01_N.png",
+          "rolesMatchedToContract": [
+            "Normal"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "80388622892cb40a8a805acd3841d1057601a3239a34652fe1770bd45a3dde54",
+          "outputsLinked": [
+            "Color->NORMAL_MAP.Color"
+          ]
+        },
+        {
+          "image": "FPv4_Skin_MetallicSmoothness.png",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/textures/FPv4_Skin_MetallicSmoothness.png",
+          "rolesMatchedToContract": [
+            "MetallicSmoothness"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "15b7babe99fe77631bf1ff3335ff4d24eb5d14706e98ab63e11230e675c2595f",
+          "outputsLinked": [
+            "Alpha->MATH.Value"
+          ]
+        }
+      ],
+      "shaderInputs": {
+        "Base Color": [
+          "TEX_IMAGE.Color"
+        ],
+        "Metallic": [],
+        "Roughness": [
+          "MATH.Value"
+        ],
+        "Normal": [
+          "NORMAL_MAP.Normal"
+        ]
+      },
+      "allLinks": [
+        "BSDF_PRINCIPLED.BSDF->OUTPUT_MATERIAL.Surface",
+        "TEX_IMAGE.Color->BSDF_PRINCIPLED.Base Color",
+        "TEX_IMAGE.Color->NORMAL_MAP.Color",
+        "NORMAL_MAP.Normal->BSDF_PRINCIPLED.Normal",
+        "TEX_IMAGE.Alpha->MATH.Value",
+        "MATH.Value->BSDF_PRINCIPLED.Roughness"
+      ]
+    },
+    {
+      "materialName": "MI_glo_gen_01_a_01",
+      "images": [
+        {
+          "image": "T_glo_gen_01_a_01_D.png.001",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_glo_gen_01_a_01_D.png",
+          "rolesMatchedToContract": [
+            "BaseColor"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "sRGB",
+          "sha256": "21a1e21461752df43daced2a1f4e1a6b34155ee5c0f1269f3d2c06c1d18a0f55",
+          "outputsLinked": [
+            "Color->BSDF_PRINCIPLED.Base Color"
+          ]
+        },
+        {
+          "image": "T_glo_gen_01_a_01_N.png.001",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person/textures/T_glo_gen_01_a_01_N.png",
+          "rolesMatchedToContract": [
+            "Normal"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "78151043bdd0bd7e0e35c47931a3bd9405410993e97b232aabb3fb6079e76553",
+          "outputsLinked": [
+            "Color->NORMAL_MAP.Color"
+          ]
+        },
+        {
+          "image": "FPv4_Gloves_MetallicSmoothness.png",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person-v4/textures/FPv4_Gloves_MetallicSmoothness.png",
+          "rolesMatchedToContract": [
+            "MetallicSmoothness"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "c8843fac86cb150d03004c03c520939984aa1343fbeb2aa493bf8d49085b4a71",
+          "outputsLinked": [
+            "Alpha->MATH.Value"
+          ]
+        }
+      ],
+      "shaderInputs": {
+        "Base Color": [
+          "TEX_IMAGE.Color"
+        ],
+        "Metallic": [],
+        "Roughness": [
+          "MATH.Value"
+        ],
+        "Normal": [
+          "NORMAL_MAP.Normal"
+        ]
+      },
+      "allLinks": [
+        "BSDF_PRINCIPLED.BSDF->OUTPUT_MATERIAL.Surface",
+        "TEX_IMAGE.Color->BSDF_PRINCIPLED.Base Color",
+        "TEX_IMAGE.Color->NORMAL_MAP.Color",
+        "NORMAL_MAP.Normal->BSDF_PRINCIPLED.Normal",
+        "TEX_IMAGE.Alpha->MATH.Value",
+        "MATH.Value->BSDF_PRINCIPLED.Roughness"
+      ]
+    },
+    {
+      "materialName": "FP_M700",
+      "images": [
+        {
+          "image": "T_SniperR700_C.png",
+          "path": "assets-source/art-sample/realism-yard-v1/vendor/stein-m700/extracted/Assets/T_SniperR700_C.png",
+          "rolesMatchedToContract": [
+            "BaseColor"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "sRGB",
+          "sha256": "fd17964b05e7349fda35df13debbb89bc0e7e600c0bb9d69b6d6f93e25f46549",
+          "outputsLinked": [
+            "Color->BSDF_PRINCIPLED.Base Color"
+          ]
+        },
+        {
+          "image": "T_SniperR700_N.png",
+          "path": "assets-source/art-sample/realism-yard-v1/vendor/stein-m700/extracted/Assets/T_SniperR700_N.png",
+          "rolesMatchedToContract": [
+            "Normal"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "08861e90d493c5c1a3d4df46b332b17cf7327757866f3c177386811c2745ba9a",
+          "outputsLinked": [
+            "Color->NORMAL_MAP.Color"
+          ]
+        },
+        {
+          "image": "T_M700_MetallicSmoothness.png",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person-v3/textures/T_M700_MetallicSmoothness.png",
+          "rolesMatchedToContract": [
+            "MetallicSmoothness"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "d649385fa21818fe8eed11f7fea12056297a8454f7d2957c6045fd90373469ad",
+          "outputsLinked": [
+            "Color->SEPARATE_COLOR.Color",
+            "Alpha->MATH.Value"
+          ]
+        },
+        {
+          "image": "T_M700_AO.png",
+          "path": "assets-source/art-sample/realism-yard-v1/first-person-v3/textures/T_M700_AO.png",
+          "rolesMatchedToContract": [
+            "AO"
+          ],
+          "exists": true,
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "sha256": "da461cfdfa75638955105d698aa1562e395d664972325af0dfe46e3f818e5a31",
+          "outputsLinked": []
+        }
+      ],
+      "shaderInputs": {
+        "Base Color": [
+          "TEX_IMAGE.Color"
+        ],
+        "Metallic": [
+          "SEPARATE_COLOR.Red"
+        ],
+        "Roughness": [
+          "MATH.Value"
+        ],
+        "Normal": [
+          "NORMAL_MAP.Normal"
+        ]
+      },
+      "allLinks": [
+        "BSDF_PRINCIPLED.BSDF->OUTPUT_MATERIAL.Surface",
+        "TEX_IMAGE.Color->BSDF_PRINCIPLED.Base Color",
+        "TEX_IMAGE.Color->NORMAL_MAP.Color",
+        "NORMAL_MAP.Normal->BSDF_PRINCIPLED.Normal",
+        "TEX_IMAGE.Color->SEPARATE_COLOR.Color",
+        "SEPARATE_COLOR.Red->BSDF_PRINCIPLED.Metallic",
+        "TEX_IMAGE.Alpha->MATH.Value",
+        "MATH.Value->BSDF_PRINCIPLED.Roughness"
+      ]
+    }
+  ],
+  "sourceColorManagement": {
+    "viewTransform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "displayDevice": "sRGB",
+    "compositingEnabled": false
+  },
+  "sourceLights": [
+    {
+      "name": "V4_DaylightSun",
+      "type": "SUN",
+      "energy": 2.0,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "sourceWorldNodes": [
+    {
+      "type": "BACKGROUND",
+      "color": [
+        0.3199999928474426,
+        0.41999998688697815,
+        0.5799999833106995,
+        1.0
+      ],
+      "strength": 0.6499999761581421
+    },
+    {
+      "type": "OUTPUT_WORLD",
+      "color": null,
+      "strength": null
+    }
+  ],
+  "reviewPriorOverride": {
+    "type": "Three broad close area lights replaced original daylight",
+    "areasWatts": [
+      450,
+      160,
+      250
+    ],
+    "worldStrength": 0.55,
+    "noMaterialNodeEditingInReviewScript": true,
+    "exposureNotChangedByReviewScript": true
+  },
+  "controlledRerender": {
+    "materialGraphSignatureBefore": "30ed754e301575c5bb0c2c9414c0d27b69f7509afb51272e3636c898d0462948",
+    "materialGraphSignatureAfter": "30ed754e301575c5bb0c2c9414c0d27b69f7509afb51272e3636c898d0462948",
+    "materialGraphUnchanged": true,
+    "colorBefore": {
+      "view": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "colorAfter": {
+      "view": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": 0.0,
+      "gamma": 1.0
+    },
+    "colorManagementUnchanged": true,
+    "lighting": "Original v4 white SUN energy2 + original sky fill. Hip/ADS original direction; profile/closeup direction rotated toward viewed side. All450/160/250W review areas removed.",
+    "sourceBlendSHAUnchanged": true,
+    "characterPNGsUnchanged": true,
+    "noSourceSaved": true,
+    "hipVersusOriginalV4Daylight": {
+      "reference": "first-person-v4/preview/v4-fp-daylight.png, downsampled1600×900→1440×810",
+      "foregroundMeanAbsoluteRGBError8bit": [
+        1.174,
+        1.26,
+        1.399
+      ],
+      "note": "Различия разрешения,24vs40samples/denoising; цвет исходного daylight восстановлен без правки изображений."
+    },
+    "allFourCorrectedPNGsActuallyViewed": true
+  },
+  "cause": "Связи PBR, относительные пути и color spaces были корректны. Ошибка — review override с близкими Area450/160/250W: он выбеливал исходные материалы через AgX. Возвращён исходный daylight SUN2/sky fill; для двух боковых кадров изменено только направление белого SUN2 к видимой стороне. Экспозиция0/gamma1, карты/материалы/геометрия не менялись."
+}

@@ -1,0 +1,257 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs
+@@ -42,7 +42,7 @@
+         // а не бесконечный Busy работающего combat. Pending нельзя очистить/пересчитать.
+         void WatchS4DurableWorldFrame()
+         {
+-            if(s4FramePending&&!s4FrameQuarantined&&Time.realtimeSinceStartupAsDouble-s4FrameBegan>S4FrameMaximumBusySeconds)
++            if((s4FramePending||s4FrameRequested)&&!s4FrameQuarantined&&Time.realtimeSinceStartupAsDouble-s4FrameBegan>S4FrameMaximumBusySeconds)
+                 QuarantineS4DurableWorldFrame();
+         }
+         void QuarantineS4DurableWorldFrame()
+@@ -61,30 +61,35 @@
+         {
+             var simulated=sessions.Values.Where(S4SimulatedBody).Where(s=>s.State.Vitals.Life!=S2LifeState.Dead)
+                 .Distinct().OrderBy(s=>s.Character.ToString("N"),StringComparer.Ordinal).ToArray();
+-            if(simulated.Length==0){await AdvanceS4EmptyWorld(sampledNow);return;}
++            if(simulated.Length==0){s4FrameRequested=false;await AdvanceS4EmptyWorld(sampledNow);return;}
+             if(simulated.Length>S4DurableWorldMaximumBodies)throw new InvalidOperationException("S4_WORLD_DURABLE_BODY_BUDGET");
+             double elapsed=sampledNow-s4ClockAnchor;
+             if(elapsed<=0)return;
+             if(elapsed>10)throw new InvalidOperationException("S4_WORLD_MONOTONIC_BACKLOG");
+-            // Не выбрасываем busy/combat actors из плана. Drain имеет приоритет, максимум10с
+-            // общего долга; при непрерывной стрельбе это честный HOLD, не capacity PASS.
+-            if(simulated.Any(s=>s.Busy||HasQueuedCombat(s)||stockActorLocks.Contains(s.Character))||rounds.Count>0||combatHits.Count>0||combatRunning.Count>0)
++            // Requested закрывает новые mutations; уже принятые damage/jobs завершаются.
++            // Летящие rounds не выбрасываются и не обязаны исчезнуть: сам cut удерживает их симуляцию.
++            if(simulated.Any(s=>s.Busy||HasQueuedCombat(s)||stockActorLocks.Contains(s.Character))||combatHits.Count>0||combatRunning.Count>0)
+                 return;
+             long milliseconds=(long)Math.Floor(elapsed*1000);if(milliseconds<1)return;
+-            if(!await s3Lane.WaitAsync(0,lifetime.Token))return;
++            if(!s4FrameRequested){s4FrameBegan=Time.realtimeSinceStartupAsDouble;s4FrameRequested=true;}
++            double remaining=S4FrameMaximumBusySeconds-(Time.realtimeSinceStartupAsDouble-s4FrameBegan);
++            if(remaining<=0||!await s3Lane.WaitAsync(TimeSpan.FromSeconds(remaining),lifetime.Token))
++            {QuarantineS4DurableWorldFrame();throw new InvalidOperationException("S4_FRAME_LANE_DEADLINE");}
+             bool sealedAttempted=false,completed=false;
+             var prepared=new List<S3PreparedEventCommit>();
+             var sources=new Dictionary<Guid,ExpeditionState>();var radioAtCapture=new Dictionary<Guid,float>();
+             var presentations=new Dictionary<Guid,S4ZoneBodyStep>();
+             var interrupted=new Dictionary<Guid,S2ActionJob>();
+             var fences=new List<Func<bool>>();
+-            s4FrameBegan=Time.realtimeSinceStartupAsDouble;s4FramePending=true;
++            if(!s4FrameRequested)s4FrameBegan=Time.realtimeSinceStartupAsDouble;
++            s4FramePending=true;
+             using(var deadline=CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token))
+             {
+                 deadline.CancelAfter(TimeSpan.FromSeconds(S4FrameMaximumBusySeconds));
+                 try
+                 {
+-                    if(simulated.Any(s=>s.Busy||HasQueuedCombat(s)||stockActorLocks.Contains(s.Character)))return;
++                    if(simulated.Any(s=>!S4SimulatedBody(s)||s.State.Vitals.Life==S2LifeState.Dead||s.Busy||HasQueuedCombat(s)||stockActorLocks.Contains(s.Character)))return;
++                    BeginS4SimulationCut();
+                     foreach(var session in simulated)
+                     {
+                         session.Busy=true;s4WorldCaptureOwners.Add(session);session.Player.Avatar.ServerMovementAllowed=false;
+@@ -198,7 +203,7 @@
+                         new[]{new CharacterWrite(plan.Coordinator,coordinator.Version,ExpeditionState.Format,plan.Participants.Single(p=>p.Character==plan.Coordinator).Before)},pages,
+                         Encoding.UTF8.GetBytes("S4_FRAME_SEAL_1:"+plan.Frame.ToString("N")+":"+head.PlanHash));
+                     deadline.Token.ThrowIfCancellationRequested();
+-                    if(stopping||s4FrameQuarantined||!fences.All(f=>f())||rounds.Count>0||combatHits.Count>0)throw new InvalidOperationException("Сессия завершена до принятия действия");
++                    if(stopping||s4FrameQuarantined||!fences.All(f=>f())||combatHits.Count>0||combatRunning.Count>0)throw new InvalidOperationException("Сессия завершена до принятия действия");
+                     // С этого места любое UNKNOWN хранится как тот же seal/request. Ни одной
+                     // mutable проверки между неизвестной отправкой и точным durable retry.
+                     sealedAttempted=true;s4FramePending=true;
+@@ -237,7 +242,8 @@
+                     s4SamplingClimate=null;
+                     if(!sealedAttempted||completed)
+                     {
+-                        s4FramePending=false;
++                        try{EndS4SimulationCut();}catch{QuarantineS4DurableWorldFrame();throw;}
++                        s4FramePending=false;s4FrameRequested=false;
+                         foreach(var batch in prepared)
+                         {
+                             AbortS4VehicleWork(batch.Work);
+@@ -259,7 +265,7 @@
+ 
+         async Task WaitS4DurableFrameAdmission()
+         {
+-            while(s4FramePending){if(stopping||s4FrameQuarantined)throw new OperationCanceledException();await Task.Delay(25,lifetime.Token);}
++            while(s4FramePending||s4FrameRequested){if(stopping||s4FrameQuarantined)throw new OperationCanceledException();await Task.Delay(25,lifetime.Token);}
+             if(stopping||s4FrameQuarantined)throw new OperationCanceledException();
+         }
+         async Task ConnectAfterS4DurableFrame(ulong client)
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
+@@ -168,7 +168,7 @@
+             WatchS4WorldEdit();
+             if(!S4WorldEnabled||s4WorldFailed||s4WorldRunning||s4ZoneBridge==null||stopping)return;
+             double now=Time.realtimeSinceStartupAsDouble;if(now<s4NextWorldStep)return;
+-            s4NextWorldStep=now+1;s4WorldRunning=true;_ = RunS4WorldTick(now);
++            RequestS4FrameCut(now);s4NextWorldStep=now+(s4FrameRequested ? .025 : 1);s4WorldRunning=true;_ = RunS4WorldTick(now);
+         }
+         async Task RunS4WorldTick(double sampledNow,bool gateHeld=false)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -152,7 +152,7 @@
+         void Approve(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
+         {
+             response.Approved = false; response.CreatePlayerObject = false; response.Reason = "S1_ADMISSION_REJECTED";
+-            if(s4VehicleBooting||!s4VehiclesActivated||s4FramePending||s4FrameQuarantined)return;
++            if(s4VehicleBooting||!s4VehiclesActivated||S4WorldCaptureRequested||s4FrameQuarantined)return;
+             if (pendingStopAcknowledgements.Count >= MaximumPendingStopAcknowledgements)
+             {
+                 response.Reason = "Сервер временно занят. Повторите вход позже.";
+@@ -327,7 +327,9 @@
+         void SimulateWorldFrame()
+         {
+             if (game == null || !game.Network.IsServer || stopping) return;
+-            SampleS4TerritoryBoundary();UpdateS4PhysicsTargets();StepS4VehicleRuntime();RefreshS4WorldLifecycle();
++            RequestS4FrameCut(Time.realtimeSinceStartupAsDouble);
++            UpdateS4PhysicsTargets();
++            if(!S4WorldCaptureRequested){SampleS4TerritoryBoundary();StepS4VehicleRuntime();RefreshS4WorldLifecycle();}
+             double now = Time.realtimeSinceStartupAsDouble;
+             foreach (Session closed in new List<Session>(pendingStopAcknowledgements))
+                 if (!closed.StopAckSending && now >= closed.NextStopAck) _ = AcknowledgeStopped(closed);
+@@ -338,28 +340,26 @@
+             {
+                 Session s = pair.Value;
+                 if (s.Closing || s.Authority == null) continue;
+-                if(!s.Busy&&!HasQueuedCombat(s)&&s.Player!=null&&now>=s.NextNlrCheck){s.NextNlrCheck=now+.2;CheckNlr(s,now);if(s.Busy)continue;}
++                if(!S4WorldCaptureRequested&&!s.Busy&&!HasQueuedCombat(s)&&s.Player!=null&&now>=s.NextNlrCheck){s.NextNlrCheck=now+.2;CheckNlr(s,now);if(s.Busy)continue;}
+                 if (!s.Authority.IsActive(now)) { Close(pair.Key, s); continue; }
+                 if (s.Pending != null && s.Player != null) {
+                     var pending = s.Pending;
+                     if (Vector3.Distance(s.Player.transform.position, pending.Position) > .15f || s.ExternalDamageRevision != pending.ExternalDamageRevision || s.State.Vitals.Life != S2LifeState.Conscious || s.State.Vitals.Sleeping || !WeaponPendingValid(s,pending) ||
+                         (pending.Action == ExpeditionAction.SearchStash && Vector3.Distance(s.Player.transform.position, game.stash.position) > 3)) {
+                         CancelExpeditionPending(s,"Действие прервано");
+-                    } else if (!s.Busy && !HasQueuedCombat(s) && now >= pending.Due) {
++                    } else if (!S4WorldCaptureRequested && !s.Busy && !HasQueuedCombat(s) && now >= pending.Due) {
+                         s.Pending = null;s.Player.ActionEnds.Value=0;s.Player.WeaponAction.Value=-1; _ = Execute(s, pending.Operation, pending.Action, pending.Aim,pending.Weapon,pending.WeaponStamp);
+                     }
+                 }
+                 if (!s.Publishing && now >= s.NextSnapshot && s.State != null) { s.NextSnapshot = now + 5; _ = PublishSnapshot(s); }
+                 if (!s.Renewing && now >= s.NextRenew) { s.NextRenew = now + 5; _ = Renew(pair.Key, s); }
+-                if (!s.Busy && !HasQueuedCombat(s) && s.Player != null && s.Player.Avatar.Ready.Value && now >= s.NextSave)
++                if (!S4WorldCaptureRequested && !s.Busy && !HasQueuedCombat(s) && s.Player != null && s.Player.Avatar.Ready.Value && now >= s.NextSave)
+                 { s.NextSave = now + 2; _ = SavePose(pair.Key, s); }
+             }
+             if (File.Exists(Path.Combine(Path.GetTempPath(), "devgame-s1.stop"))) { _ = Shutdown(); return; }
+-            StepSurvival();
++            if(!S4WorldCaptureRequested)StepSurvival();
+             StepS4WorldHost();
+-            StepS4PopulationHost();
+-            StepS3();
+-            StepProjectiles();
++            if(!S4WorldCaptureRequested){StepS4PopulationHost();StepS3();StepProjectiles();}
+             if(!S4WorldEnabled)StepMutant(); // S4 использует PopulationHost; legacy actor не симулируется.
+         }
+         async Task Renew(ulong client, Session s)
+@@ -401,7 +401,7 @@
+         public void Intent(S1Player player, string operation, int action, Vector3 aim)
+         {
+             if (stopping || !sessions.TryGetValue(player.OwnerClientId,out Session s) || !ReferenceEquals(s.Player,player) ||
+-                s.State==null || s.Busy || HasQueuedCombat(s) || s.Closing || s.Authority==null ||
++                s.State==null || S4WorldCaptureRequested || s.Busy || HasQueuedCombat(s) || s.Closing || s.Authority==null ||
+                 !s.Authority.IsActive(Time.realtimeSinceStartupAsDouble) || !Guid.TryParse(operation,out Guid id) || id==Guid.Empty ||
+                 !Enum.IsDefined(typeof(ExpeditionAction),action) || float.IsNaN(aim.sqrMagnitude) || float.IsInfinity(aim.sqrMagnitude))return;
+             var kind=(ExpeditionAction)action;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -281,6 +281,7 @@
+         }
+         async Task<S3Work> LockS3Work(Guid actor,Guid operation,JObject request,IEnumerable<Guid> affected)
+         {
++            if(S4WorldCaptureRequested)throw new InvalidOperationException("Мир занят. Повторите действие");
+             var ids=affected.Where(id=>id!=Guid.Empty).Distinct().OrderBy(id=>id).ToArray();
+             if(ids.Length<1||ids.Length>WorldTransaction.MaximumCharacters)throw new InvalidOperationException("Слишком много участников одной операции");
+             CaptureS4VehiclesBeforeWork(ids);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PhysicsSpaces.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PhysicsSpaces.cs
+@@ -26,7 +26,24 @@
+         Scene surfaceScene;
+         Guid world;
+         string generation,visibleSpace;
+-        bool dedicated,initialized,stopping;
++        bool dedicated,initialized,stopping,captureHeld;
++        SimulationMode capturePreviousMode;
++        static S4PhysicsSpaces captureOwner;
++        public static bool ServerCaptureSuspended=>captureOwner!=null&&captureOwner.captureHeld;
++        public void BeginServerCapture()
++        {
++            if(!initialized||!dedicated||stopping||captureHeld||captureOwner!=null||Physics.simulationMode!=SimulationMode.FixedUpdate)
++                throw new InvalidOperationException("S4_PHYSICS_CAPTURE_OWNER_CONFLICT");
++            capturePreviousMode=Physics.simulationMode;captureOwner=this;captureHeld=true;
++            // Единственный physics owner не шагает default Scene вручную. Rigidbody state/contact cache остаются.
++            Physics.simulationMode=SimulationMode.Script;Physics.SyncTransforms();
++        }
++        public void EndServerCapture()
++        {
++            if(!captureHeld)return;
++            if(captureOwner!=this||Physics.simulationMode!=SimulationMode.Script)throw new InvalidOperationException("S4_PHYSICS_CAPTURE_OWNER_CHANGED");
++            Physics.simulationMode=capturePreviousMode;captureHeld=false;captureOwner=null;
++        }
+         public bool IsShutdownComplete=>stopping&&rooms.Count==0;
+         public void Initialize(Guid worldId,string geometryGeneration,Scene surface,bool isDedicated)
+         {
+@@ -141,7 +158,7 @@
+         }
+         void FixedUpdate()
+         {
+-            if(!initialized||stopping)return;
++            if(!initialized||stopping||captureHeld)return;
+             // Unity автоматически шагает только default PhysicsScene; локальные комнаты требуют явного server/client шага.
+             // Выполняется один раз после avatar FixedUpdate, без второго шага default surface.
+             foreach(var room in rooms.Values)
+@@ -181,6 +198,10 @@
+             }
+         }
+         void OnDestroy()
+-        {if(initialized&&!IsShutdownComplete)Debug.LogError("S4_PHYSICS_OWNER_DESTROYED_BEFORE_UNLOAD_COMPLETE");}
++        {
++            if(captureOwner==this&&captureHeld&&Physics.simulationMode==SimulationMode.Script)
++            {Physics.simulationMode=capturePreviousMode;captureHeld=false;captureOwner=null;}
++            if(initialized&&!IsShutdownComplete)Debug.LogError("S4_PHYSICS_OWNER_DESTROYED_BEFORE_UNLOAD_COMPLETE");
++        }
+     }
+ }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleServerMotor.cs
+@@ -112,6 +112,7 @@
+ 
+         void FixedUpdate()
+         {
++            if(S4PhysicsSpaces.ServerCaptureSuspended)return;
+             if(!ServerBound){RevokeControl();HoldPhysics(true);return;}
+             try
+             {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropReplica.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropReplica.cs
+@@ -60,6 +60,7 @@
+         public Vector3 CurrentAngularVelocity=>paused||waitingGeometry?savedAngular:body.isKinematic?Vector3.zero:body.angularVelocity;
+         void FixedUpdate()
+         {
++            if(S4PhysicsSpaces.ServerCaptureSuspended)return;
+             if(!IsServer||!IsSpawned||paused||phase!=S4WorldPropStage.Flight&&phase!=S4WorldPropStage.Settling)return;
+             if(waitingGeometry){if(!ready(body.position,savedVelocity))return;waitingGeometry=false;body.isKinematic=false;body.collisionDetectionMode=CollisionDetectionMode.ContinuousDynamic;body.velocity=savedVelocity;body.angularVelocity=savedAngular;body.WakeUp();}
+             if(!ready(body.position,body.velocity)){savedVelocity=body.velocity;savedAngular=body.angularVelocity;waitingGeometry=true;body.isKinematic=true;return;}
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs
+@@ -13,6 +13,8 @@
+         public float ServerRunSpeed { get; set; } = WalkSpeed;
+         public float ServerSprintSpeed { get; set; } = SprintSpeed;
+         public bool ServerMovementAllowed { get; set; } = true;
++        // Scoped server snapshot cut: сохраняет gravity/input/motion state без нового шага.
++        public bool ServerCaptureSuspended { get; set; }
+         public bool ServerIsMoving { get; private set; }
+         public float ServerHorizontalSpeed { get; private set; }
+         public float WeaponInstability { get; set; } = 1;
+@@ -275,7 +277,7 @@
+ 
+         private void FixedUpdate()
+         {
+-            if (!IsSpawned || !IsServer) return;
++            if (!IsSpawned || !IsServer || ServerCaptureSuspended) return;
+             ServerHorizontalSpeed = 0;
+             if ((!Ready.Value && !restorePending) || !HasLeaseAuthority() || Streaming == null)
+             { vitals?.Suspend();return; }

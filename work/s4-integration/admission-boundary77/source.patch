@@ -1,0 +1,42 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -172,7 +172,12 @@
+                 if ((string)ticket["server_id"] != serverId || (string)ticket["profile_version"] != S1Game.Version ||
+                     !Guid.TryParse(account, out Guid id) || !Guid.TryParse((string)ticket["session_id"], out _) ||
+                     (long?)ticket["generation"] <= 0 || string.IsNullOrEmpty((string)ticket["ticket"]) ||
+-                    !CanAdmitS4Body(id) || !heldAccounts.Add(id)) return;
++                    !CanAdmitS4Body(id)) return;
++                // Регистрация placeholder не пересекает чужой durable write этого персонажа.
++                if(S4WorldEnabled&&(stockActorLocks.Contains(id)||sessions.Values.Any(s=>s.Character==id&&
++                    (s.State==null||s.Busy||s.Freezing||HasQueuedCombat(s)))))
++                {response.Reason="Сервер завершает действие персонажа. Повторите вход позже.";return;}
++                if(!heldAccounts.Add(id))return;
+                 ticket.Remove("profile_version"); ticket.Remove("expires_at");
+                 response.Pending = true;
+                 int slot=Enumerable.Range(0,S4SpawnSlotLimit).Where(n=>!sessions.Values.Any(v=>v.SpawnSlot==n)).DefaultIfEmpty(-1).First();
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
+@@ -193,8 +193,10 @@
+         async Task AdvanceS4EmptyWorld(double sampledNow)
+         {
+             // Clock пустого мира идёт и во время реальной подготовки аватара, без фиктивного Ready.
+-            var live=sessions.Values.FirstOrDefault(s=>s.Character==s4WorldCoordinator);
+-            if(live!=null&&(live.State==null||live.Busy||live.Freezing||HasQueuedCombat(live)))return;
++            // Проверяем и retained тело, и ещё не подготовленный вход того же персонажа.
++            var coordinatorSessions=sessions.Values.Where(s=>s.Character==s4WorldCoordinator).ToArray();
++            if(coordinatorSessions.Any(s=>s.State==null||s.Busy||s.Freezing||HasQueuedCombat(s)))return;
++            var live=coordinatorSessions.FirstOrDefault();
+             bool offline=live==null;
+             if(offline&&!stockActorLocks.Add(s4WorldCoordinator))return;
+             if(live!=null)live.Busy=true;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3AcknowledgementServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3AcknowledgementServer.cs
+@@ -193,7 +193,7 @@
+             }
+             foreach(var vehicle in s4LiveVehicles.Values.ToArray())if(vehicle!=null)vehicle.Frozen=true;
+             try{game.Status="S3_ACKNOWLEDGED_RECOVERY_REQUIRED";}catch(Exception){}
+-            Debug.LogError("S3_ACKNOWLEDGED_RECOVERY_REQUIRED operation="+operation.ToString("D")+" cause="+error.GetType().Name+"; committed receipt retained; no rollback/business retry/pose save");
++            Debug.LogError("S3_ACKNOWLEDGED_RECOVERY_REQUIRED operation="+operation.ToString("D")+" cause="+error.GetType().Name+" code="+SafeS3BootCode(error)+"; committed receipt retained; no rollback/business retry/pose save");
+         }
+         void FaultS3AcknowledgedPublication(Guid operation,bool replayed,string phase,S3EventCommitResult accepted)
+         {

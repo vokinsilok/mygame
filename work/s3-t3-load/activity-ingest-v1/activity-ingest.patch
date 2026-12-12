@@ -1,0 +1,150 @@
+--- a/tools/s3/load-clients.py
++++ b/work/s3-t3-load/load-clients-activity-v1.py
+@@ -130,6 +130,7 @@
+         self.client = native.NativeClient(args, values, self.directory, credential, row['account_id'])
+         self.sequence, self.owner, self.latest, self.latest_full, self.last_step = -1, '', None, None, None
+         self.history = deque(maxlen=128)
++        self.last_activity = None
+         self.steps = deque(maxlen=8)
+         self.counts = Counter()
+         self.expenses = self.fees = 0
+@@ -164,7 +165,10 @@
+         path = self.directory / 'status.json'
+         if not path.exists():
+             return None
+-        row = native.read_private(path)
++        return self.ingest(native.read_private(path))
++
++    def ingest(self, row):
++        # Единственный путь валидированных actual status/step в монотонную историю.
+         if (row.get('purpose') != PURPOSE or row.get('run_id') != self.values['run_id']
+                 or row.get('server_id') != self.values['server'] or row.get('version') != native.PROFILE
+                 or row.get('protocol') != 204 or not metrics.finite(row.get('unix_seconds'))
+@@ -202,17 +206,33 @@
+         return row
+ 
+     def active(self, now):
+-        row = self.latest
+-        if (not row or row.get('ready') is not True or row.get('life') != 0 or row.get('sleeping') is True
+-                or row.get('arrival_selection_allowed') is True or row.get('s3_control_blocked') is True
+-                or time.time() - row['unix_seconds'] > self.args.status_interval + 3):
+-            return False
++        row = self.latest or {}
++        wall = time.time()
++        age = wall - row['unix_seconds'] if row else None
+         points = [point for point in self.history if point[0] >= time.time() - 60]
+-        return (len(points) > 1 and self.input_hz() >= self.args.min_input_hz
+-                and points[-1][1] > points[0][1] and points[-1][2] > points[0][2]
+-                and points[-1][5] > points[0][5]
+-                and sum(math.hypot(b[3] - a[3], b[4] - a[4]) for a, b in zip(points, points[1:])) >= .15
+-                and self.counts['view'] > 0)
++        accepted = points[-1][1] - points[0][1] if len(points) > 1 else 0
++        server = points[-1][2] - points[0][2] if len(points) > 1 else 0
++        frames = points[-1][5] - points[0][5] if len(points) > 1 else 0
++        motion = sum(math.hypot(b[3] - a[3], b[4] - a[4]) for a, b in zip(points, points[1:]))
++        hz = self.input_hz()
++        bits = {'row': bool(row), 'ready': row.get('ready') is True, 'life0': row.get('life') == 0,
++                'awake': row.get('sleeping') is not True, 'arrival_clear': row.get('arrival_selection_allowed') is not True,
++                'control_clear': row.get('s3_control_blocked') is not True,
++                'fresh': age is not None and age <= self.args.status_interval + 3,
++                'points': len(points) > 1, 'input_hz': hz >= self.args.min_input_hz,
++                'accepted': accepted > 0, 'server_time': server > 0, 'frame': frames > 0,
++                'motion': motion >= .15, 'view': self.counts['view'] > 0}
++        result = all(bits.values())
++        position = row.get('current_position')
++        near = self.near_cluster() if isinstance(position, dict) and all(metrics.finite(position.get(k)) for k in ('x', 'z')) else None
++        self.last_activity = {'ordinal': self.ordinal, 'active': result, 'evaluated_unix_seconds': wall,
++            'bits': bits, 'latest_unix_seconds': row.get('unix_seconds'), 'latest_age_seconds': age,
++            'window_points': len(points), 'window_first_unix': points[0][0] if points else None,
++            'window_last_unix': points[-1][0] if points else None, 'motion_metres': motion,
++            'accepted_delta': accepted, 'server_time_delta': server, 'frame_delta': frames,
++            'input_hz': hz, 'view_count': self.counts['view'], 'near_cluster': near,
++            'state': {key: row.get(key) for key in ('ready', 'life', 'sleeping', 'arrival_selection_allowed', 's3_control_blocked')}}
++        return result
+ 
+     def input_hz(self):
+         points = [point for point in self.history if point[0] >= time.time() - 60]
+@@ -279,9 +299,8 @@
+                         raise ValueError('REST_RECEIPT_MUST_NOT_BE_CLAIMED')
+                     if full.get('sleeping') is not (action == 'Sleep'):
+                         raise ValueError('REST_SLEEPING_TRANSITION_NOT_OBSERVED')
++                self.ingest(full)
+                 self.last_step = full
+-                if not self.latest or full['unix_seconds'] >= self.latest['unix_seconds']:
+-                    self.latest = full
+                 if 'inventory' in full:
+                     self.latest_full = full
+                     self.check_inventory(full)
+@@ -660,6 +679,8 @@
+     next_summary = started
+     measured = False
+     last_world = {}
++    activity_failure_attempted = activity_failure_written = False
++    activity_failure_error = None
+     client_sha256 = hashlib.sha256(args.client.read_bytes()).hexdigest()
+ 
+     def summary(final=False):
+@@ -713,6 +734,8 @@
+                             'operation_receipts_claimed': False, 'automatic_shop': not args.rest_profile},
+             'metrics': {key: item.summary() for key, item in series.items()},
+             'measured_metrics': {key: item.summary() for key, item in measured_series.items()},
++            'activity_failure': {'attempted': activity_failure_attempted,
++                'file': 'activity-failure.json' if activity_failure_written else None, 'write_error': activity_failure_error},
+             'actual_online_min': measured_series.get('authoritative_online', metrics.Series()).low,
+             'awake_active_min': measured_series.get('awake_active', metrics.Series()).low,
+             'sleeping_active_min': measured_series.get('sleeping_active', metrics.Series()).low,
+@@ -750,7 +773,7 @@
+             stop.set()
+ 
+     async def sample(require_count=None, pending=()):
+-        nonlocal last_world, stale_since, next_summary
++        nonlocal last_world, stale_since, next_summary, activity_failure_attempted, activity_failure_written, activity_failure_error
+         now = time.monotonic()
+         if interrupted.is_set():
+             raise ValueError('INTERRUPTED')
+@@ -782,16 +805,17 @@
+             raise ValueError('PRIVATE_EVIDENCE_SIZE_CAP')
+         if last_world.get('frame_interval_ms_p99', 0) > args.max_frame_ms:
+             raise ValueError('WORLD_FRAME_INTERVAL_CAP')
+-        active = sum(actor.active(now) for actor in live)
+-        cluster = sum(actor.in_cluster() and actor.active(now) for actor in live)
++        decisions = {actor.ordinal: actor.active(now) for actor in live}
++        active = sum(decisions.values())
++        cluster = sum(actor.in_cluster() and decisions[actor.ordinal] for actor in live)
+         sleeping = sum(actor.latest.get('sleeping') is True for actor in live if actor.latest)
+         sleeping_active = sum(actor.sleeping_active() for actor in live)
+-        transitions = sum(not actor.active(now) and not actor.sleeping_active() and actor.rest_transition(now) for actor in live)
++        transitions = sum(not decisions[actor.ordinal] and not actor.sleeping_active() and actor.rest_transition(now) for actor in live)
+         cluster_connected = sum(actor.in_cluster() for actor in live)
+         cluster_sleeping = sum(actor.in_cluster() and actor.sleeping_active() for actor in live)
+         cluster_actual = sum(actor.near_cluster() for actor in live)
+         cluster_others = sum(actor.ordinal >= args.cluster and actor.near_cluster() for actor in live)
+-        cluster_actual_awake = sum(actor.near_cluster() and actor.active(now) for actor in live)
++        cluster_actual_awake = sum(actor.near_cluster() and decisions[actor.ordinal] for actor in live)
+         rest_measured = args.rest_profile and measured
+         roles_healthy = (active + sleeping_active + transitions == require_count if rest_measured else active == require_count)
+         cluster_healthy = (cluster_connected == min(args.cluster, require_count) if rest_measured and require_count is not None
+@@ -801,6 +825,23 @@
+                    and last_world['simulated_bodies'] == require_count and cluster_healthy))
+         if require_count is not None and not healthy:
+             stale_since = stale_since or now
++            if not activity_failure_attempted and (measured or now - stale_since > args.activity_grace):
++                activity_failure_attempted = True
++                try:
++                    detail = {'purpose': PURPOSE, 'run_id': values['run_id'], 'server_id': values['server'],
++                        'elapsed_seconds': now - started, 'measured': measured, 'expected_count': require_count,
++                        'active_count': active, 'cluster_count': cluster, 'cluster_connected': cluster_connected,
++                        'authoritative_online': last_world['authoritative_online'], 'simulated_bodies': last_world['simulated_bodies'],
++                        'inactive': [actor.last_activity for actor in live if not decisions[actor.ordinal]]}
++                    if len(detail['inactive']) > 50 or len(json.dumps(detail, ensure_ascii=False, allow_nan=False).encode()) > 64 * 1024:
++                        raise ValueError('ACTIVITY_FAILURE_PROOF_TOO_LARGE')
++                    if (evidence / 'activity-failure.json').exists():
++                        raise ValueError('ACTIVITY_FAILURE_PROOF_EXISTS')
++                    native.write_private(evidence / 'activity-failure.json', detail)
++                    activity_failure_written = True
++                except Exception as error:
++                    # Диагностика не заменяет исходную причину разрыва interval.
++                    activity_failure_error = safe_error(error)
+             if now - stale_since > args.activity_grace:
+                 raise ValueError('ACTIVE_OR_CLUSTER_INTERVAL_BROKEN')
+         else:

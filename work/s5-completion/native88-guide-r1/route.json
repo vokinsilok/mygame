@@ -1,0 +1,92 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v88_actor2_paid_guide_to_zastava_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "beforeGuide",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 95000,
+        "s4_content.collision_ready_at_owner": true
+      }
+    },
+    {
+      "id": "approachGuide",
+      "kind": "move",
+      "x": 2409,
+      "z": 3389.4,
+      "tolerance": 0.3,
+      "timeout": 25
+    },
+    {
+      "id": "guideQuote",
+      "kind": "request",
+      "action": "service-quote",
+      "args": {
+        "action": "storage",
+        "params": {
+          "command": "Travel",
+          "point": "guide-depot",
+          "route": "hub-depot-zastava",
+          "destination": "zastava"
+        }
+      },
+      "retry_busy": true,
+      "timeout": 30,
+      "expect": {
+        "response.detail.service.UsesTreasury": false,
+        "response.detail.service.Treasury": 0
+      }
+    },
+    {
+      "id": "confirmGuide",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "Travel",
+        "point": "guide-depot",
+        "route": "hub-depot-zastava",
+        "destination": "zastava",
+        "token": {
+          "$ref": "guideQuote.response.detail.service.Token"
+        }
+      },
+      "retry_busy": true,
+      "timeout": 30
+    },
+    {
+      "id": "arrivalSettle",
+      "kind": "wait",
+      "seconds": 5,
+      "timeout": 8
+    },
+    {
+      "id": "afterGuide",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "s4_content.collision_ready_at_owner": true
+      }
+    },
+    {
+      "id": "zastavaView",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "r8-gui-unchanged-r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "open-profile",
+      "kind": "menu",
+      "menu": "profile"
+    },
+    {
+      "id": "allow-profile-load",
+      "kind": "wait",
+      "seconds": 2,
+      "timeout": 5
+    },
+    {
+      "id": "loaded-profile",
+      "kind": "snapshot"
+    },
+    {
+      "id": "gui-window-0",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-1",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-2",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "gui-window-3",
+      "kind": "manual",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "after-ui",
+      "kind": "snapshot"
+    },
+    {
+      "id": "profile-frame",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+DevGame.VisualSlice.EditorTools.OwnerKolyaRigValidation.Create();return true;

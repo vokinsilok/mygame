@@ -1,0 +1,5 @@
+from pathlib import Path
+import json,subprocess
+R=Path('/Users/vokinsilok/DevGame');D=R/'work/s5-completion/native100-p9-r1';i=json.loads((R/'work/s5-completion/launcher-install100/INSTALL.json').read_text());assert i['release']=='s5.0.0-dev-qa-r41'
+with (D/'native.log').open('x')as out:p=subprocess.run(['python3',str(R/'work/s5-completion/gameplay-probe100.py'),'--run','t4-world-migration-r1','--ordinal','1','--client',i['entrypoint'],'--route',str(D/'route.json'),'--seconds','600'],cwd=R,stdout=out,stderr=subprocess.STDOUT)
+print('NATIVE100_EXIT '+str(p.returncode),flush=True);raise SystemExit(p.returncode)

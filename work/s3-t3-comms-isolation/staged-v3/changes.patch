@@ -1,0 +1,167 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -420,6 +420,8 @@
+                     if(menu=="inventory")presentation.ShowInventory();else presentation.ShowTradeCatalog();
+                 }
+                 else if(menu=="f8"){presentation?.CloseAll();game.GetComponent<S2Hud>()?.OpenTab(7);}
++                else if(menu=="profile"){var editor=game.GetComponent<S2Hud>();if(editor==null)throw new IOException("PROFILE_EDITOR_UNAVAILABLE");presentation?.CloseAll();editor.OpenTab(5);}
++
+                 else if(menu=="close"){presentation?.CloseAll();game.GetComponent<S2Hud>()?.Close();}
+                 else throw new IOException("MENU_INVALID");
+                 Finish("presentation_hook_invoked");return;
+@@ -516,6 +518,27 @@
+             catch(Exception){if(!stopped)Finish("capture_failed");}
+             finally{writingFrame=false;}
+         }
++        JObject ReadOwnProfile()
++        {
++            string scope=hud.OwnerProfileScope(player);
++            var profile=hud.ReadOwnerProfile(player,scope);
++            return new JObject{["scope"]=scope,["publicId"]=owner,["loaded"]=profile!=null,["data"]=profile==null?JValue.CreateNull():Redact(profile)};
++        }
++        JObject ReadProfileEditor()
++        {
++            var editor=game.GetComponent<S2Hud>();if(editor==null)return null;
++            var result=new JObject();
++            string[] fields={"profileLoaded","profileConfirm","callsign","biography","appearance","skin","hair"};
++            string[] keys={"loaded","confirm","callsign","biography","appearance","skin","hair"};
++            for(int i=0;i<fields.Length;i++)
++            {
++                var field=typeof(S2Hud).GetField(fields[i],System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
++                var expected=i<2?typeof(bool):i<4?typeof(string):typeof(int);
++                if(field==null||field.FieldType!=expected)throw new IOException("PROFILE_EDITOR_SCHEMA_CHANGED");
++                var value=field.GetValue(editor);result[keys[i]]=value==null?JValue.CreateNull():JToken.FromObject(value);
++            }
++            return result; // Только чтение. Поля/Hydrate/ProfileRpc/Save не вызываются и не меняются.
++        }
+         JObject ReadNavigationCache()
+         {
+             var value=new JObject();foreach(var key in new[]{"group","map","navigation"})
+@@ -531,7 +554,7 @@
+                 result["automatic_warning_frame_limit"]=AutomaticWarningFrameLimit;result["automatic_warning_attempts"]=automaticWarningAttempts;
+                 result["automatic_warning_skipped"]=automaticWarningSkipped;}
+             result["game_found"]=game!=null;result["network_connected"]=game?.Network?.IsConnectedClient??false;result["player_found"]=player!=null;result["avatar_ready"]=player?.Avatar?.Ready.Value??false;result["body_count"]=player?.BodyHealth?.Count??0;
+-            if(full){result["comms_route_protocol"]=2;result["response_received_unix_seconds"]=responseReceivedUnix;
++            if(full){result["comms_route_protocol"]=3;result["response_received_unix_seconds"]=responseReceivedUnix;
+                 result["server_packet"]=lastPacket.DeepClone();result["response"]=response?.DeepClone();result["capture"]=capture?.DeepClone();
+                 Vector3 pointer=Input.mousePosition;var pointerInfo=new JObject{["x"]=pointer.x,["y"]=pointer.y,["width"]=Screen.width,["height"]=Screen.height,["focused"]=Application.isFocused,["lock"]=Cursor.lockState.ToString()};
+                 var events=UnityEngine.EventSystems.EventSystem.current;
+@@ -550,6 +573,7 @@
+             result["network_input"]=new JObject{["source"]=diagnostic.source,["sent"]=diagnostic.lastSentSequence,["accepted"]=avatar.LastAcceptedInputSequence.Value,["rejected"]=avatar.RejectedInputCount.Value,["server_time"]=game.Network.ServerTime.Time};
+             result["client_metrics"]=new JObject{["frame_delta_seconds"]=Time.unscaledDeltaTime,["managed_bytes"]=GC.GetTotalMemory(false),["transport_rtt_ms"]=game.Network.NetworkConfig.NetworkTransport.GetCurrentRtt(Unity.Netcode.NetworkManager.ServerClientId)};
+             if(full&&game.Communication!=null){var observed=game.Communication.ReadDiagnosticText();if(observed!=null)result["communication"]=JObject.FromObject(observed);}
++            if(full){result["owner_profile"]=ReadOwnProfile();result["profile_editor"]=ReadProfileEditor();}
+             if(!full)return result;
+             result["inventory_count"]=player.Items.Count;result["inventory_has_more"]=player.Items.Count>512;
+             var inventory=new JArray();foreach(var item in player.ItemViews.Take(512))inventory.Add(new JObject{["id"]=item.Id.ToString(),["parent"]=item.Parent.ToString(),["template"]=(int)item.Template,["slot"]=(int)item.Slot,["quantity"]=item.Quantity,["condition"]=item.Condition,["maximum"]=item.Maximum,["charge"]=item.Charge});result["inventory"]=inventory;
+--- a/tools/s3/comms-isolation-route.py
++++ b/tools/s3/comms-isolation-route.py
+@@ -28,10 +28,10 @@
+ PURPOSE = native.PURPOSE
+ OUTPUT = ROOT / 'work/s3-t3-comms-isolation/evidence'
+ GAPS = [
+-    {'id': 'DOCUMENTS_EXACT_OWN_BIOGRAPHY', 'status': 'content_equality_gap',
+-     'reason': 'S1Player не имеет Biography NV/DTO; локальный biography editor S2Hud не загружает '
+-               'сохранённый текст. Проверяются owner action/ACK, publicId/callsign и строгие public '
+-               'поля recipient card; точное равенство biography сохранённому owner тексту не заявляется.'},
++    {'id': 'PROFILE_GUI_SAVE_AND_INTENTIONAL_CLEAR', 'status': 'not_in_route',
++     'reason': 'Owner profile читается readonly через public owner-bound API. Отражённые поля editor '
++               'не считаются server truth. Реальные GUI Save/намеренная очистка и persisted readback '
++               'проверяются root отдельно; runner не редактирует и не сохраняет профиль.'},
+     {'id': 'GROUP_CHAT_SERVER_NEGATIVE_ACK', 'status': 'transport_gap',
+      'reason': 'После свежего group-state с пустым stamp SendText(Squad) отказывает локально. '
+                'Серверный ACK этого отклонённого публичного намерения отсутствует. '
+@@ -41,7 +41,7 @@
+                'Сохраняются свежий wire ordinal и одиночный отправленный payload, но строгая '
+                'привязка generic notice к request не объявляется PASS.'},
+     {'id': 'OTHER_COM_NAV', 'status': 'not_in_route',
+-     'reason': 'Позывной/cooldown, exact own biography content, death/unconscious map, anomaly discovery, '
++     'reason': 'Позывной/cooldown и profile writes, death/unconscious map, anomaly discovery, '
+                'faction, voice, load/soak и Windows этим маршрутом не проверяются.'},
+     {'id': 'NAV_PHYSICAL_REORDER_AND_REBIND', 'status': 'not_in_route',
+      'reason': 'Проверяется явный software replay ранее реально доставленного собственного '
+@@ -166,13 +166,32 @@
+ 
+ def comms(sample):
+     state = sample.get('communication')
+-    require(sample.get('comms_route_protocol') == 2 and isinstance(state, dict) and state.get('protocol') == 1
++    require(sample.get('comms_route_protocol') == 3 and isinstance(state, dict) and state.get('protocol') == 1
+             and state.get('microphone_disabled') is True, 'COMMS_TEXT_ONLY_BINARY_HOOK_REQUIRED')
+     require(isinstance(state.get('wire'), list) and len(state['wire']) <= 32
+             and isinstance(state.get('history'), list) and len(state['history']) <= 32
+             and isinstance(state.get('confirmed_message_ids'), list)
+             and len(state['confirmed_message_ids']) <= 32, 'COMMS_BOUNDED_SCHEMA')
+     return state
++
++
++def owner_profile(sample, actor):
++    wrapper = sample.get('owner_profile')
++    require(isinstance(wrapper, dict) and wrapper.get('loaded') is True
++            and wrapper.get('publicId') == actor.owner and isinstance(wrapper.get('data'), dict),
++            'VALIDATED_OWN_PROFILE_SNAPSHOT_NOT_READY')
++    profile = wrapper['data']
++    require(set(profile) == {'clientContext', 'callsign', 'biography', 'appearance', 'skin', 'hair'}
++            and all(isinstance(profile[k], str) for k in ('clientContext', 'callsign', 'biography'))
++            and re.fullmatch(r'[0-9a-f]{32}', profile['clientContext']) and uuid.UUID(profile['clientContext']).int > 0
++            and 3 <= len(profile['callsign'].encode('utf-16-le')) // 2 <= 24
++            and len(profile['biography'].encode('utf-16-le')) // 2 <= 256
++            and not any(unicodedata.category(c) in ('Cc', 'Cf') for c in profile['callsign'] + profile['biography'])
++            and all(type(profile[k]) is int and 0 <= profile[k] <= limit for k, limit in (('appearance', 7), ('skin', 7), ('hair', 15)))
++            and wrapper.get('scope') == actor.route.values['server'] + ':' + profile['clientContext'] + ':' + actor.owner
++            and sample.get('owner_view', {}).get('navigation', {}).get('clientContext') == profile['clientContext']
++            and profile['callsign'] == actor.view['self']['callsign'], 'OWN_PROFILE_SCHEMA_OR_SCOPE_MISMATCH')
++    return wrapper
+ 
+ 
+ class TextNative(economy.GuardedNative):
+@@ -451,8 +470,13 @@
+                 'ACTUAL_NEARBY_DOCUMENTS_RECIPIENT_REQUIRED')
+         before_cards = {}
+         before_property = {}
++        own_truth = None
++        own_truth_view_operation = None
+         for actor in (owner, recipient, nonrecipient):
+             sample = await actor.sample('documents-before-card-cache')
++            if actor is owner:
++                own_truth = owner_profile(sample, owner)
++                own_truth_view_operation = owner.last_owner_ack['operation']
+             cards = sample.get('owner_view', {}).get('documents')
+             require(isinstance(cards, list) and len(cards) <= 8, 'DOCUMENTS_PUBLIC_CACHE_SCHEMA')
+             if actor is not owner:
+@@ -470,11 +494,17 @@
+                    and card['publicId'] == owner.owner and card['callsign'] == owner.view['self']['callsign']
+                    and len(card['biography']) <= 256 and not any(unicodedata.category(c) in ('Cc', 'Cf') for c in ''.join(card.values())),
+                    'RECIPIENT_CARD_STRICT_PUBLIC_FIELDS_AND_EXACT_PUBLIC_ID')
++        require(own_truth is not None and own_truth_view_operation, 'FRESH_OWN_PROFILE_VIEW_REQUIRED')
++        expected_card = {'publicId': own_truth['publicId'], 'callsign': own_truth['data']['callsign'],
++                         'biography': own_truth['data']['biography']}
++        self.check(card == expected_card, 'RECIPIENT_DOCUMENTS_EQUAL_VALIDATED_OWN_PROFILE_EXACTLY')
+         self.evidence_row('owner_consented_document_delivery', owner=owner.ordinal, recipient=recipient.ordinal,
+                           operation=operation, owner_receipt=outcome, recipient_card=card,
+                           recipient_cards_before=before_cards[recipient.ordinal],
+                           recipient_step=sample['sequence'], actual_draw_or_human_read_verified=False,
+-                          exact_saved_owner_biography_equality_verified=False)
++                          validated_owner_profile=own_truth, owner_profile_view_operation=own_truth_view_operation,
++                          exact_server_own_profile_biography_equality_verified=True,
++                          editor_buffer_used_as_truth=False, profile_save_or_clear_performed=False)
+         replay = await owner.request('show-documents', parameters, 'documents-exact-ephemeral-replay', operation=operation)
+         self.check(replay.get('replayed') is True and replay.get('detail', {}).get('documents') == outcome['detail']['documents'],
+                    'DOCUMENTS_EXACT_EPHEMERAL_OUTCOME_REPLAY')
+@@ -853,7 +883,7 @@
+                  for a in route.actors.values())
+     summary = {'purpose': PURPOSE, 'run_id': values['run_id'], 'server_id': values['server'],
+         'client_sha256': args.client_sha256, 'source_manifest_sha256': digest(args.source_manifest), 'protocol': 204,
+-        'comms_route_protocol': 2,
++        'comms_route_protocol': 3,
+         'route_id': args.route_id, 'elapsed_seconds': round(time.monotonic() - started, 3),
+         'failure': failure, 'phase': route.phase, 'step': route.step, 'checks': dict(route.checks),
+         'supported_route_complete': failure is None, 'full_com_nav_verified': False, 'full_t3_complete': False,
+@@ -868,7 +898,7 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__, epilog='Только после source review, интеграции hooks '
+-        'и coherent product documents/NAV/WrongWorld + QA v2 rebuild. Старые клиенты отклоняются до gameplay mutation; '
++        'и coherent product documents/NAV/WrongWorld/R8 + QA v3 rebuild. Старые клиенты отклоняются до gameplay mutation; '
+         'docs flow требует реальной близости1/3≤3м.')
+     parser.add_argument('--run', required=True, choices=['t3-r1'])
+     parser.add_argument('--client', required=True, type=Path)

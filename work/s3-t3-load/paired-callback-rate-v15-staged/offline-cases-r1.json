@@ -1,0 +1,302 @@
+{
+  "purpose": "ACTUAL_SOURCE_OFFLINE_PAIRED_CALLBACK_RATE_V15",
+  "status": "OFFLINE_CASES_PASS_NOT_RUNTIME_CAPACITY_OR_T3_PASS",
+  "sampler_sha256": "9b87d287ecdd4fd73832d35f78a46c167fc89481f18332d7bc4f6e8f2bb48ab7",
+  "old_sampler_sha256": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+  "actual_source_AST_class_and_finite_unmodified": true,
+  "sampler_full_inverse_exact": true,
+  "driver_sha256": "0dbd3b22d83ccbd2b038d7b08597cbf37bba3bbae67a6d91899228d25a5fb7b8",
+  "driver_full_inverse_to_R5_one_line_exact": true,
+  "worldlog_sha256": "28ff4cd86ce1f3159c16bfd797014dfbeadf4ec0a23a08378098e053e513b109",
+  "actual55_two_adjacent_pairs": true,
+  "tests": [
+    {
+      "case": "actual55_adjacent_pair_0",
+      "passed": true,
+      "old_late_rate": 26.89487585869337,
+      "new_paired_REAL_rate": 30.933338134185405,
+      "real_gap_ms_retained": 163.22195799989458,
+      "real_batch_retained": 4
+    },
+    {
+      "case": "actual55_adjacent_pair_1",
+      "passed": true,
+      "old_late_rate": 26.613547988372048,
+      "new_paired_REAL_rate": 28.07095353259708,
+      "real_gap_ms_retained": 158.92199999984769,
+      "real_batch_retained": 4
+    },
+    {
+      "case": "current_missing_all_paired",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_REQUIRED"
+    },
+    {
+      "case": "partial_schema",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INCOMPLETE"
+    },
+    {
+      "case": "legacy_compatibility_labeled",
+      "passed": true,
+      "observation": {
+        "old_and_new_rate": 26.89487585869337,
+        "explicit_legacy": true
+      }
+    },
+    {
+      "case": "legacy_to_paired_schema_swap",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_SCHEMA_CHANGED"
+    },
+    {
+      "case": "no_new_publication_zero_not_cached_rate",
+      "passed": true
+    },
+    {
+      "case": "new_publication_no_tick_progress_zero",
+      "passed": true
+    },
+    {
+      "case": "duplicate_complete_row_zero",
+      "passed": true
+    },
+    {
+      "case": "fresh_publication_stale_callback501ms_zero",
+      "passed": true,
+      "observed_rate_retained": 34.9496333392086
+    },
+    {
+      "case": "age_lie",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_AGE_MISMATCH"
+    },
+    {
+      "case": "future_REAL",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_FUTURE"
+    },
+    {
+      "case": "future_unscaled",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_FUTURE"
+    },
+    {
+      "case": "REAL_regression",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_REGRESSION"
+    },
+    {
+      "case": "frame_unscaled_regression",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_REGRESSION"
+    },
+    {
+      "case": "last_unscaled_regression",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_REGRESSION"
+    },
+    {
+      "case": "count_progress_zero_REAL_delta",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_COUNTER_MISMATCH"
+    },
+    {
+      "case": "no_counter_but_callback_changes",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_COUNTER_MISMATCH"
+    },
+    {
+      "case": "frame_unscaled_seconds_bool",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "frame_unscaled_seconds_nan",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "frame_unscaled_seconds_inf",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "frame_unscaled_seconds_negative",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_realtime_seconds_bool",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_realtime_seconds_nan",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_realtime_seconds_inf",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_realtime_seconds_negative",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_unscaled_seconds_bool",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_unscaled_seconds_nan",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_unscaled_seconds_inf",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_unscaled_seconds_negative",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_local_seconds_bool",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_local_seconds_nan",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_local_seconds_inf",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_last_local_seconds_negative",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_gap_max_ms_bool",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_gap_max_ms_nan",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_gap_max_ms_inf",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_gap_max_ms_negative",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_age_ms_bool",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_age_ms_nan",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_age_ms_inf",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_age_ms_negative",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_batch_max_bool",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_batch_max_nan",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_batch_max_inf",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "network_tick_batch_max_negative",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_INVALID"
+    },
+    {
+      "case": "batch_fractional",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_BATCH_INVALID"
+    },
+    {
+      "case": "initial_zero_no_callback_not_performance_sample",
+      "passed": true
+    },
+    {
+      "case": "zero_counter_nonzero_tickmarks",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_COUNTER_MISMATCH"
+    },
+    {
+      "case": "old_counter_regression_guard",
+      "passed": true,
+      "rejected": "WORLD_COUNTER_REGRESSION"
+    },
+    {
+      "case": "old_identity_guard",
+      "passed": true,
+      "rejected": "WORLD_METRIC_IDENTITY_MISMATCH"
+    },
+    {
+      "case": "invalid_policy_51",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_POLICY_INVALID"
+    },
+    {
+      "case": "invalid_policy_52",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_POLICY_INVALID"
+    },
+    {
+      "case": "invalid_policy_53",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_POLICY_INVALID"
+    },
+    {
+      "case": "invalid_policy_54",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_POLICY_INVALID"
+    },
+    {
+      "case": "invalid_policy_55",
+      "passed": true,
+      "rejected": "WORLD_TICK_TIMING_POLICY_INVALID"
+    }
+  ],
+  "cases": 56,
+  "no_services_SQL_or_native_clients": true,
+  "capacity600_1320_8h_or_T3_pass": false
+}

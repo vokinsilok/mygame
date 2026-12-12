@@ -1,0 +1,105 @@
+--- a/tools/s3/load-clients.py
++++ b/tools/s3/load-clients.py
+@@ -155,6 +155,8 @@
+         self.storage_wait_started = None
+         self.storage_wait_seconds = self.storage_max_wait_seconds = 0
+         self.storage_deposits = self.storage_withdrawals = self.storage_cycles = 0
++        self.storage_first_completed_at = None
++        self.storage_completion_times = []
+         self.storage_actual_returned = None
+         self.storage_failure = None
+ 
+@@ -517,10 +519,15 @@
+                 self.service_queue.release(self.ordinal, returned)
+                 self.storage_phase = 'idle' if returned and transactions_complete else 'failed'
+             if transactions_complete:
++                # Timestamp только после подтверждённого reverse + обычного localmove выше.
++                completed_at = time.monotonic()
++                if self.storage_first_completed_at is None:
++                    self.storage_first_completed_at = completed_at
++                self.storage_completion_times.append(completed_at)
+                 self.storage_cycles += 1
+                 self.storage_pending = False
+ 
+-    def summary(self):
++    def summary(self, coverage_deadline=None):
+         return {'ordinal': self.ordinal, 'owner_public_id': self.owner, 'native_directory': str(self.directory),
+                 'commands': self.completed_commands, 'movement_metres': round(self.movement_metres, 3),
+                 'actions': dict(self.counts), 'fees': self.fees, 'purchases': self.expenses,
+@@ -528,6 +535,11 @@
+                 'storage_pending': self.storage_pending, 'storage_actual_returned': self.storage_actual_returned,
+                 'storage_deposits': self.storage_deposits, 'storage_withdrawals': self.storage_withdrawals,
+                 'storage_cycles': self.storage_cycles, 'storage_failure': self.storage_failure,
++                'storage_first_completed_at_monotonic': self.storage_first_completed_at,
++                'storage_cycles_within_deadline': sum(t <= coverage_deadline for t in self.storage_completion_times)
++                    if coverage_deadline is not None else 0,
++                'storage_cycles_after_deadline_or_drain': sum(t > coverage_deadline for t in self.storage_completion_times)
++                    if coverage_deadline is not None else 0,
+                 'storage_queue_wait_seconds': round(self.storage_wait_seconds +
+                     (time.monotonic() - self.storage_wait_started if self.storage_wait_started is not None else 0), 3),
+                 'storage_queue_max_wait_seconds': round(max(self.storage_max_wait_seconds,
+@@ -637,6 +649,7 @@
+         asyncio.get_running_loop().add_signal_handler(sig, interrupted.set)
+     started = time.monotonic()
+     measured_at = None
++    measured_deadline = None
+     measured_end = None
+     initial_cash = None
+     failure = None
+@@ -665,11 +678,23 @@
+                 'layout_sha256': TRAFFIC_LAYOUT_SHA256, 'static_bounds_sha256': TRAFFIC_BOUNDS_SHA256,
+                 'configured_storage_ordinals': list(STORAGE_ORDINALS),
+                 'applicable_storage_ordinals': [a.ordinal for a in actors if a.storage_role],
+-                'actual_completed_storage_ordinals': [a.ordinal for a in actors if a.storage_cycles > 0],
+-                'actual_storage_deposits': sum(a.storage_deposits for a in actors),
+-                'actual_storage_withdrawals': sum(a.storage_withdrawals for a in actors),
+-                'actual_storage_roundtrips': sum(a.storage_cycles for a in actors),
+-                'all_applicable_storage_roles_completed': all(a.storage_cycles > 0 for a in actors if a.storage_role),
++                'coverage_deadline_monotonic': measured_deadline,
++                'coverage_started_monotonic': measured_at,
++                'actual_completed_storage_ordinals': [a.ordinal for a in actors
++                    if a.storage_first_completed_at is not None and measured_deadline is not None
++                    and a.storage_first_completed_at <= measured_deadline],
++                'actual_completed_storage_ordinals_any_time': [a.ordinal for a in actors if a.storage_cycles > 0],
++                'actual_storage_deposits_raw': sum(a.storage_deposits for a in actors),
++                'actual_storage_withdrawals_raw': sum(a.storage_withdrawals for a in actors),
++                'actual_storage_roundtrips_raw': sum(a.storage_cycles for a in actors),
++                'actual_storage_roundtrips_within_deadline': sum(t <= measured_deadline for a in actors
++                    for t in a.storage_completion_times) if measured_deadline is not None else 0,
++                'actual_storage_roundtrips_after_deadline_or_drain': sum(t > measured_deadline for a in actors
++                    for t in a.storage_completion_times) if measured_deadline is not None else 0,
++                'all_applicable_storage_roles_completed': measured_deadline is not None and all(
++                    a.storage_first_completed_at is not None and a.storage_first_completed_at <= measured_deadline
++                    for a in actors if a.storage_role),
++                'all_applicable_storage_roles_completed_any_time': all(a.storage_cycles > 0 for a in actors if a.storage_role),
+                 'storage_population_scope': '14_of_50_perimeter_roles; all_5_in_smoke5',
+                 'all_50_storage_claimed': False, 'ordinary_cycle_roles': 'all_requested_actors',
+                 'queued_policy': 'continue_ordinary_cycle; FIFO_latch; grant1_until_actual_return',
+@@ -692,7 +717,7 @@
+             'awake_active_min': measured_series.get('awake_active', metrics.Series()).low,
+             'sleeping_active_min': measured_series.get('sleeping_active', metrics.Series()).low,
+             'sleeping_active_max': measured_series.get('sleeping_active', metrics.Series()).high,
+-            'clients': [actor.summary() for actor in actors],
++            'clients': [actor.summary(measured_deadline) for actor in actors],
+             'not_verified': ['GPU и рендеринг headless-клиентов', 'Windows runtime', 'Общий вердикт T3 GO',
+                              'Сетевые байты/дисковый I/O сервера без отдельного измерения',
+                              'Durable readback мира и backup restore — отдельный маршрут T3',
+@@ -881,6 +906,7 @@
+             raise ValueError('MEASURED_PRECONDITIONS_NOT_OBSERVED')
+         initial_cash = sum(a.initial_money for a in actors)
+         measured_at, measured = time.monotonic(), True
++        measured_deadline = measured_at + args.seconds
+         while time.monotonic() - measured_at < args.seconds:
+             # Потеря active интервала даже на одном sample лишает полного PASS; grace только startup.
+             if not await sample(args.count):
+@@ -888,7 +914,9 @@
+             await asyncio.sleep(min(10, max(.01, args.seconds - (time.monotonic() - measured_at))))
+         if not await sample(args.count):
+             raise ValueError('ACTIVE_OR_CLUSTER_INTERVAL_BROKEN')
+-        if not all(actor.storage_cycles > 0 for actor in actors if actor.storage_role):
++        if not all(actor.storage_first_completed_at is not None
++                   and actor.storage_first_completed_at <= measured_deadline
++                   for actor in actors if actor.storage_role):
+             raise ValueError('STORAGE_ROLE_CYCLE_NOT_OBSERVED')
+         measured_end = time.monotonic()
+         stop.set()

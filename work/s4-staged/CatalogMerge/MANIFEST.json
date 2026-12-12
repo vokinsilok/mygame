@@ -1,0 +1,281 @@
+{
+  "schema": "devgame-s4-catalog-merge-v1",
+  "date_moscow": "2026-11-07",
+  "write_scope": "work/s4-staged/CatalogMerge",
+  "status": {
+    "written": true,
+    "applied_to_active": false,
+    "compiled": false,
+    "tested": false,
+    "game_verified": false,
+    "independent_review": false
+  },
+  "parent_patch_sha256": "be1816030c0b239084828157cd443a80865a4a28be3bd1bfd068691375ed7c88",
+  "main": {
+    "parent": "ZonePopulation",
+    "patch": "integration.patch",
+    "targets": [
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+        "original_sha256": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+        "baseline_sha256": "af93772c640b806fb4220be112e991fef239df56b35378bfbad69f6936827e66",
+        "proposed_sha256": "69fe499f2d7759c26e9977272c846864aa118fc8055ee2160a412d8ae7a2603f",
+        "meta_sha256": "ee7c0755dc7e23e9d6f952121a5280d349c3364f4148d00cd2332571d76155da",
+        "baseline_source": "ZonePopulation"
+      },
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs",
+        "original_sha256": "c70068557cef90e0c49e52e25712a5fbacc9d24f0f692ce5e6f8b2d937b369cf",
+        "baseline_sha256": "65f9a98d90181d1b7df1c310d22f52877e9e6d111219b31d364badcd027b48ff",
+        "proposed_sha256": "d01169c10c6d66b1ec4d6e552d5de00d69b1080da43be48daab02e56e742fe4b",
+        "meta_sha256": "134c73ebd4885eb31c67c754cb54afad21771af4593c0d006ce55a61c4b0fe70",
+        "baseline_source": "ZonePopulation"
+      },
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+        "original_sha256": "39587381bd47aa600d2c2cbb0f96040686e726898b955a5c7cffc618ec46e30e",
+        "baseline_sha256": "eda8a99e4694a677eb50dc63863e41fcdb0099b76a2d2ce91fd3ab726e0ad164",
+        "proposed_sha256": "74e1d1fccad31a2aac8bda36faff45b202284c410bfd2d777085e71ccc7dff46",
+        "meta_sha256": "a8e36cc87c61fc2effc95e79efe24514180efb6928c83141e81e0509cfb0363f",
+        "baseline_source": "ZonePopulation"
+      },
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+        "original_sha256": "45d9ebec809c1d8d9e8d8cdc3c6765c4d22c5e8903e488e3f68bd2c9e3ab5169",
+        "baseline_sha256": "2507d4fcc158273fd4c99a7b145a18c5500f85db5d3cbb5710c670a6ae46a31a",
+        "proposed_sha256": "9e0b32228b0bf43ad53a37ed9d3f274b51c1f9abed53137d21b74060d3ca01ee",
+        "meta_sha256": "25ab648f8e2c98daa8837d13294d1198fb3af9afb965b2eeec242645d7a74d40",
+        "baseline_source": "ZonePopulation"
+      },
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs",
+        "original_sha256": "cc6d6381730ecd93395533150e27b095e9df671ac5dc3e431755fd28fba940af",
+        "baseline_sha256": "df320d73897248bfe987872a86b6c086b73d6f2904bf835defd4aae05e59fd06",
+        "proposed_sha256": "685519b6a3fbffe13e2a5755dc25fae6497c41a6c23b2bd974fcb446d20ae89f",
+        "meta_sha256": "2fbf0a54ec0c4379fe11d7898d6d8aaa5ab08b24fdccb4057830d60e17fd6ea5",
+        "baseline_source": "ZonePopulation"
+      },
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs",
+        "original_sha256": "bea5b7a19c0973dc0423e4fcec6569b35b2dddf149eab20590483d71541ba212",
+        "baseline_sha256": "bea5b7a19c0973dc0423e4fcec6569b35b2dddf149eab20590483d71541ba212",
+        "proposed_sha256": "e8ae7ed311f98b771ddae015867db4c54008aa125d751d068e3ff197ab4775bc",
+        "meta_sha256": "af4d9bfd5e78bc68f7c7538a6462815a9be8e1a280dab32fe7e6a11594b89355",
+        "baseline_source": "original_frozen"
+      },
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs",
+        "original_sha256": "b86ad6147c079e0cbd99e94bf33c2974c16bb56a51baf5406edf12495b6487b0",
+        "baseline_sha256": "b86ad6147c079e0cbd99e94bf33c2974c16bb56a51baf5406edf12495b6487b0",
+        "proposed_sha256": "d4de030e29f5ab4131df8f8f0f5dcd07f6c590996ddcd41e393181ff09457e3d",
+        "meta_sha256": "63bc9a0ca832d6e3292ad7ffb0e4f7a472b665cd1ce72be47eb4c1b1599136f5",
+        "baseline_source": "original_frozen"
+      },
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs",
+        "original_sha256": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+        "baseline_sha256": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992",
+        "proposed_sha256": "973efb4275eef53e584e0e30a661ee26d16ad3a16910f202f5764584b83348f8",
+        "meta_sha256": "fd935628c41c648d78960d2107669f5b70fea939eb8b676116dec5c73a1ac8b0",
+        "baseline_source": "original_frozen"
+      }
+    ]
+  },
+  "zone_factory_followup": {
+    "parent": "ZoneMechanics",
+    "patch": "zone-factory-followup.patch",
+    "targets": [
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs",
+        "original_sha256": "93c50a05e76fe16dab10087dd9a9dbc9e2cb56ba7841e32bd5a43e2b37e96da1",
+        "baseline_sha256": "f92db7098ace1e7358da4f8fa5474fc146cc975bcfef3f20b54e6b23d4dd3b48",
+        "proposed_sha256": "3d866e20697977ea5d707b28ac922eaa48f3df38e80996a6562a6023e44f4ad2",
+        "meta_sha256": "4f9226209f3a701c914246c546395b294d2a41eba23a483c3f46fe8d6ffeb9f0",
+        "baseline_source": "ZoneMechanics"
+      }
+    ]
+  },
+  "zone_equipment_followup": {
+    "parent": "ZoneMechanics",
+    "patch": "zone-equipment-followup.patch",
+    "targets": [
+      {
+        "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs",
+        "original_sha256": null,
+        "baseline_sha256": "2d2df0b815a9abfa2549018c827a95ad75ba4682c716a4a35c0d9c3510a2b765",
+        "proposed_sha256": "bc2f8a91176f8d2826a68770f334315a34730fe49d893717374e423943ae5752",
+        "meta_sha256": "3ea21ce6f143856e4169366d335e2f9248b89d0711cd09bffc6576852ece2700",
+        "baseline_source": "ZoneMechanics/source"
+      }
+    ]
+  },
+  "preserved_abi": "byte template, byte slot, Guid UID; ExpeditionState format6/S2Corpse format3/S2ItemView unchanged",
+  "input_sha256": [
+    {
+      "path": "CURRENT.md",
+      "sha256": "5eeb9f1986e615d5a82ae438194e3be3a715954fe2b0b714742bc01e470a9627"
+    },
+    {
+      "path": "docs/tasks/S4.md",
+      "sha256": "3eb2ff84812578207af71f6b0fd822051adb0997ddf8c743a7c3d1b6e84f204a"
+    },
+    {
+      "path": "agents/game/AGENTS.md",
+      "sha256": "94ab49cc6db39b05c392503bdfec30af90842a32e37799b398f14f099bc177e4"
+    },
+    {
+      "path": "docs/spec/14-zone.md",
+      "sha256": "f72125506f2417372fce7e3f80fe24ddf98bd88452198a08f4cdf0c9c2d4c898"
+    },
+    {
+      "path": "docs/spec/18-balance.md",
+      "sha256": "48f33877a79e685ffa68ef6575b88016a67eac59dfd00d5fff0db2213105aad9"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/HANDOFF.md",
+      "sha256": "4622c954d879f8b74b075724fc8d1b10e6595338a1861ac1c02cd0f3ba6f4131"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/integration.patch",
+      "sha256": "be1816030c0b239084828157cd443a80865a4a28be3bd1bfd068691375ed7c88"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/integration-targets.json",
+      "sha256": "ade628c13ee7eebcb83e7699e2de082f8f72ca9f7d348a8309c034eb0ad624bb"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/HANDOFF.md",
+      "sha256": "28566fbb569d6adbe03a8af4c8a3705c463002164df6291df35b192569bcb72f"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/catalog-additions.json",
+      "sha256": "ad2c2ec1647baee07ffc7f5254fb6b8fa9f23b410d24a0464986a91a8e8aef27"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/integration.patch",
+      "sha256": "67831a2dbff21b1b5aa8513f3ff29a1df5a1391bf3ee62cc53fd38fb207ff2d4"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/source/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs",
+      "sha256": "2d2df0b815a9abfa2549018c827a95ad75ba4682c716a4a35c0d9c3510a2b765"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/source/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs",
+      "sha256": "5fab695884eada8dfe36b981ed5f9cb18f721f5e6dfadf59c1a7331374bb32d6"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/source/Assets/DevGame/S1/Runtime/S4ZoneState.cs",
+      "sha256": "ad870f74300fb940d2b6d3308147b802607ff85de9a2e91f1ae9bccff7308117"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/source/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs",
+      "sha256": "38c4f3e29bf58a37b7abefef82a5f2486b14356e3462385a31d9121c9a90113f"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/source/Assets/DevGame/S1/Server/S4ZoneTransactions.cs",
+      "sha256": "53979f151c8c234f845862467cf5b9b3177a1c68d1c965981657b83cbf57ae4a"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/proposed/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "sha256": "3a79b9483d9df4301346dba9cd75350f33373beb1c9fc5a159de2340cdf3463f"
+    },
+    {
+      "path": "work/s4-staged/ZoneMechanics/proposed/Assets/DevGame/S1/Runtime/S2Rules.cs",
+      "sha256": "f92db7098ace1e7358da4f8fa5474fc146cc975bcfef3f20b54e6b23d4dd3b48"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "sha256": "3f4c09f4eb3106ea3a6a6ed1d4a8d3fc800ce133b54d21e5744044c3bf2fafa4"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Character.cs",
+      "sha256": "a444f46265041102e53625d28652129d31c464983bf89ed6df01b952d73cdd52"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "sha256": "c89f800ec65b0046b924f5af41578640d71634daabcb84855d5cfff07bdda860"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs",
+      "sha256": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+      "sha256": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs",
+      "sha256": "c70068557cef90e0c49e52e25712a5fbacc9d24f0f692ce5e6f8b2d937b369cf"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "sha256": "39587381bd47aa600d2c2cbb0f96040686e726898b955a5c7cffc618ec46e30e"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "sha256": "45d9ebec809c1d8d9e8d8cdc3c6765c4d22c5e8903e488e3f68bd2c9e3ab5169"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs",
+      "sha256": "cc6d6381730ecd93395533150e27b095e9df671ac5dc3e431755fd28fba940af"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs",
+      "sha256": "bea5b7a19c0973dc0423e4fcec6569b35b2dddf149eab20590483d71541ba212"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs",
+      "sha256": "b86ad6147c079e0cbd99e94bf33c2974c16bb56a51baf5406edf12495b6487b0"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs",
+      "sha256": "6bd3a9a9f553c228c11343c5ea3bdcb816025662e3feb9d8c70378f131fa8992"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs",
+      "sha256": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48"
+    }
+  ],
+  "output_sha256": [
+    {
+      "path": "work/s4-staged/CatalogMerge/COMPOSE_BASELINES.json",
+      "sha256": "3ed6be6c93eb8a4478f3de4ac06481f1e008ee9c017d7cd2254be8ff59c799f1"
+    },
+    {
+      "path": "work/s4-staged/CatalogMerge/HANDOFF.md",
+      "sha256": "d1ed7c63c532c7ac66761a69b8a98308a1beea396e4fe1c5ce2724afef975ccb"
+    },
+    {
+      "path": "work/s4-staged/CatalogMerge/ZONE_EQUIPMENT_BASELINES.json",
+      "sha256": "8a2e18292d51c429262fe7863e2bf4c1d5d8dc75f8cb18a99e172ebf35ca009f"
+    },
+    {
+      "path": "work/s4-staged/CatalogMerge/ZONE_FACTORY_BASELINES.json",
+      "sha256": "0e46f1a4705b02e1cdd271dc9515b93c92fb4b0fa15138c418228efcceed452a"
+    },
+    {
+      "path": "work/s4-staged/CatalogMerge/integration.patch",
+      "sha256": "b8b397a8081d7c671c969094309a14c46e974a4224839f3148992f9ffe58153f"
+    },
+    {
+      "path": "work/s4-staged/CatalogMerge/prepare_catalog_patch.py",
+      "sha256": "5017f390eaeeb49b3207e7668001b484c68b640a4f0c31e335e10d88f979e3bb"
+    },
+    {
+      "path": "work/s4-staged/CatalogMerge/source/Assets/DevGame/S1/Server/S4DedicatedZoneCatalog.cs",
+      "sha256": "39b46b92a8c747343a3fd71478302caf669959a4b510b652c03eb7e4bbcb543e"
+    },
+    {
+      "path": "work/s4-staged/CatalogMerge/source/Assets/DevGame/S1/Server/S4DedicatedZoneCatalog.cs.meta",
+      "sha256": "ad7f739046b1fa964a5a927b4c58d74d3d2741beb787378caec5dd0409340ff7"
+    },
+    {
+      "path": "work/s4-staged/CatalogMerge/zone-equipment-followup.patch",
+      "sha256": "5e8aad760bc291d8bc4710b207b73a714ef90a5804409673879e34ecf2e7bdd8"
+    },
+    {
+      "path": "work/s4-staged/CatalogMerge/zone-factory-followup.patch",
+      "sha256": "d520fdc93bebf76916d136dc23b03b18c8aa463dce6cd054cb9ca431c244983d"
+    }
+  ]
+}

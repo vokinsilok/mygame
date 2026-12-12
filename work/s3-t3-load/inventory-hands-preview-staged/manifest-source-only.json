@@ -1,0 +1,27 @@
+{
+  "status": "SOURCE_ONLY_ONE_FILE_DISPLAY_HANDS_PREVIEW_REVIEW_PENDING_NOT_APPLIED",
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+  "before_sha256": "c1d4ce81956357a0621f0223d432fa0311cab1b63f94c2d8fdec4a7cff144b2c",
+  "after_sha256": "97f021128b7ec0d4df68d3c2ba0d380a52e5560ead653ad13a2f16badf5b7f0d",
+  "meta_sha256": "6d9ea20cb4317a13f8355b27abf3840b96803fd5069678e5c77356ae8afd6d05",
+  "full_inverse_exact": true,
+  "replacements": [
+    [
+      "            // Только заведомые отказы; разрешение по-прежнему проверяет исходный proposal на отдельной копии.\n            if(blocked.Length==0&&state.Vitals.Life==S2LifeState.Conscious&&!state.Vitals.Sleeping&&state.Craft==null)",
+      "            // ProjectS3Inventory уже Validate проверил собственный неизменяемый snapshot.\n            // При Craft==null смена корневых Storage/Weapon/Hands сохраняет slot/tree/weight invariants.\n            // Быстрый preview не выполняет действие: authority всё равно вызывает полный S2 proposal.\n            bool validatedHandsPreview=blocked.Length==0&&state.Vitals.Life==S2LifeState.Conscious&&!state.Vitals.Sleeping&&state.Craft==null;\n            if(validatedHandsPreview)"
+    ],
+    [
+      "                var next = S2Rules.ProposeHands(state, item.Id);",
+      "                if(validatedHandsPreview)return;\n                var next = S2Rules.ProposeHands(state, item.Id);"
+    ],
+    [
+      "                var next = S2Rules.ProposeHands(state, Guid.Empty);",
+      "                if(validatedHandsPreview)return;\n                var next = S2Rules.ProposeHands(state, Guid.Empty);"
+    ]
+  ],
+  "all7_old_new_members_verbatim": true,
+  "authoritative_S2Rules_or_gameplay_or_cadences_thresholds_saved_data_changed": false,
+  "guard": "private validated snapshot/conscious awake Craftnull/existing per-item blocked filters; all other contexts retain original fullproposals",
+  "caller_audit": "S3ProjectItemActions only ProjectS3Inventory after Copy+Validate, no await; caller definition+one call count2",
+  "runtime_or_capacity_proven": false
+}

@@ -1,0 +1,16 @@
+{"purpose":"devgame-s3-qa-v1","route_id":"s4_v76_found_bicycle_first_a","steps":[
+  {"kind":"arrival","id":"continue","choice":0,"timeout":30},
+  {"kind":"request","id":"owner_barrier","action":"view","args":{},"timeout":30},
+  {"kind":"menu","id":"close","menu":"close","timeout":5},
+  {"kind":"snapshot","id":"at_visible_vehicle","timeout":10},
+  {"kind":"request","id":"inspect_before","action":"vehicle-inspect-view","args":{"vehicle":"ACTUAL_ACCEPTED_VEHICLE_UID"},"timeout":30,"expect":{"response.type":"vehicle-inspection","response.detail.vehicle":"ACTUAL_ACCEPTED_VEHICLE_UID","response.detail.category":"Bicycle"}},
+  {"kind":"request","id":"enter_driver","action":"vehicle","args":{"command":"Enter","vehicle":"ACTUAL_ACCEPTED_VEHICLE_UID","seat":0},"timeout":30,"expect":{"response.detail.vehicle.id":"ACTUAL_ACCEPTED_VEHICLE_UID"}},
+  {"kind":"manual","id":"ordinary_driver_grant","seconds":5,"timeout":8,"expect":{"application_focused":true,"ui_pointer.lock":"Locked","vehicle_control.ordinary_grant_current":true,"vehicle_control.ordinary_input_armed":true,"vehicle_control.vehicle.uid":"ACTUAL_ACCEPTED_VEHICLE_UID","vehicle_control.vehicle.seat":0}},
+  {"kind":"vehicle-input","id":"limited_input","throttle":0.15,"steer":0,"brake":0,"collective":0,"pitch":0,"roll":0,"seconds":0.75,"timeout":5,"expect":{"application_focused":true,"ui_pointer.lock":"Locked","vehicle_command.input_wire_packets_sent":{"$gte":1},"vehicle_control.vehicle.uid":"ACTUAL_ACCEPTED_VEHICLE_UID","vehicle_control.vehicle.seat":0}},
+  {"kind":"vehicle-stop","id":"neutral_input","timeout":5},
+  {"kind":"wait","id":"settle_or_land","seconds":3,"timeout":4},
+  {"kind":"snapshot","id":"motion_after","timeout":10},
+  {"kind":"request","id":"exit_driver","action":"vehicle","args":{"command":"Exit","vehicle":"ACTUAL_ACCEPTED_VEHICLE_UID"},"timeout":30,"expect":{"response.detail.vehicle.id":"ACTUAL_ACCEPTED_VEHICLE_UID"}},
+  {"kind":"snapshot","id":"after_exit","timeout":10},
+  {"kind":"capture","id":"actual_vehicle_frame","timeout":15}
+]}

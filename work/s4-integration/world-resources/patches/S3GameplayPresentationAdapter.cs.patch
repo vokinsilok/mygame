@@ -1,0 +1,65 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
+@@ -25,6 +25,7 @@
+         S4TerritoryPresentationBridge territoryBridge;
+         S4VehicleClientBridge vehicleBridge;
+         S4ZoneMenuBridge zoneMenu;
++        S4WorldResourceClientBridge resourceMenu;
+         S4PopulationClientBridge populationBridge;
+         TMP_FontAsset font;
+         DevGame.S2.Content.S2CharacterPreview characterPreview;
+@@ -95,7 +96,7 @@
+         public bool IsActive => initialized && isActiveAndEnabled && game != null && game.LocalPlayer != null;
+         public bool TryWorldInteraction() => IsActive &&
+             ((populationBridge?.TryInteract() ?? false) || (vehicleBridge?.TryInteract() ?? false));
+-        bool HasModal => initialized && (gameplay.HasModal || commerce.IsOpen || (territoryBridge?.IsOpen ?? false) || (vehicleBridge?.IsOpen ?? false) || (zoneMenu?.IsOpen ?? false));
++        bool HasModal => initialized && (gameplay.HasModal || commerce.IsOpen || (territoryBridge?.IsOpen ?? false) || (vehicleBridge?.IsOpen ?? false) || (zoneMenu?.IsOpen ?? false) || (resourceMenu?.IsOpen ?? false));
+         bool Capturing => S2SettingsPanel.IsCapturing || (game?.CommunicationOverlay?.IsCapturing ?? false);
+         public bool IsTextEditing
+         {
+@@ -151,6 +152,7 @@
+                 territoryView.ModalChanged += ModalChanged;
+                 zoneMenu = canvasRoot.AddComponent<S4ZoneMenuBridge>();
+                 zoneMenu.Initialize(game, (RectTransform)canvasRoot.transform, font, CloseAll);
++                resourceMenu=canvasRoot.AddComponent<S4WorldResourceClientBridge>();resourceMenu.Initialize(game,(RectTransform)canvasRoot.transform,font,CloseAll);
+                 gameplay.ItemRequested += ItemRequested;
+                 gameplay.TradeConfirmed += ConfirmTrade;
+                 gameplay.RefreshRequested += RefreshRequested;
+@@ -310,6 +312,11 @@
+             CloseViews();game.GetComponent<S2Hud>()?.Close();vehicleBridge?.ShowMarket();
+             game.SuppressActionsUntilReleased();ApplyInputBlock();
+         }
++        public void ShowWorldResources()
++        {
++            if(!IsActive||Capturing||!game.S4WorldProfile||game.LocalPlayer.ArrivalSelectionAllowed.Value||game.LocalPlayer.S3ControlBlocked.Value||game.S3Blocking)return;
++            CloseViews();game.GetComponent<S2Hud>()?.Close();resourceMenu?.Show();game.SuppressActionsUntilReleased();ApplyInputBlock();
++        }
+         public void ShowZoneEquipment()
+         {
+             if (!IsActive || Capturing || !game.S4WorldProfile || game.LocalPlayer.ArrivalSelectionAllowed.Value || game.LocalPlayer.S3ControlBlocked.Value || game.S3Blocking) return;
+@@ -338,7 +345,7 @@
+             commerce.Close();
+             territoryBridge?.Close();
+             vehicleBridge?.Close();
+-            zoneMenu?.Close();
++            zoneMenu?.Close();resourceMenu?.Close();
+             populationBridge?.Interrupt();
+         }
+         void OpenLegacy()
+@@ -803,13 +810,14 @@
+             NavigationButton(rect, "Территории", 2, ShowTerritories);
+             if (game.S4WorldProfile) NavigationButton(rect, "Зона", 3, ShowZoneEquipment);
+             if(game.S4WorldProfile)NavigationButton(rect,"Транспорт",4,ShowVehicleMarket);
+-            NavigationButton(rect,game.S4WorldProfile?"Действия · F8":"Другие действия · F8",game.S4WorldProfile?5:3,OpenLegacy);
++            if(game.S4WorldProfile)NavigationButton(rect,"Источники",5,ShowWorldResources);
++            NavigationButton(rect,game.S4WorldProfile?"Действия · F8":"Другие действия · F8",game.S4WorldProfile?6:3,OpenLegacy);
+         }
+         void NavigationButton(RectTransform parent, string label, int column, Action clicked)
+         {
+             var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
+             var rect = (RectTransform)go.transform; rect.SetParent(parent, false);
+-            float columns = game.S4WorldProfile ? 6f : 4f;
++            float columns = game.S4WorldProfile ? 7f : 4f;
+             rect.anchorMin = new Vector2(column / columns, 0); rect.anchorMax = new Vector2((column + 1) / columns, 1);
+             rect.offsetMin = new Vector2(3, 3); rect.offsetMax = new Vector2(-3, -3);
+             go.GetComponent<Image>().color = PresentationTheme.Raised;

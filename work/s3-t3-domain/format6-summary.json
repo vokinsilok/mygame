@@ -1,0 +1,43 @@
+{
+  "status": "PASS targeted migration1–5→6; partial T3, not GO",
+  "checks": 42,
+  "scenarios": [
+    {
+      "name": "formats1to5-skills",
+      "status": "PASS",
+      "checks": 42
+    }
+  ],
+  "filter": "formats1to5-skills",
+  "fullSuiteRerun": false,
+  "originalFormat5": {
+    "bytes": 1392,
+    "sha256": "a209365d34dc1cc863fdb52f9c83999a5175de8661649a9cb83b95b293539a3b",
+    "encoderSha256": "877b650444babc498a2612d7aace126cda003881aa55a21e8b18fccef7fcaed4",
+    "evidence": "work/s3-t3-domain/r4-summary.json"
+  },
+  "fixtures": {
+    "legacy-format3.bin": {
+      "format": 3,
+      "bytes": 1340,
+      "sha256": "669a2933faecbd23cf796f86f8cbdb2bd3205bbd497bac395fac1438e3b93086"
+    },
+    "legacy-format4.bin": {
+      "format": 4,
+      "bytes": 1360,
+      "sha256": "cc2f3d9537ba9373efdcd09a672f3059f82903bf9e87d0de77f72e34b0f7c903"
+    },
+    "legacy-format5.bin": {
+      "format": 5,
+      "bytes": 1392,
+      "sha256": "1c774d54891f51b1c17db0a42ecfcd017d28282be7fa39d2f2101f068dbc8d27"
+    }
+  },
+  "independence": "No current Encode6 is used to construct legacy3/4/5. Archived old layout is parsed independently, only synthetic fixed-width XP/progression/combat values edited; old tails removed to produce3/4.",
+  "sourceSnapshotChangedAfterRun": [],
+  "not_verified": [
+    "Unity/player runtime or save DB",
+    "native legacy character entry",
+    "new M700 gameplay (separate M700 agent tests)"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "scope": "Native macOS→LinuxARM64, TEST_ONLY loopback controlled certificate fixtures; no packetpayloads saved",
+  "positive": {
+    "test_only": true,
+    "counts": {
+      "client_to_server:bytes": 62680,
+      "client_to_server:datagrams": 777,
+      "client_to_server:handshake=1": 1,
+      "client_to_server:handshake=16": 1,
+      "client_to_server:type=20:epoch=0": 1,
+      "client_to_server:type=22:epoch=0": 2,
+      "client_to_server:type=22:epoch=1": 1,
+      "client_to_server:type=23:epoch=1": 773,
+      "server_to_client:bytes": 75179,
+      "server_to_client:datagrams": 642,
+      "server_to_client:handshake=11": 1,
+      "server_to_client:handshake=12": 1,
+      "server_to_client:handshake=14": 1,
+      "server_to_client:handshake=2": 1,
+      "server_to_client:type=20:epoch=0": 1,
+      "server_to_client:type=22:epoch=0": 4,
+      "server_to_client:type=22:epoch=1": 1,
+      "server_to_client:type=23:epoch=1": 636
+    },
+    "plaintext_alerts": [],
+    "public_leaf_sha256": [
+      {
+        "direction": "server_to_client",
+        "sha256": "cf0fadc12bd2e4b5dfbd76484bd7a7152b62e359532674e6cd55c49255724a85"
+      }
+    ],
+    "status": "duration_complete",
+    "elapsed_seconds": 45.002
+  },
+  "negative": {
+    "unknown-ca": {
+      "test_only": true,
+      "counts": {
+        "client_to_server:bytes": 14117,
+        "client_to_server:datagrams": 57,
+        "client_to_server:handshake=1": 38,
+        "client_to_server:type=21:epoch=0": 19,
+        "client_to_server:type=22:epoch=0": 38,
+        "server_to_client:bytes": 27322,
+        "server_to_client:datagrams": 76,
+        "server_to_client:handshake=11": 19,
+        "server_to_client:handshake=12": 19,
+        "server_to_client:handshake=14": 19,
+        "server_to_client:handshake=2": 19,
+        "server_to_client:type=22:epoch=0": 76
+      },
+      "plaintext_alerts": [
+        {
+          "direction": "client_to_server",
+          "level": 2,
+          "description": 49,
+          "count": 19
+        }
+      ],
+      "public_leaf_sha256": [
+        {
+          "direction": "server_to_client",
+          "sha256": "540f7878452d7bf574bb3063c76910d6741b0f9a229d4f8cb083ff213c4db64d"
+        }
+      ],
+      "status": "duration_complete",
+      "elapsed_seconds": 65.002
+    },
+    "wrong-san": {
+      "test_only": true,
+      "counts": {
+        "client_to_server:bytes": 14117,
+        "client_to_server:datagrams": 57,
+        "client_to_server:handshake=1": 38,
+        "client_to_server:type=21:epoch=0": 19,
+        "client_to_server:type=22:epoch=0": 38,
+        "server_to_client:bytes": 27094,
+        "server_to_client:datagrams": 76,
+        "server_to_client:handshake=11": 19,
+        "server_to_client:handshake=12": 19,
+        "server_to_client:handshake=14": 19,
+        "server_to_client:handshake=2": 19,
+        "server_to_client:type=22:epoch=0": 76
+      },
+      "plaintext_alerts": [
+        {
+          "direction": "client_to_server",
+          "level": 2,
+          "description": 49,
+          "count": 19
+        }
+      ],
+      "public_leaf_sha256": [
+        {
+          "direction": "server_to_client",
+          "sha256": "8689a2cab4bb56ae7d6329addfc8cff62cce76f6a5967795d2e578d097870837"
+        }
+      ],
+      "status": "duration_complete",
+      "elapsed_seconds": 65.001
+    },
+    "expired-leaf": {
+      "test_only": true,
+      "counts": {
+        "client_to_server:bytes": 14117,
+        "client_to_server:datagrams": 57,
+        "client_to_server:handshake=1": 38,
+        "client_to_server:type=21:epoch=0": 19,
+        "client_to_server:type=22:epoch=0": 38,
+        "server_to_client:bytes": 27170,
+        "server_to_client:datagrams": 76,
+        "server_to_client:handshake=11": 19,
+        "server_to_client:handshake=12": 19,
+        "server_to_client:handshake=14": 19,
+        "server_to_client:handshake=2": 19,
+        "server_to_client:type=22:epoch=0": 76
+      },
+      "plaintext_alerts": [
+        {
+          "direction": "client_to_server",
+          "level": 2,
+          "description": 49,
+          "count": 19
+        }
+      ],
+      "public_leaf_sha256": [
+        {
+          "direction": "server_to_client",
+          "sha256": "03f5d5f79b868bd5febaea396bb9236d8332cba9ea035aacf3b8f7868b494132"
+        }
+      ],
+      "status": "duration_complete",
+      "elapsed_seconds": 65.001
+    }
+  },
+  "interpretation": "Negative controlled fixtures each produced client fatal DTLS alert level2/description49 with no ClientKeyExchange/application data/admission. Description49 is not assigned a specific X509cause. Positive control connected and carried encrypted epoch1 application records."
+}

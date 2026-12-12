@@ -1,0 +1,118 @@
+{
+  "purpose": "canonical32-load-guard-v4-source-prep",
+  "state": "FROZEN_SOURCE_PREPARED_ACTUAL32_COMPILED_FINAL_ACCEPTANCE_RUNTIME_PENDING",
+  "execution_ready": false,
+  "files_sha256": {
+    "README.md": "197cc353ae3b711a5f3950aac1cee1aa2bc8a339de9ef7c3c9881a63e5b3ad49",
+    "ROOT-COMMANDS.md": "1d5da7c238bd4e6c7b2272d5bc719b84d9385575b3aff5ab763aa817ee3fbb4c",
+    "before/guard-final-pins-v3.py": "11807e5507fc830c180797ec9588c6a491810d8d87b445fe9b0a4a1e78ae5242",
+    "bindings-v4.pending.json": "07f94720711215cb8039fbcf07bb35f2b02c86cd9d8655fb7cddac3cc15b6cff",
+    "change.patch": "88a0dc5fb48d52721b2dd5018e7b4c77a3bbf2f77adcd92033135b4eb0cc9c63",
+    "guard-final-pins-v4.py": "e780e23756431b2d2eb9bf75bdf631fdb99caec7f4e38049c3c527fd13421bae"
+  },
+  "old_immutable_refs": {
+    "work/s3-t3-load/canonical31-ready/manifest.json": "3b4c85ba429a7c42e1024312e2ff55317eace497ec572b396581d69aaa319ba5",
+    "work/s3-t3-load/canonical31-ready/guard-final-pins-v3.py": "11807e5507fc830c180797ec9588c6a491810d8d87b445fe9b0a4a1e78ae5242",
+    "work/s3-t3-load/canonical31-ready/bindings-v3.pending.json": "07661be0df5a2313053c2a8f8481c778b8496bae3a8ed578727da62e956cba01",
+    "work/s3-t3-load/canonical31-ready/ROOT-COMMANDS.md": "ce14bb39e129dc949b35c4a16f467a815786765f1d9906dc8e51ca085946eca1"
+  },
+  "literal_delta": [
+    {
+      "before": "3cc9907aba4d081d4b2d7b8c8126c0b663d0c95025a33ca72683ae67b095556b",
+      "after": "f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c",
+      "count": 1
+    },
+    {
+      "before": "load-sites-s3b-r2.json",
+      "after": "load-sites-s3b-r3.json",
+      "count": 2
+    },
+    {
+      "before": "5b753485d222e749e5b7db32b6cc5989ed3271c0a84ebc9cc355741026605017",
+      "after": "44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64",
+      "count": 1
+    },
+    {
+      "before": "== 'Mac31'",
+      "after": "== 'Mac32'",
+      "count": 1
+    },
+    {
+      "before": "== 'LinuxARM64r16'",
+      "after": "== 'LinuxARM64r17'",
+      "count": 1
+    }
+  ],
+  "known_actual": {
+    "work/s3-t3-integration/candidate-32-counter-final/source-pins.json": "da4ba0f519c3b0dc7f3116de858b6f0ab6d0f4c0b38f4993ab2e538f47cce5a1",
+    "work/s3-t3-load/load-sites-s3b-r3.json": "44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64",
+    "tools/s3/load-clients.py": "f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c",
+    "work/s3-t3-integration/candidate-32-counter-final/FROZEN_BUILD_HASHES.json": "ed58519283d87988d19caebf9c20c549aaa69afe8625d359675695dea66faeae",
+    "work/s3-t3-integration/candidate-32-counter-final/compile-witness.json": "436be6a485fdc0541cb1b424dd25cb4320a6b1b0c9d6e277845ac728090bac33"
+  },
+  "sourcecount": 459,
+  "source_or_runtime_mutated": false,
+  "checks": [
+    "exact source459/current hashes",
+    "literal reverse entireguard",
+    "runbook reversepath/layout/intro exact"
+  ],
+  "not_executed": [
+    "CLI",
+    "projectimports",
+    "apps",
+    "tests",
+    "HTTP",
+    "SQL",
+    "services",
+    "native",
+    "load",
+    "soak"
+  ],
+  "binding": {
+    "purpose": "devgame-s3-load-final-pins-v4-canonical32",
+    "execution_ready": false,
+    "final_candidate_accepted": false,
+    "client_server_pair_reviewed": false,
+    "guard_sha256": "e780e23756431b2d2eb9bf75bdf631fdb99caec7f4e38049c3c527fd13421bae",
+    "source_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-32-counter-final/source-pins.json",
+      "sha256": "da4ba0f519c3b0dc7f3116de858b6f0ab6d0f4c0b38f4993ab2e538f47cce5a1"
+    },
+    "client_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-32-counter-final/FROZEN_BUILD_HASHES.json",
+      "sha256": "ed58519283d87988d19caebf9c20c549aaa69afe8625d359675695dea66faeae"
+    },
+    "client_build_key": "Mac32",
+    "server_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-32-counter-final/FROZEN_BUILD_HASHES.json",
+      "sha256": "ed58519283d87988d19caebf9c20c549aaa69afe8625d359675695dea66faeae"
+    },
+    "server_build_key": "LinuxARM64r17",
+    "game_assembly_sha256": "379c0b76cfbf667fd04521c249d24551105074fcad34537dca906a9ab1b79031",
+    "compile_witness": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-32-counter-final/compile-witness.json",
+      "sha256": "436be6a485fdc0541cb1b424dd25cb4320a6b1b0c9d6e277845ac728090bac33"
+    },
+    "expected_counts": {
+      "source_files": 459,
+      "client_full_bundle_files": 311,
+      "server_full_bundle_files": 956
+    },
+    "load_layout": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-sites-s3b-r3.json",
+      "sha256": "44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64"
+    },
+    "phase_load_runtimes": {
+      "t3-load-meshy-smoke1": null,
+      "t3-load-meshy-r1": null,
+      "t3-soak-meshy-r1": null
+    },
+    "note": "Actual32/Windows10/Linux17 coherent exit0/source459 exact, refs manually supplied by Root and verified. No final visual/pair acceptance here:3flagsfalse/3loadruntimesnull. Root reviewed sibling only; no latest/t3-r1 reuse."
+  },
+  "actual_counts": {
+    "source_files": 459,
+    "client_full_bundle_files": 311,
+    "server_full_bundle_files": 956
+  }
+}

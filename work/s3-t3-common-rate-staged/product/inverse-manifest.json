@@ -1,0 +1,44 @@
+{
+  "schema": "devgame-common-rate-program-inverse-v1",
+  "program_before_sha256": "a469d28d3680c6584912a0865d0d6e195daa805d8f26ead7b5b7fafdcdf37b0a",
+  "program_after_sha256": "9e4b5a6750d71e56859ca0e4aa42415b739e4ef2722064dacd532dad5376a617",
+  "program_inverse_byte_exact": true,
+  "program_replacements": [
+    {
+      "find": "Percent(v.Hunger) && Percent(v.Thirst) && Stamina(v.Stamina)",
+      "replace": "Percent(v.Hunger) && Percent(v.Thirst) && Percent(v.Stamina)",
+      "count": 1
+    },
+    {
+      "find": "    static bool Percent(double? value)=>value is double v && double.IsFinite(v) && v>=0 && v<=100;\n    static bool Stamina(double? value)=>value is double v && double.IsFinite(v) && v>=0 && v<=125;",
+      "replace": "    static bool Percent(double? value)=>value is double v && double.IsFinite(v) && v>=0 && v<=100;",
+      "count": 1
+    },
+    {
+      "find": "async Task<Guid> Account(HttpContext h) {\n    if (h.Items.TryGetValue(validatedAccountKey,out var cached) && cached is Guid existing) return existing;\n    await using var c=source.CreateCommand(\"SELECT account_id FROM platform_access WHERE token_hash=$1 AND expires_at>clock_timestamp()\"); Add(c,Digest(Bearer(h)));\n    if (await c.ExecuteScalarAsync() is not Guid id) throw new ApiError(401,\"UNAUTHORIZED\");\n    if (!rateLimits.TryAccount(id)) throw new ApiError(429,\"RATE_LIMITED\");\n    h.Items[validatedAccountKey]=id;\n    return id;\n}\n",
+      "replace": "async Task<Guid> Account(HttpContext h) {\n    await using var c=source.CreateCommand(\"SELECT account_id FROM platform_access WHERE token_hash=$1 AND expires_at>clock_timestamp()\"); Add(c,Digest(Bearer(h))); return await c.ExecuteScalarAsync() is Guid id ? id : throw new ApiError(401,\"UNAUTHORIZED\");\n}\n",
+      "count": 1
+    },
+    {
+      "find": "app.UseRouting();\napp.Use(async (context, next) => {\n    if (context.GetEndpoint()?.Metadata.Contains(CommonRequestRateLimits.ApiScope) is not true) { await next(); return; }\n    bool worldRoute = context.Request.Path.StartsWithSegments(\"/s1/v1/server\");\n    if (worldRoute && Equal(context.Request.Headers[\"X-Server-Key\"].ToString(),serverKey)) {\n        if (!rateLimits.TryTrustedWorld()) throw new ApiError(429,\"RATE_LIMITED\");\n    } else {\n        var ip = context.Connection.RemoteIpAddress;\n        if (!rateLimits.TryCoarse(ip)) throw new ApiError(429,\"RATE_LIMITED\");\n        if (worldRoute) { if (!rateLimits.TryUntrustedWorld(ip)) throw new ApiError(429,\"RATE_LIMITED\"); }\n        else if (context.Request.Path==\"/s1/v1/login\" || context.Request.Path==\"/s1/v1/accounts\") {\n            if (!rateLimits.TryCredentials(ip)) throw new ApiError(429,\"RATE_LIMITED\");\n        }\n    }\n    await next();\n});\nvar api = app.MapGroup(\"/s1/v1\").WithMetadata(CommonRequestRateLimits.ApiScope);\n",
+      "replace": "app.UseRateLimiter();\nvar api = app.MapGroup(\"/s1/v1\").RequireRateLimiting(\"requests\");\n",
+      "count": 1
+    },
+    {
+      "find": "var rateLimits = new CommonRequestRateLimits(Guid.Parse(worldId));\nvar validatedAccountKey = new object();",
+      "replace": "builder.Services.AddRateLimiter(o => { o.RejectionStatusCode = 429; o.OnRejected=async (rejected, cancellation) => {rejected.HttpContext.Response.StatusCode=429;await rejected.HttpContext.Response.WriteAsJsonAsync(new {error=\"RATE_LIMITED\"},cancellation);}; o.AddPolicy(\"requests\", c => RateLimitPartition.GetFixedWindowLimiter((c.Request.Path.StartsWithSegments(\"/s1/v1/server\") && Equal(c.Request.Headers[\"X-Server-Key\"].ToString(),serverKey) ? \"trusted-world\" : \"public:\"+(c.Connection.RemoteIpAddress?.ToString() ?? \"unknown\")), _ => new() { PermitLimit = c.Request.Path.StartsWithSegments(\"/s1/v1/server\") && Equal(c.Request.Headers[\"X-Server-Key\"].ToString(),serverKey) ? 1024 : 120, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 })); });",
+      "count": 1
+    },
+    {
+      "find": "using System.Text.Json.Serialization;\nusing Npgsql;",
+      "replace": "using System.Text.Json.Serialization;\nusing System.Threading.RateLimiting;\nusing Npgsql;",
+      "count": 1
+    }
+  ],
+  "new_helper": {
+    "path": "/Users/vokinsilok/DevGame/apps/common-server/CommonRequestRateLimits.cs",
+    "sha256": "ca6a304d1322b5a87a55265f0d654a469cbd32e83bf57a1fcf7a89ceeed1f37a",
+    "absent_before": true,
+    "rollback_requires_root_ownership_review": true
+  }
+}

@@ -1,0 +1,409 @@
+--- work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py
++++ work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-preflight-current40-workers2-live-pid.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Readonly Root proof for the explicit Mac39/Linux24 JobQueue workers2 experiment; no performance verdict."""
++"""Readonly Root proof for the explicit Mac40/Linux25 JobQueue workers2 experiment; no performance verdict."""
+ from pathlib import Path
+ import argparse
+ import hashlib
+@@ -11,7 +11,7 @@
+ import subprocess
+ import time
+ 
+-ROOT=Path(__file__).resolve().parents[3];OUT=Path(__file__).resolve().parent
++ROOT=Path(__file__).resolve().parents[4];OUT=Path(__file__).resolve().parent
+ def sha(path):
+  with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+ def mod(name,path):
+@@ -46,18 +46,18 @@
+  matches.append((path,r))
+ assert len(matches)==1;rp,r=matches[0]
+ assert r['server_id']==v['server'] and r['profile']=='s3.0.0-dev' and r['protocol_revision']==204 and not any(k.startswith('qa_') and val for k,val in r.items())
+-sp=ROOT/'work/s3-t3-integration/candidate-39-working-set/source-pins.json';bp=ROOT/'work/s3-t3-integration/candidate-39-working-set/FROZEN_BUILD_HASHES.json'
+-assert sha(sp)=='316ecbf6b0475f977cae111a5b210aae8ce5e054fd2837343c5029da7466b3b8'
+-assert sha(bp)=='6c9d9fbd69bd47a0f0f2b1fe56611086b4edabdfad98ac5ced0cc1a9dd6ae721'
++sp=ROOT/'work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json';bp=ROOT/'work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json'
++assert sha(sp)=='a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f'
++assert sha(bp)=='522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0'
+ sources=json.loads(sp.read_text());assert len(sources)==587 and all(sha(ROOT/k)==h for k,h in sources.items())
+-server=json.loads(bp.read_text())['builds']['LinuxARM64r24'];active=ROOT/'apps/unity/DevGame/Builds/S1/linux-arm64'
++server=json.loads(bp.read_text())['builds']['LinuxARM64r25'];active=ROOT/'apps/unity/DevGame/Builds/S1/linux-arm64'
+ assert not any(p.is_symlink() for p in active.rglob('*'))
+ files={str(p.relative_to(active)):sha(p) for p in sorted(active.rglob('*')) if p.is_file()}
+ assert len(files)==956 and files==server['files']
+ sample=met.WorldLogMetrics(Path(r['world_log']),v).sample(time.monotonic());assert sample['authoritative_online']==0
+-d={'status':'ACTUAL_LINUX24_WORKERS2_ROOT_PREFLIGHT','runtime_path':str(rp),'runtime_sha256':sha(rp),'world_pid':r['world_pid'],'common_pid':r['common_pid'],
++d={'status':'ACTUAL_LINUX25_WORKERS2_ROOT_PREFLIGHT','runtime_path':str(rp),'runtime_sha256':sha(rp),'world_pid':r['world_pid'],'common_pid':r['common_pid'],
+  'world_log':r['world_log'],'live_container_id':cid,'started_at':state['StartedAt'],'run_id':r['run_id'],'server_id':r['server_id'],
+- 'selected_by':'exact live container label+name+owner+image+run, not latest filename','canonical_server_build_key':'LinuxARM64r24','actual_world_mount_matches_canonical_server':True,'default_fault_trace_off':True,'fault_flags_off':True,'actual_readonly_canonical_mount_verified':True,'actual_binary_arguments_verified':True,'actual_explicit_environment_flags_verified':True,'source587_exact':True,'server956_exact':True,
++ 'selected_by':'exact live container label+name+owner+image+run, not latest filename','canonical_server_build_key':'LinuxARM64r25','actual_world_mount_matches_canonical_server':True,'default_fault_trace_off':True,'fault_flags_off':True,'actual_readonly_canonical_mount_verified':True,'actual_binary_arguments_verified':True,'actual_explicit_environment_flags_verified':True,'source587_exact':True,'server956_exact':True,
+  'source_manifest_sha256':sha(sp),'server_game_assembly_sha256':server['game_assembly_sha256'],'build_manifest_sha256':sha(bp),'authoritative_online_before_native':0,'reader_source_sha256':sha(Path(__file__)),'server_job_worker_count':2,'actual_server_argv':argv,'expected_client_job_worker_count':1,'actual_client_worker_argv_verified':False}
+ dest=OUT/(a.name+'.json')
+ with dest.open('x') as f:json.dump(d,f,ensure_ascii=False,indent=2);f.write('\n')
+--- work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py
++++ work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-worker-bounded9-candidate40-awake-phase.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Один явный awake50 на39: V9 JobQueue workers experiment и прежнее ограниченное ожидание collectors."""
++"""Один явный awake50 на40: V9 JobQueue workers experiment и прежнее ограниченное ожидание collectors."""
+ import hashlib
+ import json
+ import os
+@@ -37,14 +37,14 @@
+ def main():
+     need(len(sys.argv) == 3, 'EXACT_CONFIG_AND_SHA_ARGS')
+     config = read({'path': sys.argv[1], 'sha256': sys.argv[2]})
+-    need(config['purpose'] == 'ROOT39_ONE_WORKER_BOUNDED_AWAKE_AND_RESOURCE_FINALS' and config['source_review_accepted'] is True, 'REVIEWED_ONE_PHASE_ONLY')
++    need(config['purpose'] == 'ROOT40_ONE_WORKER_BOUNDED_AWAKE_AND_RESOURCE_FINALS' and config['source_review_accepted'] is True, 'REVIEWED_ONE_PHASE_ONLY')
+     outer, manifest, binding = config['outer'], config['manifest'], config['binding']
+     read(manifest); read(binding)
+     need(sha(outer['path']) == outer['sha256'], 'EXACT_OUTER_SOURCE')
+     docker, host = Path(config['docker_output']), Path(config['host_output'])
+     need(docker.parent == host.parent == PRIVATE and docker.name.startswith('dockerstats-') and host.name.startswith('host-resource-'), 'OWN_EXISTING_COLLECTOR_OUTPUTS')
+     need((docker / 'metrics.jsonl').stat().st_size > 0 and (host / 'host-iostat.jsonl').stat().st_size > 0, 'BOTH_FIRST_ROWS_BEFORE_TRAFFIC')
+-    need(not (PRIVATE / 'Root39-worker-bounded9-awake-owned-process.json').exists(), 'ONE_PHASE_PROCESS_RECORD')
++    need(not (PRIVATE / 'Root40-worker-bounded9-awake-owned-process.json').exists(), 'ONE_PHASE_PROCESS_RECORD')
+     child = inhibitor = None
+     started, wall = time.monotonic(), time.time()
+     failure = None
+@@ -57,7 +57,7 @@
+         inhibitor = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(os.getpid())])
+         command = [sys.executable, outer['path'], '--execute-owned-qa', '--manifest', manifest['path'], '--manifest-sha256', manifest['sha256'], '--binding', binding['path'], '--binding-sha256', binding['sha256']]
+         child = subprocess.Popen(command)
+-        save(PRIVATE / 'Root39-worker-bounded9-awake-owned-process.json', {
++        save(PRIVATE / 'Root40-worker-bounded9-awake-owned-process.json', {
+             'traffic_driver_pid': child.pid, 'phase_driver_pid': os.getpid(), 'caffeinate_pid': inhibitor.pid,
+             'only_idle_inhibition': True, 'caffeinate_target_only_own_phase_driver': True,
+             'started_unix_seconds': wall, 'started_monotonic': started,
+@@ -88,7 +88,7 @@
+         if inhibitor is not None and inhibitor.poll() is None:
+             inhibitor.terminate()
+             inhibitor.wait(timeout=5)
+-        save(PRIVATE / 'Root39-worker-bounded9-awake-phase-complete.json', {
++        save(PRIVATE / 'Root40-worker-bounded9-awake-phase-complete.json', {
+             'traffic_exit_code': child.returncode if child is not None else None,
+             'phase_exit_code': result, 'failure': failure,
+             'elapsed_seconds': time.monotonic() - started, 'ended_unix_seconds': time.time(),
+--- work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py
++++ work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/dockerstats-observer-candidate40.py
+@@ -12,14 +12,10 @@
+ import time
+ import uuid
+ 
+-ROOT = Path(__file__).resolve().parents[2]
++ROOT = Path(__file__).resolve().parents[4]
+ BUILD = ROOT / 'apps/unity/DevGame/Builds/S1/linux-arm64'
+ DOCKER = ['docker', '--context', 'desktop-linux']
+-PINS = {
+-    'apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs': '56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d',
+-    'tools/s3/load-metrics.py': '8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271',
+-    'tools/s3/run-isolated.py': 'e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b',
+-}
++PINS = {'apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs': '56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d', 'tools/s3/load-metrics.py': '8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271', 'tools/s3/run-isolated.py': 'e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b', 'work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json': 'a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f', 'work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json': '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0', 'work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json': 'a69aff470b81db39c6fc9d09a9747d1e6b42850e19e840fc8aea2ef20f05ab1e', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs': '519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17', 'work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py': '515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb'}
+ 
+ 
+ def require(ok, code):
+--- work/s3-t3-metrics-prep/canonical39-host-resource/Root-bound-host-resource-v2-interrupt.py
++++ work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-bound-host-resource-candidate40-v2-interrupt.py
+@@ -15,10 +15,10 @@
+ import uuid
+ 
+ ROOT=Path('/Users/vokinsilok/DevGame')
+-SOURCE=Path('/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/source-pins.json')
+-SOURCE_SHA='316ecbf6b0475f977cae111a5b210aae8ce5e054fd2837343c5029da7466b3b8'
+-BUILD_SHA='6c9d9fbd69bd47a0f0f2b1fe56611086b4edabdfad98ac5ced0cc1a9dd6ae721'
+-GA='529f354e78abf9108100e6e984358947c3464edb8fda19c426a11661a5f79bb0'
++SOURCE=Path('/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json')
++SOURCE_SHA='a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f'
++BUILD_SHA='522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0'
++GA='a469f3f2994fa50cda068c7deda6cd57d7a01338ab3dafa1da6e5c6eadd42e44'
+ 
+ def need(ok,code):
+     if not ok:raise ValueError(code)
+@@ -55,9 +55,9 @@
+     a=p.parse_args();need(a.execute_owned_readonly,'EXPLICIT_ROOT_READONLY')
+     bref={'path':str(Path(a.binding).absolute()),'sha256':a.binding_sha256};b=read(bref)
+     need(set(b)=={'purpose','execution_ready','collector_sha256','canonical_source','canonical_build','runtime','docker_observer_binding','seconds','phase','host_disk','pg_directories'},'BOUND_SCHEMA_NO_CREDENTIAL_FIELDS')
+-    need(b['purpose']=='devgame-s3-canonical39-host-resource-v1' and b['execution_ready'] is True and digest(Path(__file__).absolute())==b['collector_sha256'],'REVIEWED_BINDING_PENDING')
++    need(b['purpose']=='devgame-s3-canonical40-host-resource-v1' and b['execution_ready'] is True and digest(Path(__file__).absolute())==b['collector_sha256'],'REVIEWED_BINDING_PENDING')
+     need(b['canonical_source']=={'path':str(SOURCE),'sha256':SOURCE_SHA} and len(read(b['canonical_source']))==587,'CANONICAL_SOURCE587')
+-    need(b['canonical_build']=={'path':str(SOURCE.parent/'FROZEN_BUILD_HASHES.json'),'sha256':BUILD_SHA},'CANONICAL_BUILD39');read(b['canonical_build'])
++    need(b['canonical_build']=={'path':str(SOURCE.parent/'FROZEN_BUILD_HASHES.json'),'sha256':BUILD_SHA},'CANONICAL_BUILD40');read(b['canonical_build'])
+     runtime=read(b['runtime']);rp=Path(b['runtime']['path']);info=rp.stat()
+     need(stat.S_IMODE(info.st_mode)==0o600 and info.st_uid==os.getuid() and info.st_nlink==1,'OWN_PRIVATE_RUNTIME')
+     need(re.fullmatch('t3-(?:load|soak)-[a-z0-9-]{1,32}',runtime['run']) and re.fullmatch('[0-9a-f]{32}',runtime['run_id']) and str(uuid.UUID(runtime['server_id']))==runtime['server_id'],'LOAD_SOAK_NAMESPACE')
+--- work/s3-t3-metrics-prep/thread-cpu-observer-v1-staged/observe-thread-cpu.py
++++ work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/observe-thread-cpu-candidate40.py
+@@ -13,16 +13,16 @@
+ import time
+ import uuid
+ 
+-ROOT = Path(__file__).absolute().parents[3]
++ROOT = Path(__file__).absolute().parents[4]
+ PURPOSE = 'devgame-s3-qa-v1'
+-BINDING_PURPOSE = 'devgame-s3-thread-cpu-observer-binding-v1'
++BINDING_PURPOSE = 'devgame-s3-thread-cpu-observer-binding-candidate40-v1'
+ DOCKER = ['docker', '--context', 'desktop-linux']
+ EXE = '/game/DevGameS1Server'
+-SOURCE39 = '316ecbf6b0475f977cae111a5b210aae8ce5e054fd2837343c5029da7466b3b8'
+-BUILD39 = '6c9d9fbd69bd47a0f0f2b1fe56611086b4edabdfad98ac5ced0cc1a9dd6ae721'
+-GA39 = '529f354e78abf9108100e6e984358947c3464edb8fda19c426a11661a5f79bb0'
++SOURCE40 = 'a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f'
++BUILD40 = '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0'
++GA40 = 'a469f3f2994fa50cda068c7deda6cd57d7a01338ab3dafa1da6e5c6eadd42e44'
+ IMAGE = 'sha256:f33867efabcc568bcfc7d2631a99cb85e91b5dcce1bbddddab98cef500acb7f3'
+-WORKERS2_READER_SHA = 'df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839'
++WORKERS2_READER_SHA = '9e56bc0d3ed42b8814cedade266b2252c8b3c11ae2db2093c59cedd3620c85bf'
+ WORKERS2_ARGV = ['-batchmode', '-nographics', '-logFile', '-', '--s1-server', '-job-worker-count', '2']
+ MAX_THREADS, MAX_RAW, MAX_ROW = 256, 131072, 131072
+ MAX_EVIDENCE, MAX_SAMPLES = 32 * 1024 * 1024, 661
+@@ -246,10 +246,10 @@
+          and proof['live_container_id'] == binding['container_id']
+          and proof['started_at'] == binding['container_started_at']
+          and proof['run_id'] == runtime['run_id'] and proof['server_id'] == runtime['server_id'], 'PREFLIGHT_EXACT_BINDING')
+-    need(proof['source_manifest_sha256'] == SOURCE39 and proof['build_manifest_sha256'] == BUILD39
+-         and proof['server_game_assembly_sha256'] == GA39
+-         and proof['canonical_server_build_key'] == 'LinuxARM64r24'
+-         and proof['authoritative_online_before_native'] == 0, 'PREFLIGHT_CANDIDATE39_BEFORE_LOAD')
++    need(proof['source_manifest_sha256'] == SOURCE40 and proof['build_manifest_sha256'] == BUILD40
++         and proof['server_game_assembly_sha256'] == GA40
++         and proof['canonical_server_build_key'] == 'LinuxARM64r25'
++         and proof['authoritative_online_before_native'] == 0, 'PREFLIGHT_CANDIDATE40_BEFORE_LOAD')
+     private = safe_path(str(stand / 'private'))
+     need(stat.S_IMODE(private.stat().st_mode) == 0o700 and private.stat().st_uid == os.getuid(), 'PRIVATE_DIRECTORY700')
+     need(safe_path(args.binding).parent == private, 'BINDING_IN_OWN_PRIVATE')
+--- work/s3-t3-load/worker-bounded-v9-root-adapters-staged/load-material-r4-v9-worker-bounded-candidate39.py
++++ work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/load-material-r4-v9-worker-bounded-candidate40.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""External V9 JobQueue workers experiment; same saved-R3/current-R4 bridge and gameplay traffic."""
++"""External V9 candidate40 JobQueue workers experiment; same saved-R3/current-R4 bridge and gameplay traffic."""
+ import argparse
+ import copy
+ import hashlib
+@@ -89,14 +89,14 @@
+     a = parser.parse_args(); need(a.execute_owned_qa and Path(a.manifest).parent==HERE,'EXPLICIT_ROOT_REVIEWED_MANIFEST')
+     mr = {'path':a.manifest,'sha256':a.manifest_sha256}; br = {'path':a.binding,'sha256':a.binding_sha256}; m,b = read(mr),private(br)
+     need(m.get('execution_ready') is True and b.get('execution_ready') is True and b.get('root_current_candidate_baseline_and_live_preflight_reviewed') is True and m['wrapper_sha256']==sha(Path(__file__)),'ROOT_CURRENT_BINDINGS_PENDING_BEFORE_IMPORT')
+-    need(b['run'] in RUNS and m['build_keys']['client']=='Mac39' and all(type(m['expected_counts'][k]) is int for k in ('source_files','client_full_bundle_files','server_full_bundle_files')),'EXACT_FUTURE_BUILD_COUNTS_PENDING')
++    need(b['run'] in RUNS and m['build_keys']['client']=='Mac40' and all(type(m['expected_counts'][k]) is int for k in ('source_files','client_full_bundle_files','server_full_bundle_files')),'EXACT_FUTURE_BUILD_COUNTS_PENDING')
+     build = candidate(m); runtime = private(b['runtime']); outer = read(b['live_outer_preflight']); read(b['current_baseline']); private(b['reserved_once_marker'])
+     run = b['run']; stand = ROOT/'work/s3-t3-stand/stands'/run
+     need(Path(b['runtime']['path']).parent==stand and runtime['run']==run and runtime['run_id']==b['run_id'] and runtime['server_id']==b['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(v for k,v in runtime.items() if k.startswith('qa_')) and not runtime.get('world_bundle_manifest') and not runtime.get('world_bundle_path'),'EXACT_DEFAULT_CURRENT_PHASE_RUNTIME')
+     need(outer['runtime_path']==b['runtime']['path'] and outer['runtime_sha256']==b['runtime']['sha256'] and outer['run_id']==b['run_id'] and outer['server_id']==b['server_id'] and outer['source_manifest_sha256']==m['current_source']['sha256'] and outer['build_manifest_sha256']==m['current_build']['sha256'] and outer['server_game_assembly_sha256']==build['builds'][m['build_keys']['server']]['game_assembly_sha256'] and outer['authoritative_online_before_native']==0 and outer.get('server_job_worker_count')==2 and outer.get('actual_server_argv')==['-batchmode','-nographics','-logFile','-','--s1-server','-job-worker-count','2'] and outer.get('reader_source_sha256')==m['worker_experiment']['preflight']['sha256'],'CURRENT_OWN_LIVE_OUTER_PREFLIGHT_REFS')
+     client = build['builds'][m['build_keys']['client']]; need(b['client']==str(Path(client['path'])/client['executable']) and sha(Path(b['client']))==client['executable_sha256'] and b['world_log']==runtime['world_log'],'EXACT_CLIENT_AND_WORLD_LOG')
+     need(sha(BASE)==BASE_SHA,'FROZEN_V2_UNCHANGED')
+-    spec = importlib.util.spec_from_file_location('material_worker_bounded_v9',BASE); d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
++    spec = importlib.util.spec_from_file_location('material_worker_bounded_v9_candidate40',BASE); d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
+     iso = d.native.isolated; values = iso.load(run); need(values['run_id']==b['run_id'] and values['server']==b['server_id'],'OWN_CURRENT_NAMESPACE')
+     original_validator = iso.load_sites_report; old_constant = d.TRAFFIC_LAYOUT_SHA256
+     need(m['layout_r4']['path']==str(ROOT/'work/s3-t3-load/load-sites-s3b-r4.json'),'FIXED_R4_PATH')
+@@ -122,7 +122,7 @@
+         need(values['load_sites_sha256']==r4sha,'FRESH_REQUIRES_REAL_R4_POPULATION'); d.TRAFFIC_LAYOUT_SHA256 = r4sha
+     out = Path(b['output']); need(out.parent==stand/'private' and re.fullmatch('material-r4-bridge-[0-9a-f]{32}',out.name) and not out.exists() and not any(p.is_symlink() for p in (out,*out.parents)),'NEW_OWN_PHASE_OUTPUT')
+     need(stat.S_IMODE(out.parent.stat().st_mode)==0o700 and out.parent.stat().st_uid==os.getuid(),'PRIVATE_PARENT700'); out.mkdir(mode=0o700)
+-    save(stand/'private/load-material-r4-v9-worker-bounded-started.once.json',{'binding_sha256':a.binding_sha256,'wrapper_sha256':sha(Path(__file__)),'profile':'perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment'})
++    save(stand/'private/load-material-r4-v9-worker-bounded-candidate40-started.once.json',{'binding_sha256':a.binding_sha256,'wrapper_sha256':sha(Path(__file__)),'profile':'perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment'})
+     save(out/'bridge-before.json',dict(bridge,manifest=mr,binding=br,current_source=m['current_source'],current_build=m['current_build'],external_V2_sha256=BASE_SHA,report_objects_not_mutated=True))
+     count,cluster,seconds,interval,rest = {SMOKE:(5,5,240,5,False),RUNS[1]:(50,30,600,5,False),RUNS[2]:(50,30,28800,2,True)}[run]
+     argv = ['--run',run,'--client',b['client'],'--world-log',b['world_log'],'--count',str(count),'--cluster',str(cluster),'--seconds',str(seconds),'--status-interval',str(interval)]+(['--rest-profile'] if rest else [])+CAPS
+--- work/s3-t3-load/worker-bounded-v9-root-adapters-staged/guard-preliminary-v9-worker-bounded.py
++++ work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/guard-preliminary-v9-worker-bounded-candidate40.py
+@@ -12,11 +12,11 @@
+ 
+ ROOT = Path('/Users/vokinsilok/DevGame')
+ PHASES = {'t3-load-meshy-smoke1', 't3-load-meshy-r1', 't3-soak-meshy-r1'}
+-PINS = {'tools/s3/load-clients.py': 'f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c', 'tools/s3/isolated-world.py': '308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3', 'tools/s3/run-isolated.py': 'e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b', 'tools/s3/load-metrics.py': '8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs': '56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d', 'work/s3-t3-navigation/scene-colliders-south.json': 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9', 'work/s3-t3-load/load-sites-s3b-r4.json': '674c4bd6b3919e27e9314c17e84c5f21f5bb1bd3e4a1ea021d694da18f9230d9', 'work/s3-t3-load/load-clients-activity-storage-v2.py': '7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68', 'apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs': 'f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639', 'work/s3-t3-load/storage-headwake-v3-staged/load-clients-storage-headwake-v3.py': '77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178', 'work/s3-t3-load/storage-wait-refresh-v4-staged/load-clients-storage-wait-refresh-v4.py': '4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc', 'work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py': '992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b', 'work/s3-t3-load/storage-cleanup-parking-v5-staged/load-clients-storage-cleanup-parking-v5.py': '096ee91abfeca6ab19f229602f13e405a0f52b815bf65bdc533fe69683d007a0', 'work/s3-t3-load/storage-resource-audit-v6-staged/load-clients-storage-resource-audit-v6.py': 'ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b', 'work/s3-t3-load/storage-busy-retry-v7-staged/load-clients-storage-busy-retry-v7.py': '9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276', 'work/s3-t3-load/material-final-load-staged/load-material-r4-v8-start-heartbeat-candidate39.py': 'efb0e72fa4fe3f25a029e0d3e1542c4f35507529d41a5b4fc3976f9a840a0c25', 'work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py': 'db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0', 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py': 'd1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f', 'work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py': '515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb', 'work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py': 'd481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/load-material-r4-v9-worker-bounded-candidate39.py': '1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py': 'df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py': '32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b'}
++PINS = {'tools/s3/load-clients.py': 'f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c', 'tools/s3/isolated-world.py': '308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3', 'tools/s3/run-isolated.py': 'e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b', 'tools/s3/load-metrics.py': '8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs': '56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d', 'work/s3-t3-navigation/scene-colliders-south.json': 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9', 'work/s3-t3-load/load-sites-s3b-r4.json': '674c4bd6b3919e27e9314c17e84c5f21f5bb1bd3e4a1ea021d694da18f9230d9', 'work/s3-t3-load/load-clients-activity-storage-v2.py': '7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68', 'apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs': 'f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639', 'work/s3-t3-load/storage-headwake-v3-staged/load-clients-storage-headwake-v3.py': '77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178', 'work/s3-t3-load/storage-wait-refresh-v4-staged/load-clients-storage-wait-refresh-v4.py': '4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc', 'work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py': '992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b', 'work/s3-t3-load/storage-cleanup-parking-v5-staged/load-clients-storage-cleanup-parking-v5.py': '096ee91abfeca6ab19f229602f13e405a0f52b815bf65bdc533fe69683d007a0', 'work/s3-t3-load/storage-resource-audit-v6-staged/load-clients-storage-resource-audit-v6.py': 'ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b', 'work/s3-t3-load/storage-busy-retry-v7-staged/load-clients-storage-busy-retry-v7.py': '9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276', 'work/s3-t3-load/material-final-load-staged/load-material-r4-v8-start-heartbeat-candidate39.py': 'efb0e72fa4fe3f25a029e0d3e1542c4f35507529d41a5b4fc3976f9a840a0c25', 'work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py': 'db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0', 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py': 'd1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f', 'work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py': '515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb', 'work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py': 'd481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/load-material-r4-v9-worker-bounded-candidate39.py': '1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py': 'df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py': '32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-preflight-current40-workers2-live-pid.py': '9e56bc0d3ed42b8814cedade266b2252c8b3c11ae2db2093c59cedd3620c85bf', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-worker-bounded9-candidate40-awake-phase.py': 'e6177105c1bb44362394b7f77aefd04b32889275615b682802febe3e541e6402', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/dockerstats-observer-candidate40.py': '70b4e6d36876391ded2e832174605bd05939665587866fa1f47b55552d9933ae', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-bound-host-resource-candidate40-v2-interrupt.py': '462d409ddb045cecea55a4067fdf2c580d5ebcd5e83712ff526eb0614a8bd06b', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/observe-thread-cpu-candidate40.py': 'cd2debb15f0d707047dc10509ace027ab7d2b311e2f9c17f98a71d95ae87198a', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/load-material-r4-v9-worker-bounded-candidate40.py': '0c911737e25529477342c54622167d97c4c6d8a0bfc21c19dc0b3604c0422d94', 'work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json': 'a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f', 'work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json': '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0', 'work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json': 'a69aff470b81db39c6fc9d09a9747d1e6b42850e19e840fc8aea2ef20f05ab1e', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs': '519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17'}
+ 
+-EXPECTED_REFS = {'source_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/source-pins.json', 'sha256': '316ecbf6b0475f977cae111a5b210aae8ce5e054fd2837343c5029da7466b3b8'}, 'client_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/FROZEN_BUILD_HASHES.json', 'sha256': '6c9d9fbd69bd47a0f0f2b1fe56611086b4edabdfad98ac5ced0cc1a9dd6ae721'}, 'server_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/FROZEN_BUILD_HASHES.json', 'sha256': '6c9d9fbd69bd47a0f0f2b1fe56611086b4edabdfad98ac5ced0cc1a9dd6ae721'}, 'compile_witness': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/compile-witness.json', 'sha256': '6df1f8240667a681a814da7d318236ec53a495d3dd87e7aadac3b9a320a581b7'}}
++EXPECTED_REFS = {'source_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json', 'sha256': 'a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f'}, 'client_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json', 'sha256': '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0'}, 'server_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json', 'sha256': '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0'}, 'compile_witness': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json', 'sha256': 'a69aff470b81db39c6fc9d09a9747d1e6b42850e19e840fc8aea2ef20f05ab1e'}}
+ COUNTS = {'source_files': 587, 'client_full_bundle_files': 311, 'server_full_bundle_files': 956}
+-GAME_ASSEMBLY_SHA = '529f354e78abf9108100e6e984358947c3464edb8fda19c426a11661a5f79bb0'
++GAME_ASSEMBLY_SHA = 'a469f3f2994fa50cda068c7deda6cd57d7a01338ab3dafa1da6e5c6eadd42e44'
+ 
+ PENDING_FINAL_GATES = ['corpse_visual_runtime', 'ordinary_launcher_install_login_installed_child_cleanup', 'installed_child_metal20s']
+ ACCEPTED_SCOPED_PROOFS = {'main_Mac32_scoped_carry33': {'path': '/Users/vokinsilok/DevGame/work/meshy-integration/evidence/Mac32-S3B-final/RESULT.json', 'sha256': '1964eedf54155758f76191dc335301648abb5177ebf66351b2d33192d1082303'}, 'clothing_Mac31_scoped_carry33': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-visual-two-client-staged/runner/v2-typed-and-receipts-link.json', 'sha256': '80e52e8b29d89496a40622b27789dd83f5dd84954353e5bc93048e28750fe3ec'}, 'gear_Mac33_actual_angle_classification': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-visual-armor-staged/evidence/Mac33-existing-gear-v2/CLASSIFICATION.json', 'sha256': 'c464c07ede05b8ad98f00340a9a42191fc163abf1bf7d5c07cd3e3bcbc378017'}, 'gear_Mac33_actual_durable': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/gear-durable-d981abfdf86749f6ab35c9d6df5a283e/summary.json', 'sha256': '3ef369647369f8aa87f974779e0a08e6abda9753db8a5c9d55de33aaf98c1a12'}, 'head_hands37_scoped_art_custody': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-head-hands-staged/neck-v4-taper/core37-durable-guard.json', 'sha256': '78de820cc07d029b83a0d1ba4e4e62959fddc3977047c1ecf08e8047c373378c'}, 'ordinary_GUI9_bridge_scoped_carry37': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa9-remote-equipment/ordinary-GUI-r2-bootstrap30/summary-scoped.json', 'sha256': '5c24fa3894d2c32867ea96bb3fc4ed475ffd5ff9c46e21f4fc510a92ceececec'}, 'normal_QA10_install_full37_files': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa10-head-final-staged/installed-proof.json', 'sha256': '35e109ec4ddc9db0ca15ba0511d7988fc58ae9bafea025265a7874e9048a614f'}}
+@@ -62,12 +62,12 @@
+     need(all(digest(ROOT / name) == sha for name, sha in sources.items()), 'FULL_SOURCE_DRIFT')
+     cm, sm = read_ref(b['client_manifest']), read_ref(b['server_manifest'])
+     need(all(m['profile'] == 's3.0.0-dev' and m['ngo'] == 204 and m['character_format'] == 6 and m['corpse_format'] == 3 for m in (cm, sm)), 'PROFILE')
+-    need(cm['source_flat_pins_sha256'] == sm['source_flat_pins_sha256'] == b['source_manifest']['sha256'] and b['client_build_key'] == 'Mac39'
+-         and b['server_build_key'] == 'LinuxARM64r24', 'EXPLICIT_FINAL_BUILD_SELECTION')
++    need(cm['source_flat_pins_sha256'] == sm['source_flat_pins_sha256'] == b['source_manifest']['sha256'] and b['client_build_key'] == 'Mac40'
++         and b['server_build_key'] == 'LinuxARM64r25', 'EXPLICIT_FINAL_BUILD_SELECTION')
+     compiled = read_ref(b['compile_witness'])
+     need(compiled['build_exit_code'] == compiled['windows_build_exit_code'] == compiled['linux_build_exit_code'] == 0
+          and compiled['sources_unchanged'] is True and compiled['source_files'] == 587 and compiled['full_bundle_files'] == 311
+-         and compiled['mac_build'] == 'Mac39' and compiled['server_build'] == 'LinuxARM64r24'
++         and compiled['mac_build'] == 'Mac40' and compiled['server_build'] == 'LinuxARM64r25'
+          and compiled['source_flat_pins_sha256'] == b['source_manifest']['sha256'] and compiled['build_manifest_sha256'] == b['client_manifest']['sha256'], 'ACTUAL_COHERENT33_COMPILE_WITNESS')
+     layout = json.loads((ROOT / 'work/s3-t3-load/load-sites-s3b-r4.json').read_text())
+     scene = 'Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity'
+--- work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-manifest-candidate39-v9-worker-bounded-static-pending.json
++++ work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-manifest-candidate40-v9-worker-bounded-static-pending.json
+@@ -1,24 +1,24 @@
+ {
+-  "purpose": "devgame-s3-material-final-R4-external-V9-worker-bounded-runtime-config-experiment-v1",
+-  "state": "SOURCE_ONLY_V9_ROOT_ADAPTERS_REVIEW_PENDING_ACTUAL_BINDINGS_REQUIRED",
++  "purpose": "devgame-s3-material-final-R4-candidate40-V9-worker-bounded-source-template",
++  "state": "GENERATED_CANDIDATE40_SOURCE_REVIEW_REQUIRED_RUNTIME_UNBOUND",
+   "execution_ready": false,
+-  "wrapper_sha256": "1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7",
++  "wrapper_sha256": "0c911737e25529477342c54622167d97c4c6d8a0bfc21c19dc0b3604c0422d94",
+   "V2_external": {
+     "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-clients-activity-storage-v2.py",
+     "sha256": "7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68"
+   },
+   "V2_traffic_profile_unchanged": false,
+   "current_source": {
+-    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/source-pins.json",
+-    "sha256": "316ecbf6b0475f977cae111a5b210aae8ce5e054fd2837343c5029da7466b3b8"
++    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json",
++    "sha256": "a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f"
+   },
+   "current_build": {
+-    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/FROZEN_BUILD_HASHES.json",
+-    "sha256": "6c9d9fbd69bd47a0f0f2b1fe56611086b4edabdfad98ac5ced0cc1a9dd6ae721"
++    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json",
++    "sha256": "522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0"
+   },
+   "current_compile_witness": {
+-    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/compile-witness.json",
+-    "sha256": "6df1f8240667a681a814da7d318236ec53a495d3dd87e7aadac3b9a320a581b7"
++    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json",
++    "sha256": "a69aff470b81db39c6fc9d09a9747d1e6b42850e19e840fc8aea2ef20f05ab1e"
+   },
+   "expected_counts": {
+     "source_files": 587,
+@@ -26,8 +26,8 @@
+     "server_full_bundle_files": 956
+   },
+   "build_keys": {
+-    "client": "Mac39",
+-    "server": "LinuxARM64r24"
++    "client": "Mac40",
++    "server": "LinuxARM64r25"
+   },
+   "layout_r4": {
+     "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-sites-s3b-r4.json",
+@@ -56,7 +56,18 @@
+     "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/load-material-r4-v9-worker-bounded-candidate39.py": "1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7",
+     "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py": "df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839",
+     "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py": "32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b",
+-    "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/guard-preliminary-v9-worker-bounded.py": "b60284645d15b7a0fbac41c6f27e1e8ba879da5811090f36dd6b50da0917343e"
++    "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/guard-preliminary-v9-worker-bounded.py": "b60284645d15b7a0fbac41c6f27e1e8ba879da5811090f36dd6b50da0917343e",
++    "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-preflight-current40-workers2-live-pid.py": "9e56bc0d3ed42b8814cedade266b2252c8b3c11ae2db2093c59cedd3620c85bf",
++    "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-worker-bounded9-candidate40-awake-phase.py": "e6177105c1bb44362394b7f77aefd04b32889275615b682802febe3e541e6402",
++    "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/dockerstats-observer-candidate40.py": "70b4e6d36876391ded2e832174605bd05939665587866fa1f47b55552d9933ae",
++    "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-bound-host-resource-candidate40-v2-interrupt.py": "462d409ddb045cecea55a4067fdf2c580d5ebcd5e83712ff526eb0614a8bd06b",
++    "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/observe-thread-cpu-candidate40.py": "cd2debb15f0d707047dc10509ace027ab7d2b311e2f9c17f98a71d95ae87198a",
++    "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/load-material-r4-v9-worker-bounded-candidate40.py": "0c911737e25529477342c54622167d97c4c6d8a0bfc21c19dc0b3604c0422d94",
++    "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/guard-preliminary-v9-worker-bounded-candidate40.py": "3c64f002b61ea7e0b141630b0815b275a629dcb6e6c6e8f4cfc0ccaf335032f7",
++    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json": "a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f",
++    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json": "522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0",
++    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json": "a69aff470b81db39c6fc9d09a9747d1e6b42850e19e840fc8aea2ef20f05ab1e",
++    "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17"
+   },
+   "historical_immutable_refs": {
+     "original_R3": {
+@@ -138,7 +149,13 @@
+     "load-material-r4-v4-headwake-candidate38.py": "80ea23174a5ed7d278ecac1a25464f19f218beef9a7f3d709668418de7dbba13"
+   },
+   "files_sha256": {
+-    "load-material-r4-v9-worker-bounded-candidate39.py": "1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7"
++    "Root-preflight-current40-workers2-live-pid.py": "9e56bc0d3ed42b8814cedade266b2252c8b3c11ae2db2093c59cedd3620c85bf",
++    "Root-worker-bounded9-candidate40-awake-phase.py": "e6177105c1bb44362394b7f77aefd04b32889275615b682802febe3e541e6402",
++    "dockerstats-observer-candidate40.py": "70b4e6d36876391ded2e832174605bd05939665587866fa1f47b55552d9933ae",
++    "Root-bound-host-resource-candidate40-v2-interrupt.py": "462d409ddb045cecea55a4067fdf2c580d5ebcd5e83712ff526eb0614a8bd06b",
++    "observe-thread-cpu-candidate40.py": "cd2debb15f0d707047dc10509ace027ab7d2b311e2f9c17f98a71d95ae87198a",
++    "load-material-r4-v9-worker-bounded-candidate40.py": "0c911737e25529477342c54622167d97c4c6d8a0bfc21c19dc0b3604c0422d94",
++    "guard-preliminary-v9-worker-bounded-candidate40.py": "3c64f002b61ea7e0b141630b0815b275a629dcb6e6c6e8f4cfc0ccaf335032f7"
+   },
+   "V5_external": {
+     "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-cleanup-parking-v5-staged/load-clients-storage-cleanup-parking-v5.py",
+@@ -194,16 +211,16 @@
+       "sha256": "d481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73"
+     },
+     "preflight": {
+-      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py",
+-      "sha256": "df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839"
++      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-preflight-current40-workers2-live-pid.py",
++      "sha256": "9e56bc0d3ed42b8814cedade266b2252c8b3c11ae2db2093c59cedd3620c85bf"
+     },
+     "guard": {
+-      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/guard-preliminary-v9-worker-bounded.py",
+-      "sha256": "b60284645d15b7a0fbac41c6f27e1e8ba879da5811090f36dd6b50da0917343e"
++      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/guard-preliminary-v9-worker-bounded-candidate40.py",
++      "sha256": "3c64f002b61ea7e0b141630b0815b275a629dcb6e6c6e8f4cfc0ccaf335032f7"
+     },
+     "phase_driver": {
+-      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py",
+-      "sha256": "32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b"
++      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-worker-bounded9-candidate40-awake-phase.py",
++      "sha256": "e6177105c1bb44362394b7f77aefd04b32889275615b682802febe3e541e6402"
+     },
+     "expected_server_argv": [
+       "-batchmode",
+@@ -214,10 +231,10 @@
+       "-job-worker-count",
+       "2"
+     ],
+-    "once_filename": "load-material-r4-v9-worker-bounded-started.once.json",
+-    "phase_config_purpose": "ROOT39_ONE_WORKER_BOUNDED_AWAKE_AND_RESOURCE_FINALS",
+-    "phase_process_filename": "Root39-worker-bounded9-awake-owned-process.json",
+-    "phase_complete_filename": "Root39-worker-bounded9-awake-phase-complete.json",
++    "once_filename": "load-material-r4-v9-worker-bounded-candidate40-started.once.json",
++    "phase_config_purpose": "ROOT40_ONE_WORKER_BOUNDED_AWAKE_AND_RESOURCE_FINALS",
++    "phase_process_filename": "Root40-worker-bounded9-awake-owned-process.json",
++    "phase_complete_filename": "Root40-worker-bounded9-awake-phase-complete.json",
+     "phase_deadline_seconds": 1380,
+     "planned_phase": "t3-load-meshy-r1",
+     "already_seeded_no_prepare_or_reseed": true,
+@@ -230,6 +247,44 @@
+     "root_live_preflight": null,
+     "root_current_baseline": null,
+     "root_reserved_once": null,
+-    "root_phase_config": null
++    "root_phase_config": null,
++    "docker_observer": {
++      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/dockerstats-observer-candidate40.py",
++      "sha256": "70b4e6d36876391ded2e832174605bd05939665587866fa1f47b55552d9933ae"
++    },
++    "host_collector": {
++      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-bound-host-resource-candidate40-v2-interrupt.py",
++      "sha256": "462d409ddb045cecea55a4067fdf2c580d5ebcd5e83712ff526eb0614a8bd06b"
++    },
++    "thread_observer": {
++      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/observe-thread-cpu-candidate40.py",
++      "sha256": "cd2debb15f0d707047dc10509ace027ab7d2b311e2f9c17f98a71d95ae87198a"
++    },
++    "host_binding_purpose": "devgame-s3-canonical40-host-resource-v1",
++    "thread_binding_purpose": "devgame-s3-thread-cpu-observer-binding-candidate40-v1"
++  },
++  "candidate40_artifact_verification": {
++    "source": {
++      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json",
++      "sha256": "a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f"
++    },
++    "build": {
++      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json",
++      "sha256": "522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0"
++    },
++    "witness": {
++      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json",
++      "sha256": "a69aff470b81db39c6fc9d09a9747d1e6b42850e19e840fc8aea2ef20f05ab1e"
++    },
++    "GA": "a469f3f2994fa50cda068c7deda6cd57d7a01338ab3dafa1da6e5c6eadd42e44",
++    "three_build_exit0": true,
++    "source_files": 587,
++    "other586_exact": true,
++    "full_counts": {
++      "Mac40": 311,
++      "Windows18": 318,
++      "LinuxARM64r25": 956
++    },
++    "runtime_executed": false
+   }
+ }

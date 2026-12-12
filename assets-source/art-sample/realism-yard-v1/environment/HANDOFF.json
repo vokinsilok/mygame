@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "package": "RealismYard_v1",
+  "version": "1.0.0",
+  "status": "source-ready / native-integration-pending",
+  "source": "source/RealismYard_v1.blend",
+  "export": "export/RealismYard_v1.fbx",
+  "fallbackExport": "export/RealismYard_v1.obj",
+  "materials": "MATERIALS.json",
+  "placement": "PLACEMENT.json",
+  "dependencies": "DEPENDENCIES.json",
+  "provenance": "PROVENANCE.json",
+  "freeze": "FREEZE.json",
+  "binding": "HANDOFF.md",
+  "counts": {
+    "renderObjects": 608,
+    "allMeshesIncludingLOD1": 636,
+    "axisMarkerEmpties": 3,
+    "materials": 45,
+    "renderTriangles": 1052842,
+    "colliderProposals": 230,
+    "treeLODGroups": 28,
+    "previewEngine": "Blender Cycles CPU 24 samples, two threads, AgX",
+    "UnityVerified": false
+  },
+  "authorViewed": [
+    "previews/yard-eye-level.png",
+    "previews/workshop-eye-level.png",
+    "previews/yard-overview.png"
+  ],
+  "checks": {
+    "backgroundBuild": "exit0, Blender4.5.15, CPU2threads",
+    "materialPaths": "75exist /missing0",
+    "materials": "45registered /44used /unknown0",
+    "OBJLOD1": "0",
+    "axisMarkerNamesInFBX": "3found; coordinate interpretation must be checked in Unity",
+    "vendorMD5": "12/12match",
+    "windowTransforms": "fixed and viewed in final yard/workshop renders",
+    "sourcePreservation": "input files read-only; new output scope only",
+    "UnityImport": "not-verified by environment author",
+    "nativeGameplay": "not-verified by environment author",
+    "performance": "not-measured",
+    "ownerAcceptance": "pending"
+  },
+  "next": "Root imports exact frozen FBX, binds Standard by materialName, disables all LOD1 then creates LODGroups, creates only PLACEMENT colliders, checks marker axes + walkable door/garage, records native version/frame/launch route.",
+  "limitations": [
+    "Source-only result; Blender PNG is not a Unity game capture.",
+    "Wind animation/UV2/lightmap/probe/native performance not provided or verified.",
+    "Transferred sample depends on exact external files listed in DEPENDENCIES; no original files changed."
+  ]
+}

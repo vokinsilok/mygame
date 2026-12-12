@@ -1,0 +1,141 @@
+{
+  "base": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa10-head-final-staged/qa10-release-root37-v2.py",
+    "sha256": "093955fc56d0ce311ea8d1fba25774fc6c509257671f712704e23a3db090975b"
+  },
+  "derived_path": "/Users/vokinsilok/DevGame/work/s3-final-show-44-staged/qa11-release.py",
+  "derived_sha256": "6acf82de96f3cbd624d0285bd4c0d28d9957876693a492a6831f35d7c961db1d",
+  "scope": "Только literal path/version/sequence/pin labels. QA9 preservation ссылки намеренно прежние. Алгоритмы/функции не менялись.",
+  "replacements_in_order": [
+    {
+      "before": "HERE=ROOT/'work/s3-t3-launcher/qa10-head-final-staged'",
+      "after": "HERE=ROOT/'work/s3-final-show-44-staged'",
+      "occurrences": 1
+    },
+    {
+      "before": "QA10",
+      "after": "QA11",
+      "occurrences": 12
+    },
+    {
+      "before": "qa10_existing_build_contract",
+      "after": "qa11_existing_build_contract",
+      "occurrences": 1
+    },
+    {
+      "before": ".qa10-reviewed-",
+      "after": ".qa11-reviewed-",
+      "occurrences": 1
+    },
+    {
+      "before": "RELEASE='s3.0.0-dev-qa-macos-r10'",
+      "after": "RELEASE='s3.0.0-dev-qa-macos-r11'",
+      "occurrences": 1
+    },
+    {
+      "before": "'sequence':10",
+      "after": "'sequence':11",
+      "occurrences": 5
+    },
+    {
+      "before": "['sequence']==10",
+      "after": "['sequence']==11",
+      "occurrences": 3
+    },
+    {
+      "before": "['Sequence']==10",
+      "after": "['Sequence']==11",
+      "occurrences": 1
+    },
+    {
+      "before": "'minimum_sequence':10",
+      "after": "'minimum_sequence':11",
+      "occurrences": 1
+    },
+    {
+      "before": "minimum_sequence=10",
+      "after": "minimum_sequence=11",
+      "occurrences": 1
+    },
+    {
+      "before": "['minimum_sequence']==10",
+      "after": "['minimum_sequence']==11",
+      "occurrences": 1
+    },
+    {
+      "before": "for minimum in (9,10)",
+      "after": "for minimum in (10,11)",
+      "occurrences": 1
+    },
+    {
+      "before": "selected['sequence']==9 and selected['release_id']=='s3.0.0-dev-qa-macos-r9'",
+      "after": "selected['sequence']==10 and selected['release_id']=='s3.0.0-dev-qa-macos-r10'",
+      "occurrences": 1
+    },
+    {
+      "before": "load(QA/'selected.json')['sequence']==9",
+      "after": "load(QA/'selected.json')['sequence']==10",
+      "occurrences": 1
+    },
+    {
+      "before": "b['from_sequence']==9",
+      "after": "b['from_sequence']==10",
+      "occurrences": 1
+    },
+    {
+      "before": "'from_sequence':9",
+      "after": "'from_sequence':10",
+      "occurrences": 1
+    },
+    {
+      "before": "'to_sequence':10",
+      "after": "'to_sequence':11",
+      "occurrences": 1
+    },
+    {
+      "before": "selected9_sha256",
+      "after": "selected10_sha256",
+      "occurrences": 4
+    },
+    {
+      "before": "selected9-RAW-before.json",
+      "after": "selected10-RAW-before.json",
+      "occurrences": 4
+    },
+    {
+      "before": "'selected10_sha256':sha(QA/",
+      "after": "'selected11_sha256':sha(QA/",
+      "occurrences": 1
+    },
+    {
+      "before": "CURRENT_SELECTED9_NOT_OLD4",
+      "after": "CURRENT_SELECTED10_NOT_OLD4",
+      "occurrences": 1
+    },
+    {
+      "before": "MONOTONIC9_TO10",
+      "after": "MONOTONIC10_TO11",
+      "occurrences": 1
+    },
+    {
+      "before": "RAW_SELECTED9_BEFORE_COPY",
+      "after": "RAW_SELECTED10_BEFORE_COPY",
+      "occurrences": 1
+    },
+    {
+      "before": "RAW9_COPY_PRESERVED",
+      "after": "RAW10_COPY_PRESERVED",
+      "occurrences": 1
+    },
+    {
+      "before": "TEMP_SELECTED10_SHA",
+      "after": "TEMP_SELECTED11_SHA",
+      "occurrences": 1
+    },
+    {
+      "before": "SELECTED10_SHA_AFTER_REPLACE",
+      "after": "SELECTED11_SHA_AFTER_REPLACE",
+      "occurrences": 1
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "status": "static-batch-preview-reviewed-one-quality-hold",
+  "assetCount": 9,
+  "package": "work/meshy-import/s3b/PACKAGE.json",
+  "contacts": {
+    "front-neutral": "work/meshy-import/s3b/LOD0-CONTACT-front-neutral.png",
+    "back-neutral": "work/meshy-import/s3b/LOD0-CONTACT-back-neutral.png",
+    "front-pbr": "work/meshy-import/s3b/LOD0-CONTACT-front-pbr.png"
+  },
+  "assets": [
+    {
+      "assetId": "combat_boots",
+      "manifest": "work/meshy-import/s3b/prepared/combat_boots/UNITY-IMPORT-READY.json",
+      "fbxSHA256": "f2d5b75f1a2774ecb287d6f36782d9c0c6f244c0e65514fe8b34dea08fbbc2a2",
+      "lodTriangles": [
+        24999,
+        8999,
+        2499
+      ]
+    },
+    {
+      "assetId": "ratnik_trousers",
+      "manifest": "work/meshy-import/s3b/prepared/ratnik_trousers/UNITY-IMPORT-READY.json",
+      "fbxSHA256": "f046860aa77c61095f0bc7d0895aa202bc39b1aa100bb93f1dd8d3f6455176c6",
+      "lodTriangles": [
+        29999,
+        9999,
+        2999
+      ]
+    },
+    {
+      "assetId": "ratnik_jacket",
+      "manifest": "work/meshy-import/s3b/prepared/ratnik_jacket/UNITY-IMPORT-READY.json",
+      "fbxSHA256": "49ff4def466ec8c7d49b620b11c77a3c0b86e0a6659b22bf7d573a06b0dc400b",
+      "lodTriangles": [
+        30000,
+        10000,
+        3000
+      ]
+    },
+    {
+      "assetId": "ratnik_6b45",
+      "manifest": "work/meshy-import/s3b/prepared/ratnik_6b45/UNITY-IMPORT-READY.json",
+      "fbxSHA256": "9c2d05ff439870eaa1ac687de04548b844a87d578eae4675a5460d583a72efbe",
+      "lodTriangles": [
+        29999,
+        9999,
+        2999
+      ]
+    },
+    {
+      "assetId": "ratnik_6b47",
+      "manifest": "work/meshy-import/s3b/prepared/ratnik_6b47/UNITY-IMPORT-READY.json",
+      "fbxSHA256": "0bdb1d081b988b6302960de9e8281c17688a65811281f427df8c8a5e77c99fc0",
+      "lodTriangles": [
+        18000,
+        6000,
+        1800
+      ]
+    },
+    {
+      "assetId": "pmk4",
+      "manifest": "work/meshy-import/s3b/prepared/pmk4/UNITY-IMPORT-READY.json",
+      "fbxSHA256": "801ca100f3372e05f574f65ed08b256e1d9772101ca93bcf9ee8799ad52be17a",
+      "lodTriangles": [
+        18000,
+        6112,
+        6018
+      ]
+    },
+    {
+      "assetId": "canister",
+      "manifest": "work/meshy-import/s3b/prepared/canister/UNITY-IMPORT-READY.json",
+      "fbxSHA256": "db6ffc713282f2a9564ddd422858a6bcf9e411e0d5305e7974d98c9dcf11d2f7",
+      "lodTriangles": [
+        12000,
+        4500,
+        1200
+      ]
+    },
+    {
+      "assetId": "full_gloves",
+      "manifest": "work/meshy-import/s3b/prepared/full_gloves/UNITY-IMPORT-READY.json",
+      "fbxSHA256": "4987230dd6edd3dc754cdf0d5f04eea373ed0806319d73f823119e04b367705a",
+      "lodTriangles": [
+        25000,
+        9000,
+        2500
+      ]
+    },
+    {
+      "assetId": "wool_hat",
+      "manifest": "work/meshy-import/s3b/prepared/wool_hat/UNITY-IMPORT-READY.json",
+      "fbxSHA256": "7384cafac81d22357a2358ee0b059b15eb6fcbfda1746a71394bc273218e3776",
+      "lodTriangles": [
+        19999,
+        6999,
+        1999
+      ]
+    }
+  ],
+  "rawAndPbrHashesUnchanged": true,
+  "threads": 2,
+  "rssGuardGiB": 14,
+  "peakObservedGiB": 6.47,
+  "peakReportedGiB": 6.946075439453125,
+  "processActive": false,
+  "wearableRigFitVerified": false,
+  "unityVerified": false,
+  "next": "Root может начать отдельный Unity import review 8 static candidates по manifest; PMK4 не промотировать. Носимость/артприёмка/Unity/native ещё не подтверждены.",
+  "visualReview": "work/meshy-import/s3b/VISUAL-REVIEW.json",
+  "qualityHold": [
+    "pmk4"
+  ],
+  "staticImportReviewCandidates": [
+    "combat_boots",
+    "ratnik_trousers",
+    "ratnik_jacket",
+    "ratnik_6b45",
+    "ratnik_6b47",
+    "canister",
+    "full_gloves",
+    "wool_hat"
+  ],
+  "maxLod0TargetDimensionRelativeError": 0.00418503776840546,
+  "maxLodBelowAuthoredBottomMeters": 0.0003457367420196533,
+  "allProcessesStopped": true,
+  "limitations": [
+    "Только static icon/held/world; одежда/перчатки/головное снаряжение требуют rig/fit.",
+    "Размеры рабочие, исходный reference не содержал числовой калибровки; Unity axes/unit basis ещё не проверены.",
+    "PMK4 HOLD: визор/локальные щели и фактический дальний LOD6018; отдельно от стабильного subset.",
+    "Helmet: фасетки оболочки в нейтральном виде; сохранить пункт осмотра normals/culling.",
+    "Hat UV — sample4096, не полный multiset; повторы Blender для этого пакета не выполнялись."
+  ],
+  "pmk4RepairAttempt": {
+    "status": "BLOCKED_RELIABLE_LENS_TOPOLOGY_SELECTION",
+    "handoff": "work/meshy-import/s3b/prepared/pmk4-repaired-v2/HANDOFF.json",
+    "exportPerformed": false,
+    "processesActive": false
+  }
+}

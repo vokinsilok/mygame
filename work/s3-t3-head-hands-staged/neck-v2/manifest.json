@@ -1,0 +1,43 @@
+{
+  "purpose": "devgame-s3-addressed-neck-v2-source",
+  "state": "SOURCE_READY_EXECUTION_PENDING_ROOT_BINDING",
+  "execution_performed": false,
+  "execution_ready": false,
+  "files": {
+    "head-neck-two.py": "d37bfdd31baf8ed2a4313d5eb2114b9be94247acc293b8426c7a293554d81460",
+    "head-neck-phase.py": "581a33bf5a357ffbb743d11f6825348f247db988278efaf5b4eb52f90ec8e6f3",
+    "binding.pending.json": "8b8058f18ce92e35f9d435a50ae3427d57f46fa8dae103f2a2d8c90b48ffdde8",
+    "README.md": "7cf1171948e255f0ab2a623b2e52510cc09fe25d48bd4867afec426a737a259e",
+    "source.patch": "52d423bd0c84ba591fb88865bcb25b7f41a9af6442bc20b4aba944b368025be2"
+  },
+  "prototype": {
+    "head-hands-two.py": "fbb5772320ce81d01d3de3816d0414b0d0851d3cfc75ce245cd080ac87d2328d",
+    "head-hands-phase.py": "cb2ac2ccae25bfef450f2fcf89b470cfb8a7a218658391ce6e864ee369223357"
+  },
+  "neck_promotion": {
+    "path": "work/meshy-integration/head-hands-v1/delivery-v2-neck/PROMOTION.json",
+    "sha256": "f87e30fc0f871889a5101da9c49e4c17365a22dc53318327b1b010b8248715cd"
+  },
+  "prior_core34": {
+    "work/s3-t3-head-hands-staged/runs/head-hands-two-df34d5a3a28942deb832e63b3178b356/summary.json": "d554427545d2d527a243d99b94cfcc78da87213901c14441aa88bf8ddfda1164",
+    "work/s3-t3-head-hands-staged/core34-durable-guard.json": "ff43fddbf9a519b678359d6eada99d8df8a9de487ffc004dbf9d1d965101cf83"
+  },
+  "new_active_or_SDK_edits": [],
+  "new_source_manifest": null,
+  "new_build_manifest": null,
+  "new_runtime": null,
+  "new_current_CP_refs": null,
+  "checks": [
+    "AST only (no project imports)",
+    "4 inherited primitive helper ASTs equal",
+    "source/input SHA",
+    "pending readiness/nullrefs"
+  ],
+  "not_performed": [
+    "runner CLI/help/import",
+    "tests",
+    "Unity/build",
+    "HTTP/SQL/native/apps/services"
+  ],
+  "all_art_or_T3_PASS": false
+}

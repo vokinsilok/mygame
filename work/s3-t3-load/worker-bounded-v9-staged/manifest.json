@@ -1,0 +1,136 @@
+{
+  "schema": "devgame-worker-bounded-v9-staged-v1",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "experiment": "RuntimeConfig experiment: Unity JobQueue workers client1/server2; CPU hot path and improvement not proved",
+  "created_utc": "2026-11-05T11:23:54.405Z",
+  "write_scope": "work/s3-t3-load/worker-bounded-v9-staged/",
+  "official_reference": "https://docs.unity3d.com/kr/current/ScriptReference/Unity.Jobs.LowLevel.Unsafe.JobsUtility.JobWorkerMaximumCount.html",
+  "requested_job_worker_count": {
+    "headless_clients": 1,
+    "dedicated_server": 2
+  },
+  "source_inputs": [
+    {
+      "path": "tools/s3/gameplay-probe.py",
+      "sha256": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd"
+    },
+    {
+      "path": "tools/s3/run-isolated.py",
+      "sha256": "e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b"
+    },
+    {
+      "path": "work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py",
+      "sha256": "db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0"
+    }
+  ],
+  "changes": [
+    {
+      "source": "tools/s3/gameplay-probe.py",
+      "output": "work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py",
+      "literal_replacements": [
+        {
+          "before": "ROOT = Path(__file__).resolve().parents[2]",
+          "after": "ROOT = Path(__file__).resolve().parents[3]"
+        },
+        {
+          "before": "            command += ['-batchmode', '-nographics']",
+          "after": "            command += ['-batchmode', '-nographics', '-job-worker-count', '1']"
+        }
+      ]
+    },
+    {
+      "source": "tools/s3/run-isolated.py",
+      "output": "work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py",
+      "literal_replacements": [
+        {
+          "before": "ROOT = Path(__file__).resolve().parents[2]",
+          "after": "ROOT = Path(__file__).resolve().parents[3]"
+        },
+        {
+          "before": "                            '--mount', 'type=bind,src=' + str(BUILD) + ',dst=/game,readonly', self.image, '--s1-server']",
+          "after": "                            '--mount', 'type=bind,src=' + str(BUILD) + ',dst=/game,readonly', self.image, '--s1-server', '-job-worker-count', '2']"
+        }
+      ]
+    },
+    {
+      "source": "work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py",
+      "output": "work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py",
+      "literal_replacements": [
+        {
+          "before": "native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')",
+          "after": "native = module('s3_load_native', ROOT / 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py')"
+        },
+        {
+          "before": "TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v8-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock'",
+          "after": "TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment'"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py",
+      "bytes": 26482,
+      "sha256": "d1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f"
+    },
+    {
+      "path": "work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py",
+      "bytes": 28449,
+      "sha256": "515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb"
+    },
+    {
+      "path": "work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py",
+      "bytes": 78488,
+      "sha256": "d481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73"
+    },
+    {
+      "path": "work/s3-t3-load/worker-bounded-v9-staged/changes.patch",
+      "bytes": 3059,
+      "sha256": "dd1038ed2c35f67a583f8f74b13f13618a34be3b7c6344599cf9848e3055dc97"
+    },
+    {
+      "path": "work/s3-t3-load/worker-bounded-v9-staged/inverse-manifest.json",
+      "bytes": 3256,
+      "sha256": "af5e25a452cebdb8fe285611db75ca819a5776efc6a0e8c07c9097f14e8e3f9e"
+    },
+    {
+      "path": "work/s3-t3-load/worker-bounded-v9-staged/SOURCE-BOUND-PROOF.json",
+      "bytes": 2080,
+      "sha256": "89330297c8ded0734293dde3b8cd029b245d9458f1cdc749423cce578d17a9d4"
+    },
+    {
+      "path": "work/s3-t3-load/worker-bounded-v9-staged/README.md",
+      "bytes": 4128,
+      "sha256": "7735706972e79a86733c1c82c8bd579969198cb5a04b012fa43471a78b52f39b"
+    }
+  ],
+  "root_observed_context": {
+    "host_logical_cpus": 10,
+    "container_getconf_cpus": 10,
+    "server_process_threads": 52,
+    "proven_job_worker_count": null,
+    "hot_path_proof": false
+  },
+  "gameplay_compatibility": {
+    "active_source_files": 587,
+    "mac_build": 39,
+    "linux_arm64_build": 24,
+    "original_sdk_sha256": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "changed_by_this_packet": false,
+    "globally_reverified_in_this_packet": false
+  },
+  "future_actual": {
+    "executed": false,
+    "source_review_accepted": false,
+    "live_preflight_verified": false,
+    "argv_worker2_exact": false,
+    "argv_worker1_exact": false,
+    "cpu_improvement_proved": false,
+    "actual50_pass": false,
+    "guard": null,
+    "once_id": null,
+    "run_id": null,
+    "server_id": null,
+    "actual_proof": null
+  }
+}

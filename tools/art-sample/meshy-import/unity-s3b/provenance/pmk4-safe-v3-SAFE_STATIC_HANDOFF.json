@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "status": "STATIC_LOD0_CANDIDATE_NOT_UNITY_VERIFIED",
+  "assetId": "pmk4",
+  "itemMapping": [],
+  "purpose": "Только статический предмет общей S3-витрины. Новых gameplayID, fit, защитных свойств нет.",
+  "fbx": {
+    "path": "PMK4_StaticDisplay_LOD0.fbx",
+    "sha256": "f249ea60f5b01f37afb0a900c6705ab9299d6ff501720f5648052aeb2161747c",
+    "bytes": 839564,
+    "meshName": "PMK4_LOD0",
+    "trianglesAfterFBXRoundTrip": 17785,
+    "materialSlots": [
+      "PMK4_RubberBody_M0",
+      "PMK4_ClearVisor_M1"
+    ],
+    "uvLayers": [
+      "UVMap"
+    ],
+    "observedBlenderRoundTripTri": 17785,
+    "canonicalFBXPolygonArityTri": 17790,
+    "unityActualTri": 17790,
+    "canonicalTriangleCount": 17790,
+    "polygonArityCounts": {
+      "triangles": 16746,
+      "quads": 522
+    },
+    "triangleCountEvidence": {
+      "path": "FBX-POLYGON-ARITY-OBSERVATION.json",
+      "sha256": "77d7408ce1f2dd79334522d28c75dd4f11787cee015b25c62313fb9b17c79652",
+      "unityAreaDiagnosticPath": "work/meshy-integration/PreviewProject/MeshyPreviewEvidence/S3B/PMK4_UNITY_AREA_DIAGNOSTIC.json",
+      "unityAreaDiagnosticSHA256": "4e78e4312686b0739ed14788a26273f0b248bec10b8fbc4fab440299a925f9f2"
+    },
+    "triangleCountContradiction": {
+      "historicalField": "trianglesAfterFBXRoundTrip",
+      "historicalObservedValue": 17785,
+      "historicalEvidence": "STATIC-DISPLAY-VERIFY.json",
+      "historicalEvidenceSHA256": "825597e73992fdc62f332415a3938877d814017d310ead67fc632194ba7c2259",
+      "canonicalValue": 17790,
+      "difference": 5,
+      "status": "Historical Blender roundtrip observation retained; canonical binary FBX arity and Unity import agree. Cause of disagreement is not established."
+    }
+  },
+  "authoringBlend": {
+    "path": "PMK4_StaticLODs.blend",
+    "sha256": "b74e995eac98ca88397ab300f6eb275f39aa80fde8f3f8a7453c6a5044dcd7aa",
+    "onlyLod0ApprovedForStaticCandidate": true
+  },
+  "geometry": {
+    "units": "meters",
+    "authoringAxes": {
+      "right": "+X",
+      "forward": "-Y",
+      "up": "+Z"
+    },
+    "fbxExportAxes": {
+      "forward": "-Z",
+      "up": "Y"
+    },
+    "globalScale": 1,
+    "applyUnitScale": true,
+    "useFileScale": true,
+    "unityExpectedSizeXYZMeters": [
+      0.250586599111557,
+      0.26816132297972217,
+      0.32019759714603424
+    ],
+    "boundsBlenderZUpMeters": {
+      "min": [
+        -0.12505756318569183,
+        -0.1597488522529602,
+        -0.0003214143798686564
+      ],
+      "max": [
+        0.12552903592586517,
+        0.16044874489307404,
+        0.2678399085998535
+      ],
+      "size": [
+        0.250586599111557,
+        0.32019759714603424,
+        0.26816132297972217
+      ]
+    },
+    "pivot": "Сохранён исходный центр основания; minZ=-0.0003214m после LOD.",
+    "metricReferenceCalibrated": false,
+    "unityAxisVerified": false
+  },
+  "bodyMaterial": {
+    "fbxName": "PMK4_RubberBody_M0",
+    "shader": "Standard",
+    "mode": "Opaque",
+    "textures": {
+      "BaseColor": {
+        "path": "textures/m000_material-0_BaseColor.png",
+        "sha256": "aef7c4b8d306db11c13879138b7a62d879c4120f22aeafd07627fe2314cfe208",
+        "sRGB": true,
+        "textureType": "Default",
+        "normalConvention": null
+      },
+      "Normal": {
+        "path": "textures/m000_material-0_Normal.png",
+        "sha256": "c325bc999aa22060e6949ce96ba2918627c0d46959d7ae6ed2a471a240fc583a",
+        "sRGB": false,
+        "textureType": "NormalMap",
+        "normalConvention": "OpenGL+Y"
+      },
+      "MetallicSmoothness": {
+        "path": "textures/m000_material-0_MetallicSmoothness.png",
+        "sha256": "c993de49d56ea1b5d36c82e31711bc716692c83ec3027d7e0dc36176e1e24c3e",
+        "sRGB": false,
+        "textureType": "Default",
+        "normalConvention": null
+      },
+      "AO": {
+        "path": "textures/m000_material-0_AO.png",
+        "sha256": "d5a51b6aed15684ec8c123e30fe5703155359d6543b6d7b47cb5766ef44939de",
+        "sRGB": false,
+        "textureType": "Default",
+        "normalConvention": null
+      }
+    },
+    "retainedBodyUVExact": true,
+    "bodyTexturesByteIdenticalToStaged": true,
+    "normalStrength": 1,
+    "occlusionStrength": 1,
+    "metallicMap": "R",
+    "smoothnessMap": "A"
+  },
+  "glassMaterial": {
+    "fbxName": "PMK4_ClearVisor_M1",
+    "shaderIntent": "Built-in Standard-compatible Transparent with actual Cull Off variant",
+    "stockStandardDoesNotExposeCull": true,
+    "colorLinearRGBA": [
+      0.32,
+      0.42,
+      0.45,
+      0.12
+    ],
+    "metallic": 0,
+    "roughness": 0.075,
+    "glossiness": 0.925,
+    "iorPreview": 1.47,
+    "alpha": 0.12,
+    "cull": "Off",
+    "mode": 3,
+    "srcBlend": 1,
+    "dstBlend": 10,
+    "zWrite": 0,
+    "renderQueue": 3000,
+    "enabledKeywords": [
+      "_ALPHAPREMULTIPLY_ON"
+    ],
+    "disabledKeywords": [
+      "_ALPHATEST_ON",
+      "_ALPHABLEND_ON"
+    ],
+    "maps": [],
+    "thinSurface": true,
+    "oldOpaqueVisorRemoved": true
+  },
+  "lodPolicy": {
+    "includeOnlyMesh": "PMK4_LOD0",
+    "lodGroup": "Одно LOD0, затем distance cull по решению builder.",
+    "rejectFilesForPromotion": [
+      "PMK4_StaticLODs.fbx"
+    ],
+    "savedLowerLODsStatus": "HOLD: LOD1/2 искажены decimation; не подключать.",
+    "rejectedActualFBXCounts": [
+      5778,
+      4864
+    ]
+  },
+  "previews": {
+    "frontPBR": "LOD0-front-pbr.png",
+    "backPBR": "LOD0-back-pbr.png",
+    "sidePBR": "LOD0-side-pbr.png",
+    "frontNeutral": "LOD0-front-neutral.png",
+    "backNeutral": "LOD0-back-neutral.png",
+    "sideNeutral": "LOD0-side-neutral.png",
+    "apertureDiagnostic": "aperture-front.png"
+  },
+  "visualReview": {
+    "bodyAndFilterPreservedFrontBackSide": true,
+    "noseValveAndStrapsPreserved": true,
+    "lensShowsActualRearStrapsAndVoid": true,
+    "newLensIsSmoothCurvedSurface": true,
+    "upperVisorSeamFixed": true,
+    "remainingSourceDetails": "Грубые/неровные ремни, фильтровый шов и исходная стилизация сохранены; не фотореалистическая художественная приёмка.",
+    "ownerAccepted": false
+  },
+  "verification": {
+    "exportAndFBXRoundTrip": true,
+    "retainedBodyUVExactBeforeAfterLensRemoval": true,
+    "rawAndV1Unchanged": true,
+    "textureSHA256Exact": true,
+    "backgroundThreads": 2,
+    "peakObservedGiB": 1.1659088134765625,
+    "processesActive": false,
+    "unityVerified": false,
+    "inGameVerified": false,
+    "ownerAccepted": false,
+    "unityTriangleImportObservation": {
+      "totalTriangles": 17790,
+      "evidencePath": "work/meshy-integration/PreviewProject/MeshyPreviewEvidence/S3B/PMK4_UNITY_AREA_DIAGNOSTIC.json",
+      "evidenceSHA256": "4e78e4312686b0739ed14788a26273f0b248bec10b8fbc4fab440299a925f9f2",
+      "scope": "Только наблюдение количества треугольников при Unity import; shader/metric/runtime/художественная приёмка этим не подтверждаются."
+    }
+  },
+  "source": {
+    "rawPath": "assets-source/meshy/pmk4/v1/raw/pmk4-original.glb",
+    "rawSHA256": "6a64d1aff37b6e50fb1ecb0ee26732c368faed457002ea4ea27710c8073c8fee",
+    "derivedV1Path": "work/meshy-import/s3b/prepared/pmk4/PMK4_StaticLODs.blend",
+    "derivedV1SHA256": "380ef40a88736c0816ee33a8a08d0db8b3d347b07c7b04ee4758ebf7201c4f32",
+    "approvedReference": "assets-source/meshy/references-v6/pmk4-v1.png"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var i=(UnityEditor.ModelImporter)UnityEditor.AssetImporter.GetAtPath(DevGame.VisualSlice.EditorTools.OwnerKolyaCalibration.Model);var d=i.humanDescription;return new{d.upperArmTwist,d.lowerArmTwist,d.upperLegTwist,d.lowerLegTwist,d.armStretch,d.legStretch,d.hasTranslationDoF,d.feetSpacing,skel=d.skeleton.Take(6).Select(b=>new{b.name,position=b.position.ToString(),rotation=b.rotation.ToString(),scale=b.scale.ToString()})};"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "upperArmTwist": 0.5,
+        "lowerArmTwist": 0.5,
+        "upperLegTwist": 0.5,
+        "lowerLegTwist": 0.5,
+        "armStretch": 0.05,
+        "legStretch": 0.05,
+        "hasTranslationDoF": false,
+        "feetSpacing": 0,
+        "skel": [
+          {
+            "name": "OwnerKolyaCalibration(Clone)",
+            "position": "(0.00, 0.00, 0.00)",
+            "rotation": "(0.00000, 0.00000, 0.00000, 1.00000)",
+            "scale": "(1.00, 1.00, 1.00)"
+          },
+          {
+            "name": "SK_VaranBanditsKolaGastroler_Full_Merged",
+            "position": "(0.00, 0.00, 0.00)",
+            "rotation": "(-0.70711, 0.00000, 0.00000, 0.70711)",
+            "scale": "(100.00, 100.00, 100.00)"
+          },
+          {
+            "name": "jnt_root",
+            "position": "(0.00, 0.00, 0.00)",
+            "rotation": "(0.00000, 0.00000, 0.00000, 1.00000)",
+            "scale": "(1.00, 1.00, 1.00)"
+          },
+          {
+            "name": "jnt_additional",
+            "position": "(0.00, 0.00, 0.00)",
+            "rotation": "(0.00000, 0.00000, 0.00000, 1.00000)",
+            "scale": "(1.00, 1.00, 1.00)"
+          },
+          {
+            "name": "jnt_additional_end",
+            "position": "(0.00, 0.01, 0.00)",
+            "rotation": "(0.00000, 0.00000, 0.00000, 1.00000)",
+            "scale": "(1.00, 1.00, 1.00)"
+          },
+          {
+            "name": "jnt_additional_second",
+            "position": "(0.00, 0.00, 0.00)",
+            "rotation": "(0.00000, 0.00000, 0.00000, 1.00000)",
+            "scale": "(1.00, 1.00, 1.00)"
+          }
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

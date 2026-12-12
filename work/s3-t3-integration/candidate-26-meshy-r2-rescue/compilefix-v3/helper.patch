@@ -1,0 +1,13 @@
+--- v2
++++ v3
+@@ -578,7 +578,9 @@
+             result["owner_network_object_id"]=player.NetworkObjectId;result["avatar_network_object_id"]=avatar.NetworkObjectId;result["detector_active"]=player.DetectorActive.Value;
+             if(full){
+                 result["owner_client_id"]=player.OwnerClientId;
+-                result["medical"]=new JObject{["shock"]=player.Shock.Value,["pain"]=player.Pain.Value,["body_health"]=new JArray(player.BodyHealth.Select(v=>(JToken)v)),["body_bleeding"]=new JArray(player.BodyBleeding.Select(v=>(JToken)(int)v)),["fractures"]=player.Fractures.Value,["stabilized_fractures"]=player.StabilizedFractures.Value};
++                var bodyHealth=new JArray();for(int i=0;i<player.BodyHealth.Count;i++)bodyHealth.Add(player.BodyHealth[i]);
++                var bodyBleeding=new JArray();for(int i=0;i<player.BodyBleeding.Count;i++)bodyBleeding.Add((int)player.BodyBleeding[i]);
++                result["medical"]=new JObject{["shock"]=player.Shock.Value,["pain"]=player.Pain.Value,["body_health"]=bodyHealth,["body_bleeding"]=bodyBleeding,["fractures"]=player.Fractures.Value,["stabilized_fractures"]=player.StabilizedFractures.Value};
+                 result["mutant_projection"]=new JObject{["ready"]=game.MutantProjectionReady,["health"]=game.MutantProjectionReady?(JToken)game.MutantProjectedHealth:JValue.CreateNull(),["position"]=game.MutantProjectionReady?(JToken)new JObject{["x"]=game.MutantProjectedPosition.x,["y"]=game.MutantProjectedPosition.y,["z"]=game.MutantProjectedPosition.z}:JValue.CreateNull()};
+             }
+             result["life"]=player.Life.Value;result["arrival_selection_allowed"]=player.ArrivalSelectionAllowed.Value;result["s3_control_blocked"]=player.S3ControlBlocked.Value;

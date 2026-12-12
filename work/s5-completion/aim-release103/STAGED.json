@@ -1,0 +1,10 @@
+{
+  "status": "STAGED_NOT_APPLIED_OR_COMPILED",
+  "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+  "before": "13c2320e250e796baffa913f4e63e5b03e765ac51b5d72a6c89e4d1fb50557da",
+  "proposed": "bbdbe80e120a8ad483748801bb484b8a4de06e2decc6c1dd808bf2f8f6d8968c",
+  "problem": "A LowerWeapon key-up can be dropped while the server is Busy; the client currently sends it once. Continue ordinary LowerWeapon intents at10Hz while aim is not held but the server still reports ADS. No damage/persistence/authority change.",
+  "scope": "Integrate after coherent102/native, with the next source change; do not break frozen102 pins",
+  "nativeFailureReproduced": false,
+  "fullS5Acceptance": false
+}

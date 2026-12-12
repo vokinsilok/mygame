@@ -1,0 +1,106 @@
+{
+  "purpose": "QA12_RECIPE_EXACT_LITERAL_FORWARD_FROM_USED_QA11",
+  "old_recipe": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-final-show-44-staged/qa11-release.py",
+    "sha256": "6acf82de96f3cbd624d0285bd4c0d28d9957876693a492a6831f35d7c961db1d"
+  },
+  "new_recipe": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-final-show-46-staged/qa12-release.py",
+    "sha256": "a4eb9b0bfbb03a86ac6695f286cae427d68f9ee5d4ff7b11623a12d7aa77ee3e"
+  },
+  "literal_pairs": [
+    [
+      "work/s3-final-show-44-staged",
+      "work/s3-final-show-46-staged"
+    ],
+    [
+      "PUBLIC_SIGNATURE_MONOTONIC10_TO11",
+      "PUBLIC_SIGNATURE_MONOTONIC11_TO12"
+    ],
+    [
+      "s3.0.0-dev-qa-macos-r11",
+      "s3.0.0-dev-qa-macos-r12"
+    ],
+    [
+      "s3.0.0-dev-qa-macos-r10",
+      "s3.0.0-dev-qa-macos-r11"
+    ],
+    [
+      "QA11",
+      "QA12"
+    ],
+    [
+      "qa11",
+      "qa12"
+    ],
+    [
+      "selected10",
+      "selected11"
+    ],
+    [
+      "selected11",
+      "selected12"
+    ],
+    [
+      "SELECTED10",
+      "SELECTED11"
+    ],
+    [
+      "SELECTED11",
+      "SELECTED12"
+    ],
+    [
+      "RAW10",
+      "RAW11"
+    ],
+    [
+      "'sequence':11",
+      "'sequence':12"
+    ],
+    [
+      "['sequence']==11",
+      "['sequence']==12"
+    ],
+    [
+      "['Sequence']==11",
+      "['Sequence']==12"
+    ],
+    [
+      "['sequence']==10",
+      "['sequence']==11"
+    ],
+    [
+      "['from_sequence']==10",
+      "['from_sequence']==11"
+    ],
+    [
+      "'from_sequence':10",
+      "'from_sequence':11"
+    ],
+    [
+      "'to_sequence':11",
+      "'to_sequence':12"
+    ],
+    [
+      "minimum_sequence=11",
+      "minimum_sequence=12"
+    ],
+    [
+      "'minimum_sequence':11",
+      "'minimum_sequence':12"
+    ],
+    [
+      "['minimum_sequence']==11",
+      "['minimum_sequence']==12"
+    ],
+    [
+      "(10,11)",
+      "(11,12)"
+    ]
+  ],
+  "simultaneous_longest_match": true,
+  "inverse_exact": true,
+  "unchanged_signer_trust_crypto_installer_authority_and_preservation_logic": true,
+  "new_source_bindings_or_signer_reads_or_prepare_promote_GUI": false,
+  "number_changes_only_local_release_monotonic_sequence11_to12": true
+}

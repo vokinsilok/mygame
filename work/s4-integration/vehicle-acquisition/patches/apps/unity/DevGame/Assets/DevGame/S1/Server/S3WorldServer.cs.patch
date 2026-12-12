@@ -1,0 +1,115 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -240,6 +240,8 @@
+             public long S4AdvancedThrough=-1;
+             public List<S4TerritoryNotice> S4Notices=new List<S4TerritoryNotice>();
+             public S4VehicleCommitPlan S4Vehicles;
++            public bool S4VehicleAcquisition;
++            public List<GameObject> S4AcquisitionReservations;
+             public S4VehicleQuote VehicleConfirmation;
+             public S4VehicleSettings VehicleRequestSettings;
+             public S4VehicleRequestFence VehicleRequestFence;
+@@ -405,6 +407,8 @@
+             =>RunS3Request(actor,operation,request,null,s4BoundaryHeld);
+         async Task RunS3Request(Session actor,Guid operation,JObject request,S4VehicleRequestFence vehicleFence=null,bool s4BoundaryHeld=false)
+         {
++            if(!s4BoundaryHeld&&IsS4VehicleAcquisitionCommit((string)request["action"]))
++            {await RunS4VehicleAcquisitionRequest(actor,operation,request,vehicleFence);return;}
+             if(!s4BoundaryHeld&&S4WorldEnabled&&IsS4WorldEdit((string)request["action"]))
+             {await RunS4WorldEdit(actor,operation,request);return;}
+             if(!await PrepareS4RequestPhysics(actor,operation,request)){s3Queued--;return;}
+@@ -420,6 +424,8 @@
+                 if(actor.Closing||actor.Player==null||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))return;
+                 string action=(string)request["action"]??"";
+                 if(action.Length>64)throw new InvalidOperationException("Неизвестное действие");
++                if(action=="vehicle-market"||action=="vehicle-buy-quote")
++                {RequireS4VehicleRequestFence(actor,vehicleFence);RunS4VehicleAcquisitionView(actor,operation,request);return;}
+                 if(action=="vehicle-control-view"||action=="vehicle-inspect-view"||action=="vehicle-quote")
+                 {RequireS4VehicleRequestFence(actor,vehicleFence);RunS4VehiclePrivateView(actor,operation,request);return;}
+                 if(action=="vehicle-cargo-view"){
+@@ -433,13 +439,14 @@
+                 string intent=S3Hash(request.ToString(Formatting.None));
+                 RejectS3DocumentOperationReuse(operation,action);
+                 long timingStage=S3TimingBegin();var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);S3TimingEnd(S3TimingPart.Lookup,timingStage);
+-                if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation,S3TimingPart.ProjectionRequestReply);replay["message"]=(string)old["message"];replay["replayed"]=true;if(action=="admin-corpse-scope-resolve")await RefreshResolvedCorpse(S3Id(S3Args(request),"corpse"));if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,S4WorldEditReply(request,operation,replay,"Accepted"));return;}
++                if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation,S3TimingPart.ProjectionRequestReply);replay["message"]=(string)old["message"];replay["replayed"]=true;if(old["vehicleAcquisition"] is JObject acquisition)replay["detail"]=new JObject{["vehicleAcquisition"]=acquisition.DeepClone()};if(action=="admin-corpse-scope-resolve")await RefreshResolvedCorpse(S3Id(S3Args(request),"corpse"));if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,S4WorldEditReply(request,operation,replay,"Accepted"));return;}
+                 if(action=="show-documents"){ShowS3OwnDocuments(actor,operation,request,intent);return;}
+                 // Исходный точный request hash/receipt проверен выше, ДО lookup/expiry token.
+                 if(vehicleFence!=null)RequireS4VehicleRequestFence(actor,vehicleFence);
+                 S4VehicleQuote vehicleConfirmation=null;
+                 var vehicleRequest=request;
+                 if(action=="vehicle-confirm")vehicleRequest=ResolveS4VehicleConfirmation(actor,request,out vehicleConfirmation);
++                if(action=="vehicle-buy-confirm")vehicleRequest=ResolveS4VehiclePurchaseConfirmation(actor,request,out vehicleConfirmation);
+                 timingStage=S3TimingBegin();var resolved=await ResolveS3Request(vehicleRequest);S3TimingEnd(S3TimingPart.Resolve,timingStage);
+                 var affected=S3AffectedCharacters(actor.Character,resolved).Append(actor.Character).Distinct().ToArray();
+                 PrepareS4VehicleRequest(resolved);
+@@ -507,35 +514,45 @@
+             var entities=new List<EntityWrite>();var before=s3Realm.Documents();var after=work.Realm.Documents();
+             for(int i=0;i<S3DocumentNames.Length;i++)if((i==0&&s3WeaponCatalogPending)||s3Versions[S3DocumentNames[i]]==0||S3Json(before[i])!=S3Json(after[i]))entities.Add(new EntityWrite(S3Entity(S3DocumentNames[i]),"s3-"+S3DocumentNames[i],s3Versions[S3DocumentNames[i]],1,S3Bytes(after[i])));
+             entities.AddRange(work.AdditionalEntities);
+-            var receipt=S3Bytes(new JObject{["kind"]="S3_INTENT_1",["intent"]=intent,["message"]=work.Message});
++            var outcome=new JObject{["kind"]="S3_INTENT_1",["intent"]=intent,["message"]=work.Message};
++            if(work.S4VehicleAcquisition)outcome["vehicleAcquisition"]=work.Detail["vehicleAcquisition"].DeepClone();
++            var receipt=S3Bytes(outcome);
+             var request=PrepareCorpseScopes(new WorldTransaction(worldId,work.Actor,work.Operation,characterWrites,entities,receipt,resourceMutation),s3Realm.Storage,work.Characters);
+             if(work.VehicleRequestFence!=null)RequireS4VehicleRequestFence(work.Sessions.Single(s=>s.Character==work.Actor),work.VehicleRequestFence);
+-            var result=await CommitWorldDurableAsync(request,lifetime.Token);
++            WorldTransactionResult result;
++            try{result=await CommitWorldDurableAsync(request,lifetime.Token);}
++            catch(Exception error)when(work.S4VehicleAcquisition&&(error is OperationCanceledException||UncertainStoreFailure(error)))
++            {QuarantineS4VehicleAcquisition();throw;}
+             work.S4MenuDurableAcknowledged=true; // До публикации/presentation/Complete: durable ACK уже получен.
+             work.S4MenuDurableResult=result;
+             // Replay того же immutable request также подтверждает исход при потере ответа commit.
+-            if(s4WorldEditQuarantined)throw new InvalidOperationException("S4_ADMIN_COMMIT_RECOVERY_REQUIRED");
+-            s3Realm=work.Realm;s3WeaponCatalogPending=false;
+-            PublishS4ZoneClimateAfterAck();
+-            for(int i=0;i<S3DocumentNames.Length;i++){var version=result.Entities.FirstOrDefault(x=>x.Id==S3Entity(S3DocumentNames[i]));if(version!=null)s3Versions[S3DocumentNames[i]]=version.Version;}
+-            CompleteS4VehicleCommit(work);
+-            PresentS3Geometry(s3Realm); // Durable realm уже принят; новое помещение создаётся до physical transfer.
+-            foreach(var saved in result.Characters){var live=work.Sessions.FirstOrDefault(s=>s.Character==saved.Id);if(live==null)continue;
+-                var next=work.Characters[saved.Id];var previous=ExpeditionState.Decode(work.Before[saved.Id]);bool moved=Math.Abs(next.X-previous.X)>.1f||Math.Abs(next.Y-previous.Y)>.1f||Math.Abs(next.Z-previous.Z)>.1f;
+-                bool spaceChanged=BindS4CommittedSpace(live);
+-                bool actorSpawnSelection=saved.Id==work.Actor&&(string)work.Request["action"]=="spawn-select";
+-                if(actorSpawnSelection){arrivalChosenThisRun.Add(saved.Id);if(live.Player!=null)live.Player.ArrivalSelectionAllowed.Value=false;}
+-                bool system=(string)work.Request["action"]=="played-time"||((string)work.Request["action"]??"").StartsWith("calendar-",StringComparison.Ordinal);
+-                AcceptSurvivor(live,next,saved.Version,system?live.Player?.Message.Value.ToString()??"":saved.Id==work.Actor?work.Message:"Имущество обновлено");
+-                if(live.Player!=null&&(moved||spaceChanged||(actorSpawnSelection&&!live.Player.Avatar.Ready.Value)))live.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);
+-            }
+-            PresentS3Geometry(s3Realm);
+-            CompleteS4WorldTransfer(work);
+-            SyncS3CommunicationMemberships();
+-            CompleteS4TerritoryCommit(work);
+-            if(resourceMutation!=null){var r=resourceMutation;var formed=field!=null&&field.Generation==r.ExpectedGeneration?field.PreparedEventId:null;field=new WorldResourceSnapshot(r.Key,r.ExpectedGeneration,r.ExpectedItemId,r.Kind==WorldResourceMutationKind.TransferOwnership?(Guid?)r.NewOwnerCharacterId:r.ExpectedOwnerCharacterId,r.Kind==WorldResourceMutationKind.TransferOwnership?WorldResourceState.Owned:WorldResourceState.Consumed,formed);if(game.Network.IsListening)BroadcastField();}
+-            await RefreshS4VehicleCorpsesAfterAck(work);
+-            await RefreshResolvedCorpses(work);
++            try
++            {
++                if(s4WorldEditQuarantined)throw new InvalidOperationException("S4_ADMIN_COMMIT_RECOVERY_REQUIRED");
++                s3Realm=work.Realm;s3WeaponCatalogPending=false;
++                PublishS4ZoneClimateAfterAck();
++                for(int i=0;i<S3DocumentNames.Length;i++){var version=result.Entities.FirstOrDefault(x=>x.Id==S3Entity(S3DocumentNames[i]));if(version!=null)s3Versions[S3DocumentNames[i]]=version.Version;}
++                ReleaseS4AcquisitionReservationsAfterAck(work);
++                CompleteS4VehicleCommit(work);
++                PresentS3Geometry(s3Realm); // Durable realm уже принят; новое помещение создаётся до physical transfer.
++                foreach(var saved in result.Characters){var live=work.Sessions.FirstOrDefault(s=>s.Character==saved.Id);if(live==null)continue;
++                    var next=work.Characters[saved.Id];var previous=ExpeditionState.Decode(work.Before[saved.Id]);bool moved=Math.Abs(next.X-previous.X)>.1f||Math.Abs(next.Y-previous.Y)>.1f||Math.Abs(next.Z-previous.Z)>.1f;
++                    bool spaceChanged=BindS4CommittedSpace(live);
++                    bool actorSpawnSelection=saved.Id==work.Actor&&(string)work.Request["action"]=="spawn-select";
++                    if(actorSpawnSelection){arrivalChosenThisRun.Add(saved.Id);if(live.Player!=null)live.Player.ArrivalSelectionAllowed.Value=false;}
++                    bool system=(string)work.Request["action"]=="played-time"||((string)work.Request["action"]??"").StartsWith("calendar-",StringComparison.Ordinal);
++                    AcceptSurvivor(live,next,saved.Version,system?live.Player?.Message.Value.ToString()??"":saved.Id==work.Actor?work.Message:"Имущество обновлено");
++                    if(live.Player!=null&&(moved||spaceChanged||(actorSpawnSelection&&!live.Player.Avatar.Ready.Value)))live.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);
++                }
++                PresentS3Geometry(s3Realm);
++                CompleteS4WorldTransfer(work);
++                SyncS3CommunicationMemberships();
++                CompleteS4TerritoryCommit(work);
++                if(resourceMutation!=null){var r=resourceMutation;var formed=field!=null&&field.Generation==r.ExpectedGeneration?field.PreparedEventId:null;field=new WorldResourceSnapshot(r.Key,r.ExpectedGeneration,r.ExpectedItemId,r.Kind==WorldResourceMutationKind.TransferOwnership?(Guid?)r.NewOwnerCharacterId:r.ExpectedOwnerCharacterId,r.Kind==WorldResourceMutationKind.TransferOwnership?WorldResourceState.Owned:WorldResourceState.Consumed,formed);if(game.Network.IsListening)BroadcastField();}
++                await RefreshS4VehicleCorpsesAfterAck(work);
++                await RefreshResolvedCorpses(work);
++            }
++            catch{if(work.S4VehicleAcquisition)QuarantineS4VehicleAcquisition();throw;}
+         }
+         void SendS3(Session session,JObject message)
+         {

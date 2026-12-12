@@ -1,0 +1,9 @@
+{"purpose":"devgame-s3-qa-v1","route_id":"s4_v76_found_replay_a","steps":[
+  {"kind":"arrival","id":"continue","choice":0,"timeout":30},
+  {"kind":"request","id":"owner_barrier","action":"view","args":{},"timeout":30},
+  {"kind":"menu","id":"close","menu":"close","timeout":5},
+  {"kind":"request","id":"replay_market","action":"vehicle-market","args":{},"timeout":30,"expect":{"response.type":"vehicle-market","response.detail.contract":"VAC1","response.detail.found.count":9,"response.detail.found.contentRevision":"original-002","response.detail.found.applied":true}},
+  {"kind":"request","id":"same_activation","action":"admin-vehicle-content-activate","args":{"signature":{"$ref":"replay_market.response.detail.found.signature"},"contentRevision":{"$ref":"replay_market.response.detail.found.contentRevision"},"revision":1,"reason":"Активация изготовленного набора транспорта: original-002"},"timeout":30,"operation":{"$ref":"replay_market.response.detail.found.operation"},"expect":{"response.replayed":true,"response.worldEdit.outcome":"Accepted","response.detail.vehicleAcquisition.kind":"found-content","response.detail.vehicleAcquisition.charged":0,"response.detail.vehicleAcquisition.signature":{"$ref":"replay_market.response.detail.found.signature"},"response.detail.vehicleAcquisition.vehicles.8":{"$exists":true}}},
+  {"kind":"snapshot","id":"replay_state","timeout":10},
+  {"kind":"capture","id":"replay_frame","timeout":15}
+]}

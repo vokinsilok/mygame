@@ -1,0 +1,86 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "package": "s3-t3-comms-isolation-v3-delta",
+  "state": "STAGED_ONLY_NOT_COMPILED_NOT_RUN",
+  "frozen_v2_manifest_sha256": "cacbc91c9e1c8a16c1572fd814702b7807a02968061f9488f3e53a6e97e5b238",
+  "frozen_v2_package_checksums_sha256": "b8045276cdbe1cd61278010a50cdc7dd4cefc44ff54f3dfc184f2b0c97f41977",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before_sha256": "e1b0cfcb92f897942337ea18901973990a1051d3b980bb970a13500d399502d0",
+      "after_sha256": "a62f6d7f8e8da207e3a22c33746f7f106ca179780bc3893e241ea766ac091a0c"
+    },
+    {
+      "path": "tools/s3/comms-isolation-route.py",
+      "before_sha256": "8068abfad2550e4e16b101d8ac6eeffb4fa2b7b6ced1ee72691b5dac5bb309b6",
+      "after_sha256": "7cb89bd3ec132b57087258914fe1653c8a21c838494d4cec8539de4666751f1b"
+    }
+  ],
+  "runtime_sources": {
+    "tools/s3/economic-route.py": "6aabbb08673ef93f762d6ee7d3841890132d85ded7eb94f96ea96ce1a50c1d4f",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "tools/s3/isolated-world.py": "406c4d50f8e67d8313424abd1575db03618442e228f97b3b552863130fddb078",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs": "82111810f73bbde1ef823d5b32b0b8a7eeee02270260288bcf13ebde0b8b9f4a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "e154eddce6a823169c5e5441fd53446b0f60d386b96fd3520b7c93537e8f25c4",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs": "39587381bd47aa600d2c2cbb0f96040686e726898b955a5c7cffc618ec46e30e",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs": "1f34b0281ce52394d8dc23f99b4a3bedf50392a1cebe29a61aa09dd1b33cf3e3",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs": "aa455c3ab47bf183950e3a3bedfddb35189f88c363c4fa50c07e4b480ef424f9",
+    "apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Microphone.cs": "70d1f6f2bdc5a2e2c22ce8bdbf11ff452cdab4a455c400cf74b07f1adb8c250b",
+    "apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Communication.cs": "d2720f6d3d68099e2d1fa1571ed7a05941ef15c96971e79c2147b369ba4d536e",
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "a62f6d7f8e8da207e3a22c33746f7f106ca179780bc3893e241ea766ac091a0c",
+    "tools/s3/comms-isolation-route.py": "7cb89bd3ec132b57087258914fe1653c8a21c838494d4cec8539de4666751f1b",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs": "dc7e32b21fcf90dcafb93a0d639045be80ff6f1826933fe5a9916cb73f861f30",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690",
+    "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs": "4c5691732377a5bf10143f3d304328096e7d5f0c71e1aae934444ecfc22a752d",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "8b96660dd8416e0d6a722227be12e95f55e9326bc6af0228396a9e6b56ff7ba0",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs": "b6ab2b4c0c1d48acb320b912f87532144b1976027495f19c65a06616b13d0291"
+  },
+  "r8_product_dependency": {
+    "manifest_path": "work/s3-biography-fix/manifest.json",
+    "manifest_sha256": "0d4e4aa82d361d65dfc213901e6188173406d451d709e23ad274e8bb3e7e2507",
+    "root_applied_source_sha_verified": true
+  },
+  "controller_dependency": {
+    "manifest_path": "work/s3-t3-comms-isolation/controller-staged/manifest.json",
+    "manifest_sha256": "93384c0cc2dd9ce45cff490de0257b29f7a09aa7a8e54e90ef399a1030171a18",
+    "explicit_cli": "up --run t3-r1 --qa-wrong-world-trace"
+  },
+  "inherited_s2_hooks_changed": false,
+  "profile_observation": {
+    "owner_profile": [
+      "scope",
+      "publicId",
+      "loaded",
+      "data"
+    ],
+    "data_null_is_not_empty_biography": true,
+    "data_fields": [
+      "clientContext",
+      "callsign",
+      "biography",
+      "appearance",
+      "skin",
+      "hair"
+    ],
+    "profile_editor": [
+      "loaded",
+      "confirm",
+      "callsign",
+      "biography",
+      "appearance",
+      "skin",
+      "hair"
+    ],
+    "editor_reflection_readonly": true,
+    "menu_profile_public_open_tab": 5,
+    "profile_rpc_save_or_field_writes": false
+  },
+  "comms_route_protocol": 3,
+  "maximum_cache_seconds": 2,
+  "other_r8_provenance_codec_pins_changed": false,
+  "build_attestation": false,
+  "tests_compilation_runtime_network_database_services": "NOT_RUN"
+}

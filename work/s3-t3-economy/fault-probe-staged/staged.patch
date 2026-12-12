@@ -1,0 +1,867 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -377,6 +377,7 @@
+                 !s.Authority.IsActive(Time.realtimeSinceStartupAsDouble) || !Guid.TryParse(operation,out Guid id) || id==Guid.Empty ||
+                 !Enum.IsDefined(typeof(ExpeditionAction),action) || float.IsNaN(aim.sqrMagnitude) || float.IsInfinity(aim.sqrMagnitude))return;
+             var kind=(ExpeditionAction)action;
++            S3QaWeaponFault.Intent(worldId,s.Character,id,kind,aim);
+             var pendingAtEntry=s.Pending;
+             // Retry активного pending не должен пересекать await: movement cancellation остаётся окончательной.
+             if(pendingAtEntry!=null&&pendingAtEntry.Operation==id){
+@@ -543,7 +544,7 @@
+         static byte[] Receipt(ExpeditionAction action,Vector3 aim,string message)=>S3WeaponReceipt.Encode(action,aim.x,aim.y,aim.z,message);
+         static string ReadReceipt(byte[] bytes,ExpeditionAction action,Vector3 aim)=>S3WeaponReceipt.Read(bytes,action,aim.x,aim.y,aim.z);
+         static void AckWeapon(Session s,Guid operation,bool rejected)
+-        {if(s.Player==null)return;s.Player.LastWeaponResult.Value=(byte)(rejected?2:1);s.Player.LastWeaponOperation.Value=new FixedString64Bytes(operation.ToString("D"));}
++        {if(s.Player==null)return;byte result=(byte)(rejected?2:1);if(S3QaWeaponFault.SuppressAck(s.Character,operation,result))return;s.Player.LastWeaponResult.Value=result;s.Player.LastWeaponOperation.Value=new FixedString64Bytes(operation.ToString("D"));S3QaWeaponFault.Ack(s.Character,operation,result);}
+         static bool WeaponPendingValid(Session s,PendingAction pending)
+         {return pending.Weapon==Guid.Empty||s.State.HandsId==pending.Weapon&&s.State.Items.Any(i=>i.Id==pending.Weapon)&&s.State.S3ExportTree(pending.Weapon).Stamp()==pending.WeaponStamp;}
+         static void CancelExpeditionPending(Session s,string message)
+@@ -560,6 +561,7 @@
+         {
+             // Профиль неизменяем: смена оружия после launch не меняет уже летящую пулю.
+             rounds.Add(new Round { Position=origin,Velocity=aim.normalized*profile.MuzzleSpeed,Shooter=shooter,Operation=operation,ShooterProtectedAtAttack=protectedAtAttack,Profile=profile });
++            S3QaWeaponFault.Launch(worldId,shooter,operation);
+         }
+         void StepProjectiles()
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
+@@ -19,7 +19,7 @@
+         {
+             int attempts=0;
+             while(true){
+-                try{return await store.CommitWorldAsync(request,token);}
++                try{var committed=await store.CommitWorldAsync(request,token);S3QaWeaponFault.AfterStoreSuccess(request,committed);return committed;}
+                 catch(Exception e)when(UncertainStoreFailure(e)&&!token.IsCancellationRequested){attempts++;if(attempts==2)Debug.LogWarning("S2_WORLD_COMMIT_OUTCOME_PENDING");await Task.Delay(Math.Min(2000,250*attempts),token);}
+             }
+         }
+--- /dev/null
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs
+@@ -0,0 +1,122 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Security.Cryptography;
++using System.Text;
++using System.Threading;
++using DevGame.World.Server;
++using Newtonsoft.Json;
++using Newtonsoft.Json.Linq;
++using UnityEngine;
++
++namespace DevGame.S1.Server
++{
++    // Только локальный Development/SYNTHETIC QA. Нет RPC, изменения store API или эффекта по умолчанию.
++    internal static class S3QaWeaponFault
++    {
++#if DEVELOPMENT_BUILD || UNITY_EDITOR
++        const string Purpose="devgame-s3-qa-v1",DefaultServer="75e6925e-44e7-4786-9a25-6cb21ff6f904";
++        const int TraceLimit=4096,IntentLimit=512;
++        static readonly object Gate=new object();
++        sealed class Configuration { internal Guid Server,Actor,Fire,Load;internal string Run,Instance,ActorHash; }
++        sealed class IntentValue { internal ExpeditionAction Action;internal string Payload; }
++        static readonly Dictionary<Guid,IntentValue> Intents=new Dictionary<Guid,IntentValue>();
++        static Configuration configuration;
++        static int sequence,injected,dropped;
++        static bool armed,loadCommitted;
++        static string Env(string key)=>Environment.GetEnvironmentVariable(key)??"";
++        static string Arg(string key){var a=Environment.GetCommandLineArgs();int at=Array.IndexOf(a,key);return at>=0&&at+1<a.Length?a[at+1]:"";}
++        static string Hash(byte[] bytes){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();}
++        static bool Id(string text,out Guid id)=>Guid.TryParseExact(text,"D",out id)&&id!=Guid.Empty&&id.ToString("D")==text;
++        static Configuration Enabled(Guid world)
++        {
++            if(!Debug.isDebugBuild||Env("DEVGAME_SYNTHETIC_TEST")!="1"||Env("DEVGAME_S3_QA_WEAPON_FAULT")!="1"||Env("DEVGAME_S3_QA_PURPOSE")!=Purpose)return null;
++            if(Env("DEVGAME_COMMON_URL")!="http://host.docker.internal:5280"&&Env("DEVGAME_COMMON_URL")!="http://127.0.0.1:5280")return null;
++            string run=Env("DEVGAME_S3_QA_RUN_ID");
++            if(!System.Text.RegularExpressions.Regex.IsMatch(run,"^[0-9a-f]{32}$")||run==new string('0',32)||
++                !Id(Env("DEVGAME_S3_QA_SERVER_ID"),out var server)||server!=world||server.ToString("D")==DefaultServer||
++                Env("DEVGAME_WORLD_ID")!=server.ToString("D")||Env("DEVGAME_SERVER_ID")!=server.ToString("D")||
++                !Id(Env("DEVGAME_S3_QA_FAULT_ACTOR"),out var actor)||!Id(Env("DEVGAME_S3_QA_FIRE_FAULT_OPERATION"),out var fire)||
++                !Id(Env("DEVGAME_S3_QA_LOAD_ACK_DROP_OPERATION"),out var load)||fire==load||Arg("--s3-qa-weapon-fault")!=fire.ToString("D"))return null;
++            lock(Gate){
++                if(configuration==null)configuration=new Configuration{Server=server,Actor=actor,Fire=fire,Load=load,Run=run,Instance=Guid.NewGuid().ToString("N"),ActorHash=Hash(Encoding.UTF8.GetBytes("s3-qa-actor:"+actor.ToString("D")))};
++                return configuration.Server==world&&configuration.Actor==actor&&configuration.Fire==fire&&configuration.Load==load&&configuration.Run==run?configuration:null;
++            }
++        }
++        static bool Weapon(ExpeditionAction action)=>action==ExpeditionAction.OpenBolt||action==ExpeditionAction.CloseBolt||action==ExpeditionAction.LoadFixedRound||action==ExpeditionAction.Fire;
++        static string Payload(ExpeditionAction action,Vector3 aim)
++        {using(var s=new MemoryStream())using(var w=new BinaryWriter(s)){w.Write((int)action);w.Write(aim.x);w.Write(aim.y);w.Write(aim.z);w.Flush();return Hash(s.ToArray());}}
++        static void Emit(Configuration c,string kind,Guid operation,IntentValue intent=null,byte result=0,bool replayed=false,Guid source=default)
++        {
++            if(sequence>=TraceLimit)return;
++            var row=new JObject{["purpose"]=Purpose,["run_id"]=c.Run,["server_id"]=c.Server.ToString("D"),["version"]=S1Game.Version,["protocol"]=204,
++                ["instance"]=c.Instance,["sequence"]=++sequence,["unix_ms"]=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),["kind"]=kind,
++                ["actor_hash"]=c.ActorHash,["operation"]=operation.ToString("D"),["action"]=intent==null?-1:(int)intent.Action,
++                ["payload_hash"]=intent?.Payload??"",["result"]=result,["replayed"]=replayed,["source_operation"]=source.ToString("D")};
++            // Существующий private world.log захватывает stdout. Никакого нового file transport.
++            Debug.Log("S3_QA_NATIVE_TRACE "+row.ToString(Formatting.None));
++        }
++        static void Arm(Configuration c){if(!armed){armed=true;Emit(c,"armed",Guid.Empty);}}
++        internal static void Intent(Guid world,Guid actor,Guid operation,ExpeditionAction action,Vector3 aim)
++        {
++            var c=Enabled(world);if(c==null||actor!=c.Actor||!Weapon(action))return;
++            lock(Gate){Arm(c);if(Intents.Count>=IntentLimit&&!Intents.ContainsKey(operation))return;
++                var value=new IntentValue{Action=action,Payload=Payload(action,aim)};Intents[operation]=value;Emit(c,"intent",operation,value);}
++        }
++        static bool Receipt(WorldTransaction request,out ExpeditionAction action,out Vector3 aim)
++        {
++            action=default;aim=default;byte[] bytes=request.Result;if(bytes.Length<17||bytes.Length>4096)return false;
++            try{using(var s=new MemoryStream(bytes,false))using(var r=new BinaryReader(s,new UTF8Encoding(false,true))){action=(ExpeditionAction)r.ReadInt32();aim=new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle());string message=r.ReadString();return Weapon(action)&&!float.IsNaN(aim.sqrMagnitude)&&!float.IsInfinity(aim.sqrMagnitude)&&message.Length<=1024&&s.Position==s.Length;}}
++            catch{return false;}
++        }
++        static bool ActualFire(WorldTransaction request,Configuration c)
++        {
++            try{
++                if(request.OptionalResourceMutation!=null||request.OptionalIdentityWrite!=null||request.Characters.Count!=1)return false;
++                var written=request.Characters.Single(w=>w.CharacterId==c.Actor);var state=ExpeditionState.Decode(written.State);
++                if(state.HeldFirearm?.Template!=S1ItemTemplate.M700||state.HeldFirearm.BoltState!=S3BoltState.Closed||state.HeldFirearm.ChamberState!=S3ChamberState.Spent)return false;
++                return request.Entities.Where(e=>e.Kind=="s3-event-receipt"&&!e.Tombstone).Any(e=>{
++                    var proof=JObject.Parse(Encoding.UTF8.GetString(e.Payload));var evt=proof["Event"];
++                    return (string)proof["ServerId"]==c.Server.ToString("D")&&(string)proof["OperationId"]==request.OperationId.ToString("D")&&
++                        (string)evt?["Actor"]==c.Actor.ToString("D")&&(int?)evt?["Kind"]==(int)S3ProgressEventKind.WorldAction&&(string)evt?["Action"]=="fire";
++                });
++            }catch{return false;}
++        }
++        // Вызывается СТРОГО после настоящего успешного store.CommitWorldAsync внутри существующего retry loop.
++        internal static void AfterStoreSuccess(WorldTransaction request,WorldTransactionResult result)
++        {
++            var c=Enabled(request.ServerId);if(c==null||request.ActorCharacterId!=c.Actor||result.ActorCharacterId!=c.Actor||!result.Result.SequenceEqual(request.Result)||!Receipt(request,out var action,out var aim))return;
++            bool loseResponse=false;
++            lock(Gate){
++                Arm(c);var intent=new IntentValue{Action=action,Payload=Payload(action,aim)};Emit(c,"store_success",request.OperationId,intent,replayed:result.Replayed);
++                if(request.OperationId==c.Load&&action==ExpeditionAction.LoadFixedRound&&!result.Replayed)loadCommitted=true;
++                if(sequence<TraceLimit&&request.OperationId==c.Fire&&action==ExpeditionAction.Fire&&!result.Replayed&&ActualFire(request,c)&&Interlocked.CompareExchange(ref injected,1,0)==0){Emit(c,"fault_after_real_commit",request.OperationId,intent);loseResponse=true;}
++            }
++            if(loseResponse)throw new IOException("S3_QA_AFTER_REAL_FIRE_COMMIT_RESPONSE_LOST");
++        }
++        internal static bool SuppressAck(Guid actor,Guid operation,byte result)
++        {
++            var c=configuration;if(c==null||Enabled(c.Server)==null||actor!=c.Actor)return false;
++            lock(Gate){if(sequence>=TraceLimit||operation!=c.Load||result!=1||!loadCommitted||!Intents.TryGetValue(operation,out var intent)||intent.Action!=ExpeditionAction.LoadFixedRound||Interlocked.CompareExchange(ref dropped,1,0)!=0)return false;
++                Emit(c,"weapon_ack_suppressed",operation,intent,result);return true;}
++        }
++        internal static void Ack(Guid actor,Guid operation,byte result)
++        {
++            var c=configuration;if(c==null||Enabled(c.Server)==null||actor!=c.Actor)return;
++            lock(Gate){if(Intents.TryGetValue(operation,out var intent))Emit(c,"weapon_ack",operation,intent,result);}
++        }
++        internal static void Launch(Guid world,Guid actor,Guid operation)
++        {
++            var c=Enabled(world);if(c==null||actor!=c.Actor)return;
++            lock(Gate){if(Intents.TryGetValue(operation,out var intent)&&intent.Action==ExpeditionAction.Fire)Emit(c,"launch",operation,intent,source:operation);}
++        }
++#else
++        internal static void Intent(Guid world,Guid actor,Guid operation,ExpeditionAction action,Vector3 aim){}
++        internal static void AfterStoreSuccess(WorldTransaction request,WorldTransactionResult result){}
++        internal static bool SuppressAck(Guid actor,Guid operation,byte result)=>false;
++        internal static void Ack(Guid actor,Guid operation,byte result){}
++        internal static void Launch(Guid world,Guid actor,Guid operation){}
++#endif
++    }
++}
+--- /dev/null
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 1cfc9c352c795b49b0b0461d5dbb7293
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -4,6 +4,7 @@
+ using System.IO;
+ using System.Linq;
+ using System.Security.Cryptography;
++using System.Text;
+ using DevGame.S1;
+ using Newtonsoft.Json;
+ using Newtonsoft.Json.Linq;
+@@ -24,6 +25,8 @@
+         string directory,control,server,run,account,owner="",status="waiting_for_owner",failure="";
+         JObject command,lastPacket=new JObject(),response,capture;
+         Guid operation;int sequence=-1,commands;
++        int weaponTraceBase,weaponTraceScan;string weaponTraceInstance="";Vector3 weaponSentAim;JObject weaponAckProof;bool weaponPendingObserved;float weaponMaximumActionEnd;
++        string weaponBeforeOwnerOperation="";byte weaponBeforeOwnerResult;bool weaponOwnerNvChanged;
+         bool complete,submitted,selected,stopped,writingFrame,metricsOnly,wakeWasSleeping;
+         int commandLimit=256;float statusInterval=.2f;
+         double deadline,started,bootDeadline,sessionDeadline;
+@@ -132,7 +135,7 @@
+             string expected=Text(incoming,"expected_owner");
+             if(expected.Length==0&&Text(incoming,"kind")!="snapshot")throw new IOException("OWNER_BINDING_REQUIRED");
+             if(expected.Length>0&&expected!=owner)throw new IOException("CONTROL_OWNER_MISMATCH");
+-            sequence=next;command=incoming;activeWire=wire;complete=false;submitted=false;response=null;capture=null;operation=Guid.Empty;
++            sequence=next;command=incoming;activeWire=wire;complete=false;submitted=false;response=null;capture=null;operation=Guid.Empty;weaponAckProof=null;
+             started=Time.realtimeSinceStartupAsDouble;deadline=started+Math.Min(30,expiry-now);status="command_ready";
+         }
+         bool Capturing=>S2SettingsPanel.IsCapturing||(game?.CommunicationOverlay?.IsCapturing??false);
+@@ -173,6 +176,65 @@
+                     response=new JObject{["button_binding_invoked"]=true,["owner_action_ack"]=true,["operation"]=uiAck.ToString("D")};Finish(player.LastActionResult.Value==1?"ui_action_confirmed":"ui_action_rejected");
+                 }return;
+             }
++            if(kind=="weapon-action")
++            {
++                string requested=Text(command,"action");
++                if(!new[]{"OpenBolt","CloseBolt","LoadFixedRound","Fire"}.Contains(requested)||!Enum.TryParse(requested,out ExpeditionAction weaponAction)||
++                    !Guid.TryParse(Text(command,"operation"),out operation)||operation==Guid.Empty)throw new IOException("WEAPON_ACTION_INVALID");
++                int expected=(int?)command["expect_result"]??1,shotDelta=(int?)command["expect_shots_delta"]??0;
++                bool lost=(bool?)command["allow_ack_lost"]??false;
++                if(expected<1||expected>2||shotDelta<0||shotDelta>1||lost&&(requested!="LoadFixedRound"||expected!=1))throw new IOException("WEAPON_EXPECTATION_INVALID");
++                if(!submitted)
++                {
++                    if(Capturing||(game.Presentation?.BlocksInput??false)||(game.GetComponent<S2Hud>()?.Open??false))throw new IOException("WEAPON_INPUT_BLOCKED");
++                    var context=WeaponTraceContext();weaponTraceBase=weaponTraceScan=context==null?0:(int)context["max_sequence"];weaponTraceInstance=context==null?"":Text(context,"instance");
++                    var provided=command["aim"] as JObject;
++                    if(provided!=null)weaponSentAim=new Vector3((float?)provided["x"]??float.NaN,(float?)provided["y"]??float.NaN,(float?)provided["z"]??float.NaN);
++                    else if(weaponAction==ExpeditionAction.Fire){var camera=player.GetComponentInChildren<Camera>();if(camera==null)throw new IOException("FIRE_CAMERA_REQUIRED");weaponSentAim=camera.transform.forward;}
++                    else weaponSentAim=Vector3.zero;
++                    if(!float.IsFinite(weaponSentAim.sqrMagnitude)||weaponAction==ExpeditionAction.Fire&&(weaponSentAim.sqrMagnitude<.9f||weaponSentAim.sqrMagnitude>1.1f)||weaponAction!=ExpeditionAction.Fire&&weaponSentAim!=Vector3.zero)throw new IOException("WEAPON_PAYLOAD_INVALID");
++                    beforeShots=player.Shots.Value;weaponPendingObserved=false;weaponMaximumActionEnd=0;
++                    weaponBeforeOwnerOperation=player.LastWeaponOperation.Value.ToString();weaponBeforeOwnerResult=player.LastWeaponResult.Value;weaponOwnerNvChanged=false;
++                    submitted=true;player.Request(weaponAction,weaponSentAim,operation);status="weapon_action_submitted";
++                }
++                string ownerOperation=player.LastWeaponOperation.Value.ToString();byte ownerResult=player.LastWeaponResult.Value;
++                bool ownerChanged=ownerOperation!=weaponBeforeOwnerOperation||ownerResult!=weaponBeforeOwnerResult;weaponOwnerNvChanged|=ownerChanged;
++                if(player.ActionEnds.Value>0||player.WeaponAction.Value>=0){weaponPendingObserved=true;weaponMaximumActionEnd=Math.Max(weaponMaximumActionEnd,player.ActionEnds.Value);}
++                if(weaponAckProof==null)
++                {
++                    var context=WeaponTraceContext();
++                    if(context==null)return;
++                    string instance=Text(context,"instance");if(weaponTraceInstance.Length==0)weaponTraceInstance=instance;else if(instance!=weaponTraceInstance)throw new IOException("WEAPON_TRACE_INSTANCE_CHANGED");
++                    int maximum=(int)context["max_sequence"];string payload=WeaponPayloadHash(weaponAction,weaponSentAim);
++                    for(int index=weaponTraceScan+1;index<=maximum;index++)
++                    {
++                        string tracePath=Path.Combine(directory,$"weapon-trace-{index:D4}.json");if(!File.Exists(tracePath))continue;
++                        var trace=S3PrivateFiles.Json(tracePath,8192);ValidateWeaponTraceIdentity(trace);
++                        if((int?)trace["sequence"]!=index||Text(trace,"instance")!=weaponTraceInstance)throw new IOException("WEAPON_TRACE_SEQUENCE_INVALID");
++                        weaponTraceScan=index;
++                        string traceKind=Text(trace,"kind");
++                        if((traceKind=="weapon_ack"||lost&&traceKind=="weapon_ack_suppressed")&&Text(trace,"operation")==operation.ToString("D")&&
++                            (int?)trace["action"]==(int)weaponAction&&Text(trace,"payload_hash")==payload&&((int?)trace["result"]==1||(int?)trace["result"]==2))
++                        {weaponAckProof=trace;break;}
++                    }
++                }
++                if(weaponAckProof==null)return;
++                int actualResult=(int)weaponAckProof["result"],actualShotDelta=actualResult==2?0:shotDelta;
++                if(player.Shots.Value>beforeShots+actualShotDelta)throw new IOException("WEAPON_UNEXPECTED_EXTRA_SHOTS");
++                if(player.Shots.Value!=beforeShots+actualShotDelta)return;
++                bool suppressed=Text(weaponAckProof,"kind")=="weapon_ack_suppressed";
++                bool ownerMatches=ownerOperation==operation.ToString("D")&&ownerResult==actualResult;
++                if(!suppressed&&!ownerMatches)return;
++                // Same-value NV replay need not cross NGO again. Fresh stdout proves server outcome;
++                // only a post-submit owner NV change to this exact outcome proves a new owner transition.
++                response=new JObject{["operation"]=operation.ToString("D"),["result"]=actualResult,["expected_result"]=expected,["server_ack_suppressed"]=suppressed,
++                    ["fresh_server_ack_trace"]=!suppressed,["fresh_server_ack_suppression_trace"]=suppressed,
++                    ["owner_nv_matches"]=ownerMatches,["owner_nv_changed"]=weaponOwnerNvChanged,["transport_transition_observed"]=!suppressed&&ownerMatches&&ownerChanged,
++                    ["owner_nv_before"]=new JObject{["operation"]=weaponBeforeOwnerOperation,["result"]=(int)weaponBeforeOwnerResult},["owner_nv_after"]=new JObject{["operation"]=ownerOperation,["result"]=(int)ownerResult},
++                    ["new_timer_observed"]=weaponPendingObserved,["maximum_action_end"]=weaponMaximumActionEnd,["trace_sequence"]=(int)weaponAckProof["sequence"],["trace_after_sequence"]=weaponTraceBase,["trace_instance"]=weaponTraceInstance,
++                    ["sent_aim"]=new JObject{["x"]=weaponSentAim.x,["y"]=weaponSentAim.y,["z"]=weaponSentAim.z},["shots_delta"]=actualShotDelta};
++                Finish(suppressed?"weapon_action_ack_lost":actualResult==1?"weapon_action_confirmed":"weapon_action_rejected");return;
++            }
+             if(kind=="fire")
+             {
+                 if(!Guid.TryParse(Text(command,"operation"),out operation)||operation==Guid.Empty)throw new IOException("FIRE_OPERATION_REQUIRED");
+@@ -274,6 +336,7 @@
+             result["life"]=player.Life.Value;result["arrival_selection_allowed"]=player.ArrivalSelectionAllowed.Value;result["s3_control_blocked"]=player.S3ControlBlocked.Value;
+             result["money"]=player.Money.Value;result["shots"]=player.Shots.Value;result["level"]=player.Level.Value;result["skills"]=new JObject{["medicine"]=player.MedicineSkill.Value,["repair"]=player.RepairSkill.Value,["crafting"]=player.CraftingSkill.Value};
+             result["fatigue"]=player.Fatigue.Value;result["hunger"]=player.Hunger.Value;result["thirst"]=player.Thirst.Value;result["sleeping"]=player.Sleeping.Value;result["stamina"]=player.Stamina.Value;result["blood"]=player.Blood.Value;
++            result["last_weapon_operation"]=player.LastWeaponOperation.Value.ToString();result["last_weapon_result"]=(int)player.LastWeaponResult.Value;result["weapon_action"]=player.WeaponAction.Value;result["weapon_template"]=player.WeaponTemplate.Value;result["weapon_bolt"]=(int)player.WeaponBolt.Value;result["weapon_chamber"]=(int)player.WeaponChamber.Value;
+             result["last_action_operation"]=player.LastActionOperation.Value.ToString();result["last_action_result"]=(int)player.LastActionResult.Value;result["action_ends"]=player.ActionEnds.Value;
+             result["current_position"]=new JObject{["x"]=avatar.Position.Value.x,["y"]=avatar.Position.Value.y,["z"]=avatar.Position.Value.z};
+             result["network_input"]=new JObject{["source"]=diagnostic.source,["sent"]=diagnostic.lastSentSequence,["accepted"]=avatar.LastAcceptedInputSequence.Value,["rejected"]=avatar.RejectedInputCount.Value,["server_time"]=game.Network.ServerTime.Time};
+@@ -284,7 +347,22 @@
+             var view=new JObject();foreach(var key in new[]{"self","progress","skills","group","groups","map","traders","lots","questDefinitions","runs","rewards","contacts","contactRequests","points","bunkers","equipment","containers","warnings","pages","inventory","spawns","groupAvailability","storageAvailability"}){var section=hud.ReadSection(key);if(section!=null)view[key]=Redact(section);}result["owner_view"]=view;
+             return result;
+         }
+-        void WriteStep(){if(sequence>=0){string kind=Text(command,"kind");bool full=!metricsOnly||kind=="snapshot"||kind=="request"||kind=="item-action"||kind=="ui-button"||kind=="capture";S3PrivateFiles.Json(Path.Combine(directory,$"step-{sequence:D4}.json"),Snapshot(full));}}
++        static string WeaponHash(byte[] value){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(value)).Replace("-","").ToLowerInvariant();}
++        static string WeaponPayloadHash(ExpeditionAction action,Vector3 aim)
++        {using(var s=new MemoryStream())using(var w=new BinaryWriter(s)){w.Write((int)action);w.Write(aim.x);w.Write(aim.y);w.Write(aim.z);w.Flush();return WeaponHash(s.ToArray());}}
++        void ValidateWeaponTraceIdentity(JObject row)
++        {
++            if(Text(row,"purpose")!=Purpose||Text(row,"run_id")!=run||Text(row,"server_id")!=server||Text(row,"version")!=S1Game.Version||
++                (int?)row["protocol"]!=(int)game.Network.NetworkConfig.ProtocolVersion||Text(row,"actor_hash")!=WeaponHash(Encoding.UTF8.GetBytes("s3-qa-actor:"+account))||
++                !Guid.TryParseExact(Text(row,"instance"),"N",out var instance)||instance==Guid.Empty)throw new IOException("WEAPON_TRACE_IDENTITY_INVALID");
++        }
++        JObject WeaponTraceContext()
++        {
++            string file=Path.Combine(directory,"weapon-trace-context.json");if(!File.Exists(file))return null;
++            var row=S3PrivateFiles.Json(file,8192);ValidateWeaponTraceIdentity(row);int count=(int?)row["max_sequence"]??-1;
++            if(count<1||count>4096)throw new IOException("WEAPON_TRACE_BUDGET_INVALID");return row;
++        }
++        void WriteStep(){if(sequence>=0){string kind=Text(command,"kind");bool full=!metricsOnly||kind=="snapshot"||kind=="request"||kind=="item-action"||kind=="weapon-action"||kind=="ui-button"||kind=="capture";S3PrivateFiles.Json(Path.Combine(directory,$"step-{sequence:D4}.json"),Snapshot(full));}}
+         void Update()
+         {
+             if(stopped)return;
+--- a/tools/s3/gameplay-probe.py
++++ b/tools/s3/gameplay-probe.py
+@@ -149,7 +149,9 @@
+     kind = step['kind']
+     success = {'request': 'response_received', 'snapshot': 'snapshot_ready', 'move': 'movement_arrived',
+                'wait': 'wait_complete', 'manual': 'manual_window_complete', 'arrival': 'arrival_complete', 'menu': 'presentation_hook_invoked',
+-               'capture': 'capture_written', 'fire': 'fire_commit_observed', 'item-action': 'item_action_confirmed', 'ui-button': 'ui_action_confirmed' if step.get('expect_ack') is True else 'ui_button_invoked'}[kind]
++               'capture': 'capture_written', 'fire': 'fire_commit_observed', 'weapon-action': 'weapon_action_confirmed', 'item-action': 'item_action_confirmed', 'ui-button': 'ui_action_confirmed' if step.get('expect_ack') is True else 'ui_button_invoked'}[kind]
++    if kind == 'weapon-action':
++        success = 'weapon_action_ack_lost' if step.get('allow_ack_lost') is True else 'weapon_action_rejected' if step.get('expect_result', 1) == 2 else 'weapon_action_confirmed'
+     if kind == 'item-action' and step.get('action') == 'Wake' and sample.get('status') in {'wake_observed', 'wake_already_awake'}:
+         success = sample['status']
+     if kind == 'item-action' and step.get('action') == 'Sleep' and sample.get('status') in {'sleep_observed', 'sleep_already_asleep'}:
+@@ -354,7 +356,7 @@
+         raise ValueError('ROUTE_SCHEMA')
+     identifiers = {'initial'}
+     for step in steps:
+-        if (not isinstance(step, dict) or step.get('kind') not in {'request', 'snapshot', 'move', 'wait', 'manual', 'arrival', 'menu', 'capture', 'item-action', 'ui-button', 'fire'}
++        if (not isinstance(step, dict) or step.get('kind') not in {'request', 'snapshot', 'move', 'wait', 'manual', 'arrival', 'menu', 'capture', 'item-action', 'ui-button', 'fire', 'weapon-action'}
+                 or not re.fullmatch(r'[a-zA-Z][a-zA-Z0-9_-]{0,47}', step.get('id', '')) or step['id'] in identifiers
+                 or type(step.get('timeout', 20)) not in (int, float) or not 0.2 <= step.get('timeout', 20) <= 30):
+             raise ValueError('ROUTE_STEP_SCHEMA')
+@@ -430,7 +432,7 @@
+             step_started = time.monotonic()
+             step = resolve(raw, results)
+             payload = {key: value for key, value in step.items() if key not in {'id', 'timeout', 'expect', 'allow_error'}}
+-            if step['kind'] in {'request', 'item-action', 'fire'}:
++            if step['kind'] in {'request', 'item-action', 'fire', 'weapon-action'}:
+                 # Повтор того же routeId/step после reconnect использует ту же устойчивую операцию.
+                 route_id = route.get('route_id')
+                 if not isinstance(route_id, str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', route_id):
+--- a/tools/s3/run-isolated.py
++++ b/tools/s3/run-isolated.py
+@@ -16,6 +16,7 @@
+ import sys
+ import time
+ import urllib.request
++import uuid
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ spec = importlib.util.spec_from_file_location('s3_isolated', ROOT / 'tools/s3/isolated-world.py')
+@@ -26,9 +27,40 @@
+ RELEASES = ROOT.parent / 'DevGame-local-s3-qa/releases'
+ 
+ 
++def weapon_fault_plan(values, source):
++    if source is None:
++        return None
++    path = Path(os.path.abspath(source))
++    private = isolated.run_path(values['run']) / 'private'
++    if (path.parent != private or not re.fullmatch(r'weapon-fault-plan-[0-9a-f]{32}\.json', path.name)
++            or any(p.is_symlink() for p in (path, *path.parents))):
++        raise RuntimeError('S3_QA_WEAPON_PLAN_PATH')
++    plan = isolated.read_json(path, private=True)
++    if (set(plan) != {'purpose', 'run_id', 'server_id', 'actor_ordinal', 'actor_id', 'fire_operation', 'load_operation', 'case_id'}
++            or plan.get('purpose') != isolated.PURPOSE or plan.get('run_id') != values['run_id']
++            or plan.get('server_id') != values['server'] or plan.get('actor_ordinal') != 4
++            or not re.fullmatch(r'[a-zA-Z0-9_-]{1,48}', plan.get('case_id', ''))):
++        raise RuntimeError('S3_QA_WEAPON_PLAN_IDENTITY')
++    population = isolated.read_json(private / 'population.json', private=True)
++    rows = [row for row in population.get('accounts', []) if row.get('ordinal') == 4]
++    if (population.get('purpose') != isolated.PURPOSE or population.get('run_id') != values['run_id']
++            or population.get('server_id') != values['server'] or population.get('seeded') is not True
++            or len(rows) != 1 or rows[0].get('world_owner') is not False or rows[0].get('kind') != 'society-ready'
++            or rows[0].get('account_id') != plan['actor_id']):
++        raise RuntimeError('S3_QA_WEAPON_ACTOR_NOT_ORDINAL_FOUR')
++    for key in ('actor_id', 'fire_operation', 'load_operation'):
++        value = uuid.UUID(plan[key])
++        if value.int == 0 or str(value) != plan[key]:
++            raise RuntimeError('S3_QA_WEAPON_OPERATION_INVALID')
++    if plan['fire_operation'] == plan['load_operation']:
++        raise RuntimeError('S3_QA_WEAPON_OPERATION_COLLISION')
++    return plan
++
++
+ class Route:
+-    def __init__(self, name, phases=None):
++    def __init__(self, name, phases=None, qa_weapon_fault_plan=None):
+         self.values = isolated.load(name)
++        self.weapon_fault = weapon_fault_plan(self.values, qa_weapon_fault_plan)
+         self.run, self.directory, self.phases = name, isolated.run_path(name), phases
+         self.lock = os.open(self.directory / '.route.lock', os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+         fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+@@ -99,6 +131,11 @@
+         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+             probe.bind(('127.0.0.1', 7977))
+         env = isolated.environment(self.values, container=True)
++        if self.weapon_fault is not None:
++            env.update(DEVGAME_SYNTHETIC_TEST='1', DEVGAME_S3_QA_WEAPON_FAULT='1',
++                DEVGAME_S3_QA_FAULT_ACTOR=self.weapon_fault['actor_id'],
++                DEVGAME_S3_QA_FIRE_FAULT_OPERATION=self.weapon_fault['fire_operation'],
++                DEVGAME_S3_QA_LOAD_ACK_DROP_OPERATION=self.weapon_fault['load_operation'])
+         for key in ('DEVGAME_PLATFORM_DB', 'ASPNETCORE_URLS'):
+             env.pop(key, None)
+         env.update(DEVGAME_GAME_BIND='0.0.0.0', DEVGAME_GAME_PORT='7777', DEVGAME_LOCAL_CONTAINER='1')
+@@ -122,6 +159,8 @@
+                             '--security-opt', 'no-new-privileges', '--read-only', '--tmpfs', '/tmp:rw,nosuid,size=256m',
+                             '--publish', '127.0.0.1:7977:7777/udp', '--env-file', str(private),
+                             '--mount', 'type=bind,src=' + str(BUILD) + ',dst=/game,readonly', self.image, '--s1-server']
++        if self.weapon_fault is not None:
++            command += ['--s3-qa-weapon-fault', self.weapon_fault['fire_operation']]
+         try:
+             self.world, log = self.spawn(command, isolated.child_environment(self.values), 'world')
+             deadline = time.monotonic() + 60
+@@ -139,6 +178,8 @@
+                              'common_pid': self.common.pid if self.common else None,
+                              'server_id': self.values['server'], 'run_id': self.values['run_id'],
+                              'run': self.run, 'profile': isolated.PROFILE, 'protocol_revision': 204}
++                    if self.weapon_fault is not None:
++                        state['qa_weapon_fault'] = {key: self.weapon_fault[key] for key in ('fire_operation', 'load_operation', 'actor_ordinal', 'case_id')}
+                     isolated.private_write(self.directory / ('runtime-' + self.session + '-' + str(self.count) + '.json'), json.dumps(state))
+                     print('S3_QA_WORLD_READY s3.0.0-dev NGO204', flush=True)
+                     return
+@@ -255,7 +296,10 @@
+     parser.add_argument('--sustain-supplies', action='store_true')
+     parser.add_argument('--common-only', action='store_true')
+     parser.add_argument('--phases', type=Path)
++    parser.add_argument('--qa-weapon-fault-plan', type=Path, help='Local private ordinal4 Fire/ACK fault plan, default off')
+     args = parser.parse_args()
++    if args.qa_weapon_fault_plan and (args.common_only or args.prepare_population):
++        parser.error('--qa-weapon-fault-plan требует уже готовый stand и dedicated без нового seed')
+     if args.sustain_supplies and not args.prepare_population:
+         parser.error('--sustain-supplies требует --prepare-population и новый стенд')
+     if args.sustain_supplies:
+@@ -265,7 +309,7 @@
+             parser.error('--sustain-supplies разрешён только для нового стенда без population')
+     if args.phases:
+         isolated.private_directory(args.phases)
+-    route = Route(args.run, args.phases)
++    route = Route(args.run, args.phases, args.qa_weapon_fault_plan)
+     try:
+         route.start_common()
+         if args.prepare_population:
+--- /dev/null
++++ b/tools/s3/weapon-fault-route.py
+@@ -0,0 +1,437 @@
++#!/usr/bin/env python3
++"""STAGED R5/R6: actor4, настоящее оружие/commit uncertainty, без seed/reset/DB доступа."""
++import argparse
++import asyncio
++from collections import Counter
++import hashlib
++import fcntl
++import importlib.util
++import json
++import math
++import os
++from pathlib import Path
++import re
++import signal
++import stat
++import sys
++import time
++import uuid
++
++sys.dont_write_bytecode = True
++ROOT = Path(__file__).resolve().parents[2]
++spec = importlib.util.spec_from_file_location('s3_weapon_fault_economy', ROOT / 'tools/s3/economic-route.py')
++economy = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(economy)
++native, PURPOSE = economy.native, economy.PURPOSE
++require = economy.require
++TRACE_KEYS = {'purpose', 'run_id', 'server_id', 'version', 'protocol', 'instance', 'sequence', 'unix_ms',
++              'kind', 'actor_hash', 'operation', 'action', 'payload_hash', 'result', 'replayed', 'source_operation'}
++TRACE_KINDS = {'armed', 'intent', 'store_success', 'fault_after_real_commit', 'weapon_ack_suppressed', 'weapon_ack', 'launch'}
++NGO_PROTOCOL = 204
++WEAPON_ACTION_WIRE = {'Fire': 4, 'OpenBolt': 8, 'CloseBolt': 9, 'LoadFixedRound': 10}
++TRACE_ACTIONS = frozenset((-1, *WEAPON_ACTION_WIRE.values()))
++
++
++def operation(values, case, label):
++    return str(uuid.uuid5(uuid.UUID(values['run_id']), 'weapon-fault:' + case + ':4:' + label))
++
++
++def plan_path(values, case):
++    ident = uuid.uuid5(uuid.UUID(values['run_id']), 'weapon-fault-plan:' + case).hex
++    return native.isolated.run_path(values['run']) / 'private' / ('weapon-fault-plan-' + ident + '.json')
++
++
++def population_actor(values):
++    population = native.read_private(native.isolated.run_path(values['run']) / 'private/population.json')
++    require(population.get('purpose') == PURPOSE and population.get('run_id') == values['run_id']
++            and population.get('server_id') == values['server'] and population.get('seeded') is True, 'FAULT_POPULATION_IDENTITY')
++    row = economy.find(population.get('accounts', []), lambda item: item.get('ordinal') == 4, 'FAULT_ORDINAL_FOUR_MISSING')
++    require(row.get('world_owner') is False and row.get('kind') == 'society-ready', 'FAULT_ORDINAL_FOUR_NOT_NEW_PROFILE')
++    require(str(uuid.UUID(row['account_id'])) == row['account_id'], 'FAULT_ACCOUNT_IDENTITY')
++    return row
++
++
++def read_plan(values, case):
++    plan = native.read_private(plan_path(values, case), 8192)
++    actor = population_actor(values)
++    expected = {'purpose': PURPOSE, 'run_id': values['run_id'], 'server_id': values['server'], 'actor_ordinal': 4,
++        'actor_id': actor['account_id'], 'fire_operation': operation(values, case, 'F'),
++        'load_operation': operation(values, case, 'L'), 'case_id': case}
++    require(plan == expected, 'FAULT_LOCAL_PLAN_CHANGED')
++    return plan, actor
++
++
++def prepare(args):
++    values = native.isolated.load(args.run)
++    row = population_actor(values)
++    path = plan_path(values, args.case_id)
++    require(not path.exists(), 'FAULT_PLAN_ALREADY_EXISTS_NO_RESET')
++    native.write_private(path, {'purpose': PURPOSE, 'run_id': values['run_id'], 'server_id': values['server'],
++        'actor_ordinal': 4, 'actor_id': row['account_id'], 'fire_operation': operation(values, args.case_id, 'F'),
++        'load_operation': operation(values, args.case_id, 'L'), 'case_id': args.case_id})
++    print('Private local plan: ' + str(path) + '; no server/native/DB started')
++    return 0
++
++
++class Collector:
++    """Только incremental stdout capture. Иные строки читаются и отбрасываются без записи/вывода."""
++    def __init__(self, route, runtime_path):
++        self.route, self.rows, self.buffer = route, [], b''
++        self.instance, self.sequence, self.error = None, 0, None
++        runtime = native.read_private(runtime_path, 16384)
++        require(runtime.get('run_id') == route.values['run_id'] and runtime.get('server_id') == route.values['server']
++                and runtime.get('run') == route.args.run and runtime.get('profile') == native.PROFILE
++                and runtime.get('protocol_revision') == 204, 'FAULT_RUNTIME_NAMESPACE')
++        proof = runtime.get('qa_weapon_fault')
++        require(proof == {key: route.plan[key] for key in ('fire_operation', 'load_operation', 'actor_ordinal', 'case_id')},
++                'FAULT_WORLD_NOT_LOCALLY_ARMED')
++        self.path = Path(os.path.abspath(runtime.get('world_log', '')))
++        log_dir = native.isolated.run_path(route.args.run) / 'logs'
++        require(self.path.parent == log_dir and self.path.name.endswith('-world.log')
++                and not any(p.is_symlink() for p in (self.path, *self.path.parents)), 'FAULT_WORLD_LOG_PATH')
++        native.isolated.private_directory(log_dir)
++        self.fd = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW)
++        info = os.fstat(self.fd)
++        require(stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid() and info.st_nlink == 1
++                and stat.S_IMODE(info.st_mode) == 0o600 and info.st_size <= 128 * 1024 * 1024, 'FAULT_WORLD_LOG_PERMISSIONS')
++        self.device, self.inode = info.st_dev, info.st_ino
++        self.offset = os.lseek(self.fd, 0, os.SEEK_END)
++        self.initial_offset, self.scanned = self.offset, 0
++        self.actor_hash = hashlib.sha256(('s3-qa-actor:' + route.plan['actor_id']).encode()).hexdigest()
++
++    def read(self):
++        info = os.fstat(self.fd)
++        require(info.st_dev == self.device and info.st_ino == self.inode and info.st_size >= self.offset,
++                'FAULT_LOG_REPLACED_OR_TRUNCATED')
++        chunk = os.read(self.fd, 131072)
++        if not chunk:
++            return
++        self.offset += len(chunk); self.scanned += len(chunk)
++        require(self.scanned <= 32 * 1024 * 1024, 'FAULT_LOG_SCAN_BUDGET')
++        self.buffer += chunk
++        while b'\n' in self.buffer:
++            line, self.buffer = self.buffer.split(b'\n', 1)
++            marker = b'S3_QA_NATIVE_TRACE '
++            at = line.find(marker)
++            if at < 0:
++                continue
++            raw = line[at + len(marker):].strip()
++            require(len(raw) <= 8192, 'FAULT_TRACE_LINE_BUDGET')
++            row = json.loads(raw, object_pairs_hook=native.unique, parse_constant=lambda _: native.invalid('FAULT_NONFINITE_TRACE'))
++            self.accept(row)
++        require(len(self.buffer) <= 131072, 'FAULT_WORLD_LOG_LINE_BUDGET')
++
++    def accept(self, row):
++        require(isinstance(row, dict) and set(row) == TRACE_KEYS and row['purpose'] == PURPOSE
++                and row['run_id'] == self.route.values['run_id'] and row['server_id'] == self.route.values['server']
++                and row['version'] == native.PROFILE and row['protocol'] == NGO_PROTOCOL
++                and row['actor_hash'] == self.actor_hash and row['kind'] in TRACE_KINDS, 'FAULT_TRACE_IDENTITY')
++        require(re.fullmatch(r'[0-9a-f]{32}', row['instance']) and row['instance'] != '0' * 32
++                and type(row['sequence']) is int and self.sequence < row['sequence'] <= 4096
++                and type(row['unix_ms']) is int and abs(time.time() - row['unix_ms'] / 1000) < 30,
++                'FAULT_TRACE_SEQUENCE_OR_FRESHNESS')
++        require(row['action'] in TRACE_ACTIONS and row['result'] in (0, 1, 2)
++                and type(row['replayed']) is bool, 'FAULT_TRACE_RESULT_SCHEMA')
++        for key in ('operation', 'source_operation'):
++            require(str(uuid.UUID(row[key])) == row[key], 'FAULT_TRACE_OPERATION_SCHEMA')
++        require(row['payload_hash'] == '' if row['kind'] == 'armed' else bool(re.fullmatch(r'[0-9a-f]{64}', row['payload_hash'])),
++                'FAULT_TRACE_PAYLOAD_HASH')
++        require(row['kind'] != 'launch' or row['source_operation'] == row['operation'], 'FAULT_LAUNCH_SOURCE_OPERATION')
++        if self.instance is None:
++            require(row['kind'] == 'armed', 'FAULT_TRACE_ARMING_ROW_MISSING')
++            self.instance = row['instance']
++        require(row['instance'] == self.instance, 'FAULT_TRACE_SERVER_INSTANCE_CHANGED')
++        self.sequence = row['sequence']; self.rows.append(row)
++        require(len(self.rows) <= 4096, 'FAULT_TRACE_ROWS_BUDGET')
++        actor = self.route.actor
++        require(actor.directory is not None, 'FAULT_TRACE_NATIVE_DIRECTORY_MISSING')
++        native.write_private(actor.directory / f'weapon-trace-{self.sequence:04}.json', row)
++        context = {key: row[key] for key in ('purpose', 'run_id', 'server_id', 'version', 'protocol', 'instance', 'actor_hash')}
++        context['max_sequence'] = self.sequence
++        native.write_private(actor.directory / 'weapon-trace-context.json', context)
++        native.write_private(self.route.evidence / 'server-trace.json', self.rows)
++
++    async def poll(self):
++        try:
++            while not self.route.interrupted.is_set():
++                self.read()
++                await asyncio.sleep(.05)
++        except asyncio.CancelledError:
++            raise
++        except Exception as error:
++            self.error = economy.code(error)
++            self.route.heartbeat_error = True
++
++    def count(self, kind, op):
++        return sum(row['kind'] == kind and row['operation'] == op for row in self.rows)
++
++    def close(self):
++        try:
++            self.read()
++        finally:
++            os.close(self.fd)
++
++
++def core(view):
++    keys = ('id', 'parent', 'template', 'slot', 'quantity', 'condition', 'maximum', 'charge', 'waterMl', 'boltState', 'chamberState')
++    return {'money': economy.money(view), 'items': sorted(({key: row.get(key) for key in keys} for row in economy.inventory(view)), key=lambda row: row['id'])}
++
++
++class FaultRoute(economy.Route):
++    def __init__(self, args, values, evidence, plan, row, credential, started):
++        super().__init__(args, values, evidence, started)
++        self.plan, self.actor = plan, economy.Actor(self, 4, row, credential)
++        self.actors = {4: self.actor}
++        self.collector = None
++        self.weapon_ack_evidence = []
++
++    def operation(self, ordinal, label):
++        return operation(self.values, self.args.case_id, label)
++
++    async def weapon(self, action, label, op=None, aim=None, result=1, shots=0, lost=False, transition=None):
++        payload = {'kind': 'weapon-action', 'action': action, 'operation': op or self.operation(4, label),
++                   'expect_result': result, 'expect_shots_delta': shots, 'allow_ack_lost': lost}
++        if aim is not None:
++            payload['aim'] = aim
++        sample = await self.actor.command(payload, label)
++        response = sample.get('response', {})
++        self.weapon_ack_evidence.append(dict(label=label, **{key: response.get(key) for key in (
++            'operation', 'result', 'server_ack_suppressed', 'fresh_server_ack_trace', 'fresh_server_ack_suppression_trace',
++            'owner_nv_matches', 'owner_nv_changed', 'transport_transition_observed',
++            'owner_nv_before', 'owner_nv_after', 'trace_sequence', 'trace_after_sequence')}))
++        expected = 'weapon_action_ack_lost' if lost else 'weapon_action_confirmed' if result == 1 else 'weapon_action_rejected'
++        expected_transition = not lost if transition is None else transition
++        self.check(sample.get('status') == expected and response.get('operation') == payload['operation']
++                   and response.get('result') == result
++                   and response.get('trace_sequence', 0) > response.get('trace_after_sequence', 0), 'FRESH_EXACT_WEAPON_SERVER_OUTCOME')
++        self.check(response.get('fresh_server_ack_trace') is (not lost)
++                   and response.get('fresh_server_ack_suppression_trace') is lost
++                   and response.get('owner_nv_matches') is (not lost), 'SERVER_TRACE_AND_OWNER_NV_DISTINGUISHED')
++        self.check(response.get('owner_nv_changed') is expected_transition
++                   and response.get('transport_transition_observed') is expected_transition, 'OWNER_NV_TRANSITION_EVIDENCE')
++        before, after = response.get('owner_nv_before'), response.get('owner_nv_after')
++        self.check(isinstance(before, dict) and isinstance(after, dict)
++                   and (before != after) is expected_transition
++                   and (after == {'operation': payload['operation'], 'result': result}) is (not lost), 'OWNER_NV_BEFORE_AFTER_EXACT')
++        return sample
++
++    async def item_action(self, action, label, uid=None):
++        payload = {'kind': 'item-action', 'action': action, 'operation': self.operation(4, label)}
++        if uid:
++            payload['item'] = uid
++        sample = await self.actor.command(payload, label)
++        wanted = {'Hands': 'item_action_confirmed', 'Sleep': 'sleep_observed', 'Wake': 'wake_observed'}[action]
++        self.check(sample.get('status') == wanted, 'ACTUAL_' + action.upper())
++        return sample
++
++    async def execute_fault(self):
++        a = self.actor
++        await a.refresh('fault-fresh')
++        require(economy.money(a.view) == 100000 and a.view.get('group') is None and not a.view.get('runs')
++                and not a.view.get('rewards') and not any(row['template'] == 30 for row in economy.inventory(a.view)),
++                'FAULT_ACTOR_FOUR_ALREADY_USED_NO_RESET')
++        await a.move(-1.5, 6, 'fault-trader-approach')
++        await a.refresh('fault-at-trader')
++        trader = economy.find(a.view.get('traders', []), lambda row: row.get('near') and row.get('name') == 'Торговец заставы', 'FAULT_TRADER_MISSING')['id']
++        for catalog, quantity, label in [('M700', 1, 'buy-m700'), ('Ammo308', 6, 'buy-ammo308')]:
++            params = {'trader': trader, 'catalog': catalog, 'quantity': quantity}
++            quote = await a.request('shop-quote', params, label + '-quote')
++            await a.request('shop-buy', dict(params, token=quote['detail']['trade']['Token']), label)
++        weapon = economy.find(economy.inventory(a.view), lambda row: row['template'] == 30, 'FAULT_M700_NOT_PURCHASED')['id']
++        await self.item_action('Hands', 'm700-in-hands', weapon)
++        # Физическое движение задаёт camera yaw; первое F берёт настоящую camera.forward.
++        await a.move(.5, 5, 'fault-fire-line-start'); await a.move(1.5, 5, 'fault-east-fire-line')
++        await self.weapon('OpenBolt', 'J-open-initial')
++        await self.weapon('LoadFixedRound', 'J-preload')
++        await self.weapon('CloseBolt', 'J-close-live')
++        await a.refresh('before-F')
++        before = core(a.view)
++        before_weapon = economy.find(before['items'], lambda row: row['id'] == weapon, 'FAULT_M700_BEFORE_MISSING')
++        ammo_before = sum(row['quantity'] for row in before['items'] if row['template'] == 32)
++        snap = await a.command({'kind': 'snapshot'}, 'before-F-NV')
++        F = self.plan['fire_operation']
++        first = await self.weapon('Fire', 'F-after-real-commit-lost-response', op=F, shots=1)
++        await a.refresh('after-F')
++        after = core(a.view)
++        after_weapon = economy.find(after['items'], lambda row: row['id'] == weapon, 'FAULT_M700_AFTER_MISSING')
++        before_mag = economy.find(before['items'], lambda row: row['template'] == 31 and row['parent'] == weapon, 'FAULT_FIXED_MAG_BEFORE_MISSING')
++        after_mag = economy.find(after['items'], lambda row: row['id'] == before_mag['id'], 'FAULT_FIXED_MAG_AFTER_MISSING')
++        self.check(first.get('shots') == snap.get('shots', -1) + 1 and sum(row['quantity'] for row in after['items'] if row['template'] == 32) == ammo_before - 1
++                   and after_weapon['chamberState'] == 3 and after_weapon['boltState'] == 1
++                   and abs(before_weapon['condition'] - after_weapon['condition'] - .05) < .001
++                   and abs(before_mag['condition'] - after_mag['condition'] - .02) < .001
++                   and before_weapon['maximum'] == after_weapon['maximum'] and before_mag['maximum'] == after_mag['maximum']
++                   and {row['id'] for row in before['items']} == {row['id'] for row in after['items']}
++                   and before['money'] == after['money'], 'R5_ONE_ROUND_SPENT_ONE_WEAR_ONE_SHOT')
++        require(self.collector.count('fault_after_real_commit', F) == 1 and self.collector.count('launch', F) == 1,
++                'R5_REAL_COMMIT_FAULT_OR_SINGLE_LAUNCH_NOT_OBSERVED')
++        commits = [row for row in self.collector.rows if row['kind'] == 'store_success' and row['operation'] == F]
++        self.check(len(commits) == 2 and commits[0]['replayed'] is False and commits[1]['replayed'] is True,
++                   'R5_REAL_SUCCESS_THEN_IMMUTABLE_DURABLE_REPLAY')
++        aim = first['response']['sent_aim']
++        repeated = await self.weapon('Fire', 'F-ordinary-replay', op=F, aim=aim, shots=0, transition=False)
++        self.check(repeated['response'].get('new_timer_observed') is False, 'R5_REPLAY_NO_TIMER')
++        await a.refresh('after-F-replay')
++        self.check(core(a.view) == after and self.collector.count('launch', F) == 1, 'R5_REPLAY_NO_EXTRA_LAUNCH_AMMO_OR_WEAR')
++        changed = dict(aim); changed['y'] += .01
++        norm = math.sqrt(sum(value * value for value in changed.values())); changed = {key: value / norm for key, value in changed.items()}
++        await self.weapon('Fire', 'F-changed-payload', op=F, aim=changed, result=2)
++        await a.refresh('after-changed-F')
++        self.check(core(a.view) == after and self.collector.count('launch', F) == 1, 'R5_CHANGED_PAYLOAD_REJECTED_WITHOUT_EFFECT')
++        native.write_private(self.evidence / 'native-R5-readback.json', {'before': before, 'after': after, 'F': F})
++        await self.weapon('OpenBolt', 'J-open-after-spent')
++        await a.refresh('before-L')
++        before_L = core(a.view)
++        loose_before = sum(row['quantity'] for row in before_L['items'] if row['template'] == 32 and row['parent'] == str(uuid.UUID(int=0)))
++        L = self.plan['load_operation']
++        lost = await self.weapon('LoadFixedRound', 'L-first-ACK-suppressed', op=L, lost=True)
++        self.check(lost['response'].get('server_ack_suppressed') is True and self.collector.count('weapon_ack_suppressed', L) == 1,
++                   'R6_ACTUAL_FIRST_ACK_LOSS_OBSERVED')
++        await a.refresh('after-L-committed')
++        loaded = core(a.view)
++        loaded_weapon = economy.find(loaded['items'], lambda row: row['id'] == weapon, 'FAULT_LOADED_WEAPON_MISSING')
++        fixed_mag = economy.find(loaded['items'], lambda row: row['template'] == 31 and row['parent'] == weapon, 'FAULT_FIXED_MAGAZINE_MISSING')
++        magazine_ammo = economy.find(loaded['items'], lambda row: row['template'] == 32 and row['parent'] == fixed_mag['id'], 'FAULT_MAGAZINE_AMMO_MISSING')
++        self.check(sum(row['quantity'] for row in loaded['items'] if row['template'] == 32 and row['parent'] == str(uuid.UUID(int=0))) == loose_before - 1
++                   and sum(row['quantity'] for row in loaded['items'] if row['template'] == 32) == ammo_before - 1
++                   and magazine_ammo['quantity'] == 1 and loaded_weapon['boltState'] == 2 and loaded_weapon['chamberState'] == 1,
++                   'R6_FIRST_LOAD_ONE_ROUND_TRANSFER_WITHOUT_LOSS')
++        food = economy.item(a.view, 9)['id']
++        await self.item_action('Hands', 'hands-food-after-L', food)
++        await self.item_action('Sleep', 'sleep-after-L')
++        await a.refresh('L-replay-prerequisites-changed')
++        changed_state = core(a.view)
++        replay_L = await self.weapon('LoadFixedRound', 'L-saved-replay-while-food-and-sleep', op=L)
++        await a.refresh('after-L-replay')
++        self.check(replay_L.get('sleeping') is True and replay_L['response'].get('new_timer_observed') is False
++                   and replay_L.get('action_ends') == 0 and replay_L.get('weapon_action') == -1
++                   and core(a.view) == changed_state, 'R6_SAVED_SUCCESS_NO_NEW_TIMER_OR_INVENTORY_CHANGE')
++        L2 = self.operation(4, 'L2-new-intent-same-prerequisites')
++        rejected = await self.weapon('LoadFixedRound', 'L2-new-intent-rejected', op=L2, result=2)
++        await a.refresh('after-L2-rejected')
++        self.check(rejected['response'].get('new_timer_observed') is False and core(a.view) == changed_state,
++                   'R6_NEW_INTENT_STILL_REQUIRES_CURRENT_PREREQUISITES')
++        self.check(self.collector.count('store_success', L) == 1 and self.collector.count('weapon_ack', L) == 1,
++                   'R6_LOAD_COMMIT_ONCE_FRESH_SERVER_ACK_AND_OWNER_TRANSITION')
++        await self.item_action('Wake', 'wake-after-replay')
++        await self.item_action('Hands', 'restore-m700-in-hands', weapon)
++        await a.refresh('final-native-readback')
++        final_nv = await a.command({'kind': 'snapshot'}, 'final-weapon-NV')
++        self.check(final_nv.get('shots') == snap.get('shots', -1) + 1 and sum(row['kind'] == 'launch' for row in self.collector.rows) == 1, 'R5_TOTAL_NATIVE_SHOTS_AND_LAUNCHES_EXACTLY_ONE')
++        native.write_private(self.evidence / 'native-R6-readback.json', {'before_L': before_L, 'after_first_L': loaded,
++            'while_asleep_before_replay': changed_state, 'final': core(a.view), 'L': L, 'L2': L2})
++        native.write_private(self.evidence / 'root-typed-readback-required.json', {'purpose': PURPOSE,
++            'run_id': self.values['run_id'], 'server_id': self.values['server'], 'actor_ordinal': 4,
++            'actor_id': self.plan['actor_id'], 'fire_operation': F, 'load_operation': L, 'new_rejected_operation': L2,
++            'expected_final_native_core': core(a.view), 'must_verify_after_native_cleanup': True,
++            'checks': ['Load actor4 through existing read-only typed inspector', 'F receipt exact actor/action/aim; one fire event',
++                       'M700 H/M, chamberEmpty boltOpen, magazine1, loose308 quantity4; original UIDs preserved',
++                       'L receipt accepted exactly once; L2 has no accepted receipt; money matches native',
++                       'Any actual SourceOperation F damage receipt at most once; no impact claimed without a target']})
++
++
++async def run(args):
++    started = time.monotonic()
++    values = native.isolated.load(args.run); plan, row = read_plan(values, args.case_id)
++    lock = os.open(native.isolated.run_path(args.run) / 'private/.weapon-fault-route.lock', os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
++    try:
++        info = os.fstat(lock)
++        require(stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid() and info.st_nlink == 1 and stat.S_IMODE(info.st_mode) == 0o600, 'FAULT_ROUTE_LOCK_PERMISSIONS')
++        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        return await run_locked(args, values, plan, row, started)
++    finally:
++        os.close(lock)
++
++
++async def run_locked(args, values, plan, row, started):
++    require(args.client.is_file() and args.client.name in ('DevGameS3', 'DevGameS3.exe')
++            and os.access(args.client, os.X_OK) and not args.client.is_symlink() and economy.digest(args.client) == args.client_sha256, 'FAULT_CLIENT_BINARY_SHA')
++    args.client = args.client.absolute()
++    await asyncio.to_thread(native.owned_common_preflight, values)
++    credential = native.read_private(native.isolated.run_path(args.run) / 'private/client-04.json', 2048)
++    require(set(credential) == {'login', 'email', 'password'} and re.fullmatch(r's3_[0-9a-f]{20}', credential.get('login', ''))
++            and credential.get('email') == credential['login'] + '@invalid'
++            and re.fullmatch(r'[A-Za-z0-9_-]{43}', credential.get('password', '')), 'FAULT_CREDENTIAL_SCHEMA')
++    output = ROOT / 'work/s3-t3-economy/fault-native'
++    native.isolated.private_directory(output, create=True)
++    evidence = output / (args.run + '-' + args.case_id + '-' + uuid.uuid4().hex[:12])
++    native.isolated.private_directory(evidence, create=True)
++    route = FaultRoute(args, values, evidence, plan, row, credential, started)
++    route.collector = Collector(route, args.world_runtime)
++    source_paths = list(economy.source_hashes()) + ['tools/s3/weapon-fault-route.py',
++        'apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs',
++        'apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs',
++        'apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs']
++    sources = {name: economy.digest(ROOT / name) for name in source_paths}
++    native.write_private(evidence / 'sources-before.json', sources)
++    for sig in (signal.SIGINT, signal.SIGTERM):
++        asyncio.get_running_loop().add_signal_handler(sig, route.interrupted.set)
++    heartbeat, collector = asyncio.create_task(route.heartbeat()), asyncio.create_task(route.collector.poll())
++    failure, cleanup = None, None
++    try:
++        await route.actor.boot()
++        await route.execute_fault()
++    except Exception as error:
++        failure = route.collector.error or economy.code(error)
++    finally:
++        route.interrupted.set(); heartbeat.cancel(); collector.cancel()
++        await asyncio.gather(heartbeat, collector, return_exceptions=True)
++        try:
++            await route.actor.stop()
++        except Exception as error:
++            cleanup = economy.code(error)
++        try:
++            route.collector.close()
++        except Exception as error:
++            cleanup = cleanup or economy.code(error)
++    after_sources = {name: economy.digest(ROOT / name) for name in source_paths}
++    native.write_private(evidence / 'sources-after.json', after_sources)
++    if sources != after_sources:
++        failure = failure or 'FAULT_SOURCE_SNAPSHOT_CHANGED'
++    summary = {'purpose': PURPOSE, 'run_id': values['run_id'], 'server_id': values['server'], 'profile': native.PROFILE,
++        'protocol': 204, 'actor_ordinal': 4, 'case_id': args.case_id, 'native_targeted_complete': failure is None,
++        'failure': failure, 'failure_step': route.step if failure else None, 'cleanup_error': cleanup,
++        'lease_cleanup_confirmed': route.actor.client.metrics.get('lease_cleanup_confirmed') if route.actor.client else None,
++        'checks': dict(route.checks),
++        'initial_money': route.actor.initial.get('money') if route.actor.initial else None,
++        'final_money': economy.money(route.actor.view) if route.actor.view else None,
++        'final_uid_hash': economy.uid_hash(economy.inventory(route.actor.view)) if route.actor.view else None,
++        'weapon_ack_evidence': route.weapon_ack_evidence,
++        'trace_counts': dict(Counter(row['kind'] for row in route.collector.rows)),
++        'trace_rows': len(route.collector.rows), 'trace_bytes_scanned': route.collector.scanned,
++        'F': plan['fire_operation'], 'L': plan['load_operation'], 'elapsed_seconds': round(time.monotonic() - started, 3),
++        'durable_typed_readback_by_root_pending': True, 't3_go': False,
++        'optional_not_verified': ['Disconnect/revoke barrier BEFORE preDispatchGuard', 'Disconnect AFTER accepted commit and before retry receipt',
++                                  'Delayed lookup pending cancellation race', 'Full process crash/in-flight projectile', 'Target impact outcome without a prepared target']}
++    native.write_private(evidence / 'summary.json', summary)
++    native.write_private(evidence / 'private-transports.json', route.actor.transports)
++    print('R5/R6 native: ' + ('targeted route complete; root typed readback pending' if failure is None else failure)
++          + '; ' + str(evidence / 'summary.json'))
++    return 0 if failure is None and cleanup is None and summary['lease_cleanup_confirmed'] is True else 1
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('action', choices=('prepare', 'run'))
++    parser.add_argument('--run', required=True)
++    parser.add_argument('--case-id', required=True)
++    parser.add_argument('--client', type=Path)
++    parser.add_argument('--client-sha256')
++    parser.add_argument('--world-runtime', type=Path, help='Owned fault-enabled runtime-*.json with private world.log')
++    parser.add_argument('--seconds', type=int, default=900)
++    args = parser.parse_args()
++    if not re.fullmatch(r'[a-zA-Z0-9_-]{1,48}', args.case_id) or not 90 <= args.seconds <= 1200:
++        parser.error('case-id:1..48 ASCII; seconds:90..1200')
++    if args.action == 'run' and (not args.client or not args.world_runtime or not re.fullmatch(r'[0-9a-f]{64}', args.client_sha256 or '')):
++        parser.error('run requires client, checked client-sha256 and owned world-runtime')
++    args.route_id = args.case_id; args.headless = True; args.probe_command_limit = 300
++    args.probe_status_interval = .2; args.probe_metrics_only = False
++    try:
++        return prepare(args) if args.action == 'prepare' else asyncio.run(run(args))
++    except Exception as error:
++        print('R5/R6 setup rejected: ' + economy.code(error) + '; credentials not printed', file=sys.stderr)
++        return 1
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())

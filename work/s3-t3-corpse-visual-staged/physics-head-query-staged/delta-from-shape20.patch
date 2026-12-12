@@ -1,0 +1,26 @@
+--- shape20/apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs
++++ head-query/apps/unity/DevGame/Assets/DevGame/S1/Server/S3QaWeaponFault.cs
+@@ -136,7 +136,8 @@
+         {
+             var row=new JObject{["hit"]=found};if(!found)return row;var player=hit.collider.GetComponentInParent<S1Player>();
+             row["name"]=ShapeText(player==null?hit.collider.name:"[player collider]");row["type"]=ShapeText(hit.collider.GetType().Name);row["layer"]=hit.collider.gameObject.layer;
+-            row["point"]=ShapeVector(hit.point);row["distance"]=hit.distance;row["is_target_cc"]=hit.collider==target;return row;
++            row["point"]=ShapeVector(hit.point);row["distance"]=hit.distance;row["is_target_cc"]=hit.collider==target;
++            if(hit.collider==target){float fraction=target.transform.InverseTransformPoint(hit.point).y/target.height;if(!float.IsFinite(fraction))throw new InvalidDataException();row["hit_fraction"]=fraction;}return row;
+         }
+         static JObject ShapeRay(string name,Vector3 origin,Vector3 direction,CharacterController target)
+         {
+@@ -169,9 +170,11 @@
+                 if(actors!=1||targets!=1||actor.Avatar==null)throw new InvalidDataException();var ac=actor.GetComponent<CharacterController>();var tc=target.GetComponent<CharacterController>();if(ac==null||tc==null)throw new InvalidDataException();
+                 row["actor"]=ShapeBody(actor,ac);row["target"]=ShapeBody(target,tc);row["same_gameobject_scene"]=actor.gameObject.scene==target.gameObject.scene;row["same_physics_scene"]=actor.gameObject.scene.GetPhysicsScene()==target.gameObject.scene.GetPhysicsScene();
+                 Vector3 baseMuzzle=actor.Avatar.ServerEyePosition-Vector3.up*.205f+(Quaternion.Euler(0,actor.Avatar.Yaw.Value,0)*Vector3.right)*.22f;
+-                Vector3 head=target.transform.position+Vector3.up*(tc.height*.92f),chest=target.transform.position+Vector3.up*(tc.height*.55f);Vector3 ha=(head-baseMuzzle).normalized,ca=(chest-baseMuzzle).normalized;
++                Vector3 head=target.transform.position+Vector3.up*(tc.height*.88f),chest=target.transform.position+Vector3.up*(tc.height*.55f);Vector3 ha=(head-baseMuzzle).normalized,ca=(chest-baseMuzzle).normalized;
++                Vector3 westBase=actor.Avatar.ServerEyePosition-Vector3.up*.205f+(Quaternion.Euler(0,270,0)*Vector3.right)*.22f;Vector3 wa=(head-westBase).normalized;
++                row["server_head_threshold_exclusive"]=.84f;row["planned_west_yaw_degrees"]=270;row["planned_west_is_counterfactual_geometry_only"]=true;
+                 row["rays"]=new JArray(ShapeRay("recorded_launch_ray",new Vector3(9.881071f,1.58342218f,-7.766903f),new Vector3(-744.9319f,86.72756f,7.4065485f),tc),
+-                    ShapeRay("current_head_geometry",baseMuzzle+ha*1.37f,ha,tc),ShapeRay("current_chest_geometry",baseMuzzle+ca*1.37f,ca,tc));row["overlap_global"]=ShapeOverlap(tc,false);row["overlap_target_scene"]=ShapeOverlap(tc,true);
++                    ShapeRay("current_head_geometry_088",baseMuzzle+ha*1.37f,ha,tc),ShapeRay("planned_west_yaw270_head_geometry_088",westBase+wa*1.37f,wa,tc),ShapeRay("current_chest_geometry",baseMuzzle+ca*1.37f,ca,tc));row["overlap_global"]=ShapeOverlap(tc,false);row["overlap_target_scene"]=ShapeOverlap(tc,true);
+             }catch(Exception exception){row["diagnostic_error"]=ShapeText(exception.GetType().Name);}
+             string encoded=row.ToString(Formatting.None);if(Encoding.UTF8.GetByteCount("S3_QA_SHAPE_QUERY "+encoded)>16384)encoded=new JObject{["purpose"]=Purpose,["kind"]="no_fire_shape_query_v1",["query_hash"]=ShapeHash("query",job.Query),["sequence"]=job.Post,["diagnostic_error"]="ROW_LIMIT16K"}.ToString(Formatting.None);
+             Console.WriteLine("S3_QA_SHAPE_QUERY "+encoded);

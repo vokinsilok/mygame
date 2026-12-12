@@ -1,0 +1,18 @@
+{
+  "before": "bd5849de193d07986d5d94516b3a7e52e128580a6012d7905ca186b189dcaf88",
+  "after": "1c4eb04a04bc0165b9421a50675c5daf768b5fecfef2ca425bb9628d54530c70",
+  "full_inverse_exact": true,
+  "replacements": [
+    [
+      "sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()",
+      "def sha(p):\n with p.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()"
+    ],
+    [
+      "with log.open('rb') as stream:\n for wire in stream:\n  prefix_bytes+=len(wire);assert len(wire)<=131072 and prefix_bytes<=32*1024*1024,'BOUNDED_PHASE_PREFIX'",
+      "with log.open('rb') as stream:\n while True:\n  wire=stream.readline(min(131073,32*1024*1024-prefix_bytes+1))\n  if not wire:break\n  prefix_bytes+=len(wire);assert len(wire)<=131072 and prefix_bytes<=32*1024*1024,'BOUNDED_PHASE_PREFIX'"
+    ]
+  ],
+  "reason": "R1checkedlineboundafterunboundediteratorallocation andhashread_bytesfullfile;historicalR1/resultretained. R2readline receives <=131073 and remainingPrefix+1, hashfile_digeststreaming.",
+  "same_first_metrics_atOrAfter_end_and_original_online0_window_37gates": true,
+  "actual_R1_371row_scope_not_invalidated": true
+}

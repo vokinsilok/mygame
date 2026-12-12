@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "phase": "before",
+  "checks": 44,
+  "actor_ordinal": 8,
+  "stored_format": 6,
+  "version": 3,
+  "money": 10000,
+  "item_count": 18,
+  "state_sha256": "147550f74ff3282bf4be6eac8e22897517b38ce867e8c2b97807c6922e38996e",
+  "snapshot_sha256": "f6471d8b29688164abb80a673e85e56117c409b6c61bd488186494ef102656ba",
+  "read_only_verified": true,
+  "typed_phase_complete": true,
+  "t3_go": false,
+  "own_processes_remaining": 0,
+  "coverage_limits": [
+    "Historical full WorldTransaction fingerprint cannot be reconstructed from latest-state APIs; real 32-byte hashes/prefix/action/actor checked",
+    "Harvest raw count exact before/after replay delta not isolated from ordinary checkpoint/regeneration; one accepted harvest write per G is checked through receipts/events",
+    "Fully consumed acquisition rows may be pruned; immutable source event + run time + exact submit receipt + remainder/archive proof checked",
+    "No target damage, forced lifetime barriers, pending race, recovery/load/soak/Windows proof"
+  ]
+}

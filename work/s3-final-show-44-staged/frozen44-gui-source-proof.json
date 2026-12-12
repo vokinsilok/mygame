@@ -1,0 +1,49 @@
+{
+  "purpose": "FIXED_HISTORICAL44_GUI_WINDOW_NO_ACTIVE_SOURCE_ROLLBACK",
+  "controller": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-final-show-44-staged/visual-frozen44-controller.py",
+    "sha256": "f2ea440f8b2c199f635c6591b06f04233b06b00e5bf498767a73f2df9e20d289",
+    "old_sha256": "515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb",
+    "literal_pairs": [
+      [
+        "ROOT = Path(__file__).resolve().parents[3]",
+        "ROOT = Path('/Users/vokinsilok/DevGame')"
+      ],
+      [
+        "BUILD = ROOT / 'apps/unity/DevGame/Builds/S1/linux-arm64'",
+        "BUILD = ROOT / 'work/s3-t3-integration/candidate-44-inventory-preview/FrozenBuilds/LinuxARM64r29'"
+      ],
+      [
+        "def main():",
+        "def main():\n    if sys.argv[1:] != ['up','--run','t3-visual-corpse-s3b-r1']:\n        raise RuntimeError('FIXED_EXISTING_GUI44_STAND_ONLY_NO_SEED')"
+      ],
+      [
+        "                    if self.wrong_world_trace:\n                        state['qa_wrong_world_trace']",
+        "                    state['world_bundle_path'] = str(BUILD)\n                    state['world_bundle_manifest'] = {'path':str(ROOT/'work/s3-t3-integration/candidate-44-inventory-preview/FROZEN_BUILD_HASHES.json'),'sha256':'f913e4f6a23b5fe84a35cab83364ad7c48674cda84daedcd18ef435ffca35194'}\n                    if self.wrong_world_trace:\n                        state['qa_wrong_world_trace']"
+      ]
+    ]
+  },
+  "reader": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate44-load-adapters-staged/generated44-r1/Root-preflight-frozen44-visual-gui-v1.py",
+    "sha256": "f1b03aaa7920972b54e72acbe7aa567599fcfce37660155af922306d45b072a5",
+    "old_sha256": "13f8cabb49767a5e804a2d3a17a6df6c7657dc7b8c20d1a4039a5cbf7fc5c0a8",
+    "literal_pairs": [
+      [
+        "ROOT/'apps/unity/DevGame/Builds/S1/linux-arm64'",
+        "ROOT/'work/s3-t3-integration/candidate-44-inventory-preview/FrozenBuilds/LinuxARM64r29'"
+      ],
+      [
+        "sources=json.loads(sp.read_text());assert len(sources)==587 and all(sha(ROOT/k)==h for k,h in sources.items())",
+        "sources=json.loads(sp.read_text());assert len(sources)==587\ncp=ROOT/'work/s3-t3-integration/candidate-45-caller-handoff-timing/source-pins.json';assert sha(cp)=='0092f01d1663d95421b3b63eee701e577b20ce03ee5aadd760d2af6e57b829eb'\ncurrent=json.loads(cp.read_text());assert len(current)==587 and all(sha(ROOT/k)==h for k,h in current.items())\ndeltas={k for k in sources if sources[k]!=current[k]};assert len(deltas)==5\nfor key,value in sources.items():\n    witness=ROOT/'work/s3-t3-load/request-caller-timing-staged'/(Path(key).name+'.before') if key in deltas else ROOT/key\n    assert sha(witness)==value\nassert r['world_bundle_path']==str(ROOT/'work/s3-t3-integration/candidate-44-inventory-preview/FrozenBuilds/LinuxARM64r29') and r['world_bundle_manifest']=={'path':str(bp),'sha256':sha(bp)}"
+      ],
+      [
+        "'source587_exact':True,",
+        "'canonical44_source587_before_witness_exact':True,'current45_active_source587_exact':True,'historical_GUI44_not_current45_gameplay_proof':True,"
+      ]
+    ]
+  },
+  "current45_preserved": true,
+  "frozen44_mount_readonly": true,
+  "no_reseed_refund_or_gameplay_mutations_by_helpers": true,
+  "Root_actual_runtime_proof_required": true
+}

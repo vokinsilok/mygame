@@ -1,0 +1,115 @@
+--- before/load-clients-activity-storage-v2.py
++++ load-clients-storage-headwake-v3.py
+@@ -18,7 +18,7 @@
+ import uuid
+ 
+ sys.dont_write_bytecode = True
+-ROOT = Path(__file__).resolve().parents[2]
++ROOT = Path(__file__).resolve().parents[3]
+ 
+ 
+ def module(name, file):
+@@ -31,7 +31,7 @@
+ native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v2-first-measured'
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v3-head-wake'
+ TRAFFIC_LAYOUT_SHA256 = '44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64'
+ TRAFFIC_BOUNDS_SHA256 = 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9'
+ STORAGE_PERIMETER_POSES = {**{i: (-7.5 + i * 1.5, -3.0) for i in range(11)},
+@@ -83,7 +83,13 @@
+         self.owner = None
+         self.failed_closed = False
+         self.grants = self.returns = self.return_failures = self.max_pending = 0
++        self.head_wakes = [asyncio.Event() for _ in range(count)]
+ 
++    def notify_head(self):
++        # Уведомление уровня, не передача grant; ordinal0 остаётся обычным owner.
++        if not self.failed_closed and self.owner is None and self.waiting:
++            self.head_wakes[self.waiting[0]].set()
++
+     def enqueue(self, ordinal):
+         if self.failed_closed or not 0 <= ordinal < self.capacity:
+             raise ValueError('SERVICE_QUEUE_UNAVAILABLE')
+@@ -93,12 +99,14 @@
+             raise ValueError('SERVICE_QUEUE_CAPACITY_EXCEEDED')
+         self.waiting.append(ordinal)
+         self.max_pending = max(self.max_pending, len(self.waiting))
++        self.notify_head()
+ 
+     def claim(self, ordinal):
+         if self.failed_closed:
+             raise ValueError('SERVICE_QUEUE_RETURN_FAILED')
+         if self.owner is not None or not self.waiting or self.waiting[0] != ordinal:
+             return False
++        self.head_wakes[ordinal].clear()
+         self.owner = self.waiting.popleft()
+         self.grants += 1
+         return True
+@@ -112,6 +120,8 @@
+             self.return_failures += 1
+             self.failed_closed = True
+         self.owner = None
++        if returned:
++            self.notify_head()
+ 
+     def summary(self):
+         return {'capacity': self.capacity, 'concurrent_service_limit': 1,
+@@ -488,6 +498,8 @@
+         returned = transactions_complete = False
+         reached = []
+         try:
++            # Один обычный localmove перед свежим anchor ACK, включая пробуждение после idle.
++            await self.move(turn)
+             anchor = self.latest['current_position']
+             x, z = number(anchor.get('x')), number(anchor.get('z'))
+             expected = STORAGE_PERIMETER_POSES.get(self.ordinal)
+@@ -756,12 +768,42 @@
+         try:
+             while not stop.is_set():
+                 began = time.monotonic()
+-                await actor.cycle(turn, live, measured, stop)
++                cycle_turn = turn
++                await actor.cycle(cycle_turn, live, measured, stop)
+                 turn += 1
+-                try:
+-                    await asyncio.wait_for(stop.wait(), max(.1, 15 - (time.monotonic() - began)))
+-                except TimeoutError:
+-                    pass
++                # Прежний минимум15s обычного цикла и существующий нижний предел .1s.
++                idle_deadline = time.monotonic() + max(.1, 15 - (time.monotonic() - began))
++                head_wake = service_queue.head_wakes[actor.ordinal]
++                while not stop.is_set():
++                    remaining = idle_deadline - time.monotonic()
++                    if remaining <= 0:
++                        break
++                    if measured and actor.storage_pending and head_wake.is_set():
++                        # Предыдущий cycle/command завершён; параллельных control/sequence нет.
++                        ready = (actor.latest and actor.latest.get('ready') is True
++                                 and actor.latest.get('life') == 0 and actor.latest.get('sleeping') is False)
++                        if not ready:
++                            # Уровень сохраняется; следующий обычный цикл проверит life/rest как прежде.
++                            try:
++                                await asyncio.wait_for(stop.wait(), remaining)
++                            except TimeoutError:
++                                pass
++                            break
++                        if service_queue.claim(actor.ordinal):
++                            await actor.storage_roundtrip(cycle_turn)
++                            continue  # После service прежний idle deadline не начинается заново.
++                        # Устаревшее уведомление: между отказом claim и clear нет await.
++                        head_wake.clear()
++                    waiters = [asyncio.create_task(stop.wait())]
++                    if measured and actor.storage_pending:
++                        waiters.append(asyncio.create_task(head_wake.wait()))
++                    try:
++                        await asyncio.wait(waiters, timeout=remaining, return_when=asyncio.FIRST_COMPLETED)
++                    finally:
++                        # Отмена только этих уведомлений, никогда Actor.command/cycle.
++                        for waiter in waiters:
++                            waiter.cancel()
++                        await asyncio.gather(*waiters, return_exceptions=True)
+             await asyncio.sleep(.3)
+             actor.final_snapshot = await actor.command('snapshot')
+             # Пока другие actor заканчивают атомарную команду, не просрочить immutable control.

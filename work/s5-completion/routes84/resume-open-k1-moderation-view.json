@@ -1,0 +1,197 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v84_resume_k1_moderation_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "settle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30
+    },
+    {
+      "id": "moderationView",
+      "kind": "request",
+      "action": "admin-nlr-view",
+      "args": {
+        "recipient": "DG-9876b2842f729722e788410932f859d0"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.detail.nlrRestriction.active": false
+      }
+    },
+    {
+      "id": "content",
+      "kind": "request",
+      "action": "world-content-view",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "response.detail.world_content.adopted": true
+      }
+    },
+    {
+      "id": "foundOriginalReplay",
+      "kind": "request",
+      "action": "admin-vehicle-content-activate",
+      "operation": "e7600f31-531e-8429-5ba6-ac1e5bbc701d",
+      "args": {
+        "signature": "a0814642604e3e1e76810ff402ac891ef0dfa8867f535e7bfaa10eb6a370aa35",
+        "contentRevision": "original-002",
+        "revision": 2,
+        "reason": "Активация изготовленного набора транспорта: original-002"
+      },
+      "timeout": 30,
+      "expect": {
+        "response.replayed": true,
+        "response.worldEdit.outcome": "Accepted"
+      }
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "savedOpen",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "money": 99393,
+        "life": 0,
+        "weapon_bolt": 2,
+        "weapon_chamber": 1,
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    },
+    {
+      "id": "blockedFire",
+      "kind": "weapon-action",
+      "action": "Fire",
+      "owner_nv_commit": true,
+      "expect_result": 2,
+      "expect_shots_delta": 0,
+      "timeout": 20,
+      "expect": {
+        "response.result": 2,
+        "response.fresh_owner_nv": true,
+        "response.fresh_server_ack_trace": false,
+        "response.shots_delta": 0
+      }
+    },
+    {
+      "id": "stillOpen",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_bolt": 2,
+        "weapon_chamber": 1,
+        "money": 99393,
+        "life": 0
+      }
+    },
+    {
+      "id": "closeFromSaved",
+      "kind": "weapon-action",
+      "action": "CloseBolt",
+      "owner_nv_commit": true,
+      "expect_result": 1,
+      "expect_shots_delta": 0,
+      "timeout": 20,
+      "expect": {
+        "response.result": 1,
+        "response.fresh_owner_nv": true,
+        "response.fresh_server_ack_trace": false,
+        "response.shots_delta": 0
+      }
+    },
+    {
+      "id": "closedAndFed",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "money": 99393,
+        "life": 0
+      }
+    },
+    {
+      "id": "freshOpen",
+      "kind": "weapon-action",
+      "action": "OpenBolt",
+      "owner_nv_commit": true,
+      "expect_result": 1,
+      "expect_shots_delta": 0,
+      "timeout": 20,
+      "expect": {
+        "response.result": 1,
+        "response.fresh_owner_nv": true,
+        "response.fresh_server_ack_trace": false,
+        "response.shots_delta": 0
+      }
+    },
+    {
+      "id": "freshOpenState",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_bolt": 2,
+        "weapon_chamber": 1,
+        "money": 99393,
+        "life": 0
+      }
+    },
+    {
+      "id": "openHudView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "finalClose",
+      "kind": "weapon-action",
+      "action": "CloseBolt",
+      "owner_nv_commit": true,
+      "expect_result": 1,
+      "expect_shots_delta": 0,
+      "timeout": 20,
+      "expect": {
+        "response.result": 1,
+        "response.fresh_owner_nv": true,
+        "response.fresh_server_ack_trace": false,
+        "response.shots_delta": 0
+      }
+    },
+    {
+      "id": "finalState",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "weapon_bolt": 1,
+        "weapon_chamber": 2,
+        "money": 99393,
+        "life": 0
+      }
+    },
+    {
+      "id": "finalView",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

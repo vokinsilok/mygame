@@ -1,0 +1,42 @@
+{
+  "kind": "S3_T3_METRICS_STAGED_PACKET",
+  "status": "SOURCE_READY_NOT_EXECUTED",
+  "scope": "Approved 3 targets: C#24 UNITY_SERVER-only + reader7 + new observer179 lines",
+  "server_manifest_sha256": "b840d9b7ac8b85916f80ecfa0686d75940c8163343a87cd75fd702199de77787",
+  "observer": {
+    "path": "work/s3-t3-metrics-prep/dockerstats-observer.py",
+    "sha256": "d6ac0fc8cab1811f6ba3ebd0d9113a1cbdebbe436cf50b31868e733805108e0f",
+    "lines": 179,
+    "source_pins": {
+      "apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs": "3f646ac56e18b23921e56a86207c4b037089cab95d0795d1455267e822af5283",
+      "tools/s3/load-metrics.py": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+      "tools/s3/run-isolated.py": "6ee6ccdb29e9029697348b95a4ed7af9f922226b261a21a03ac5159575069735"
+    },
+    "runtime_binding": "Explicit new owned load/soak runtime SHA + container full ID/StartedAt/restartcount + actual GameAssembly SHA; root full inventory retained separately"
+  },
+  "artifacts": {
+    "dockerstats-observer.py": "d6ac0fc8cab1811f6ba3ebd0d9113a1cbdebbe436cf50b31868e733805108e0f",
+    "README.md": "cbe779fcb6e4d77d090d892140e847ef4b5cc6e0dcab7e94fc46e756d8f4db9e",
+    "server-manifest.json": "b840d9b7ac8b85916f80ecfa0686d75940c8163343a87cd75fd702199de77787",
+    "server-metrics.patch": "82489db7ef50b563bbe2eba407cd57babd451f5f1ea973492d90e060d88aa56d",
+    "client-exclusion-proof.json": "f9e16bb2f6e452f3e167185cea4582e0cf26146e8a8a9e9fb900a07b891331b1"
+  },
+  "checks": [
+    "AST parse only; no imports/CLI/fixtures/runtime tests",
+    "24/7/179 line budgets",
+    "Source guards: only inspect/stats Docker reads, subprocess timeout5, no shell/elevation/process control",
+    "Full client source preprocessor exclusion byte-equal in server proof"
+  ],
+  "not_verified": [
+    "C# compile",
+    "Actual CollectionCount IL2CPP runtime progress",
+    "Docker CLI stats/identity on actual Linux13",
+    "GPU per-process",
+    "Leak absence",
+    "Network/block byte exactness",
+    "Any T3 performance threshold"
+  ],
+  "active_writes": false,
+  "runtime_executed": false,
+  "thresholds_changed": false
+}

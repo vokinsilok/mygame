@@ -1,0 +1,14 @@
+{
+  "status": "AUDIT_EXPECTATION_FAILED_NO_DATA_WRITES",
+  "cause": "combat uses existing +5 general/weapon XP on first accepted damage; exact replay keeps that reward once",
+  "beforeAuditSha256": "9ad4019888769e1d73e861f7aab1db6f35c874ed330fe1dcfd234591237bedc0",
+  "actualGeneralXp0": [
+    100005,
+    100010
+  ],
+  "actualGeneralXp2": [
+    100005,
+    100005
+  ],
+  "source": "S2CombatServer.cs award within same atomic impact event"
+}

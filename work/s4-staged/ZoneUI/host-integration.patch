@@ -1,0 +1,159 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneClient.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneClient.cs
+@@ -17,9 +17,7 @@
+         Guid admission;
+         readonly string roomGeometryGeneration=Guid.NewGuid().ToString("N");
+         S1Player owner;
+-        string ownerId="",selected="",parent="";
+-        int slot;
+-        Vector2 scroll;
++        string ownerId="";
+         void OnEnable()
+         {
+             hud=GetComponent<S3Hud>();zonePresentation=GetComponent<S4ZonePresentation>();climatePresentation=GetComponent<S4ClimatePresentation>();
+@@ -34,7 +32,7 @@
+         }
+         void ResetScope()
+         {
+-            frame=null;admission=Guid.Empty;selected=parent="";
++            frame=null;admission=Guid.Empty;
+             if(zonePresentation!=null)zonePresentation.enabled=false;
+             if(climatePresentation!=null)climatePresentation.enabled=false;
+         }
+@@ -54,52 +52,18 @@
+             }
+             frame=incoming;zonePresentation?.Receive(incoming);climatePresentation?.Receive(admission,climate);
+         }
+-        static string Name(S1ItemTemplate t)=>S1InventoryCatalog.IsZoneEquipment(t)?S1InventoryCatalog.ZoneEquipmentName(t):t==S1ItemTemplate.Artifact?"Артефакт":t==S1ItemTemplate.ArtifactCase?"Контейнер артефакта":t==S1ItemTemplate.Battery?"Батарея":t.ToString();
+-        void Send(string action,JObject args)
+-        {if(frame!=null&&Game?.LocalPlayer!=null&&Game.LocalPlayer.IsOwner)hud?.Request(action,args);}
+-        public void ToggleDetector()=>Send("zone-detector",new JObject{["enabled"]=frame!=null&&!frame.DetectorWorking,["boltOffhand"]=true});
++        public S4ZonePublicFrame Current => frame;
++        public void ToggleDetector()
++        {
++            if(frame==null||Game?.LocalPlayer==null||!Game.LocalPlayer.IsOwner)return;
++            hud?.Request("zone-detector",new JObject{["enabled"]=!frame.DetectorWorking,["boltOffhand"]=true});
++        }
+         public void ThrowBolt()
+         {
+-            var camera=Game?.LocalPlayer?.GetComponentInChildren<Camera>();if(camera==null)return;
+-            var aim=camera.transform.forward;Send("zone-bolt",new JObject{["aim"]=new JArray(aim.x,aim.y,aim.z)});
+-        }
+-        void OnGUI()
+-        {
+-            if(frame==null||Game==null||Game.IsDedicated||!Game.S4WorldProfile||Game.LocalPlayer==null)return;
+-            if(frame.Symptoms)GUI.Label(new Rect(24,Screen.height-104,500,50),$"Радиация {frame.Radiation:F0} · пси {frame.Psi:F0}"+(frame.Impairment?" · действия замедлены":""));
+-            if(frame.WarningDistance>=0)GUI.Label(new Rect(24,Screen.height-54,500,30),"Опасность аномалии рядом");
+-            if(Cursor.lockState==CursorLockMode.Locked)return;
+-            GUILayout.BeginArea(new Rect(Mathf.Max(24,Screen.width-440),100,416,Mathf.Max(250,Screen.height-220)),GUI.skin.box);
+-            GUILayout.Label("Зона · экипировка и поиск");scroll=GUILayout.BeginScrollView(scroll);
+-            if(GUILayout.Button(frame.DetectorWorking?"Убрать детектор":"Включить детектор (в руках)"))ToggleDetector();
+-            if(GUILayout.Button("Бросить болт по направлению взгляда"))ThrowBolt();
+-            foreach(var artifact in frame.PhysicalArtifacts)
+-                if(GUILayout.Button("Подобрать проявленный артефакт"))Send("zone-pickup",new JObject{["item"]=artifact.ItemUid.ToString("D")});
+-            if(frame.DetectorSignals.Count>0)GUILayout.Label("Сигнал детектора: "+frame.DetectorSignals.Min(s=>s.DistanceMeters).ToString("F1")+" м");
+-            var items=new List<S2ItemView>();foreach(var item in Game.LocalPlayer.Items)items.Add(item);
+-            foreach(var item in items.Where(i=>S1InventoryCatalog.IsZoneEquipment((S1ItemTemplate)i.Template)||(S1ItemTemplate)i.Template==S1ItemTemplate.Artifact||(S1ItemTemplate)i.Template==S1ItemTemplate.ArtifactCase||(S1ItemTemplate)i.Template==S1ItemTemplate.Battery))
+-                if(GUILayout.Button((item.Id.ToString()==selected?"✓ ":"")+Name((S1ItemTemplate)item.Template)+" · "+item.Charge.ToString("F0")))selected=item.Id.ToString();
+-            var chosen=items.FirstOrDefault(i=>i.Id.ToString()==selected);var template=(S1ItemTemplate)chosen.Template;
+-            if(selected.Length>0)
+-            {
+-                if(template==S1ItemTemplate.ArtifactBelt||template==S1ItemTemplate.EmissionProtection||template==S1ItemTemplate.PsiProtection)
+-                {
+-                    if(GUILayout.Button("Надеть"))Send("zone-equip",new JObject{["item"]=selected,["enabled"]=true,["protection"]=template!=S1ItemTemplate.ArtifactBelt});
+-                    if(GUILayout.Button("Снять"))Send("zone-equip",new JObject{["item"]=selected,["enabled"]=false,["protection"]=template!=S1ItemTemplate.ArtifactBelt});
+-                }
+-                if(template==S1ItemTemplate.RadiationMedicine||template==S1ItemTemplate.PsiMedicine)
+-                    if(GUILayout.Button("Принять выбранный препарат из рук"))Send("zone-medicine",new JObject{["item"]=selected,["psi"]=template==S1ItemTemplate.PsiMedicine});
+-                if(template==S1ItemTemplate.Battery&&GUILayout.Button("Заряжать батарею из рук у станции"))Send("zone-recharge",new JObject{["item"]=selected});
+-                if(template==S1ItemTemplate.Artifact)
+-                {
+-                    foreach(var holder in items.Where(i=>(S1ItemTemplate)i.Template==S1ItemTemplate.ArtifactBelt||(S1ItemTemplate)i.Template==S1ItemTemplate.ArtifactCase))
+-                        if(GUILayout.Button((holder.Id.ToString()==parent?"✓ ":"")+"Крепление: "+Name((S1ItemTemplate)holder.Template)))parent=holder.Id.ToString();
+-                    if(GUILayout.Button("Место пояса: "+(slot+1)))slot=(slot+1)%6;
+-                    if(parent.Length>0&&GUILayout.Button("Закрепить / поместить в контейнер"))Send("zone-artifact",new JObject{["item"]=selected,["parent"]=parent,["index"]=slot});
+-                    if(GUILayout.Button("Убрать артефакт в инвентарь"))Send("zone-artifact",new JObject{["item"]=selected,["index"]=0});
+-                }
+-            }
+-            GUILayout.Label(hud?.LastMessage??"");GUILayout.EndScrollView();GUILayout.EndArea();
++            if(frame==null||Game?.LocalPlayer==null||!Game.LocalPlayer.IsOwner)return;
++            var camera=Game.LocalPlayer.GetComponentInChildren<Camera>();if(camera==null)return;
++            var aim=camera.transform.forward;
++            hud?.Request("zone-bolt",new JObject{["aim"]=new JArray(aim.x,aim.y,aim.z)});
+         }
+     }
+ }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneCommandsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneCommandsServer.cs
+@@ -42,21 +42,26 @@
+         }
+         async Task RunS4ZoneRequest(Session session,Guid request,JObject message)
+         {
+-            await s4WorldGate.WaitAsync(lifetime.Token);bool ownsBusy=false;bool replayed=false;bool accepted=false;string error=null;
+-            var player=session.Player;var authority=session.Authority;ulong client=player==null?ulong.MaxValue:player.OwnerClientId;
++            // Capture before the first await: queued intent can never apply to a later body.
++            var player=session.Player;var authority=session.Authority;Guid queuedBody=session.State?.BodyId??Guid.Empty;
++            ulong client=player==null?ulong.MaxValue:player.OwnerClientId;
++            bool ownsBusy=false,replayed=false,accepted=false,gateHeld=false,receiptChecked=false,commitEntered=false,retry=false;
++            string error=null;
+             try
+             {
++                await s4WorldGate.WaitAsync(lifetime.Token);gateHeld=true;
+                 if(!S4WorldEnabled||s4ZoneBridge==null||s4WorldFailed||!IntentSessionActive(session,player,client,authority))return;
+                 var intent=ParseS4ZoneIntent(request,message);Guid operation=S4ZoneServerBridge.Operation(worldId,session.Character,request);
+                 string binding=JsonConvert.SerializeObject(new {version=1,kind="s4-zone-intent",actor=session.Character,intent.RequestId,payload=S4ZoneServerBridge.Payload(intent)});
+                 // Receipt проверяется до mutable hands/life/position/charge/body gates; reconnect не меняет operation ID.
+-                var prior=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
++                var prior=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);receiptChecked=true;
+                 if(!IntentSessionActive(session,player,client,authority))return;
+                 if(prior!=null)
+                 {
+                     if(prior.ActorCharacterId!=session.Character||Encoding.UTF8.GetString(prior.Result)!=binding)throw new InvalidOperationException("S4_ZONE_REQUEST_REUSED");
+                     replayed=true;accepted=true;return;
+                 }
++                if(queuedBody==Guid.Empty||session.State?.BodyId!=queuedBody)throw new InvalidOperationException("Тело персонажа изменилось; проверьте состояние перед новым действием");
+                 if(session.Busy||HasQueuedCombat(session)||session.Freezing)throw new InvalidOperationException("Мир занят. Повторите действие");
+                 if(!s3Realm.Zone.Bodies.ContainsKey(session.State.BodyId))throw new InvalidOperationException("Дождитесь подготовки тела в мире");
+                 // Не позволять intent перепрыгнуть pending dose/заряд предыдущего accepted world frame.
+@@ -65,24 +70,31 @@
+                 var position=player.transform.position;
+                 var before=s3Realm.Zone;var proposal=s4ZoneBridge.Intent(before,session.Character,intent);long version=session.Version;
+                 session.Busy=true;ownsBusy=true;s4WorldCaptureOwners.Add(session);
++                commitEntered=true;
+                 var result=await CommitS4ZoneCatalogIntentAsync(session,before,s3Versions["zone"],intent,proposal,
+                     ()=>IntentSessionActive(session,player,client,authority)&&session.State.BodyId==proposal.BodyId&&session.Version==version&&(player.transform.position-position).sqrMagnitude<=.0225f);
+-                AcceptSurvivor(session,result.Characters[session.Character],result.Versions[session.Character],"Действие в Зоне сохранено");accepted=true;replayed=result.Replayed;
++                accepted=true;replayed=result.Replayed; // Durable ACK precedes fallible live projection.
++                AcceptSurvivor(session,result.Characters[session.Character],result.Versions[session.Character],"Действие в Зоне сохранено");
+             }
+-            catch(DBConcurrencyException){error="Объект изменился. Повторите действие с тем же идентификатором";await ReloadS4WorldDocuments();}
+-            catch(InvalidOperationException e){error=e.Message;}
+-            catch(OperationCanceledException){}
+-            catch(Exception e){Debug.LogWarning("S4_ZONE_REQUEST_UNCONFIRMED "+e.GetType().Name);error="Операция не подтверждена. Повторите с тем же идентификатором";}
++            catch(DBConcurrencyException){retry=true;error="Объект изменился. Повторите действие с тем же идентификатором";await ReloadS4WorldDocuments();}
++            catch(InvalidOperationException e){error=e.Message;retry=commitEntered||!receiptChecked||e.Message=="Мир занят. Повторите действие"||e.Message=="Дождитесь подготовки тела в мире"||e.Message=="S4_ZONE_BODY_CLOCK_PENDING";}
++            catch(OperationCanceledException){retry=true;}
++            catch(Exception e){retry=true;Debug.LogWarning("S4_ZONE_REQUEST_UNCONFIRMED "+e.GetType().Name);error="Операция не подтверждена. Повторите с тем же идентификатором";}
+             finally
+             {
+                 if(ownsBusy){s4WorldCaptureOwners.Remove(session);session.Busy=false;}
+-                if(IntentSessionActive(session,player,client,authority))
++                try
+                 {
+-                    // Терминальный ACK использует внешний request ID, а durable operation — стабильный world/actor/request.
+-                    SendS3(session,new JObject{["operation"]=request.ToString("D"),["type"]="zone-command",["accepted"]=accepted,["replayed"]=replayed,["error"]=error==null?JValue.CreateNull():new JValue(error)});
+-                    if(accepted&&!session.Busy)SendS4WorldProjection(session);
++                    if(IntentSessionActive(session,player,client,authority))
++                    {
++                        string outcome=accepted?"committed":retry?"retry":"rejected";
++                        SendS3(session,new JObject{["operation"]=request.ToString("D"),["type"]="zone-command",["accepted"]=accepted,["replayed"]=replayed,
++                            ["outcome"]=outcome,["error"]=error==null?JValue.CreateNull():new JValue(error)});
++                        if(accepted&&!session.Busy)SendS4WorldProjection(session);
++                    }
+                 }
+-                s4WorldGate.Release();s3Queued--;
++                finally{if(gateHeld)s4WorldGate.Release();s3Queued--;}
++
+             }
+         }
+     }

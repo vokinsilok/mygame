@@ -1,0 +1,55 @@
+{
+  "schema": "devgame-isolated-source-packet-v1",
+  "packet": "S4-combat-readback69-E01-R1",
+  "status": "RELEASE_SOURCE_ONLY_NOT_COMPILED_OR_RUNTIME_TESTED",
+  "targetCount": 3,
+  "sourceSetSha256": "6947890477d79b5b8c918c9fafd362ad555668259eb4df835a5414f844beadf0",
+  "sourceSetDefinition": "SHA256(sorted target + TAB + afterSha256 + LF UTF-8)",
+  "targets": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3AcknowledgementServer.cs",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S3AcknowledgementServer.cs",
+      "beforeSha256": "5edb75d0292018af1f5abb8a1afb57f302ecd1ffe9633345c53a1569ec822970",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3AcknowledgementServer.cs",
+      "afterSha256": "46b615198e6e4f410371dc0647471bc88c37d56c4cd7819fd1bb6b97a0e41706",
+      "patch": "patches/S3AcknowledgementServer.cs.patch",
+      "patchSha256": "438d86763b5fc7628d2d632b5eb231e87ff5bf0b2be4f587eb6cee5fc933b642",
+      "metaTarget": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3AcknowledgementServer.cs.meta",
+      "metaBeforeSha256": "9fd4bd8adfcfd18a49814d6d0895f0382703d79ad3720280580a1bbcb3ab421f",
+      "metaAfterSha256": "9fd4bd8adfcfd18a49814d6d0895f0382703d79ad3720280580a1bbcb3ab421f",
+      "metaAction": "preserve-exact-no-write"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "beforeSha256": "0f684c3edd161b0316f509ad614484da040b1ccdd1da0415fc5c5688eaa38019",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "afterSha256": "eb543d2fb7016f8f68a10d6bc68c3e306e9177742ac412b57421c1f2ccf6622b",
+      "patch": "patches/S2CombatServer.cs.patch",
+      "patchSha256": "c6109bad75413d7ae74948921402555562ef1720b9eee20bbf94cf6a3d0b2018",
+      "metaTarget": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs.meta",
+      "metaBeforeSha256": "c7a110f35be6e26ca022c06a0b0363179fdcb9cd0aea91534cd18ed73a50d249",
+      "metaAfterSha256": "c7a110f35be6e26ca022c06a0b0363179fdcb9cd0aea91534cd18ed73a50d249",
+      "metaAction": "preserve-exact-no-write"
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs",
+      "preimage": "preimages/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs",
+      "beforeSha256": "ae81a6185892fcbf9aaefae2a785eeb6935ebf53a97bfd0bb08f152f2b777b0f",
+      "proposed": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs",
+      "afterSha256": "f55a773d74877eff31d9579cad914e9b30fc66d14a972aba86f15f41293a4508",
+      "patch": "patches/S4PopulationCombatServer.cs.patch",
+      "patchSha256": "1c8516b70141cdbbf0f5057aa262bc637da83f2dd5cbdbc4d40f6f69db043901",
+      "metaTarget": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs.meta",
+      "metaBeforeSha256": "fb2aa981b285d14a3ce34cd016715311ec5339db5c6d448c5be5956afa400419",
+      "metaAfterSha256": "fb2aa981b285d14a3ce34cd016715311ec5339db5c6d448c5be5956afa400419",
+      "metaAction": "preserve-exact-no-write"
+    }
+  ],
+  "checks": [
+    "3 current active before/meta exact",
+    "existing ACK helper including Root5380 and strict arbitrary-clone guard byte-exact outside new method/using",
+    "no active/Unity/compile/tests/services/PG execution"
+  ],
+  "handoffSha256": "2f959f68c2b54ea1743cf57e58921988876778cf411b7b0c3a6db9a4e700007b"
+}

@@ -1,0 +1,20 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -311,6 +311,7 @@
+         {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);foreach(var id in work.CorpseLocks)busyEntities.Remove(id);AbortS4VehicleWork(work);ProjectS4VehicleSeatsAfterUnlock(work);ReleaseS4WorkPins(work);}
+         async Task CommitS3Work(S3Work work,string intent)
+         {
++            StageS4FactoryArtifactMetadata(work);
+             ValidateS4VehicleCommit(work);
+             S4TerritoryRules.Validate(work.Realm.Territories,work.Realm.Society);
+             ApplyS3CompletionSpawnRights(work);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
+@@ -87,6 +87,7 @@
+                     var definition=S4HostContent.ReadDefinition();var custody=await ScanS4LegacyCustody(field.ItemId);
+                     zone=S4ZoneLegacyImport.Propose(zone,field,definition.LegacyFieldId,definition.LegacyPosition,custody);
+                 }
++                zone=await PruneS4MetadataDuringRestore(zone);
+                 zone=S4ZoneClimateConfiguration.Reconfigure(zone,S4Profile(s3Realm).Zone());
+                 zone=S4ZoneEventRules.Restore(zone,s4WorldBoot);
+                 var writes=new[]{new EntityWrite(S3Entity("zone"),"s3-zone",s3Versions["zone"],1,S3Bytes(zone)),

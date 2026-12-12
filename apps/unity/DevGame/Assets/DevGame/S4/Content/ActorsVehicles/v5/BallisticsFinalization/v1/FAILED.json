@@ -1,0 +1,60 @@
+{
+  "error": "System.InvalidOperationException: S4_VEHICLE_BALLISTIC_RIG_QUERY_SHAPES\n  at DevGame.S1.S4VehicleBallisticRig.Fail (System.String code) [0x00000] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleBallisticRig.cs:63 \n  at DevGame.S1.S4VehicleBallisticRig.Validate (DevGame.S1.S4VehicleModel model) [0x00213] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleBallisticRig.cs:44 \n  at DevGame.S4.SceneAuthoring.S4VehicleBallisticsFinalizeNew.FinalizeNew () [0x00d41] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4VehicleBallisticsFinalizeNew.cs:94 ",
+  "completed": [
+    {
+      "model": "bicycle",
+      "prefab": "Assets/DevGame/S4/Content/ActorsVehicles/v5/Prefabs/Vehicles/bicycle.prefab",
+      "beforeSha256": "ca00b23b4b0c9e72ec218ca5825f85e86e6a776c079ca46594f5c7a394165851",
+      "afterSha256": "cabcc7630793e8c12b8023815e64fe4c4795b63258089756fa4a37f6737a9d28",
+      "queryCount": 22,
+      "parts": [
+        {
+          "slot": "body",
+          "energyJoulesPerHp": 250.0,
+          "minimumPenetration": 4.0,
+          "queryPaths": [
+            "Visual/bicycle/FrameTube/Ballistic_body",
+            "Visual/bicycle/FrameTube.001/Ballistic_body",
+            "Visual/bicycle/FrameTube.002/Ballistic_body",
+            "Visual/bicycle/FrameTube.003/Ballistic_body",
+            "Visual/bicycle/FrameTube.004/Ballistic_body",
+            "Visual/bicycle/FrameTube.005/Ballistic_body",
+            "Visual/bicycle/Fork/Ballistic_body",
+            "Visual/bicycle/Fork.001/Ballistic_body",
+            "Visual/bicycle/Saddle/Ballistic_body"
+          ]
+        },
+        {
+          "slot": "wheel-0",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bicycle/WheelAnchor_00/Wheel_00/Ballistic_wheel-0"
+          ]
+        },
+        {
+          "slot": "wheel-1",
+          "energyJoulesPerHp": 180.0,
+          "minimumPenetration": 0.0,
+          "queryPaths": [
+            "Visual/bicycle/WheelAnchor_01/Wheel_01/Ballistic_wheel-1"
+          ]
+        }
+      ],
+      "seats": 1,
+      "localQueryBounds": {
+        "m_Center": {
+          "x": 0.0,
+          "y": 0.74021017551422119,
+          "z": 0.0
+        },
+        "m_Extent": {
+          "x": 0.63957870006561279,
+          "y": 1.0297889709472656,
+          "z": 1.2995786666870117
+        }
+      }
+    }
+  ],
+  "retry": "guarded partial; no blind rebuild/overwrite"
+}

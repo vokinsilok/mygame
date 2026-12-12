@@ -1,0 +1,108 @@
+{
+  "assetId": "canister",
+  "status": "phase-a-staged-waiting-blender-ack",
+  "itemMapping": [],
+  "request": "work/meshy-import/s3b/requests/canister-v1.json",
+  "staging": "work/meshy-import/s3b/staged/canister-v1",
+  "source": {
+    "path": "assets-source/meshy/canister/v1/raw/canister-original.glb",
+    "sha256": "b360d3072690cda8de132795720c33bb859c20146c4c25c65436a50900352fc7"
+  },
+  "meshCount": 1,
+  "primitiveCount": 1,
+  "materialCount": 1,
+  "skins": 0,
+  "animations": 0,
+  "nodeTransformsIdentity": true,
+  "boundsGLTFSource": {
+    "min": [
+      -0.7586069703102112,
+      -0.952081024646759,
+      -0.29696398973464966
+    ],
+    "max": [
+      0.7583810091018677,
+      0.9505590200424194,
+      0.2960439920425415
+    ],
+    "size": [
+      1.5169879794120789,
+      1.9026400446891785,
+      0.5930079817771912
+    ]
+  },
+  "topology": {
+    "vertices": 112254,
+    "triangles": 198274,
+    "edges": 309747,
+    "connectedComponentsIncludingUVSplits": 781,
+    "boundaryEdgesIncludingUVSplits": 24672,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 99115,
+    "exactDuplicatePositions": 13139,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "textureSources": [
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "0b3af8cc9cfc7f4c7d1b4f21b4c6a773933b5601f39110ba800396ed8320cd7d"
+    },
+    {
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "138f1ff647820014bd1919962196566400da82340ab10000748f7a4e43599dd4"
+    },
+    {
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "bd987579df5a6bfd2bdbc2875ec58b58ec7e611f8c9e477bdd48c8efe46dc53e"
+    }
+  ],
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Рабочая высота обычной 20-литровой канистры по типу референса; объём не измерен.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.47,
+    "uniformScaleToTarget": 0.24702518025514422,
+    "physicalDimensionsVerified": false
+  },
+  "scaledSourceXYZMetersIfApplied": [
+    0.37473422905915577,
+    0.47,
+    0.14648790359124994
+  ],
+  "futureLodBudgets": [
+    12000,
+    4500,
+    1200
+  ],
+  "futureNormalMode": "angle60",
+  "wearableRigFitVerified": false,
+  "staticUseOnlyUntilRigFit": false,
+  "notInCurrentCatalog": true,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "materialDoubleSided": [
+    true
+  ],
+  "limitations": [
+    "Только static icon/held/world подготовка; носимость/скининг/анимация не подтверждены.",
+    "Точные topology после metric weld и качество LOD проверяются только после отдельного ACK Blender.",
+    "ПМК-4: прозрачный визор не гарантирован материалом generated opaque.",
+    "Нет нового ItemTemplate/ID; пустой mapping означает будущую семью/реквизит."
+  ]
+}

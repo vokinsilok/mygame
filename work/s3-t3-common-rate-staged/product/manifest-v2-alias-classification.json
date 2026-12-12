@@ -1,0 +1,150 @@
+{
+  "schema": "devgame-common-api-rate-source-v2-alias-classification",
+  "status": "WRITTEN_SOURCE_ONLY_V2_ALIAS_REVIEW_PENDING",
+  "active_files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/apps/common-server/Program.cs",
+      "before_v1_sha256": "9e4b5a6750d71e56859ca0e4aa42415b739e4ef2722064dacd532dad5376a617",
+      "after_sha256": "772e5d75ec1561dafe017f7c54be9905114de956ba2a872f919b0386b3781643",
+      "literal_replacements": 3,
+      "inverse_byte_exact": true
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/apps/common-server/CommonRequestRateLimits.cs",
+      "before_v1_sha256": "ca6a304d1322b5a87a55265f0d654a469cbd32e83bf57a1fcf7a89ceeed1f37a",
+      "after_sha256": "32a4dfbd36516737ead26438debd4be79b5a636784760c1b0e198a45d6cc77ce",
+      "literal_replacements": 1,
+      "inverse_byte_exact": true
+    }
+  ],
+  "files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/v1-before-alias-Program.cs",
+      "bytes": 21376,
+      "sha256": "9e4b5a6750d71e56859ca0e4aa42415b739e4ef2722064dacd532dad5376a617"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/v1-before-alias-CommonRequestRateLimits.cs",
+      "bytes": 3073,
+      "sha256": "ca6a304d1322b5a87a55265f0d654a469cbd32e83bf57a1fcf7a89ceeed1f37a"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/v1-manifest-before-alias.json",
+      "bytes": 4267,
+      "sha256": "a0ba87f101010f7a8ef53fca48885f6d7900ee46ee772d770782c4238364d1c4"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/after-alias-v2-Program.cs",
+      "bytes": 21497,
+      "sha256": "772e5d75ec1561dafe017f7c54be9905114de956ba2a872f919b0386b3781643"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/after-alias-v2-CommonRequestRateLimits.cs",
+      "bytes": 3135,
+      "sha256": "32a4dfbd36516737ead26438debd4be79b5a636784760c1b0e198a45d6cc77ce"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/alias-classification-v2.patch",
+      "bytes": 2567,
+      "sha256": "64d42713e48d8592a19e918501dc2252f41a57116b98bb95fc068c74348d9113"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/inverse-v2-alias.json",
+      "bytes": 1709,
+      "sha256": "96ff89b2d7a47e520219f15cf7094f4422928d37135db37faa930b7a3acf1dce"
+    }
+  ],
+  "contract": {
+    "window_seconds": 60,
+    "window_anchor": "per key first acquisition; monotonic Stopwatch.GetTimestamp; not UTC minute",
+    "queue_limit": 0,
+    "state": {
+      "single_map": true,
+      "maximum_entries": 4096,
+      "expired_only_purge": true,
+      "no_active_window_eviction": true,
+      "overflow": "429 RATE_LIMITED"
+    },
+    "endpoint_scope": "ApiScope metadata on existing /s1/v1 API group only; S1ReleaseEndpoints.Map(app) remains outside",
+    "credentials": {
+      "routes": [
+        "POST /s1/v1/login",
+        "POST /s1/v1/accounts"
+      ],
+      "shared_per_actual_remote_ip": 120,
+      "also_coarse": true,
+      "classification": "CredentialsScope marker on matched accounts/login endpoints, checked after UseRouting; no input path comparisons",
+      "routing_aliases_share_same_budget": [
+        "trailing slash",
+        "routing-supported case aliases"
+      ]
+    },
+    "protected": {
+      "routes": [
+        "POST /s1/v1/logout",
+        "GET /s1/v1/catalog",
+        "GET /s1/v1/sessions/current",
+        "POST /s1/v1/sessions/issue",
+        "POST /s1/v1/sessions/revoke",
+        "GET /s1/v1/snapshots"
+      ],
+      "coarse_per_actual_remote_ip_before_db": 1024,
+      "per_db_validated_account_guid": 120,
+      "same_account_different_tokens_share_budget": true,
+      "account_cache": "request-local private key after real DB bearer+expiry validation and account budget success"
+    },
+    "server": {
+      "routes": "existing /s1/v1/server/* group endpoints",
+      "known_valid_server_key_per_configured_world_guid": 4096,
+      "trusted_bypasses_public_coarse": true,
+      "wrong_key": "coarse IP1024 plus distinct untrusted-world IP120; handler preserves 401/JSON validation; no login budget consumption"
+    },
+    "identity_keys": [
+      "actual RemoteIpAddress (IPv4-mapped normalized)",
+      "DB-validated account Guid",
+      "configured world Guid"
+    ],
+    "forbidden_keys": [
+      "raw bearer/token",
+      "raw login",
+      "raw X-Server-Key",
+      "client-supplied account/world partition"
+    ],
+    "snapshot_validation": {
+      "stamina": "finite inclusive0..125",
+      "hunger": "finite inclusive0..100 unchanged",
+      "thirst": "finite inclusive0..100 unchanged",
+      "schema_legacy_and_other_fields_unchanged": true
+    }
+  },
+  "changes_outside_rate_account_cache_and_stamina": false,
+  "lease_transaction_or_json_contract_changes": false,
+  "release_endpoints_changed": false,
+  "unity_source587_changed": false,
+  "source_review_accepted": false,
+  "compile_or_tests_executed": false,
+  "services_started": false,
+  "sql_executed": false,
+  "saved_data_modified": false,
+  "binary": null,
+  "runtime_verified": false,
+  "actual50_pass": false,
+  "previous_v1": {
+    "manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/manifest.json",
+      "sha256": "a0ba87f101010f7a8ef53fca48885f6d7900ee46ee772d770782c4238364d1c4"
+    },
+    "program_sha256": "9e4b5a6750d71e56859ca0e4aa42415b739e4ef2722064dacd532dad5376a617",
+    "helper_sha256": "ca6a304d1322b5a87a55265f0d654a469cbd32e83bf57a1fcf7a89ceeed1f37a",
+    "preserved_unchanged": true
+  },
+  "alias_fix": {
+    "reason": "P2 exact Request.Path comparison missed routing aliases",
+    "matched_endpoint_metadata_only": true,
+    "manual_path_normalization": false,
+    "world_prefix_branch_unchanged": true,
+    "all_v1_limits_windows_caps_and_validation_unchanged": true,
+    "program_inverse_to_v1_exact": true,
+    "helper_inverse_to_v1_exact": true
+  }
+}

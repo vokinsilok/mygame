@@ -1,0 +1,37 @@
+--- before/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ after/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -639,6 +639,24 @@
+             result["inventory_count"]=player.Items.Count;result["inventory_has_more"]=player.Items.Count>512;
+             var inventory=new JArray();foreach(var item in player.ItemViews.Take(512))inventory.Add(new JObject{["id"]=item.Id.ToString(),["parent"]=item.Parent.ToString(),["template"]=(int)item.Template,["slot"]=(int)item.Slot,["quantity"]=item.Quantity,["condition"]=item.Condition,["maximum"]=item.Maximum,["charge"]=item.Charge});result["inventory"]=inventory;
+             var view=new JObject();foreach(var key in new[]{"self","progress","skills","group","groups","map","traders","lots","questDefinitions","runs","rewards","contacts","contactRequests","documents","nearbyDocuments","navigation","points","bunkers","equipment","containers","warnings","pages","inventory","spawns","groupAvailability","storageAvailability"}){var section=hud.ReadSection(key);if(section!=null)view[key]=Redact(section);}result["owner_view"]=view;
++            if(full){
++                var names=new[]{"MeshyJacket","MeshyTrousers","MeshyBoots","BaseTorso","BasePants","BaseBoots"};var peers=new JArray();int remaining=24;bool namesOverrun=false;
++                var remote=FindObjectsByType<S1Player>(FindObjectsInactive.Include,FindObjectsSortMode.None).Where(p=>p.IsSpawned&&p.IsClient&&!p.IsOwner&&p.NetworkManager==game.Network).OrderBy(p=>p.PublicId.Value.ToString(),StringComparer.Ordinal).ThenBy(p=>p.OwnerClientId).ToArray();
++                foreach(var peer in remote.Take(2)){
++                    var visual=peer.GetComponent<DevGame.V01.Presentation.RemoteCharacterPresentation>();bool created=visual!=null&&visual.VisualCreated;
++                    string RenderPath(Renderer r){string path=r.name+"#"+r.transform.GetSiblingIndex();for(var t=r.transform.parent;t!=null&&t!=peer.transform;t=t.parent)path=t.name+"#"+t.GetSiblingIndex()+"/"+path;return path;}
++                    var matches=created?peer.GetComponentsInChildren<Renderer>(true).Where(r=>r!=null&&names.Contains(r.name,StringComparer.Ordinal)&&r.GetComponentInParent<Camera>(true)==null).OrderBy(r=>r.name,StringComparer.Ordinal).ThenBy(RenderPath,StringComparer.Ordinal).ToArray():Array.Empty<Renderer>();
++                    var selected=matches.Take(remaining).ToArray();remaining-=selected.Length;var renders=new JArray();
++                    foreach(var r in selected){string parentName=r.transform.parent!=null?r.transform.parent.name:"";if(parentName.Length>128||RenderPath(r).Length>128){namesOverrun=true;break;}renders.Add(new JObject{["name"]=r.name,["enabled"]=r.enabled,["active_in_hierarchy"]=r.gameObject.activeInHierarchy,["parent_name"]=parentName,["local_model_derived"]=true});}
++                    string error=peer.PublicId.Value.Length==0?"public_id_missing":!created?"visual_missing":matches.Length==0?"named_renderers_missing":selected.Length<matches.Length?"renderer_limit":"";
++                    peers.Add(new JObject{["kind"]="client_local_model_readback",["public_id"]=peer.PublicId.Value.ToString(),["owner_client_id"]=peer.OwnerClientId,["equipment_flags"]=peer.EquipmentFlags.Value,["flags_source"]="existing_public_EquipmentFlags_NV",["raw_ack_observed"]=false,
++                        ["visual_created"]=created,["error"]=error,["matching_renderers"]=matches.Length,["renderers_truncated"]=selected.Length<matches.Length,["renderers"]=renders});
++                }
++                var clothing=new JObject{["kind"]="client_local_clothing_readback",["owner_equipment_flags"]=player.EquipmentFlags.Value,["flags_source"]="existing_public_EquipmentFlags_NV",["raw_ack_observed"]=false,
++                    ["remote_player_limit"]=2,["renderer_record_limit"]=24,["remote_players_truncated"]=remote.Length>2,["error"]=remote.Length==0?"remote_players_missing":"",["remote_players"]=peers};
++                if(namesOverrun||Encoding.UTF8.GetByteCount(clothing.ToString(Formatting.None))>12288)clothing=new JObject{["kind"]="client_local_clothing_readback",["owner_equipment_flags"]=player.EquipmentFlags.Value,["raw_ack_observed"]=false,["truncated"]=true,["error"]=namesOverrun?"diagnostic_path_limit":"diagnostic_12k_limit",["remote_players"]=new JArray()};
++                result["clothing_projection"]=clothing;
++            }
+             return result;
+         }
+         static string WeaponHash(byte[] value){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(value)).Replace("-","").ToLowerInvariant();}
+--- before/apps/unity/DevGame/Assets/DevGame/S3/Verification/DevGame.S3.Verification.asmdef
++++ after/apps/unity/DevGame/Assets/DevGame/S3/Verification/DevGame.S3.Verification.asmdef
+@@ -3,6 +3,7 @@
+   "references": [
+     "DevGame.S1",
+     "DevGame.Prototype.Core",
++    "DevGame.V01.Presentation",
+     "DevGame.S2.Communication",
+     "Unity.Netcode.Runtime",
+     "Unity.Collections",

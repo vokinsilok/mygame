@@ -1,0 +1,148 @@
+{
+  "schema": "devgame.fp-poses.v1",
+  "rest": "Joint-articulated anatomical hold is baked into rig bind pose; gloves are actual source mesh. FP_Hold_Breath_Source is root breathing only, not a full hand animation.",
+  "durations_seconds": {
+    "Idle": 2,
+    "Aim": 0.2,
+    "Fire": 0.14,
+    "Reload": 2.5
+  },
+  "transforms_unity": {
+    "Idle": {
+      "WeaponRoot": {
+        "position": [
+          0.1899999976158142,
+          -0.17000000178813934,
+          0.36000001430511475
+        ],
+        "euler": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "Aim": {
+      "WeaponRoot": {
+        "position": [
+          0,
+          -0.099,
+          0.13
+        ],
+        "euler": [
+          0,
+          0,
+          0
+        ]
+      },
+      "arms_note": "Translate arms with root delta; actual aiming finger/shoulder correction remains engine work."
+    },
+    "Fire": {
+      "samples": [
+        {
+          "time": 0,
+          "root_delta": [
+            0,
+            0,
+            0
+          ],
+          "pitch": 0,
+          "bolt_z": 0
+        },
+        {
+          "time": 0.035,
+          "root_delta": [
+            0,
+            0.004,
+            -0.025
+          ],
+          "pitch": -2.2,
+          "bolt_z": -0.065
+        },
+        {
+          "time": 0.075,
+          "root_delta": [
+            0,
+            0.002,
+            -0.012
+          ],
+          "pitch": -1,
+          "bolt_z": 0
+        },
+        {
+          "time": 0.14,
+          "root_delta": [
+            0,
+            0,
+            0
+          ],
+          "pitch": 0,
+          "bolt_z": 0
+        }
+      ]
+    },
+    "Reload": {
+      "status": "reproducible separate magazine/bolt blocking, not claimed full articulated hand animation",
+      "magazine_samples": [
+        {
+          "time": 0,
+          "delta": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "time": 0.6,
+          "delta": [
+            0,
+            -0.2,
+            -0.03
+          ]
+        },
+        {
+          "time": 1.25,
+          "delta": [
+            -0.12,
+            -0.25,
+            -0.12
+          ]
+        },
+        {
+          "time": 1.9,
+          "delta": [
+            0,
+            -0.15,
+            0
+          ]
+        },
+        {
+          "time": 2.2,
+          "delta": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "bolt_samples": [
+        {
+          "time": 2.25,
+          "delta": [
+            0,
+            0,
+            -0.065
+          ]
+        },
+        {
+          "time": 2.5,
+          "delta": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

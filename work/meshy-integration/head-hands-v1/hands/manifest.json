@@ -1,0 +1,582 @@
+{
+  "asset": "S3 FP-руки в перчатках",
+  "state": "Экспортировано; офлайн просмотрено; Unity/игра не проверены",
+  "units": "metres",
+  "canonicalAxes": {
+    "up": "+Y",
+    "forward": "+Z wrist->palm->fingers",
+    "palmNormal": "+Y",
+    "origin": "wrist"
+  },
+  "blenderAxes": "X right, Y=-canonicalZ, Z=canonicalY; glTF export_yup converts back",
+  "fbxExportAxes": {
+    "forward": "-Z",
+    "up": "Y",
+    "scale": 1,
+    "bakeSpaceTransform": true,
+    "applyScaleOptions": "FBX_SCALE_UNITS",
+    "UnitScaleFactor": 100
+  },
+  "source": {
+    "path": "assets-source/meshy/fp_arms/v1/raw/fp_arms-original.glb",
+    "sha256": "2dfa7fbb5e3d30eea2529b1fb0f96eaa531127f6a395a246c61dfdfb568000c3",
+    "unchanged": true,
+    "rig": "none; source skins=0"
+  },
+  "hands": {
+    "Left": {
+      "anatomicalSide": "Left",
+      "sourceSkinUvFacesRepaired": 152,
+      "customNormals": "Пересчитаны от конечной геометрии после анатомического поворота; tangent-space normal texture сохранена",
+      "transform": {
+        "sourceWrist": [
+          -0.7739999890327454,
+          -0.09000000357627869,
+          0.07500000298023224
+        ],
+        "sourceBasisColumns": {
+          "x": [
+            -0.04010167717933655,
+            0.9796837568283081,
+            0.19649818539619446
+          ],
+          "y": [
+            0.959243655204773,
+            -0.0173066183924675,
+            0.28204989433288574
+          ],
+          "z": [
+            0.2797204256057739,
+            0.1998003125190735,
+            -0.9390614628791809
+          ]
+        },
+        "uniformScale": 0.23514999006266224,
+        "sourceGLTFToCanonicalFormula": "pLocal=scale*[dot(pSource-wrist,x),dot(pSource-wrist,y),dot(pSource-wrist,z)]"
+      },
+      "sourceGeometry": {
+        "vertices": 253066,
+        "triangles": 506182,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 1,
+        "bounds": [
+          [
+            -0.0710657611489296,
+            -0.043314505368471146,
+            -0.14176985621452332
+          ],
+          [
+            0.10622838884592056,
+            0.12014015763998032,
+            0.2074786126613617
+          ]
+        ]
+      },
+      "lods": {
+        "0": {
+          "vertices": 11900,
+          "triangles": 23850,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 1,
+          "bounds": [
+            [
+              -0.07119955867528915,
+              -0.04329422488808632,
+              -0.14181624352931976
+            ],
+            [
+              0.10616558790206909,
+              0.120140939950943,
+              0.20750103890895844
+            ]
+          ]
+        },
+        "1": {
+          "vertices": 4900,
+          "triangles": 9850,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 1,
+          "bounds": [
+            [
+              -0.07116682082414627,
+              -0.04355017468333244,
+              -0.141843780875206
+            ],
+            [
+              0.1062321737408638,
+              0.1203966960310936,
+              0.20775727927684784
+            ]
+          ]
+        },
+        "2": {
+          "vertices": 1900,
+          "triangles": 3850,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 1,
+          "bounds": [
+            [
+              -0.07118242233991623,
+              -0.04360847547650337,
+              -0.14213624596595764
+            ],
+            [
+              0.10592658817768097,
+              0.11985061317682266,
+              0.20739562809467316
+            ]
+          ]
+        }
+      },
+      "anatomicalAnchors": {
+        "Wrist": [
+          0,
+          0,
+          0
+        ],
+        "PalmCenter": [
+          0.025,
+          -0.004,
+          0.055
+        ],
+        "GripCenter": [
+          0.025,
+          0.065,
+          0.087
+        ],
+        "MiddleTip": [
+          0.05741434544324875,
+          0.02896636351943016,
+          0.20636028051376343
+        ],
+        "ForearmEnd": [
+          0,
+          0,
+          -0.14181624352931976
+        ]
+      }
+    },
+    "Right": {
+      "anatomicalSide": "Right",
+      "sourceSkinUvFacesRepaired": 0,
+      "customNormals": "Пересчитаны от конечной геометрии после анатомического поворота; tangent-space normal texture сохранена",
+      "transform": {
+        "sourceWrist": [
+          0.7739999890327454,
+          -0.09000000357627869,
+          0.07500000298023224
+        ],
+        "sourceBasisColumns": {
+          "x": [
+            -0.04010167717933655,
+            -0.9796837568283081,
+            -0.19649818539619446
+          ],
+          "y": [
+            -0.959243655204773,
+            -0.0173066183924675,
+            0.28204989433288574
+          ],
+          "z": [
+            -0.2797204256057739,
+            0.1998003125190735,
+            -0.9390614628791809
+          ]
+        },
+        "uniformScale": 0.26085220553643407,
+        "sourceGLTFToCanonicalFormula": "pLocal=scale*[dot(pSource-wrist,x),dot(pSource-wrist,y),dot(pSource-wrist,z)]"
+      },
+      "sourceGeometry": {
+        "vertices": 241359,
+        "triangles": 482738,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "bounds": [
+          [
+            -0.0978483185172081,
+            -0.04853636398911476,
+            -0.15718930959701538
+          ],
+          [
+            0.07880838215351105,
+            0.1319141685962677,
+            0.21330112218856812
+          ]
+        ]
+      },
+      "lods": {
+        "0": {
+          "vertices": 11915,
+          "triangles": 23850,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "bounds": [
+            [
+              -0.0978899598121643,
+              -0.04853734374046326,
+              -0.15713821351528168
+            ],
+            [
+              0.0788624957203865,
+              0.13188190758228302,
+              0.21340501308441162
+            ]
+          ]
+        },
+        "1": {
+          "vertices": 4915,
+          "triangles": 9850,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "bounds": [
+            [
+              -0.09765822440385818,
+              -0.04881728067994118,
+              -0.15739800035953522
+            ],
+            [
+              0.07894451171159744,
+              0.13175764679908752,
+              0.21334971487522125
+            ]
+          ]
+        },
+        "2": {
+          "vertices": 1915,
+          "triangles": 3850,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "bounds": [
+            [
+              -0.09765822440385818,
+              -0.048857275396585464,
+              -0.1572398543357849
+            ],
+            [
+              0.07916627824306488,
+              0.1316419243812561,
+              0.21394717693328857
+            ]
+          ]
+        }
+      },
+      "anatomicalAnchors": {
+        "Wrist": [
+          0,
+          0,
+          0
+        ],
+        "PalmCenter": [
+          -0.025,
+          -0.004,
+          0.055
+        ],
+        "GripCenter": [
+          -0.025,
+          0.065,
+          0.087
+        ],
+        "MiddleTip": [
+          -0.032202646136283875,
+          0.02685219794511795,
+          0.21222619712352753
+        ],
+        "ForearmEnd": [
+          0,
+          0,
+          -0.15713821351528168
+        ]
+      }
+    }
+  },
+  "lodTargetsTriangles": [
+    24000,
+    10000,
+    4000
+  ],
+  "textures": {
+    "FPHands_BaseColor.png": {
+      "bytes": 28045367,
+      "sha256": "0374e3edae2ad83406af66cbcf878ad65a11fd32595412d7ee38ff52630b4bf1",
+      "dimensions": [
+        4096,
+        4096
+      ]
+    },
+    "FPHands_Metallic.png": {
+      "bytes": 23176,
+      "sha256": "fe95f18089855151eb7b94605ad00ec8a757f73c33cc666f1149cd5ffe111ebf",
+      "dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "FPHands_Normal.png": {
+      "bytes": 22901127,
+      "sha256": "4a6303964dda68d86e2265ba60339d0ff05af4583361b8243110147fda530b9a",
+      "dimensions": [
+        4096,
+        4096
+      ]
+    },
+    "FPHands_Roughness.png": {
+      "bytes": 1296439,
+      "sha256": "1f0b4343d5fd1a1d257faf080f1aed1ee9fbde69464251404d4308cefb80a0ef",
+      "dimensions": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "license": {
+    "selectionObservedAtSubmission": null,
+    "accountTierObserved": "Premium",
+    "sourceTerms": "https://www.meshy.ai/terms-of-use",
+    "note": "Premium подтверждён на аккаунте; частное владение платных результатов по официальной справке, отдельного license-переключателя API нет.",
+    "ownershipHelp": "https://help.meshy.ai/en/articles/10137554-what-is-the-ownership-of-the-generated-models"
+  },
+  "limitations": [
+    "Нет skeleton, finger skinning и отдельной анимации пальцев: текущие LeftArm/RightArm transforms двигают всю руку.",
+    "Рукав и перчатка остаются одной сеткой/материалом; модульное переодевание не произведено.",
+    "Сохранён открытый C-хват. Посадка еды/бутылки/медпакета и окклюзия требуют проверки в Unity.",
+    "Анатомические опоры приближённые. После импорта сверить wrist origin, оси и масштаб предметов.",
+    "Left: один микроконтакт с 4 смежными гранями, boundaryEdges0; Right: nonManifoldEdges0. Детали в offlineInspection.",
+    "Локальный source albedo-дефект Left исправлен UV-проекцией на соседнюю кожу; в макрокадре возможен светлый atlas-переход.",
+    "Экспорт и офлайн рендер не равны Unity-импорту, проверке в игре или принятию владельцем."
+  ],
+  "unityVerified": false,
+  "offlineInspection": {
+    "fbxGeometryFile": "fbx_geometry_inspection.json",
+    "boundaryEdges": {
+      "Left": [
+        0,
+        0,
+        0
+      ],
+      "Right": [
+        0,
+        0,
+        0
+      ]
+    },
+    "nonManifoldEdges": {
+      "Left": [
+        1,
+        1,
+        1
+      ],
+      "Right": [
+        0,
+        0,
+        0
+      ]
+    },
+    "knownContact": {
+      "hand": "Left",
+      "canonicalRegion": "Основание пальцев/край перчатки",
+      "centerMetres": [
+        0.004277741,
+        -0.000111458,
+        0.089270759
+      ],
+      "lengthMetres": 8.92e-05,
+      "adjacentFaces": 4,
+      "visibleGapObserved": false
+    },
+    "units": "Во всех 3LOD FBX raw geometry совпадает с canonical metre bounds; UnitScaleFactor=100, +Y-up/+Z-distal, UV0/normal channels присутствуют",
+    "skinUvRepair": {
+      "LeftSourceFaces": 152,
+      "LeftLodFaces": [
+        10,
+        4,
+        1
+      ],
+      "centerMetres": [
+        0.0256,
+        0.0152,
+        0.176
+      ],
+      "radiusMetres": 0.007,
+      "sourceBitmapEdited": false
+    },
+    "gameplay": "Не запускался"
+  },
+  "productionScript": {
+    "path": "produce_hands.py",
+    "sha256": "cb89a6594da36f1945a405cc1b0be7db78bf30adc91cd782ecc4a0be6b03343c",
+    "blender": "4.5.15 LTS",
+    "threads": 2
+  },
+  "files": [
+    {
+      "path": "FPHands_Production.blend",
+      "bytes": 194997171,
+      "sha256": "101bc00d06f89aad692f3b110c9e233c32da09c0d095b4575b758e36b166dd78"
+    },
+    {
+      "path": "exports/FP_LeftHand_3LOD.fbx",
+      "bytes": 1303516,
+      "sha256": "f73e11b9fa96d7c950aaf9e11b9515d77510182c7e294db82a576ce7d4143a1f"
+    },
+    {
+      "path": "exports/FP_LeftHand_LOD0.fbx",
+      "bytes": 825804,
+      "sha256": "732156e3632c7704a2a476bea487445d66271e05872092238ff2bd7ad9ad24b1"
+    },
+    {
+      "path": "exports/FP_LeftHand_LOD0.glb",
+      "bytes": 53558340,
+      "sha256": "f94701f1204aaf2b23096323979fd4c5bf702fd62fd7cb2d7ab6794228cc4f5c"
+    },
+    {
+      "path": "exports/FP_LeftHand_LOD1.fbx",
+      "bytes": 362140,
+      "sha256": "dfdcb565512471a3e6148fda01193737f3fb1d246467a6dfab27bdc39b4d0dc6"
+    },
+    {
+      "path": "exports/FP_LeftHand_LOD1.glb",
+      "bytes": 53203660,
+      "sha256": "3cbd729279f195c731f86e7a7bafea4cd3fc73aafcbd43f6d5d8244edf0d69b6"
+    },
+    {
+      "path": "exports/FP_LeftHand_LOD2.fbx",
+      "bytes": 162124,
+      "sha256": "620f2a9204a7271c6c61e54ecce33bdf403117d06972108304edf4da80039427"
+    },
+    {
+      "path": "exports/FP_LeftHand_LOD2.glb",
+      "bytes": 53039252,
+      "sha256": "b89980b941662ba45e383238b91979dc7bb66418c275096d69d6da73f79b8767"
+    },
+    {
+      "path": "exports/FP_RightHand_3LOD.fbx",
+      "bytes": 1299148,
+      "sha256": "dbda0569f49ce3b1abc0ad951c343aabe4b40602ac11c210fc9b32122f90ad0d"
+    },
+    {
+      "path": "exports/FP_RightHand_LOD0.fbx",
+      "bytes": 823436,
+      "sha256": "3215f88a54f7e5534d3c54523b5f7123f0b0a20c237413eaf550497f0333aa86"
+    },
+    {
+      "path": "exports/FP_RightHand_LOD0.glb",
+      "bytes": 53545168,
+      "sha256": "79f6b6cc1a75ddc3c4d2a1b03cb1ee668e0980d6447618a65b5fbe677858ce17"
+    },
+    {
+      "path": "exports/FP_RightHand_LOD1.fbx",
+      "bytes": 360892,
+      "sha256": "5caf6d6401f0624a358bab84f7e663eefaa8287bfca08960974e6c1a34f09b7b"
+    },
+    {
+      "path": "exports/FP_RightHand_LOD1.glb",
+      "bytes": 53194972,
+      "sha256": "312133a119f5c35882dea6f10abb717b992dc6733a5ebcb615df1fef9f7a10df"
+    },
+    {
+      "path": "exports/FP_RightHand_LOD2.fbx",
+      "bytes": 161372,
+      "sha256": "45504d67b423e5a21cee4488833f0c2e30d7ea6259226aa70b2dc6d72241298c"
+    },
+    {
+      "path": "exports/FP_RightHand_LOD2.glb",
+      "bytes": 53033496,
+      "sha256": "804909f717335ae0d9594db00b1a684cc865acd9d4e90601fa71b05d9d23b06c"
+    },
+    {
+      "path": "textures/FPHands_BaseColor.png",
+      "bytes": 28045367,
+      "sha256": "0374e3edae2ad83406af66cbcf878ad65a11fd32595412d7ee38ff52630b4bf1"
+    },
+    {
+      "path": "textures/FPHands_Metallic.png",
+      "bytes": 23176,
+      "sha256": "fe95f18089855151eb7b94605ad00ec8a757f73c33cc666f1149cd5ffe111ebf"
+    },
+    {
+      "path": "textures/FPHands_Normal.png",
+      "bytes": 22901127,
+      "sha256": "4a6303964dda68d86e2265ba60339d0ff05af4583361b8243110147fda530b9a"
+    },
+    {
+      "path": "textures/FPHands_Roughness.png",
+      "bytes": 1296439,
+      "sha256": "1f0b4343d5fd1a1d257faf080f1aed1ee9fbde69464251404d4308cefb80a0ef"
+    },
+    {
+      "path": "renders/left_back.png",
+      "bytes": 1074092,
+      "sha256": "d874465353175036f9e6cdd691d03b29ddba1e29942c30f41d4342aaae469d60"
+    },
+    {
+      "path": "renders/left_finger_patch_closeup.png",
+      "bytes": 1157356,
+      "sha256": "03b7c7f73ae34a1a102edc131466b207eeb855615004c8184c23779d708bc24f"
+    },
+    {
+      "path": "renders/left_lod1_back.png",
+      "bytes": 533672,
+      "sha256": "cf14476938d7d22b8f62bf292b86c18313a010fa92186e481c76f76c5f1825df"
+    },
+    {
+      "path": "renders/left_lod1_profile.png",
+      "bytes": 513488,
+      "sha256": "8664743e140998d483c3d07946b4899be5930d8fedd2dc291a93de1e42c746a1"
+    },
+    {
+      "path": "renders/left_lod2_back.png",
+      "bytes": 531414,
+      "sha256": "2198150b0056f8a681199a9353de69503409530ef5d3d6bb55307f2fb3d84113"
+    },
+    {
+      "path": "renders/left_lod2_profile.png",
+      "bytes": 514555,
+      "sha256": "f291f7825d65217a3338dc0a050616635312b86c1d8095e95a3ece3e34f7e62a"
+    },
+    {
+      "path": "renders/left_palm.png",
+      "bytes": 1059005,
+      "sha256": "454af8654be459d5d043f4679bb7f72f6c3fba5d139d514f9cd53c0661238e8a"
+    },
+    {
+      "path": "renders/left_profile.png",
+      "bytes": 1037500,
+      "sha256": "b1fbb19439d7db2418780d6383efe06f6a5ac77f4cdedb1ba5fde9539b01cf69"
+    },
+    {
+      "path": "renders/right_back.png",
+      "bytes": 1090871,
+      "sha256": "085db0f7075745e9067a47a7f89ce4ce0bb20142ef63c70ed355feafe661f05b"
+    },
+    {
+      "path": "renders/right_lod1_back.png",
+      "bytes": 538322,
+      "sha256": "31e4e9470955629111c98a11d629dba332a0b254060eae5fb0c35112613aed89"
+    },
+    {
+      "path": "renders/right_lod1_profile.png",
+      "bytes": 535259,
+      "sha256": "59e1ef5e5f25b3b42eaa7c51e9e7c130d31d2968a2e63e0b9b22f4fbda9028db"
+    },
+    {
+      "path": "renders/right_lod2_back.png",
+      "bytes": 540362,
+      "sha256": "850d74b1000177acabcdeb2a93809c3820ab6a38c1babcd6fa4ca3047dfef2fd"
+    },
+    {
+      "path": "renders/right_lod2_profile.png",
+      "bytes": 533850,
+      "sha256": "1b4b14cb8e66b2875adc73f2844cfd744603bbbe5916715fe1ef9c867e7e7f4a"
+    },
+    {
+      "path": "renders/right_palm.png",
+      "bytes": 1100251,
+      "sha256": "bbe2bbc6612c2308c6164afb39d24255bf567353b06d3957261ef3233fa84b5f"
+    },
+    {
+      "path": "renders/right_profile.png",
+      "bytes": 1077790,
+      "sha256": "2cd361b693a6043de3395317652f2e3983408fc8571d53e33e33f9ace6679510"
+    }
+  ]
+}

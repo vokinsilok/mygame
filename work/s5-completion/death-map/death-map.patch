@@ -1,0 +1,280 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+@@ -30,6 +30,9 @@
+         S1Player privateOwner;
+         string privateOwnerPublicId="",navigationScope="",documentsRecipient="",clientProjectionContext=Guid.NewGuid().ToString("N");
+         long navigationEpoch;
++        double ownerMapUnix;
++        float ownerMapSample;
++        Vector4 drawingMapBounds;
+         JObject dataEditConfirmation;
+         List<string> dataEditChanges;
+         string dataEditAction="",dataEditTitle="",editCatalogId="",editQuestId="",editObjectiveId="",catalogEditorStamp="",questEditorStamp="",objectiveEditorStamp="";
+@@ -317,6 +320,7 @@
+             ownerProfile=null;ownerProfileScope="";corpseScopePage=null;unresolvedCorpse=resolvedCorpseRoom="";
+             receivedDocuments.Clear();receivedDocumentTokens.Clear();documentsRecipient=destinationId="";
+             view["nearbyDocuments"]=new JArray();view["map"]=new JObject();view.Remove("navigation");
++            ownerMapUnix=0;ownerMapSample=Time.unscaledTime;
+             foreach(var key in new[]{"note-id","note-text","note-x","note-z"})inputs.Remove(key);
+             clientProjectionContext=Guid.NewGuid().ToString("N");navigationScope="";navigationEpoch=0;ClearS3GroupNavigation();
+         }
+@@ -714,6 +718,11 @@
+             Title("Карта и ориентирование");GUILayout.Label("Известные дороги и места, личные заметки и разрешённые групповые отметки. Опасности и противники автоматически не раскрываются.",body);
+             miniMap=S2HudNavigation.Toggle(miniMap,"Показывать миникарту и азимут");
+             Rect rect=GUILayoutUtility.GetRect(200,340,GUILayout.ExpandWidth(true));DrawMap(rect,false);
++            var map=V(view,"map");long mapNow=OwnerMapNow();var death=V(map,"lastDeath");
++            if(death is JObject)GUILayout.Label("† Последняя смерть · "+MapCoordinates(death)+" · граница "+F(death,"radius").ToString("0",CultureInfo.InvariantCulture)+" м · "+OwnerNlrStatus(death,mapNow),body);
++            foreach(var zone in Rows(map,"nlrZones").Where(z=>N(z,"active")<=mapNow&&N(z,"expires")>mapNow))
++                GUILayout.Label("NLR · "+MapCoordinates(zone)+" · граница "+F(zone,"radius").ToString("0",CultureInfo.InvariantCulture)+" м · осталось "+OwnerMapTime(N(zone,"expires")-mapNow),body);
++            if(B(map,"lastDeathHasMore")||B(V(V(map,"pages"),"nlrZones"),"hasMore"))GUILayout.Label("Часть личных запретов не поместилась. Обновите карту.",body);
+             foreach(var place in Rows(V(view,"map"),"places"))GUILayout.Label("• "+S(place,"name"),small);
+             if(Fold("map-notes","Заметки и групповые метки",true))
+             {
+@@ -1021,12 +1030,20 @@
+         void DrawMap(Rect rect,bool compact)
+         {
+             if(Event.current.type!=EventType.Repaint)return;Color old=GUI.color;GUI.color=new Color(.055f,.09f,.10f,.97f);GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=old;
++            drawingMapBounds=OwnerMapBounds();
+             Rect content=new Rect(rect.x+10,rect.y+10,rect.width-20,rect.height-20);
+             if(V(V(view,"map"),"bounds")==null){Vector2 roadA=Project(content,0,0),roadB=Project(content,0,400);Line(roadA,roadB,new Color(.45f,.42f,.30f),3);}
++            var map=V(view,"map");long mapNow=OwnerMapNow();
++            foreach(var zone in Rows(map,"nlrZones").Where(z=>N(z,"active")<=mapNow&&N(z,"expires")>mapNow))
++            {OwnerNlrBoundary(content,zone,new Color(.85f,.36f,.28f),false);Dot(content,F(zone,"x"),F(zone,"z"),new Color(.85f,.36f,.28f),compact?"":"NLR · "+OwnerMapTime(N(zone,"expires")-mapNow),3);}
++            var death=V(map,"lastDeath");
++            if(death is JObject&&(S(death,"state")=="pending"||N(death,"expires")<=mapNow))
++                OwnerNlrBoundary(content,death,S(death,"state")=="pending"?new Color(.87f,.69f,.38f):new Color(.55f,.55f,.51f),true);
+             foreach(var place in Rows(V(view,"map"),"places"))Dot(content,F(place,"x"),F(place,"z"),new Color(.85f,.77f,.45f),compact?"":S(place,"name"),5);
+             foreach(var note in Rows(V(view,"map"),"notes"))Dot(content,F(note,"x"),F(note,"z"),new Color(.95f,.75f,.25f),compact?"":S(note,"text"),4);
+             foreach(var mark in Rows(V(view,"map"),"groupMarks"))Dot(content,F(mark,"x"),F(mark,"z"),new Color(.35f,.8f,.65f),compact?"":S(mark,"text"),4);
+             foreach(var member in Rows(V(view,"map"),"members"))Dot(content,F(member,"x"),F(member,"z"),new Color(.35f,.7f,.95f),compact?"":S(member,"callsign"),3);
++            if(death is JObject)Dot(content,F(death,"x"),F(death,"z"),new Color(.97f,.81f,.65f),compact?"†":"† Последняя смерть · "+OwnerNlrStatus(death,mapNow),7);
+             if(Game?.LocalPlayer!=null){var p=Game.LocalPlayer.transform.position;Dot(content,p.x,p.z,Color.white,compact?"":"Вы",6);var target=Destination();if(target!=null)Line(Project(content,p.x,p.z),Project(content,F(target,"x"),F(target,"z")),new Color(.95f,.7f,.2f,.8f),1);}
+             GUI.Label(new Rect(rect.x+6,rect.y+2,22,22),"С",small);GUI.color=old;
+         }
+@@ -1036,10 +1053,38 @@
+             var result=new Vector4(F(b,"minX"),F(b,"maxX"),F(b,"minZ"),F(b,"maxZ"));
+             return float.IsFinite(result.x)&&float.IsFinite(result.y)&&float.IsFinite(result.z)&&float.IsFinite(result.w)&&result.y>result.x&&result.w>result.z?result:new Vector4(-100,100,-40,440);
+         }
+-        Vector2 Project(Rect rect,float x,float z){var b=MapBounds();return new Vector2(rect.x+Mathf.InverseLerp(b.x,b.y,x)*rect.width,rect.y+(1-Mathf.InverseLerp(b.z,b.w,z))*rect.height);}
++        long OwnerMapNow()
++        {
++            ownerMapUnix=Math.Max(N(V(view,"map"),"updated"),ownerMapUnix+Math.Max(0,Time.unscaledTime-ownerMapSample));
++            ownerMapSample=Time.unscaledTime;return (long)ownerMapUnix;
++        }
++        static string OwnerMapTime(long seconds){seconds=Math.Max(0,seconds);return (seconds/60).ToString("00",CultureInfo.InvariantCulture)+":"+(seconds%60).ToString("00",CultureInfo.InvariantCulture);}
++        static string MapCoordinates(JToken point)=>F(point,"x").ToString("0",CultureInfo.InvariantCulture)+", "+F(point,"z").ToString("0",CultureInfo.InvariantCulture);
++        static string OwnerNlrStatus(JToken death,long now)=>S(death,"state")=="pending"?"NLR начнётся после возрождения":N(death,"expires")>now?"осталось "+OwnerMapTime(N(death,"expires")-now):"NLR истёк";
++        Vector4 OwnerMapBounds()
++        {
++            var bounds=MapBounds();var map=V(view,"map");long now=OwnerMapNow();
++            ExpandOwnerMapBounds(ref bounds,V(map,"lastDeath"));
++            foreach(var zone in Rows(map,"nlrZones").Where(z=>N(z,"active")<=now&&N(z,"expires")>now))ExpandOwnerMapBounds(ref bounds,zone);
++            return bounds;
++        }
++        static void ExpandOwnerMapBounds(ref Vector4 bounds,JToken point)
++        {
++            if(!(point is JObject))return;float x=F(point,"x"),z=F(point,"z"),radius=F(point,"radius");
++            if(!float.IsFinite(x)||!float.IsFinite(z)||!float.IsFinite(radius)||radius<=0||radius>300)return;
++            bounds.x=Mathf.Min(bounds.x,x-radius);bounds.y=Mathf.Max(bounds.y,x+radius);bounds.z=Mathf.Min(bounds.z,z-radius);bounds.w=Mathf.Max(bounds.w,z+radius);
++        }
++        void OwnerNlrBoundary(Rect rect,JToken zone,Color colour,bool dashed)
++        {
++            float radius=F(zone,"radius");if(!float.IsFinite(radius)||radius<=0||radius>300)return;
++            const int segments=96;Vector2 previous=Project(rect,F(zone,"x")+radius,F(zone,"z"));
++            for(int i=1;i<=segments;i++)
++            {float angle=i*Mathf.PI*2/segments;var next=Project(rect,F(zone,"x")+Mathf.Cos(angle)*radius,F(zone,"z")+Mathf.Sin(angle)*radius);if(!dashed||i%4<2)Line(previous,next,colour,1.5f);previous=next;}
++        }
++        Vector2 Project(Rect rect,float x,float z){var b=drawingMapBounds;return new Vector2(rect.x+Mathf.InverseLerp(b.x,b.y,x)*rect.width,rect.y+(1-Mathf.InverseLerp(b.z,b.w,z))*rect.height);}
+         void Dot(Rect rect,float x,float z,Color color,string label,float size)
+         {
+-            var bounds=MapBounds();if(x<bounds.x||x>bounds.y||z<bounds.z||z>bounds.w)return;var p=Project(rect,x,z);Color old=GUI.color;GUI.color=color;GUI.DrawTexture(new Rect(p.x-size/2,p.y-size/2,size,size),Texture2D.whiteTexture);GUI.color=old;if(label.Length>0)GUI.Label(new Rect(Mathf.Clamp(p.x+7,rect.x,Mathf.Max(rect.x,rect.xMax-180)),Mathf.Clamp(p.y-10,rect.y,Mathf.Max(rect.y,rect.yMax-25)),180,25),label,small);
++            var bounds=drawingMapBounds;if(x<bounds.x||x>bounds.y||z<bounds.z||z>bounds.w)return;var p=Project(rect,x,z);Color old=GUI.color;GUI.color=color;GUI.DrawTexture(new Rect(p.x-size/2,p.y-size/2,size,size),Texture2D.whiteTexture);GUI.color=old;if(label.Length>0)GUI.Label(new Rect(Mathf.Clamp(p.x+7,rect.x,Mathf.Max(rect.x,rect.xMax-180)),Mathf.Clamp(p.y-10,rect.y,Mathf.Max(rect.y,rect.yMax-25)),180,25),label,small);
+         }
+         static void Line(Vector2 a,Vector2 b,Color color,float width)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs
+@@ -17,7 +17,7 @@
+             long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+             foreach(var session in sessions.Values.Where(s=>s.Player!=null&&s.State!=null&&!s.Detached&&!s.Closing&&s.Authority!=null&&s.Authority.IsActive(real))){
+                 var group=S3SocietyRules.Membership(s3Realm.Society,session.Character);
+-                var map=S3ProjectMap(s3Realm,session.Character,group,now,new S3ProjectionBudget(24000));
++                var map=S3ProjectMap(s3Realm,session,group,now,new S3ProjectionBudget(24000));
+                 SendS3(session,new JObject{["type"]="navigation-update",["map"]=map,["navigation"]=S3NavigationEnvelope(session)});
+             }}finally{S3TimingEnd(S3TimingPart.Navigation,timingNavigation);}
+         }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs
+@@ -107,7 +107,7 @@
+                 var group=S3SocietyRules.Membership(s3Realm.Society,session.Character);var budget=new S3ProjectionBudget();
+                 // Единственный push при переходе membership/roster, без сброса warnings/pending.
+                 SendS3(session,new JObject{["type"]="navigation-update",["navigation"]=S3NavigationEnvelope(session),
+-                    ["group"]=S3ProjectGroup(group,session.Character,now,budget),["map"]=S3ProjectMap(s3Realm,session.Character,group,now,budget)});
++                    ["group"]=S3ProjectGroup(group,session.Character,now,budget),["map"]=S3ProjectMap(s3Realm,session,group,now,budget)});
+             }
+         }
+ 
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
+@@ -58,7 +58,7 @@
+                     ["callsign"]=self.Identity.Callsign,["biography"]=self.Identity.Biography,["appearance"]=(int)self.Identity.Appearance,
+                     ["skin"]=(int)self.Identity.SkinTone,["hair"]=(int)self.Identity.Hair};
+                 reply["group"]=S3ProjectGroup(group,actor.Character,now,budget);
+-                reply["map"]=S3ProjectMap(realm,actor.Character,group,now,budget);
++                reply["map"]=S3ProjectMap(realm,actor,group,now,budget);
+                 reply["navigation"]=S3NavigationEnvelope(actor);
+                 S3ProjectionPage(reply,"nearbyDocuments",S3DocumentRecipients(actor),peer=>new JObject
+                 { ["publicId"]=S3ProjectionText(peer.State.PublicCharacterId,96),["callsign"]=S3ProjectionText(peer.State.Identity.Callsign,48) },budget,32);
+@@ -191,9 +191,28 @@
+             if(budget.Take(result))return result;
+             result["members"]=new JArray();result["ranks"]=new JArray();result["invitations"]=new JArray();result["applications"]=new JArray();result["membersHasMore"]=true;result["ranksHasMore"]=true;return result;
+         }
+-        JObject S3ProjectMap(S3Realm realm,Guid actor,S3SocietyGroup group,long now,S3ProjectionBudget budget)
+-        {
+-            var result=new JObject{["updated"]=now,["members"]=new JArray(),["notes"]=new JArray(),["groupMarks"]=new JArray(),["places"]=new JArray()};
++        JObject S3ProjectMap(S3Realm realm,Session owner,S3SocietyGroup group,long now,S3ProjectionBudget budget)
++        {
++            var result=new JObject{["updated"]=now,["members"]=new JArray(),["notes"]=new JArray(),["groupMarks"]=new JArray(),["places"]=new JArray(),["lastDeath"]=JValue.CreateNull(),["nlrZones"]=new JArray()};
++            // This state belongs to the admitted recipient, never to group members or visible corpses.
++            if(!CurrentS3Admission(owner))return result;
++            Guid actor=owner.Character;var state=owner.State;
++            var death=state.Death;
++            if(death!=null)
++            {
++                var zone=state.NlrZones.FirstOrDefault(z=>z.DeathOperationId==death.OperationId);
++                bool pending=death.BodyId==state.BodyId;
++                var row=new JObject{["id"]=S3ProjectionId(death.OperationId),["x"]=death.X,["y"]=death.Y,["z"]=death.Z,["radius"]=300,
++                    ["died"]=death.DeathUnixSeconds,["state"]=pending?"pending":zone!=null&&zone.ActiveUnixSeconds<=now&&zone.ExpiresUnixSeconds>now?"active":"expired",
++                    ["active"]=zone?.ActiveUnixSeconds??0,["expires"]=zone?.ExpiresUnixSeconds??0,["remaining"]=pending?0:Math.Max(0,(zone?.ExpiresUnixSeconds??0)-now)};
++                if(budget.Take(row))result["lastDeath"]=row;else result["lastDeathHasMore"]=true;
++            }
++            // Life metadata allows at most 64 zones. Reserve these owner-only rows before optional marks.
++            S3ProjectionPage(result,"nlrZones",state.NlrZones.Where(z=>z.ActiveUnixSeconds<=now&&z.ExpiresUnixSeconds>now).OrderByDescending(z=>z.ActiveUnixSeconds),z=>new JObject
++            {
++                ["id"]=S3ProjectionId(z.DeathOperationId),["x"]=z.X,["y"]=z.Y,["z"]=z.Z,["radius"]=300,
++                ["active"]=z.ActiveUnixSeconds,["expires"]=z.ExpiresUnixSeconds,["remaining"]=Math.Max(0,z.ExpiresUnixSeconds-now)
++            },budget,64);
+             var own=realm.Society.PersonalNotes.FirstOrDefault(n=>n.OwnerId==actor);
+             S3ProjectionPage(result,"notes",own?.Notes??Enumerable.Empty<S3SocietyMark>(),S3ProjectMark,budget);
+             S3ProjectionPage(result,"groupMarks",group?.Marks??Enumerable.Empty<S3SocietyMark>(),S3ProjectMark,budget);
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
+@@ -385,7 +385,7 @@
+                 RadioStatus = actor.RadioActive.Value ? "Рация включена" : "Рация выключена",
+                 ChatLines = game.Communication?.History.TakeLast(3).Select(line => string.IsNullOrEmpty(line.Callsign) ? line.Text : line.Callsign + ": " + line.Text).ToArray() ?? Array.Empty<string>(),
+                 MiniMapTexture = ownerMap.Texture,
+-                MiniMapLabel = "Север ↑ · 120 м",
++                MiniMapLabel = ownerMap.Label,
+                 MiniMapMessage = "Получаем разрешённые отметки",
+                 Action = remaining > 0 ? "Действие · осталось " + remaining.ToString("F1") + " с" : "",
+                 InventoryBinding = S2Controls.Current.Inventory.ToString(),
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3OwnerMapTexture.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3OwnerMapTexture.cs
+@@ -16,11 +16,19 @@
+         struct PublicShape { public Bounds Bounds; public bool Building; }
+         PublicShape[] publicShapes;
+         float nextUpdate;
++        double mapNow;
++        float mapSample;
+         public Texture Texture => texture;
++        public string Label { get; private set; } = "Север ↑ · 120 м";
+ 
+         public void Update(JObject projection, Vector3 position, float heading)
+         {
+-            if (projection == null) { Dispose(); return; }
++            long updated = Unix(projection?["updated"]);
++            if (projection == null || updated <= 0) { Dispose(); return; }
++            // Advance from server UTC using elapsed local time, never from the client's wall clock.
++            // An older/replayed snapshot cannot restart a visible countdown.
++            mapNow = Math.Max(updated, mapNow + Math.Max(0, Time.unscaledTime - mapSample));
++            mapSample = Time.unscaledTime;
+             if (Time.unscaledTime < nextUpdate && texture != null) return;
+             nextUpdate = Time.unscaledTime + .25f;
+             if (texture == null)
+@@ -38,10 +46,12 @@
+                     pixels[y * Width + x] = line ? new Color32(66, 77, 64, 245) : new Color32(36, 46, 37, 245);
+                 }
+             PublicGeometry(position, scale);
++            LifeGeometry(projection, position, scale, (long)mapNow);
+             Points(projection["places"] as JArray, position, scale, new Color32(207, 195, 142, 255), 4);
+             Points(projection["notes"] as JArray, position, scale, new Color32(192, 185, 154, 255), 3);
+             Points(projection["groupMarks"] as JArray, position, scale, new Color32(176, 194, 128, 255), 4);
+             Points(projection["members"] as JArray, position, scale, new Color32(133, 184, 121, 255), 3);
++            DeathPoint(projection["lastDeath"] as JObject, position, scale);
+             float radians = heading * Mathf.Deg2Rad;
+             Vector2 forward = new Vector2(Mathf.Sin(radians), Mathf.Cos(radians));
+             Vector2 right = new Vector2(forward.y, -forward.x);
+@@ -53,6 +63,63 @@
+             texture.SetPixels32(pixels);
+             texture.Apply(false, false);
+         }
++
++        void LifeGeometry(JObject projection, Vector3 origin, float scale, long now)
++        {
++            var zones = projection["nlrZones"] as JArray;
++            int active = 0;
++            if (zones != null)
++                for (int i = 0; i < Math.Min(zones.Count, 64); i++)
++                {
++                    var zone = zones[i] as JObject;
++                    if (zone == null || Unix(zone["active"]) > now || Unix(zone["expires"]) <= now) continue;
++                    ++active;
++                    Zone(zone, origin, scale, new Color32(191, 92, 75, 255), true);
++                }
++            var death = projection["lastDeath"] as JObject;
++            bool pending = death?["state"]?.ToString() == "pending";
++            long remaining = Math.Max(0, Unix(death?["expires"]) - now);
++            if (death != null && (pending || remaining == 0))
++                Zone(death, origin, scale, pending ? new Color32(218, 174, 98, 255) : new Color32(142, 139, 128, 255), false);
++            string status = death == null ? "120 м" : pending ? "† NLR: ожидание" : remaining > 0 ? "† " + TimeLeft(remaining) : "† NLR истёк";
++            Label = "С ↑ · " + status + (active > 0 ? " · NLR " + active : "");
++            if ((bool?)projection["lastDeathHasMore"] == true || (bool?)projection["pages"]?["nlrZones"]?["hasMore"] == true) Label += " · неполно";
++        }
++
++        void Zone(JObject zone, Vector3 origin, float scale, Color32 colour, bool active)
++        {
++            if (!Coordinate(zone["x"], out float worldX) || !Coordinate(zone["z"], out float worldZ)
++                || !Coordinate(zone["radius"], out float radius) || radius <= 0 || radius > 300) return;
++            float cx = Width * .5f + (worldX - origin.x) * scale, cy = Height * .5f + (worldZ - origin.z) * scale;
++            float radiusPixels = radius * scale, squared = radiusPixels * radiusPixels;
++            int minX = Mathf.Max(0, Mathf.FloorToInt(cx - radiusPixels - 2)), maxX = Mathf.Min(Width - 1, Mathf.CeilToInt(cx + radiusPixels + 2));
++            int minY = Mathf.Max(0, Mathf.FloorToInt(cy - radiusPixels - 2)), maxY = Mathf.Min(Height - 1, Mathf.CeilToInt(cy + radiusPixels + 2));
++            for (int y = minY; y <= maxY; y++)
++                for (int x = minX; x <= maxX; x++)
++                {
++                    float dx = x - cx, dy = y - cy, distance = dx * dx + dy * dy;
++                    int index = y * Width + x;
++                    if (active && distance < squared)
++                    {
++                        var old = pixels[index];
++                        pixels[index] = new Color32((byte)((old.r * 7 + colour.r) / 8), (byte)((old.g * 7 + colour.g) / 8), (byte)((old.b * 7 + colour.b) / 8), 245);
++                    }
++                    if (Mathf.Abs(distance - squared) <= radiusPixels * 2 && (active || (x + y) % 8 < 4)) pixels[index] = colour;
++                }
++        }
++
++        void DeathPoint(JObject death, Vector3 origin, float scale)
++        {
++            if (death == null || !Coordinate(death["x"], out float worldX) || !Coordinate(death["z"], out float worldZ)) return;
++            int x = Mathf.Clamp(Mathf.RoundToInt(Width * .5f + (worldX - origin.x) * scale), 7, Width - 8);
++            int y = Mathf.Clamp(Mathf.RoundToInt(Height * .5f + (worldZ - origin.z) * scale), 7, Height - 8);
++            var colour = new Color32(246, 205, 166, 255);
++            for (int d = -5; d <= 5; d++) Put(x, y + d, colour);
++            for (int d = -3; d <= 3; d++) Put(x + d, y + 2, colour);
++        }
++
++        static long Unix(JToken value) => long.TryParse(value?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out long seconds) ? seconds : 0;
++        static string TimeLeft(long seconds) => (seconds / 60).ToString("00", CultureInfo.InvariantCulture) + ":" + (seconds % 60).ToString("00", CultureInfo.InvariantCulture);
+ 
+         void PublicGeometry(Vector3 origin, float scale)
+         {
+@@ -119,6 +186,9 @@
+             texture = null;
+             publicShapes = null;
+             nextUpdate = 0;
++            mapNow = 0;
++            mapSample = Time.unscaledTime;
++            Label = "Север ↑ · 120 м";
+         }
+     }
+ }

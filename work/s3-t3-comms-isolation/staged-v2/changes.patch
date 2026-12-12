@@ -1,0 +1,577 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -36,6 +36,12 @@
+         double deadline,started,bootDeadline,sessionDeadline;
+         float nextPoll,nextStatus,nextRequest;
+         string activeWire="";
++        JObject capturedNavigation;
++        int actualNavigationSequence,navigationCaptureBaseline,navigationCaptureFrame;
++        string capturedNavigationHash="",foreignWorld="";
++        bool softwareNavigationReplay;
++        double responseReceivedUnix;
++
+         static string Env(string name)=>Environment.GetEnvironmentVariable(name)??"";
+         static string Arg(string name){var a=Environment.GetCommandLineArgs();int i=Array.IndexOf(a,name);return i>=0&&i+1<a.Length?a[i+1]:"";}
+         static string Text(JToken value,string key)=>(string)value?[key]??"";
+@@ -69,6 +75,13 @@
+                 bootStage="CONFIG";var config=S3PrivateFiles.Json(Path.Combine(stand,"private","config.json"),16384);
+                 if(Text(config,"purpose")!=Purpose||Text(config,"root")!=project||Text(config,"run_id")!=run||Text(config,"server")!=server
+                     ||Text(config,"run")!=Path.GetFileName(stand)||(bool?)config["ready"]!=true||(int?)config["common_port"]!=5280||(int?)config["world_port"]!=7977)throw new IOException("STAND_IDENTITY_REJECTED");
++                if(Array.IndexOf(Environment.GetCommandLineArgs(),"--s3-comms-text-only")>=0)
++                {
++                    if(!Guid.TryParseExact(Text(config,"foreign_server"),"D",out var foreign)||foreign==Guid.Empty||foreign.ToString("D")!=Text(config,"foreign_server")||
++                        foreign.ToString("D")==server||foreign.ToString("D")=="75e6925e-44e7-4786-9a25-6cb21ff6f904")throw new IOException("QA_FOREIGN_WORLD_INVALID");
++                    foreignWorld=foreign.ToString("D");
++                }
++
+                 bootStage="CONTROL_PATH";control=Path.GetFullPath(Arg("--s3-probe-control"));directory=Path.GetDirectoryName(control);
+                 if(Path.GetFileName(control)!="control.json"||Path.GetDirectoryName(directory)!=Path.Combine(stand,"private")
+                     ||!Path.GetFileName(directory).StartsWith("native-",StringComparison.Ordinal)
+@@ -109,10 +122,32 @@
+         void Finish(string result){status=result;complete=true;Neutral();WriteStep();}
+         void Receive(JObject value)
+         {
++            // Public Hud.Receive ниже используется только для явного software replay.
++            // Его callback не является новой сетевой доставкой/серверным ACK.
++            if(softwareNavigationReplay)return;
+             if(Text(value,"server")!=server)return;
+             if(System.Text.Encoding.UTF8.GetByteCount(value.ToString(Formatting.None))>S3PrivateFiles.PacketLimit){Fail("SERVER_PACKET_TOO_LARGE");return;}
+             lastPacket=(JObject)Redact(value);
++            if(Text(value,"type")=="navigation-update")
++            {
++                actualNavigationSequence++;
++                if(Text(command,"kind")=="navigation-capture"&&submitted&&!complete&&actualNavigationSequence>navigationCaptureBaseline)
++                {
++                    var context=value["navigation"] as JObject;
++                    bool own=Text(context,"owner")==owner&&Guid.TryParseExact(Text(context,"scope"),"N",out var scope)&&scope!=Guid.Empty&&
++                        Guid.TryParseExact(Text(context,"clientContext"),"N",out var nonce)&&nonce!=Guid.Empty&&((long?)context?["epoch"]??0)>0;
++                    if(!own||value.Properties().Any(p=>!new[]{"server","type","map","group","navigation"}.Contains(p.Name))||!(value["map"] is JObject))
++                        throw new IOException("OWN_READONLY_NAVIGATION_REQUIRED");
++                    capturedNavigation=(JObject)value.DeepClone();navigationCaptureFrame=Time.frameCount;
++                    capturedNavigationHash=WeaponHash(Encoding.UTF8.GetBytes(capturedNavigation.ToString(Formatting.None)));
++                    response=new JObject{["actual_server_delivery"]=true,["software_replay"]=false,["capture_sequence"]=actualNavigationSequence,
++                        ["capture_frame"]=navigationCaptureFrame,["decoded_payload_sha256"]=capturedNavigationHash,["captured_payload"]=Redact(capturedNavigation)};
++                    Finish("navigation_captured_actual_server_payload");return;
++                }
++            }
++
+             if(Text(command,"kind")!="request"||!submitted||complete||operation==Guid.Empty||!Guid.TryParse(Text(value,"operation"),out var actual)||actual!=operation)return;
++            responseReceivedUnix=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()/1000d;
+             response=(JObject)Redact(value);Finish(Text(response,"error").Length>0?"response_error":"response_received");
+         }
+         static JToken Redact(JToken source)
+@@ -147,7 +182,7 @@
+             string expected=Text(incoming,"expected_owner");
+             if(expected.Length==0&&Text(incoming,"kind")!="snapshot")throw new IOException("OWNER_BINDING_REQUIRED");
+             if(expected.Length>0&&expected!=owner)throw new IOException("CONTROL_OWNER_MISMATCH");
+-            sequence=next;command=incoming;activeWire=wire;complete=false;submitted=false;response=null;capture=null;operation=Guid.Empty;weaponAckProof=null;
++            sequence=next;command=incoming;activeWire=wire;complete=false;submitted=false;response=null;capture=null;operation=Guid.Empty;weaponAckProof=null;responseReceivedUnix=0;
+             started=Time.realtimeSinceStartupAsDouble;deadline=started+Math.Min(30,expiry-now);status="command_ready";
+         }
+         bool Capturing=>S2SettingsPanel.IsCapturing||(game?.CommunicationOverlay?.IsCapturing??false);
+@@ -157,6 +192,40 @@
+             if(Time.realtimeSinceStartupAsDouble>=deadline){Finish("command_timeout");return;}
+             string kind=Text(command,"kind");
+             if(kind=="snapshot"){Finish("snapshot_ready");return;}
++            if(kind=="wrong-world-view")
++            {
++                if(game.Communication?.ReadDiagnosticText()==null||!Guid.TryParseExact(Text(command,"operation"),"D",out operation)||
++                    operation==Guid.Empty||operation.ToString("D")!=Text(command,"operation"))throw new IOException("WRONG_WORLD_PROBE_INVALID");
++                var payload=new JObject{["server"]=foreignWorld,["operation"]=operation.ToString("D"),["action"]="view",
++                    ["args"]=new JObject{["qaNamespaceProbe"]="s3-wrong-world-view-v1",["qaRunId"]=run}};
++                string wire=payload.ToString(Formatting.None);int size=Encoding.UTF8.GetByteCount(wire)*2+32;
++                if(size>2048)throw new IOException("WRONG_WORLD_PROBE_TOO_LARGE");
++                long sent=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
++                using(var writer=new Unity.Netcode.FastBufferWriter(size,Unity.Collections.Allocator.Temp))
++                {writer.WriteValueSafe(wire);game.Network.CustomMessagingManager.SendNamedMessage("s3-command",Unity.Netcode.NetworkManager.ServerClientId,writer,Unity.Netcode.NetworkDelivery.ReliableFragmentedSequenced);}
++                response=new JObject{["local_submitted"]=true,["server_ack"]=false,["submitted_unix_ms"]=sent,["payload"]=payload};
++                Finish("wrong_world_view_locally_submitted");return;
++            }
++            if(kind=="navigation-capture")
++            {
++                if(game.Communication?.ReadDiagnosticText()==null)throw new IOException("COMMS_TEXT_ONLY_HOOK_REQUIRED");
++                if(!submitted){submitted=true;capturedNavigation=null;capturedNavigationHash="";navigationCaptureBaseline=actualNavigationSequence;status="awaiting_actual_navigation";}
++                return;
++            }
++            if(kind=="navigation-replay")
++            {
++                if(game.Communication?.ReadDiagnosticText()==null||capturedNavigation==null||Text(capturedNavigation,"server")!=server||
++                    Text(capturedNavigation["navigation"],"owner")!=owner||capturedNavigationHash!=WeaponHash(Encoding.UTF8.GetBytes(capturedNavigation.ToString(Formatting.None))))
++                    throw new IOException("CAPTURED_OWN_NAVIGATION_REQUIRED");
++                var before=ReadNavigationCache();
++                try{softwareNavigationReplay=true;hud.Receive(capturedNavigation.ToString(Formatting.None));}
++                finally{softwareNavigationReplay=false;}
++                response=new JObject{["software_replay"]=true,["actual_network_reorder"]=false,["new_server_ack"]=false,
++                    ["decoded_payload_sha256"]=capturedNavigationHash,["capture_frame"]=navigationCaptureFrame,
++                    ["before"]=before,["after"]=ReadNavigationCache()};
++                Finish("navigation_software_replay_observed");return;
++            }
++
+             if(kind=="communication")
+             {
+                 if(game.Communication==null||game.Communication.ReadDiagnosticText()==null)throw new IOException("COMMS_TEXT_ONLY_HOOK_REQUIRED");
+@@ -447,6 +516,11 @@
+             catch(Exception){if(!stopped)Finish("capture_failed");}
+             finally{writingFrame=false;}
+         }
++        JObject ReadNavigationCache()
++        {
++            var value=new JObject();foreach(var key in new[]{"group","map","navigation"})
++            {var section=hud.ReadSection(key);if(section!=null)value[key]=Redact(section);}return value;
++        }
+         JObject Snapshot(bool full=true)
+         {
+             var result=new JObject{["purpose"]=Purpose,["run_id"]=run,["server_id"]=server,["version"]=S1Game.Version,["protocol"]=204,["sequence"]=sequence,["status"]=status,["failure"]=failure,["complete"]=complete,["ready"]=Ready(),["owner_public_id"]=owner,["unix_seconds"]=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()/1000d,["frame"]=Time.frameCount,["metrics_only"]=!full};
+@@ -457,7 +531,8 @@
+                 result["automatic_warning_frame_limit"]=AutomaticWarningFrameLimit;result["automatic_warning_attempts"]=automaticWarningAttempts;
+                 result["automatic_warning_skipped"]=automaticWarningSkipped;}
+             result["game_found"]=game!=null;result["network_connected"]=game?.Network?.IsConnectedClient??false;result["player_found"]=player!=null;result["avatar_ready"]=player?.Avatar?.Ready.Value??false;result["body_count"]=player?.BodyHealth?.Count??0;
+-            if(full){result["server_packet"]=lastPacket.DeepClone();result["response"]=response?.DeepClone();result["capture"]=capture?.DeepClone();
++            if(full){result["comms_route_protocol"]=2;result["response_received_unix_seconds"]=responseReceivedUnix;
++                result["server_packet"]=lastPacket.DeepClone();result["response"]=response?.DeepClone();result["capture"]=capture?.DeepClone();
+                 Vector3 pointer=Input.mousePosition;var pointerInfo=new JObject{["x"]=pointer.x,["y"]=pointer.y,["width"]=Screen.width,["height"]=Screen.height,["focused"]=Application.isFocused,["lock"]=Cursor.lockState.ToString()};
+                 var events=UnityEngine.EventSystems.EventSystem.current;
+                 if(events!=null){var hits=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();events.RaycastAll(new UnityEngine.EventSystems.PointerEventData(events){position=pointer},hits);pointerInfo["hit"]=hits.Count>0?hits[0].gameObject.name:"";pointerInfo["selected"]=events.currentSelectedGameObject==null?"":events.currentSelectedGameObject.name;}
+@@ -478,7 +553,7 @@
+             if(!full)return result;
+             result["inventory_count"]=player.Items.Count;result["inventory_has_more"]=player.Items.Count>512;
+             var inventory=new JArray();foreach(var item in player.ItemViews.Take(512))inventory.Add(new JObject{["id"]=item.Id.ToString(),["parent"]=item.Parent.ToString(),["template"]=(int)item.Template,["slot"]=(int)item.Slot,["quantity"]=item.Quantity,["condition"]=item.Condition,["maximum"]=item.Maximum,["charge"]=item.Charge});result["inventory"]=inventory;
+-            var view=new JObject();foreach(var key in new[]{"self","progress","skills","group","groups","map","traders","lots","questDefinitions","runs","rewards","contacts","contactRequests","points","bunkers","equipment","containers","warnings","pages","inventory","spawns","groupAvailability","storageAvailability"}){var section=hud.ReadSection(key);if(section!=null)view[key]=Redact(section);}result["owner_view"]=view;
++            var view=new JObject();foreach(var key in new[]{"self","progress","skills","group","groups","map","traders","lots","questDefinitions","runs","rewards","contacts","contactRequests","documents","nearbyDocuments","navigation","points","bunkers","equipment","containers","warnings","pages","inventory","spawns","groupAvailability","storageAvailability"}){var section=hud.ReadSection(key);if(section!=null)view[key]=Redact(section);}result["owner_view"]=view;
+             return result;
+         }
+         static string WeaponHash(byte[] value){using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(value)).Replace("-","").ToLowerInvariant();}
+--- a/tools/s3/comms-isolation-route.py
++++ b/tools/s3/comms-isolation-route.py
+@@ -15,6 +15,7 @@
+ import stat
+ import sys
+ import time
++import unicodedata
+ import uuid
+ 
+ sys.dont_write_bytecode = True
+@@ -27,13 +28,10 @@
+ PURPOSE = native.PURPOSE
+ OUTPUT = ROOT / 'work/s3-t3-comms-isolation/evidence'
+ GAPS = [
+-    {'id': 'FOREIGN_WORLD_EXPLICIT_REJECTION', 'status': 'transport_gap',
+-     'reason': 'S3Hud.Request фиксирует свой server; S3WorldServer: InstallS3Messages молча '
+-               'отбрасывает чужой server. Таймаут не является ACK отказа; foreign view не отправляется.'},
+-    {'id': 'SHOW_DOCUMENTS', 'status': 'possible_product_gap',
+-     'reason': 'S3SocietyRules.ShowDocuments существует только как domain API чтения target, без '
+-               'согласия владельца. S2Hud interaction, S1Player/ProfileRpc, S2Action и S3CommandsServer/Hud '
+-               'не предоставляют показ своих документов адресату. Требуется решение product writer.'},
++    {'id': 'DOCUMENTS_EXACT_OWN_BIOGRAPHY', 'status': 'content_equality_gap',
++     'reason': 'S1Player не имеет Biography NV/DTO; локальный biography editor S2Hud не загружает '
++               'сохранённый текст. Проверяются owner action/ACK, publicId/callsign и строгие public '
++               'поля recipient card; точное равенство biography сохранённому owner тексту не заявляется.'},
+     {'id': 'GROUP_CHAT_SERVER_NEGATIVE_ACK', 'status': 'transport_gap',
+      'reason': 'После свежего group-state с пустым stamp SendText(Squad) отказывает локально. '
+                'Серверный ACK этого отклонённого публичного намерения отсутствует. '
+@@ -43,8 +41,12 @@
+                'Сохраняются свежий wire ordinal и одиночный отправленный payload, но строгая '
+                'привязка generic notice к request не объявляется PASS.'},
+     {'id': 'OTHER_COM_NAV', 'status': 'not_in_route',
+-     'reason': 'Позывной/cooldown, RP biography documents, death/unconscious map, anomaly discovery, '
++     'reason': 'Позывной/cooldown, exact own biography content, death/unconscious map, anomaly discovery, '
+                'faction, voice, load/soak и Windows этим маршрутом не проверяются.'},
++    {'id': 'NAV_PHYSICAL_REORDER_AND_REBIND', 'status': 'not_in_route',
++     'reason': 'Проверяется явный software replay ранее реально доставленного собственного '
++               'navigation DTO после kick. Физическое network reorder и настоящий same-publicId '
++               'owner-object rebind этим не воспроизводятся.'},
+ ]
+ 
+ 
+@@ -55,9 +57,116 @@
+     return json.loads(raw)
+ 
+ 
++class NamespaceTrace:
++    """Только own current world stdout, новый append и exact structured rejection event."""
++    PREFIX = b'S3_QA_NAMESPACE_TRACE '
++    KEYS = {'purpose', 'run_id', 'profile', 'protocol', 'sequence', 'unix_ms', 'operation',
++            'actor_hash', 'expected_world_hash', 'supplied_world_hash', 'code'}
++
++    @staticmethod
++    def world_hash(world):
++        return hashlib.sha256(('s3-qa-world-v1:' + world).encode('utf-8')).hexdigest()
++
++    def __init__(self, args, values):
++        self.values = values
++        stand = native.isolated.run_path(args.run)
++        runtime = args.world_runtime.absolute()
++        match = re.fullmatch(r'runtime-([0-9]{8}-[0-9]{6}-[0-9a-f]{8})-([1-9][0-9]{0,3})\.json', runtime.name)
++        require(runtime.parent == stand and match is not None, 'CURRENT_WORLD_RUNTIME_PATH_REQUIRED')
++        state = native.read_private(runtime, 16384)
++        require(state.get('server_id') == values['server'] and state.get('run_id') == values['run_id']
++                and state.get('run') == args.run and state.get('profile') == native.PROFILE
++                and state.get('protocol_revision') == 204
++                and re.fullmatch(r'devgame-s3-qa-[0-9a-f]{12}', state.get('world_container', ''))
++                and re.fullmatch(r'[0-9a-f]{24}', state.get('world_owner', ''))
++                and type(state.get('world_pid')) is int and state['world_pid'] > 1,
++                'CURRENT_WORLD_RUNTIME_BINDING_REJECTED')
++        try:
++            os.kill(state['world_pid'], 0)
++        except (ProcessLookupError, PermissionError):
++            raise economy.RouteError('CURRENT_WORLD_PROCESS_NOT_RUNNING') from None
++        self.path = stand / 'logs' / (match[1] + '-' + match[2] + '-world.log')
++        require(state.get('world_log') == str(self.path)
++                and not any(p.is_symlink() for p in (self.path, *self.path.parents)), 'CURRENT_WORLD_LOG_PATH_REJECTED')
++        self.runtime, self.runtime_sha = runtime, digest(runtime)
++        self.fd = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW)
++        try:
++            info = os.fstat(self.fd)
++            require(stat.S_ISREG(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o600
++                    and info.st_uid == os.getuid() and info.st_nlink == 1, 'CURRENT_WORLD_LOG_PRIVACY_REJECTED')
++            self.identity = (info.st_dev, info.st_ino)
++            self.offset, self.buffer, self.total = info.st_size, b'', 0
++            self.sequence = 0
++            os.lseek(self.fd, max(0, self.offset - 65536), os.SEEK_SET)
++            tail = os.read(self.fd, min(self.offset, 65536))
++            for row in self.parse(tail):
++                self.sequence = max(self.sequence, row['sequence'])
++        finally:
++            os.close(self.fd)
++            self.fd = None
++
++    def parse(self, raw):
++        rows = []
++        for line in raw.splitlines():
++            at = line.find(self.PREFIX)
++            if at < 0:
++                continue
++            require(len(line) <= 4096, 'NAMESPACE_TRACE_LINE_LIMIT')
++            try:
++                row = json.loads(line[at + len(self.PREFIX):], object_pairs_hook=native.unique)
++            except (ValueError, UnicodeDecodeError):
++                raise economy.RouteError('NAMESPACE_TRACE_JSON_INVALID') from None
++            require(isinstance(row, dict) and set(row) == self.KEYS
++                    and row['purpose'] == PURPOSE and row['run_id'] == self.values['run_id']
++                    and row['profile'] == native.PROFILE and type(row['protocol']) is int and row['protocol'] == 204
++                    and row['code'] == 'namespace_rejected'
++                    and type(row['sequence']) is int and 1 <= row['sequence'] <= 32
++                    and type(row['unix_ms']) is int and row['unix_ms'] > 0
++                    and isinstance(row['operation'], str) and str(uuid.UUID(row['operation'])) == row['operation']
++                    and uuid.UUID(row['operation']).int > 0
++                    and all(isinstance(row[k], str) and re.fullmatch(r'[0-9a-f]{64}', row[k])
++                            for k in ('actor_hash', 'expected_world_hash', 'supplied_world_hash'))
++                    and row['expected_world_hash'] == self.world_hash(self.values['server'])
++                    and row['supplied_world_hash'] == self.world_hash(self.values['foreign_server']),
++                    'NAMESPACE_TRACE_SCHEMA_OR_IDENTITY_REJECTED')
++            rows.append(row)
++        return rows
++
++    def read_new(self):
++        require(digest(self.runtime) == self.runtime_sha, 'CURRENT_WORLD_RUNTIME_CHANGED')
++        descriptor = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW)
++        try:
++            info = os.fstat(descriptor)
++            require((info.st_dev, info.st_ino) == self.identity and info.st_size >= self.offset
++                    and stat.S_ISREG(info.st_mode) and stat.S_IMODE(info.st_mode) == 0o600
++                    and info.st_uid == os.getuid() and info.st_nlink == 1, 'CURRENT_WORLD_LOG_REPLACED_OR_TRUNCATED')
++            count = info.st_size - self.offset
++            require(count <= 65536 and self.total + count <= 262144, 'CURRENT_WORLD_LOG_READ_BUDGET')
++            os.lseek(descriptor, self.offset, os.SEEK_SET)
++            raw = os.read(descriptor, count)
++            self.offset += len(raw)
++            self.total += len(raw)
++        finally:
++            os.close(descriptor)
++        data = self.buffer + raw
++        if b'\n' in data:
++            complete, self.buffer = data.rsplit(b'\n', 1)
++        else:
++            complete, self.buffer = b'', data
++        require(len(self.buffer) <= 4096, 'CURRENT_WORLD_LOG_PARTIAL_LINE_LIMIT')
++        return self.parse(complete)
++
++    def fresh(self):
++        rows = self.read_new()
++        for row in rows:
++            require(row['sequence'] > self.sequence, 'NAMESPACE_TRACE_SEQUENCE_NOT_FRESH')
++            self.sequence = row['sequence']
++        return rows
++
++
+ def comms(sample):
+     state = sample.get('communication')
+-    require(isinstance(state, dict) and state.get('protocol') == 1
++    require(sample.get('comms_route_protocol') == 2 and isinstance(state, dict) and state.get('protocol') == 1
+             and state.get('microphone_disabled') is True, 'COMMS_TEXT_ONLY_BINARY_HOOK_REQUIRED')
+     require(isinstance(state.get('wire'), list) and len(state['wire']) <= 32
+             and isinstance(state.get('history'), list) and len(state['history']) <= 32
+@@ -108,6 +217,7 @@
+         self.owner = sample['owner_public_id']
+         require(sample.get('life') == 0, 'EXISTING_LIVING_ACTOR_REQUIRED_NO_RESPAWN')
+         comms(sample)
++        require(isinstance(sample.get('owner_view', {}).get('documents'), list), 'PRODUCT_DOCUMENTS_HUD_GETTER_REQUIRED')
+         # Это обычное продолжение существующего ЖИВОГО тела. ApplyS3SpawnSelection
+         # вызывает ApplyKit только при dead=true; seed/respawn/purchase здесь отсутствуют.
+         if sample.get('arrival_selection_allowed') is True:
+@@ -137,7 +247,18 @@
+         self.idle_ready = True
+ 
+     async def _command(self, payload, label, sequence, existing):
++        wall_start, mono_start = time.time(), time.monotonic()
+         result = await super()._command(payload, label, sequence, existing)
++        if payload.get('kind') == 'request' and result.get('status') in ('response_received', 'response_error'):
++            now_wall, now_mono = time.time(), time.monotonic()
++            actual = result.get('response_received_unix_seconds')
++            require(type(actual) in (int, float) and math.isfinite(actual) and 0 <= now_wall - actual <= 31,
++                    'ACTUAL_OWNER_ACK_TIMESTAMP_REQUIRED')
++            require(abs((now_wall - wall_start) - (now_mono - mono_start)) <= .05, 'ACK_CLOCK_MAPPING_CHANGED')
++            # Helper timestamp ставится в actual owner ResponseReceived, до WriteStep.
++            # Оба процесса на том же хосте; monotonic mapping включает IPC/disk delay.
++            self.last_owner_ack = {'operation': result.get('response', {}).get('operation'),
++                                   'unix': actual, 'monotonic': now_mono - (now_wall - actual)}
+         # Сохраняются лишь последние32 полных шагов каждого нашего native процесса.
+         old = self.directory / f'step-{self.sequence - 32:04}.json'
+         if old.exists():
+@@ -197,8 +318,12 @@
+         until = time.monotonic() + min(seconds, self.remaining())
+         while time.monotonic() < until:
+             sample = await actor.sample(label + '-' + str(actor.sequence + 1))
++            # sample может занять дольше observer window: поздний natural refresh
++            # после await не должен превращаться в своевременный PASS.
++            require(time.monotonic() <= until, 'OBSERVATION_RETURNED_AFTER_DEADLINE')
+             found = predicate(sample)
+             if found:
++                require(time.monotonic() <= until, 'OBSERVATION_MATCHED_AFTER_DEADLINE')
+                 return sample, found
+             await asyncio.sleep(.15)
+         raise economy.RouteError('COMMS_OBSERVATION_DEADLINE_' + label.upper().replace('-', '_')[:48])
+@@ -270,6 +395,106 @@
+                 await self.actors[ordinal].move(*point, f'{phase}-{index}')
+         return True
+ 
++    async def wrong_world(self, actor):
++        self.phase = 'wrong-world-readonly-view'
++        trace = self.namespace_trace
++        trace.fresh()  # До отправки: уже существующий append не относится к новому intent.
++        baseline = trace.sequence
++        operation = self.operation(actor.ordinal, 'canonical-foreign-world-view')
++        actor_hash = hashlib.sha256(('s3-qa-wrong-world-actor-v1:' + self.values['run_id'] + ':'
++            + self.values['server'] + ':' + actor.row['account_id']).encode('utf-8')).hexdigest()
++        before = economy.money(actor.view), economy.uid_hash(economy.inventory(actor.view))
++        await asyncio.sleep(.2)  # Обычный server NextIntent=.15 не ослабляется.
++        self.live()
++        result = await actor.command({'kind': 'wrong-world-view', 'operation': operation}, 'canonical-foreign-world-view')
++        submitted = result.get('response', {})
++        expected = {'server': self.values['foreign_server'], 'operation': operation, 'action': 'view',
++                    'args': {'qaNamespaceProbe': 's3-wrong-world-view-v1', 'qaRunId': self.values['run_id']}}
++        require(result.get('status') == 'wrong_world_view_locally_submitted'
++                and submitted.get('local_submitted') is True and submitted.get('server_ack') is False
++                and submitted.get('payload') == expected and type(submitted.get('submitted_unix_ms')) is int,
++                'FOREIGN_WORLD_REAL_READONLY_SUBMISSION_REQUIRED')
++        until, matched = time.monotonic() + min(10, self.remaining()), None
++        while time.monotonic() < until:
++            self.live()
++            for row in trace.fresh():
++                if row['operation'] != operation:
++                    continue
++                require(row['actor_hash'] == actor_hash and row['sequence'] > baseline,
++                        'FOREIGN_WORLD_TRACE_ACTOR_OPERATION_BINDING_FAILED')
++                now = int(time.time() * 1000)
++                require(submitted['submitted_unix_ms'] - 1000 <= row['unix_ms'] <= now + 1000
++                        and now - row['unix_ms'] <= 10000, 'FOREIGN_WORLD_TRACE_TIME_NOT_FRESH')
++                require(time.monotonic() <= until, 'FOREIGN_WORLD_TRACE_OBSERVED_AFTER_DEADLINE')
++                matched = row
++                break
++            if matched:
++                require(time.monotonic() <= until, 'FOREIGN_WORLD_TRACE_MATCHED_AFTER_DEADLINE')
++                break
++            await asyncio.sleep(.1)
++        require(matched is not None, 'FOREIGN_WORLD_NO_STRUCTURED_REJECTION_OBSERVED')
++        self.evidence_row('actual_current_world_namespace_rejection', actor=actor.ordinal, owner=actor.owner,
++            payload=expected, server_trace=matched, runtime_artifact=trace.runtime.name,
++            runtime_sha256=trace.runtime_sha, server_ack=False, timeout_is_rejection=False,
++            tail_baseline_sequence=baseline, inspected_append_bytes=trace.total)
++        self.check(True, 'FOREIGN_WORLD_AUTHENTICATED_STRUCTURED_SERVER_REJECTION')
++        await actor.refresh('normal-own-world-view-after-namespace-rejection')
++        self.check(actor.view.get('server') == self.values['server'] and actor.view['self']['publicId'] == actor.owner
++                   and (economy.money(actor.view), economy.uid_hash(economy.inventory(actor.view))) == before,
++                   'NORMAL_OWN_WORLD_READBACK_AFTER_FOREIGN_READONLY_VIEW')
++
++    async def documents(self, owner, recipient, nonrecipient):
++        self.phase = 'owner-consented-documents'
++        for actor in (owner, recipient, nonrecipient):
++            await actor.refresh('documents-before')
++        require(any(r.get('publicId') == recipient.owner for r in owner.view.get('nearbyDocuments', [])),
++                'ACTUAL_NEARBY_DOCUMENTS_RECIPIENT_REQUIRED')
++        before_cards = {}
++        before_property = {}
++        for actor in (owner, recipient, nonrecipient):
++            sample = await actor.sample('documents-before-card-cache')
++            cards = sample.get('owner_view', {}).get('documents')
++            require(isinstance(cards, list) and len(cards) <= 8, 'DOCUMENTS_PUBLIC_CACHE_SCHEMA')
++            if actor is not owner:
++                require(not any(r.get('publicId') == owner.owner for r in cards), 'PREEXISTING_OWNER_CARD_REQUIRES_NEW_CONTEXT')
++            before_cards[actor.ordinal] = cards
++            before_property[actor.ordinal] = economy.money(actor.view), economy.uid_hash(economy.inventory(actor.view))
++        operation = self.operation(owner.ordinal, 'owner-show-documents-to-three')
++        parameters = {'recipient': recipient.owner}
++        outcome = await owner.request('show-documents', parameters, 'owner-show-documents-to-three', operation=operation)
++        self.check(outcome.get('replayed') is False and outcome.get('detail', {}).get('documents') ==
++                   {'recipient': recipient.owner, 'receivedByClient': True}, 'DOCUMENTS_EXACT_OWNER_CLIENT_RECEIPT')
++        sample, card = await self.wait(recipient, lambda s: next((r for r in s.get('owner_view', {}).get('documents', [])
++            if r.get('publicId') == owner.owner), None), 'recipient-own-consented-card')
++        self.check(set(card) == {'publicId', 'callsign', 'biography'} and all(isinstance(v, str) for v in card.values())
++                   and card['publicId'] == owner.owner and card['callsign'] == owner.view['self']['callsign']
++                   and len(card['biography']) <= 256 and not any(unicodedata.category(c) in ('Cc', 'Cf') for c in ''.join(card.values())),
++                   'RECIPIENT_CARD_STRICT_PUBLIC_FIELDS_AND_EXACT_PUBLIC_ID')
++        self.evidence_row('owner_consented_document_delivery', owner=owner.ordinal, recipient=recipient.ordinal,
++                          operation=operation, owner_receipt=outcome, recipient_card=card,
++                          recipient_cards_before=before_cards[recipient.ordinal],
++                          recipient_step=sample['sequence'], actual_draw_or_human_read_verified=False,
++                          exact_saved_owner_biography_equality_verified=False)
++        replay = await owner.request('show-documents', parameters, 'documents-exact-ephemeral-replay', operation=operation)
++        self.check(replay.get('replayed') is True and replay.get('detail', {}).get('documents') == outcome['detail']['documents'],
++                   'DOCUMENTS_EXACT_EPHEMERAL_OUTCOME_REPLAY')
++        repeated = (await recipient.sample('documents-after-outcome-replay')).get('owner_view', {}).get('documents', [])
++        self.check(len([r for r in repeated if r.get('publicId') == owner.owner]) == 1
++                   and next(r for r in repeated if r.get('publicId') == owner.owner) == card,
++                   'DOCUMENTS_OUTCOME_REPLAY_ONE_UNCHANGED_CARD')
++        await owner.request('show-documents', {'recipient': nonrecipient.owner}, 'documents-operation-other-recipient-denied',
++                            operation=operation, expect_error=('идентификатор', 'принадлежит'))
++        for actor in (owner, recipient, nonrecipient):
++            await actor.refresh('documents-after-properties')
++            self.check((economy.money(actor.view), economy.uid_hash(economy.inventory(actor.view))) == before_property[actor.ordinal],
++                       'DOCUMENTS_NO_MONEY_OR_UID_DELTA')
++        peer = await nonrecipient.sample('documents-nonrecipient-fresh-owner-cache')
++        self.check(not any(r.get('publicId') == owner.owner for r in peer.get('owner_view', {}).get('documents', [])),
++                   'FRESH_NONRECIPIENT_OWNER_CACHE_HAS_NO_CARD')
++        self.evidence_row('nonrecipient_document_cache', actor=nonrecipient.ordinal, owner=nonrecipient.owner,
++                          owner_view_ack_fresh=True, cards=peer.get('owner_view', {}).get('documents'),
++                          universal_wire_privacy_proof=False)
++
+     async def execute(self):
+         admin, leader, member, outsider = (self.actors[i] for i in (0, 1, 2, 3))
+         self.phase = 'preconditions'
+@@ -288,6 +513,7 @@
+                 'CURRENT_GROUP_GPS_REQUIRED')
+         baseline = await member.sample('initial-group-cache')
+         require(comms(baseline).get('squad_stamp'), 'CURRENT_SQUAD_STAMP_REQUIRED')
++        await self.wrong_world(outsider)
+ 
+         self.phase = 'formation'
+         rank_id = self.operation(1, 'qa-publication-rank')
+@@ -324,18 +550,50 @@
+         # Свежий view ДО kick отодвигает обычный periodic refresh на5с. Это не скрывает
+         # stale cache после kick: следующий forced view вызывается только после проверки.
+         await member.refresh('prime-map-before-kick')
++        captured = await member.command({'kind': 'navigation-capture'}, 'capture-real-own-navigation')
++        cap = captured.get('response', {})
++        require(captured.get('status') == 'navigation_captured_actual_server_payload'
++                and cap.get('actual_server_delivery') is True and cap.get('software_replay') is False
++                and cap.get('captured_payload', {}).get('navigation', {}).get('owner') == member.owner
++                and {leader.owner, member.owner}.issubset({r.get('publicId') for r in cap.get('captured_payload', {}).get('map', {}).get('members', [])}),
++                'REAL_GROUP_NAVIGATION_CAPTURE_REQUIRED')
++        capture_nav = cap['captured_payload']['navigation']
++        capture_hash = cap.get('decoded_payload_sha256')
++        require(re.fullmatch(r'[0-9a-f]{64}', capture_hash or ''), 'CAPTURE_HASH_REQUIRED')
++        self.evidence_row('actual_navigation_capture', actor=2, owner=member.owner, capture=cap)
+         before = await member.sample('before-kick-cache')
+         old = comms(before)
+         self.check(any(r.get('channel') == 3 and r.get('text') == text for r in old['history']), 'GROUP_CACHE_PRIMED')
+         await leader.request('society', {'command': 'Kick', 'group': self.group, 'recipient': member.owner}, 'kick-member')
+         self.residual.append({'kind': 'membership_removed', 'group': self.group, 'recipient': member.owner})
+-        at = time.monotonic()
++        kick_ack = getattr(leader, 'last_owner_ack', {})
++        require(kick_ack.get('operation') == self.operation(1, 'kick-member'), 'ACTUAL_KICK_ACK_BINDING_REQUIRED')
++        at = kick_ack['monotonic']
++        require(time.monotonic() - at <= self.args.cache_seconds <= 2, 'KICK_ACK_ALREADY_OUTSIDE_CACHE_WINDOW')
+         # До этого наблюдения НЕТ forced view/refresh на исключённом клиенте.
+         cleared, _ = await self.group_cache(member, old['squad_stamp'], old['group_sequence'], False,
+                                              'kick-cache-cleared', self.args.cache_seconds)
+-        self.evidence_row('revocation_cache', elapsed_after_kick_ack=time.monotonic() - at,
++        elapsed = time.monotonic() - at
++        require(elapsed <= self.args.cache_seconds <= 2, 'KICK_CACHE_RETURNED_AFTER_DEADLINE')
++        require(time.monotonic() - at <= self.args.cache_seconds <= 2, 'KICK_CACHE_PASS_AFTER_DEADLINE')
++        self.check(True, 'KICK_GROUP_CHAT_GPS_CACHE_CLEARED_WITHOUT_FORCED_REFRESH')
++        self.evidence_row('revocation_cache', elapsed_after_kick_ack=elapsed,
+                           cache=cleared.get('owner_view'), communication=comms(cleared))
+-        self.check(True, 'KICK_GROUP_CHAT_GPS_CACHE_CLEARED_WITHOUT_FORCED_REFRESH')
++        current_navigation = cleared.get('owner_view', {}).get('navigation', {})
++        self.check(current_navigation.get('scope') == capture_nav.get('scope')
++                   and current_navigation.get('clientContext') == capture_nav.get('clientContext')
++                   and current_navigation.get('epoch', 0) > capture_nav.get('epoch', 0), 'KICK_NAVIGATION_EPOCH_ADVANCED')
++        replay = await member.command({'kind': 'navigation-replay'}, 'software-replay-captured-navigation-after-kick')
++        proof = replay.get('response', {})
++        require(replay.get('status') == 'navigation_software_replay_observed' and proof.get('software_replay') is True
++                and proof.get('actual_network_reorder') is False and proof.get('new_server_ack') is False
++                and proof.get('decoded_payload_sha256') == capture_hash, 'CAPTURED_NAVIGATION_REPLAY_BINDING_REQUIRED')
++        before_replay, after_replay = proof.get('before', {}), proof.get('after', {})
++        self.check(before_replay.get('navigation') == after_replay.get('navigation') == current_navigation
++                   and after_replay.get('group') is None and after_replay.get('map', {}).get('members') == []
++                   and after_replay.get('map', {}).get('groupMarks') == [], 'SOFTWARE_REPLAY_OLD_OWN_EPOCH_CANNOT_RESTORE_GROUP_CACHE')
++        self.evidence_row('captured_navigation_software_replay', actor=2, proof=proof,
++                          actual_network_reorder=False, physical_network_race_verified=False)
+         await self.send(member, 'Squad', 'kicked-public-squad-intent', local_reject=True)
+         await member.refresh('kicked-server-readback')
+         self.check(member.view.get('group') is None and member.view['map']['members'] == []
+@@ -436,7 +694,12 @@
+         if sum((a[k] - b[k]) ** 2 for k in ('x', 'y', 'z')) > 9:
+             self.gaps.append({'id': 'CONTACTS_PROXIMITY', 'status': 'not_executed',
+                               'reason': 'Actors1/3 не сближены до3м; нужен проверенный physical-plan contacts.'})
++            self.gaps.append({'id': 'OWNER_CONSENTED_DOCUMENTS_PROXIMITY', 'status': 'not_executed',
++                              'reason': 'Нужна actual близость1/3≤3м; документы на расстоянии не показываются ради PASS.'})
++            raise economy.RouteError('DOCUMENTS_ACTUAL_PROXIMITY_ROUTE_REQUIRED')
+         else:
++            await self.documents(leader, outsider, member)
++            self.phase = 'contacts'
+             await leader.refresh('contact-before-a')
+             await outsider.refresh('contact-before-b')
+             if any(r.get('publicId') == outsider.owner for r in leader.view.get('contacts', [])):
+@@ -505,7 +768,8 @@
+     started = time.monotonic()
+     require(args.run == 't3-r1', 'ONLY_ASSIGNED_T3_R1_ALLOWED')
+     values = native.isolated.load(args.run)
+-    require(values.get('purpose') == PURPOSE, 'S3_ISOLATION_REQUIRED')
++    require(values.get('purpose') == PURPOSE and re.fullmatch(r'[0-9a-f]{32}', values.get('run_id', ''))
++            and uuid.UUID(values['run_id']).int > 0, 'S3_ISOLATION_REQUIRED')
+     args.client = args.client.absolute()
+     require(args.client.name in ('DevGameS3', 'DevGameS3.exe') and args.client.is_file()
+             and os.access(args.client, os.X_OK) and not args.client.is_symlink(), 'S3_NATIVE_EXECUTABLE_REQUIRED')
+@@ -539,6 +803,7 @@
+                 and credential.get('email') == credential['login'] + '@invalid'
+                 and re.fullmatch(r'[A-Za-z0-9_-]{43}', credential.get('password', '')), 'S3_CREDENTIAL_SCHEMA')
+         route.actors[ordinal] = Actor(route, ordinal, row, credential)
++    route.namespace_trace = NamespaceTrace(args, values)
+     # Тот же lock, что у экономического runner: нельзя пересекаться на actors/lease.
+     lock = os.open(native.isolated.run_path(args.run) / 'private/.economic-route.lock', os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+     info = os.fstat(lock)
+@@ -588,6 +853,7 @@
+                  for a in route.actors.values())
+     summary = {'purpose': PURPOSE, 'run_id': values['run_id'], 'server_id': values['server'],
+         'client_sha256': args.client_sha256, 'source_manifest_sha256': digest(args.source_manifest), 'protocol': 204,
++        'comms_route_protocol': 2,
+         'route_id': args.route_id, 'elapsed_seconds': round(time.monotonic() - started, 3),
+         'failure': failure, 'phase': route.phase, 'step': route.step, 'checks': dict(route.checks),
+         'supported_route_complete': failure is None, 'full_com_nav_verified': False, 'full_t3_complete': False,
+@@ -602,18 +868,21 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__, epilog='Только после source review, интеграции hooks '
+-        'и coherent rebuild. Мак22 без hooks будет отклонён до первой gameplay mutation.')
++        'и coherent product documents/NAV/WrongWorld + QA v2 rebuild. Старые клиенты отклоняются до gameplay mutation; '
++        'docs flow требует реальной близости1/3≤3м.')
+     parser.add_argument('--run', required=True, choices=['t3-r1'])
+     parser.add_argument('--client', required=True, type=Path)
+     parser.add_argument('--client-sha256', required=True)
+     parser.add_argument('--source-manifest', required=True, type=Path)
++    parser.add_argument('--world-runtime', required=True, type=Path,
++                        help='Новый private runtime-SESSION-N.json собственного trace-enabled world startup; старый Linux9 не годится')
+     parser.add_argument('--route-id', required=True, help='Новое уникальное имя попытки: 1..40 ASCII; не переиспользовать после частичного прогона')
+     parser.add_argument('--seconds', type=int, default=600)
+-    parser.add_argument('--cache-seconds', type=float, default=2, help='Предел очистки cache после actual kick ACK, .5..3с; нельзя расширять до refresh5с ради PASS')
++    parser.add_argument('--cache-seconds', type=float, default=2, help='Предел очистки cache после actual kick ACK, .5..2с; нельзя расширять до natural refresh ради PASS')
+     parser.add_argument('--physical-plan', type=Path, help='JSON с явными contacts/storage waypoints для actors1/3; optional, без teleport')
+     args = parser.parse_args()
+-    if not 180 <= args.seconds <= 900 or not .5 <= args.cache_seconds <= 3 or not re.fullmatch(r'[A-Za-z0-9_-]{1,40}', args.route_id):
+-        parser.error('seconds180..900; cache-seconds.5..3; route-id1..40 ASCII')
++    if not 180 <= args.seconds <= 900 or not .5 <= args.cache_seconds <= 2 or not re.fullmatch(r'[A-Za-z0-9_-]{1,40}', args.route_id):
++        parser.error('seconds180..900; cache-seconds.5..2; route-id1..40 ASCII')
+     if not re.fullmatch(r'[0-9a-f]{64}', args.client_sha256):
+         parser.error('client-sha256:64 lowercase hex')
+     args.headless, args.probe_command_limit, args.probe_status_interval, args.probe_metrics_only = True, 256, .2, False

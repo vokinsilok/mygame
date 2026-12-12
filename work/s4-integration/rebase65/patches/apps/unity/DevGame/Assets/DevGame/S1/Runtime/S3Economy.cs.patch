@@ -1,0 +1,59 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs
+@@ -218,7 +218,7 @@
+         internal static S3ItemTree Template(S1ItemTemplate template,int quantity,Guid operation,string role)
+         {
+             Guid id=S1InventoryCatalog.DeterministicId(operation,"s3-npc:"+role);
+-            var root=new S3StoredItem{Id=id,Template=template,Quantity=quantity,Slot=S1ItemSlot.Storage,Origin="npc",H=100,M=100,WaterMl=template==S1ItemTemplate.Water?quantity*1000:0};
++            var root=new S3StoredItem{Id=id,Template=template,Quantity=quantity,Slot=S1ItemSlot.Storage,Origin="npc",H=100,M=100,ChargeSeconds=S1InventoryCatalog.InitialChargeSeconds(template),WaterMl=template==S1ItemTemplate.Water?quantity*1000:0};
+             var tree=new S3ItemTree{RootId=id,Items=new List<S3StoredItem>{root}};
+             if(template==S1ItemTemplate.M700)
+             {
+@@ -264,11 +264,12 @@
+             // BAL-041: выкуп стартового набора значительно ниже100, в том числе патронов.
+             foreach(S1ItemTemplate template in Enum.GetValues(typeof(S1ItemTemplate)))
+             {
++                if(Zone.ZonePartCatalog.IsPart(template)||S1InventoryCatalog.IsZoneEquipment(template))continue; // Специализированные S4 не получают дефолтную цену/stock.
+                 if(template==S1ItemTemplate.M700||template==S1ItemTemplate.M700FixedMagazine||template==S1ItemTemplate.Ammo308)continue;
+                 decimal value=template==S1ItemTemplate.Rifle?60:template==S1ItemTemplate.Magazine?8:template==S1ItemTemplate.Ammo?.2m:template==S1ItemTemplate.Backpack?15:template==S1ItemTemplate.Detector?20:template==S1ItemTemplate.Medkit?10:template==S1ItemTemplate.ArmorVest?200:template==S1ItemTemplate.Helmet?80:template==S1ItemTemplate.Artifact?500:5;
+                 state.Catalog.Add(new S3NpcCatalogRow{Id=template.ToString(),Order=(int)template,Template=template,SellToPlayer=template!=S1ItemTemplate.Battery&&template!=S1ItemTemplate.Artifact,SellMinimum=value*.75m,SellMaximum=value*1.25m,BuyMinimum=value*.2m,BuyMaximum=value*.4m});
+             }
+-            EnsureWeaponContent(state,serverNow);state.Validate();return state;
++            EnsureWeaponContent(state,serverNow);EnsureZoneContent(state,serverNow);state.Validate();return state;
+         }
+         // Additive revision: не пересоздаёт прежние строки, запасы или spawn kits.
+         public static bool EnsureWeaponContent(S3EconomyState state,long now)
+@@ -285,6 +286,25 @@
+                 foreach(var owner in state.Traders.Where(t=>t.StockOwnerId==Guid.Empty))owner.Stocks.Add(new S3NpcStock{CatalogId=row.Id,Quantity=row.Target,NextMaintenanceUnixSeconds=checked(now+state.Settings.MaintenanceSeconds)});
+             }
+             state.WeaponContentRevision=S3WeaponCatalog.ContentRevision;state.Validate();return true;
++        }
++        // Additive S4 content: цены — authored начальный профиль, не новый BAL-1.
++        // При restore Root сохраняет возвращённое changed тем же CAS economy; старые строки/stock не сбрасываются.
++        public static bool EnsureZoneContent(S3EconomyState state,long now)
++        {
++            state.Validate();S3Money.Now(now);bool changed=false;
++            foreach(var type in new[]{S1ItemTemplate.ArtifactBelt,S1ItemTemplate.RadiationMedicine,S1ItemTemplate.PsiMedicine,S1ItemTemplate.EmissionProtection,S1ItemTemplate.PsiProtection})
++            {
++                string id=type.ToString();var existing=state.Catalog.SingleOrDefault(r=>r.Template==type||r.Id==id);
++                if(existing!=null){if(existing.Template!=type||existing.Id!=id)throw new InvalidOperationException("S4_ZONE_CATALOG_CONFLICT");continue;}
++                decimal price=type==S1ItemTemplate.ArtifactBelt?600:type==S1ItemTemplate.EmissionProtection?5000:type==S1ItemTemplate.PsiProtection?2500:120;
++                var row=new S3NpcCatalogRow{Id=id,Order=(int)type,Template=type,DynamicPricing=false,SellMinimum=price,SellMaximum=price,BuyMinimum=price*.2m,BuyMaximum=price*.4m};
++                state.Catalog.Add(row);changed=true;
++                foreach(var owner in state.Traders.Where(t=>t.StockOwnerId==Guid.Empty))owner.Stocks.Add(new S3NpcStock{CatalogId=row.Id,Quantity=row.Target,NextMaintenanceUnixSeconds=checked(now+state.Settings.MaintenanceSeconds)});
++            }
++            var artifact=state.Catalog.SingleOrDefault(r=>r.Template==S1ItemTemplate.Artifact);
++            if(artifact!=null&&(!artifact.BuyFromPlayer||artifact.SellToPlayer||!artifact.AcceptDestroyed))
++            {artifact.BuyFromPlayer=true;artifact.SellToPlayer=false;artifact.AcceptDestroyed=true;artifact.Revision=checked(artifact.Revision+1);changed=true;}
++            state.Validate();return changed;
+         }
+         public static void AddTrader(S3EconomyState state,Guid traderId,string name,long serverNow,Guid stockOwner=default)
+         {
+@@ -477,6 +497,7 @@
+         private static int BuyUnit(S3NpcTrader trader,S3NpcCatalogRow row,int quantity,decimal bonus,S3StoredItem item)
+         {
+             var condition=S3Exact.From(.2m)+S3Exact.From(.8m)*S3Exact.From((decimal)item.H)/100;
++            if(item.Template==S1ItemTemplate.Artifact)condition=condition*S3Exact.From(S4ZoneArtifactRules.PriceFactor(item.ChargeSeconds));
+             var offered=(BasePrice(trader,row,quantity,false)*(S3Exact.From(1)+S3Exact.From(bonus)/100)*condition).Nonnegative();
+             var reverse=S3Exact.From(SellUnit(trader,row,quantity,bonus))*condition;
+             return offered.Min(reverse).Round();

@@ -1,0 +1,143 @@
+--- a/tests/s3/ScenarioFixture/Program.cs
++++ b/tests/s3/ScenarioFixture/Program.cs
+@@ -16,12 +16,117 @@
+ try
+ {
+     var action = args.FirstOrDefault();
+-    Require(action is "seed-population" or "inspect" or "inspect-world" or "self-check", "ARGUMENTS");
++    Require(action is "seed-population" or "inspect" or "inspect-world" or "self-check" or "self-check-calendar", "ARGUMENTS");
+     string Arg(string name)
+     {
+         int i = Array.IndexOf(args, name);
+         Require(i >= 1 && i + 1 < args.Length, "ARGUMENTS");
+         return args[i + 1];
++    }
++    if (action == "self-check-calendar")
++    {
++        // Связная проверка initial profile в памяти, до Env/Open/Store. Никаких игровых сохранений.
++        var serverId = Guid.NewGuid();
++        var prepared = Enumerable.Range(0, 50).Select(i => Initial(Guid.NewGuid(),
++            i < 8 ? "society-ready" : "economy-basic", 0, .09f, 12)).ToArray();
++        Require(prepared.All(row => row.Character.Items.Count(item => item.Template == S1ItemTemplate.Food) == 1
++            && row.Character.Items.Count(item => item.Template == S1ItemTemplate.Water) == 1), "CALENDAR_ORDINARY_INITIAL");
++        long calendarNow = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
++        var docs = Defaults(serverId, prepared[0].Character.CharacterId, calendarNow);
++        var calendarProgress = (S3ProgressState)docs[4];
++        var states = prepared.Select(row => row.Character).ToList();
++        for (int i = 0; i < prepared.Length; i++)
++        {
++            calendarProgress.Characters.Add(states[i].CharacterId, prepared[i].Progress);
++            CalendarFixture.SetSyntheticOpeningBalance(states[i], i);
++        }
++        var declaration = JObject.FromObject(CalendarFixture.Prepare(serverId, calendarNow, docs, states));
++        long deadline = (long)declaration["deadline_unix_seconds"]!;
++        Require((long)declaration["captured_real_unix_seconds"]! == calendarNow && deadline == calendarNow + 180
++            && (bool)declaration["clock_override"]! == false && (bool)declaration["synthetic_prehistory"]!
++            && DateTimeOffset.UtcNow.ToUnixTimeSeconds() >= calendarNow, "CALENDAR_REAL_TIME_DECLARATION");
++        var auction = (S3AuctionState)docs[1];
++        var society = (S3SocietyState)docs[2];
++        var storage = (S3StorageState)docs[3];
++        var bidLot = auction.Lots.Single(l => l.Id == Guid.Parse((string)declaration["active_lot"]!));
++        var unsoldLot = auction.Lots.Single(l => l.Id == Guid.Parse((string)declaration["unsold_lot"]!));
++        var warningLot = auction.Lots.Single(l => l.Id == Guid.Parse((string)declaration["warning_lot"]!));
++        Require(auction.Lots.Count == 3 && auction.Lots.All(l => l.EndsUnixSeconds - l.CreatedUnixSeconds == 86400
++                && auction.Settings.DurationsSeconds.Contains(l.EndsUnixSeconds - l.CreatedUnixSeconds)
++                && l.CreatedUnixSeconds < calendarNow)
++            && bidLot.EndsUnixSeconds == deadline && unsoldLot.EndsUnixSeconds == deadline + 150
++            && S3Auction.MainDeadline(auction, warningLot) == deadline
++            && auction.Settings.StorageSeconds == 604800 && auction.Settings.ExtraStorageSeconds == 86400,
++            "CALENDAR_DEFAULT_PERIODS");
++        Require(bidLot.Status == S3AuctionStatus.Active && bidLot.Escrows.Count == 2
++            && bidLot.Escrows[states[2].CharacterId] == 100 && bidLot.Escrows[states[3].CharacterId] == 150
++            && bidLot.WinnerId == states[3].CharacterId && states[2].Money == 99900 && states[3].Money == 99850,
++            "CALENDAR_ESCROW");
++        Require(storage.Bunkers.Count == 2 && storage.Bunkers.All(b => b.PaidUntilUnixSeconds == deadline
++                && b.RentPeriodSeconds == 604800 && b.Debt == 0 && !b.DebtRecorded)
++            && storage.Bunkers.Single(b => b.Kind == S3StorageBunkerKind.Faction).RentPrice == 2000
++            && storage.Bunkers.Single(b => b.Kind == S3StorageBunkerKind.Personal).RentPrice == 500
++            && society.Groups.Single().TreasuryBalance == 0 && new[] { 4, 5, 6 }.All(i => states[i].Money == 0),
++            "CALENDAR_PAID_ROOMS_AND_EMPTY_WALLETS");
++        Require(storage.Equipment.Count == 2 && storage.Equipment.All(e => e.Kind == S3StorageEquipmentKind.Cupboard
++                && !e.Permanent && e.PaidUntilUnixSeconds == deadline && e.Slot == 0
++                && storage.Containers.Single(c => c.Id == e.Id).Items.Single().Template == S1ItemTemplate.Cloth
++                && storage.Containers.Single(c => c.Id == e.Id).Items.Single().Quantity == 6)
++            && storage.Visits.Count == 3 && storage.Visits.All(v => v.InvalidSinceUnixSeconds == 0
++                && v.Outside.Z == 6 && v.Outside.X == (v.CharacterId == states[6].CharacterId ? -6 : -10)),
++            "CALENDAR_CONTENTS_AND_VISITS");
++        var allUids = states.SelectMany(c => c.Items.Select(i => i.Id))
++            .Concat(storage.Containers.SelectMany(c => c.Items.Select(i => i.Id)))
++            .Concat(auction.Lots.SelectMany(l => l.Item.Items.Select(i => i.Id))).ToArray();
++        Require(allUids.Length > 0 && allUids.All(id => id != Guid.Empty)
++            && allUids.Distinct().Count() == allUids.Length, "CALENDAR_UID_OWNERSHIP");
++        foreach (var state in states)
++        {
++            state.Validate();
++            var decoded = ExpeditionState.Decode(state.Encode());
++            Require(ExpeditionState.Format == 6 && decoded.SourceFormat == 6
++                && decoded.Encode().SequenceEqual(state.Encode()), "CALENDAR_CHARACTER_CODEC");
++        }
++        var documentBytes = docs.Select(Bytes).ToArray();
++        for (int i = 0; i < names.Length; i++)
++            Require(Bytes(Decode(names[i], documentBytes[i], serverId)).SequenceEqual(documentBytes[i]), "CALENDAR_DOCUMENT_CODEC");
++
++        // Один чистый переход на копии подтверждает escrow→seller/refund без ожидания часов.
++        // Это вызов pure rules с аргументом времени; runtime/системные часы не меняются.
++        var settledAuction = (S3AuctionState)Decode("auction", documentBytes[1], serverId);
++        var settledCharacters = states.ToDictionary(c => c.CharacterId, c => c.Copy());
++        var beforeMoney = states.ToDictionary(c => c.CharacterId, c => c.Money);
++        S3Auction.SettleDue(settledAuction, settledCharacters, new HashSet<Guid>(), deadline, Guid.NewGuid());
++        var settledLot = settledAuction.Lots.Single(l => l.Id == bidLot.Id);
++        int sellerCredit = 150 - S3Money.Fee(150, bidLot.SavedSaleFeePercent);
++        Require(settledLot.Status == S3AuctionStatus.Pending && settledLot.Outcome == S3AuctionOutcome.Sold
++            && settledLot.EscrowsReleased && settledLot.RecipientId == states[3].CharacterId
++            && settledCharacters[states[1].CharacterId].Money == beforeMoney[states[1].CharacterId] + sellerCredit
++            && settledCharacters[states[2].CharacterId].Money == beforeMoney[states[2].CharacterId] + 100
++            && settledCharacters[states[3].CharacterId].Money == beforeMoney[states[3].CharacterId],
++            "CALENDAR_PURE_SETTLEMENT_REFUNDS");
++        var settledBytes = Bytes(settledAuction);
++        S3Auction.SettleDue(settledAuction, settledCharacters, new HashSet<Guid>(), deadline, Guid.NewGuid());
++        Require(Bytes(settledAuction).SequenceEqual(settledBytes)
++            && settledCharacters[states[1].CharacterId].Money == beforeMoney[states[1].CharacterId] + sellerCredit
++            && settledCharacters[states[2].CharacterId].Money == beforeMoney[states[2].CharacterId] + 100
++            && docs.Select(Bytes).Select((bytes, i) => bytes.SequenceEqual(documentBytes[i])).All(x => x)
++            && states.All(c => c.Money == beforeMoney[c.CharacterId]), "CALENDAR_COPY_AND_SINGLE_SETTLEMENT");
++        settledAuction.Validate();
++        Decode("auction", settledBytes, serverId);
++        foreach (var state in settledCharacters.Values)
++            Require(ExpeditionState.Decode(state.Encode()).Encode().SequenceEqual(state.Encode()), "CALENDAR_SETTLED_CODEC");
++        Console.WriteLine(JsonConvert.SerializeObject(new { action, profile = "calendar-offline-v1", passed = true,
++            synthetic_initial_state = true, gameplay_progress_claimed = false, runtime_or_database_checked = false,
++            system_clock_changed = false, server_clock_override = false, characters = states.Count,
++            character_format = ExpeditionState.Format, typed_documents = names,
++            captured_real_unix_seconds = calendarNow, deadline_unix_seconds = deadline,
++            default_bid_duration_seconds = 86400, default_rent_period_seconds = 604800,
++            visits = storage.Visits.Count, cupboards = storage.Equipment.Count, unique_item_uids = allUids.Length,
++            escrow = new[] { 100, 150 }, pure_offline_settlement = new { seller_credit = sellerCredit, losing_refund = 100,
++                winner_extra_charge = 0, repeated_settlement_unchanged = true },
++            characters_and_seven_documents_roundtrip = true, prepared_profile_unchanged_by_settlement = true }));
++        return;
+     }
+     if (action == "self-check")
+     {
+@@ -257,7 +362,12 @@
+         expected_version = 0, committed_version = 1, declarations }), Formatting.Indented));
+ }
+ catch (QaFailure error) { Console.Error.WriteLine("S3_QA_" + error.Code); Environment.ExitCode = 1; }
+-catch { Console.Error.WriteLine("S3_QA_FIXTURE_FAILED"); Environment.ExitCode = 1; }
++catch (Exception error)
++{
++    if (args.FirstOrDefault() == "self-check-calendar") Console.Error.WriteLine(error);
++    else Console.Error.WriteLine("S3_QA_FIXTURE_FAILED");
++    Environment.ExitCode = 1;
++}
+ 
+ static string Env(string key) => Environment.GetEnvironmentVariable(key) ?? throw new QaFailure("ISOLATION");
+ static void Require(bool value, string code) { if (!value) throw new QaFailure(code); }
+@@ -343,6 +453,7 @@
+     general_xp = s.Skills.GeneralXp, skills = Enum.GetValues<S3Skill>().Where(k => k != S3Skill.None).ToDictionary(k => k.ToString(), s.GetSkillXp),
+     items = s.Items.OrderBy(i => i.Id).Select(i => new { uid = i.Id, template = i.Template.ToString(), quantity = i.Quantity,
+         slot = i.Slot.ToString(), parent_uid = i.ParentId, water_ml = i.WaterMl, h = i.H, m = i.M,
++        bolt = i.BoltState, chamber = i.ChamberState,
+         charge_seconds = i.ChargeSeconds, contaminated = i.Contaminated, origin = i.Origin }).ToArray()
+ };
+ static async Task<NpgsqlConnection> Open(string connectionString, string kind, string runText, Guid run, Guid server)

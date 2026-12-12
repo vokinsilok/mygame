@@ -1,0 +1,16 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs
+@@ -90,7 +90,12 @@
+                     if(record.Snapshot.FormatVersion<1||record.Snapshot.FormatVersion>ExpeditionState.Format)throw new InvalidOperationException("S1_SAVE_MIGRATION_REQUIRED");
+                     var state=ExpeditionState.Decode(record.Snapshot.State);if(state.CharacterId!=record.CharacterId)throw new InvalidOperationException("S1_SAVE_OWNER_INVALID");
+                     var temporary=new Session{Character=record.CharacterId,State=state,Version=record.Snapshot.Version};await PrepareCharacter(temporary,false);state=temporary.State;RememberS3Identity(state);
+-                    if(state.ArtifactId!=Guid.Empty){if(found||field==null||field.State!=WorldResourceState.Owned||field.ItemId!=state.ArtifactId||field.OwnerCharacterId!=state.CharacterId)throw new InvalidOperationException("S1_RESOURCE_OWNER_INVALID");found=true;}
++                    // В S4 много самостоятельных артефактов. Этот старый ресурсный verifier
++                    // по-прежнему проверяет ровно legacy field UID, а не первый произвольный Artifact.
++                    Guid trackedArtifact=S4WorldEnabled
++                        ? (field!=null&&state.Items.Any(item=>item.Template==S1ItemTemplate.Artifact&&item.Id==field.ItemId)?field.ItemId:Guid.Empty)
++                        : state.ArtifactId;
++                    if(trackedArtifact!=Guid.Empty){if(found||field==null||field.State!=WorldResourceState.Owned||field.ItemId!=trackedArtifact||field.OwnerCharacterId!=state.CharacterId)throw new InvalidOperationException("S1_RESOURCE_OWNER_INVALID");found=true;}
+                     cursor=record.CharacterId;
+                 }
+             }

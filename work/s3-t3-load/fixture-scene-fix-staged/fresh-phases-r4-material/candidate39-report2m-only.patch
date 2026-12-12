@@ -1,0 +1,11 @@
+--- prepare-fresh-population-r4-candidate39.py
++++ prepare-fresh-population-r4-candidate39-report2m.py
+@@ -77,7 +77,7 @@
+         try:
+             iso.FIXTURE=fixture;iso.population(v,prepare_population=True,sustain_supplies=True,load_sites=Path(m['layout_path']))
+         finally:iso.FIXTURE=original
+-        population=iso.read_json(stand/'private/population.json',private=True);report=iso.read_json(report_path,private=True);need(population['seeded'] is True and population['sustain_supplies'] is True and population['run_id']==v['run_id'] and population['server_id']==v['server'] and len(population['accounts'])==50 and population['load_sites_sha256']==m['layout_sha256'],'ORIGINAL_POPULATION_COMPLETED_STOCK50')
++        population=iso.read_json(stand/'private/population.json',private=True);private(report_path);need(report_path.stat().st_size<=2*1024*1024,'SEED_REPORT2M');report=read({'path':str(report_path),'sha256':sha(report_path)});need(population['seeded'] is True and population['sustain_supplies'] is True and population['run_id']==v['run_id'] and population['server_id']==v['server'] and len(population['accounts'])==50 and population['load_sites_sha256']==m['layout_sha256'],'ORIGINAL_POPULATION_COMPLETED_STOCK50')
+         need(report['purpose']==iso.PURPOSE and report['action']=='seed-population' and report['run_id']==v['run_id'] and report['server_id']==v['server'] and report['result']['accounts']==50 and len(report['result']['seeded_documents'])==7 and report['result']['sustain_supplies'] is True and report['result']['expected_version']==0 and report['result']['committed_version']==1,'ORIGINAL_PRODUCTION_TYPED_READBACK_REPORT')
+         preserved();save(out/'summary.json',{'status':'FRESH_POPULATION_COMPLETE_ROOT_POSTRO_REVIEW_WORLD_START_PENDING','run':a.run,'population_sha256':sha(stand/'private/population.json'),'seed_report_sha256':sha(report_path),'config_after_sha256':sha(iso.config_path(a.run)),'cache_fixture_sha256':sha(fixture),'no_wrapper_SQL_service_native_worldstart':True});print(json.dumps({'status':'FRESH_POPULATION_COMPLETE_WORLD_START_PENDING','output':str(out),'summary_sha256':sha(out/'summary.json')}))
+ 

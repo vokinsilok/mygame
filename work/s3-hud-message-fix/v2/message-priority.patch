@@ -1,0 +1,51 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs
+@@ -60,18 +60,25 @@
+         QuoteContext displayedContext;
+         JObject displayedQuote;
+         string displayedToken = "", displayedRevision = "", quoteGroup = "";
+-        string lastHudMessage = "";
++        string lastHudMessage = "", lastHudActorMessage = "", lastHudLocalMessage = "";
+         float hudMessageUntil;
+ 
+         string VisibleHudMessage()
+         {
+-            string current = message.Length > 0 ? message : actor.Message.Value.ToString();
+-            if (current != lastHudMessage)
++            string actorMessage = actor.Message.Value.ToString();
++            bool actorChanged = actorMessage != lastHudActorMessage;
++            bool localChanged = message != lastHudLocalMessage;
++            lastHudActorMessage = actorMessage;
++            lastHudLocalMessage = message;
++            // Новое сообщение мира не скрывается сохранённым ответом прежнего меню.
++            string current = actorChanged && actorMessage.Length > 0 ? actorMessage :
++                localChanged && message.Length > 0 ? message : null;
++            if (current != null)
+             {
+                 lastHudMessage = current;
+                 hudMessageUntil = Time.unscaledTime + 8;
+             }
+-            return Time.unscaledTime < hudMessageUntil ? current : "";
++            return Time.unscaledTime < hudMessageUntil ? lastHudMessage : "";
+         }
+ 
+         public bool IsActive => initialized && isActiveAndEnabled && game != null && game.LocalPlayer != null;
+@@ -181,6 +188,8 @@
+                 CloseAll();
+                 ownerMap.Dispose();
+                 actor = nextActor;
++                message = lastHudMessage = lastHudActorMessage = lastHudLocalMessage = "";
++                hudMessageUntil = 0;
+                 inventoryStamp = catalogStamp = "";
+             }
+             canvasRoot.SetActive(actor != null);
+@@ -197,7 +206,8 @@
+                 gameplay.CompleteItemRequest();
+                 gameplay.CompleteTradeRequest();
+                 commerce.CompleteQuoteRequest();
+-                message = "";
++                message = lastHudMessage = lastHudActorMessage = lastHudLocalMessage = "";
++                hudMessageUntil = 0;
+             }
+             if (HasModal && (actor.ArrivalSelectionAllowed.Value || actor.S3ControlBlocked.Value || game.S3Blocking))
+                 CloseAll();

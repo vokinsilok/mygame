@@ -1,0 +1,67 @@
+{
+  "purpose": "devgame-s3-public-clothing-local-visual-diagnostics-staged-v2",
+  "state": "SOURCE_READY_ONE_EXPLICIT_ASMDEF_REFERENCE_ROOT_CANONICAL_COMPILE_PENDING",
+  "targets": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before_sha256": "31845f2e0a704de14e489ba443c37013bbf8eaa3f368ceb2054306c79a68e58d",
+      "after_sha256": "c4f07090c1b8d3424520b24646c1826ce6cedb9e4a7a84143677c93403274693"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/DevGame.S3.Verification.asmdef",
+      "before_sha256": "bad87796746b24248f6c5f41e85964c1560bb7ff14d9d189c17a2c7a18bd1b09",
+      "after_sha256": "bd3ef96d4818eebfbfea34d344a8ce967cf64eeeafbbe62178828866304d19c3"
+    }
+  ],
+  "input_sha256": {
+    "work/s3-t3-visual-diagnostics-staged/v2/before/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "31845f2e0a704de14e489ba443c37013bbf8eaa3f368ceb2054306c79a68e58d",
+    "work/s3-t3-visual-diagnostics-staged/v2/after/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "c4f07090c1b8d3424520b24646c1826ce6cedb9e4a7a84143677c93403274693",
+    "work/s3-t3-visual-diagnostics-staged/v2/before/apps/unity/DevGame/Assets/DevGame/S3/Verification/DevGame.S3.Verification.asmdef": "bad87796746b24248f6c5f41e85964c1560bb7ff14d9d189c17a2c7a18bd1b09",
+    "work/s3-t3-visual-diagnostics-staged/v2/after/apps/unity/DevGame/Assets/DevGame/S3/Verification/DevGame.S3.Verification.asmdef": "bd3ef96d4818eebfbfea34d344a8ce967cf64eeeafbbe62178828866304d19c3",
+    "work/s3-t3-visual-diagnostics-staged/v2/README.md": "bbeb8144a1f7f72a756f7d26d6ac768dcca4fd4363db97f88a199239ade71a71",
+    "work/s3-t3-visual-diagnostics-staged/v2/combined.patch": "77dd5983dad6714a0ad6082218760b350235921c9a2718dccf09d176472e4f2c",
+    "work/s3-t3-visual-diagnostics-staged/v2/asmdef-reference.patch": "f2b9f9437c643fadea33280578df1bc68ed72b3da9fec239ea09395ebf8071a3",
+    "work/s3-t3-visual-diagnostics-staged/v2/assembly-reference-proof.json": "0372500247ba4c38d8a3fd7fccf0f3077d8b63ed77384ddb697f447a56fdd5e4",
+    "work/s3-t3-visual-diagnostics-staged/manifest.json": "7c4d4a510154fa54a8b730999272d5edacb04300540d36d60f981a8fcf07b1fd",
+    "work/s3-t3-visual-diagnostics-staged/after/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "c4f07090c1b8d3424520b24646c1826ce6cedb9e4a7a84143677c93403274693",
+    "apps/unity/DevGame/Assets/DevGame/V01/Runtime/Presentation/DevGame.V01.Presentation.asmdef": "757c7bef8925c23cdea1f9470fdf451eeb11ce0fceb9d4da49b07bb68fa8d1d2",
+    "packages/com.devgame.prototype/Runtime/Core/DevGame.Prototype.Core.asmdef": "26a7e04147dda6a09c67df6d15c6428b81aafd99e2227b96ee5f19e00e99405a"
+  },
+  "revision": {
+    "previous_v1_manifest_sha256": "7c4d4a510154fa54a8b730999272d5edacb04300540d36d60f981a8fcf07b1fd",
+    "finding": "P2 missing direct V01.Presentation reference for typed GetComponent",
+    "CSharp_after_changed": false,
+    "asmdef_new_references": [
+      "DevGame.V01.Presentation"
+    ],
+    "new_project_cycle": false,
+    "other_source_or_behavior_changes": false,
+    "old201_allsource_rebind_required": false
+  },
+  "proof": {
+    "new_edge": "DevGame.S3.Verification → DevGame.V01.Presentation",
+    "actual_branch": {
+      "DevGame.V01.Presentation": [
+        "DevGame.Prototype.Core",
+        "Unity.Netcode.Runtime"
+      ],
+      "DevGame.Prototype.Core": [
+        "Unity.Netcode.Runtime",
+        "Unity.Collections"
+      ]
+    },
+    "V01_autoReferenced": false,
+    "project_branch_reaches_Verification": false,
+    "Unity_external_nodes_not_repo_or_cache_scanned": [
+      "Unity.Netcode.Runtime",
+      "Unity.Collections"
+    ],
+    "added_reference_count": 1,
+    "other_asmdef_fields_unchanged": true,
+    "CSharp_after_v1_byte_identical": true,
+    "legacy_v1_snapshot_and_metrics_guards_unchanged": true,
+    "tests_compile_apps_SQL_Unity_services_executed": false
+  },
+  "active_write": false,
+  "actual_compile_or_native_verified": false
+}

@@ -1,0 +1,70 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleContent.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleContent.cs
+@@ -8,10 +8,26 @@
+ 
+ namespace DevGame.S1
+ {
++    // Физические параметры нового узла заданы авторским content, не выводятся из цены машины.
++    [Serializable] public sealed class S4VehicleInitialPart
++    {
++        public string SlotId="",FluidFamily="";
++        public int DryGrams,CapacityMl,FillMl,FluidGramsPerLitre=1000;
++        public float Health=100,Maximum=100;
++    }
++    [Serializable] public sealed class S4FoundVehicleDefinition
++    {
++        public string AuthoredId="",ModelId="";
++        // Только измеренная мировая поза. null блокирует import, координаты не подбираются заново.
++        public S4VehiclePose Pose;
++        // Пустой массив использует InitialParts соответствующего authored prefab.
++        public S4VehicleInitialPart[] Parts=Array.Empty<S4VehicleInitialPart>();
++    }
+     [Serializable] public sealed class S4VehiclePrefab
+     {
+         public string ModelId="";
+         public GameObject Prefab;
++        public S4VehicleInitialPart[] InitialParts=Array.Empty<S4VehicleInitialPart>();
+         // Масса пустого шасси БЕЗ отдельно учитываемых узлов/груза/людей, кг.
+         public float EmptyChassisKg;
+         public Vector3 IssueHalfExtents;
+@@ -36,6 +52,30 @@
+                 throw new InvalidOperationException("S4_VEHICLE_BICYCLE_SUPPLIES");
+             if(model.Category==S4VehicleCategory.Boat&&!Positive(DraftMetres))throw new InvalidOperationException("S4_VEHICLE_AUTHORED_DRAFT_REQUIRED");
+         }
++        // Этот контракт требуется только factory; восстановление прежних fleet UID не зависит от новых templates.
++        public S4VehicleInitialPart[] ReadInitialParts(S4VehicleModel model,S4VehicleInitialPart[] overrides=null)
++        {
++            var source=overrides!=null&&overrides.Length>0?overrides:InitialParts;
++            if(model==null||model.Id!=ModelId||source==null||source.Length!=model.Slots.Count||
++                source.Any(p=>p==null||string.IsNullOrWhiteSpace(p.SlotId))||source.Select(p=>p.SlotId).Distinct(StringComparer.Ordinal).Count()!=source.Length)
++                throw new InvalidOperationException("S4_VEHICLE_INITIAL_PARTS_REQUIRED");
++            var result=new List<S4VehicleInitialPart>();
++            foreach(var slot in model.Slots)
++            {
++                var part=source.SingleOrDefault(p=>p.SlotId==slot.Id);
++                bool liquid=slot.Kind==S4VehiclePartKind.Fuel||slot.Kind==S4VehiclePartKind.Fluid;
++                if(part==null||part.DryGrams<=0||part.DryGrams>100000000||!Positive(part.Health)||!Positive(part.Maximum)||
++                    part.Health>part.Maximum||part.Maximum>100||part.CapacityMl<0||part.FillMl<0||part.FillMl>part.CapacityMl||
++                    part.FluidGramsPerLitre<=0||part.FluidGramsPerLitre>2000||
++                    (liquid?part.CapacityMl<=0||string.IsNullOrWhiteSpace(part.FluidFamily)||part.FluidFamily.Length>100:
++                        part.CapacityMl!=0||part.FillMl!=0||part.FluidFamily!=""))
++                    throw new InvalidOperationException("S4_VEHICLE_INITIAL_PART_BINDING:"+slot.Id);
++                result.Add(new S4VehicleInitialPart{SlotId=part.SlotId,FluidFamily=part.FluidFamily,DryGrams=part.DryGrams,
++                    CapacityMl=part.CapacityMl,FillMl=part.FillMl,FluidGramsPerLitre=part.FluidGramsPerLitre,
++                    Health=part.Health,Maximum=part.Maximum});
++            }
++            return result.ToArray();
++        }
+         static bool Positive(float v)=>float.IsFinite(v)&&v>0;
+     }
+     [Serializable] public sealed class S4VehicleWaterRegion
+@@ -51,6 +91,9 @@
+         public S4VehiclePrefab[] Vehicles=Array.Empty<S4VehiclePrefab>();
+         public S4VehicleStation[] Stations=Array.Empty<S4VehicleStation>();
+         public S4VehicleWaterRegion[] WaterRegions=Array.Empty<S4VehicleWaterRegion>();
++        // Только явно подтверждаемое admin content действие, ни одного вызова import из boot.
++        public string FoundWorld="",FoundOperation="",FoundRevision="";
++        public S4FoundVehicleDefinition[] FoundVehicles=Array.Empty<S4FoundVehicleDefinition>();
+         readonly HashSet<NetworkManager> registered=new HashSet<NetworkManager>();
+         public S4VehiclePrefab Resolve(string modelId)=>Vehicles.SingleOrDefault(x=>x!=null&&x.ModelId==modelId)
+             ??throw new InvalidOperationException("S4_VEHICLE_PREFAB_NOT_AUTHORED");

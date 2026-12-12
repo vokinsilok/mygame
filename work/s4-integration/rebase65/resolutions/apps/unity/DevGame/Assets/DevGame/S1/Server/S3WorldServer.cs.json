@@ -1,0 +1,22 @@
+{
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+  "baseSHA": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+  "oursSHA": "952e056474c4f0bb5e0785bd24c8bc61819ed5140fb5b86b7e516af8baa22129",
+  "theirsSHA": "ae08bc265e8a2465ac030b82b8fc64620621c18e5676365d8c35280b5420a12c",
+  "resolvedSHA": "c15bd5fe015c55186eb683d2e66544a9d41d8f12c31e2789c4537fb37a5b8930",
+  "textConflictBlocks": 11,
+  "decisions": [
+    "Разбор immutable request/operation доступен для S4 heartbeat; Mac65 NextS3Message применён сразу после раннего heartbeat ниже.",
+    "NextS3Message независим от NextIntent: view не занимает action cooldown; S4 hold обрабатывается раньше обоих в своём finite gate. Queue64/timingReject и typed S4 replies сохранены.",
+    "Mac65 queue metric совмещён с S4 vehicle fence и population/zone dispatch/typed errors.",
+    "S4 world/physics admission предшествует lane, cancellation снимает physics/queue; Mac65 lane wait/hold ownership сохранено.",
+    "Vehicle private views/territory/menu dispatch сохранены вместе с Mac65 timed view.",
+    "Lookup timing и timed replay совмещены с corpse-resolve refresh/world-edit Accepted; receipt до изменяемых token lookup.",
+    "Resolve измеряет окончательный S4 vehicle-confirm request после сохранённого receipt; fence/quote проверки не вырезаны.",
+    "LockWork/Apply timing совмещён с S4 vehicle prepare/confirmation/fence.",
+    "Timed reply сохраняет S4 world-edit Accepted/Rejected и очистку приватных transfer/trade полей.",
+    "Mac65 decrement до ReleaseInline после publication/cleanup; S4 quarantine удерживает lane/physics и его timing owner до recovery.",
+    "S4 terminal-only fallback и projection size guard сохранены; Mac65 JSON/UTF8/serialization/dispatch timing измеряет фактически отправленный payload.",
+    "API drift к Mac65 custom lane: добавлен узкий WaitAsync(TimeSpan,token) через linked deadline и существующий ticket path. S4DurableWorldFrames timeout не заменяет очередь/8ms frame budget/publication fence."
+  ]
+}

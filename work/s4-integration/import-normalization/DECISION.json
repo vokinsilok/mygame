@@ -1,0 +1,19 @@
+{
+  "evidence": [
+    "work/s4-integration/imported-axes-survey.json",
+    "work/s4-integration/imported-axes-survey18.json"
+  ],
+  "sourceFBXChanged": false,
+  "conversion": "Measured baked import maps logical(X,Y,Z) to(X,Y,-Z). Actors receive dedicated visual-only reflection wrapper; imported Avatar/skin/real curves untouched. Query/rigidbody root stays positive metric identity. Runtime aim converts actual parent matrix including reflection and uses measured pivot local forward/up basis. Static vehicles bake reflection into new local meshes/TRS/tangent/winding, then canonicalize semantic anchor axes preserving child world pose.",
+  "guards_preserved": [
+    "all frozen source pins",
+    "source root identity/unit scale",
+    "bounds1percent",
+    "anchors2mm",
+    "five real takes",
+    "shader maps",
+    "actual runtime ValidateRig/ValidateContent"
+  ],
+  "replica_afterSHA": "b6884e22d9b138bbc106cbcb7eb943c486b105d689044c34f776bbb6b88a6001",
+  "status": "IMPLEMENTED_NOT_COMPILED_OR_GAME_VERIFIED"
+}

@@ -1,0 +1,70 @@
+{
+  "version": "first-person-animation-v1",
+  "sourceOnly": true,
+  "api": [
+    "SampleNormalized(string clipName, float normalizedTime)",
+    "SetRest(bool boltOpen)",
+    "StopBlendBack(bool boltOpen, float seconds=.16)",
+    "TickBlendBack(float deltaSeconds)"
+  ],
+  "authorshipDurationsSeconds": {
+    "OpenBolt": 1.9,
+    "CloseBolt": 1.8,
+    "LoadFixedRound": 1.9
+  },
+  "serverStart": "Only after authoritative replicated WeaponAction plus its ActionEnds/action interval identify an accepted started action. Local key input does not play an accepted clip or alter ammo. Integrator computes normalized server progress and calls SampleNormalized.",
+  "finish": "Match LastWeaponOperation to the operationId and require LastWeaponResult==1 plus the authoritative bolt/ammo state. Result2/rejection/cancel/reconnect -> StopBlendBack or SetRest using the actual authoritative bolt state. Never replay duplicate operation IDs.",
+  "ownership": "Asset has no RPC, account, permission, ammo or inventory logic; server durations and authoritative transitions remain integrator-owned. Natural authored durations are not silently compressed to .6/.8 seconds.",
+  "rest": "Closed: all19 deltas identity. Open: all18 hand deltas identity, only weighted BOLT rotation65deg localY and slide+.092m localY. Explicit rest fields and Blender rest actions; no frozen intermediate grip.",
+  "normalization": "Dense30Hz samples in data; interpolation of rigid deltas, convert to each actual imported local transform via captured closed bind. C# helper contains no ACK/timeline authority.",
+  "bindCapture": "Capture v4 closed bind with camera wrapper identity scale1 and WeaponRoot(.16,-.17,.42), before animation/network pose. Common wrapper movement is allowed; competing inner rig/root animation must not write the same bones.",
+  "sourceRigPaths": "FP_ArmsRig/FP_Root/... and WeaponRoot/M700_WeaponRig/WPN_308SNIPER/ANCHOR/BOLT; full19 paths in overlay.bones",
+  "socketsWeaponLocal": {
+    "Animation_BoltKnobContactClosed": [
+      0.03320067,
+      -0.00635378,
+      0.04578915
+    ],
+    "Animation_RoundPresentation": [
+      0.045,
+      0.065,
+      0.12
+    ],
+    "Animation_RoundPreInsert": [
+      0.045,
+      0.025,
+      0.112
+    ],
+    "Animation_LoadingPort": [
+      0.01,
+      0.025,
+      0.112
+    ],
+    "Animation_RoundSeat": [
+      0.004,
+      0.02,
+      0.112
+    ]
+  },
+  "loadRoute": "Presentation outside right rail at x.045/y.065, lower outside rail to x.045/y.025, side-push into open loading port x.010/y.025, seat x.004/y.020. One visual prop; no invented removable magazine.",
+  "propVisibilitySeconds": [
+    0.3,
+    1.2
+  ],
+  "propVisualOnly": true,
+  "nativeUnityVerified": false,
+  "unityHierarchyBinding": {
+    "spaceRoot": "outer FirstPerson identity; camera +X right/+Y up/+Z forward",
+    "lookupRoot": "inner FirstPerson with fixedY180, child of outer",
+    "constructor": "new M700SourceActionPlayer(outerFirstPerson, innerFirstPerson, jsonText, roundVisualWrapper)",
+    "lookupPrefixIfSearchingFromOuter": "FirstPerson/",
+    "deltaBasis": "D_JSON=S*(worldPoseBone*inverse(worldBindBone))*S; S(x,y,z)=(x,z,y), already camera/outer space",
+    "additionalDeltaBasisRotation": "NONE — do not apply another Y180 or armatureX-90",
+    "actualPrefabReference": "Inner WeaponRoot(-.16,-.17,-.42) becomes outer(.16,-.17,.42) after fixedY180; armature/root X-90 is included in capturedBind/actualParent matrices",
+    "visualRound": "Identity wrapper direct child of outer spaceRoot; current prop mesh base already Unity+Z per integrator; no additionalY180",
+    "legacySingleRootHelper": "Passing inner as the former single wrapper found bones but applied camera-space delta in the wrong basis. Use separate roots.",
+    "details": "BASIS_HANDOFF.md",
+    "verification": "Read-only exporter/YAML math analysis; no new Unity/tests",
+    "roundRotation": "All171 clip samples plus2 rest samples currently XYZW(0,0,0,1). Helper validates shape/nonzero and Quaternion-interpolates the declared rotations."
+  }
+}

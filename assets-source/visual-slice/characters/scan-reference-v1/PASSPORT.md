@@ -1,0 +1,17 @@
+# SCAN-REFERENCE-001 — контрольный скан анатомии
+
+Статус: отдельный R&D-эталон; не собственный sculpt, NPC, gameplay avatar или готовый производственный ассет. Компонент licensed scan anatomy reference; контур/server_id N/A. Источник, права и изменения — ATTRIBUTION.md, PROVENANCE.json, upstream/License.txt и download-record.json.
+
+Исходник `SCAN-REFERENCE-001-source.blend` содержит редактируемую исходную topology и packed изображения. Экспорт `SCAN-REFERENCE-001-head.fbx` — один статический mesh/материал, 8 844 vertices / 17 684 triangles, без rig/анимации/LOD/коллизий. Подготовлен в Blender 4.5.15 LTS, CPU максимум 4 потока, без новых инструментов/пакетов.
+
+Нормализация: весь обрезанный бюст имеет высоту 0,42 м, ширину ≈0,452117 м, глубину ≈0,273869 м. Это явный выбранный физический масштаб для сравнения, а не подтверждённое измерение человека. Исходный Blender import имел высоту ≈0,00842178 в world units; применён равномерный коэффициент ≈49,870676. Исходные bounds/transform сохранены в raw-import-report.json, точный пересчёт — author-verification.json. Pivot — центр bounds XY на нижнем срезе Z=0. В Blender +Z вверх, лицо к −Y; экспорт FBX −Z forward/+Y up. Положение на высоте r3 не зашито: Unity-владелец размещает отдельный бюст в контрольной сцене, не заменяя avatar.
+
+Материал Standard/Opaque: исходный lambertian.jpg 4096² sRGB; tangent normal 2048² Non-Color, +Y/OpenGL; металлическость 0, smoothness 0,38 (roughness 0,62). Карта normal получена bake из grayscale bump-lowRes 1024² с distance 0,0005 м и strength 0,35. Она уже normal: Unity Import Type NormalMap, Create from Grayscale=false, Flip Green=false. Исходный bump не подавать как normal. Постоянная smoothness — выбранный контрольный параметр, не измеренная карта скана. Полная привязка — MATERIAL_BINDING.json.
+
+Глаза закрыты и принадлежат поверхности скана; отдельных глаз, роговицы и alpha нет. Регрессия eye Fade/Opaque из r3 к этому эталону неприменима. Брови/щетина входят в фотографическое albedo; hair groom не добавлялся. Исходное фото может сохранять собственное освещение/блики; intrinsic/de-lighting не выполнялся. SSS в материале отсутствует для простого сравнения с Standard. Микродеталь ограничена исходным 1024² bump; normal bake не создаёт измеренных новых пор.
+
+`source-front/profile/three-quarter.png` — фактический source render; `reimport-front/profile/three-quarter.png` — реальный повторный импорт FBX с явно восстановленным материалом. Геометрия, карты, свет, камеры и экспозиция одинаковы. Cycles CPU 64 samples, без denoise; это контрольные изображения с остаточным шумом, не final beauty и не Unity-доказательство. `source-bust.png` показывает полный срез. Камера/освещение сохранены в blend. Материал Cycles лишь приближает Standard; Unity цвет/normal/тон и нагрузка остаются not-verified.
+
+Воспроизведение: source/download.py загружает только перечисленные 5 файлов exact commit; source/build.py создаёт отдельный образец; source/reimport.py проверяет фактический экспорт. Перед запуском адаптировать ROOT/абсолютный путь. Внешние scripts/editor/Unity-package не скачивались и не исполнялись. Frozen snapshot не перезаписывать; для повторного опыта использовать новую папку/версию.
+
+Независимые review/QA, Unity-проверка и owner approval отсутствуют. Эксперимент не распространяется на female/rig/тело/куртку или весь мир. Следующий шаг — отдельное actual Unity-сравнение у назначенного владельца, затем решение куратора о полезности анатомического/материального эталона.

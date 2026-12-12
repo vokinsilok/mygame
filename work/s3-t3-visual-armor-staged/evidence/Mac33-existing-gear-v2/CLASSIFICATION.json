@@ -1,0 +1,74 @@
+{
+  "purpose": "devgame-s3-gear33-derived-actual-angle-classification-v1",
+  "original_macro_status": "FAILED",
+  "original_failure": "ACTUAL_FRAME_GEOMETRY_PENDING_FAIL",
+  "original_summary": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-visual-armor-staged/existing-gear/runs/gear-two-c4f3b9d84f304c2abbc0ea5773a85692/summary.json",
+    "sha256": "128db9e6d654922ad6b713a7dd344044e29fb2bbcb9e0bd83ed7729bd19ca160"
+  },
+  "original_progress": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-visual-armor-staged/existing-gear/runs/gear-two-c4f3b9d84f304c2abbc0ea5773a85692/gear-progress.json",
+    "sha256": "b58fdbec2989e958e67d354b61fae1c7cf655769b2f007434d0a318c7c73144e"
+  },
+  "original_pending_labels": [
+    "remote-front-before-equip",
+    "remote-front-armor-only",
+    "remote-front-both-equipped",
+    "remote-rear-both-equipped",
+    "remote-front-restored-original-clothes"
+  ],
+  "actual_view_mapping": [
+    {
+      "actual_view": "rear",
+      "raw_path": "work/s3-t3-stand/stands/t3-r1/private/native-1d0bca2e3039439390215b673d0df82d/step-0020.png",
+      "raw_sha256": "ac3ecf9c74f216a0bae3b034f5e496ca41aacc515215426aaee2e0038407ab36",
+      "original_requested_view": "front",
+      "original_geometric_framing_met": false,
+      "actual_camera_dot": 0.9911076549473785,
+      "actual_subject_facing_dot": -0.9999909117059465,
+      "threshold_predicates": {
+        "camera_dot_at_least_point85": true,
+        "front": false,
+        "side": false,
+        "rear": true
+      },
+      "image_unmodified": true
+    },
+    {
+      "actual_view": "side",
+      "raw_path": "work/s3-t3-stand/stands/t3-r1/private/native-1d0bca2e3039439390215b673d0df82d/step-0028.png",
+      "raw_sha256": "617332d78aaf073bc8fc8f39ed2f7c707e2b1de4ea4cf2a44126a53852695c91",
+      "original_requested_view": "side",
+      "original_geometric_framing_met": true,
+      "actual_camera_dot": 0.9261428466980438,
+      "actual_subject_facing_dot": -0.08108208481008934,
+      "threshold_predicates": {
+        "camera_dot_at_least_point85": true,
+        "front": false,
+        "side": true,
+        "rear": false
+      },
+      "image_unmodified": true
+    },
+    {
+      "actual_view": "front",
+      "raw_path": "work/s3-t3-stand/stands/t3-r1/private/native-1d0bca2e3039439390215b673d0df82d/step-0036.png",
+      "raw_sha256": "2175263c3f6a74a7fafb22ba704f1a559f2fbf1c852be05f79947e669a434ec0",
+      "original_requested_view": "rear",
+      "original_geometric_framing_met": false,
+      "actual_camera_dot": 0.9769078200285556,
+      "actual_subject_facing_dot": 0.8503839063106315,
+      "threshold_predicates": {
+        "camera_dot_at_least_point85": true,
+        "front": true,
+        "side": false,
+        "rear": false
+      },
+      "image_unmodified": true
+    }
+  ],
+  "independent_review_scope": "Raw FRONT36/SIDE28/REAR20 accepted for missingremoteattachments P2, notfinalart/backpanelgeometry/fullanimation audit. OriginalmacroFAIL remains.",
+  "original_images_metadata_thresholds_modified": false,
+  "new_repeated_equip_for_labels_needed": false,
+  "whole_T3_go": false
+}

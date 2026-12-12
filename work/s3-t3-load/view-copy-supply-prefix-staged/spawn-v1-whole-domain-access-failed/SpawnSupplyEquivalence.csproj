@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><NuGetAudit>false</NuGetAudit><EnableDefaultCompileItems>false</EnableDefaultCompileItems><AssemblyName>SpawnSupplyEquivalence</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ProgramSpawn.cs" /><Compile Include="OldSpawnDomain.cs" /><Compile Include="NewSpawnDomain.cs" /><Compile Include="OldSpawnExtracted.cs" /><Compile Include="NewSpawnExtracted.cs" />
+    <Reference Include="ScenarioFixture"><HintPath>../fresh-baseline-decoder-staged/cache/Release/net10.0/ScenarioFixture.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>../fresh-baseline-decoder-staged/cache/Release/net10.0/Newtonsoft.Json.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

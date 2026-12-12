@@ -1,0 +1,156 @@
+--- before/load-clients-storage-resource-audit-v6.py
++++ load-clients-storage-busy-retry-v7.py
+@@ -31,7 +31,11 @@
+ native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v6-head-wake-wait-refresh-cleanup-parking-resource-audit'
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v7-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry'
++PARTICIPANT_BUSY_ERROR = 'Участник занят другим действием. Повторите позже'
++REQUEST_ATTEMPT_LIMIT = 4
++REQUEST_RETRY_DELAY_SECONDS = .25
++REQUEST_LOGICAL_TIMEOUT_SECONDS = 25
+ TRAFFIC_LAYOUT_SHA256 = '44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64'
+ TRAFFIC_BOUNDS_SHA256 = 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9'
+ STORAGE_PERIMETER_POSES = {**{i: (-7.5 + i * 1.5, -3.0) for i in range(11)},
+@@ -143,6 +147,10 @@
+         self.last_activity = None
+         self.steps = deque(maxlen=8)
+         self.counts = Counter()
++        self.request_busy_counts = Counter()
++        self.request_busy_actions = {key: Counter() for key in ('rejections', 'retry_attempts', 'successful_requests')}
++        self.request_busy_first_rejection = self.request_busy_first_success = None
++        self.request_terminal_error = None
+         self.expenses = self.fees = 0
+         self.supply_use_acks = {}
+         self.last_supply_uid = None
+@@ -278,11 +286,21 @@
+         return ((self.rest_phase in {'sleep_requested', 'wake_requested'} and elapsed <= 25)
+                 or (self.rest_phase == 'resuming' and self.latest.get('sleeping') is False and elapsed <= 45))
+ 
+-    async def command(self, kind, timeout=25, existing=False, **payload):
++    async def command(self, kind, timeout=25, existing=False, _allow_request_error=False, **payload):
++        if _allow_request_error and kind != 'request':
++            raise ValueError('NATIVE_REQUEST_RETRY_KIND_INVALID')
+         if self.sequence >= 4094:
+             raise ValueError('COMMAND_BUDGET_EXHAUSTED')
+         self.sequence += 1
+-        if kind in {'request', 'item-action'}:
++        if kind == 'request' and 'operation' in payload:
++            operation = payload['operation']
++            try:
++                parsed = uuid.UUID(operation) if type(operation) is str else None
++            except ValueError:
++                parsed = None
++            if parsed is None or parsed.int == 0 or str(parsed) != operation:
++                raise ValueError('NATIVE_REQUEST_OPERATION_INVALID')
++        elif kind in {'request', 'item-action'}:
+             payload['operation'] = str(uuid.uuid5(self.namespace, f'{self.ordinal}:{self.sequence}:{kind}'))
+         outgoing = dict(payload, purpose=PURPOSE, run_id=self.values['run_id'], server_id=self.values['server'],
+                         sequence=self.sequence, expected_owner=self.owner, kind=kind,
+@@ -307,8 +325,14 @@
+                 action = payload.get('action')
+                 allowed = ({'wake_observed', 'wake_already_awake'} if action == 'Wake'
+                            else {'sleep_observed'} if action == 'Sleep' else {expected})
++                if kind == 'request' and _allow_request_error:
++                    allowed.add('response_error')
+                 if full.get('failure') or full.get('status') not in allowed:
+                     raise ValueError('NATIVE_ACTION_FAILED')
++                if kind == 'request' and _allow_request_error:
++                    response = full.get('response')
++                    if not isinstance(response, dict) or response.get('operation') != payload['operation']:
++                        raise ValueError('NATIVE_REQUEST_OPERATION_MISMATCH')
+                 if action in {'Sleep', 'Wake'}:
+                     if full.get('response', {}).get('ack_observed') is not False:
+                         raise ValueError('REST_RECEIPT_MUST_NOT_BE_CLAIMED')
+@@ -322,9 +346,10 @@
+                 elif kind not in {'move', 'wait', 'menu', 'arrival'}:
+                     raise ValueError('FULL_COMMAND_RESPONSE_MISSING')
+                 self.completed_commands += 1
+-                self.counts[payload.get('action', kind)] += 1
++                if full.get('status') != 'response_error':
++                    self.counts[payload.get('action', kind)] += 1
+                 if len(self.steps) == self.steps.maxlen:
+-                    # Только успешно прочитанные собственные step. Failed/current сохранены.
++                    # Только валидированные собственные replies; непрочитанный failed/current сохранён.
+                     self.steps.popleft().unlink(missing_ok=True)
+                 self.steps.append(step)
+                 return full
+@@ -344,8 +369,63 @@
+         if len(identifiers) != len(set(identifiers)):
+             raise ValueError('DUPLICATE_ITEM_UID')
+ 
++    def pin_request_busy_step(self, full, operation):
++        step = self.directory / f'step-{full["sequence"]:04}.json'
++        proof = {'path': str(step), 'sha256': hashlib.sha256(step.read_bytes()).hexdigest(),
++                 'sequence': full['sequence'], 'operation': operation}
++        # Не более FIRST busy + его same-operation success вне прежней deque8 на actor.
++        self.steps.remove(step)
++        return proof
++
+     async def request(self, action, **args):
+-        return await self.command('request', action=action, args=args)
++        # UUID совпадает с прежней ПЕРВОЙ command(request); на retries меняется только control sequence.
++        operation = str(uuid.uuid5(self.namespace, f'{self.ordinal}:{self.sequence + 1}:request'))
++        deadline = time.monotonic() + REQUEST_LOGICAL_TIMEOUT_SECONDS
++        last_error, successful = None, False
++        try:
++            for attempt in range(REQUEST_ATTEMPT_LIMIT):
++                remaining = deadline - time.monotonic()
++                if remaining <= 0:
++                    raise ValueError('NATIVE_COMMAND_DEADLINE')
++                if attempt:
++                    if self.sequence >= 4094:
++                        raise ValueError('COMMAND_BUDGET_EXHAUSTED')
++                    self.request_busy_counts['retry_attempts'] += 1
++                    self.request_busy_actions['retry_attempts'][action] += 1
++                full = await self.command('request', timeout=remaining, _allow_request_error=True,
++                                          operation=operation, action=action, args=args)
++                if full['status'] == 'response_received':
++                    successful = True
++                    if attempt:
++                        self.request_busy_counts['successful_requests'] += 1
++                        self.request_busy_actions['successful_requests'][action] += 1
++                    if (self.request_busy_first_rejection is not None
++                            and self.request_busy_first_rejection['operation'] == operation
++                            and self.request_busy_first_success is None):
++                        self.request_busy_first_success = self.pin_request_busy_step(full, operation)
++                    return full
++                if full['status'] == 'response_error':
++                    last_error = full
++                if full['response'].get('error') != PARTICIPANT_BUSY_ERROR:
++                    raise ValueError('NATIVE_ACTION_FAILED')
++                self.request_busy_counts['rejections'] += 1
++                self.request_busy_actions['rejections'][action] += 1
++                if self.request_busy_first_rejection is None:
++                    self.request_busy_first_rejection = self.pin_request_busy_step(full, operation)
++                if attempt + 1 == REQUEST_ATTEMPT_LIMIT:
++                    raise ValueError('NATIVE_ACTION_FAILED')
++                if deadline - time.monotonic() <= REQUEST_RETRY_DELAY_SECONDS:
++                    raise ValueError('NATIVE_COMMAND_DEADLINE')
++                await asyncio.sleep(REQUEST_RETRY_DELAY_SECONDS)
++        finally:
++            if not successful and last_error is not None:
++                step = self.directory / f'step-{last_error["sequence"]:04}.json'
++                # Выполняется до внешнего storage finally; FIRST busy может быть уже вне deque.
++                if step in self.steps:
++                    self.steps.remove(step)
++                self.request_terminal_error = {
++                    'path': str(step), 'sha256': hashlib.sha256(step.read_bytes()).hexdigest(),
++                    'sequence': last_error['sequence'], 'operation': operation, 'status': last_error['status']}
+ 
+     async def start(self):
+         native.write_private(self.directory / 'control.json', dict(purpose=PURPOSE, run_id=self.values['run_id'],
+@@ -627,6 +707,12 @@
+         return {'ordinal': self.ordinal, 'owner_public_id': self.owner, 'native_directory': str(self.directory),
+                 'commands': self.completed_commands, 'movement_metres': round(self.movement_metres, 3),
+                 'actions': dict(self.counts), 'fees': self.fees, 'purchases': self.expenses,
++                'request_busy_retry': {key: self.request_busy_counts[key]
++                    for key in ('rejections', 'retry_attempts', 'successful_requests')} | {
++                    'actions': {key: dict(value) for key, value in self.request_busy_actions.items()},
++                    'first_rejection': self.request_busy_first_rejection,
++                    'same_operation_success': self.request_busy_first_success},
++                'request_terminal_error': self.request_terminal_error,
+                 'supply_use_acks': self.supply_use_acks, 'last_supply_uid': self.last_supply_uid,
+                 'storage_role': self.storage_role, 'storage_phase': self.storage_phase,
+                 'storage_pending': self.storage_pending, 'storage_actual_returned': self.storage_actual_returned,

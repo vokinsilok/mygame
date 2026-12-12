@@ -1,0 +1,598 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "run_id": "4ecfdf74f82b4ea8aef81413cc001ef4",
+  "route_id": "corpse-photo-far-side-back-v2",
+  "steps": [
+    {
+      "id": "ordinary-continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30,
+      "expect": {
+        "arrival_selection_allowed": false
+      }
+    },
+    {
+      "id": "close-menu",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 30
+    },
+    {
+      "id": "baseline",
+      "kind": "snapshot",
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0
+      }
+    },
+    {
+      "id": "baseline-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "response.self.money": 100000,
+        "response.self.publicId": {
+          "$ref": "initial.owner_public_id"
+        }
+      }
+    },
+    {
+      "id": "side-move-1",
+      "kind": "move",
+      "x": 15.25,
+      "z": -8,
+      "tolerance": 0.35,
+      "sprint": false,
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        }
+      }
+    },
+    {
+      "id": "side-move-2",
+      "kind": "move",
+      "x": 14.5,
+      "z": -8,
+      "tolerance": 0.35,
+      "sprint": false,
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        }
+      }
+    },
+    {
+      "id": "side-focus",
+      "kind": "manual",
+      "seconds": 5,
+      "timeout": 10,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        }
+      }
+    },
+    {
+      "id": "side-camera",
+      "kind": "snapshot",
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        }
+      }
+    },
+    {
+      "id": "side-frame",
+      "kind": "capture",
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        },
+        "capture.actual_screen_readback": true,
+        "capture.graphics_device": "Metal",
+        "capture.focused_at_capture": true,
+        "capture.owner_ready_at_capture": true,
+        "capture.avatar_camera_present": true
+      }
+    },
+    {
+      "id": "back-move-1",
+      "kind": "move",
+      "x": 9,
+      "z": -14.5,
+      "tolerance": 0.35,
+      "sprint": false,
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        }
+      }
+    },
+    {
+      "id": "back-move-2",
+      "kind": "move",
+      "x": 9,
+      "z": -13.5,
+      "tolerance": 0.35,
+      "sprint": false,
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        }
+      }
+    },
+    {
+      "id": "back-focus",
+      "kind": "manual",
+      "seconds": 5,
+      "timeout": 10,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        }
+      }
+    },
+    {
+      "id": "back-camera",
+      "kind": "snapshot",
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        }
+      }
+    },
+    {
+      "id": "back-frame",
+      "kind": "capture",
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        },
+        "capture.actual_screen_readback": true,
+        "capture.graphics_device": "Metal",
+        "capture.focused_at_capture": true,
+        "capture.owner_ready_at_capture": true,
+        "capture.avatar_camera_present": true
+      }
+    },
+    {
+      "id": "final-view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "response.self.money": 100000,
+        "response.self.publicId": {
+          "$ref": "initial.owner_public_id"
+        },
+        "response.inventory.items": {
+          "$ref": "baseline-view.response.inventory.items"
+        }
+      }
+    },
+    {
+      "id": "final-owner",
+      "kind": "snapshot",
+      "timeout": 30,
+      "expect": {
+        "owner_public_id": {
+          "$ref": "initial.owner_public_id"
+        },
+        "ready": true,
+        "life": 0,
+        "blood": 5000.0,
+        "money": 100000,
+        "inventory_count": 18,
+        "shots": 0,
+        "weapon_template": 0,
+        "sleeping": false,
+        "medical.body_health": [
+          40.0,
+          100.0,
+          80.0,
+          60.0,
+          60.0,
+          80.0,
+          80.0
+        ],
+        "medical.body_bleeding": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "medical.shock": 0.0,
+        "medical.pain": 0.0,
+        "medical.fractures": 0,
+        "medical.stabilized_fractures": 0,
+        "inventory": {
+          "$ref": "baseline.inventory"
+        }
+      }
+    }
+  ]
+}

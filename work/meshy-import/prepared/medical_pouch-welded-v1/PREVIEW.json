@@ -1,0 +1,37 @@
+{
+  "renderer": "Blender Cycles CPU",
+  "threads": 2,
+  "samples": 16,
+  "singleSidedNeutralOverride": true,
+  "sameCameraLightsPerView": true,
+  "images": [
+    {
+      "file": "old-bad-8k-front-neutral.png",
+      "model": "OldBad8k_LOD0_ComparisonOnly",
+      "view": "front"
+    },
+    {
+      "file": "welded-20k-front-neutral.png",
+      "model": "Medkit_LOD0",
+      "view": "front"
+    },
+    {
+      "file": "old-bad-8k-back-neutral.png",
+      "model": "OldBad8k_LOD0_ComparisonOnly",
+      "view": "back"
+    },
+    {
+      "file": "welded-20k-back-neutral.png",
+      "model": "Medkit_LOD0",
+      "view": "back"
+    }
+  ],
+  "unityScreenshot": false,
+  "humanVisualReviewCompleted": false,
+  "agentVisualReviewCompleted": true,
+  "findings": {
+    "front": "На старом 8k крупные треугольные щели и фасетки воспроизведены. На welded20k при том же свете/камере крупные разрывы не видны, силуэт и ручка непрерывны.",
+    "back": "Крупных разрывов старого масштаба не видно. Некоторые складки/неровности формы сохраняются; 32 boundary edges топологически остаются.",
+    "scope": "Только нейтральный single-sided Blender preview front/back; не Unity, не доказательство полностью закрытой сетки или принятия арта."
+  }
+}

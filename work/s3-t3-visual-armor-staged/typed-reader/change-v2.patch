@@ -1,0 +1,95 @@
+--- read-armor.py
++++ read-armor-v2.py
+@@ -66,14 +66,21 @@
+ 
+ def progress(ref):
+     d=read(ref);need(d['run_id']==RUN and d['server_id']==SERVER and d['result']['readonly_inspection'] is True,'PROGRESS_NAMESPACE')
+-    rows=[r for r in d['result']['documents'] if r['name']=='progress'];need(len(rows)==1 and rows[0]['persisted'] is True and rows[0]['typed_state']['ServerId']==SERVER,'SAVED_PROGRESS');return rows[0]['typed_state']
++    rows=[r for r in d['result']['documents'] if r['name']=='progress'];need(len(rows)==1 and rows[0]['persisted'] is True and rows[0]['typed_state']['ServerId']==SERVER,'SAVED_PROGRESS');return rows[0]
++
++def normalized_progress(state):
++    result=copy.deepcopy(state)
++    for key in ('ProcessedEvents','ProcessedOperations'):
++        ids=[guid(i) for i in result[key]];need(len(ids)==len(set(ids)),'UNIQUE_PROGRESS_HASHSET');result[key]=sorted(ids)
++    return result
++
+ 
+ def main():
+     global OUT
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--execute-owned-readonly',action='store_true')
+     for name in ('inputs','inputs-sha256','manifest-sha256','output'):p.add_argument('--'+name,required=True)
+     a=p.parse_args();need(a.execute_owned_readonly,'ROOT_READONLY_FLAG')
+-    m=read({'path':str(HERE/'manifest.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
++    m=read({'path':str(HERE/'manifest-v2.json'),'sha256':a.manifest_sha256});need(digest(__file__)==m['reader_sha256'],'REVIEWED_READER')
+     b=read({'path':a.inputs,'sha256':a.inputs_sha256});need(b.get('execution_ready') is True and b['run_id']==RUN and b['server_id']==SERVER,'REVIEWED_INPUTS_PENDING')
+     signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('READONLY60')));signal.alarm(60)
+     need(all(digest(ROOT/n)==h for n,h in m['source_sha256'].items()),'SOURCE_PINS')
+@@ -131,26 +138,34 @@
+         if i==47:
+             for r in purchases:
+                 expected=dict(uid=r['issued_UID'],template=r['catalog'],quantity=1,slot='Storage',parent_uid=ZERO,water_ml=0,h=100,m=100,bolt=0,chamber=0,charge_seconds=0,contaminated=False,origin='npc');need(new[r['issued_UID']]==expected,'EXACT_NEW_TYPED_NPC_ROOT')
+-    oldp=progress(b['world_before']);newp=progress(b['world_after']);reputation_deltas={}
++    olddoc=progress(b['world_before']);newdoc=progress(b['world_after']);oldp=olddoc['typed_state'];newp=newdoc['typed_state'];expected_progress=copy.deepcopy(oldp);reputation_deltas={};played={}
+     for actor in (BUYER,OBSERVER):
+-        x=copy.deepcopy(oldp['Characters'][actor]);y=copy.deepcopy(newp['Characters'][actor]);need(0<=y.pop('PlayedSeconds')-x.pop('PlayedSeconds')<=600,'BOUNDED_PLAYED_SECONDS')
++        x=copy.deepcopy(oldp['Characters'][actor]);y=copy.deepcopy(newp['Characters'][actor]);new_seconds=y.pop('PlayedSeconds');played[actor]=new_seconds-x.pop('PlayedSeconds');need(0<=played[actor]<=600,'BOUNDED_PLAYED_SECONDS')
+         if actor==BUYER:
+             reps=x['Reputation'];matches=[r for r in reps if r['NpcId']=='zastava-trader' and r['GroupId']==ZERO]
+             if not matches:reps.append(dict(NpcId='zastava-trader',GroupId=ZERO,Value=0,TradeRemainder=0,DamageMilliHpRemainder=0));matches=[reps[-1]]
+             need(len(matches)==1,'ONE_TRADER_REPUTATION');rep=matches[0]
+             for purchase in purchases:
+                 value=rep['Value'];turnover=rep['TradeRemainder']+purchase['quoted_Total'];rep['TradeRemainder']=turnover%1000;rep['Value']=max(-1000,min(1000,value+turnover//1000));reputation_deltas[purchase['buy_operation']]=rep['Value']-value
+-        need(x==y,'EXACT_SOURCE_REPUTATION_AND_OTHER_PROGRESS')
++        need(x==y,'EXACT_SOURCE_REPUTATION_AND_OTHER_PROGRESS');expected_progress['Characters'][actor]=dict(x,PlayedSeconds=new_seconds)
+     buyops={r['buy_operation'] for r in purchases};newreps=[r for r in newp['ReputationEvents'] if r not in oldp['ReputationEvents']]
+     need(all(r in newp['ReputationEvents'] for r in oldp['ReputationEvents']) and {r['EventId'] for r in newreps}==buyops and len(newreps)==2 and buyops<=set(newp['ProcessedEvents']),'ONLY_TWO_TRADE_REPUTATION_EVENTS')
++    initial=normalized_progress(oldp);actual=normalized_progress(newp);trade_progress={derived(op,'progress') for op in buyops}
++    need(not buyops.intersection(initial['ProcessedEvents']) and actual['ProcessedEvents']==sorted(set(initial['ProcessedEvents'])|buyops),'EXACT_TWO_PROCESSED_TRADE_EVENTS')
++    old_operations=set(initial['ProcessedOperations']);new_operations=set(actual['ProcessedOperations'])
++    need(old_operations<=new_operations and not trade_progress.intersection(old_operations) and trade_progress<=new_operations,'PRESERVED_OLD_EXACT_TRADE_OPERATIONS')
++    clockops=new_operations-old_operations-trade_progress;need(len(clockops)<=128 and clockops.isdisjoint(ops) and 5*len(clockops)<=sum(played.values()) and bool(clockops)==bool(sum(played.values())),'BOUNDED_SOURCE_CLOCK_OPERATIONS_ONLY')
++    expected_progress['ProcessedEvents']=list(set(initial['ProcessedEvents'])|buyops);expected_progress['ProcessedOperations']=list(old_operations|trade_progress|clockops);decoded_reputation={};clock_proof=[]
+     spec=importlib.util.spec_from_file_location('armor_readonly_iso',ROOT/'tools/s3/isolated-world.py');iso=importlib.util.module_from_spec(spec);spec.loader.exec_module(iso)
+     v=iso.load('t3-r1');db='s3qa_'+RUN+'_world';need(v['run_id']==RUN and v['server']==SERVER and v['world_database']==db,'EXACT_DATABASE')
+     selected=','.join("'"+op+"'::uuid" for op in ops);events=','.join("'"+derived(op,'s3-event-receipt')+"'::uuid" for op in buyops)
++    clock_ids=','.join("'"+op+"'::uuid" for op in clockops) or 'NULL';progress_entity=derived(SERVER,'s3-progress')
+     sql=f"""BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
+ SET LOCAL statement_timeout='5000ms';
+ SELECT json_build_object('readonly',current_setting('transaction_read_only'),'isolation',current_setting('transaction_isolation'),'database',current_database(),'role',current_user,
+ 'marker',(SELECT row_to_json(q) FROM (SELECT purpose,run_id::text,server_id::text,database_kind FROM devgame_s3_qa.isolation WHERE singleton=true)q),
+ 'rows',(SELECT json_agg(row_to_json(q)) FROM (SELECT operation_id::text,character_id::text,version,committed_at,encode(result,'hex') result_hex,encode(fingerprint,'hex') fingerprint_sha256,encode(world_receipt,'hex') world_receipt_hex FROM devgame_world.operations WHERE server_id='{SERVER}'::uuid AND operation_id IN ({selected}) ORDER BY committed_at LIMIT 9)q),
++'clock_rows',(SELECT json_agg(row_to_json(q)) FROM (SELECT operation_id::text,character_id::text,version,encode(result,'hex') result_hex,encode(fingerprint,'hex') fingerprint_sha256,encode(world_receipt,'hex') world_receipt_hex FROM devgame_world.operations WHERE server_id='{SERVER}'::uuid AND operation_id IN ({clock_ids}) ORDER BY committed_at LIMIT 129)q),
+ 'events',(SELECT json_agg(row_to_json(q)) FROM (SELECT entity_id::text,kind,version,format_version,tombstone,encode(payload,'hex') payload_hex FROM devgame_world.entities WHERE server_id='{SERVER}'::uuid AND entity_id IN ({events}) ORDER BY entity_id LIMIT 3)q));
+ ROLLBACK;"""
+     destination=Path(a.output);need(destination.parent==PRIVATE and re.fullmatch('armor-durable-[0-9a-f]{32}',destination.name) and not destination.exists() and not any(q.is_symlink() for q in (destination,*destination.parents)),'NEW_OWN_PRIVATE_OUTPUT');destination.mkdir(mode=0o700);OUT=destination
+@@ -168,15 +183,28 @@
+             s=Wire(raw);need(s.text()=='S2_INTENT_1' and s.number('<i')==18 and str(uuid.UUID(bytes_le=s.take(16)))==expected['UID'] and s.number('<Q')==expected['target'] and s.number('<i')==1,'ACTUAL_EQUIP_RECEIPT');message=s.text();need(s.pos==len(raw),'S2_RESULT_END')
+         else:
+             receipt=json.loads(raw);need(set(receipt)=={'kind','intent','message'} and receipt['kind']=='S3_INTENT_1' and receipt['intent']==expected[kind+'_source_intent_sha256'],'ACTUAL_S3_RESULT_SOURCE_REQUEST_HASH');message=receipt['message']
+-        if kind=='shop-buy':need(entities.get(derived(op,'s3-event-receipt'))==1,'TRADE_EVENT_ATOMIC_RECEIPT_VERSION1')
++        if kind=='shop-buy':need(entities.get(derived(op,'s3-event-receipt'))==1 and olddoc['Version']<entities.get(progress_entity,0)<=newdoc['Version'],'TRADE_EVENT_ATOMIC_RECEIPT_VERSION1')
+         receipts.append(dict(operation=op,kind=kind,actor=BUYER,version=row['version'],fingerprint_sha256=row['fingerprint_sha256'],result_sha256=hashlib.sha256(raw).hexdigest(),committed_characters=chars,committed_entities=entities,message=message))
+     for row in d['events']:
+         need(row['kind']=='s3-event-receipt' and row['version']==row['format_version']==1 and row['tombstone'] is False,'IMMUTABLE_PRODUCTION_TRADE_EVENT')
+         event=json.loads(bytes.fromhex(row['payload_hex']));op=event['OperationId'];e=event['Event'];need(op in buyops and row['entity_id']==derived(op,'s3-event-receipt') and event['ServerId']==SERVER and event['ActorId']==BUYER and event['EventId']==op,'EXACT_TRADE_EVENT_OWNER')
+         need(e['Id']==op and e['Actor']==BUYER and e['Kind']==6 and e['Skill']==8 and e['Quantity']==1 and e['TradeTurnover']==ops[op][1]['quoted_Total'] and e['NpcId']=='zastava-trader' and e['TargetCharacter']==ZERO and e['ReputationGroupIds']==[] and e['Successful'] is e['AwardSimpleActionXp'] is True,'NORMAL_TRADE_XP_EVENT')
+         reps=[r for r in newreps if r['EventId']==op];need(len(reps)==1 and reps[0]['Actor']==BUYER and reps[0]['NpcId']==e['NpcId'] and reps[0]['TradeTurnover']==e['TradeTurnover'] and reps[0]['Unix']==e['Unix'] and reps[0]['GroupId']==reps[0]['TargetCharacter']==ZERO and reps[0]['ValueDelta']==reputation_deltas[op] and reps[0]['DamageMilliHp']==reps[0]['AttackPenalty']==0 and reps[0]['Hostile'] is reps[0]['Killed'] is False,'EXACT_ACTUAL_REPUTATION_EVENT')
++        decoded_reputation[op]=dict(EventId=e['Id'],Actor=e['Actor'],TargetCharacter=e['TargetCharacter'],GroupId=ZERO,NpcId=e['NpcId'],Unix=e['Unix'],TradeTurnover=e['TradeTurnover'],DamageMilliHp=e['DamageMilliHp'],AttackPenalty=e['AttackPenalty'],ValueDelta=reputation_deltas[op],Hostile=e['Hostile'],Killed=e['Killed'])
++        need(reps[0]==decoded_reputation[op],'COMPLETE_SOURCE_REPUTATION_EVENT_DTO')
++    clocks=d['clock_rows'] or [];need(len(clocks)==len(clockops) and {r['operation_id'] for r in clocks}==clockops,'EXACT_ALL_CLOCK_PK_ROWS')
++    for row in clocks:
++        op=row['operation_id'];actor=row['character_id'];need(actor in (BUYER,OBSERVER) and re.fullmatch('[0-9a-f]{64}',row['fingerprint_sha256']),'ONLY_OWN_CLOCK_ACTOR')
++        w=Wire(bytes.fromhex(row['world_receipt_hex']));need(w.number('<i')==1,'CLOCK_WORLD_FORMAT1');chars=w.versions(1);entities=w.versions(0)
++        need(w.pos==len(w.raw) and set(chars)<={BUYER,OBSERVER} and chars.get(actor)==row['version'] and olddoc['Version']<entities.get(progress_entity,0)<=newdoc['Version'],'CLOCK_OWN_COMMITTED_PROGRESS')
++        need(all(before[i]['version']<version<=after[i]['version'] for c,version in chars.items() for i in ([47] if c==BUYER else [48])),'CLOCK_INSIDE_TYPED_CAPTURE_VERSIONS')
++        raw=bytes.fromhex(row['result_hex']);need(len(raw)<=4096,'CLOCK_RESULT4K');r=json.loads(raw)
++        need(r==dict(kind='S3_INTENT_1',intent='played-time:'+op,message='Наигранное время сохранено'),'ACTUAL_SOURCE_PLAYED_TIME_RECEIPT')
++        clock_proof.append(dict(operation=op,actor=actor,fingerprint_sha256=row['fingerprint_sha256'],result_sha256=hashlib.sha256(raw).hexdigest(),committed_characters=chars,committed_entities=entities))
++    expected_progress['ReputationEvents'] += [decoded_reputation[r['buy_operation']] for r in purchases]
++    need(normalized_progress(expected_progress)==actual,'FULL_PROGRESS_MODULE_EXACT_NORMALIZED_SOURCE_DELTA')
+     need(all(digest(ROOT/n)==h for n,h in sources.items()) and all(digest(ROOT/n)==h for n,h in m['source_sha256'].items()) and all(digest(Path(n))==h for n,h in SEEN.items()),'SOURCE_INPUTS_EXACT_AFTER')
+-    save('summary.json',dict(status='SCOPED_ARMOR_TYPED_RECEIPTS_PASS_REVIEW_PENDING',run_id=RUN,server_id=SERVER,inputs_sha256=a.inputs_sha256,reader_sha256=digest(__file__),native_steps=steps,spent=phase['spent'],new_UIDs=phase['new_UIDs'],receipts=receipts,source_reconstructed_request_not_raw_outbound=True,full_Wtx_fingerprint_rehashed=False,direct_replay_tested=False,human_armor_fit_and_whole_T3_PASS=False))
++    save('summary.json',dict(status='SCOPED_ARMOR_TYPED_RECEIPTS_PASS_REVIEW_PENDING',run_id=RUN,server_id=SERVER,inputs_sha256=a.inputs_sha256,reader_sha256=digest(__file__),native_steps=steps,spent=phase['spent'],new_UIDs=phase['new_UIDs'],receipts=receipts,clock_receipts=clock_proof,played_seconds=played,full_progress_normalized_exact=True,source_reconstructed_request_not_raw_outbound=True,full_Wtx_fingerprint_rehashed=False,direct_replay_tested=False,human_armor_fit_and_whole_T3_PASS=False))
+     signal.alarm(0);print(json.dumps({'output':str(OUT),'summary_sha256':digest(OUT/'summary.json'),'readonly':True,'receipt_rows':8}))
+ 
+ if __name__=='__main__':

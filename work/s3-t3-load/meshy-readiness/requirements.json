@@ -1,0 +1,433 @@
+{
+  "purpose": "devgame-s3-load-meshy-readiness-v1",
+  "status": "SOURCE_ONLY_NOT_READY_TO_EXECUTE",
+  "ready_to_execute": false,
+  "executed": false,
+  "active_writes": false,
+  "input_sha256": {
+    "work/meshy-integration/PROMOTION-r2.json": "816aec757c00963ca4fab5435bdc9dcf404c599043eddafcf85f7f8258ae9c08",
+    "work/meshy-integration/PreviewProject/MeshyPreviewEvidence/SCENE_CONTRACT.json": "26bfc468500c02264810a8e81b03dd92d690b909f99950088baff2f96685838b",
+    "work/meshy-integration/Builds/MacMeshy-r2/BUILD_HASHES.json": "6cdbc36fcbb0da0ce1d3280b16c5bee55232860ff4f044de23d2e2a3716ff903",
+    "work/s3-t3-load/load-sites.json": "f52f1d7cca61c0bdcbf440fdf5d94251c75cfce3e7a240264b88f4b4520ebb09",
+    "work/s3-t3-metrics-prep/controllerfix-manifest.json": "95b80534d4b23b551a71dbac9e781b9ed4a366592594e58e7ec7c46b849d4e01"
+  },
+  "current_source_preimages": {
+    "tools/s3/load-clients.py": "32f60236f8ab1f3ea2c9a84b9a665770e9ebcb7416320c27e9aff39a26377711",
+    "tools/s3/load-metrics.py": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+    "tools/s3/run-isolated.py": "e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b",
+    "tools/s3/isolated-world.py": "f629a5d364ea541c2ae59c71397b20a7500fb51f1962d134f004dbcacaad18ab",
+    "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs": "e1503914ceff2b6caff35738f7f60014684ae51c82355801dbb4166bbc76d1ef"
+  },
+  "reference_only": {
+    "promotion_status": "STAGED_NOT_APPLIED_NATIVE_PENDING",
+    "promotion_files": 78,
+    "do_not_overlay": [
+      "Assets/DefaultNetworkPrefabs.asset",
+      "Packages/*",
+      "ProjectSettings/*",
+      "Assets/DevGame/S1/Editor/S3Meshy*"
+    ],
+    "meshyr2_build_files": 312,
+    "meshyr2_build_manifest_sha256": "6cdbc36fcbb0da0ce1d3280b16c5bee55232860ff4f044de23d2e2a3716ff903",
+    "meshyr2_preview_executable_sha256": "90dc4876e9db5a87d699fd5e3d3b8cd0bc441b6a62df750ae343168aef4c1e01",
+    "meshyr2_manifest_ingame_verified": false,
+    "original_report": {
+      "path": "work/s3-t3-load/load-sites.json",
+      "sha256": "f52f1d7cca61c0bdcbf440fdf5d94251c75cfce3e7a240264b88f4b4520ebb09",
+      "scene": "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity",
+      "selected_count": 50,
+      "runtime_verified": false
+    }
+  },
+  "scene_contract": {
+    "static_only": true,
+    "before_scene": "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity",
+    "after_scene": "Assets/DevGame/S3/Scenes/S3_Meshy.unity",
+    "collider_count": 340,
+    "colliders_byte_equal_in_json": true,
+    "anchors_count": 6,
+    "anchors_equal": true,
+    "player_prefab_equal": true,
+    "m700_equal": true,
+    "network_objects_equal": true,
+    "gun_prefab_equal": false,
+    "substitutes_for_new_editor_load_sites": false,
+    "substitutes_for_runtime_transit_or_gpu": false
+  },
+  "required_future_pins": {
+    "accepted_main_native49_summary_path": null,
+    "accepted_main_native49_summary_sha256": null,
+    "actual_promotion_receipt_path": null,
+    "actual_promotion_receipt_sha256": null,
+    "accepted_client_manifest_path": null,
+    "accepted_client_manifest_sha256": null,
+    "accepted_client_executable_path": null,
+    "accepted_client_executable_sha256": null,
+    "accepted_client_full_inventory_before_after": null,
+    "load_sites_report_path": "work/s3-t3-load/load-sites-meshy-r1.json",
+    "load_sites_report_sha256": null,
+    "actual_promoted_scene_sha256": null,
+    "expected_scene_sha256_from_promotion": "55873984a1016c4eb549354a19497f0d561a1f88b9acebb0012c3bc588302603",
+    "driver_exact_layout_sha256_after_review": null,
+    "active_source_overlay_manifest_sha256": null,
+    "per_phase_owned_runtime_path_sha256_and_world_log": null
+  },
+  "rebind_requirements": [
+    {
+      "id": "presentation",
+      "owner": "root/main",
+      "requires": "Actual native49 view/lease cleanup and explicit accepted promotion; apply78 exact preimages and preserve doNotOverlay; record actual source/bundle pins",
+      "may_change": [
+        "presentation assets/models/materials/icons",
+        "derived S3_Meshy scene",
+        "S2PresentationController presentation delta",
+        "Editor build routing"
+      ],
+      "must_not_infer": "An unapplied promotion or old manifest inGameVerified=false is current runtime acceptance"
+    },
+    {
+      "id": "routing",
+      "owner": "root separate staged writer",
+      "requires": "Reviewed S3Builder.PresentationScenePath S3_Meshy, must-exist/fail-closed, no VIS_v1 fallback; fresh source manifest",
+      "this_packet_writes_routing": false
+    },
+    {
+      "id": "editor-report",
+      "owner": "root after main native cleanup",
+      "requires": "Reviewed DumpLoadSites scene/hash scope -> S3_Meshy and create-new load-sites-meshy-r1.json; old f52 report untouched; actual Editor report with unchanged author SHAs before/after",
+      "actual_editor_run_required": true
+    },
+    {
+      "id": "validator",
+      "owner": "root separate staged writer",
+      "requires": "Reviewed isolated-world load_sites_report exact new scene/current author SHA map; all physical/cardinality/private-file guards retained"
+    },
+    {
+      "id": "traffic",
+      "owner": "root after actual report",
+      "requires": "Single reviewed load-clients TRAFFIC_LAYOUT_SHA256 literal -> actual new report SHA; certify same ordered50 poses and fixed14 role coordinates; keep profile/FIFO/business/assertions/bounds/timecutoff",
+      "new_report_hash_known": false
+    },
+    {
+      "id": "client",
+      "owner": "root",
+      "requires": "Actual accepted immutable Meshy client full file inventory/executable/source-scene link, before+after hashes; preview312/6cdbc may be reused only if explicitly accepted as the same candidate, no silent Mac25/QA4 replacement",
+      "new_signed_qa_release_if_launcher_used": true
+    },
+    {
+      "id": "metrics",
+      "owner": "root after same review",
+      "requires": "Controllerfix observer cf919d8b source review; verify its3 fixed source pins still exact. Presentation-only promotion does not require observer pin change if S2metrics/load-metrics/controller unchanged. Record layout-driver new source separately."
+    }
+  ],
+  "preserve": {
+    "authored_old_scenes": [
+      "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity",
+      "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity",
+      "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity"
+    ],
+    "old_editor_report_sha256": "f52f1d7cca61c0bdcbf440fdf5d94251c75cfce3e7a240264b88f4b4520ebb09",
+    "server13_manifest_sha256": "bc6047b5b066fee49a9a8bf8ec80bf5bd71ed814f99aa889b7532982308dc784",
+    "server13_gameassembly_sha256": "d24a5cc5e05f0c1bff30586fee7bbbd0297dba4044b72beba085e8986e10ea45",
+    "server13_full_bundle_files": 956,
+    "mac25_qa4_launcher_historical_artifacts": true,
+    "existing_t3_r1_and_other_saves": true,
+    "protocol": 204,
+    "character_format": 6,
+    "corpse_format": 3,
+    "units_item_ids_ownership_business_rules": true
+  },
+  "layout_invariants": {
+    "scene": "Assets/DevGame/S3/Scenes/S3_Meshy.unity",
+    "kind": "editor-load-sites-v1",
+    "purpose": "devgame-s3-qa-v1",
+    "status": "supported50",
+    "editor_physics_checked": true,
+    "corridor_checked_bidirectional": true,
+    "runtime_verified": false,
+    "candidate_count": 55,
+    "selected_count": 50,
+    "contract": {
+      "height": 1.8,
+      "radius": 0.35,
+      "skin": 0.03,
+      "amplitude": 0.3,
+      "tolerance": 0.08,
+      "center_spacing": 1.5,
+      "ground_min": -0.1,
+      "ground_max": 0.4,
+      "maximum_slope": 45,
+      "maximum_step": 0.35,
+      "trader_radius": 12,
+      "cluster_x": 0,
+      "cluster_z": 0,
+      "cluster_radius": 10
+    },
+    "ordered_selected_poses_equal_historical_required_for_existing_traffic": true,
+    "source_author_sha_before_after_current_equal": true,
+    "unknown_pose_or_changed_role_path": "FAIL_CLOSED_ADDRESS_SOURCE_AND_REVIEW; no straight-path fallback or geometry fabrication",
+    "no_threshold_or_schema_relaxation": true
+  },
+  "unchanged_thresholds": {
+    "max_rss_mb": 12288,
+    "max_world_rss_mb": 4096,
+    "min_memory_free_percent": 10,
+    "min_disk_gb": 5,
+    "max_evidence_mb": 64,
+    "max_private_mb": 256,
+    "max_logs_mb": 512,
+    "max_frame_ms": 500,
+    "min_network_hz": 27,
+    "min_input_hz": 5,
+    "ramp_seconds": 420,
+    "stage_seconds": 20,
+    "summary_interval": 30,
+    "activity_grace": 30
+  },
+  "traffic": {
+    "profile": "perimeter14-fifo-storage-v1",
+    "configured_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      21,
+      32,
+      42
+    ],
+    "storage_population_scope": "14_of_50;all5_smoke",
+    "all50_storage_claimed": false,
+    "concurrent_service_limit": 1,
+    "pending_latch": true,
+    "queued_actor_keeps_ordinary_move_view_bank": true,
+    "grant_released_only_after_actual_return": true,
+    "first_completed_timestamp_after_reverse_and_localmove": true,
+    "after_deadline_or_drain_not_coverage": true,
+    "uid_money_inventory_business_assertions_unchanged": true,
+    "actual_dynamic_height_transit_before_smoke_verified": false,
+    "max_queue_capacity": 50,
+    "actual_queue_capacity": "requested_count (5 for smoke,50 for awake/soak)",
+    "static_bounds_sha256": "ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9",
+    "static_bounds_policy": "Retain existing exact200bounds SHA only with reviewed collider-equivalence binding to new scene; presentation-only change does not invent new bounds or prove dynamic transit"
+  },
+  "phases": [
+    {
+      "id": "smoke5",
+      "proposed_new_namespace": "t3-load-meshy-smoke1",
+      "namespace_created_verified": false,
+      "fresh_population_required": true,
+      "count": 5,
+      "cluster_designated": 5,
+      "measured_seconds": 240,
+      "ramp_included_in_measurement": false,
+      "profile": "strict-awake",
+      "driver_argv": [
+        "python3",
+        "tools/s3/load-clients.py",
+        "--run",
+        "t3-load-meshy-smoke1",
+        "--client",
+        "${S3_MESHY_CLIENT}",
+        "--world-log",
+        "${ACTUAL_MATCHING_PHASE_WORLD_LOG}",
+        "--count",
+        "5",
+        "--cluster",
+        "5",
+        "--seconds",
+        "240",
+        "--ramp-seconds",
+        "420",
+        "--stage-seconds",
+        "20",
+        "--status-interval",
+        "5"
+      ],
+      "storage_roles_required": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "storage_completed_by_measured_deadline_required": true,
+      "requires_previous_actual_phase_success": null,
+      "whole_t3_go_claimed": false
+    },
+    {
+      "id": "awake50",
+      "proposed_new_namespace": "t3-load-meshy-r1",
+      "namespace_created_verified": false,
+      "fresh_population_required": true,
+      "count": 50,
+      "cluster_designated": 30,
+      "measured_seconds": 600,
+      "ramp_included_in_measurement": false,
+      "profile": "strict-awake",
+      "driver_argv": [
+        "python3",
+        "tools/s3/load-clients.py",
+        "--run",
+        "t3-load-meshy-r1",
+        "--client",
+        "${S3_MESHY_CLIENT}",
+        "--world-log",
+        "${ACTUAL_MATCHING_PHASE_WORLD_LOG}",
+        "--count",
+        "50",
+        "--cluster",
+        "30",
+        "--seconds",
+        "600",
+        "--ramp-seconds",
+        "420",
+        "--stage-seconds",
+        "20",
+        "--status-interval",
+        "5"
+      ],
+      "storage_roles_required": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        21,
+        32,
+        42
+      ],
+      "storage_completed_by_measured_deadline_required": true,
+      "requires_previous_actual_phase_success": "smoke5",
+      "whole_t3_go_claimed": false
+    },
+    {
+      "id": "soak8h",
+      "proposed_new_namespace": "t3-soak-meshy-r1",
+      "namespace_created_verified": false,
+      "fresh_population_required": true,
+      "count": 50,
+      "cluster_designated": 30,
+      "measured_seconds": 28800,
+      "ramp_included_in_measurement": false,
+      "profile": "connected-mixed-rest",
+      "driver_argv": [
+        "python3",
+        "tools/s3/load-clients.py",
+        "--run",
+        "t3-soak-meshy-r1",
+        "--client",
+        "${S3_MESHY_CLIENT}",
+        "--world-log",
+        "${ACTUAL_MATCHING_PHASE_WORLD_LOG}",
+        "--count",
+        "50",
+        "--cluster",
+        "30",
+        "--seconds",
+        "28800",
+        "--ramp-seconds",
+        "420",
+        "--stage-seconds",
+        "20",
+        "--status-interval",
+        "2",
+        "--rest-profile"
+      ],
+      "storage_roles_required": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        21,
+        32,
+        42
+      ],
+      "storage_completed_by_measured_deadline_required": true,
+      "requires_previous_actual_phase_success": "awake50",
+      "whole_t3_go_claimed": false,
+      "fresh_supply_contract_to_verify_after_seed": {
+        "Food": 20,
+        "Water_ml": 8000,
+        "verified_by_this_packet": false
+      }
+    }
+  ],
+  "controller_templates": {
+    "create_namespace_argv": [
+      "python3",
+      "tools/s3/isolated-world.py",
+      "create",
+      "--run",
+      "${EXPLICIT_NEW_PHASE_RUN}"
+    ],
+    "first_up_argv": [
+      "python3",
+      "tools/s3/run-isolated.py",
+      "up",
+      "--run",
+      "${EXPLICIT_NEW_PHASE_RUN}",
+      "--prepare-population",
+      "--sustain-supplies",
+      "--load-sites",
+      "${S3_MESHY_LOAD_SITES}"
+    ],
+    "control": "One own foreground/PTy controller only; do not run with41656; after each phase clean native leases then quit own controller; never stop preexistingPG or reset namespaces"
+  },
+  "metrics_requirements": {
+    "world_metrics": "Own private current world log, run/server/profile/protocol identity, freshness and tick/network counters; GC readable+strict-progress flags, not managedbytes=GCrate",
+    "docker_observer_path": "work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py",
+    "docker_observer_sha256": "cf919d8bb604c21f2d0af94467c558e3cb8d662c57e4f5036b87f26c8c4a6ba1",
+    "docker_observer_runtime_sha_required": true,
+    "trace_fault_must_be_off": true,
+    "cpu_net_block_are_container_scoped_cli_rounded": true,
+    "gpu_per_game_verified": false,
+    "headless_clients_rendering_verified": false,
+    "soak_observer_coverage_gap": "Observer≤28800s from own start cannot span ramp420+28800 measured if launched before ramp. Require measured-aligned collection or bounded overlapping tail1800 and actual timestamp coverage union; no observer deadline extension or invented full8h resources."
+  },
+  "halts": [
+    "Current41656/main native49 not cleaned",
+    "Any unapplied/unreviewed promotion/routing/report/validator/layout pin",
+    "Any altered thresholds/body geometry/UID/money/storage business removal",
+    "Any actual smoke/50 failure; preserve artifacts and current state, diagnose, no automatic reset/reseed/stand rename",
+    "Runtime/manifest/client/layout source drift or extra native/session",
+    "No measured/performance claim during Editor/Blender/import/trace/fault load"
+  ],
+  "not_verified": [
+    "Actual Meshy promotion",
+    "New scene Editor load-sites and actual report SHA",
+    "Actual smoke5",
+    "Actual50active30cluster600s",
+    "Actual8h mixed-rest",
+    "Server CPU/net/block observer runtime coverage",
+    "Per-process GPU/rendered performance/leak absence",
+    "Full T3 GO; Windows runtime excluded"
+  ],
+  "checks_performed": [
+    "Read only current5allowed source files and addressed manifests/CURRENT; no caches scanned",
+    "AST parse source only; parser option/duration contract inspected, CLI not executed",
+    "Static scene contract equality observed in supplied JSON; no Editor/physics/native execution",
+    "Offline AST parser-option membership and exact3phase count/cluster/duration checks; no CLI execution"
+  ],
+  "readme_sha256": "52cfb5ac02eb85b18c73e38005ee8ca1ccd525d57b1bb677a61d0d42afbb9a9a",
+  "freeze": "No further writes after handoff without addressed new evidence/review finding; future pins stay null until root actual artifacts"
+}

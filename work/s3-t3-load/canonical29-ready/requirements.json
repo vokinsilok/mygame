@@ -1,0 +1,280 @@
+{
+  "purpose": "devgame-s3-canonical29-load-handoff-prep",
+  "status": "OFFLINE_PREP_ONLY_FINAL_CANDIDATE_AND_PHASE_RUNTIMES_PENDING",
+  "execution_ready": false,
+  "executed": false,
+  "active_writes": false,
+  "reference_sha256": {
+    "CURRENT.md": "574d913da57a6d920ae44e88ef582bc05bdc4fbb50284c71715b3f2487de8fbc",
+    "docs/DEVELOPMENT_PLAN.md": "3d3f2a449b31b288d66e58ea6898971bc57d16006b1e7601516a248dc9df8829",
+    "tools/s3/load-clients.py": "281e6a43f574f86c1858b0d34aa244953df403d71f17b140a7d5926076851592",
+    "tools/s3/load-metrics.py": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+    "tools/s3/run-isolated.py": "e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b",
+    "tools/s3/isolated-world.py": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs": "3f646ac56e18b23921e56a86207c4b037089cab95d0795d1455267e822af5283",
+    "work/s3-t3-load/load-sites-s3b-r1.json": "cbac2c1debabfa27c87c72cb8f687f463111e75f8f9766f9f8acce4b8bd59cf4",
+    "work/s3-t3-load/meshy-readiness/README.md": "52cfb5ac02eb85b18c73e38005ee8ca1ccd525d57b1bb677a61d0d42afbb9a9a",
+    "work/s3-t3-load/meshy-readiness/requirements.json": "de3f4f69cf6657d32b596a0a068efc928e14e9d79fd2b42cfe92318d25d4b45f",
+    "work/s3-t3-metrics-prep/controllerfix-manifest.json": "95b80534d4b23b551a71dbac9e781b9ed4a366592594e58e7ec7c46b849d4e01",
+    "work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py": "cf919d8bb604c21f2d0af94467c558e3cb8d662c57e4f5036b87f26c8c4a6ba1",
+    "work/s3-t3-metrics-prep/README-controllerfix.md": "6bcb9510b0bb074fa1e5109be370347f00f5e862dd51619aab5e3e61564c3ad7",
+    "work/s3-t3-metrics-prep/README.md": "cbe779fcb6e4d77d090d892140e847ef4b5cc6e0dcab7e94fc46e756d8f4db9e",
+    "work/s3-t3-integration/candidate-29-s3b/FROZEN_BUILD_HASHES.json": "e77b2e2c05e5c7523ac1e79c09d6775bc30a2707c85d204ff072260cd760849a",
+    "work/s3-t3-integration/candidate-29-s3b/source-pins.json": "cc07c7d778cdebbbd9b53140efae0437c1dc4765cf14fcb2ddafe49b8d89f18e",
+    "work/s3-t3-integration/candidate-29-s3b/compile-witness.json": "798e3503208a05ed4df236299635b9a55f03118feb1fc325e57697ece781da91",
+    "work/s3-t3-integration/candidate-30-medical-preview/source-pins.json": "27327cbdf1b7048faddd22ad5d2cbdcb0f96d42d45df96f0a340977b1359fc97",
+    "work/s3-t3-integration/candidate-30-medical-preview/FROZEN_BUILD_HASHES.json": "6630274420046eef358f483ca4383178228ef3c0979f8c0003aca83f5fb75495",
+    "work/s3-t3-integration/candidate-30-medical-preview/compile-witness.json": "0e07f0a1d04a6697a945fdc2bbb8db5d353a4c6e2317adb729f7f4b2e376ff1a"
+  },
+  "current_known_build_reference_not_auto_final": {
+    "manifest": "work/s3-t3-integration/candidate-29-s3b/FROZEN_BUILD_HASHES.json",
+    "sha256": "e77b2e2c05e5c7523ac1e79c09d6775bc30a2707c85d204ff072260cd760849a",
+    "source_sha256": "cc07c7d778cdebbbd9b53140efae0437c1dc4765cf14fcb2ddafe49b8d89f18e",
+    "source_files": 456,
+    "builds": {
+      "Mac29": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-29-s3b/FrozenBuilds/Mac29/DevGameS1.app",
+        "executable": "Contents/MacOS/DevGameS3",
+        "executable_sha256": "1b6845c3176a476a36d34230a76ead5d2f25fab6e0d0ee57f634fde8cc97b6de",
+        "marker_sha256": "b2bc77c89a1009d77553f625ff2eec9fbe3151268b705e95cede06ddc16cd8f6",
+        "full_file_count": 311,
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ]
+      },
+      "LinuxARM64r14": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-29-s3b/FrozenBuilds/LinuxARM64r14",
+        "executable": "DevGameS1Server",
+        "executable_sha256": "5c86f2fd8126291ff10bd8efe108de1647578cc2a833996100f75a12e807a1a7",
+        "marker_sha256": "baf447658cc64a0db462df226ecbdc2c855120a96b0945eafa815f2ebb6663c5",
+        "full_file_count": 956,
+        "game_assembly": "GameAssembly.so",
+        "game_assembly_sha256": "c8705ac79ebfc63a126fffe532e3841f34d6905ec24ec8140f78c8f0af079ce0"
+      },
+      "Windows7": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-29-s3b/FrozenBuilds/Windows7",
+        "executable": "DevGameS1.exe",
+        "executable_sha256": "93043e47abfce89ae9d048dbf34108e101edb367150e6203e0bcee27cd5a623d",
+        "marker_sha256": "ffb8abb2bb2d0cad5f4674e6e265048817c0904a5b6ae8e656c358130f3fc985",
+        "full_file_count": 318
+      }
+    },
+    "Windows_runtime_claimed": false
+  },
+  "final_unknowns": [
+    "Root final visual/clinical acceptance and explicit client/server compatible-pair selection (actual Mac30/r15 compile refs now known)",
+    "Three new phase-specific immutable runtime paths/SHA +world_log/live container identity/zero-online admission",
+    "Per-phase actual metrics/evidence outputs, observer coverage union and timestamp anchors"
+  ],
+  "clinical_runtime_never_for_load": {
+    "run": "t3-r1",
+    "runtime": "work/s3-t3-stand/stands/t3-r1/runtime-20261101-214045-377d4939-2.json",
+    "sha256": "00350dc05c1df15cec109e418a6fbd336994858f05f42bfcccf7d18649bffe99",
+    "reason": "existing clinical save; not a fresh sustain load namespace; guards forbid it",
+    "current_runtime_root_reported_sha_prefix": "efbd",
+    "exclusion": "ALL t3-r1 clinical runtimes, including historical00350/currentefbd, are forbidden; exact full current path is unnecessary because phase allowlist rejects t3-r1."
+  },
+  "phase_plan": [
+    {
+      "run": "t3-load-meshy-smoke1",
+      "first_only": true,
+      "directory_absent_at_prep": true,
+      "count": 5,
+      "cluster": 5,
+      "measured_seconds": 240,
+      "status_interval": 5,
+      "rest_profile": false,
+      "ramp_seconds": 420,
+      "stage_seconds": 20,
+      "runtime_path": null,
+      "runtime_sha256": null,
+      "world_log": null,
+      "live_container_binding": null,
+      "observer_main_seconds": 900
+    },
+    {
+      "run": "t3-load-meshy-r1",
+      "first_only": true,
+      "directory_absent_at_prep": true,
+      "count": 50,
+      "cluster": 30,
+      "measured_seconds": 600,
+      "status_interval": 5,
+      "rest_profile": false,
+      "ramp_seconds": 420,
+      "stage_seconds": 20,
+      "runtime_path": null,
+      "runtime_sha256": null,
+      "world_log": null,
+      "live_container_binding": null,
+      "observer_main_seconds": 1320
+    },
+    {
+      "run": "t3-soak-meshy-r1",
+      "first_only": true,
+      "directory_absent_at_prep": true,
+      "count": 50,
+      "cluster": 30,
+      "measured_seconds": 28800,
+      "status_interval": 2,
+      "rest_profile": true,
+      "ramp_seconds": 420,
+      "stage_seconds": 20,
+      "runtime_path": null,
+      "runtime_sha256": null,
+      "world_log": null,
+      "live_container_binding": null,
+      "observer_main_seconds": 28800
+    }
+  ],
+  "caps": {
+    "machine_memory_GiB_context": 24,
+    "max_client_rss_MiB": 12288,
+    "max_world_rss_MiB": 4096,
+    "min_host_free_percent": 10,
+    "min_disk_GiB": 5,
+    "max_evidence_MiB": 64,
+    "max_private_MiB": 256,
+    "max_logs_MiB": 512,
+    "max_world_frame_ms_p99": 500,
+    "min_world_network_Hz": 27,
+    "min_awake_input_Hz": 5,
+    "activity_grace_seconds": 30,
+    "driver_measured_max_seconds": 28800,
+    "ramp_max_seconds": 420,
+    "drain_seconds": 120,
+    "client_stop_timeout_seconds": 28
+  },
+  "storage": {
+    "profile": "perimeter14-fifo-storage-v1",
+    "ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      21,
+      32,
+      42
+    ],
+    "roles_at_50": 14,
+    "roles_at_smoke5": 5,
+    "all50_storage_claimed": false,
+    "all_clients_ordinary_business": true,
+    "queue": "FIFO nonblocking pending latch/grant1/actualreturn/finally",
+    "trigger_only_after_measured_start": true,
+    "completed_in_fixed_deadline_required": true,
+    "raw_afterdeadline_drain_separate": true,
+    "no_business_or_UID_wallet_assertion_removed": true,
+    "static_bounds_sha256": "ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9"
+  },
+  "observer": {
+    "script": "work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py",
+    "sha256": "cf919d8bb604c21f2d0af94467c558e3cb8d662c57e4f5036b87f26c8c4a6ba1",
+    "source_pins_still_match_current": true,
+    "max_per_process_seconds": 28800,
+    "output_MiB_cap": 8,
+    "max_row_bytes": 8192,
+    "docker_call_timeout_seconds": 5,
+    "minimum_sleep_between_samples_seconds": 10,
+    "soak_tail_seconds": 1800,
+    "soak_tail_launch_offset_from_main_launch_seconds": 28500,
+    "nominal_overlap_seconds": 300,
+    "controller_remains_up_until_all_observers_final_pin_check": true,
+    "phase_boundaries_and_coverage_union_must_be_actual": true,
+    "container_id_startedat_restartcount_bound": true,
+    "whole_host_PG_disk_or_exact_networkbytes_claimed": false,
+    "nominal_tail_collection_end_offset_seconds": 30300,
+    "actual_end_and_overlap_must_be_recorded": true
+  },
+  "resource_admission_before_any_actual_phase": [
+    "Final client accepted; reviewed public final binding file +SHA (pending flags must remain false until then)",
+    "All clinical/rendered/main native clean/exit0, old controller/common/world shutdown by root; PG55432 retained",
+    "Single fresh namespace first-only; no reset/reseed/reuse FAIL; separate20Food/8L per new stand",
+    "No Editor/Blender/import/build/fault/trace during measured intervals; own active bodies only",
+    "24GiB host measured free memory/disk within unchanged caps; Docker VM/OS/PG/otherapps included in host pressure, no guessed fit guarantee",
+    "Root live identity image/owner/run/server/full active956 inventory/defaultflags +world_log; authoritative online0 before ramp",
+    "Sampler first actual row before measured load; finalpins and source/binary inventories unchanged after; cancel only owned observers on failure"
+  ],
+  "metrics_boundaries": [
+    "Headless proves no GPU/rendering; separate rendered baseline/actualGPU sampling needed; AGX is host-global only",
+    "GC API count valid only readable=true/progress_observed=true plus current nonregressing actual samples; managed bytes is not GC rate",
+    "Docker CPU multicore percent not normalized; NetIO/BlockIO CLI rounded/container-scoped, not exact totals/PG/all-host disk",
+    "RSS/managed/CPU/tick/net/disk trends retained, no automatic leak-absence/T3GO verdict",
+    "Mixed-rest8h50connected !=50awake8h; strict50awake/30cluster600 remains separate"
+  ],
+  "pending_binding_sha256": "c7ef8b02b0959cf341aec0fb511f37211984d724faa7cfca515db7024a7a3a6d",
+  "guard_sha256": "e08808f25ca052fd6739a832d39e2132fcfec58426681684d472d50981390b0f",
+  "guard_scope": "Read-only file/hash gate only; not live Docker/HTTP/resources probe; runtime inspection/admission performed by root and existing tools",
+  "source_validation": "Text/JSON/SHA/AST only; guard/CLI not imported or executed; no apps/tests/services/native/HTTP/SQL/CUA/load/soak",
+  "cluster_actual_others_near_separate": true,
+  "exact_total_cluster_claimed": false,
+  "source_hashes_at_final_prep": {
+    "tools/s3/load-clients.py": "281e6a43f574f86c1858b0d34aa244953df403d71f17b140a7d5926076851592",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "tools/s3/run-isolated.py": "e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b",
+    "tools/s3/isolated-world.py": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "tools/s3/load-metrics.py": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs": "3f646ac56e18b23921e56a86207c4b037089cab95d0795d1455267e822af5283"
+  },
+  "guard_current_fixed_pins_match_readonly": true,
+  "remaining_host_disk_gap": "Container BlockIO does not measure host/PG full disk I/O; separate actual scoped read-only evidence needed for that claim.",
+  "actual_new_build_reference_not_final_accepted": {
+    "manifest": "work/s3-t3-integration/candidate-30-medical-preview/FROZEN_BUILD_HASHES.json",
+    "sha256": "6630274420046eef358f483ca4383178228ef3c0979f8c0003aca83f5fb75495",
+    "compile_witness": "work/s3-t3-integration/candidate-30-medical-preview/compile-witness.json",
+    "compile_witness_sha256": "0e07f0a1d04a6697a945fdc2bbb8db5d353a4c6e2317adb729f7f4b2e376ff1a",
+    "source_manifest": "work/s3-t3-integration/candidate-30-medical-preview/source-pins.json",
+    "source_sha256": "27327cbdf1b7048faddd22ad5d2cbdcb0f96d42d45df96f0a340977b1359fc97",
+    "source_files": 457,
+    "builds": {
+      "Mac30": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-30-medical-preview/FrozenBuilds/Mac30/DevGameS1.app",
+        "executable": "Contents/MacOS/DevGameS3",
+        "executable_sha256": "45147e77130e8ab9c497d5ade05349285aaf691dfd83e9cdd69f6f7d240b9001",
+        "marker_sha256": "42b6120fbff3d954988ead99ed5eb704858491f7af333d1f45be5d3d7898a906",
+        "full_file_count": 311,
+        "architectures": [
+          "x86_64",
+          "arm64"
+        ]
+      },
+      "Windows8": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-30-medical-preview/FrozenBuilds/Windows8",
+        "executable": "DevGameS1.exe",
+        "executable_sha256": "93043e47abfce89ae9d048dbf34108e101edb367150e6203e0bcee27cd5a623d",
+        "marker_sha256": "ffb8abb2bb2d0cad5f4674e6e265048817c0904a5b6ae8e656c358130f3fc985",
+        "full_file_count": 318
+      },
+      "LinuxARM64r15": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-30-medical-preview/FrozenBuilds/LinuxARM64r15",
+        "executable": "DevGameS1Server",
+        "executable_sha256": "5c86f2fd8126291ff10bd8efe108de1647578cc2a833996100f75a12e807a1a7",
+        "marker_sha256": "baf447658cc64a0db462df226ecbdc2c855120a96b0945eafa815f2ebb6663c5",
+        "full_file_count": 956,
+        "game_assembly": "GameAssembly.so",
+        "game_assembly_sha256": "379c0b76cfbf667fd04521c249d24551105074fcad34537dca906a9ab1b79031"
+      }
+    },
+    "all3_exit0_source_before_after_exact_reported_by_root": true,
+    "visual_clinical_acceptance_pending": true,
+    "Windows_runtime_claimed": false
+  },
+  "native_probe_command_limit_unchanged": 4096,
+  "actor_sequence_abort_threshold_unchanged": 4094,
+  "final_acceptance_flags": {
+    "visual_final_accepted": false,
+    "clinical_final_accepted": false,
+    "load_runtime_bound": false
+  },
+  "phase_observer_windows_note": "900/1320 are collection windows covering ramp+240/600+drain if started without delay. Driver measured240/600 are unchanged. Soak main28800+tail1800, actual overlap/coverage mandatory; no raised caps.",
+  "root_latest_progress_reference": "Mac30 inventory preview25/25 clean per root; addressed camera route and medicalV12 still pending. This is not final S3/load acceptance."
+}

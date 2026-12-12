@@ -1,0 +1,39 @@
+--- a/apps/common-server/Program.cs
++++ b/apps/common-server/Program.cs
+@@ -38,7 +38,7 @@
+         var ip = context.Connection.RemoteIpAddress;
+         if (!rateLimits.TryCoarse(ip)) throw new ApiError(429,"RATE_LIMITED");
+         if (worldRoute) { if (!rateLimits.TryUntrustedWorld(ip)) throw new ApiError(429,"RATE_LIMITED"); }
++        else if (context.GetEndpoint()?.Metadata.Contains(CommonRequestRateLimits.CredentialsScope) is true) {
+-        else if (context.Request.Path=="/s1/v1/login" || context.Request.Path=="/s1/v1/accounts") {
+             if (!rateLimits.TryCredentials(ip)) throw new ApiError(429,"RATE_LIMITED");
+         }
+     }
+@@ -52,7 +52,7 @@
+     await using var c = source.CreateCommand("INSERT INTO platform_accounts(id,login,email,password_hash) VALUES($1,$2,$3,$4)");
+     Add(c,id,login,r.Email.Trim().ToLowerInvariant(), Passwords.Hash(r.Password)); await c.ExecuteNonQueryAsync();
+     return Results.Created("", new { account_id = id });
++}).WithMetadata(CommonRequestRateLimits.CredentialsScope);
+-});
+ api.MapPost("/login", async (Credentials r) => {
+     if (r.Password is null || r.Password.Length > 128) throw new ApiError(401,"UNAUTHORIZED");
+     await using var c = source.CreateCommand("SELECT id,password_hash FROM platform_accounts WHERE login=$1"); Add(c,Normalize(r.Login));
+@@ -65,7 +65,7 @@
+     await using var insert = source.CreateCommand("INSERT INTO platform_access VALUES($1,$2,clock_timestamp()+interval '12 hours') RETURNING expires_at"); Add(insert,Digest(access),accountId);
+     var expiry = (DateTime)(await insert.ExecuteScalarAsync())!;
+     return Results.Ok(new { account_id = accountId, access_token = access, expires_at = expiry });
++}).WithMetadata(CommonRequestRateLimits.CredentialsScope);
+-});
+ api.MapPost("/logout", async (HttpContext h) => {
+     await Account(h);
+     await using var c = source.CreateCommand("DELETE FROM platform_access WHERE token_hash=$1"); Add(c,Digest(Bearer(h))); await c.ExecuteNonQueryAsync(); return Results.NoContent();
+--- a/apps/common-server/CommonRequestRateLimits.cs
++++ b/apps/common-server/CommonRequestRateLimits.cs
+@@ -5,6 +5,7 @@
+ internal sealed class CommonRequestRateLimits
+ {
+     internal static readonly object ApiScope = new();
++    internal static readonly object CredentialsScope = new();
+     internal const int MaximumCounters = 4096;
+     internal const int CoarsePerIp = 1024, CredentialsPerIp = 120, AccountPerMinute = 120, TrustedWorldPerMinute = 4096;
+     private static readonly long WindowTicks = checked(Stopwatch.Frequency * 60L);

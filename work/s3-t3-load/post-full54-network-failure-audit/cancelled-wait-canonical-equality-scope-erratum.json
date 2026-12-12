@@ -1,0 +1,19 @@
+{
+  "status": "SCOPE_CLARIFICATION_NO_CODE_OR_RESULT_REWRITE",
+  "replay_source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-full54-network-failure-audit/Program.cs",
+    "sha256": "c8134b22efe480e662b4069f83934ad0b26703f3a5981b7ba4bd332e9d88f581"
+  },
+  "replay": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/retake-capture-587b1ec094d842d983e2b8e075f91fac/canonical-consumption-replay.json",
+    "sha256": "785a8c8186b2c46df6fc6a80ca1d88aebd24e2a11f4e81f4d502fab97ffbd0f5"
+  },
+  "wait_kind_alone_proves": "Только вид и terminal outcome последней отменённой команды. Более ранний Use мог завершиться до отменённого settling wait и не попасть в aggregate.",
+  "combined_canonical_equality_proves": "Полное совпадение 17 aggregate Hands/Use replay со всеми 50 RO payloads/2112 UID доказывает отсутствие дополнительного durable item-effect в этих сохранениях.",
+  "excluded_claims": [
+    "Завершённый физиологический settling cycle",
+    "Отсутствие ранее подтверждённого Hands без изменения итогового имущества",
+    "Самостоятельная гарантия отсутствия missed Use только по wait_kind"
+  ],
+  "original_code_binary_results_and_proofs_retained": true
+}

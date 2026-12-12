@@ -1,0 +1,15 @@
+# Ожидание первого IPC — staged source
+
+Только `apps/launcher/DevGame.Launcher/S1GameBridge.cs`; active source и старые bundles не менялись. Применение — **только после actual ordinary GUI FAIL либо отдельного явного Root review decision**. Сейчас `execution_ready=false`; compilation/runtime не проверены.
+
+В preimage lastPong назначается перед Process.Start (45–46), Heartbeat (94–97) применяет runtime 10s до первого валидного IPC. S1Game создаёт reader в Start (138–147), обрабатывает bootstrap в Update (155–161), отвечает catalog (244–254) и pong (256–259). Это source-risk для холодного запуска. QA33 cold40821: 0 completed steps, pongs0, exit−15, native cleanup false — **не ordinary GUI FAIL и не доказательство причины Unity latency**. Отдельный stopped/logout/typed proof не переименовывает его в clean.
+
+Private AwaitingBootstrap сбрасывается при каждом Start. Monotonic Stopwatch стартует непосредственно перед Process.Start. Только JSON ≤16384, правильный nonce и kind catalog/pong, обработанный **строго раньше 30s**, дают Ready и начинают прежнее runtime-окно 10s. Raw stdout, неверный nonce, неизвестный kind и select до Ready не подтверждают готовность. При ≥30s Expired необратим для текущего Start: поздняя пачка не оживит процесс. Heartbeat запускается перед reader, чтобы синхронно доступная пачка stdout не задерживала запуск watchdog, и проверяет deadline с прежним cadence 2s; Stop сохраняет grace 5s, kill и revoke. 30s — cutoff первого IPC, не admission и не предел завершения Stop.
+
+После Ready catalog/выбор мира/admission прежние. QA12, command30, whole600 не меняются. GUI acceptance≤60s — отдельное измерение Root. Inline awaited Catalog HTTP может отдельно блокировать обработку pong на 10s; существующие cross-Start/Stop races здесь не исправляются. Причина observed cold delay остаётся неизвестной.
+
+Root после разрешённого boundary: проверить manifest.preimage SHA, сохранить старый launcher artifact, review exact patch, применить только payload, собрать новый launcher и записать реальные source/artifact SHA. Будущие build paths/hashes пока null. Mac33/game459/QA9 immutable; этот launcher-only patch их не пересобирает и не переподписывает.
+
+Если применён: обычный GUI с fresh installed verified child, без Development/probe/bypass; правильный catalog, выбор мира, настоящее admission, runtime heartbeat, clean exit/revoke/logout. Измерить Process.Start→first valid IPC и acceptance60 отдельно. Адресно проверить stop без валидного bootstrap до cutoff и отсутствие revival поздними пакетами; invalid/unknown не считать Ready. Эти проверки здесь **не запускались**.
+
+Выполнена только source/hash-проверка: обратная замена шести участков даёт точные preimage bytes; StartVerified/HoldUntilExit/Write/Revoke/Stop/DisposeAsync сохранены; nonce gate precedes observation; deadline precedes Ready; runtime10 literal сохранён. Нет project imports, compile, tests, apps, HTTP/SQL/services/native. Before/after, exact unified diff и все SHA находятся рядом; public flags/protocol fields/framework не добавлены.

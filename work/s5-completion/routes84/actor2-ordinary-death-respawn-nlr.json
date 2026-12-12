@@ -1,0 +1,215 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v84_actor2_ordinary_death_nlr_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 100000
+      }
+    },
+    {
+      "id": "leaveSafeZone1",
+      "kind": "move",
+      "x": 30,
+      "z": -13,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "leaveSafeZone2",
+      "kind": "move",
+      "x": 52,
+      "z": -13,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "leaveSafeZone3",
+      "kind": "move",
+      "x": 76,
+      "z": -13,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "atTestPoint",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "s4_content.collision_ready_at_owner": true,
+        "s4_content.navigation_ready_at_owner": true
+      }
+    },
+    {
+      "id": "ordinaryDelay1",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "deathState1",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "ordinaryDelay2",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "deathState2",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "ordinaryDelay3",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "deathState3",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "ordinaryDelay4",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "deathState4",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "ordinaryDelay5",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "deathState5",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "ordinaryDelay6",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "deathState6",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "ordinaryDelay7",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "deathState7",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "ordinaryDelay8",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "deathState8",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "ordinaryDeath",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 2,
+        "money": 95000
+      }
+    },
+    {
+      "id": "respawnBackup",
+      "kind": "request",
+      "action": "spawn-select",
+      "args": {
+        "point": "backup",
+        "kit": "base"
+      },
+      "retry_busy": true,
+      "timeout": 30
+    },
+    {
+      "id": "newBodySettle",
+      "kind": "wait",
+      "seconds": 3,
+      "timeout": 6
+    },
+    {
+      "id": "newBody",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 95000
+      }
+    },
+    {
+      "id": "returnApproach",
+      "kind": "move",
+      "x": 40,
+      "z": 325,
+      "tolerance": 0.4,
+      "timeout": 30
+    },
+    {
+      "id": "enterOwnNlr",
+      "kind": "move",
+      "x": 76,
+      "z": 280,
+      "tolerance": 0.4,
+      "timeout": 30
+    },
+    {
+      "id": "warningState",
+      "kind": "snapshot",
+      "timeout": 5,
+      "expect": {
+        "life": 0,
+        "money": 95000
+      }
+    },
+    {
+      "id": "warningView",
+      "kind": "capture",
+      "timeout": 10
+    }
+  ]
+}

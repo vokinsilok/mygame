@@ -1,0 +1,11 @@
+{
+  "status": "QA_ONLY_MISSING_HASHLIB_IMPORT_FIXED",
+  "before": "f8b270eb5d364cdedc46e679a975ecbb28557e6646ebea2e8e439574fb6f53bb",
+  "after": "57a0e8ca1209738f9568adf8c2c26aa8bb79d7a7f0d429428d656d0ba95a5602",
+  "failedNative": "native-b2af1a9e195941d799dada882a91cdd2",
+  "cause": "native_launch instrumentation referenced hashlib without import; generic exception suppressed by adapter",
+  "actualExceptionTypePreviouslyCaptured": false,
+  "bootstrapSent": false,
+  "gameDataOrNativeBinaryChanged": false,
+  "oldFailurePreserved": true
+}

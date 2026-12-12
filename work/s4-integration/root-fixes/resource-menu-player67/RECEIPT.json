@@ -1,0 +1,19 @@
+{
+  "target": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S4WorldResourceMenuView.cs",
+  "before": "2b3b18725ce1d1d32b6d042f7d74030843fcbbc91b1b00af1a270390ebe83b20",
+  "after": "62c780472e849ce3fb60d7bd210eda085f727177093cd7543e3ec51d659971a6",
+  "reason": "native player PresentationTheme.Button expects UnityAction; adapt Action.Invoke method groups. Editor excluded this presentation assembly, native compilation reported3CS1503. No shared theme/API change",
+  "failedCandidate66": "source6c73b376\u2026 unchanged; Mac66 compileFAIL; no successful binaries; preserve immutable evidence",
+  "nextCandidate": 67,
+  "successfulTriplePlanned": [
+    "Mac67",
+    "Windows44",
+    "LinuxARM64r51"
+  ],
+  "emptyOwnedOutputRemoved": true,
+  "orchestrationUpdated": [
+    "work/s4-integration/run-s4-world.py",
+    "work/s4-integration/package-local-release.py"
+  ],
+  "readinessUnchanged": "scene/content/dependency sets unchanged, only linked menu C# implementation changes"
+}

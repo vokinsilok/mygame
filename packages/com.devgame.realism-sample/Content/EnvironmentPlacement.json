@@ -1,0 +1,5849 @@
+{
+  "schemaVersion": 1,
+  "units": "metres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "rootTransform": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotationEuler": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "model": "environment/export/RealismYard_v1.fbx",
+  "fallbackModel": "environment/export/RealismYard_v1.obj",
+  "boundsXZ": [
+    -40,
+    40,
+    -40,
+    40
+  ],
+  "heroBoundsXZ": [
+    -16,
+    16,
+    -16,
+    16
+  ],
+  "spawn": {
+    "position": [
+      9,
+      1.72,
+      -9
+    ],
+    "lookAt": [
+      -3,
+      1.65,
+      5.8
+    ],
+    "eyeHeight": 1.72,
+    "bodyRadius": 0.28
+  },
+  "routes": [
+    {
+      "name": "Ворота → двор → гараж",
+      "waypoints": [
+        [
+          9,
+          0,
+          -17
+        ],
+        [
+          9,
+          0,
+          -10
+        ],
+        [
+          5,
+          0,
+          -2
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          -0.4,
+          0.3,
+          5
+        ],
+        [
+          -3,
+          0.3,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "Дверь под навесом",
+      "waypoints": [
+        [
+          1,
+          0,
+          -2
+        ],
+        [
+          -4,
+          0,
+          1.3
+        ],
+        [
+          -5.8,
+          0.25,
+          4.8
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "name": "Garage",
+      "x": [
+        -2.1,
+        1.3
+      ],
+      "z": 4.16,
+      "height": [
+        0.3,
+        3.1
+      ],
+      "clearWidth": 3.4
+    },
+    {
+      "name": "ServiceDoor",
+      "x": [
+        -6.35,
+        -5.25
+      ],
+      "z": 4.16,
+      "height": [
+        0.3,
+        2.6
+      ],
+      "clearWidth": 1.1
+    },
+    {
+      "name": "Gate",
+      "x": [
+        6.15,
+        11.85
+      ],
+      "z": -12,
+      "height": [
+        0,
+        2
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "node": "GEO_Ground_Forest_00_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_00_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_00_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_00_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_00_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_00_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_00_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_00_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_00_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_00_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_01_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_02_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_03_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_04_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_05_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_06_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_07_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_08_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Forest_09_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_HeroYard",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_Road",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Ground_GateApproach",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_Foundation",
+      "type": "Box",
+      "center": [
+        -3.5,
+        9,
+        0.065
+      ],
+      "size": [
+        13.3,
+        0.31,
+        10.3
+      ],
+      "centerUnity": [
+        -3.5,
+        0.065,
+        9
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_Floor",
+      "type": "Box",
+      "center": [
+        -3.5,
+        9,
+        0.23
+      ],
+      "size": [
+        12.75,
+        0.12,
+        9.8
+      ],
+      "centerUnity": [
+        -3.5,
+        0.23,
+        9
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_BackWall",
+      "type": "Box",
+      "center": [
+        -3.5,
+        13.84,
+        2.06
+      ],
+      "size": [
+        13,
+        3.64,
+        0.32
+      ],
+      "centerUnity": [
+        -3.5,
+        2.06,
+        13.84
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_LeftWall",
+      "type": "Box",
+      "center": [
+        -9.84,
+        9,
+        2.06
+      ],
+      "size": [
+        0.32,
+        3.64,
+        9.7
+      ],
+      "centerUnity": [
+        -9.84,
+        2.06,
+        9
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_RightWall",
+      "type": "Box",
+      "center": [
+        2.84,
+        9,
+        2.06
+      ],
+      "size": [
+        0.32,
+        3.64,
+        9.7
+      ],
+      "centerUnity": [
+        2.84,
+        2.06,
+        9
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_R8WindowBay",
+      "type": "Box",
+      "id": "WindowBayLeft",
+      "centerUnity": [
+        -9.48,
+        1.83,
+        4.16
+      ],
+      "size": [
+        0.83,
+        2.9,
+        0.32
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_R8WindowBay",
+      "type": "Box",
+      "id": "WindowBayRight",
+      "centerUnity": [
+        -7.32,
+        1.83,
+        4.16
+      ],
+      "size": [
+        0.83,
+        2.9,
+        0.32
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_R8WindowBay",
+      "type": "Box",
+      "id": "WindowBayLower",
+      "centerUnity": [
+        -8.4,
+        0.71,
+        4.16
+      ],
+      "size": [
+        1.34,
+        0.91,
+        0.32
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_R8WindowBay",
+      "type": "Box",
+      "id": "WindowBayUpper",
+      "centerUnity": [
+        -8.4,
+        3.0,
+        4.16
+      ],
+      "size": [
+        1.34,
+        0.5,
+        0.32
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_FrontPier",
+      "type": "Box",
+      "center": [
+        -9.95,
+        4.16,
+        2.04
+      ],
+      "size": [
+        0.09999999999999964,
+        3.58,
+        0.32
+      ],
+      "centerUnity": [
+        -9.95,
+        2.04,
+        4.16
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_FrontPier",
+      "type": "Box",
+      "center": [
+        -6.625,
+        4.16,
+        2.04
+      ],
+      "size": [
+        0.5500000000000007,
+        3.58,
+        0.32
+      ],
+      "centerUnity": [
+        -6.625,
+        2.04,
+        4.16
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_FrontPier",
+      "type": "Box",
+      "center": [
+        -3.675,
+        4.16,
+        2.04
+      ],
+      "size": [
+        3.15,
+        3.58,
+        0.32
+      ],
+      "centerUnity": [
+        -3.675,
+        2.04,
+        4.16
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_FrontPier",
+      "type": "Box",
+      "center": [
+        2.15,
+        4.16,
+        2.04
+      ],
+      "size": [
+        1.7,
+        3.58,
+        0.32
+      ],
+      "centerUnity": [
+        2.15,
+        2.04,
+        4.16
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_FrontUpperBand",
+      "type": "Box",
+      "center": [
+        -3.5,
+        4.16,
+        3.56
+      ],
+      "size": [
+        13,
+        0.61,
+        0.32
+      ],
+      "centerUnity": [
+        -3.5,
+        3.56,
+        4.16
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_DoorLintel",
+      "type": "Box",
+      "center": [
+        -5.8,
+        4.16,
+        3.0
+      ],
+      "size": [
+        1.1,
+        1.12,
+        0.32
+      ],
+      "centerUnity": [
+        -5.8,
+        3.0,
+        4.16
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_GarageLintel",
+      "type": "Box",
+      "center": [
+        -0.4,
+        4.16,
+        3.35
+      ],
+      "size": [
+        3.4,
+        0.99,
+        0.32
+      ],
+      "centerUnity": [
+        -0.4,
+        3.35,
+        4.16
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_ServiceDoor",
+      "type": "Box",
+      "center": [
+        -6.3,
+        4.7,
+        1.42
+      ],
+      "size": [
+        0.085,
+        2.29,
+        1.03
+      ],
+      "centerUnity": [
+        -6.3,
+        1.42,
+        4.7
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_ServiceStep",
+      "type": "Box",
+      "center": [
+        -5.8,
+        3.2,
+        0.05
+      ],
+      "size": [
+        1.45,
+        0.1,
+        1.0
+      ],
+      "centerUnity": [
+        -5.8,
+        0.05,
+        3.2
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_ServiceStep",
+      "type": "Box",
+      "center": [
+        -5.8,
+        3.46,
+        0.1
+      ],
+      "size": [
+        1.45,
+        0.2,
+        0.75
+      ],
+      "centerUnity": [
+        -5.8,
+        0.1,
+        3.46
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_ServiceStep",
+      "type": "Box",
+      "center": [
+        -5.8,
+        3.72,
+        0.15000000000000002
+      ],
+      "size": [
+        1.45,
+        0.30000000000000004,
+        0.5
+      ],
+      "centerUnity": [
+        -5.8,
+        0.15000000000000002,
+        3.72
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_GarageRamp",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": true,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_AwningFoot",
+      "type": "Box",
+      "center": [
+        -9.65,
+        1.8,
+        0.08
+      ],
+      "size": [
+        0.4,
+        0.23,
+        0.4
+      ],
+      "centerUnity": [
+        -9.65,
+        0.08,
+        1.8
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_AwningPost",
+      "type": "Box",
+      "center": [
+        -9.65,
+        1.8,
+        1.65
+      ],
+      "size": [
+        0.115,
+        3.1,
+        0.115
+      ],
+      "centerUnity": [
+        -9.65,
+        1.65,
+        1.8
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_AwningFoot",
+      "type": "Box",
+      "center": [
+        -4.35,
+        1.8,
+        0.08
+      ],
+      "size": [
+        0.4,
+        0.23,
+        0.4
+      ],
+      "centerUnity": [
+        -4.35,
+        0.08,
+        1.8
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Building_AwningPost",
+      "type": "Box",
+      "center": [
+        -4.35,
+        1.8,
+        1.65
+      ],
+      "size": [
+        0.115,
+        3.1,
+        0.115
+      ],
+      "centerUnity": [
+        -4.35,
+        1.65,
+        1.8
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_Workbench",
+      "type": "Box",
+      "centerUnity": [
+        -2.4,
+        0.55,
+        10.0
+      ],
+      "size": [
+        4.2,
+        1.05,
+        0.82
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_PersonalLocker_SourceLOD0",
+      "type": "Box",
+      "centerUnity": [
+        -8.75,
+        1.22,
+        11.8
+      ],
+      "size": [
+        0.6,
+        1.85,
+        0.54
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_DrumTeal",
+      "type": "Capsule",
+      "centerUnity": [
+        3.9,
+        0.45,
+        4.9
+      ],
+      "radius": 0.29,
+      "height": 0.91,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_DrumOchre",
+      "type": "Capsule",
+      "centerUnity": [
+        4.5,
+        0.45,
+        5.5
+      ],
+      "radius": 0.29,
+      "height": 0.91,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_DrumRust",
+      "type": "Capsule",
+      "centerUnity": [
+        3.8,
+        0.45,
+        5.9
+      ],
+      "radius": 0.29,
+      "height": 0.91,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_PalletLoaded",
+      "type": "Box",
+      "centerUnity": [
+        6.0,
+        0.09,
+        4.3
+      ],
+      "size": [
+        1.2,
+        0.18,
+        0.8
+      ],
+      "rotationEuler": [
+        0,
+        12,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_PalletSpare",
+      "type": "Box",
+      "centerUnity": [
+        6.2,
+        0.09,
+        5.5
+      ],
+      "size": [
+        1.2,
+        0.18,
+        0.8
+      ],
+      "rotationEuler": [
+        0,
+        -8,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_PlankCrate_A",
+      "type": "Box",
+      "centerUnity": [
+        6,
+        0.54,
+        4.3
+      ],
+      "size": [
+        0.8600000000000001,
+        0.78,
+        0.73
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_PlankCrate_B",
+      "type": "Box",
+      "centerUnity": [
+        6.6,
+        0.455,
+        4.4
+      ],
+      "size": [
+        0.71,
+        0.6100000000000001,
+        0.73
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Prop_InteriorCrate",
+      "type": "Box",
+      "centerUnity": [
+        1.9,
+        0.6699999999999999,
+        8.1
+      ],
+      "size": [
+        0.5800000000000001,
+        0.54,
+        0.63
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_10",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_11",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_12",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_13",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_14",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Left_15",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_10",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_11",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_12",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_13",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_14",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Back_15",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_10",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_11",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_12",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_13",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_14",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Right_15",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_00",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_01",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_02",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_03",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_04",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_05",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_06",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_07",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_08",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_09",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_Front_10",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_FrontShort",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_OpenGateLeft",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_OpenGateRight",
+      "type": "Mesh",
+      "convex": false,
+      "walkable": false,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_GatePost",
+      "type": "Box",
+      "center": [
+        6,
+        -12,
+        1.03
+      ],
+      "size": [
+        0.16,
+        2.08,
+        0.16
+      ],
+      "centerUnity": [
+        6,
+        1.03,
+        -12
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "GEO_Fence_GatePost",
+      "type": "Box",
+      "center": [
+        12,
+        -12,
+        1.03
+      ],
+      "size": [
+        0.16,
+        2.08,
+        0.16
+      ],
+      "centerUnity": [
+        12,
+        1.03,
+        -12
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        0
+      ],
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_00_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -22,
+        3.3055207221339846,
+        8
+      ],
+      "radius": 0.17028440083720528,
+      "height": 6.611041444267969,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_01_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -21,
+        2.6514526732335364,
+        18
+      ],
+      "radius": 0.13658998619687918,
+      "height": 5.302905346467073,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_02_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -24,
+        3.735571490093464,
+        -1
+      ],
+      "radius": 0.19243853130784513,
+      "height": 7.471142980186928,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_03_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -28,
+        3.313153777695234,
+        13
+      ],
+      "radius": 0.1706776188509666,
+      "height": 6.626307555390468,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_04_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -30,
+        2.7667129784557023,
+        23
+      ],
+      "radius": 0.14252763828408163,
+      "height": 5.533425956911405,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_05_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -20,
+        3.924384940016288,
+        28
+      ],
+      "radius": 0.20216528478871787,
+      "height": 7.848769880032576,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_06_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -12,
+        3.626247412471506,
+        28
+      ],
+      "radius": 0.1868066848848958,
+      "height": 7.252494824943012,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_07_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -5,
+        3.792925395381104,
+        31
+      ],
+      "radius": 0.19539312642872358,
+      "height": 7.585850790762208,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_08_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        3,
+        2.9656236499183364,
+        29
+      ],
+      "radius": 0.1527745516624598,
+      "height": 5.931247299836673,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_09_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        11,
+        2.853666739015697,
+        28
+      ],
+      "radius": 0.14700707443414202,
+      "height": 5.707333478031394,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_10_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        19,
+        3.4505811900996637,
+        26
+      ],
+      "radius": 0.17775721282331605,
+      "height": 6.901162380199327,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_11_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        24,
+        3.2060640174799273,
+        19
+      ],
+      "radius": 0.16516087362775386,
+      "height": 6.412128034959855,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_12_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        25,
+        2.6100607212637392,
+        10
+      ],
+      "radius": 0.1344576735196472,
+      "height": 5.2201214425274785,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_13_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        27,
+        3.3956999826656284,
+        1
+      ],
+      "radius": 0.17492999910701726,
+      "height": 6.791399965331257,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_14_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        23,
+        2.8743597208967677,
+        -6
+      ],
+      "radius": 0.14807307653104562,
+      "height": 5.7487194417935354,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_15_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        29,
+        3.1540648927972885,
+        -11
+      ],
+      "radius": 0.16248213084107246,
+      "height": 6.308129785594577,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_16_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -27,
+        3.4261864900174084,
+        -9
+      ],
+      "radius": 0.17650051615241197,
+      "height": 6.852372980034817,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_17_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -33,
+        3.189899322004963,
+        4
+      ],
+      "radius": 0.1643281468911648,
+      "height": 6.379798644009926,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_18_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -33,
+        2.5563961739598993,
+        31
+      ],
+      "radius": 0.13169313623429785,
+      "height": 5.1127923479197985,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_19_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -25,
+        2.9783478054407877,
+        35
+      ],
+      "radius": 0.1534300384621012,
+      "height": 5.956695610881575,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_20_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -15,
+        3.499743676600726,
+        36
+      ],
+      "radius": 0.18028982576427985,
+      "height": 6.999487353201452,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_21_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        -2,
+        3.557541992163322,
+        37
+      ],
+      "radius": 0.1832673147478075,
+      "height": 7.115083984326644,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_22_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        12,
+        2.754460925756507,
+        36
+      ],
+      "radius": 0.14189647193291097,
+      "height": 5.508921851513014,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_23_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        23,
+        3.4262092960657515,
+        34
+      ],
+      "radius": 0.17650169100944782,
+      "height": 6.852418592131503,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_24_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        33,
+        3.4664158448269258,
+        29
+      ],
+      "radius": 0.17857293746078104,
+      "height": 6.9328316896538515,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_25_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        34,
+        3.7165029856735035,
+        18
+      ],
+      "radius": 0.19145621441348354,
+      "height": 7.433005971347007,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_26_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        34,
+        3.892996512691184,
+        5
+      ],
+      "radius": 0.20054830519924283,
+      "height": 7.785993025382368,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    },
+    {
+      "node": "VEG_Tree_27_LOD0",
+      "type": "Capsule",
+      "centerUnity": [
+        33,
+        2.641675454260089,
+        -8
+      ],
+      "radius": 0.1360863112800652,
+      "height": 5.283350908520178,
+      "direction": 1,
+      "coordinateSpace": "Unity world metres"
+    }
+  ],
+  "lodGroups": [
+    {
+      "lod0": "VEG_Tree_00_LOD0",
+      "lod1": "VEG_Tree_00_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_01_LOD0",
+      "lod1": "VEG_Tree_01_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_02_LOD0",
+      "lod1": "VEG_Tree_02_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_03_LOD0",
+      "lod1": "VEG_Tree_03_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_04_LOD0",
+      "lod1": "VEG_Tree_04_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_05_LOD0",
+      "lod1": "VEG_Tree_05_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_06_LOD0",
+      "lod1": "VEG_Tree_06_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_07_LOD0",
+      "lod1": "VEG_Tree_07_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_08_LOD0",
+      "lod1": "VEG_Tree_08_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_09_LOD0",
+      "lod1": "VEG_Tree_09_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_10_LOD0",
+      "lod1": "VEG_Tree_10_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_11_LOD0",
+      "lod1": "VEG_Tree_11_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_12_LOD0",
+      "lod1": "VEG_Tree_12_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_13_LOD0",
+      "lod1": "VEG_Tree_13_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_14_LOD0",
+      "lod1": "VEG_Tree_14_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_15_LOD0",
+      "lod1": "VEG_Tree_15_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_16_LOD0",
+      "lod1": "VEG_Tree_16_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_17_LOD0",
+      "lod1": "VEG_Tree_17_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_18_LOD0",
+      "lod1": "VEG_Tree_18_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_19_LOD0",
+      "lod1": "VEG_Tree_19_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_20_LOD0",
+      "lod1": "VEG_Tree_20_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_21_LOD0",
+      "lod1": "VEG_Tree_21_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_22_LOD0",
+      "lod1": "VEG_Tree_22_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_23_LOD0",
+      "lod1": "VEG_Tree_23_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_24_LOD0",
+      "lod1": "VEG_Tree_24_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_25_LOD0",
+      "lod1": "VEG_Tree_25_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_26_LOD0",
+      "lod1": "VEG_Tree_26_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    },
+    {
+      "lod0": "VEG_Tree_27_LOD0",
+      "lod1": "VEG_Tree_27_LOD1",
+      "screenRelativeTransitionHeight": [
+        0.12,
+        0.025
+      ],
+      "collider": "trunk only",
+      "note": "LOD1 hidden in source; Unity LODGroup must choose exactly one."
+    }
+  ],
+  "sun": {
+    "name": "Sun_SouthWest",
+    "unityEuler": [
+      40,
+      -42,
+      0
+    ],
+    "color": [
+      1,
+      0.94,
+      0.84
+    ],
+    "intensity": 1.2,
+    "shadowType": "Soft",
+    "note": "HDRI only in Blender preview, matching Unity lighting belongs to integrator."
+  },
+  "nodes": [
+    {
+      "name": "GEO_Ground_Forest_00_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_00",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_00_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_01",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_00_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_02",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_00_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_03",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_00_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_04",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_00_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_05",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_00_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_06",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_00_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_07",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_00_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_08",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_00_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_01_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_02_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_03_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_04_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_05_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_06_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_07_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_08_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Forest_09_09",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_HeroYard",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_Road",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Ground_GateApproach",
+      "category": "ground",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_Foundation",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_Floor",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_BackWall",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_LeftWall",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_RightWall",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_R8WindowBay",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_FrontPier",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_FrontPier.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_FrontPier.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_FrontPier.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_FrontUpperBand",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_DoorLintel",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_GarageLintel",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_RingBeam",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RingBeam.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Gable",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Gable.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofTie",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofTie.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofTie.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter.004",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter.005",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut.004",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut.005",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofTie.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter.006",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter.007",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut.006",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut.007",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofTie.004",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter.008",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Rafter.009",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut.008",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_TrussStrut.009",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_CorrugatedRoof_-1",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.004",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.005",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.006",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.007",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.008",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.009",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.010",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.011",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.012",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.013",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.014",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_CorrugatedRoof_1",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.015",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.016",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.017",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.018",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.019",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.020",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.021",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.022",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.023",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.024",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.025",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.026",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.027",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.028",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RoofStandingLap.029",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_RidgeCap",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Bargeboard",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Bargeboard.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Bargeboard.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Bargeboard.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ServiceDoor",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_DoorHinge",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DoorHinge.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DoorHandle",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DoorJamb",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DoorJamb.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DoorHead",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ServiceStep",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_ServiceStep.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ServiceStep.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageSteelJamb",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageSteelJamb.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageSteelHead",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageFoldedLeaf",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageCrossbar",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageCrossbar.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageCrossbar.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageBrace",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageFoldedLeaf.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageCrossbar.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageCrossbar.004",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageCrossbar.005",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageBrace.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GarageRamp",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_AwningFoot",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_AwningPost",
+      "category": "building",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_AwningKnee",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningFoot.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningPost.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningKnee.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningEave",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningRafter",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningRafter.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningRafter.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningRafter.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningRafter.004",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_AwningRoof",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Gutter",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.004",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.005",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.006",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.007",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.008",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.009",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.010",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.011",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.012",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.013",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.014",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.015",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.016",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.017",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.018",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.019",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Gutter.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.020",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.021",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.022",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.023",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.024",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.025",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.026",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_GutterBracket.027",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_Downpipe",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DownpipeCollar",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DownpipeMount",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DownpipeCollar.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DownpipeMount.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DownpipeCollar.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DownpipeMount.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ExposedBrick",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ExposedBrick.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ExposedBrick.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ExposedBrick.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ExposedBrick.004",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ExposedBrick.005",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ExposedBrick.006",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ExposedBrick.007",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ExposedBrick.008",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_Workbench",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Prop_BenchBoard",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_BenchBoard.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_BenchBoard.002",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_BenchBoard.003",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_BenchBoard.004",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_BenchBoard.005",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_BenchBoard.006",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ViseBase",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ViseFixedJaw",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ViseMovingJaw",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ViseJawSteel",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ViseJawSteel.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ViseScrew",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ViseHandle",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_BenchMotor",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFin",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFin.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFin.002",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFin.003",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFin.004",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFin.005",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFin.006",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFin.007",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFin.008",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorShaft",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_MotorFoot",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ToolBackboard",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_HangingTool",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_HangingTool.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_HangingTool.002",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_HangingTool.003",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_HangingTool.004",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_HangingTool.005",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_SteelShelf",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_SteelShelf.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_SteelShelf.002",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_SteelShelf.003",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ShelfUpright",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ShelfUpright.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ShelfUpright.002",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ShelfUpright.003",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_SteelShelf.004",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_SteelShelf.005",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_SteelShelf.006",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_SteelShelf.007",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ShelfUpright.004",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ShelfUpright.005",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ShelfUpright.006",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_ShelfUpright.007",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_PersonalLocker_SourceLOD0",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Building_FluorescentHousing",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_FluorescentTube",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_FluorescentTube.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_FluorescentHousing.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_FluorescentTube.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_FluorescentTube.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_ElectricalConduit",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_JunctionBox",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_DrumTeal",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Prop_DrumTeal_Cap",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_DrumOchre",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Prop_DrumOchre_Cap",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_DrumRust",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Prop_DrumRust_Cap",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_PalletLoaded",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Prop_PalletSpare",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Prop_PlankCrate_A",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Prop_PlankCrate_B",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Prop_InteriorCrate",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Prop_StackedSteelPipe",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_StackedSteelPipe.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_StackedSteelPipe.002",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_StackedSteelPipe.003",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_StackedSteelPipe.004",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_StackedSteelPipe.005",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_PipeRack",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_PipeRack.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_OldTyre",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Prop_OldTyreStack",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Fence_Left_00",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_01",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_02",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_03",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_04",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_05",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_06",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_07",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_08",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_09",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_10",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_11",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_12",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_13",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_14",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Left_15",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_00",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_01",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_02",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_03",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_04",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_05",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_06",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_07",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_08",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_09",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_10",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_11",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_12",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_13",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_14",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Back_15",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_00",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_01",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_02",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_03",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_04",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_05",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_06",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_07",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_08",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_09",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_10",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_11",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_12",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_13",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_14",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Right_15",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_00",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_01",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_02",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_03",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_04",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_05",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_06",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_07",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_08",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_09",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_Front_10",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_FrontShort",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_OpenGateLeft",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_OpenGateRight",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_GatePost",
+      "category": "props",
+      "collider": true
+    },
+    {
+      "name": "GEO_Fence_GateHinge",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Fence_GateHinge.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Fence_GatePost.001",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Fence_GateHinge.002",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Fence_GateHinge.003",
+      "category": "props",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_Puddle_Main",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_Puddle_WheelTrack",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_Puddle_Downpipe",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_Puddle_Fence",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_GravelScatter_0",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_GravelScatter_1",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_GravelScatter_2",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.001",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.002",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.003",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.004",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.005",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.006",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.007",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.008",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.009",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.010",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.011",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.012",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.013",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.014",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.015",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.016",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_RoadSpall.017",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_2_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_2_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_4_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_0_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_3_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_4_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_2_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_3_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_0_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_4_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_4_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_4_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_0_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_1_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_3_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_1_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_3_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_0_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_4_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_3_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_4_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_3_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_4_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_3_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_3_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_2_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_4_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_3_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_0_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_0_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_3_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_0_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_0_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_1_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_4_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_4_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_4_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_1_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_1_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_0_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_2_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_4_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_4_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_2_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_0_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_2_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_3_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_3_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_0_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_0_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_4_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_3_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_1_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_3_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_0_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_4_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_2_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_2_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_1_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_3_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_2_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_3_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_2_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_1_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_1_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_3_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_4_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_4_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_2_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_2_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_3_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_0_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_2_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_4_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_1_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_3_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_0_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_0_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_1_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_1_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_0_0_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_1_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_2_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_3_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_1_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_2_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_0_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_2_2",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_4_1_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_4_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_1_1",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_0_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_1_1_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_3_1_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_1_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_0_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_1_0",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Grass_2_2_3",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Tree_00_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_01_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_02_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_03_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_04_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_05_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_06_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_07_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_08_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_09_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_10_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_11_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_12_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_13_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_14_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_15_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_16_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_17_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_18_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_19_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_20_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_21_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_22_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_23_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_24_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_25_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_26_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Tree_27_LOD0",
+      "category": "vegetation",
+      "collider": true
+    },
+    {
+      "name": "VEG_Sapling_00",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Sapling_01",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Sapling_02",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Sapling_03",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Sapling_04",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Sapling_05",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "VEG_Sapling_06",
+      "category": "vegetation",
+      "collider": false
+    },
+    {
+      "name": "GEO_Ground_FallenLeaves",
+      "category": "ground",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainRecess",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.001",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.002",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.003",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.004",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.005",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.006",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.007",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.008",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.009",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.010",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.011",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.012",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.013",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.014",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.015",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.016",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.017",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.018",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.019",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.020",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.021",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.022",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.023",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.024",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.025",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.026",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.027",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.028",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.029",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.030",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.031",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.032",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.033",
+      "category": "building",
+      "collider": false
+    },
+    {
+      "name": "GEO_Building_DrainGrille.034",
+      "category": "building",
+      "collider": false
+    }
+  ],
+  "axisMarkers": {
+    "Marker_Origin": [
+      0,
+      0,
+      0
+    ],
+    "Marker_PositiveX": [
+      3,
+      0,
+      0
+    ],
+    "Marker_PositiveZ": [
+      0,
+      0,
+      3
+    ]
+  },
+  "colliderAuthoring": "All collider values are Unity world metres. Create collider volumes under identity root, or transform world center/size into node-local space. colliders[] is authoritative; do not infer a leaf MeshCollider from render bounds."
+}

@@ -1,0 +1,86 @@
+--- a/mini41-r1.py
++++ b/mini42-r2.py
+@@ -17,25 +17,38 @@
+ async def run(a):
+     assert sha(DRIVER)=='744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b' and sha(SDK)=='9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b'
+     assert a.execute_owned_mini and a.binding.is_absolute() and a.binding.parent==P and sha(a.binding)==a.binding_sha256
+-    b=json.loads(a.binding.read_text());assert b['purpose']=='ROOT_TRANSPORT_IDLE_THEN_VIEW30_MINI41' and b['source_review_accepted'] is True
++    b=json.loads(a.binding.read_text());assert b['purpose']=='ROOT_TRANSPORT_IDLE_THEN_VIEW30_MINI42' and b['source_review_accepted'] is True
+     for x in b['refs'].values():assert sha(Path(x['path']))==x['sha256']
+     rt=json.loads(Path(b['refs']['runtime']['path']).read_text());pre=json.loads(Path(b['refs']['preflight']['path']).read_text());base=json.loads(Path(b['refs']['baseline']['path']).read_text())
+-    assert rt['run']=='t3-load-meshy-r1' and pre['runtime_sha256']==b['refs']['runtime']['sha256'] and pre['authoritative_online_before_native']==0 and base['status']=='CORE_DATA_PRESERVED_ACKNOWLEDGED_WATER_AND_HANDS_RETAINED'
+-    assert b['refs']['source']['sha256']=='b60d97ff8e8a5105bbc2cf2a2edb4c4eef5eb4fa3a138f78db16c0fd5b5c53c6'
++    assert rt['run']=='t3-load-meshy-r1' and pre['runtime_sha256']==b['refs']['runtime']['sha256'] and pre['authoritative_online_before_native']==0 and base['status']=='CORE_DATA_PRESERVED_ORDINARY_MINI_NO_PARKING_CREDIT'
++    assert b['refs']['source']['sha256']=='a53fe7a39e85d2d251e1360e43602ab1c898b1e0005e03f67a19f88b4f0dd53f'
+     sources=json.loads(Path(b['refs']['source']['path']).read_text());assert len(sources)==587 and all(sha(R/k)==v for k,v in sources.items())
+-    assert sha(Path(b['client']))=='b63cb07bd1b4c61785ecd41888a89eebcfe9e2082b716a48bf22c9242a9a2ebd'
++    build=json.loads(Path(b['refs']['build']['path']).read_text());client=build['builds']['Mac42']
++    assert build['ngo']==204 and build['character_format']==6 and build['corpse_format']==3 and build['source_flat_pins_sha256']==b['refs']['source']['sha256']
++    assert b['client']==str(Path(client['path'])/client['executable']) and sha(Path(b['client']))==client['executable_sha256']
+     lock=(P.parent/'.load.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     out=P/('transport-mini-'+uuid.uuid4().hex);out.mkdir(mode=0o700)
+-    save(P/'transport-idle-view-mini41-r1.once.json',{'binding':ref(a.binding),'source':ref(Path(__file__).resolve()),'output':str(out),'no_capacity_credit':True})
++    save(P/'transport-idle-view-mini42-r2.once.json',{'binding':ref(a.binding),'source':ref(Path(__file__).resolve()),'output':str(out),'no_capacity_credit':True})
+     d=module('transport_mini_original_v12',DRIVER);n=d.native;values=n.isolated.load('t3-load-meshy-r1');assert values['run_id']==rt['run_id'] and values['server']==rt['server_id']
+     pop=n.read_private(P/'population.json');assert sha(P/'population.json')=='5df0469ebb082a39f64c68c8d31c1809fa9a175a7746d1b9181390b874f9ae5f'
+     args=SimpleNamespace(run='t3-load-meshy-r1',client=Path(b['client']),headless=True,probe_metrics_only=True,probe_command_limit=4096,probe_status_interval=5,status_interval=5,rest_profile=False)
+-    namespace=uuid.uuid4();rq=d.RestQueue(30);sq=d.ServiceQueue(30);actors=[];connected=[];tasks=[];stage='setup';failure=None;stop=asyncio.Event();t0=time.monotonic();w0=time.time();samples=[];last_log=0
++    namespace=uuid.uuid4();rq=d.RestQueue(30);sq=d.ServiceQueue(30);actors=[];connected=[];tasks=[];stage='setup';failure=None;stop=asyncio.Event();t0=time.monotonic();w0=time.time();samples=[];last_log=0;keepers={};locks={}
+     world_log=Path(rt['world_log']);cid=pre['live_container_id']
+     def check():
+         elapsed=time.monotonic()-t0
++        for task in keepers.values():
++            if task.done():task.result();raise ValueError('MINI_NEUTRAL_KEEPER_STOPPED')
+         if stop.is_set() or elapsed>420 or time.time()-w0>420 or abs((time.time()-w0)-elapsed)>5:raise ValueError('MINI_INTERRUPTED_CLOCK_OR_420_DEADLINE')
+     for sig in (signal.SIGINT,signal.SIGTERM):asyncio.get_running_loop().add_signal_handler(sig,lambda:stop.set())
++    async def keep_neutral(x):
++        while not stop.is_set():
++            async with locks[x.ordinal]:
++                await x.command('wait',seconds=5,timeout=25)
++            await asyncio.sleep(.05)
++    async def view_serial(x):
++        # Wait for this actor's current neutral command, then resume its keeper immediately after ACK.
++        async with locks[x.ordinal]:
++            return await x.request('view')
+     async def pump():
+         while not stop.is_set():
+             check()
+@@ -70,7 +83,8 @@
+         initial=await x.command('snapshot',existing=True);x.owner=initial['owner_public_id'];assert x.owner
+         if initial.get('arrival_selection_allowed'):await x.request('spawn-select',point='continue',kit='base')
+         assert not initial.get('sleeping')
+-        connected.append(x);save(out/f'actor-{x.ordinal:02}-connected.json',{'ordinal':x.ordinal,'native_directory':str(x.directory),'initial_owner_confirmed':True,'normal_arrival_only':True,'commands':x.completed_commands})
++        locks[x.ordinal]=asyncio.Lock();connected.append(x);save(out/f'actor-{x.ordinal:02}-connected.json',{'ordinal':x.ordinal,'native_directory':str(x.directory),'initial_owner_confirmed':True,'normal_arrival_only':True,'commands':x.completed_commands})
++        keepers[x.ordinal]=asyncio.create_task(keep_neutral(x))
+     heartbeat=asyncio.create_task(pump())
+     async def scenario():
+         nonlocal stage
+@@ -89,7 +103,7 @@
+             await hold(30 if target==30 else 20);print('MINI_IDLE',target,flush=True)
+         for wave in (1,2):
+             stage='view-wave-'+str(wave);await sample()
+-            results=await asyncio.gather(*(x.request('view') for x in connected),return_exceptions=True)
++            results=await asyncio.gather(*(view_serial(x) for x in connected),return_exceptions=True)
+             for value in results:
+                 if isinstance(value,BaseException):raise value
+             await hold(15);print('MINI_VIEW_WAVE_ACK',wave,flush=True)
+@@ -99,7 +113,9 @@
+     except BaseException as e:
+         failure=d.safe_error(e);print('MINI_FAILURE',failure,flush=True)
+     finally:
+-        stop.set();heartbeat.cancel();await asyncio.gather(heartbeat,return_exceptions=True)
++        stop.set();heartbeat.cancel()
++        for task in keepers.values():task.cancel()
++        await asyncio.gather(heartbeat,*keepers.values(),return_exceptions=True)
+         for task in tasks:
+             if not task.done():task.cancel()
+         await asyncio.gather(*tasks,return_exceptions=True)
+@@ -108,7 +124,7 @@
+         for x,c in zip(actors,cleanup):
+             terminal=x.directory/'status.json';v=n.read_private(terminal) if terminal.exists() else {}
+             status.append({'ordinal':x.ordinal,'native_directory':str(x.directory),'commands':x.completed_commands,'owner_confirmed':bool(x.owner),'cleanup':x.client.metrics,'cleanup_exception':type(c).__name__ if isinstance(c,BaseException) else None,'terminal':{k:v.get(k) for k in ('status','sequence','ready','game_found','network_connected','player_found','avatar_ready','body_count')}})
+-        result={'purpose':'TRANSPORT_IDLE_VIEW_MINI_NOT_CAPACITY','failure':failure,'binding':ref(a.binding),'source':ref(Path(__file__).resolve()),'elapsed_seconds':time.monotonic()-t0,'stage_reached':stage,'started':len(actors),'owner_confirmed':sum(bool(x.owner) for x in actors),'normal_arrival_complete':len(connected),'actors':status,'sample_count':len(samples),'packet_queue_full_lines':sum(x['packet_queue_full_lines'] for x in samples),'pipeline_minus5_lines':sum(x['pipeline_minus5_lines'] for x in samples),'no_gameplay_business_move_supply_or_forced_state':True,'capacity_50_or_T3_PASS':False}
++        result={'purpose':'TRANSPORT_IDLE_VIEW_MINI_NOT_CAPACITY','failure':failure,'binding':ref(a.binding),'source':ref(Path(__file__).resolve()),'elapsed_seconds':time.monotonic()-t0,'stage_reached':stage,'started':len(actors),'owner_confirmed':sum(bool(x.owner) for x in actors),'normal_arrival_complete':len(connected),'actors':status,'local_neutral_wait5_per_actor_serial_control':True,'sample_count':len(samples),'packet_queue_full_lines':sum(x['packet_queue_full_lines'] for x in samples),'pipeline_minus5_lines':sum(x['pipeline_minus5_lines'] for x in samples),'no_gameplay_business_move_supply_or_forced_state':True,'capacity_50_or_T3_PASS':False}
+         save(out/'summary.json',result);print(json.dumps({'output':str(out),'failure':failure,'started':len(actors),'owners':len(connected),'summary_sha256':sha(out/'summary.json')}))
+     return 1 if failure else 0
+ def main():

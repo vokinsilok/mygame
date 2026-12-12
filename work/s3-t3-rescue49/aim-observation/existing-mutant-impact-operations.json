@@ -1,0 +1,33 @@
+{
+  "readonly": "on",
+  "database": "s3qa_a41a03de27c14e63abf94e4d750808a8_world",
+  "role": "s3qa_a41a03de27c14e63abf94e4d750808a8_world",
+  "marker": {
+    "purpose": "devgame-s3-qa-v1",
+    "run_id": "a41a03de-27c1-4e63-abf9-4e4d750808a8",
+    "server_id": "157bec0d-ed45-49be-9d32-196f3fa8b555",
+    "database_kind": "world"
+  },
+  "rows": [
+    {
+      "operation_id": "752fe994-4caa-6dab-f832-ce7685f1bdda",
+      "character_id": "64f6c1ec-c78e-4f69-9652-bf28b5dda394",
+      "version": 141,
+      "committed_at": "2026-11-01T18:46:53.200588+03:00",
+      "source_fire": "352b4eca-6eb4-4caa-9bee-46ad2ae0bc37",
+      "receipt_sha256": "fd1d2d6051578c0bf395e9a1f4ce10b1f295043b3a93a7c2cbd85e264a4004db",
+      "mutant": true,
+      "damage": 53.31325149536133
+    }
+  ],
+  "purpose": "devgame-s3-rescue-existing-impact-operations-readonly",
+  "algorithm": "SHA256 UTF8(devgame-s1-inventory-v2:<canonicalFireGuid>:mutant-impact), first16bytes Guid(bytes_le)",
+  "expected_source_by_impact": {
+    "752fe994-4caa-6dab-f832-ce7685f1bdda": "352b4eca-6eb4-4caa-9bee-46ad2ae0bc37",
+    "ce5832cc-8d39-430e-9da8-e8071da210de": "748d20b5-4990-485c-be7a-083b7b568b57",
+    "ecc54668-3b48-4f69-23df-35ce1a838d01": "d327e498-1f06-42c9-a3f4-7f8d69437431",
+    "7df114cd-889f-6b0a-c633-b108d92cc660": "711f3c7a-766d-4069-84b8-517057d7563a",
+    "debd0145-50ca-5d3c-8e71-f1dd9ffabe23": "55ca100e-1af5-4cef-9756-65404adbf28a",
+    "ef5fe735-eea6-069a-cc8e-7de0a78d9167": "57db0974-30bf-44a7-b1d1-418015490757"
+  }
+}

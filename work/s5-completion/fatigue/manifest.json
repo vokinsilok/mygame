@@ -1,0 +1,43 @@
+{
+  "schema": "devgame.s5.staged-source.v1",
+  "status": "staged-only; not compiled or game-verified",
+  "date_msk": "2026-12-09",
+  "requirements": [
+    "HP-004"
+  ],
+  "gap": "C5-CHAR-03 fatigue portion only; clothing climate remains open",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs",
+      "before_sha256": "15af2f02e23af4970d434c008e28cb5e1093ea85175fba72fbc377872a62a439",
+      "proposed_sha256": "ba3c4b2b0c0445f7d2214c61c64ce8b25c74dab1a73c0af63b50ec1d28ae6351"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs",
+      "before_sha256": "3d866e20697977ea5d707b28ac922eaa48f3df38e80996a6562a6023e44f4ad2",
+      "proposed_sha256": "24a843ccda8365ff0bda61ce6231580b6d69dfec74e9b8e1723e4493f4ddc57a"
+    }
+  ],
+  "preserves": [
+    "persisted shape/version",
+    "offline physiology freeze",
+    "explicit sleep and existing fatigue tick rates",
+    "injury penalties",
+    "stamina maximum/validation",
+    "manual recoil compensation"
+  ],
+  "proposed_balance": {
+    "fatigue_unpenalised_through": 60,
+    "fatigue_full_at": 100,
+    "full_fatigue_movement_multiplier": 0.75,
+    "full_fatigue_instability_multiplier": 1.5,
+    "full_fatigue_stamina_recovery_multiplier": 0.4
+  },
+  "not_run": [
+    "tests",
+    "Unity",
+    "runtime",
+    "SQL",
+    "services"
+  ]
+}

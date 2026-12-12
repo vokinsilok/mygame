@@ -1,0 +1,90 @@
+{
+  "purpose": "CONTROLLED_TRANSPORT_IDLE_THEN_VIEW30_DIAGNOSTIC",
+  "status": "SOURCE_ONLY_REVIEW_PENDING",
+  "source_sha256": "0fefddd582f04726aa464488b6adb2ec526a7b60d42711024a9f1765660e8267",
+  "refs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/load-clients-lease-confirmation-v12.py",
+      "sha256": "744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py",
+      "sha256": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b"
+    }
+  ],
+  "execution_main_wall_and_monotonic_seconds": 420,
+  "cleanup_seconds": 28,
+  "clock_skew_seconds": 5,
+  "target_stages": [
+    5,
+    10,
+    25,
+    30
+  ],
+  "boot_batches": 5,
+  "idle_stage_seconds": [
+    20,
+    20,
+    20,
+    30
+  ],
+  "readonly_view_waves": 2,
+  "wave_pause_seconds": 15,
+  "final_idle_seconds": 10,
+  "reuse_actual_native_Actor_command_request_and_NativeClient": true,
+  "probe_metrics_only_status_interval_seconds": 5,
+  "per_command_25_and_retry4_same_OP_and_4096_unchanged": true,
+  "gameplay": {
+    "normal_spawn_select_continue": true,
+    "movement_supplies_business_storage_sleep": false,
+    "forced_state": false
+  },
+  "diagnostic": "bounded container /proc/net UDP and eth0 counters + bounded incremental owned world log, every5s; actual packet counters, not perframe/payload trace",
+  "capacity_or_full_profile_credit": false,
+  "once": "transport-idle-view-mini42-r3-startup30.once.json",
+  "new_bindings_pending": true,
+  "source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-42-packet-queues/source-pins.json",
+    "sha256": "a53fe7a39e85d2d251e1360e43602ab1c898b1e0005e03f67a19f88b4f0dd53f"
+  },
+  "before_baseline": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/retake-capture-9c8b685e3d1d45069e21a15faf9c684d/baseline-assessment.json",
+    "sha256": "de95f37cbc23644a83754f934d48873d15644ec48b1e8be1b71c70086970af6b"
+  },
+  "literal_replacements": [
+    [
+      "ROOT_TRANSPORT_IDLE_THEN_VIEW30_MINI42",
+      "ROOT_TRANSPORT_IDLE_THEN_VIEW30_MINI42_STARTUP30"
+    ],
+    [
+      "transport-idle-view-mini42-r2.once.json",
+      "transport-idle-view-mini42-r3-startup30.once.json"
+    ],
+    [
+      "    world_log=Path(rt['world_log']);cid=pre['live_container_id']\n",
+      "    factory_path=R/'work/s3-t3-load/native-first-response30-staged/bind-startup30.py'\n    assert sha(factory_path)=='b758431c5175e355c6a707302405424717dde38e5c7236f2941a12e4d53f6b57'\n    policy=module('mini_existing_accepted_startup30',factory_path)\n    startup_events={};startup_flushed={};account_ordinals={row['account_id']:row['ordinal'] for row in pop['accounts']}\n    def startup_note(client,kind,**fields):\n        ordinal=account_ordinals[client.account];events=startup_events.setdefault(ordinal,[])\n        assert len(events)<2048\n        now=time.monotonic();events.append(dict(elapsed_seconds=now-t0,kind=kind,**fields))\n        if kind in {'first-valid-response','tick-failure','stop-end'} or kind.startswith('http-') or now-startup_flushed.get(ordinal,0)>=5:\n            n.write_private(out/f'startup-{ordinal:02}.json',{'ordinal':ordinal,'events':events,'packet_bodies_or_credentials_recorded':False})\n            startup_flushed[ordinal]=now\n    n.NativeClient=policy.bind(n,startup_note)\n    world_log=Path(rt['world_log']);cid=pre['live_container_id']\n"
+    ],
+    [
+      "'local_neutral_wait5_per_actor_serial_control':True",
+      "'startup30_runtime12_policy':ref(factory_path),'local_neutral_wait5_per_actor_serial_control':True"
+    ]
+  ],
+  "inverse_to_r1_exact": true,
+  "old_r1_source_sha256": "7c181f8a43a833a24982f48b2bab1f64b391ec40c55ed6ed6d63ddcae3d35794",
+  "local_control_lifecycle": {
+    "serial_neutral_wait_seconds": 5,
+    "each_control_timeout_unchanged": 25,
+    "per_actor_lock_for_wait_and_view": true,
+    "keeper_resumes_after_own_ACK_not_global_gather": true,
+    "no_same_sequence_expiry_mutation": true
+  },
+  "old_r2_source_sha256": "ee1c47a5a385bcad3dca663f458ce5396f34f621f6eda07a77343f49a6ec57ce",
+  "factory": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/native-first-response30-staged/bind-startup30.py",
+    "sha256": "b758431c5175e355c6a707302405424717dde38e5c7236f2941a12e4d53f6b57"
+  },
+  "accepted_startup_first_valid_seconds": 30,
+  "runtime_heartbeat_seconds_unchanged": 12,
+  "original_25s_request_and29s_control_not_extended": true,
+  "observer": "peractor meta timing only, ≤2048events/600KiB, flush5s+important, no packet bodies or IDs"
+}

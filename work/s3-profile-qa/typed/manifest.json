@@ -1,0 +1,41 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "state": "HELPER_BUILT_READONLY_RUNTIME_NOT_EXECUTED",
+  "fixed_run": "t3-r1",
+  "fixed_actor_ordinal": 1,
+  "world_owner": false,
+  "phases": [
+    "before",
+    "nonempty",
+    "unchanged",
+    "clear"
+  ],
+  "explicit_execution_flag": "--execute-owned-read-only",
+  "freeze_sha256": "9f175de8b4b7ac331f105504b25c1f787aba188e18c905d93171970ecbe7b9ff",
+  "files_sha256": {
+    "Program.cs": "da6459827b21d30383253fb8722a1a049f733d5b1b6be24ee23dc7bace89ff98",
+    "TypedProfile.csproj": "4112cd39d99d7cd0dabf5a5e2a327acbf84e4f36b24b5e65947b2687803c1275",
+    "NuGet.Config": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+    "run.py": "e16a14bbc8c227be30785d3718ff21b7b52910a33b559fafe23958ab83a49f36",
+    "README.md": "2cf18416b8791f35555640f9da32a1c66c182ac0ae5e6165920d6f355835f0f0",
+    "freeze.json": "9f175de8b4b7ac331f105504b25c1f787aba188e18c905d93171970ecbe7b9ff",
+    "CHECKS.json": "4eae81e9f13396228cafa55fcf6f8c87b1cf92f4eaa3e774a9da8b78607f19e5",
+    "timestamp-delta.patch": "692b125525658a039a6277e72b82a24f8324050595aa6ab33b37dbbfce5c7f7c"
+  },
+  "helper_binary_sha256": "9690cbb99b7c1fefe4ecc9c2c4586a1fd24630a82164d09db32382ce06b1c85b",
+  "source_fixture_binary_sha256": "344be254ee29b37d85af8e68b4c84fb214278a68eda4a395be7e6a8726178e45",
+  "initial_biography_assumed_empty": false,
+  "root_actual_phase_sequence_required": true,
+  "profile_write_or_gui_action_verified": false,
+  "database_read_executed": false,
+  "full_t3_verified": false,
+  "wrapper_revision": "v2-initial-time",
+  "read_contract": "actor1-four-readonly-phases-v2-initial-time",
+  "old_packet": {
+    "path": "revisions/initial-v1",
+    "old_freeze_sha256": "27c71cd5604aea646b27f55944bf4bec3e58fb7e2fdc2c2208e7dff943e4402a",
+    "manifest_sha256": "4873d80fde0de5234d973191340faf257a03eb5d0f9d5bc387027e517fc25bdc"
+  },
+  "timestamp_transition": "both before0 -> equal positive integer T within inclusive floors only nonempty; then exact accepted nonempty",
+  "actual_phase_evidence_created": false
+}

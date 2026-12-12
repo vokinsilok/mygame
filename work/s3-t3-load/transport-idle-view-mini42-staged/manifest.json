@@ -1,0 +1,117 @@
+{
+  "purpose": "CONTROLLED_TRANSPORT_IDLE_THEN_VIEW30_DIAGNOSTIC",
+  "status": "SOURCE_ONLY_REVIEW_PENDING",
+  "source_sha256": "ee1c47a5a385bcad3dca663f458ce5396f34f621f6eda07a77343f49a6ec57ce",
+  "refs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/load-clients-lease-confirmation-v12.py",
+      "sha256": "744bbcdeeed8ff2f7bae6b1ea25adc58fdc1240492c3e183762294a533b4735b"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lease-confirmation-v12-staged/gameplay-probe-lease-confirmation.py",
+      "sha256": "9e4ab176b2e72fba6aeb216460d0d7455c7ea4eeaeaf9af32f49c31c4273b99b"
+    }
+  ],
+  "execution_main_wall_and_monotonic_seconds": 420,
+  "cleanup_seconds": 28,
+  "clock_skew_seconds": 5,
+  "target_stages": [
+    5,
+    10,
+    25,
+    30
+  ],
+  "boot_batches": 5,
+  "idle_stage_seconds": [
+    20,
+    20,
+    20,
+    30
+  ],
+  "readonly_view_waves": 2,
+  "wave_pause_seconds": 15,
+  "final_idle_seconds": 10,
+  "reuse_actual_native_Actor_command_request_and_NativeClient": true,
+  "probe_metrics_only_status_interval_seconds": 5,
+  "per_command_25_and_retry4_same_OP_and_4096_unchanged": true,
+  "gameplay": {
+    "normal_spawn_select_continue": true,
+    "movement_supplies_business_storage_sleep": false,
+    "forced_state": false
+  },
+  "diagnostic": "bounded container /proc/net UDP and eth0 counters + bounded incremental owned world log, every5s; actual packet counters, not perframe/payload trace",
+  "capacity_or_full_profile_credit": false,
+  "once": "transport-idle-view-mini42-r2.once.json",
+  "new_bindings_pending": true,
+  "source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-42-packet-queues/source-pins.json",
+    "sha256": "a53fe7a39e85d2d251e1360e43602ab1c898b1e0005e03f67a19f88b4f0dd53f"
+  },
+  "before_baseline": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/retake-capture-9c8b685e3d1d45069e21a15faf9c684d/baseline-assessment.json",
+    "sha256": "de95f37cbc23644a83754f934d48873d15644ec48b1e8be1b71c70086970af6b"
+  },
+  "literal_replacements": [
+    [
+      "ROOT_TRANSPORT_IDLE_THEN_VIEW30_MINI41",
+      "ROOT_TRANSPORT_IDLE_THEN_VIEW30_MINI42"
+    ],
+    [
+      "CORE_DATA_PRESERVED_ACKNOWLEDGED_WATER_AND_HANDS_RETAINED",
+      "CORE_DATA_PRESERVED_ORDINARY_MINI_NO_PARKING_CREDIT"
+    ],
+    [
+      "b60d97ff8e8a5105bbc2cf2a2edb4c4eef5eb4fa3a138f78db16c0fd5b5c53c6",
+      "a53fe7a39e85d2d251e1360e43602ab1c898b1e0005e03f67a19f88b4f0dd53f"
+    ],
+    [
+      "transport-idle-view-mini41-r1.once.json",
+      "transport-idle-view-mini42-r2.once.json"
+    ],
+    [
+      "    assert sha(Path(b['client']))=='b63cb07bd1b4c61785ecd41888a89eebcfe9e2082b716a48bf22c9242a9a2ebd'",
+      "    build=json.loads(Path(b['refs']['build']['path']).read_text());client=build['builds']['Mac42']\n    assert build['ngo']==204 and build['character_format']==6 and build['corpse_format']==3 and build['source_flat_pins_sha256']==b['refs']['source']['sha256']\n    assert b['client']==str(Path(client['path'])/client['executable']) and sha(Path(b['client']))==client['executable_sha256']"
+    ],
+    [
+      "samples=[];last_log=0",
+      "samples=[];last_log=0;keepers={};locks={}"
+    ],
+    [
+      "        elapsed=time.monotonic()-t0\n        if stop.is_set()",
+      "        elapsed=time.monotonic()-t0\n        for task in keepers.values():\n            if task.done():task.result();raise ValueError('MINI_NEUTRAL_KEEPER_STOPPED')\n        if stop.is_set()"
+    ],
+    [
+      "    async def pump():",
+      "    async def keep_neutral(x):\n        while not stop.is_set():\n            async with locks[x.ordinal]:\n                await x.command('wait',seconds=5,timeout=25)\n            await asyncio.sleep(.05)\n    async def view_serial(x):\n        # Wait for this actor's current neutral command, then resume its keeper immediately after ACK.\n        async with locks[x.ordinal]:\n            return await x.request('view')\n    async def pump():"
+    ],
+    [
+      "        connected.append(x);save(",
+      "        locks[x.ordinal]=asyncio.Lock();connected.append(x);save("
+    ],
+    [
+      "'commands':x.completed_commands})\n    heartbeat=",
+      "'commands':x.completed_commands})\n        keepers[x.ordinal]=asyncio.create_task(keep_neutral(x))\n    heartbeat="
+    ],
+    [
+      "*(x.request('view') for x in connected)",
+      "*(view_serial(x) for x in connected)"
+    ],
+    [
+      "        stop.set();heartbeat.cancel();await asyncio.gather(heartbeat,return_exceptions=True)",
+      "        stop.set();heartbeat.cancel()\n        for task in keepers.values():task.cancel()\n        await asyncio.gather(heartbeat,*keepers.values(),return_exceptions=True)"
+    ],
+    [
+      "'sample_count':len(samples)",
+      "'local_neutral_wait5_per_actor_serial_control':True,'sample_count':len(samples)"
+    ]
+  ],
+  "inverse_to_r1_exact": true,
+  "old_r1_source_sha256": "7c181f8a43a833a24982f48b2bab1f64b391ec40c55ed6ed6d63ddcae3d35794",
+  "local_control_lifecycle": {
+    "serial_neutral_wait_seconds": 5,
+    "each_control_timeout_unchanged": 25,
+    "per_actor_lock_for_wait_and_view": true,
+    "keeper_resumes_after_own_ACK_not_global_gather": true,
+    "no_same_sequence_expiry_mutation": true
+  }
+}

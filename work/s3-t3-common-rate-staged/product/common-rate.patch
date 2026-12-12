@@ -1,0 +1,135 @@
+--- a/apps/common-server/Program.cs
++++ b/apps/common-server/Program.cs
+@@ -2,7 +2,6 @@
+ using System.Text;
+ using System.Text.Json;
+ using System.Text.Json.Serialization;
+-using System.Threading.RateLimiting;
+ using Npgsql;
+ 
+ var builder = WebApplication.CreateBuilder(args);
+@@ -15,7 +14,8 @@
+ var serverKey = Environment.GetEnvironmentVariable("DEVGAME_WORLD_KEY") ?? throw new InvalidOperationException("DEVGAME_WORLD_KEY required");
+ if(!Guid.TryParseExact(worldId,"D",out _))throw new InvalidOperationException("DEVGAME_WORLD_ID must be a UUID");
+ if (Encoding.UTF8.GetByteCount(serverKey) < 32) throw new InvalidOperationException("DEVGAME_WORLD_KEY requires >=32 bytes");
++var rateLimits = new CommonRequestRateLimits(Guid.Parse(worldId));
++var validatedAccountKey = new object();
+-builder.Services.AddRateLimiter(o => { o.RejectionStatusCode = 429; o.OnRejected=async (rejected, cancellation) => {rejected.HttpContext.Response.StatusCode=429;await rejected.HttpContext.Response.WriteAsJsonAsync(new {error="RATE_LIMITED"},cancellation);}; o.AddPolicy("requests", c => RateLimitPartition.GetFixedWindowLimiter((c.Request.Path.StartsWithSegments("/s1/v1/server") && Equal(c.Request.Headers["X-Server-Key"].ToString(),serverKey) ? "trusted-world" : "public:"+(c.Connection.RemoteIpAddress?.ToString() ?? "unknown")), _ => new() { PermitLimit = c.Request.Path.StartsWithSegments("/s1/v1/server") && Equal(c.Request.Headers["X-Server-Key"].ToString(),serverKey) ? 1024 : 120, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 })); });
+ await using var source = NpgsqlDataSource.Create(database);
+ await using (var migration = source.CreateCommand(await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "schema.sql")))) await migration.ExecuteNonQueryAsync();
+ var app = builder.Build();
+@@ -28,8 +28,23 @@
+     catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.UniqueViolation) { context.Response.StatusCode = 409; await context.Response.WriteAsJsonAsync(new { error = "ACCOUNT_EXISTS" }); }
+     catch (NpgsqlException) { context.Response.StatusCode = 503; await context.Response.WriteAsJsonAsync(new { error = "PLATFORM_UNAVAILABLE" }); }
+ });
++app.UseRouting();
++app.Use(async (context, next) => {
++    if (context.GetEndpoint()?.Metadata.Contains(CommonRequestRateLimits.ApiScope) is not true) { await next(); return; }
++    bool worldRoute = context.Request.Path.StartsWithSegments("/s1/v1/server");
++    if (worldRoute && Equal(context.Request.Headers["X-Server-Key"].ToString(),serverKey)) {
++        if (!rateLimits.TryTrustedWorld()) throw new ApiError(429,"RATE_LIMITED");
++    } else {
++        var ip = context.Connection.RemoteIpAddress;
++        if (!rateLimits.TryCoarse(ip)) throw new ApiError(429,"RATE_LIMITED");
++        if (worldRoute) { if (!rateLimits.TryUntrustedWorld(ip)) throw new ApiError(429,"RATE_LIMITED"); }
++        else if (context.Request.Path=="/s1/v1/login" || context.Request.Path=="/s1/v1/accounts") {
++            if (!rateLimits.TryCredentials(ip)) throw new ApiError(429,"RATE_LIMITED");
++        }
++    }
++    await next();
++});
++var api = app.MapGroup("/s1/v1").WithMetadata(CommonRequestRateLimits.ApiScope);
+-app.UseRateLimiter();
+-var api = app.MapGroup("/s1/v1").RequireRateLimiting("requests");
+ api.MapPost("/accounts", async (Credentials r) => {
+     var login = Normalize(r.Login);
+     if (!System.Text.RegularExpressions.Regex.IsMatch(login, "^[a-z0-9_]{3,32}$") || r.Password is null || r.Password.Length is < 12 or > 128 || r.Email is null || r.Email.Length > 254 || !System.Net.Mail.MailAddress.TryCreate(r.Email, out var address) || address.Address != r.Email) throw new ApiError(400,"INVALID_ACCOUNT");
+@@ -143,7 +158,12 @@
+ await app.RunAsync();
+ 
+ async Task<Guid> Account(HttpContext h) {
++    if (h.Items.TryGetValue(validatedAccountKey,out var cached) && cached is Guid existing) return existing;
++    await using var c=source.CreateCommand("SELECT account_id FROM platform_access WHERE token_hash=$1 AND expires_at>clock_timestamp()"); Add(c,Digest(Bearer(h)));
++    if (await c.ExecuteScalarAsync() is not Guid id) throw new ApiError(401,"UNAUTHORIZED");
++    if (!rateLimits.TryAccount(id)) throw new ApiError(429,"RATE_LIMITED");
++    h.Items[validatedAccountKey]=id;
++    return id;
+-    await using var c=source.CreateCommand("SELECT account_id FROM platform_access WHERE token_hash=$1 AND expires_at>clock_timestamp()"); Add(c,Digest(Bearer(h))); return await c.ExecuteScalarAsync() is Guid id ? id : throw new ApiError(401,"UNAUTHORIZED");
+ }
+ static string Bearer(HttpContext h) { var value=h.Request.Headers.Authorization.ToString(); return value.StartsWith("Bearer ",StringComparison.Ordinal) && value.Length is > 7 and < 256 ? value[7..] : throw new ApiError(401,"UNAUTHORIZED"); }
+ static string Normalize(string? value) => value?.Trim().ToLowerInvariant() ?? "";
+@@ -173,9 +193,10 @@
+ static class SnapshotJson {
+     public static readonly JsonSerializerOptions Options=new() {PropertyNamingPolicy=JsonNamingPolicy.SnakeCaseLower};
+     static bool Percent(double? value)=>value is double v && double.IsFinite(v) && v>=0 && v<=100;
++    static bool Stamina(double? value)=>value is double v && double.IsFinite(v) && v>=0 && v<=125;
+     public static bool ValidS2(CharacterSnapshotView v) {
+         if(v.ViewVersion is null) return v.LifeState is null && v.Hunger is null && v.Thirst is null && v.Stamina is null && v.BloodMl is null && v.EquippedHandsTemplate is null && v.CarriedWeightKg is null && v.Level is null && v.StashTaken is null;
++        return v.ViewVersion==2 && v.LifeState is "conscious" or "unconscious" or "dead" && Percent(v.Hunger) && Percent(v.Thirst) && Stamina(v.Stamina) && v.BloodMl is double blood && double.IsFinite(blood) && blood>=0 && blood<=5000 && v.EquippedHandsTemplate is not null && System.Text.RegularExpressions.Regex.IsMatch(v.EquippedHandsTemplate,"\\A[A-Za-z][A-Za-z0-9_.-]{0,63}\\z") && v.CarriedWeightKg is double weight && double.IsFinite(weight) && weight>=0 && weight<=10000 && v.Level is >=1 and <=50 && v.StashTaken is not null;
+-        return v.ViewVersion==2 && v.LifeState is "conscious" or "unconscious" or "dead" && Percent(v.Hunger) && Percent(v.Thirst) && Percent(v.Stamina) && v.BloodMl is double blood && double.IsFinite(blood) && blood>=0 && blood<=5000 && v.EquippedHandsTemplate is not null && System.Text.RegularExpressions.Regex.IsMatch(v.EquippedHandsTemplate,"\\A[A-Za-z][A-Za-z0-9_.-]{0,63}\\z") && v.CarriedWeightKg is double weight && double.IsFinite(weight) && weight>=0 && weight<=10000 && v.Level is >=1 and <=50 && v.StashTaken is not null;
+     }
+ }
+ 
+--- /dev/null
++++ b/apps/common-server/CommonRequestRateLimits.cs
+@@ -0,0 +1,60 @@
++using System.Diagnostics;
++using System.Net;
++
++// Бюджеты common API: без ключей из токенов/логинов, таймеров, очередей и вытеснения активных окон.
++internal sealed class CommonRequestRateLimits
++{
++    internal static readonly object ApiScope = new();
++    internal const int MaximumCounters = 4096;
++    internal const int CoarsePerIp = 1024, CredentialsPerIp = 120, AccountPerMinute = 120, TrustedWorldPerMinute = 4096;
++    private static readonly long WindowTicks = checked(Stopwatch.Frequency * 60L);
++    private readonly object gate = new();
++    private readonly Dictionary<BucketKey, Counter> counters = new();
++    private readonly string configuredWorld;
++
++    private enum Bucket { CoarseIp, CredentialsIp, Account, TrustedWorld, UntrustedWorldIp }
++    private readonly record struct BucketKey(Bucket Kind, string Identity);
++    private sealed class Counter
++    {
++        internal long StartedAt;
++        internal int Used;
++    }
++
++    internal CommonRequestRateLimits(Guid worldId) => configuredWorld = worldId.ToString("N");
++    internal bool TryCoarse(IPAddress? ip) => Take(new(Bucket.CoarseIp, Address(ip)), CoarsePerIp);
++    internal bool TryCredentials(IPAddress? ip) => Take(new(Bucket.CredentialsIp, Address(ip)), CredentialsPerIp);
++    internal bool TryAccount(Guid validatedAccount) => Take(new(Bucket.Account, validatedAccount.ToString("N")), AccountPerMinute);
++    internal bool TryTrustedWorld() => Take(new(Bucket.TrustedWorld, configuredWorld), TrustedWorldPerMinute);
++    // Неверные серверные ключи сохраняют прежний предел 120/IP и не расходуют попытки login/accounts.
++    internal bool TryUntrustedWorld(IPAddress? ip) => Take(new(Bucket.UntrustedWorldIp, Address(ip)), CredentialsPerIp);
++
++    private static string Address(IPAddress? ip) => ip is null ? "unknown" : (ip.IsIPv4MappedToIPv6 ? ip.MapToIPv4() : ip).ToString();
++    private static bool Expired(Counter counter, long now) => now - counter.StartedAt >= WindowTicks;
++    private bool Take(BucketKey key, int limit)
++    {
++        lock (gate)
++        {
++            long now = Stopwatch.GetTimestamp();
++            if (!counters.TryGetValue(key, out var counter))
++            {
++                if (counters.Count >= MaximumCounters)
++                {
++                    var expired = new List<BucketKey>();
++                    foreach (var pair in counters) if (Expired(pair.Value, now)) expired.Add(pair.Key);
++                    foreach (var old in expired) counters.Remove(old);
++                    if (counters.Count >= MaximumCounters) return false;
++                }
++                counter = new Counter { StartedAt = now };
++                counters.Add(key, counter);
++            }
++            else if (Expired(counter, now))
++            {
++                counter.StartedAt = now;
++                counter.Used = 0;
++            }
++            if (counter.Used >= limit) return false;
++            counter.Used++;
++            return true;
++        }
++    }
++}

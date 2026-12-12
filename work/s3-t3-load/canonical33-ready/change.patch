@@ -1,0 +1,52 @@
+--- canonical32-ready/guard-final-pins-v4.py
++++ canonical33-ready/guard-final-pins-v5.py
+@@ -22,6 +22,10 @@
+     'work/s3-t3-navigation/scene-colliders-south.json': 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9',
+     'work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py': 'cf919d8bb604c21f2d0af94467c558e3cb8d662c57e4f5036b87f26c8c4a6ba1',
+ }
++
++EXPECTED_REFS = {'source_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json', 'sha256': '41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14'}, 'client_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json', 'sha256': '9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e'}, 'server_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json', 'sha256': '9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e'}, 'compile_witness': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/compile-witness.json', 'sha256': 'e1a2fa38aa8f24370995a917df40553896c990a31f7109ecd743fce21d316e1c'}}
++COUNTS = {'source_files':459,'client_full_bundle_files':311,'server_full_bundle_files':956}
++GAME_ASSEMBLY_SHA = 'bc24911dcae8cea36fc4d3085d94fbb9709a21fad00bc832a3fde39349adebb1'
+ 
+ 
+ def need(ok, code):
+@@ -55,13 +59,19 @@
+     need(b.get('execution_ready') is True and b.get('final_candidate_accepted') is True
+          and b.get('client_server_pair_reviewed') is True and b.get('guard_sha256') == digest(__file__), 'FINAL_PINS_PENDING')
+     need(all(digest(ROOT / name) == sha for name, sha in PINS.items()), 'TOOL_LAYOUT_OBSERVER_DRIFT')
++    need(all(b.get(name) == ref for name,ref in EXPECTED_REFS.items()) and b.get('expected_counts') == COUNTS and b.get('game_assembly_sha256') == GAME_ASSEMBLY_SHA, 'EXACT_ROOT_CANONICAL33_REFS_COUNTS_NEW_GAMEASSEMBLY')
+     sources = read_ref(b['source_manifest'])
+-    need(type(sources) is dict and sources and all(not Path(k).is_absolute() and '..' not in Path(k).parts for k in sources), 'FLAT_SOURCE_MAP')
++    need(type(sources) is dict and len(sources) == 459 and all(not Path(k).is_absolute() and '..' not in Path(k).parts for k in sources), 'FLAT_SOURCE_MAP')
+     need(all(digest(ROOT / name) == sha for name, sha in sources.items()), 'FULL_SOURCE_DRIFT')
+     cm, sm = read_ref(b['client_manifest']), read_ref(b['server_manifest'])
+     need(all(m['profile'] == 's3.0.0-dev' and m['ngo'] == 204 and m['character_format'] == 6 and m['corpse_format'] == 3 for m in (cm, sm)), 'PROFILE')
+-    need(cm['source_flat_pins_sha256'] == sm['source_flat_pins_sha256'] == b['source_manifest']['sha256'] and b['client_build_key'] == 'Mac32'
+-         and b['server_build_key'] == 'LinuxARM64r17', 'EXPLICIT_FINAL_BUILD_SELECTION')
++    need(cm['source_flat_pins_sha256'] == sm['source_flat_pins_sha256'] == b['source_manifest']['sha256'] and b['client_build_key'] == 'Mac33'
++         and b['server_build_key'] == 'LinuxARM64r18', 'EXPLICIT_FINAL_BUILD_SELECTION')
++    compiled = read_ref(b['compile_witness'])
++    need(compiled['build_exit_code'] == compiled['windows_build_exit_code'] == compiled['linux_build_exit_code'] == 0
++         and compiled['sources_unchanged'] is True and compiled['source_files'] == 459 and compiled['full_bundle_files'] == 311
++         and compiled['mac_build'] == 'Mac33' and compiled['server_build'] == 'LinuxARM64r18'
++         and compiled['source_flat_pins_sha256'] == b['source_manifest']['sha256'] and compiled['build_manifest_sha256'] == b['client_manifest']['sha256'], 'ACTUAL_COHERENT33_COMPILE_WITNESS')
+     layout = json.loads((ROOT / 'work/s3-t3-load/load-sites-s3b-r3.json').read_text())
+     scene = 'Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity'
+     names = ('Assets/DevGame/S2/Scenes/ZastavaSurvival.unity', 'Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity',
+@@ -71,6 +81,7 @@
+          and layout['author_sha_before'] == layout['author_sha_after'] == current
+          and sources['apps/unity/DevGame/' + scene] == current[scene], 'CURRENT_S3B_EDITOR_LAYOUT_REQUIRED')
+     client, server = cm['builds'][b['client_build_key']], sm['builds'][b['server_build_key']]
++    need(client['full_file_count'] == len(client['files']) == 311 and server['full_file_count'] == len(server['files']) == 956, 'EXACT_ACTUAL33_FULL_CLIENT_SERVER_COUNTS')
+     inventory(client); inventory(server); inventory(server, ROOT / 'apps/unity/DevGame/Builds/S1/linux-arm64')
+     exe = Path(client['path']) / client['executable']
+     need(digest(exe) == client['executable_sha256'] and client['marker']['role'] == 'client'
+@@ -80,6 +91,7 @@
+     if a.runtime is None:
+         print(exe); return
+     need(a.runtime_sha256 is not None, 'EXPLICIT_RUNTIME_SHA')
++    need(b['phase_load_runtimes'][a.phase] == {'path':str(a.runtime.absolute()),'sha256':a.runtime_sha256}, 'EXPLICIT_NEW_PHASE_RUNTIME_BINDING_NO_GEAR_RUNTIME')
+     r = read_ref({'path': str(a.runtime.absolute()), 'sha256': a.runtime_sha256})
+     info = a.runtime.stat()
+     need(stat.S_IMODE(info.st_mode) == 0o600 and info.st_uid == os.getuid() and info.st_nlink == 1, 'PRIVATE_RUNTIME')

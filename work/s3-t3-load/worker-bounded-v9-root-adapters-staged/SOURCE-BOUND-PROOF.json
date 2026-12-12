@@ -1,0 +1,195 @@
+{
+  "schema": "devgame-v9-root-adapters-static-proof-v1",
+  "status": "SOURCE_ONLY_REVIEW_PENDING",
+  "checks": {
+    "original_donor_sha_match_declared_v8": true,
+    "only_literal_replacements": true,
+    "inverse_byte_exact": true,
+    "guard_original_pins_retained": true,
+    "worker_client_sdk_pinned": true,
+    "worker_server_route_pinned": true,
+    "worker_driver_pinned": true,
+    "preflight_server_argv_exact_workers2": true,
+    "outer_requires_exact_workers2_and_pinned_preflight_reader": true,
+    "preflight_expected_client_workers1_is_not_actual_client_proof": true,
+    "new_once_filename_preserves_v8_fail": true,
+    "new_phase_process_and_complete_names": true,
+    "preflight_root_parents3_remains_repo": true,
+    "outer_here_requires_root_ready_manifest_in_new_staged_directory": true,
+    "phase_deadline1380_unchanged": true,
+    "outer_count_cluster_seconds_interval_caps_unchanged": true,
+    "outer_gameplay_bridge_and_validator_unchanged": true,
+    "phase_runtime_control_logic_unchanged": true,
+    "no_csharp_binary_fps_physics_timescale_changes": true,
+    "no_project_module_imports_or_python_execution": true,
+    "no_cli_services_sql_tests_runtime_signals": true,
+    "no_private_runtime_bindings_written": true
+  },
+  "changed_source_lines": {
+    "outer": [
+      2,
+      20,
+      21,
+      96,
+      99,
+      125
+    ],
+    "guard": [
+      15
+    ],
+    "phase": [
+      2,
+      40,
+      47,
+      60,
+      91
+    ],
+    "preflight": [
+      2,
+      29,
+      58,
+      61
+    ]
+  },
+  "source_deltas": [
+    {
+      "before": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/material-final-load-staged/load-material-r4-v8-start-heartbeat-candidate39.py",
+        "sha256": "efb0e72fa4fe3f25a029e0d3e1542c4f35507529d41a5b4fc3976f9a840a0c25"
+      },
+      "after": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/load-material-r4-v9-worker-bounded-candidate39.py",
+        "sha256": "1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7"
+      },
+      "literal_replacements": [
+        {
+          "find": "\"\"\"External V8 start-heartbeat traffic; exact saved-R3/current-R4 pose bridge, fresh uses normal R4.\"\"\"",
+          "replace": "\"\"\"External V9 JobQueue workers experiment; same saved-R3/current-R4 bridge and gameplay traffic.\"\"\"",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "BASE = ROOT / 'work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py'",
+          "replace": "BASE = ROOT / 'work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py'",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "BASE_SHA = 'db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0'",
+          "replace": "BASE_SHA = 'd481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73'",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "and outer['authoritative_online_before_native']==0,'CURRENT_OWN_LIVE_OUTER_PREFLIGHT_REFS')",
+          "replace": "and outer['authoritative_online_before_native']==0 and outer.get('server_job_worker_count')==2 and outer.get('actual_server_argv')==['-batchmode','-nographics','-logFile','-','--s1-server','-job-worker-count','2'] and outer.get('reader_source_sha256')==m['worker_experiment']['preflight']['sha256'],'CURRENT_OWN_LIVE_OUTER_PREFLIGHT_REFS')",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "'material_start_heartbeat_v8'",
+          "replace": "'material_worker_bounded_v9'",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "load-material-r4-v8-start-heartbeat-started.once.json",
+          "replace": "load-material-r4-v9-worker-bounded-started.once.json",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "perimeter14-fifo-storage-v8-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock",
+          "replace": "perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment",
+          "expected_occurrences": 1
+        }
+      ],
+      "inverse_byte_exact": true
+    },
+    {
+      "before": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/canonical39-preliminary/guard-preliminary-v4-start-heartbeat.py",
+        "sha256": "03e6c01b4d0344ce0bdfe54d60c46691ee5f485836e71b189da5edec50486f54"
+      },
+      "after": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/guard-preliminary-v9-worker-bounded.py",
+        "sha256": "b60284645d15b7a0fbac41c6f27e1e8ba879da5811090f36dd6b50da0917343e"
+      },
+      "literal_replacements": [
+        {
+          "find": "PINS = {'tools/s3/load-clients.py': 'f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c', 'tools/s3/isolated-world.py': '308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3', 'tools/s3/run-isolated.py': 'e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b', 'tools/s3/load-metrics.py': '8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs': '56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d', 'work/s3-t3-navigation/scene-colliders-south.json': 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9', 'work/s3-t3-load/load-sites-s3b-r4.json': '674c4bd6b3919e27e9314c17e84c5f21f5bb1bd3e4a1ea021d694da18f9230d9', 'work/s3-t3-load/load-clients-activity-storage-v2.py': '7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68', 'apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs': 'f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639', 'work/s3-t3-load/storage-headwake-v3-staged/load-clients-storage-headwake-v3.py': '77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178', 'work/s3-t3-load/storage-wait-refresh-v4-staged/load-clients-storage-wait-refresh-v4.py': '4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc', 'work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py': '992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b', 'work/s3-t3-load/storage-cleanup-parking-v5-staged/load-clients-storage-cleanup-parking-v5.py': '096ee91abfeca6ab19f229602f13e405a0f52b815bf65bdc533fe69683d007a0', 'work/s3-t3-load/storage-resource-audit-v6-staged/load-clients-storage-resource-audit-v6.py': 'ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b', 'work/s3-t3-load/storage-busy-retry-v7-staged/load-clients-storage-busy-retry-v7.py': '9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276', 'work/s3-t3-load/material-final-load-staged/load-material-r4-v8-start-heartbeat-candidate39.py': 'efb0e72fa4fe3f25a029e0d3e1542c4f35507529d41a5b4fc3976f9a840a0c25', 'work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py': 'db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0'}",
+          "replace": "PINS = {'tools/s3/load-clients.py': 'f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c', 'tools/s3/isolated-world.py': '308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3', 'tools/s3/run-isolated.py': 'e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b', 'tools/s3/load-metrics.py': '8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs': '56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d', 'work/s3-t3-navigation/scene-colliders-south.json': 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9', 'work/s3-t3-load/load-sites-s3b-r4.json': '674c4bd6b3919e27e9314c17e84c5f21f5bb1bd3e4a1ea021d694da18f9230d9', 'work/s3-t3-load/load-clients-activity-storage-v2.py': '7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68', 'apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs': 'f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639', 'work/s3-t3-load/storage-headwake-v3-staged/load-clients-storage-headwake-v3.py': '77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178', 'work/s3-t3-load/storage-wait-refresh-v4-staged/load-clients-storage-wait-refresh-v4.py': '4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc', 'work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py': '992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b', 'work/s3-t3-load/storage-cleanup-parking-v5-staged/load-clients-storage-cleanup-parking-v5.py': '096ee91abfeca6ab19f229602f13e405a0f52b815bf65bdc533fe69683d007a0', 'work/s3-t3-load/storage-resource-audit-v6-staged/load-clients-storage-resource-audit-v6.py': 'ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b', 'work/s3-t3-load/storage-busy-retry-v7-staged/load-clients-storage-busy-retry-v7.py': '9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276', 'work/s3-t3-load/material-final-load-staged/load-material-r4-v8-start-heartbeat-candidate39.py': 'efb0e72fa4fe3f25a029e0d3e1542c4f35507529d41a5b4fc3976f9a840a0c25', 'work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py': 'db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0', 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py': 'd1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f', 'work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py': '515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb', 'work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py': 'd481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/load-material-r4-v9-worker-bounded-candidate39.py': '1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py': 'df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py': '32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b'}",
+          "expected_occurrences": 1
+        }
+      ],
+      "inverse_byte_exact": true
+    },
+    {
+      "before": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/resource-audit39-smoke/Root-start-heartbeat8-awake-phase.py",
+        "sha256": "e73ae11ef0610285468a26ffaa4781842f1c9cb5afd874de69fd2c28db0b0590"
+      },
+      "after": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py",
+        "sha256": "32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b"
+      },
+      "literal_replacements": [
+        {
+          "find": "\"\"\"Один явный awake50 на39: штатный load и ограниченное ожидание уже запущенных collectors.\"\"\"",
+          "replace": "\"\"\"Один явный awake50 на39: V9 JobQueue workers experiment и прежнее ограниченное ожидание collectors.\"\"\"",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "'ROOT39_ONE_FRESH_AWAKE_AND_RESOURCE_FINALS'",
+          "replace": "'ROOT39_ONE_WORKER_BOUNDED_AWAKE_AND_RESOURCE_FINALS'",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "Root39-start-heartbeat8-awake-",
+          "replace": "Root39-worker-bounded9-awake-",
+          "expected_occurrences": 3
+        }
+      ],
+      "inverse_byte_exact": true
+    },
+    {
+      "before": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/Root-preflight-current39-live-pid.py",
+        "sha256": "cb1e4b1c4c6540fb235934131419c7c8d74b84aaefbefbb49d2bc1475f719e44"
+      },
+      "after": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py",
+        "sha256": "df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839"
+      },
+      "literal_replacements": [
+        {
+          "find": "\"\"\"Readonly Root proof for the explicit current Mac39/Linux24 QA stand.\"\"\"",
+          "replace": "\"\"\"Readonly Root proof for the explicit Mac39/Linux24 JobQueue workers2 experiment; no performance verdict.\"\"\"",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "assert argv==['-batchmode','-nographics','-logFile','-','--s1-server']",
+          "replace": "assert argv==['-batchmode','-nographics','-logFile','-','--s1-server','-job-worker-count','2']",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "'status':'ACTUAL_DEFAULT_LINUX24_ROOT_PREFLIGHT'",
+          "replace": "'status':'ACTUAL_LINUX24_WORKERS2_ROOT_PREFLIGHT'",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "'reader_source_sha256':sha(Path(__file__))}",
+          "replace": "'reader_source_sha256':sha(Path(__file__)),'server_job_worker_count':2,'actual_server_argv':argv,'expected_client_job_worker_count':1,'actual_client_worker_argv_verified':False}",
+          "expected_occurrences": 1
+        }
+      ],
+      "inverse_byte_exact": true
+    }
+  ],
+  "actual": {
+    "source_review_accepted": false,
+    "execution": false,
+    "runtime": null,
+    "pid": null,
+    "bindings": null,
+    "guard_runtime": null,
+    "once_actual": null,
+    "actual_worker_counts": null,
+    "cpu_improvement": null,
+    "actual50_pass": false
+  }
+}

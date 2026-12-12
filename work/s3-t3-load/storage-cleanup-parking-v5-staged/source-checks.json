@@ -1,0 +1,84 @@
+{
+  "status": "SOURCE_STATIC_INVERSE_CHECKED_RUNTIME_NOT_EXECUTED",
+  "before_sha256": "4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc",
+  "after_sha256": "096ee91abfeca6ab19f229602f13e405a0f52b815bf65bdc533fe69683d007a0",
+  "inverse_sha256": "4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc",
+  "inverse_equal_before": true,
+  "allowed_blocks": [
+    {
+      "label": "profile",
+      "old_sha256": "6f5185c2df4928ceb7f643f3ab282600faf787e1bffc02252ca3d674424cb73b",
+      "new_sha256": "c8f422a5bd2ffd8513c0c0f0829e081b55e6d56b6502e413331f28ec401efc2d"
+    },
+    {
+      "label": "parking_state",
+      "old_sha256": "1edcbfc697c6f6f55d2167e23144a6cb4c4a03da4e2830f30b95c28b5a19c030",
+      "new_sha256": "b78aa1c7aaabfa7d1397237456571bd92d32f0fa78302444ec80f36f9729521b"
+    },
+    {
+      "label": "cutoff_before_new_enqueue_or_claim",
+      "old_sha256": "253d8f0448695a2cd852c86be30f13f6c3b2faf9ac3a45b7b3ce4aa68fa60e89",
+      "new_sha256": "d0df8bd61079c775bd911f642e2e2d6c370771d31ff2ab2dbd1c477e1e9d077b"
+    },
+    {
+      "label": "parking_method",
+      "old_sha256": "5337fe91d6014a303549ad3f592dd7382a0d1f9886628abec6addc494f7c174a",
+      "new_sha256": "175d9a1a84e03ccf4ded058cc7d2c48322cc5b7d5dd7b78b75d01de0b1022303"
+    },
+    {
+      "label": "parking_summary",
+      "old_sha256": "76b9877483efc657a31e86e7330e838839c1dccb0b5b0b6fb319304b3d9a2c4c",
+      "new_sha256": "20e07ce4d34aa54a6216a0751a6d54ff5b76e720812d954eb7ea81afcf0a20ed"
+    },
+    {
+      "label": "normal_cutoff_only_worker",
+      "old_sha256": "59d346fb38f68ceb95448e5c4ac478aafa3d3bd7e4fa7bd7c33df830d48f016e",
+      "new_sha256": "cbbe9a3aac5a535bd406cfd8ebb5f24ecc239530208536745d9a372f3ffa3efe"
+    },
+    {
+      "label": "normal_cutoff_state",
+      "old_sha256": "b66403f74ad4f25adc1a0ad957fce51c5be31ca778161300688680a26a34bab3",
+      "new_sha256": "00bfb30c064c3f25c4da24bd08de5393d24763bd22c1826b614ed1920f130b96"
+    },
+    {
+      "label": "normal_cutoff_marker",
+      "old_sha256": "a54e0d5a8c4c2e4a41fd39981bb452c9c9de36b62d0bc02779869b5707165263",
+      "new_sha256": "842be1caee6c65b7975a31364505790de86ad2b2a312fd5b3a3b2371fcfbbd41"
+    }
+  ],
+  "service_queue_byte_equal": true,
+  "command_byte_equal": true,
+  "storage_roundtrip_byte_equal": true,
+  "nourish_rest_byte_equal": true,
+  "drain120_literal_preserved": true,
+  "command_budget_preserved": true,
+  "normal_cutoff_explicit_false_initially": true,
+  "normal_cutoff_true_only_after_successful_measured_and_storage_gate": true,
+  "worker_failure_path_preserved": true,
+  "parking_movement_commands": 2,
+  "parking_prone_target": "validated row.x/row.z, tolerance.05 stance2 sprintFalse",
+  "parking_stand_target": "fresh prone snapshot current_position.x/z, tolerance.05 stance0 sprintFalse",
+  "final_readback_count": 2,
+  "final_readback_separation": "one normal wait seconds1/defaulttimeout25",
+  "final_xyz_guard": ".08 each axis against validated genuine layout row.x/y/z",
+  "pinned_proof_paths_per_actor": 2,
+  "ordinary_deque_maxlen8_unchanged": true,
+  "ROOT_unchanged_parents3": true,
+  "helper_source_verified": {
+    "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+    "sha256": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639",
+    "optional_stance_lines": [
+      471,
+      475
+    ],
+    "full_snapshot_stance_line": 618,
+    "snapshot_kind_always_full_line": 683
+  },
+  "Python_AST_executed": false,
+  "project_imports_executed": false,
+  "CLI_executed": false,
+  "tests_executed": false,
+  "runtime_executed": false,
+  "services_executed": false,
+  "SQL_executed": false
+}

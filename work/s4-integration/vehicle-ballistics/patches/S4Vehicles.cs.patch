@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Vehicles.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Vehicles.cs
+@@ -130,6 +130,8 @@
+         public bool Wreck, EngineOn;
+         public float LockHealth=100;
+         public long EvacuationRemainingMilliseconds, EmptyWreckAgeMilliseconds, LockRevision, LastPoseSimulationMilliseconds;
++        // Optional additive JSON field; absence in old world snapshots means 0, never reset on runtime change.
++        public long LastCombatUnixSeconds;
+         public List<S4VehicleSeat> Seats=new List<S4VehicleSeat>();
+         public List<S4VehicleGrant> Access=new List<S4VehicleGrant>();
+         public List<S3StorageItem> Cargo=new List<S3StorageItem>();

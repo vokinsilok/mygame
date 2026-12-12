@@ -1,0 +1,44 @@
+{
+  "status": "ACTUAL_LEGAL_AUCTION_STANCE_SCOPED_NOT_FULL_ROUTE_PASS",
+  "original_route_complete": false,
+  "original_failure": "EXPECT_NUMERIC_BOUND",
+  "passed_steps": 14,
+  "total_steps": 15,
+  "final_expect": {
+    "owner_public_id": "DG-963be04c3b4cef7554323c3f8f9ba6a1",
+    "money": 99850,
+    "inventory": {
+      "$ref": "stateBefore.inventory"
+    },
+    "current_position.x": {
+      "$lte": 8.65
+    },
+    "current_position.z": {
+      "$lte": 9.15
+    },
+    "current_position.y": {
+      "$lte": 0.5
+    },
+    "life": 0
+  },
+  "actual_final_position": {
+    "x": 8.848912,
+    "y": 0.0985243,
+    "z": 9.03395748
+  },
+  "actual_3d_distance_to_auction": 1.5059710395231511,
+  "production_radius": 3.5,
+  "same_money_99850": true,
+  "before_and_after_full_core_assertions_passed": true,
+  "all_three_move_commands_passed": true,
+  "native_exit_code": 0,
+  "lease_cleanup_confirmed": true,
+  "input_sha256": {
+    "work/s3-calendar-retest-staged/new-addressed-movement/movement-only-r1-actor3-outside.json": "82f77d4f2997b10043a4d09218176a12e77adf2c0af0f64af49b3b39320a76ef",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-6a905da4db204398b3bbb0ed749e925b/summary.json": "bb92d72ebd197162a9fd9a3283fbeca58de025295c6cf9aab0d07bb966919cf2",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-6a905da4db204398b3bbb0ed749e925b/step-0015.json": "6be154aaee14bbd83895117b5d0f5f59c2a2222ea997b16eda64c50422ecefce",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-6a905da4db204398b3bbb0ed749e925b/step-0005.json": "6e5317fe947ad7365e3ad27dfc53f92c773d8742b8edb475aadeb9cdd52d4f42",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-6a905da4db204398b3bbb0ed749e925b/step-0013.json": "c310164e86ae6e0900d050dedae7a7e4ff28afa4690d2295a74c119c242179be"
+  },
+  "scope": "Exact actual service radius/core/path observations; final arbitrary .15 rectangular upper-X bound failed after stopping. Old failure unchanged; no collect RPC or calendar PASS."
+}

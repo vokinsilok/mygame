@@ -1,0 +1,10 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LiveConfiguration.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LiveConfiguration.cs
+@@ -104,6 +104,7 @@
+                 if(definition.Unit=="кг"&&decimal.Truncate(value*1000)!=value*1000)
+                     throw new InvalidOperationException("Вместимость задаётся с точностью до одного грамма: "+definition.Name);
+             }
++            S4LiveConfiguration.Validate(administration);
+             // Group completion and dissolution load all participants in one durable world transaction.
+             decimal maxLevel=Read(administration,"group.maximum.level");
+             foreach(string kind in new[]{"faction","squad"})if(Read(administration,"group."+kind+".members.base")+(maxLevel-1)*Read(administration,"group."+kind+".members.per.level")>128)

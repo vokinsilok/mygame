@@ -1,0 +1,41 @@
+{
+  "scope": "SOURCE_ONLY blocked sale preview tree evaluation; no active edit",
+  "target": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+  "before_sha256": "a0fa12e02f08a81bb2b168aa109de8f2283cd12eb889ce1ebd2827e9dafa576b",
+  "after_sha256": "706b2c8e375efdbe3dc5b9afcb2cefc58a3764e4c9d32912ff17e3370fd4d02c",
+  "meta_sha256": "6d9ea20cb4317a13f8355b27abf3840b96803fd5069678e5c77356ae8afd6d05",
+  "full_inverse_exact": true,
+  "reason_and_row_and_quote_lines_unchanged": true,
+  "extracted_members": [
+    "ProjectS3OwnedSaleItems",
+    "S3CopyTradeAccess",
+    "S3InventoryReason",
+    "S3ItemName"
+  ],
+  "extraction_scope": "All compared production members verbatim; identical test boundary producers for access/reservation/blocking",
+  "test_files": {
+    "Program.cs": "156e8ebe6ad45ffc1135d16a3ba285a3574548cf9a430bc2e2967d53c0103d6d",
+    "OldExtracted.cs": "a44044c51c81de53779c43fa73b3508e3302bb33b9bca822cd38b462f815dae7",
+    "NewExtracted.cs": "ad71e4a1a7ee54c71bbf8a6e44002f1f3e6b6d52fd5431afbbccd910a2545c5c",
+    "SaleEquivalence.csproj": "f635554633a8805e246328e5fc63382fe42cca2ccdc0cef60bacdae785376596",
+    "equivalence-result.json": "11ac05ff927999aa704f62dbac9009b9cd663f70ef1783310c246ec05807006c"
+  },
+  "compiled_binary_sha256": "052d64b81fe538a17cddc3990518678f807e4036fa9bb845844cf2aa2a060b64",
+  "result": {
+    "status": "FULL_SALE_ROWS_EQUIVALENT_600",
+    "cases": 600,
+    "row_pairs": 23760,
+    "immutable_checks": 1200,
+    "can_quote_rows": 5615,
+    "reserved_rows": 250,
+    "elapsed_ms": 2819.4868,
+    "blocked100_old_ms": 19.5113,
+    "blocked100_new_ms": 1.5584,
+    "blocked100_old_alloc_bytes": 86426456,
+    "blocked100_new_alloc_bytes": 8653352,
+    "offline_only": true,
+    "SQL_or_saved_state_writes": false,
+    "capacity_or_T3_PASS": false,
+    "limitation": "Actual old/new sale member; identical boundary inputs for access/reservation/blocking; those unchanged producers and runtime50 are not exercised"
+  }
+}

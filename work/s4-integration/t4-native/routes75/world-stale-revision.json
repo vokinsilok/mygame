@@ -1,0 +1,65 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "t4-world-guard75-stale-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "pause",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 3
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20
+    },
+    {
+      "id": "afterView",
+      "kind": "wait",
+      "seconds": 0.4,
+      "timeout": 3
+    },
+    {
+      "id": "rejectedAdoption",
+      "kind": "request",
+      "action": "admin-world-content-adopt",
+      "args": {
+        "manifest": "c81e949b990822a98f232df67305647d3ac93f44737579e8626e6c4fae73bc6a",
+        "revision": 0,
+        "reason": "Проверка отказа T4 без изменения пакета мира"
+      },
+      "allow_error": true,
+      "timeout": 25,
+      "expect": {
+        "response.error": "Нет актуального права/ревизии/причины изменения мира"
+      }
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "money": 99993
+      }
+    },
+    {
+      "id": "worldState",
+      "kind": "request",
+      "action": "world-content-view",
+      "args": {},
+      "timeout": 20,
+      "expect": {
+        "response.detail.world_content.adopted": true,
+        "response.detail.world_content.administration_revision": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "Environment": {
+    "manifest": "assets-source/visual-slice/environment/realism-v1-r4/manifest-sha256.json",
+    "sha256": "0014776b673c097c67176ab2a74429aeebe9cac27f0f7b9664648e5bcca939fe",
+    "verified_files": 163,
+    "copied_files": 56
+  },
+  "Character": {
+    "manifest": "assets-source/visual-slice/characters/realism-v1/manifest-sha256.json",
+    "sha256": "3e81138dd8e7de790278d4b5032aadfe586bfc57a3e214521346defedf7787d2",
+    "verified_files": 48,
+    "copied_files": 12
+  },
+  "component": "REALISM-UNITY-001",
+  "backend": "N/A",
+  "server_id": "N/A",
+  "environment_version": "facade/context/glass1.0.0-r5; bucket1.0.0-r6",
+  "character_version": "REALISM-CHAR-001-r3 static bust",
+  "purpose": "Статический эталон внешности; не сетевой аватар и не готовый игровой контент",
+  "scene_overrides": [],
+  "CharacterR2": {
+    "manifest": "assets-source/visual-slice/characters/realism-v1-r2/manifest-sha256.json",
+    "sha256": "bac3ef9411d272d61034ff638d49e77f07a7903b2dc5f6ca2060a5cb4405f863",
+    "verified_files": 53,
+    "copied_files": 12
+  },
+  "lighting": {
+    "variant": "HDRI IBL / SolidColor camera",
+    "source": "Poly Haven kloofendal_48d_partly_cloudy",
+    "license": "CC0",
+    "hdr_sha256": "3fbd33f279f29bd64925c1dd3214fd46c627493d21f1100248b6b1098da4d06e",
+    "neutral_comparison": "work/visual-slice-unity/realism-lookdev/hdri-variant/neutral-*",
+    "baked_reflection": "Lighting/Control3/GeometryReflection.exr",
+    "ambient_verified": "final-series/lighting.json, nonconstant L2 SH",
+    "limitations": "Hair partial; tangent2 side corner unresolved; no in-game/standalone proof; independent QA/owner approval pending",
+    "persistent_data": "Lighting/Control3/SelectedLighting.asset",
+    "contract": "Custom probe/default cube + native LDA selected27ambientSH; no automatic preparation on scene load"
+  },
+  "EnvironmentR5": {
+    "manifest": "assets-source/visual-slice/environment/realism-v1-r5/manifest-sha256.json",
+    "sha256": "c7302309d3044426286ed1c458f599b9ec05f5326fe0505d81f73aa323297e46",
+    "verified_files": 177,
+    "copied_files": 56
+  },
+  "selected_glass": "Canonical EnvironmentR5 registry standard_alpha0 / roughness.12 / packedA224",
+  "final_evidence": "work/visual-slice-unity/realism-control3",
+  "CharacterR3": {
+    "manifest": "assets-source/visual-slice/characters/realism-v1-r3/manifest-sha256.json",
+    "sha256": "5ca599eb8cce25e2bc3c9afe3768d13ce713f59622c7627c3635d8910fc6d75a",
+    "verified": 49,
+    "copied": [
+      "MATERIAL_BINDING.json",
+      "REALISM-CHAR-001-r3-bust.fbx",
+      "textures/DevGame_skin_micro_normal.png",
+      "textures/R3_CanvasAlbedo.png",
+      "textures/R3_CanvasMetallicSmoothness.png",
+      "textures/R3_CanvasNormal.png",
+      "textures/R3_HairStrands_AlbedoAlpha.png",
+      "textures/R3_SkinMetallicSmoothness.png",
+      "textures/R3_SkinZonalAlbedo.png",
+      "textures/brown_eye.png"
+    ]
+  },
+  "BucketR6": {
+    "manifest": "assets-source/visual-slice/environment/realism-v1-r6/manifest-sha256.json",
+    "sha256": "cda579e7951e5d774eb3b9e980b3485611557f59ec0f188c44007faf62a90527",
+    "verified": 206,
+    "copied": [
+      "BUCKET_PROVENANCE_R6.json",
+      "export/r6/Bucket_32cm.mtl",
+      "export/r6/Bucket_32cm.obj",
+      "materials-r6.json",
+      "source/BUCKET_BINDING_R6.md",
+      "textures/Bucket_BareZinc_r6_MetallicSmoothness.png",
+      "textures/Bucket_Construction_r6_AO.png",
+      "textures/Bucket_Construction_r6_BaseColor.png",
+      "textures/Bucket_Construction_r6_MetallicSmoothness.png",
+      "textures/Bucket_Construction_r6_Normal.png",
+      "textures/Bucket_Construction_r6_Roughness.png"
+    ]
+  },
+  "limitations": "Static bust only; visual changes required; no rig/LOD/collisions/performance/game-ready claim; owner not approved"
+}

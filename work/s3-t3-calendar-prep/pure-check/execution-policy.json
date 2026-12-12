@@ -1,0 +1,20 @@
+{
+  "scope": "pure fixture construct/validate/codec",
+  "allowed": [
+    "dotnet build tests/s3/ScenarioFixture/ScenarioFixture.csproj --no-restore",
+    "ScenarioFixture.dll self-check-calendar",
+    "ScenarioFixture.dll self-check"
+  ],
+  "forbidden": [
+    "Unity",
+    "native clients",
+    "DB",
+    "network",
+    "services",
+    "Docker",
+    "seed/reset",
+    "stand create"
+  ],
+  "long_lived_processes_started": [],
+  "t3_calendar_run_created": false
+}

@@ -1,0 +1,138 @@
+{
+  "version": "realism-fp-v3",
+  "units": "metres",
+  "unity_axes": {
+    "right": "+X",
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "camera": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "vertical_fov_degrees": 70,
+    "actual_blender_angle_y_degrees": 70.0000065013869,
+    "near_clip": 0.025
+  },
+  "placement_note": "Single import wrapper at camera origin, identity rotation/scale. WeaponRoot inside FBX is already (.16,-.17,.42); do not repeat offset.",
+  "WeaponRoot": {
+    "camera_relative_position": [
+      0.16,
+      -0.17,
+      0.42
+    ],
+    "euler_degrees": [
+      0,
+      0,
+      0
+    ],
+    "bounds_world_unity": {
+      "min": [
+        0.13598471879959106,
+        -0.31028780341148376,
+        0.1001041829586029
+      ],
+      "max": [
+        0.2017734944820404,
+        -0.11827829480171204,
+        1.1574732065200806
+      ]
+    }
+  },
+  "sockets_weapon_local": {
+    "Muzzle": [
+      0,
+      0.03057456,
+      0.7372992
+    ],
+    "Eject": [
+      0.012,
+      0.02754,
+      0.1449125
+    ],
+    "ADS": [
+      0,
+      0.054016,
+      0.143228
+    ],
+    "RightHandGrip": [
+      0.034,
+      0.005,
+      -0.12
+    ],
+    "LeftHandGrip": [
+      -0.1,
+      -0.06,
+      0.3
+    ],
+    "RearIron": [
+      0,
+      0.05172,
+      0.06214
+    ],
+    "FrontIron": [
+      0,
+      0.054016,
+      0.717086
+    ]
+  },
+  "moving_pivots_weapon_local": {
+    "BoltPivot": [
+      -8.27e-05,
+      0.030479,
+      0.141414
+    ]
+  },
+  "bolt_binding": {
+    "rig": "M700_WeaponRig",
+    "bone": "BOLT",
+    "source_forward": "-Y in source weaponrig before rotation180Z",
+    "fixed_magazine": true
+  },
+  "arms": {
+    "r": {
+      "wrist_unity": [
+        0.1940000057220459,
+        -0.16500000655651093,
+        0.30000001192092896
+      ],
+      "elbow_unity": [
+        0.41999998688697815,
+        -0.47999998927116394,
+        0.14000000059604645
+      ],
+      "forearmLengthRatio": 0.9930131970882071,
+      "handUniformScale": 1,
+      "handRotationBlenderXDegrees": 60
+    },
+    "l": {
+      "wrist_unity": [
+        0.05999999865889549,
+        -0.23000000417232513,
+        0.7200000286102295
+      ],
+      "elbow_unity": [
+        -0.30000001192092896,
+        -0.4399999976158142,
+        0.2800000011920929
+      ],
+      "forearmLengthRatio": 0.937030159233705,
+      "handUniformScale": 1,
+      "handRotationBlenderXDegrees": 0
+    }
+  },
+  "bounds_all_unity": {
+    "min": [
+      -0.3543539047241211,
+      -0.5417661666870117,
+      0.08988568931818008
+    ],
+    "max": [
+      0.47701334953308105,
+      -0.11827829480171204,
+      1.1574732065200806
+    ]
+  }
+}

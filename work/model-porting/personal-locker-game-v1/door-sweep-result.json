@@ -1,0 +1,112 @@
+{
+  "success": true,
+  "command": "command eval",
+  "data": {
+    "command": "eval",
+    "parameters": {
+      "code": "var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();var root=UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(DevGame.LockerPort.EditorTools.LockerPort.Root+\"/LockerClosed.prefab\"));UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root,scene);var records=new System.Collections.Generic.List<object>();\ntry{var door=root.GetComponentsInChildren<UnityEngine.BoxCollider>().Single(c=>c.name==\"COL_Door\");var pivot=door.transform.parent;var original=pivot.rotation;\nfor(int angle=0;angle<=105;angle+=5){pivot.rotation=UnityEngine.Quaternion.AngleAxis(angle,UnityEngine.Vector3.up)*original;UnityEngine.Physics.SyncTransforms();var overlaps=new System.Collections.Generic.List<object>();foreach(var body in root.GetComponentsInChildren<UnityEngine.BoxCollider>().Where(c=>c!=door)){bool hit=UnityEngine.Physics.ComputePenetration(door,door.transform.position,door.transform.rotation,body,body.transform.position,body.transform.rotation,out var direction,out float depth);if(hit)overlaps.Add(new{name=body.name,depth});}records.Add(new{angle,overlaps});}\n}finally{UnityEngine.Object.DestroyImmediate(root);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}\nSystem.IO.File.WriteAllText(DevGame.LockerPort.EditorTools.LockerPort.Output+\"/door-sweep.json\",Newtonsoft.Json.JsonConvert.SerializeObject(records,Newtonsoft.Json.Formatting.Indented));return records;\n"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "angle": 0,
+          "overlaps": []
+        },
+        {
+          "angle": 5,
+          "overlaps": []
+        },
+        {
+          "angle": 10,
+          "overlaps": []
+        },
+        {
+          "angle": 15,
+          "overlaps": []
+        },
+        {
+          "angle": 20,
+          "overlaps": []
+        },
+        {
+          "angle": 25,
+          "overlaps": []
+        },
+        {
+          "angle": 30,
+          "overlaps": []
+        },
+        {
+          "angle": 35,
+          "overlaps": []
+        },
+        {
+          "angle": 40,
+          "overlaps": []
+        },
+        {
+          "angle": 45,
+          "overlaps": []
+        },
+        {
+          "angle": 50,
+          "overlaps": []
+        },
+        {
+          "angle": 55,
+          "overlaps": []
+        },
+        {
+          "angle": 60,
+          "overlaps": []
+        },
+        {
+          "angle": 65,
+          "overlaps": []
+        },
+        {
+          "angle": 70,
+          "overlaps": []
+        },
+        {
+          "angle": 75,
+          "overlaps": []
+        },
+        {
+          "angle": 80,
+          "overlaps": []
+        },
+        {
+          "angle": 85,
+          "overlaps": []
+        },
+        {
+          "angle": 90,
+          "overlaps": []
+        },
+        {
+          "angle": 95,
+          "overlaps": []
+        },
+        {
+          "angle": 100,
+          "overlaps": []
+        },
+        {
+          "angle": 105,
+          "overlaps": []
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/Users/vokinsilok/DevGame/apps/unity/DevGame"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

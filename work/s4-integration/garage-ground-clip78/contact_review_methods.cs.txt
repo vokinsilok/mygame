@@ -1,0 +1,63 @@
+        const string ContactReview="Assets/DevGame/S4/Editor/S4GarageGroundClipRepair78.contact-review.json";
+        const string ContactReviewSha="c65d3738055d2e8fe6d6369ee41c59ec040855148efd05a4d69e179fd08e6d16";
+        const string ContactReference="repo:work/s4-integration/garage-ground-clip78-execution-r3/PREFLIGHT.json";
+        const string ContactReferenceSha="79441301112fa324ea81c6c4e5783c90c0302cc142116188c6039ce0c63e8323";
+        static JObject LoadContactReview()
+        {
+            Need(Hash(ContactReview)==ContactReviewSha&&Hash(ContactReference)==ContactReferenceSha,"CONTACT_REVIEW_ROOTS");
+            var doc=JObject.Parse(Read(ContactReview));
+            Need((string)doc["schema"]=="devgame-ground78-intentional-soil-contact-review-v1"&&(string)doc["planSha256"]==PlanSha&&(string)doc["inputsSha256"]==InputsSha&&
+                (string)doc["sourcePreflight"]==ContactReference&&(string)doc["sourcePreflightSha256"]==ContactReferenceSha&&(bool)doc["requiresActualAppearanceInspection"],"CONTACT_REVIEW_BINDING");
+            foreach(var target in (JArray)doc["targets"])
+            {
+                CheckPin(target["visualScene"]);
+                foreach(var row in (JArray)target["objects"])
+                {
+                    string path=(string)row["meshPath"];
+                    Need(Hash(path)==(string)row["meshSha256"]&&Hash(path+".meta")== (string)row["meshMetaSha256"]&&AssetDatabase.AssetPathToGUID(path)==(string)row["meshGuid"],"CONTACT_REVIEW_SOURCE_MESH");
+                    Need(new[]{"grass-root","shrub-root","tree-root","rock-soil-boundary","workshop-footing-boundary"}.Contains((string)row["role"])&&(int)row["coplanar"]==0,"CONTACT_REVIEW_ROLE");
+                }
+            }
+            return doc;
+        }
+        static bool ReviewedSoilContact(JToken current,JToken approved)
+        {
+            if(current==null||approved==null||(bool)current["allowlistedGround"]||(int)current["coplanar"]!=0||(int)approved["coplanar"]!=0)return false;
+            return (string)current["meshPath"]==(string)approved["meshPath"]&&(string)current["meshGuid"]==(string)approved["meshGuid"]&&
+                (long)current["goFileId"]==(long)approved["goFileId"]&&(string)current["sourceName"]==(string)approved["sourceName"]&&
+                (int)current["near"]==(int)approved["near"]&&(int)current["crossing"]==(int)approved["crossing"]&&
+                (float)current["minDifference"]==(float)approved["minDifference"]&&(float)current["maxDifference"]==(float)approved["maxDifference"];
+        }
+        static JObject ReviewContacts(JToken target,JObject overlap)
+        {
+            var review=LoadContactReview();var row=((JArray)review["targets"]).Single(t=>(string)t["id"]==(string)target["id"]);
+            Need(JToken.DeepEquals(row["visualScene"],target["visual"]),"CONTACT_REVIEW_SCENE_IDENTITY");
+            var approved=(JArray)row["objects"];var contacts=(JArray)overlap["contactObjects"];int reviewed=0,reviewedPairs=0,unreviewed=0,controls=0;
+            foreach(var contact in contacts)
+            {
+                var accepted=approved.SingleOrDefault(a=>(string)a["meshGuid"]==(string)contact["meshGuid"]&&(long)a["goFileId"]==(long)contact["goFileId"]);
+                if(!ReviewedSoilContact(contact,accepted)){unreviewed++;continue;}
+                reviewed++;reviewedPairs+=(int)contact["near"]+(int)contact["crossing"];
+                // Exact-source classification only: unknown identity, changed source/name,
+                // changed counts/depth or a coincident surface must remain blocked.
+                foreach(string field in new[]{"meshGuid","goFileId","sourceName","coplanar","allowlistedGround","near","minDifference"})
+                {
+                    var invalid=(JObject)contact.DeepClone();
+                    if(field=="meshGuid")invalid[field]="00000000000000000000000000000000";
+                    else if(field=="goFileId")invalid[field]=(long)invalid[field]+1;
+                    else if(field=="sourceName")invalid[field]="changed-source";
+                    else if(field=="coplanar")invalid[field]=1;
+                    else if(field=="allowlistedGround")invalid[field]=true;
+                    else if(field=="minDifference")invalid[field]=(float)invalid[field]+1;
+                    else invalid[field]=(int)invalid[field]+1;
+                    Need(!ReviewedSoilContact(invalid,accepted),"CONTACT_REVIEW_NEGATIVE_CONTROL");controls++;
+                }
+            }
+            unreviewed+=approved.Count-reviewed;
+            overlap["rawRequiresReview"]=overlap["requiresReview"].DeepClone();
+            overlap["contactReviewSha256"]=ContactReviewSha;overlap["reviewedIntentionalSoilContactObjects"]=reviewed;
+            overlap["reviewedIntentionalSoilContactPairs"]=reviewedPairs;overlap["unreviewedContactObjects"]=unreviewed;
+            overlap["classificationNegativeControls"]=controls;overlap["requiresActualAppearanceInspection"]=true;
+            overlap["requiresReview"]=(int)overlap["coplanarPairs"]!=0||unreviewed!=0;
+            return overlap;
+        }

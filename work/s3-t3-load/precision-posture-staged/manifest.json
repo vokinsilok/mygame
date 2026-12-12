@@ -1,0 +1,62 @@
+{
+  "purpose": "devgame-s3-load-precision-optional-posture-v1",
+  "state": "STAGED_SOURCE_ONLY_REVIEW_PENDING",
+  "execution_ready": false,
+  "targets": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before_sha256": "ca806b15bd50336fe02a75f7af1c6bb245fe96ea33e72e4e8b0f751a35c9bd63",
+      "after_sha256": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639",
+      "meta_untouched_sha256": "d124094127fc4ef7bf8f63183370b7abc9c5906b9bb12df80c17fbe54f37369d",
+      "UNITY_SERVER_visible_before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "UNITY_SERVER_visible_after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "UNITY_SERVER_visible_equal": true
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs",
+      "before_sha256": "4c5691732377a5bf10143f3d304328096e7d5f0c71e1aae934444ecfc22a752d",
+      "after_sha256": "10b87e796204dc5f2283f6384a9151e7019c4929f2d38eb5a44320125c9bfdbb",
+      "meta_untouched_sha256": "767fa44596abe5280eb056a86306b3136e3033a6a17f30a19ee45899fbbc1ad2",
+      "UNITY_SERVER_visible_before_sha256": "9b7f5d54a783e5be604ad51120435fa7f21dc543b2ad306b7043489de2ee8577",
+      "UNITY_SERVER_visible_after_sha256": "9b7f5d54a783e5be604ad51120435fa7f21dc543b2ad306b7043489de2ee8577",
+      "UNITY_SERVER_visible_equal": true
+    }
+  ],
+  "base_source_manifest": {
+    "path": "work/s3-t3-integration/candidate-37-lower-neck-fit/source-pins.json",
+    "sha256": "3b8c77618dc633c736d0e9b4336b8d999b6854e7fb4ba9f8d8b22a9477eda64b",
+    "count": 587
+  },
+  "new_source_ref": null,
+  "new_build_manifest_ref": null,
+  "new_compile_witness_ref": null,
+  "new_runtime_ref": null,
+  "new_current_CP_ref": null,
+  "files": {
+    "combined.patch": "d81debe916883247b73fa6ec1af03f67c145b1267964efdb5de4d81e9983c794",
+    "route.pending.json": "a84878a758c3326035b8dde36be8c246c64d3d7d49293d57c7ceb481a701d2e7",
+    "README.md": "cdd7f20ca96a28c4d8ced7ec9fe2a3fd71faa970909b2f094020f9ad368e27ac"
+  },
+  "unchanged": [
+    "physics/speeds/MoveRpc/LocomotionRpc/server authority",
+    "Finish/Neutral/default move statements",
+    "snapshot/metrics-only schema",
+    "meta/GUID/asmdef",
+    "active source and old failed evidence"
+  ],
+  "explicit_standing_restore_required": true,
+  "expiry_auto_standing_claimed": false,
+  "source_checks": [
+    "both active preimages equal pinned source587",
+    "remove optional branch restores entire ca806 source bytes",
+    "reverse exact guard restores entire4c569 source bytes",
+    "posture API precedes delta-arrived; default input/Finish/Neutral untouched",
+    "Snapshot/metrics tail byte-identical",
+    "UNITY_SERVER-visible source equal for both targets",
+    "direct Core assembly reference already present",
+    "meta SHA unchanged",
+    "pending route null and fresh snapshot $ref zero-delta restore; no movement loops"
+  ],
+  "CSharp_compile_or_runtime_executed": false,
+  "precision_or_load_PASS_claimed": false
+}

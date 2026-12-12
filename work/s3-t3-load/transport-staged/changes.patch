@@ -1,0 +1,60 @@
+--- a/tools/s3/run-isolated.py
++++ b/tools/s3/run-isolated.py
+@@ -342,6 +342,8 @@
+     parser.add_argument('--run', required=True)
+     parser.add_argument('--prepare-population', action='store_true')
+     parser.add_argument('--sustain-supplies', action='store_true')
++    parser.add_argument('--load-sites', type=Path,
++                        help='Actual Editor load-sites report; только первый new load/soak prepare+sustain')
+     parser.add_argument('--initial-profile', choices=('baseline', 'calendar-offline-v1'), default='baseline')
+     parser.add_argument('--common-only', action='store_true')
+     parser.add_argument('--phases', type=Path)
+@@ -349,6 +351,13 @@
+     parser.add_argument('--qa-wrong-world-trace', action='store_true',
+                         help='Явный readonly WrongWorld trace только готового owned t3-r1, default off; без weapon fault')
+     args = parser.parse_args()
++    if args.load_sites is not None and (not args.prepare_population or not args.sustain_supplies
++            or not re.fullmatch(r't3-(load|soak)-[a-z0-9][a-z0-9-]{0,35}', args.run)
++            or args.initial_profile != 'baseline' or args.qa_weapon_fault_plan is not None
++            or args.qa_wrong_world_trace):
++        parser.error('--load-sites: только первый new t3-load-*/t3-soak-* prepare+sustain, без t3-r1/calendar/fault/trace')
++    if args.sustain_supplies and args.load_sites is None:
++        parser.error('--sustain-supplies требует actual --load-sites report до запуска services')
+     if args.qa_wrong_world_trace and (args.run != 't3-r1' or args.common_only or args.prepare_population
+             or args.sustain_supplies or args.initial_profile != 'baseline' or args.qa_weapon_fault_plan is not None):
+         parser.error('--qa-wrong-world-trace: только готовый owned t3-r1/dedicated, без prepare/supplies/calendar/common-only/weapon-fault')
+@@ -369,6 +378,14 @@
+         if (prepared.get('owner_account') or prepared.get('sustain_supplies')
+                 or (isolated.run_path(args.run) / 'private/population.json').exists()):
+             parser.error('--sustain-supplies разрешён только для нового стенда без population')
++    if args.load_sites is not None:
++        validate = getattr(isolated, 'load_sites_report', None)
++        if not callable(validate):
++            parser.error('--load-sites требует reviewed layout-staged isolated-world interface')
++        try:
++            validate(args.load_sites)  # Только owned report/current scene SHA, до Route/Docker/common.
++        except (OSError, ValueError, RuntimeError, KeyError, TypeError):
++            parser.error('--load-sites report не подтверждён; services не запускались')
+     if args.phases:
+         isolated.private_directory(args.phases)
+     route = Route(args.run, args.phases, args.qa_weapon_fault_plan, args.qa_wrong_world_trace)
+@@ -378,6 +395,8 @@
+             command = [sys.executable, str(ROOT / 'tools/s3/isolated-world.py'), 'population', '--run', args.run]
+             if args.sustain_supplies:
+                 command += ['--prepare-population', '--sustain-supplies']
++            if args.load_sites is not None:
++                command += ['--load-sites', str(args.load_sites)]
+             if args.initial_profile == 'calendar-offline-v1':
+                 command += ['--prepare-population', '--initial-profile', args.initial_profile]
+             subprocess.run(command, check=True)
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -433,7 +433,7 @@
+             {
+                 if(!player.Avatar.Ready.Value||Capturing||player.Life.Value!=0||player.Sleeping.Value||player.ArrivalSelectionAllowed.Value||player.S3ControlBlocked.Value||game.S3Blocking||(game.Presentation?.BlocksInput??false)||(game.GetComponent<S2Hud>()?.Open??false)){Finish("movement_blocked");return;}
+                 float x=(float?)command["x"]??float.NaN,z=(float?)command["z"]??float.NaN,tolerance=(float?)command["tolerance"]??.4f;
+-                if(!float.IsFinite(x)||!float.IsFinite(z)||Math.Abs(x)>10000||Math.Abs(z)>10000||!float.IsFinite(tolerance)||tolerance<.15f||tolerance>2)throw new IOException("MOVEMENT_INVALID");
++                if(!float.IsFinite(x)||!float.IsFinite(z)||Math.Abs(x)>10000||Math.Abs(z)>10000||!float.IsFinite(tolerance)||tolerance<.05f||tolerance>2)throw new IOException("MOVEMENT_INVALID");
+                 var delta=new Vector3(x,player.Avatar.Position.Value.y,z)-player.Avatar.Position.Value;
+                 if(delta.magnitude<=tolerance){Finish("movement_arrived");return;}
+                 player.Avatar.SetDiagnosticInput(Vector2.up,Mathf.Repeat(Mathf.Atan2(delta.x,delta.z)*Mathf.Rad2Deg,360),(bool?)command["sprint"]??false);status="network_movement_input";return;

@@ -1,0 +1,204 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleTransactionsServer.cs
+@@ -1,6 +1,9 @@
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
++using DevGame.S2.Communication;
++using System.Text;
++using System.Threading;
+ using System.Threading.Tasks;
+ using DevGame.Prototype.Core;
+ using DevGame.World.Server;
+@@ -21,7 +24,8 @@
+         {
+             public readonly Dictionary<Guid,S4VehiclePhysicsSample> Samples=new Dictionary<Guid,S4VehiclePhysicsSample>();
+             public readonly Dictionary<Guid,Vector2Int> Supplies=new Dictionary<Guid,Vector2Int>();
+-            public readonly Dictionary<Guid,int> Collisions=new Dictionary<Guid,int>();
++            public readonly List<Guid> Contacts=new List<Guid>();
++            public readonly Dictionary<Guid,S4ContactCharacter> Injuries=new Dictionary<Guid,S4ContactCharacter>();
+             public readonly List<S4VehicleExit> Exits=new List<S4VehicleExit>();
+             public readonly HashSet<Guid> ExplicitRestores=new HashSet<Guid>();
+             public readonly HashSet<Guid> VehicleIds=new HashSet<Guid>();
+@@ -45,6 +49,7 @@
+         }
+         void StageS4VehicleBoundary(S3Work work,Guid vehicleId,bool damage=false)
+         {
++            if(!damage&&HasS4VehicleContact(vehicleId))throw new InvalidOperationException("Столкновение транспорта ещё сохраняется");
+             StageS4TerritoryBoundary(work);var plan=S4Plan(work);if(!plan.VehicleIds.Add(vehicleId))return;
+             var vehicle=work.Realm.Vehicles.Vehicles.Single(v=>v.Id==vehicleId);
+             if(vehicle.Seats.Any(s=>s.CharacterId!=Guid.Empty&&!work.Characters.ContainsKey(s.CharacterId)))throw new InvalidOperationException("S4_VEHICLE_OCCUPANT_WRITE_REQUIRED");
+@@ -52,6 +57,7 @@
+             if(!s4LiveVehicles.TryGetValue(vehicleId,out var live)||live.Latest==null||live.Latest.Observation.RuntimeEpoch!=work.Realm.Vehicles.RuntimeEpoch)
+                 throw new InvalidOperationException("S4_VEHICLE_PHYSICS_NOT_READY");
+             var sample=live.Latest;
++            if(damage&&!live.Motor.TryCaptureCollisionFence(out sample))throw new InvalidOperationException("S4_COLLISION_CURRENT_PHYSICS_FENCE");
+             if(!damage&&!stopping&&S4VehicleNow-sample.Observation.SimulationMilliseconds>1000)throw new InvalidOperationException("S4_VEHICLE_PHYSICS_STALE");
+             live.Frozen=true;plan.Samples.Add(vehicleId,sample);
+             S4VehicleRules.CapturePhysics(work.Realm.Vehicles,sample.Observation);
+@@ -163,6 +169,8 @@
+         void CompleteS4VehicleCommit(S3Work work)
+         {
+             RefreshS4VehicleIndex();var plan=work.S4Vehicles;if(plan==null)return;
++            foreach(var contact in plan.Contacts)AcknowledgeS4VehicleContact(contact);
++            PublishS4CollisionInjuries(plan.Injuries.Values);
+             foreach(var exit in plan.Exits)
+             {
+                 bool done=true;var session=sessions.Values.FirstOrDefault(s=>s.Character==exit.Character&&s.State?.BodyId==exit.Body);
+@@ -196,9 +204,8 @@
+                 if(s4LiveVehicles.TryGetValue(id,out var live))
+                 {
+                     if(plan.Supplies.TryGetValue(id,out var spent)){live.FuelMl=Math.Max(0,live.FuelMl-spent.x);live.FluidMl=Math.Max(0,live.FluidMl-spent.y);}
+-                    if(plan.Collisions.TryGetValue(id,out int count))live.Collisions.RemoveRange(0,Math.Min(count,live.Collisions.Count));
+                     if(plan.ExplicitRestores.Contains(id))live.PoseRevision=checked(live.PoseRevision+1);
+-                    live.LastAccounting=-1;live.Frozen=live.Collisions.Count>0;live.ProjectionPending=true;
++                    live.LastAccounting=-1;live.Frozen=HasS4VehicleContact(live.Id);live.ProjectionPending=true;
+                     live.LastCheckpoint=S4VehicleNow;
+                     UpdateS4VehicleMass(live,work.Realm.Vehicles,work.Characters);
+                 }
+@@ -257,7 +264,7 @@
+         {
+             if(work?.S4Vehicles==null)return;
+             foreach(var id in work.S4Vehicles.VehicleIds)if(s4LiveVehicles.TryGetValue(id,out var live))
+-            {live.LastAccounting=-1;live.Frozen=live.Collisions.Count>0;}
++            {live.LastAccounting=-1;live.Frozen=HasS4VehicleContact(live.Id);}
+         }
+         void UpdateS4VehicleMass(S4LiveVehicle live,S4VehicleState fleet,IDictionary<Guid,ExpeditionState> characters)
+         {
+@@ -274,10 +281,126 @@
+             live.CommittedFuelMl=fleet.Parts.Where(p=>p.HolderId==live.Id&&p.Location==S4VehiclePartLocation.Installed&&p.Kind==S4VehiclePartKind.Fuel).Select(p=>p.FillMl).DefaultIfEmpty(-1).Single();
+             live.CommittedFluidMl=fleet.Parts.Where(p=>p.HolderId==live.Id&&p.Location==S4VehiclePartLocation.Installed&&p.Kind==S4VehiclePartKind.Fluid).Select(p=>p.FillMl).DefaultIfEmpty(-1).Single();
+         }
++        void AcknowledgeS4VehicleContact(Guid id)
++        {
++            s4PendingVehicleContacts.Remove(id);
++            foreach(var live in s4LiveVehicles.Values)live.Collisions.RemoveAll(c=>c.Id==id);
++        }
++        void PublishS4CollisionInjuries(IEnumerable<S4ContactCharacter> injuries)
++        {
++            foreach(var hit in injuries)
++            {
++                var session=sessions.Values.FirstOrDefault(s=>s.Character==hit.Character&&s.State?.BodyId==hit.Body);
++                if(session?.Player?.Avatar==null||session.Player.Avatar.NetworkObjectId!=hit.Avatar||
++                    S2Communication.AdmissionScope((string)session.Ticket?["session_id"],(string)session.Ticket?["generation"])!=hit.Admission)continue;
++                session.ExternalDamageRevision++;CancelExpeditionPending(session,"Действие прервано столкновением");
++                // Reservation/craft уже сняты в том же durable clone; не запускать второй write после ACK.
++                session.SurvivalJob=null;if(session.Player!=null)session.Player.ActionEnds.Value=0;
++            }
++        }
++        void QuarantineS4VehicleCollision()
++        {
++            s4WorldEditQuarantined=true;s4WorldFailed=true;stopping=true;
++            foreach(var session in sessions.Values){session.Authority?.Revoke();if(session.Player!=null)session.Player.Avatar.StopServerSimulation();}
++            foreach(var live in s4LiveVehicles.Values)live.Frozen=true;
++            game.Status="S4_VEHICLE_COLLISION_RECOVERY_REQUIRED";
++            Debug.LogError("S4_VEHICLE_COLLISION_RECOVERY_REQUIRED: immutable contact/request retained; no rollback/refund/new operation");
++        }
++        async Task WatchS4VehicleContactDeadline(CancellationToken token)
++        {
++            try
++            {
++                await Task.Delay(TimeSpan.FromSeconds(10),token);
++                if(!token.IsCancellationRequested&&!s4WorldEditQuarantined)QuarantineS4VehicleCollision();
++            }
++            catch(OperationCanceledException){}
++        }
++        async Task CommitS4VehicleContact(S4CollisionContact contact)
++        {
++            bool gate=false,lane=false,watching=false,committing=false;S3Work work=null;CancellationTokenSource deadlineWatch=null;
++            try
++            {
++                // Тот же порядок, что world editor/frame: world gate -> существующий custom lane.
++                gate=await s4WorldGate.WaitAsync(TimeSpan.FromSeconds(10),lifetime.Token);if(!gate)return;
++                if(s4WorldFailed||s4WorldEditQuarantined||s4FrameQuarantined||contact.World!=worldId||contact.Boot!=s4WorldBoot||contact.Epoch!=s4VehicleEpoch)return;
++                lane=await s3Lane.WaitAsync(TimeSpan.FromSeconds(10),lifetime.Token);if(!lane)return;
++                s4WorldEditRunning=true;s4WorldEditBegan=Time.realtimeSinceStartupAsDouble;watching=true;
++                // Нужен также во время graceful stopping, когда Update world watchdog уже не вызывается.
++                deadlineWatch=CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);_ = WatchS4VehicleContactDeadline(deadlineWatch.Token);
++                var vehicles=contact.Vehicles().ToArray();
++                var ids=contact.Characters().Select(c=>c.Character)
++                    .Concat(vehicles.SelectMany(v=>s4VehicleIndex.TryGetValue(v.Vehicle,out var current)?current.Seats.Where(s=>s.CharacterId!=Guid.Empty).Select(s=>s.CharacterId):Array.Empty<Guid>()))
++                    .Concat(vehicles.Select(v=>v.Cause).Where(c=>c.Kind==S4MotionKind.Player).Select(c=>c.Character))
++                    .Append(contact.Coordinator).Distinct().ToArray();
++                if(ids.Length>WorldTransaction.MaximumCharacters)throw new InvalidOperationException("S4_COLLISION_PARTICIPANT_BUDGET");
++                Guid operation=S1InventoryCatalog.DeterministicId(worldId,"s4-vehicle-contact:"+contact.Id.ToString("D"));
++                string fingerprint=S3Hash(S3Json(contact)),intent=S3Hash("S4_VEHICLE_CONTACT_1:"+fingerprint);
++                // Receipt lookup до mutable body/part/pose validations: replay никогда не наносит урон ещё раз.
++                var prior=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
++                work=await LockS3Work(contact.Coordinator,operation,new JObject{["action"]="calendar-s4-vehicle-collision"},ids);
++                if(prior!=null)
++                {
++                    var outcome=JObject.Parse(Encoding.UTF8.GetString(prior.Result));
++                    if(prior.ActorCharacterId!=contact.Coordinator||(string)outcome["kind"]!="S3_INTENT_1"||(string)outcome["intent"]!=intent)
++                        throw new InvalidOperationException("S4_COLLISION_OPERATION_BINDING");
++                    var proof=await store.ReadEntityAsync(worldId,contact.Id,lifetime.Token);
++                    if(proof==null||proof.Tombstone||proof.Kind!="s4-vehicle-contact")throw new InvalidOperationException("S4_COLLISION_RECEIPT_PROOF");
++                    var savedProof=JObject.Parse(Encoding.UTF8.GetString(proof.Payload));
++                    if((string)savedProof["fingerprint"]!=fingerprint||!(savedProof["injuries"] is JArray injuries))throw new InvalidOperationException("S4_COLLISION_RECEIPT_PROOF");
++                    work.S4MenuDurableAcknowledged=true; // Receipt подтверждён; любая ошибка публикации требует quarantine.
++                    var result=await ReloadS3EventCommit(ids);
++                    foreach(var session in work.Sessions)
++                        AcceptSurvivor(session,result.Characters[session.Character],result.Versions[session.Character],"Столкновение уже сохранено");
++                    foreach(var character in result.Characters.Values.Where(c=>c.Death!=null))
++                    {var corpse=await store.ReadEntityAsync(worldId,character.Death.CorpseId,lifetime.Token);if(corpse!=null&&!corpse.Tombstone)corpses[corpse.EntityId]=corpse;}
++                    PublishS4CollisionInjuries(contact.Characters().Where(c=>injuries.Any(j=>(string)j["Character"]==c.Character.ToString("D")&&(string)j["Body"]==c.Body.ToString("D"))));
++                    AcknowledgeS4VehicleContact(contact.Id);
++                    foreach(var captured in vehicles)if(s4LiveVehicles.TryGetValue(captured.Vehicle,out var live))
++                    {live.Frozen=HasS4VehicleContact(live.Id);live.LastAccounting=-1;live.LastCheckpoint=S4VehicleNow;live.ProjectionPending=true;UpdateS4VehicleMass(live,s3Realm.Vehicles,result.Characters);S4Plan(work).VehicleIds.Add(live.Id);}
++                    return;
++                }
++                if(s4WorldEditQuarantined)throw new InvalidOperationException("S4_COLLISION_RECOVERY_REQUIRED");
++                foreach(var captured in vehicles)
++                {
++                    if(!s4LiveVehicles.TryGetValue(captured.Vehicle,out var live)||captured.Epoch!=s4VehicleEpoch||live.PoseRevision!=captured.PoseRevision||
++                        !work.Realm.Vehicles.Vehicles.Any(v=>v.Id==captured.Vehicle&&v.Location==S4VehicleLocation.World))
++                        throw new InvalidOperationException("S4_COLLISION_LIVE_GENERATION_FENCE");
++                    StageS4VehicleBoundary(work,captured.Vehicle,true);
++                }
++                await StageS4VehicleCollisionDamage(work,contact,fingerprint);
++                S4Plan(work).Contacts.Add(contact.Id);
++                work.AdditionalEntities.Add(new EntityWrite(contact.Id,"s4-vehicle-contact",0,1,
++                    S3Bytes(new{fingerprint,contact,injuries=S4Plan(work).Injuries.Values.ToArray()})));
++                work.Message="Столкновение сохранено";
++                double remaining=10-(Time.realtimeSinceStartupAsDouble-s4WorldEditBegan);
++                if(remaining<=0){QuarantineS4VehicleCollision();throw new TimeoutException("S4_COLLISION_DEADLINE");}
++                committing=true;await CommitS3Work(work,intent);
++            }
++            catch(Exception error)
++            {
++                if(s4WorldEditQuarantined||work?.S4MenuDurableAcknowledged==true||committing&&(UncertainStoreFailure(error)||error is OperationCanceledException)||
++                    error is InvalidOperationException binding&&(binding.Message=="S4_COLLISION_OPERATION_BINDING"||binding.Message=="S4_COLLISION_RECEIPT_PROOF"||binding.Message=="S4_COLLISION_LIVE_GENERATION_FENCE"||binding.Message=="S4_COLLISION_PROPERTY_GENERATION_FENCE"||binding.Message=="S4_COLLISION_CAUSALITY_BUDGET"||binding.Message=="S4_COLLISION_QUEUE_BINDING"))
++                    QuarantineS4VehicleCollision();
++                Debug.LogWarning("S4_VEHICLE_COLLISION_PENDING "+error.GetType().Name);
++            }
++            finally
++            {
++                if(deadlineWatch!=null){deadlineWatch.Cancel();deadlineWatch.Dispose();}
++                // UNKNOWN держит те же тела/Busy/резервы/lane/gate до restart recovery.
++                if(!s4WorldEditQuarantined)
++                {UnlockS3Work(work);if(watching)s4WorldEditRunning=false;if(lane)s3Lane.Release();if(gate)s4WorldGate.Release();}
++            }
++        }
+         async Task PumpS4VehicleCommit()
+         {
+             try
+             {
++                var contact=s4PendingVehicleContacts.Values.OrderBy(c=>c.SimulationMilliseconds).ThenBy(c=>c.Id).FirstOrDefault();
++                if(contact!=null)
++                {
++                    try{contact=SealS4ContactStep(contact);}catch{QuarantineS4VehicleCollision();throw;}
++                    await CommitS4VehicleContact(contact);return;
++                }
+                 await s3Lane.WaitAsync(lifetime.Token);
+                 try
+                 {
+@@ -297,8 +420,7 @@
+                     try
+                     {
+                         work=await LockS3Work(actor,operation,new JObject{["action"]="calendar-s4-vehicles"},affected);
+-                        StageS4VehicleBoundary(work,selected.Id,selected.Collisions.Count>0);
+-                        await StageS4VehicleCollisionDamage(work,selected);
++                        StageS4VehicleBoundary(work,selected.Id);
+                         foreach(var seat in vehicle.Seats.Where(s=>s.CharacterId!=Guid.Empty&&s4VehicleReconcileCharacters.Contains(s.CharacterId)))
+                             StageS4VehicleRelease(work,seat.CharacterId,seat.BodyId,vehicle.Id,true);
+                         foreach(var lost in s4LostBindings.Values.Where(b=>b.VehicleId==selected.Id&&!vehicle.Seats.Any(s=>s.CharacterId==b.CharacterId)).ToArray())

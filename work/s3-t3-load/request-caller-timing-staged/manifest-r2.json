@@ -1,0 +1,68 @@
+{
+  "purpose": "ROOT45_BOUNDED_CALLER_HANDOFF_PROJECTION_TIMING_ONLY",
+  "status": "STAGED_SOURCE_ONLY_NOT_REVIEWED_OR_APPLIED",
+  "source44_sha256": "8f4fab2795933bad4f7941faa9f628159018e357a7e8397d5fd5d9a004d29bf5",
+  "changes": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": {
+      "before_sha256": "b52d60e1bb5540bfd0c2ed50014f96dddb8faaae5f693280e4a23760a06bb4d1",
+      "after_sha256": "7cce22a24a3a37abcbfa4f1d4e5943662a34771173d3ca3e71b9a56d98cfb6ee",
+      "meta_sha256": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af",
+      "literal_changes": 10,
+      "exact_inverse": true
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs": {
+      "before_sha256": "2996e8f12c31c7645eea2303233fa446a3dda4a7fc69507a0023ae0ec90f3056",
+      "after_sha256": "3a3cef2309b39ce8b82abbb62be0ef46b3abcbb78729779dd6ccae70c2c06eb6",
+      "meta_sha256": "a4e1eee3e7090601d3e007d4f7ee891b19bd8dbddfeebf144bc6647a062cdde7",
+      "literal_changes": 2,
+      "exact_inverse": true
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs": {
+      "before_sha256": "e18893643fb990c29b1703231e5c744a37e1c8e80b2e7cde386cd45d59569d8f",
+      "after_sha256": "bbdaf58bf30cf2f7336c2630e65f1c4b38a810bd0d08301055c677a51237b7bd",
+      "meta_sha256": "a837134ece4ccfa3f8f2be5388c3f0100cf0dd880bd758d1712b348c11535838",
+      "literal_changes": 1,
+      "exact_inverse": true
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": {
+      "before_sha256": "ccb78d6b26a847483e1be0e5272be0503a06a9ff34cfacac4d728a4394415d49",
+      "after_sha256": "c104496124766374e9801aa6bdf2dffd02382bf72eb27d3aa24a6ccb1af05396",
+      "meta_sha256": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae",
+      "literal_changes": 1,
+      "exact_inverse": true
+    },
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs": {
+      "before_sha256": "bb0408d70d3ebc88b3fd19f5809ce2c95af8e5ed55b90e58985131601ac90360",
+      "after_sha256": "33856d6428dfc072e60060f5b622eb844da45509e163b238bdc5af9bc83f7ca5",
+      "meta_sha256": "a8e36cc87c61fc2effc95e79efe24514180efb6928c83141e81e0509cfb0363f",
+      "literal_changes": 8,
+      "exact_inverse": true
+    }
+  },
+  "old23_parts_order_unchanged": true,
+  "new_fixed_parts": [
+    "ProjectionRequestView",
+    "ProjectionRequestReply",
+    "ProjectionAdmission",
+    "ProjectionCalendar",
+    "ProjectionOther",
+    "LaneHandoff",
+    "ProjectionSetup",
+    "ProjectionSociety",
+    "ProjectionStorage",
+    "ProjectionTrade",
+    "ProjectionProgress",
+    "ProjectionAdministration",
+    "ProjectionDataEditors",
+    "ProjectionFinalBudget"
+  ],
+  "total_parts": 37,
+  "no_payload_identifiers_args_or_new_RPC": true,
+  "lane_cap64_FIFOWaitAsync_release_order_no_cache_authority_gameplay_state_unchanged": true,
+  "note": "Handoff measured before Release call to next Own only if observed tasks waiting; includes Unity continuation scheduling. Caller parts overlap Projection. Sections exact contiguous success-path ranges; early error paths may omit incomplete section. Elapsed not CPU. Existing cancellation shutdown waiter cleanup behaviour not changed.",
+  "active_source587_44_exact": true,
+  "meta_unchanged": true,
+  "execution_or_data_edits": false,
+  "instrumentation_faults_only_mark_report_invalid": true,
+  "sync_waits_means_IsCompletedSuccessfully_at_enqueue": true
+}

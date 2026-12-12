@@ -1,0 +1,59 @@
+{
+  "release": "s2.0.2-dev-macos-r2",
+  "sequence": 25,
+  "client_build": "Macr28",
+  "server_build": "LinuxARM64r18",
+  "scenario": "skill-denial",
+  "passed": true,
+  "synthetic_initial_state": true,
+  "fixture_is_gameplay_progress": false,
+  "elapsed_seconds": 3.292,
+  "verified": {
+    "repair_skill_denied": {
+      "phase": "repair-rifle",
+      "sequence": 1,
+      "phase_status": "professional_repair_requested",
+      "phase_step": 1,
+      "money": 500,
+      "cloth": 6,
+      "metal": 6,
+      "rifle_h": 0.0,
+      "rifle_m": 100.0,
+      "action_ends": 0.0,
+      "action_duration": 0.6000000238418579,
+      "repair_skill": 0,
+      "crafting_skill": 0,
+      "denial_code": "repair_skill_denied"
+    },
+    "crafting_skill_denied": {
+      "phase": "medkit",
+      "sequence": 2,
+      "phase_status": "medkit_recipe_requested",
+      "phase_step": 1,
+      "money": 500,
+      "cloth": 6,
+      "metal": 6,
+      "rifle_h": 0.0,
+      "rifle_m": 100.0,
+      "action_ends": 0.0,
+      "action_duration": 0.6000000238418579,
+      "repair_skill": 0,
+      "crafting_skill": 0,
+      "denial_code": "crafting_skill_denied"
+    },
+    "skill_denial_durable_conservation": true
+  },
+  "durable_conservation": {
+    "passed": true,
+    "before_state_sha256": "74b84c55113dcf1081211c54e7aa8705f61f89ac801fef482fda99dbc040cc32",
+    "after_state_sha256": "ba9e2d98764ac242ad9269cd0fa62ccb247b7648b3712f80cf74ed5d5a312348"
+  },
+  "clients": [
+    {
+      "samples": 12,
+      "errors": 0,
+      "exit_code": 0,
+      "lease_cleanup_confirmed": true
+    }
+  ]
+}

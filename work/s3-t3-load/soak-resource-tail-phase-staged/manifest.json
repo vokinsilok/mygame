@@ -1,0 +1,121 @@
+{
+  "purpose": "devgame-s3-soak-resource-tail-phase-source-package-v1",
+  "status": "SOURCE_READY_UNTESTED_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak-resource-tail-phase-staged/Root-soak-resource-tail-phase.py",
+      "sha256": "ca458ad9ac1f20d5b620744bb9b3c09947a0626025b5bd130fc2d614da7d0dcb",
+      "bytes": 20039
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/soak-resource-tail-phase-staged/README.md",
+      "sha256": "8286d0bfe0909ed4b5d46c11c3e56b16729312297aada190a60de85c8b1ba40e",
+      "bytes": 11601
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py",
+      "sha256": "32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b",
+      "bytes": 5122
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py",
+      "sha256": "992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b",
+      "bytes": 9833
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical39-host-resource/Root-bound-host-resource-v2-interrupt.py",
+      "sha256": "cfecac6216e08ff6cf7acf5366fe1000616fdc325bb90abf37a124965d8dcf52",
+      "bytes": 8996
+    }
+  ],
+  "actual_runtime_executed": false,
+  "actual_bindings_or_namespace_created": false,
+  "tests_or_compilation_executed": false,
+  "SQL_or_services_executed": false,
+  "product_or_SDK_or_original_collector_modified": false,
+  "automation_created": false,
+  "source_scope": "Только этот новый folder; конкретный foreground Root sequencer без дополнительных adapters/import product modules.",
+  "runtime_inputs": "Все phase/source/manifest/runtime/canonical/traffic/primary collector binding refs — explicit Root config path+SHA; будущие build40 collector siblings не подменяются hard39 pins.",
+  "run": "t3-soak-meshy-r1",
+  "traffic_contract": {
+    "count": 50,
+    "cluster": 30,
+    "seconds": 28800,
+    "rest_profile": true,
+    "ramp_cap_seconds": 420,
+    "drain_cap_seconds": 120
+  },
+  "schedule": {
+    "primary_Docker_and_host_seconds": 28800,
+    "primary_started_by_Root_before_traffic": true,
+    "tail_trigger_phase_elapsed_seconds": 28500,
+    "tail_Docker_seconds": 1800,
+    "tail_host_seconds": 1800,
+    "order": [
+      "OWN_DOCKER_SPAWN",
+      "ACTUAL_DOCKER_BINDING",
+      "NEW_HOST_BINDING_EXACT_PRIMARY_COPY_CHANGING3FIELDS",
+      "OWN_HOST_SPAWN"
+    ],
+    "phase_execution_deadline_seconds": 30360,
+    "tail_binding_discovery_seconds_max_per_child": 20,
+    "loop_poll_seconds": 0.25,
+    "input_pin_refresh_seconds": 30,
+    "PID_audit_timeout_seconds": 3,
+    "own_child_grace_seconds_max": 180,
+    "cleanup_grace_clipped_to_phase_deadline": true,
+    "bounded_identity_cleanup_overhead_may_follow_execution_deadline": true
+  },
+  "tail_host_binding_changes_only": [
+    "phase",
+    "seconds",
+    "docker_observer_binding"
+  ],
+  "output_discovery": {
+    "method": "OWN spawn + before UUID set difference + exactly1 new strict directory/full exact binding; never latest.",
+    "Root_exclusive_no_parallel_collector_creation_required": true,
+    "private_scan_entries_max": 4096,
+    "collector_kind_dirs_max": 64,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "binding_nlink": 1,
+    "no_symlink": true,
+    "binding_mtime_not_before_own_spawn": true,
+    "Docker_expected_binding": "Primary Docker binding with only seconds=1800; full runtime/GA/containerID/StartedAt/source pins preserved.",
+    "host_expected_binding": "Exact bounded copy; changed only3 declared fields."
+  },
+  "ownership": {
+    "phase_and_child_PID_start_source_argv_audit": true,
+    "caffeinate_args": [
+      "-i",
+      "-w",
+      "OWN_PHASE_PID"
+    ],
+    "primary_Root_collectors_signalled_by_phase": false,
+    "failure_primary_cleanup": "Root manually verifies own identities and cleans first two collectors; phase records this explicitly.",
+    "failure_owned_children": "Addressed SIGTERM only after exact PID/lstart/argv/source recheck; no process groups or kill escalation.",
+    "unconfirmed_identity_or_grace_timeout": "Leave manual Root cleanup requirement in final audit; preserve partials/once/data.",
+    "world_or_common_services_started_or_stopped": false
+  },
+  "normal_exit_requirements": [
+    "TRAFFIC_EXIT0_NOT_BEFORE28800",
+    "PRIMARY_DOCKER_COLLECTED_NULL_FAILURE_28800",
+    "PRIMARY_HOST_RAW_COLLECTED_NULL_FAILURE_SOAK28800",
+    "TAIL_DOCKER_COLLECTED_NULL_FAILURE_1800",
+    "TAIL_HOST_RAW_COLLECTED_NULL_FAILURE_SOAK_TAIL1800",
+    "OWN_TAIL_CHILDREN_EXIT0",
+    "FINAL_INPUT_PINS_EXACT"
+  ],
+  "limits": [
+    "Normal phase exit0 is collection orchestration only; actual time coverage/resource50/8h/T3 remain separate review.",
+    "Host deadline−10 reserve and first since-boot report prohibit equating nominal duration to numeric data span.",
+    "Source-only: actual ps identity rendering, future collector compatibility/startup latency and eight-hour behavior untested.",
+    "Traffic contract in config does not replace independent source review of pinned outer/manifest/driver."
+  ],
+  "T3_PASS": false,
+  "resource_profile_PASS": false,
+  "CPU_improvement_or_leak_absence_claim": false,
+  "validation": "Только адресное чтение source, ручной source review и SHA созданных файлов. Никаких runtime/tests/compile/SQL/probes/actual bindings."
+}

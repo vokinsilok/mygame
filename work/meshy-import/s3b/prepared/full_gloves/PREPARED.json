@@ -1,0 +1,296 @@
+{
+  "assetId": "full_gloves",
+  "status": "derived-static-awaiting-visual-review",
+  "source": {
+    "path": "assets-source/meshy/full_gloves/v1/raw/full_gloves-original.glb",
+    "sha256": "8f5732822295a9e64f595a56dc62b6e07bc8890e0957bd23a4e5ab9866a2b9aa"
+  },
+  "itemMapping": [],
+  "fbx": "FullGloves_StaticLODs.fbx",
+  "fbxSHA256": "4987230dd6edd3dc754cdf0d5f04eea373ed0806319d73f823119e04b367705a",
+  "blend": "FullGloves_StaticLODs.blend",
+  "blendSHA256": "89a4ba913d4a8829f6b8d046f5bd36b72799993ab122cfe1142f2beaef999322",
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Длина взрослых перчаток от манжеты до пальцев; парность/rig/fit отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.25,
+    "uniformScaleToTarget": 0.16756099293426452,
+    "physicalDimensionsVerified": false
+  },
+  "uniformScaleApplied": 0.16756099293426452,
+  "normalMode": "smooth",
+  "sharpAngleDegrees": null,
+  "weldDistanceMeters": 2e-05,
+  "topologyBefore": {
+    "vertices": 456877,
+    "triangles": 865256,
+    "edges": 1321656,
+    "connectedComponentsIncludingUVSplits": 477,
+    "boundaryEdgesIncludingUVSplits": 47544,
+    "nonManifoldEdgesMoreThanTwoFaces": 0,
+    "exactUniquePositions": 432618,
+    "exactDuplicatePositions": 24259,
+    "note": "Это index topology исходного GLB; UV split не равен физической щели. После weld counts проверяются отдельно."
+  },
+  "weldedBeforeLOD": {
+    "vertices": 432602,
+    "edges": 1297833,
+    "faces": 865222,
+    "boundaryEdges": 3,
+    "nonManifoldEdgesIncludingBoundary": 6,
+    "sharpEdges": 0,
+    "connectedComponents": 2
+  },
+  "customNormalsRemovedBeforeWeld": true,
+  "uvBefore": {
+    "UVMap": {
+      "loopCount": 2595768,
+      "summaryMode": "ordered-stream-hash",
+      "valuesRead": 5191536,
+      "orderedOrSampleSHA256": "5f39285bc5caad18667697c3cd6a75a98483eb1d9ff7ed2259040436dea89d85",
+      "allReadValuesFinite": true,
+      "fullUVMultisetCompared": false
+    }
+  },
+  "uvAfterWeld": {
+    "UVMap": {
+      "loopCount": 2595666,
+      "summaryMode": "ordered-stream-hash",
+      "valuesRead": 5191332,
+      "orderedOrSampleSHA256": "a9325dc619126a9da02b7fd1f443b38036fd481fe03d850522e368075af7878b",
+      "allReadValuesFinite": true,
+      "fullUVMultisetCompared": false
+    }
+  },
+  "uvReunwrap": false,
+  "fullUVMultisetCompared": false,
+  "lods": [
+    {
+      "name": "FullGloves_LOD0",
+      "budget": 25000,
+      "topology": {
+        "vertices": 12491,
+        "edges": 37500,
+        "faces": 25000,
+        "boundaryEdges": 3,
+        "nonManifoldEdgesIncludingBoundary": 6,
+        "sharpEdges": 0,
+        "connectedComponents": 2,
+        "triangles": 25000,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.15954121947288513,
+          -0.049223415553569794,
+          -4.7266483306884766e-05
+        ],
+        "max": [
+          0.15944726765155792,
+          0.04929251968860626,
+          0.24993659555912018
+        ],
+        "size": [
+          0.31898848712444305,
+          0.09851593524217606,
+          0.24998386204242706
+        ]
+      },
+      "visualQualityVerified": false
+    },
+    {
+      "name": "FullGloves_LOD1",
+      "budget": 9000,
+      "topology": {
+        "vertices": 4491,
+        "edges": 13500,
+        "faces": 9000,
+        "boundaryEdges": 3,
+        "nonManifoldEdgesIncludingBoundary": 6,
+        "sharpEdges": 0,
+        "connectedComponents": 2,
+        "triangles": 9000,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.15959978103637695,
+          -0.049415022134780884,
+          -0.0001051872968673706
+        ],
+        "max": [
+          0.15951229631900787,
+          0.04926154762506485,
+          0.25011369585990906
+        ],
+        "size": [
+          0.3191120773553848,
+          0.09867656975984573,
+          0.25021888315677643
+        ]
+      },
+      "visualQualityVerified": false
+    },
+    {
+      "name": "FullGloves_LOD2",
+      "budget": 2500,
+      "topology": {
+        "vertices": 1241,
+        "edges": 3750,
+        "faces": 2500,
+        "boundaryEdges": 3,
+        "nonManifoldEdgesIncludingBoundary": 6,
+        "sharpEdges": 0,
+        "connectedComponents": 2,
+        "triangles": 2500,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.1595294326543808,
+          -0.0490645095705986,
+          -0.0003457367420196533
+        ],
+        "max": [
+          0.1597183793783188,
+          0.04977446794509888,
+          0.2509538233280182
+        ],
+        "size": [
+          0.3192478120326996,
+          0.09883897751569748,
+          0.25129956007003784
+        ]
+      },
+      "visualQualityVerified": false
+    }
+  ],
+  "materialRemap": [
+    {
+      "fbxMaterialName": "FullGloves_M0",
+      "gltfMaterialIndex": 0,
+      "pbrSource": {
+        "name": "material-0",
+        "stagedName": "m000_material-0",
+        "gltfMaterialIndex": 0,
+        "maps": {
+          "BaseColor": "textures/m000_material-0_BaseColor.png",
+          "Normal": "textures/m000_material-0_Normal.png",
+          "MetallicSmoothness": "textures/m000_material-0_MetallicSmoothness.png",
+          "AO": "textures/m000_material-0_AO.png"
+        },
+        "alphaMode": "Opaque",
+        "cutoff": 0.5,
+        "normalStrength": 1.0,
+        "normalConvention": "glTF/OpenGL+Y",
+        "occlusionStrength": 1.0,
+        "doubleSided": true,
+        "textureSlots": {
+          "BaseColor": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "MetallicRoughness": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "Normal": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          }
+        },
+        "factorsBaked": {
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 1.0,
+          "roughness": 1.0
+        },
+        "unityTextureImport": {
+          "BaseColor": {
+            "sRGBTexture": true,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "Normal": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "NormalMap",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "MetallicSmoothness": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "smoothness-data"
+          },
+          "AO": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          }
+        }
+      }
+    }
+  ],
+  "pbrManifest": "work/meshy-import/s3b/staged/full_gloves-v1/MATERIALS.json",
+  "fbxAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "rawUnchanged": true,
+  "peakProcessGiB": 3.1504058837890625,
+  "wearableRigFitVerified": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "limitations": [
+    "Только static icon/held/world; rig/носимость не произведены.",
+    "UV сохранены оператором BMesh; для large source лишь ограниченная summary, не full multiset proof.",
+    "Mixed source пока использует общий angle60, не семантическое разделение материалов/панелей.",
+    "LOD0 из welded source, LOD1/2 последовательно из предыдущего LOD для ограничения RAM."
+  ]
+}

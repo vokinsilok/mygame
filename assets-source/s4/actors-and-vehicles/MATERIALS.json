@@ -1,0 +1,320 @@
+{
+  "description_ru": "Реальные node/image bindings в осмотренных BLEND. Перенести карты в renderer проекта вручную, сохранив sRGB/linear и OpenGL normals. FBX не переносит shader _PopulationOpacity.",
+  "materials": {
+    "DogSkin_PBR": {
+      "base_colour_rgba": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "BaseColor": "actors/blind-dog/../../materials/pbr/DogSkin_BaseColor.png",
+        "Roughness": "actors/blind-dog/../../materials/pbr/DogSkin_Roughness.png",
+        "Metallic": "actors/blind-dog/../../materials/pbr/DogSkin_Metallic.png",
+        "NormalGL": "actors/blind-dog/../../materials/pbr/DogSkin_NormalGL.png"
+      }
+    },
+    "DogFur_PBR": {
+      "base_colour_rgba": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "BaseColor": "actors/blind-dog/../../materials/pbr/DogFur_BaseColor.png",
+        "Roughness": "actors/blind-dog/../../materials/pbr/DogFur_Roughness.png",
+        "Metallic": "actors/blind-dog/../../materials/pbr/DogFur_Metallic.png",
+        "NormalGL": "actors/blind-dog/../../materials/pbr/DogFur_NormalGL.png"
+      }
+    },
+    "Keratin_Dark": {
+      "base_colour_rgba": [
+        0.08500000089406967,
+        0.06499999761581421,
+        0.04500000178813934,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {}
+    },
+    "Keratin_Bone": {
+      "base_colour_rgba": [
+        0.5699999928474426,
+        0.49000000953674316,
+        0.3199999928474426,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "Keratin_Bone_BaseColor": "actors/pseudogiant/../../materials/Keratin_Bone_BaseColor.png"
+      }
+    },
+    "Eye_Amber": {
+      "base_colour_rgba": [
+        0.6200000047683716,
+        0.2800000011920929,
+        0.03500000014901161,
+        1.0
+      ],
+      "roughness": 0.18000000715255737,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {}
+    },
+    "Tissue_Marrow": {
+      "base_colour_rgba": [
+        0.25999999046325684,
+        0.06499999761581421,
+        0.054999999701976776,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "Tissue_Marrow_BaseColor": "actors/pseudogiant/../../materials/Tissue_Marrow_BaseColor.png"
+      }
+    },
+    "AshenSkin_PBR": {
+      "base_colour_rgba": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "BaseColor": "actors/pseudogiant/../../materials/pbr/MutantAsh_BaseColor.png",
+        "Roughness": "actors/pseudogiant/../../materials/pbr/MutantAsh_Roughness.png",
+        "Metallic": "actors/pseudogiant/../../materials/pbr/MutantAsh_Metallic.png",
+        "NormalGL": "actors/pseudogiant/../../materials/pbr/MutantAsh_NormalGL.png"
+      }
+    },
+    "PallidSkin_PBR": {
+      "base_colour_rgba": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "BaseColor": "actors/controller/../../materials/pbr/MutantPallid_BaseColor.png",
+        "Roughness": "actors/controller/../../materials/pbr/MutantPallid_Roughness.png",
+        "Metallic": "actors/controller/../../materials/pbr/MutantPallid_Metallic.png",
+        "NormalGL": "actors/controller/../../materials/pbr/MutantPallid_NormalGL.png"
+      }
+    },
+    "UmberCoat_PBR": {
+      "base_colour_rgba": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "BaseColor": "actors/horned-elk/../../materials/pbr/FeralUmber_BaseColor.png",
+        "Roughness": "actors/horned-elk/../../materials/pbr/FeralUmber_Roughness.png",
+        "Metallic": "actors/horned-elk/../../materials/pbr/FeralUmber_Metallic.png",
+        "NormalGL": "actors/horned-elk/../../materials/pbr/FeralUmber_NormalGL.png"
+      }
+    },
+    "Hide_Charcoal": {
+      "base_colour_rgba": [
+        0.0949999988079071,
+        0.10999999940395355,
+        0.10999999940395355,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "Hide_Charcoal_BaseColor": "actors/bayun/../../materials/Hide_Charcoal_BaseColor.png"
+      }
+    },
+    "TyreRubber_PBR": {
+      "base_colour_rgba": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "roughness": 0.8799999952316284,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "BaseColor": "vehicles/helicopter/../../materials/pbr/RubberTyre_BaseColor.png",
+        "Roughness": "vehicles/helicopter/../../materials/pbr/RubberTyre_Roughness.png",
+        "Metallic": "vehicles/helicopter/../../materials/pbr/RubberTyre_Metallic.png",
+        "NormalGL": "vehicles/helicopter/../../materials/pbr/RubberTyre_NormalGL.png"
+      }
+    },
+    "Steel_Dark": {
+      "base_colour_rgba": [
+        0.12999999523162842,
+        0.1599999964237213,
+        0.17000000178813934,
+        1.0
+      ],
+      "roughness": 0.3700000047683716,
+      "metallic": 0.6499999761581421,
+      "alpha": 1.0,
+      "textures": {
+        "Steel_Dark_BaseColor": "vehicles/helicopter/../../materials/Steel_Dark_BaseColor.png"
+      }
+    },
+    "Cloth_Olive": {
+      "base_colour_rgba": [
+        0.1599999964237213,
+        0.18000000715255737,
+        0.11500000208616257,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "Cloth_Olive_BaseColor": "actors/zombified-stalker/../../materials/Cloth_Olive_BaseColor.png"
+      }
+    },
+    "Cloth_WornGrey": {
+      "base_colour_rgba": [
+        0.15000000596046448,
+        0.1599999964237213,
+        0.15000000596046448,
+        1.0
+      ],
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {
+        "Cloth_WornGrey_BaseColor": "vehicles/helicopter/../../materials/Cloth_WornGrey_BaseColor.png"
+      }
+    },
+    "Mineral_Psi": {
+      "base_colour_rgba": [
+        0.12999999523162842,
+        0.33000001311302185,
+        0.33000001311302185,
+        1.0
+      ],
+      "roughness": 0.2800000011920929,
+      "metallic": 0.30000001192092896,
+      "alpha": 1.0,
+      "textures": {}
+    },
+    "Paint_ServiceOlive": {
+      "base_colour_rgba": [
+        0.20000000298023224,
+        0.23999999463558197,
+        0.1599999964237213,
+        1.0
+      ],
+      "roughness": 0.6200000047683716,
+      "metallic": 0.20000000298023224,
+      "alpha": 1.0,
+      "textures": {
+        "Paint_ServiceOlive_BaseColor": "vehicles/helicopter/../../materials/Paint_ServiceOlive_BaseColor.png"
+      }
+    },
+    "Steel_Edge": {
+      "base_colour_rgba": [
+        0.3499999940395355,
+        0.3799999952316284,
+        0.3700000047683716,
+        1.0
+      ],
+      "roughness": 0.30000001192092896,
+      "metallic": 0.75,
+      "alpha": 1.0,
+      "textures": {}
+    },
+    "Lamp_Warm": {
+      "base_colour_rgba": [
+        0.7699999809265137,
+        0.6299999952316284,
+        0.33000001311302185,
+        1.0
+      ],
+      "roughness": 0.15000000596046448,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {}
+    },
+    "BodyPaint_PBR": {
+      "base_colour_rgba": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "roughness": 0.4300000071525574,
+      "metallic": 0.18000000715255737,
+      "alpha": 1.0,
+      "textures": {
+        "BaseColor": "vehicles/bus/../../materials/pbr/CarPaint_BaseColor.png",
+        "Roughness": "vehicles/bus/../../materials/pbr/CarPaint_Roughness.png",
+        "Metallic": "vehicles/bus/../../materials/pbr/CarPaint_Metallic.png",
+        "NormalGL": "vehicles/bus/../../materials/pbr/CarPaint_NormalGL.png"
+      }
+    },
+    "Lamp_Red": {
+      "base_colour_rgba": [
+        0.44999998807907104,
+        0.04500000178813934,
+        0.02500000037252903,
+        1.0
+      ],
+      "roughness": 0.25,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "textures": {}
+    },
+    "Glass_Smoke": {
+      "base_colour_rgba": [
+        0.12999999523162842,
+        0.23999999463558197,
+        0.25,
+        0.23999999463558197
+      ],
+      "roughness": 0.12999999523162842,
+      "metallic": 0.10000000149011612,
+      "alpha": 0.23999999463558197,
+      "textures": {}
+    },
+    "Paint_RiverBlue": {
+      "base_colour_rgba": [
+        0.10000000149011612,
+        0.27000001072883606,
+        0.28999999165534973,
+        1.0
+      ],
+      "roughness": 0.6000000238418579,
+      "metallic": 0.20000000298023224,
+      "alpha": 1.0,
+      "textures": {
+        "Paint_RiverBlue_BaseColor": "vehicles/boat/../../materials/Paint_RiverBlue_BaseColor.png"
+      }
+    }
+  }
+}

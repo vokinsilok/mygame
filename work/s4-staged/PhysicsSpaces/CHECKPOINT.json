@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-07",
+  "packet": "S4_PHYSICS_SPACES_1",
+  "state": "source-only-frozen",
+  "manifest_sha256": "6e70da937e05c77504ed254c5af43b6e26d2c5920cf0525b91c182ddd6c195f8",
+  "compose_sha256": "a781d3a9a4ae9349fcec01890c93c34a2dc3bfc8548fa03d77992d899783ff4e",
+  "patch_sha256": "58fcfcc067b5b2f5aba5d0790f1d929d32cc6424d0355f0a7353c6e75b673cda",
+  "handoff_sha256": "3a1c4cfb908592912ef0e9e97ee72811deea298e7aa84ec119f4e12d0c7df97c",
+  "generator_sha256": "2dff9d249b0b675728928de27bd14ce1ae2efbcde73d0b078bde4adb447a4761",
+  "scope": "Only work/s4-staged/PhysicsSpaces",
+  "source_packet_byte_audit": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldBootstrap.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3WorldPresentation.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldLifecycleServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleAuthorityServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldClientLifecycle.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ShelterQuery.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCommandsServer.cs",
+      "baseline_matches": true,
+      "proposed_matches": true,
+      "meta_matches": true
+    }
+  ],
+  "new_file_byte_audit": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PhysicsQuery.cs",
+      "matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PhysicsQuery.cs.meta",
+      "matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PhysicsSpaces.cs",
+      "matches": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PhysicsSpaces.cs.meta",
+      "matches": true
+    }
+  ],
+  "executed": [
+    "Source generation inside own package",
+    "Addressed source reading",
+    "Own packet SHA/byte consistency audit"
+  ],
+  "not_executed": [
+    "Unity/editor/compiler",
+    "C# tests",
+    "Services/database",
+    "Runtime/game/load/soak",
+    "Independent T4 review"
+  ],
+  "known_limits": [
+    "All owned room geometry remains resident until normal Shutdown; memory/performance unmeasured",
+    "Legacy S4 bolt without exact space fails closed, not deleted",
+    "Explicit sibling hunk composition required; full proposed overwrite prohibited",
+    "Actual scene/CharacterController/NGO behavior remains unverified until unified T4",
+    "16 NPC prefabs/rigs and authored world content not manufactured"
+  ],
+  "next": "Main explicit source composition after final T3 rebase, preserving Root43 WIP; coherent identity/save handling; unified T4"
+}

@@ -1,0 +1,99 @@
+{
+  "purpose": "s3-load-canonical31-guard-v3",
+  "state": "FROZEN_SOURCE_PREPARED_PENDING_SAME_REVIEW_NO_EXECUTION",
+  "old_immutable_refs": {
+    "work/s3-t3-load/canonical29-ready/manifest.json": "1a58f393da434e7d4b0f7f324725591a94edd0ba175b1155d5e15d549ea40fe9",
+    "work/s3-t3-load/canonical29-ready/manifest-v2.json": "3ecdac10be695f614a8f59c67ad9f5e243071333dfb136b7743a32fdd3aa9170",
+    "work/s3-t3-load/canonical29-ready/guard-final-pins-v2.py": "17ed62447620aa7035f562ef509de1c72b7a8f15e78be4d1e1c4cc8915096bf9",
+    "work/s3-t3-load/canonical29-ready/requirements.json": "251ff0fbf058b4ff32962ac26f5c0b5075c5c1681cf3f9ea0bc15bbbebb80e48",
+    "work/s3-t3-load/canonical29-ready/ROOT-COMMANDS.md": "99d17b0b8732dd37a8e55dafc1710c089c41e54f03c01e7c0736bdb5d988978e"
+  },
+  "files_sha256": {
+    "README.md": "5c92f22ebffc3d58328d386b4d4fc45d9d54b046553556d0448e306585f631d6",
+    "ROOT-COMMANDS.md": "ce14bb39e129dc949b35c4a16f467a815786765f1d9906dc8e51ca085946eca1",
+    "before/guard-final-pins-v2.py": "17ed62447620aa7035f562ef509de1c72b7a8f15e78be4d1e1c4cc8915096bf9",
+    "bindings-v3.pending.json": "07661be0df5a2313053c2a8f8481c778b8496bae3a8ed578727da62e956cba01",
+    "change.patch": "ef90be02992a019b5be8ec572b2a88242d6d112129a5e0b4e4831bfcf0a05f9c",
+    "guard-final-pins-v3.py": "11807e5507fc830c180797ec9588c6a491810d8d87b445fe9b0a4a1e78ae5242"
+  },
+  "literal_guard_delta": [
+    {
+      "old": "281e6a43f574f86c1858b0d34aa244953df403d71f17b140a7d5926076851592",
+      "new": "3cc9907aba4d081d4b2d7b8c8126c0b663d0c95025a33ca72683ae67b095556b",
+      "occurrences": 1
+    },
+    {
+      "old": "load-sites-s3b-r1.json",
+      "new": "load-sites-s3b-r2.json",
+      "occurrences": 2
+    },
+    {
+      "old": "cbac2c1debabfa27c87c72cb8f687f463111e75f8f9766f9f8acce4b8bd59cf4",
+      "new": "5b753485d222e749e5b7db32b6cc5989ed3271c0a84ebc9cc355741026605017",
+      "occurrences": 1
+    },
+    {
+      "old": "b['client_build_key'] in ('Mac29', 'Mac30')",
+      "new": "b['client_build_key'] == 'Mac31'",
+      "occurrences": 1
+    },
+    {
+      "old": "b['server_build_key'] in ('LinuxARM64r14', 'LinuxARM64r15')",
+      "new": "b['server_build_key'] == 'LinuxARM64r16'",
+      "occurrences": 1
+    }
+  ],
+  "actual_artifacts": {
+    "work/s3-t3-integration/candidate-31-display-r2/source-pins.json": "ea632a45e2bd9fe23159d094d8d91570927e2bcd8721d54a824ae5e13aa2499b",
+    "work/s3-t3-integration/candidate-31-display-r2/FROZEN_BUILD_HASHES.json": "dfa329c13c9e09c7ff0150523d2b09c01671903fdaa9b6800d56d8c882706575",
+    "work/s3-t3-integration/candidate-31-display-r2/compile-witness.json": "59727be917819ba10bb80796be3343564251d89bed7fa407d0c439a9bcc5ee82",
+    "work/s3-t3-load/load-sites-s3b-r2.json": "5b753485d222e749e5b7db32b6cc5989ed3271c0a84ebc9cc355741026605017",
+    "tools/s3/load-clients.py": "3cc9907aba4d081d4b2d7b8c8126c0b663d0c95025a33ca72683ae67b095556b"
+  },
+  "actual_counts": {
+    "source_files": 458,
+    "client_full_bundle_files": 311,
+    "server_full_bundle_files": 956
+  },
+  "expected_scene_sha256": {
+    "Assets/DevGame/S2/Scenes/ZastavaSurvival.unity": "75257f5c3748f0e65d5def9be809868f886a774d3b480af787e5ebde87bec7a0",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay.unity": "0d2eaf00cf3451bf08b81b353257f4e99d7dd9f84b798c9b1cebf586be3c7cbe",
+    "Assets/DevGame/S3/Scenes/ZastavaRoleplay_VIS_v1.unity": "68cef0668429bd41ff4fd651ffb4347bef9ca89be71b8d69becbe32290c1ea52",
+    "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity": "23324a3577a9bd1f2b123e10dd0df1a7f6202aa36085d5e29abc250efe78ccf2"
+  },
+  "allowed_pair": {
+    "client": "Mac31",
+    "server": "LinuxARM64r16"
+  },
+  "execution_ready": false,
+  "final_candidate_accepted": false,
+  "client_server_pair_reviewed": false,
+  "phase_load_runtimes": {
+    "t3-load-meshy-smoke1": null,
+    "t3-load-meshy-r1": null,
+    "t3-soak-meshy-r1": null
+  },
+  "commands_delta": "Only first paragraph actual-candidate/pending explanation, all three guard paths and one --load-sites report filename; remaining command bytes exact old ROOT-COMMANDS.",
+  "unchanged": "cm+sm source equality, source map+4scene guards, full inventories/count/schema, profile/markers/private runtime/owner checks, phase names, caps/FIFO14roles/cutoffs, command deadlines/observer caps/resources",
+  "validation": [
+    "full source map458 actual SHA check",
+    "FROZEN/witness/source exact supplied SHA/schema/count match",
+    "r2 report exact scene/current4 hashes/runtime_verified=false",
+    "guard whole-source reverse literal normalization",
+    "runbook whole-source reverse normalization"
+  ],
+  "not_executed": [
+    "guard CLI",
+    "project imports",
+    "apps",
+    "tests",
+    "HTTP",
+    "SQL",
+    "services",
+    "native",
+    "runtime",
+    "load",
+    "soak"
+  ],
+  "active_or_old_files_written": false
+}

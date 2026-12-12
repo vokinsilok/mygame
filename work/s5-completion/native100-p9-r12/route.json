@@ -1,0 +1,67 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_native100_p9_r12",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "timeout": 25,
+      "choice": 0
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "timeout": 25,
+      "menu": "close"
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "money": 10736,
+        "shots": 0,
+        "weapon_template": 33
+      }
+    },
+    {
+      "id": "cooldown",
+      "kind": "wait",
+      "timeout": 25,
+      "seconds": 1
+    },
+    {
+      "id": "lastShot",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "93a87470-efdb-58c7-9777-b02b99e919eb",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 1,
+      "aim_forward_from": "before",
+      "aim_vertical": 0.8,
+      "expect": {
+        "shots": 1,
+        "weapon_bolt": 2,
+        "weapon_chamber": 1
+      }
+    },
+    {
+      "id": "finished",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "shots": 1,
+        "money": 10736,
+        "weapon_template": 33
+      }
+    },
+    {
+      "id": "ownerP9Final",
+      "kind": "capture",
+      "timeout": 25
+    }
+  ]
+}

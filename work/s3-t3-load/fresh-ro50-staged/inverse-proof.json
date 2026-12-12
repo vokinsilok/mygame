@@ -1,0 +1,45 @@
+{
+  "purpose": "devgame-s3-fresh-ro50-source-inverse-v1",
+  "source_only": true,
+  "executed_or_imported_reader": false,
+  "parent_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/canonical33-preliminary/capture-retake-baseline.py",
+  "parent_sha256": "8f97ab513b51116bf05f04892648518940a6612ef4e6342c1a6707b1c7db40f6",
+  "child_path": "/Users/vokinsilok/DevGame/work/s3-t3-load/fresh-ro50-staged/capture-fresh-ro50.py",
+  "child_sha256": "9087e429e454758667b9ae908c447fb893a5a7166099d3358e4aa2ee551be2d7",
+  "inverse_all_bytes_equal": true,
+  "capture_function_ast_equal": true,
+  "all_sql_text_constants_equal": true,
+  "sql_constants_sha256": "48ee9e32a4a87d0abc726dab95d22292147be85211e2f8c17bd6b47a2604ee97",
+  "allowed_deltas": [
+    "описание",
+    "argparse/re imports",
+    "remove three smoke constants; explicit validated run/server CLI locals",
+    "explicit population SHA argument"
+  ],
+  "inverse_recipe": [
+    {
+      "before": "\"\"\"Root: только bounded RO/RR capture сохранённого smoke, без изменения данных.\"\"\"",
+      "after": "\"\"\"Root: bounded RO/RR capture только двух fresh load/soak стендов; без изменений данных.\"\"\""
+    },
+    {
+      "before": "from pathlib import Path\n",
+      "after": "from pathlib import Path\nimport argparse\n"
+    },
+    {
+      "before": "import os\n",
+      "after": "import os\nimport re\n"
+    },
+    {
+      "before": "RUN = 't3-load-meshy-smoke1'\nRUN_ID = 'af7112888c5d475180f010240963802a'\nSERVER = 'b70abf8f-b532-4226-a60b-ed3d4200edce'\n",
+      "after": ""
+    },
+    {
+      "before": "    need(sys.argv[1:] == ['--execute-owned-readonly'], 'EXPLICIT_ROOT_RO')",
+      "after": "    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument('--execute-owned-readonly', action='store_true', required=True)\n    parser.add_argument('--run', choices=('t3-load-meshy-r1', 't3-soak-meshy-r1'), required=True)\n    parser.add_argument('--expected-run-id', metavar='32LOWERHEX', required=True)\n    parser.add_argument('--expected-server', metavar='UUID-D', required=True)\n    parser.add_argument('--population-sha256', metavar='64LOWERHEX', required=True)\n    args = parser.parse_args()\n    RUN, RUN_ID, SERVER = args.run, args.expected_run_id, args.expected_server\n    need(args.execute_owned_readonly, 'EXPLICIT_ROOT_RO')\n    need(re.fullmatch(r'[0-9a-f]{32}', RUN_ID) is not None and RUN_ID != '0' * 32, 'EXPECTED_RUN_ID32')\n    need(re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', SERVER) is not None and uuid.UUID(SERVER).int != 0, 'EXPECTED_SERVER_UUID')\n    need(re.fullmatch(r'[0-9a-f]{64}', args.population_sha256) is not None, 'EXPECTED_POPULATION_SHA256')"
+    },
+    {
+      "before": "sha(population) == '2335698b6e6cd89044d89b147207fdab8b9aa6ab4641742a33eb846aeab5f9e2'",
+      "after": "sha(population) == args.population_sha256"
+    }
+  ]
+}

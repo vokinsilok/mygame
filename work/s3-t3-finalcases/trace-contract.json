@@ -1,0 +1,57 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "plan_purpose": "devgame-s3-finalcases-race-v1",
+  "prefix": "S3_QA_AUCTION_RACE_TRACE ",
+  "phases": [
+    "enqueue",
+    "lane_start",
+    "terminal"
+  ],
+  "fields": [
+    "purpose",
+    "run_id",
+    "profile",
+    "protocol",
+    "sequence",
+    "unix_ms",
+    "server_monotonic",
+    "operation",
+    "actor_hash",
+    "lot_hash",
+    "version",
+    "payload_sha256",
+    "phase",
+    "queue_depth_before"
+  ],
+  "run": "t3-r1",
+  "default_enabled": false,
+  "server_only_preprocessor": "UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)",
+  "actor_hash_prefix": "s3-qa-auction-race-actor-v1:",
+  "lot_hash_prefix": "s3-qa-auction-race-lot-v1:",
+  "operation_derivation": "UUID5(UUID(run32), finalcases:auction-r1:{11|12}:buy)",
+  "maximum_events_per_process": 12,
+  "trace_pair_original_sequences": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "trace_pair_replay_sequences": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "overlap": "max(enqueue.sequence)<min(terminal.sequence) AND laterEnqueue.queue_depth_before>=1",
+  "env_opt_in": [
+    "DEVGAME_SYNTHETIC_TEST=1",
+    "DEVGAME_S3_QA_AUCTION_RACE_TRACE=1"
+  ],
+  "outcome_forcing": false,
+  "delay_or_fault": false,
+  "wire_or_ack_changes": false
+}

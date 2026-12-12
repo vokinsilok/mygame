@@ -1,0 +1,62 @@
+{
+  "purpose": "devgame-s2-isolated-synthetic-v1",
+  "profile": "s2.0.2-dev",
+  "mode": "sleep-wake",
+  "synthetic_initial_state": true,
+  "fixture_gameplay_progress": false,
+  "verified": {
+    "sleep_wake_other": {
+      "native_sleep_observed": true,
+      "sleep_seconds": 15,
+      "fatigue_recovered": true,
+      "ordinary_other_actor_wake": true,
+      "injured_chest_remains_80": true
+    },
+    "durable_conservation": [
+      {
+        "exact_original_uids_and_expected_fields": true,
+        "added_water_uids": 0,
+        "inventory_money_ammo_weight_xp_conserved": true,
+        "body_hp_blood_not_refilled": true,
+        "item_uids_sha256": "aa46dad56222e0778103500fb30016de5c1de6e53f8c49ed928f787e655e974f"
+      },
+      {
+        "exact_original_uids_and_expected_fields": true,
+        "added_water_uids": 0,
+        "inventory_money_ammo_weight_xp_conserved": true,
+        "body_hp_blood_not_refilled": true,
+        "item_uids_sha256": "9e82e207239de3d0a494f41cb0674c85475fe6f637b2ff2e97db4b08c98567a5"
+      }
+    ]
+  },
+  "failure": null,
+  "not_verified": [],
+  "elapsed_seconds": 18.471,
+  "passed": true,
+  "clients": [
+    {
+      "samples": 164,
+      "errors": 0,
+      "pongs": 35,
+      "lease_cleanup_confirmed": true,
+      "boundary_cleanup_fallback": false,
+      "boundary_terminate_attempts": 0,
+      "boundary_kill_attempts": 0,
+      "exit_code": 0
+    },
+    {
+      "samples": 164,
+      "errors": 0,
+      "pongs": 35,
+      "lease_cleanup_confirmed": true,
+      "boundary_cleanup_fallback": false,
+      "boundary_terminate_attempts": 0,
+      "boundary_kill_attempts": 0,
+      "exit_code": 0
+    }
+  ],
+  "release": "s2.0.2-dev-macos-r3",
+  "sequence": 26,
+  "client_build": "Macr29",
+  "server_build": "LinuxARM64r19"
+}

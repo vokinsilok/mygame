@@ -1,0 +1,104 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -85,6 +85,13 @@
+             }
+             if(s.Busy||HasQueuedCombat(s)||op==Guid.Empty||Time.realtimeSinceStartupAsDouble<s.NextIntent)return;
+             s.NextIntent = Time.realtimeSinceStartupAsDouble + .12;
++            // Only the two-stage bandage recipe needs terminal resolution before mutable station checks.
++            // Matching live retries were handled synchronously above and remain pending.
++            if(kind==S2Action.CraftBandage){
++                var craft=new S2ActionJob{Operation=op,Request=op,Action=kind,Item=uid,Target=target,Part=(S2BodyPart)bodyPart,
++                    Result=S1InventoryCatalog.DeterministicId(op,"result"),Position=player.transform.position,ExternalDamageRevision=s.ExternalDamageRevision};
++                _=StartSurvivalCraft(s,craft);return;
++            }
+             if(s.Player.ArrivalSelectionAllowed.Value&&kind!=S2Action.ChooseArrival){Say(s,"Выберите продолжение или доступную точку входа");return;}
+             if(kind==S2Action.Melee){QueueKnife(s,op);return;}
+             if(s.Pending!=null)CancelExpeditionPending(s,"Действие прервано сменой действия");
+@@ -106,9 +113,6 @@
+                     case S2Action.Gather:
+                         if (target >= (ulong)GatherPositions.Length || Vector3.Distance(player.transform.position, GatherPositions[target]) > 2.5f) throw new InvalidOperationException("Подойдите к источнику материалов");
+                         duration = 5*(double)S3ProgressRules.ActionTimeMultiplier(s3Realm.Progress,s.State,S3Skill.Gathering); break;
+-                    case S2Action.CraftBandage:
+-                        if (!S3RepairTableAvailable(s,job,true)) throw new InvalidOperationException("Нужен доступный верстак");
+-                        _ = StartSurvivalCraft(s, job); return;
+                     case S2Action.StationTreatment:
+                         if (S2WorldLayout.WorkbenchDistance(player.transform.position) > 2.5f) throw new InvalidOperationException("Нужно оборудованное место");
+                         duration = S2MedicalCatalog.StationDuration(s.State.Skills.MedicineXp); break;
+@@ -122,18 +126,60 @@
+         }
+         async Task StartSurvivalCraft(Session s, S2ActionJob job)
+         {
++            var player=s.Player;var authority=s.Authority;ulong client=player==null?ulong.MaxValue:player.OwnerClientId;
++            var pending=s.Pending;var survival=s.SurvivalJob;var body=s.State.BodyId;bool busyTransferred=false;
+             s.Busy = true;
+             try {
++                if(!IntentSessionActive(s,player,client,authority))return;
++                Guid completion=S1InventoryCatalog.DeterministicId(job.Request,"complete");
++                var terminal=await store.LoadWorldOperationAsync(worldId,completion,lifetime.Token);
++                if(!IntentSessionActive(s,player,client,authority))return;
++                if(terminal!=null){Say(s,ValidateBandageCompletion(terminal,s,job));AckS3UiAction(s,job.Request,job.Action,false);return;}
+                 var old = await store.LoadWorldOperationAsync(worldId, job.Operation, lifetime.Token);
+-                if (old != null) { ValidateSurvivalReceipt(old,s,job); Say(s,"Операция уже сохранена"); return; }
++                if(!IntentSessionActive(s,player,client,authority))return;
++                if(s.SurvivalJob!=null&&s.SurvivalJob.Request==job.Request){
++                    if(!SameIntent(s.SurvivalJob,job.Action,job.Item,job.Target,job.Part))throw new InvalidOperationException("S2_OPERATION_PAYLOAD_CHANGED");
++                    return; // A live matching job is pending, never reservation-success.
++                }
++                if(old!=null){ValidateSurvivalReceipt(old,s,job);throw new InvalidOperationException("Изготовление прервано или не завершено; начните новое действие");}
++                if(!ReferenceEquals(s.Pending,pending)||!ReferenceEquals(s.SurvivalJob,survival)||s.State.BodyId!=body)
++                    throw new InvalidOperationException("Действие изменилось во время проверки");
++                if(player.ArrivalSelectionAllowed.Value)throw new InvalidOperationException("Выберите продолжение или доступную точку входа");
++                if(s.Pending!=null)CancelExpeditionPending(s,"Действие прервано сменой действия");
++                if(s.SurvivalJob!=null){
++                    var cancelled=s.SurvivalJob;s.SurvivalJob=null;player.ActionEnds.Value=0;busyTransferred=true;_ =CancelSurvivalJob(s,cancelled);return;
++                }
++                if(HasQueuedCombat(s)||Vector3.Distance(job.Position,player.transform.position)>.15f||s.ExternalDamageRevision!=job.ExternalDamageRevision)
++                    throw new InvalidOperationException("Действие прервано движением или ранением");
++                if(!S3RepairTableAvailable(s,job,true))throw new InvalidOperationException("Нужен доступный верстак");
+                 await WriteSurvivor(s, S2Rules.StartCraftBandage(s.State, job.Operation, job.Item, job.Result), job.Operation, "Материалы закреплены; изготовление бинта",job);
+-                job.Operation = S1InventoryCatalog.DeterministicId(job.Operation, "complete");
+-                if(s.Closing){await CancelSurvivalJob(s,job);return;}
++                // Disconnect owns its cancellation path. Never recreate a job after its captured session ended.
++                if(!IntentSessionActive(s,player,client,authority))return;
++                if(s.State.BodyId!=body||s.State.Craft?.Id!=job.Request||s.Pending!=null||s.SurvivalJob!=null||HasQueuedCombat(s)||
++                    Vector3.Distance(job.Position,player.transform.position)>.15f||s.ExternalDamageRevision!=job.ExternalDamageRevision||
++                    s.State.Vitals.Life!=S2LifeState.Conscious||s.State.Vitals.Sleeping){
++                    AckS3UiAction(s,job.Request,job.Action,true);
++                    if(s.State.Craft?.Id==job.Request){busyTransferred=true;_ =CancelSurvivalJob(s,job);}return;
++                }
++                job.Operation = completion;
+                 double duration = S2Catalog.CraftDuration(s.State.Skills.CraftingXp); job.Due = Time.realtimeSinceStartupAsDouble + duration; s.SurvivalJob = job;
+                 s.Player.ActionDuration.Value = (float)duration; s.Player.ActionEnds.Value = (float)(game.Network.ServerTime.Time + duration);
+-            } catch (InvalidOperationException exception) { Say(s, exception.Message); }
+-            catch (Exception) { Close(s.Player.OwnerClientId, s); }
+-            finally { s.Busy = false; }
++            } catch (InvalidOperationException exception) { if(IntentSessionActive(s,player,client,authority)){Say(s,exception.Message);AckS3UiAction(s,job.Request,job.Action,true);} }
++            catch (Exception) { if(IntentSessionActive(s,player,client,authority))Close(client,s); }
++            finally { if(!busyTransferred)s.Busy = false; }
++        }
++        static string ValidateBandageCompletion(WorldTransactionResult receipt,Session s,S2ActionJob job)
++        {
++            string message=ValidateSurvivalReceipt(receipt,s,job);
++            Guid completion=S1InventoryCatalog.DeterministicId(job.Request,"complete");
++            Guid resultEvent=S1InventoryCatalog.DeterministicId(completion,"s3-result");
++            Guid eventReceipt=S1InventoryCatalog.DeterministicId(resultEvent,"s3-event-receipt");
++            // C* must be an actual Craft terminal transaction, not a C* UUID used as another reservation.
++            // Pre-S3 terminal receipts have the existing terminal message but no S3 event entity.
++            // The result item may already have been consumed/transferred; inventory presence is irrelevant.
++            if(job.Action!=S2Action.CraftBandage||message!="Бинт изготовлен"&&!receipt.Entities.Any(e=>e.Id==eventReceipt&&e.Version==1))
++                throw new InvalidOperationException("S2_CRAFT_COMPLETION_RECEIPT_REQUIRED");
++            return message;
+         }
+         async Task FinishSurvival(Session s, S2ActionJob job)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs
+@@ -4,7 +4,7 @@
+ {
+     public sealed partial class S1Dedicated
+     {
+-        static bool S3UiItemAction(S2Action action)=>action==S2Action.Hands||action==S2Action.Equip||action==S2Action.Use;
++        static bool S3UiItemAction(S2Action action)=>action==S2Action.Hands||action==S2Action.Equip||action==S2Action.Use||action==S2Action.Gather||action==S2Action.CraftBandage;
+         static void AckS3UiAction(Session session,Guid operation,S2Action action,bool rejected)
+         {
+             if(!S3UiItemAction(action)||session.Player==null||operation==Guid.Empty)return;

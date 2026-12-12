@@ -1,0 +1,37 @@
+{
+  "status": "STAGED_NOT_ACTIVE_NOT_COMPILED_OR_NATIVE",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S5PlayerBallisticsServer.cs",
+      "beforeSha256": null,
+      "proposedSha256": "bd7873f64377fd3b8daebdadfe508fd204081f36dbb9af5a594bd00ba8997038"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4VehicleBallisticsServer.cs",
+      "beforeSha256": "72d31babcc70740e3ef957a810afbe03c688f4f04519178a5b649465c0dd417f",
+      "proposedSha256": "489df868e81e36ba1da622b9354ae95381ca028e9533bd0938538bed58267833"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "beforeSha256": "a55c8eb96c8e5362aac20541a628b085f0fe02f86eb41af1bc5f0908ff2117ff",
+      "proposedSha256": "ed2ba7ff7ca565ad2412cd5da0ee4ee05f54b8388b39f126caf6e7c0bac6399b"
+    }
+  ],
+  "scope": "authoritative query-only CapsuleCollider copied from current CharacterController dimensions, bound to live/detached-vulnerable session+body+physics space; walking collider/pose/armor/protection/damage/receipts unchanged. Rooms and surface queries include players; seated players retain existing vehicle seat shapes.",
+  "limits": {
+    "players": 1000,
+    "hits": 512
+  },
+  "schemaUIDRPCNVChanges": false,
+  "protocol": 206,
+  "knownDocumentation": "https://docs.unity.com/en-us/engine/6000.3/manual/physics-section/physics-overview/character-control-section/class-character-controller",
+  "nativeCauseNotFullyTraced": true,
+  "requires": [
+    "review session/body/space filtering and lifecycle",
+    "actual Unity shape head/torso/near-miss/room/trigger controls",
+    "scoped and actual compile",
+    "actual two-client damage/ordinarydeath/NLR game route"
+  ],
+  "implementation": "once/frame O(n) binding sync, identity dictionary, PhysX layer2 trigger broadphase, reusable512 ray/overlap buffers; no per-projectile all-player geometry scan",
+  "diagnostics": "disabled default, debug S5 only, one canonical env-selected operation, max16 private server launch/query rows; no ACK/fault proof or gameplay changes"
+}

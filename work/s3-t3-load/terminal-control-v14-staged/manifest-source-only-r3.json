@@ -1,0 +1,24 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING_NOT_EXECUTED",
+  "r2_sha256": "a71f81d5c7ab942907aa86e814d04e4ce70e757049ad2a35a582364b12a0f3d7",
+  "new_sha256": "adcb8504e61f2dcabe92011ea6255208c91142a3be13265d425d93ba130ee1a5",
+  "r2_to_r3_replacements": [
+    [
+      "        if not done:\n",
+      "        if not done or time.monotonic() >= until:\n"
+    ],
+    [
+      "            await self.client.tick()\n            self.observe()\n            if step.exists():",
+      "            await self.client.tick()\n            if time.monotonic() >= until:\n                raise ValueError('NATIVE_COMMAND_DEADLINE')\n            self.observe()\n            if step.exists():"
+    ]
+  ],
+  "r2_to_r3_full_inverse_exact": true,
+  "previous_manifest_sha256": "a19041f5eeedb0d8260e15ee1282f791e53b0af8c7ceff6ed8330a25487463b1",
+  "prior_v13_to_r1_to_r2_inverses_retained": true,
+  "conservative_late_terminal_fails_closed_before_ingest": true,
+  "done_task_still_requires_now_strictly_before_original_until": true,
+  "same_original_absolute_until_no_deadline_reset": true,
+  "old_terminal_body_exact_except_explicit_post_tick_deadline_guard": true,
+  "production53_SDK_FIFO_roles_precision_caps_unchanged": true,
+  "runtime_or_capacity_PASS": false
+}

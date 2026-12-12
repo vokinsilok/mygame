@@ -1,0 +1,79 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v85_actor0_head_r2",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "faceTarget",
+      "kind": "move",
+      "x": 66.4,
+      "z": -13,
+      "tolerance": 0.12,
+      "timeout": 10
+    },
+    {
+      "id": "firingPose",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 99393,
+        "weapon_template": 1,
+        "weapon_bolt": 1,
+        "weapon_chamber": 2
+      }
+    },
+    {
+      "id": "headHit",
+      "kind": "weapon-action",
+      "action": "Fire",
+      "aim_target": {
+        "x": 75.7275543,
+        "y": 3.55821641,
+        "z": -13.0000038
+      },
+      "aim_from": "firingPose",
+      "owner_nv_commit": true,
+      "expect_result": 1,
+      "expect_shots_delta": 1,
+      "timeout": 20,
+      "expect": {
+        "response.result": 1,
+        "response.shots_delta": 1,
+        "response.fresh_owner_nv": true
+      }
+    },
+    {
+      "id": "impact",
+      "kind": "wait",
+      "seconds": 1.2,
+      "timeout": 4
+    },
+    {
+      "id": "afterShot",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "shots": 1,
+        "money": 99393
+      }
+    },
+    {
+      "id": "view",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

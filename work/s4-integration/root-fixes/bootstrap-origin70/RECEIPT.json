@@ -1,0 +1,18 @@
+{
+  "changes": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "beforeSha256": "40a24773685a6418c014881f5b95a61ff9f532743ba0f8d0ab4705b3ff656fcb",
+      "afterSha256": "1807ddb731b80a3729c1cb49175ca73b514f1baabe9cf88e3a32666a26b612c1"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldBootstrap.cs",
+      "beforeSha256": "a8f8f4a12a237e990e7b826a724f1dce56d19fa83554b5c8c78a19b2117d91a4",
+      "afterSha256": "e70cbd6658ba14f66d7e26b4a46a6a3ca090556563a22b22163ee55481a30452"
+    }
+  ],
+  "contractPinsAfterSha256": "1646896675a0d618b3e1a580d893b72c8ae73a83f0134e7bfe6d4968c72bec0b",
+  "reason": "NGO NetworkManager.OnEnable immediately moves GameRoot into DontDestroyOnLoad before S4 Initialize; preserve actual authored Scene identity before AddComponent, retain current persistent physical scene and validate persistent root too",
+  "actualRuntimeRetest": false,
+  "sceneOrManifestWritten": false
+}

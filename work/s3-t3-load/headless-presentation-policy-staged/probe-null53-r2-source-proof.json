@@ -1,0 +1,24 @@
+{
+  "status": "ADDRESSED_SOURCE_ONLY_NATIVE_R1_FAIL_RETAINED_NO_AUTOMATIC_REPEAT",
+  "old_helper_sha256": "977d8863ae3298e8d724f6851f3e553f84a1d872de3de0d244daf0c51cb72036",
+  "new_helper_sha256": "b63784464772d5025f027d05be880ba7bfef431507baf47436012fca70a83859",
+  "full_inverse_exact": true,
+  "whole_hashes_only": true,
+  "replacements": {
+    "retake-capture-5736ec53b4cd4300878f8234926c3230": "retake-capture-cd4fc827bae94628b1e14ffbc5e93107",
+    "a0f658b71721543161295adcec9c48c331e19232ad852a6c9376e2f49b111c1e": "421b02e43256adf9974aecdbd7659865a5fe5b20426d26755a698d69b7882be0",
+    "919db4e1ad7c0e5b4be14ebd026a793e304d39cbb8cd1485b123ea37cb534fe9": "2b6bffa543d4834a2c5dac357583f843c2dd1d49bf36235d5302fa7ee766a063",
+    "SEALED_PARKED2154": "PROTECTED2154_AFTER_FAILED_PROBE_NOT_PARKED",
+    "null-policy53-probe0": "null-policy53-probe0-r2",
+    "null-policy53-negative-and-owner-view-move": "null-policy53-r2-negative-and-owner-view-move",
+    "add('actual-move-out','move',x=target['x']+.25,z=target['z'],tolerance=.05,sprint=False,stance=0)": "add('actual-move-out','move',x=target['x']-.25,z=target['z'],tolerance=.05,sprint=False,stance=2)",
+    "need(abs(out['current_position']['x']-target['x'])>.08 and end['network_input']['accepted']>initial['network_input']['accepted'],'ACTUAL_INTENT_MOVEMENT_REQUIRED')": "need(abs(out['current_position']['x']-target['x'])>.08 and abs(out['current_position']['x']-initial['current_position']['x'])>.08 and end['network_input']['accepted']>initial['network_input']['accepted'],'ACTUAL_INTENT_MOVEMENT_REQUIRED')"
+  },
+  "same_original_SDK_expectations_negative_scope_preserved": true,
+  "same_25s_command_05_tolerance_and_frame_physics_cadences": true,
+  "only_outbound_locomotion_stance_and_direction_changed": "standing+.25 to prone-.25, same ordinary SetDiagnosticLocomotion/SetDiagnosticInput, no forced pose",
+  "why_addressed": "R1 Nullnegative and realview passed; actual accepted479/rejected0 but standing approach remained.060739m away >.05 tolerance untildeadline. Exact cause not proved. Ordinary prone return already actual22/28 evidence. R2 tests >.08 new displacement from its own fresh initial too.",
+  "fresh_cd4_all2154_core_preserved_actor0_outbound_not_parked": true,
+  "no_product_source_changes": true,
+  "R2_is_not_50_or_UI_GPU_PASS": true
+}

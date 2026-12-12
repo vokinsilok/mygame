@@ -1,0 +1,103 @@
+{
+  "status": "SOURCE_ONLY_ONE_FILE_DISPLAY_HANDS_PREVIEW_EQUIVALENCE_PASS_REVIEW_PENDING_NOT_APPLIED",
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+  "before_sha256": "c1d4ce81956357a0621f0223d432fa0311cab1b63f94c2d8fdec4a7cff144b2c",
+  "after_sha256": "97f021128b7ec0d4df68d3c2ba0d380a52e5560ead653ad13a2f16badf5b7f0d",
+  "meta_sha256": "6d9ea20cb4317a13f8355b27abf3840b96803fd5069678e5c77356ae8afd6d05",
+  "full_inverse_exact": true,
+  "replacements": [
+    [
+      "            // Только заведомые отказы; разрешение по-прежнему проверяет исходный proposal на отдельной копии.\n            if(blocked.Length==0&&state.Vitals.Life==S2LifeState.Conscious&&!state.Vitals.Sleeping&&state.Craft==null)",
+      "            // ProjectS3Inventory уже Validate проверил собственный неизменяемый snapshot.\n            // При Craft==null смена корневых Storage/Weapon/Hands сохраняет slot/tree/weight invariants.\n            // Быстрый preview не выполняет действие: authority всё равно вызывает полный S2 proposal.\n            bool validatedHandsPreview=blocked.Length==0&&state.Vitals.Life==S2LifeState.Conscious&&!state.Vitals.Sleeping&&state.Craft==null;\n            if(validatedHandsPreview)"
+    ],
+    [
+      "                var next = S2Rules.ProposeHands(state, item.Id);",
+      "                if(validatedHandsPreview)return;\n                var next = S2Rules.ProposeHands(state, item.Id);"
+    ],
+    [
+      "                var next = S2Rules.ProposeHands(state, Guid.Empty);",
+      "                if(validatedHandsPreview)return;\n                var next = S2Rules.ProposeHands(state, Guid.Empty);"
+    ]
+  ],
+  "all7_old_new_members_verbatim": true,
+  "authoritative_S2Rules_or_gameplay_or_cadences_thresholds_saved_data_changed": false,
+  "guard": "private validated snapshot/conscious awake Craftnull/existing per-item blocked filters; all other contexts retain original fullproposals",
+  "caller_audit": "S3ProjectItemActions only ProjectS3Inventory after Copy+Validate, no await; caller definition+one call count2",
+  "runtime_or_capacity_proven": false,
+  "equivalence_result": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-hands-preview-staged/inventory-equivalence-result-v2.json",
+    "sha256": "c1ef862876e1cf2675373809a44410570103e3235ad1df7850713832ed11c9f8"
+  },
+  "test_source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-hands-preview-staged/ProgramInventory.cs",
+    "sha256": "08d0e140d6d516922cf1a6ed8e8ae708958b4a07a0e6ebc2aa5664420340040b"
+  },
+  "test_project": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-hands-preview-staged/InventoryCopyEquivalence.csproj",
+    "sha256": "58e1a6a7155843cd4393694e706704d19a7217bebec02aa9ede5db234c5fcd93"
+  },
+  "old_actual_extracted": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-hands-preview-staged/OldInventoryExtracted.cs",
+    "sha256": "f3dba48b15ca33bb0d8cf9ed2096dba1b7f53154c2d4f7b2eddba56586357a47"
+  },
+  "new_actual_extracted": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-hands-preview-staged/NewInventoryExtracted.cs",
+    "sha256": "87db6ea34ac2d1dfed5b2a36445f547435baeeb45d138612a08c2c5457e50676"
+  },
+  "extraction_proof": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-hands-preview-staged/inventory-extraction-proof.json",
+    "sha256": "2cc88aa191b691f28b4466d3312bc842f85b68b3ef1dd29c803c9ee09a90f04f"
+  },
+  "compiled_test_binary": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-hands-preview-staged/bin/Release/net10.0/InventoryCopyEquivalence.dll",
+    "sha256": "8c515a45da53e0345a105f94e40362103e33b35e81b6f751296817d4b8d001e2"
+  },
+  "compile_log": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-hands-preview-staged/build-v2.log",
+    "sha256": "1604d6a09d6b6e37a2bf99fede8b959e05f7c01643ac57ac2a9c18f55402c1ff"
+  },
+  "run_log": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/inventory-hands-preview-staged/run-v2.log",
+    "sha256": "166526d7fdd5813f3517531d35b4233827a112096105f597fb18e11c07a29772"
+  },
+  "proof_source_current49_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-49-main-thread-lane-b0/source-pins.json",
+    "sha256": "6f2651439d120cd0a4ccec8c7318aae992283c3a83746a647eec9097a5d1f4eb"
+  },
+  "current50_readonly_input": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/retake-capture-787c1f05d8f741f8acab51a4ab43c6df/decoder-input.json",
+    "sha256": "f81250211748d3a19f7a9259865b272946e46509b40ecc01d71047180ff77c05"
+  },
+  "canonical_rule_sources": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs": "93c50a05e76fe16dab10087dd9a9dbc9e2cb56ba7841e32bd5a43e2b37e96da1",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs": "579f3c7e7152ae5f7fbdab0e0458b5958d930ba210bc97725e03a819f2bfdf98",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs": "15af2f02e23af4970d434c008e28cb5e1093ea85175fba72fbc377872a62a439"
+  },
+  "proved_scope": {
+    "cases": 2598,
+    "item_rows": 114458,
+    "action_DTOs_equal_including_order_and_reasons": 572290,
+    "whole_input_byte_immutability_checks": 5196,
+    "both_old_and_current_real50_inputs": true,
+    "all5_action_kinds_allowed_and_denied": true,
+    "M700_bolt_open_live_spent_tree_and_Rifle_weapon_hands_swap": true,
+    "occupied_Weapon_moves_old_M700_Hands_to_Storage": true,
+    "all_broken_root_and_full64_overweight_fixtures": true,
+    "sleep_unconscious_dead_Craft_reserved_and_blocked_keep_canonical_fallback": true
+  },
+  "diagnostic_only_50_projections": {
+    "old_elapsed_ms": 23.1764,
+    "new_elapsed_ms": 6.9114,
+    "old_allocated_bytes": 95837512,
+    "new_allocated_bytes": 29591464,
+    "unity_cpu_or_capacity_proof": false
+  },
+  "limitations": [
+    "Actual source action helpers extracted verbatim, test wrapper validates snapshot; not wholeProjectS3 serialization/render/runtime proof",
+    "Positive shortcut only current private validated snapshot after parent/reservation filters, conscious awake Craftnull; no arbitrary callsite safety claim",
+    "Canonical authority proposals/rights/amounts/UID/transactions untouched; previews never execute game actions",
+    "Local .NET benchmark is not Unity CPU,50capacity,framecap,1320resources,8h orT3 proof",
+    "Old basic2326/517440 PASS preserved under basic-v1-preserved; finalV2 adds addressed edgecases"
+  ]
+}

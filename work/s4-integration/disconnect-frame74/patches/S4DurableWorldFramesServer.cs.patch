@@ -1,0 +1,12 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DurableWorldFramesServer.cs
+@@ -102,6 +102,9 @@
+                     var headRecord=await store.ReadEntityAsync(worldId,S4FrameHeadId,deadline.Token);
+                     var previous=S4FrameDocument<S4DurableFrameHead>(headRecord,"s4-world-frame-head");
+                     if(previous!=null&&(previous.World!=worldId||previous.Pending))throw new InvalidDataException("S4_FRAME_PENDING_BEFORE_CAPTURE");
++                    // Disconnect во время чтения head снимает Ready, пока Busy ещё принадлежит frame.
++                    // До seal отменяем этот private cut: dynamic Capture ниже требует прежнее живое тело.
++                    if(stopping||s4FrameQuarantined||!fences.All(f=>f()))return;
+                     var zone=s3Realm.Zone;
+                     foreach(var session in simulated)
+                     {

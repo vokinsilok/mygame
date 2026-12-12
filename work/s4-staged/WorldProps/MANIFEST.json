@@ -1,0 +1,84 @@
+{
+  "format": "devgame-s4-source-packet-v1",
+  "status": "written-only-not-integrated-not-compiled-not-tested-not-reviewed",
+  "parent_packages": [
+    {
+      "name": "PopulationHost",
+      "manifest_sha256": "40e32d6f017acaf091775c7e85813c4f806396fae4ac95ceceac85e65ced42dd",
+      "handoff_sha256": "538fa296ab2480d63497ff7aadcad6cf66580fbce768824457c63e42b328fc79"
+    },
+    {
+      "name": "WorldLifecycle",
+      "manifest_sha256": "ce5ae8b7a07fd01361e616e1db1d1c259055158c525c689064bf17958ade1092",
+      "handoff_sha256": "dd55ab0b8bf825ece0e6255cf1f076c5bdf93e4b83b153e28cb4bc4ca64b303f"
+    },
+    {
+      "name": "PopulationInstall",
+      "manifest_sha256": "fe5e93d27b1f63ea16f8b86d8f74fb55b3251cd31b0b595595b764fd3ce512ac",
+      "handoff_sha256": "96bc7bcdee325b20c0fb2ca8feb0129351bb4158f30c1717a45cb0db6883dcd0"
+    },
+    {
+      "name": "WorldStreaming",
+      "manifest_sha256": "ba639a278db508dbe1c04c7400545405b6e0c06d2393091e422dce98afa1702d",
+      "handoff_sha256": "75d3ffa83919b8421fc68b73c76a78f8efe1e5879b6f77c8c103dce43e98211b"
+    }
+  ],
+  "copy_mapping": {
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropContent.cs": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropContent.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropContent.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropContent.cs.meta",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropReplica.cs": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropReplica.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropReplica.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropReplica.cs.meta",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropState.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropState.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropState.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropState.cs.meta",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropsServer.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropsServer.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropsServer.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropsServer.cs.meta"
+  },
+  "integration_patch_sha256": "271a61db94816a4cf45c4272509ed15dbedc04a9fb3ee72dc5063674e5847eca",
+  "compose_baselines_sha256": "5db2558375cf5e14bf6d61cac491c6968ed0da198ee361678a33f33edecf6b31",
+  "required_sibling": "PhysicsSpaces",
+  "remaining": "real authored prop and NPC assets, Main composition and unified T4",
+  "files": {
+    "CHECKPOINT.json": "e37594fd78099579b8b947dec52f434573990b8cf10e9f5d0fa9146a2d878bca",
+    "COMPOSE_BASELINES.json": "5db2558375cf5e14bf6d61cac491c6968ed0da198ee361678a33f33edecf6b31",
+    "HANDOFF.md": "be010a466dadad854edfff78f7e14f73ce5dc36f8cc213b1f9a0efb73d9c792d",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs": "54e3c2f7589fdacd4efec8aba6652a41cc9e9f1f2ff653cc26768185091f4bce",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs.meta": "fdc6b8b3c3c5f9e3428b0d386c3e78926034d5a326e018026c6f2e4cc231a31c",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs": "74fc4f1b501995a0a56df8301d1a35c7e5b3a7351f7ee1746d436bcfa5d99943",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs.meta": "8ac58d1092722d415aeb27dc9cf42e5c27701ef233e0eb6d341df2129b5bd055",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZonePopulationProjection.cs": "7718985522ff78278e30162fcc1827222392cf55f5d1264e89ce8c4b6ee811fb",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZonePopulationProjection.cs.meta": "e41ef40b0008af0d91bc09bcf48f98e981f1f37844cc551847c3ef3a632a7370",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "1582fe1bcc39eef826f739d82c5923e099f2194b28b3dc8027d5d7fcf4c21817",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs.meta": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs": "5aa502add5bee8e4e9aa6a4af1259626e3f5bb682eefa4c8655b0946410487d3",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs.meta": "6844120f50261da49930a9aee6da82fa115ea184671e66e62347aacc09eda340",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldLifecycleServer.cs": "eeb293af763c08b273408b537c017eabb50d30322299b868a1598d38a79742cc",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldLifecycleServer.cs.meta": "9ed24a857a0ccc06da253f389a0d88ca3ac3dec38d570f1b951d471c66c49886",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/ZonePopulationWorldAdapter.cs": "d8157ce0b6b172523f3385c75dad6732d3fcf2471f1bb73fb556e932767a3943",
+    "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/ZonePopulationWorldAdapter.cs.meta": "48a931efdc9c7e4fe73e1f928f7d828740be74aac043c5d678df1a9d81671b5f",
+    "baselines/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs": "44a12ab2d5bf7ff15425649562fffdc4febfd44e7778d242497c050e0b083362",
+    "baselines/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs.meta": "bd45345257c973a87d945d3f91600d65150db295ab80d80ffba1ab86a958b709",
+    "baselines/packages/com.devgame.world/Runtime/Population/PopulationState.cs": "c882bf300131e74ab918a9c36826933937397a21d1e8233e3c9f30ba1bf691f3",
+    "baselines/packages/com.devgame.world/Runtime/Population/PopulationState.cs.meta": "0786a406766cde8e2dc441f3f43a371c5785c2be263ec21f89e43af70038aead",
+    "baselines/parents/PopulationHost/HANDOFF.md": "538fa296ab2480d63497ff7aadcad6cf66580fbce768824457c63e42b328fc79",
+    "baselines/parents/PopulationInstall/HANDOFF.md": "96bc7bcdee325b20c0fb2ca8feb0129351bb4158f30c1717a45cb0db6883dcd0",
+    "baselines/parents/WorldLifecycle/HANDOFF.md": "dd55ab0b8bf825ece0e6255cf1f076c5bdf93e4b83b153e28cb4bc4ca64b303f",
+    "baselines/parents/WorldStreaming/HANDOFF.md": "75d3ffa83919b8421fc68b73c76a78f8efe1e5879b6f77c8c103dce43e98211b",
+    "integration.patch": "271a61db94816a4cf45c4272509ed15dbedc04a9fb3ee72dc5063674e5847eca",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs": "b6664767405b3fdfe5fb2c70d65ecfb152be1682f23c88f83ca6c66c112878e2",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4SurfaceStreaming.cs": "d071447d1e822d98b46e48d459fc03b679957450090a5d94399eff54036ccfcc",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZonePopulationProjection.cs": "8427a859408a45749ea428c1a0e4199d0a7bae5358367375b1b214d34640c1b6",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs": "14e97dec227d6ac5d01aa0e4734444663d07f3e31daa4a954a725f35783eccaa",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs": "275d31000952d93fcb220ca2dcf4b371401e6f083be6fc453369a7e31f6ba8d7",
+    "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/ZonePopulationWorldAdapter.cs": "d1474a77ae0ca96edf2dad84d8ac066b3ad2a02743d3f45fd504a83e549283b6",
+    "proposed/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs": "54b6a647e7a352f6804669af3e7d351db20fb280d853325f1a24702b3ad3de8f",
+    "proposed/packages/com.devgame.world/Runtime/Population/PopulationState.cs": "a2ff467bdaaa2dca46e6884b1c3891df7f88bb68aa2d8c8e486ffdcd73aaf29e",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropContent.cs": "5b4730dab5c427402de074a42d0bdd45fd81d757441deaf008594ce52a56f45f",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropContent.cs.meta": "179022a5a5228aae3145cd35c2569a06f1a8ec55c1b3ac77d99b4aa4efa5d212",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropReplica.cs": "87703c5e86741103f6854aa6e2a1db83e4fdd713da6a56125532207fcb0a2062",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4WorldPropReplica.cs.meta": "35b4f5a0d266a827c05acf603a86b06e5c304cf0ddc707c83995e90a63e4c157",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropState.cs": "b0867b01f378a5f04f5d85922c2480996a25347e5429a90af76967e8891b457c",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropState.cs.meta": "53fefcaf6a475b1d00aa0e11e6eca1678f528f2693a38a842adffa37e2a920a4",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropsServer.cs": "f9b59cc31fc9ada0a3658c23c406e842b1387642b85a29382585b1ee8c48ce4d",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldPropsServer.cs.meta": "7ce790fa0d7b1387e6af695d61191442f2320fb46e601cd52b4914070bf83a49"
+  }
+}

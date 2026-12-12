@@ -1,0 +1,20 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BuildReadiness.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BuildReadiness.cs
+@@ -71,7 +71,7 @@
+             }
+             // This repair preserves all original pins; its new measurements and scene bind
+             // are separately sealed build evidence, rather than invented original source pins.
+-            var polish=S4WorldPolishRepair77.ValidateForBuild(manifest);
++            var polish=S4GarageGroundClipRepair78.ValidateForBuild(manifest);
+             string heightManifest=S4WorldPolishRepair77.BaseRuntime,heightEvidence=S4WorldPolishRepair77.BaseFull;
+             string repair=Path.GetDirectoryName(heightManifest).Replace('\\','/');
+             Require(repair=="Assets/DevGame/S4/OriginalWorld/original-002/Repairs/territory-height-070","S4_BUILD_CENSUS_HEIGHT_REPAIR_REQUIRED");
+@@ -87,7 +87,7 @@
+                 (string)hostBind["sceneGuid"]==AssetDatabase.AssetPathToGUID(S4Builder.ScenePath)&&Hash(S4Builder.ScenePath+".meta")== (string)hostBind["sceneMetaSha256"]&&
+                 (string)hostBind["planSha256"]==Hash(hostPlan)&&!(bool)hostBind["sourceSceneSaved"]&&!(bool)hostBind["DBAccessed"]&&
+                 (bool)delta["allOtherExistingBlockBytesExact"]&&((JArray)delta["newSerializedObjects"]).Count==15&&((JArray)delta["allowedExistingChanges"]).Values<string>().SequenceEqual(new[]{"GameRoot.m_Component append S4ZoneHostContent","GameRoot.Transform.m_Children append S4ZoneHostBindings71"}),"S4_BUILD_CENSUS_HOST_BIND_CHAIN");
+-            pinned.Add(hostReceipt);pinned.Add(hostPlan);foreach(string path in S4WorldPolishRepair77.BuildEvidencePaths())pinned.Add(path);
++            pinned.Add(hostReceipt);pinned.Add(hostPlan);foreach(string path in S4GarageGroundClipRepair78.BuildEvidencePaths())pinned.Add(path);
+             foreach(string path in new[]{repair+"/RECEIPT.json",repair+"/MEASUREMENTS.json",repair+"/SCENE_BIND_RECEIPT.json",
+                 "Assets/DevGame/S4/SceneBindings/world-006/SCENE_COMPLETE.json","Assets/DevGame/S4/OriginalWorld/original-002/Repairs/special-nav-046/RECEIPT.json"})
+             {Require(File.Exists(path),"S4_BUILD_CENSUS_REPAIR_EVIDENCE:"+path);pinned.Add(path);}

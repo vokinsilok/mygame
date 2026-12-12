@@ -1,0 +1,67 @@
+{
+  "assetId": "backpack",
+  "version": "v1",
+  "status": "подготовлено локально",
+  "category": "equipment",
+  "reference": {
+    "path": "assets-source/asset-selection/MESHY-2026-11-01/TEST-INPUTS-v1/olive-backpack-v1.png",
+    "sha256": "f0cccca575cda3c6aa802625184804c6dc297ca2fcd06ea7da7469f58777aa45",
+    "origin": "built-in image_gen.imagegen",
+    "sourceRecord": "assets-source/asset-selection/MESHY-2026-11-01/TEST-INPUTS-v1/PROMPTS.json"
+  },
+  "prompt": "Reconstruct the pictured olive hiking backpack as one standalone game prop. Preserve its silhouette, pocket arrangement, straps, and fabric folds. Use realistic PBR materials. Keep unseen surfaces simple and consistent. Add no logos, extra pockets, dangling accessories, or invented stitching.",
+  "promptUse": "Критерий формы; Image-to-3D не имеет geometry prompt. Для будущего retexture — отдельный texture-prompt.",
+  "MeshyModel": "meshy-7.1",
+  "parameters": {
+    "ai_model": "meshy-7.1",
+    "model_type": "standard",
+    "geometry_resolution": "standard",
+    "should_texture": false,
+    "image_enhancement": false,
+    "target_formats": [
+      "glb",
+      "fbx"
+    ]
+  },
+  "operationIds": [
+    "devgame-test-v1-backpack-geometry-01"
+  ],
+  "taskIds": [],
+  "estimatedCredits": null,
+  "reservedCredits": 0,
+  "reportedCreditsOrUnknown": {
+    "value": 0,
+    "basis": "Платных запросов не было"
+  },
+  "licenseAndGenerationDate": {
+    "generatedAt": null,
+    "license": "Не определена до проверки условий аккаунта и генерации"
+  },
+  "downloadedFileHashes": [],
+  "unitsAxesPivot": {
+    "units": "метры после подготовки",
+    "axes": "проверить при поставке",
+    "pivot": "crate: основание по центру; backpack: крепление к спине, требует проверки"
+  },
+  "meshMaterialRigRequirements": [
+    "Проверить обратную сторону/толщину/раздельность ручек и лямок",
+    "Масштаб/UV/LOD/простые коллизии; для рюкзака посадка и веса отдельно",
+    "Built-in/Linear; карты через существующий tools/art-sample/prepare.py"
+  ],
+  "reviewStatus": {
+    "authorized": false,
+    "createdMeshy": false,
+    "reworked": false,
+    "unityVerified": false
+  },
+  "knownLimitations": [
+    "Один PNG не подтверждает скрытые поверхности",
+    "make dry-run оценивает иной textured default; geometry-only цена ещё не подтверждена"
+  ],
+  "referenceApproval": {
+    "approved": true,
+    "dateMoscow": "2026-11-01",
+    "scope": "2D-референс",
+    "ownerStatement": "Ящик и рюкзак одобряю."
+  }
+}

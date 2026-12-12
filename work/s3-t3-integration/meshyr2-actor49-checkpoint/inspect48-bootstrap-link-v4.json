@@ -1,0 +1,37 @@
+{
+  "status": "SAME_BODY_ALL18_TYPED_ITEMS_MONEY_HEALTH_ONLY_POSITION_AND_SOURCE_CLOCK_FIELDS",
+  "before_sha256": "eb75ce7c41b77071297bc684a0cf7bc9456899de144046ffc9ae382d6c0d9b23",
+  "after_sha256": "b13274fdeade2d56ddc7e5028255af26b0d0f1228df995920b5659cd41e1b08c",
+  "before_version": 3,
+  "after_version": 41,
+  "snapshot_differences": {
+    "position": {
+      "before": {
+        "x": -6.0,
+        "y": 0.09,
+        "z": 11.0
+      },
+      "after": {
+        "x": -5.3,
+        "y": 0.3292209,
+        "z": 10.999844
+      }
+    },
+    "hunger": {
+      "before": 100.0,
+      "after": 97.97912
+    },
+    "thirst": {
+      "before": 100.0,
+      "after": 96.9691
+    },
+    "fatigue": {
+      "before": 0.0,
+      "after": 2.0204704
+    }
+  },
+  "source_clock_rates": "S2Rules.Tick Hunger−dt/60,Thirst−1.5dt/60,Fatigue+dt/60, observed ratios within0.002. S1Dedicated.Close line644 keeps detached body active/vulnerable120s, so state clock can continue after the13.935s native closes; no exact integrated clock replay claimed.",
+  "first_native_failure_sha256": "3a7ea375e31ce741bc89767e882a77077b76679bcc2721a41a9b341ed5e2719e",
+  "actual_shot_trade_medical_or49_boot": false,
+  "not_claimed": "Pose depenetration reason is source inference, not direct server instrumentation; no full clock/field bitwise replay"
+}

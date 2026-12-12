@@ -1,0 +1,15 @@
+{
+  "test": "native launcher update r11 sequence18 to r12 sequence19",
+  "result": "installed",
+  "before": {
+    "version_directories": 12,
+    "completed_partial_archives": 9
+  },
+  "after": {
+    "version_directories": 3,
+    "partial_archives": 3
+  },
+  "manual_prior_cleanup": "Before r11, three old completed archive pairs freed4251289600bytes. No manual deletion during r12 update.",
+  "scope": "installation artifacts only; no character saves",
+  "tests": "InstallProbe --retention 10 passed; root source review; native signed update"
+}

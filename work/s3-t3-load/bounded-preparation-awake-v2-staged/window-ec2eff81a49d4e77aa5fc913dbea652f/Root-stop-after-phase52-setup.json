@@ -1,0 +1,50 @@
+{
+  "status": "VERIFIED_ONLY_PREP_SIGTERM_AFTER_PHASE52_SETUP_AND_OWN_INHIBITOR",
+  "phase": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/atomic-awake-a588e108c69d4b22938bafd7295dae11",
+  "phase_identity": {
+    "pid": 33962,
+    "ppid": 2949,
+    "lstart": "Sat Nov 7 23:53:26 2026",
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate52-load-adapters-staged/awake-v13-v3/run_atomic_awake_phase_candidate52_v13.py",
+      "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/Root52-v13-inventory-validation-awake-r1-atomic-phase-config.json",
+      "3182d160f1d3d386af3f81ec661f4a77c651e779c6663a483482077b1f26dfd6"
+    ]
+  },
+  "phase_inhibitor_identity": {
+    "pid": 33963,
+    "ppid": 33962,
+    "lstart": "Sat Nov 7 23:53:26 2026",
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "-w",
+      "33962"
+    ]
+  },
+  "prep_identity": {
+    "pid": 29420,
+    "ppid": 2949,
+    "lstart": "Sat Nov 7 23:21:27 2026",
+    "argv": [
+      "/Library/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "work/s3-t3-load/bounded-preparation-awake-v2-staged/run_preparation_awake_window.py",
+      "--execute-bounded-root-qa"
+    ]
+  },
+  "prep_inhibitor_identity": {
+    "pid": 29421,
+    "ppid": 29420,
+    "lstart": "Sat Nov 7 23:21:27 2026",
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "-w",
+      "29420"
+    ]
+  },
+  "prep_source_exact": true,
+  "only_signal_pid": 29420,
+  "security_settings_changed": false
+}

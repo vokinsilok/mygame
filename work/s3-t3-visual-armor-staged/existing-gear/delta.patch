@@ -1,0 +1,222 @@
+--- armor-two-v2a.py
++++ gear-two.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Only guarded ordinary Armor buyer47/observer48; budget350, no medical/weapon/corpse intent."""
++"""Guarded existing gear47/observer48 only; no item acquisition, medical, weapon or corpse intents."""
+ import argparse
+ import asyncio
+ import fcntl
+@@ -64,7 +64,7 @@
+     own=json.loads(args.binding_manifest.read_text())
+     need(sha(Path(__file__))==args.driver_sha256==own['driver_sha256'],'EXPLICIT_REVIEWED_DRIVER')
+     need(own.get('execution_ready') is True and own.get('canonical_rebind_pending') is False and own.get('runtime_rebind_pending') is False,'STAGED_NOT_EXECUTABLE_NEW_CANONICAL_PENDING')
+-    need(own.get('clothing_boundary_accepted') is True and own.get('authorized_budget')==350,'REVIEWED_CLOTHING_BOUNDARY_AND_FIXED_BUDGET_REQUIRED')
++    need(own.get('post_purchase_boundary_accepted') is True and own.get('authorized_new_purchases')==0,'REVIEWED_POST_PURCHASE_EXISTING_GEAR_ONLY')
+     counts=own['expected_counts'];need(all(type(counts.get(k)) is int and counts[k]>0 for k in ('source_files','full_bundle_files','server_full_bundle_files')),'EXACT_REVIEWED_COUNTS')
+     need(type(own['build_key']) is str and args.build_key==own['build_key'],'EXACT_NEW_BUILD_KEY')
+     pins={}
+@@ -98,19 +98,11 @@
+          and compiled['build_manifest_sha256']==args.client_build_manifest_sha256,'ACTUAL_COHERENT_COMPILE_WITNESS')
+     server=own['server_reference'];server_build=builds['builds'][server['build_key']]
+     need(len(server_build['files'])==counts['server_full_bundle_files'] and server_build['files'].get(server['game_assembly_relative_path'])==server['game_assembly_sha256'],'EXPLICIT_SERVER_FULL_BUNDLE_REFERENCE')
+-    prior=own['prior_v1_no_buy'];need(all(type(prior.get(k)) is str and prior[k] in own['input_sha256'] for k in ('summary','progress','index','typed_comparison')),'PINNED_PRIOR_V1_NO_BUY_AND_ROOT_TYPED_REQUIRED')
+-    need(own['input_sha256'][prior['summary']]=='65923767fb4c4413710e61d6d0799dc96004ffdb9b99b963892a406d126ca1eb','EXACT_PRIOR_V1_FAILED_SUMMARY')
+-    ps,pp,pi,pt=(json.loads((ROOT/prior[k]).read_text()) for k in ('summary','progress','index','typed_comparison'))
+-    need(ps.get('status')=='FAILED' and ps.get('failure')=='EXACT_PERSONAL_FRESH_QUOTE_CAP350' and ps.get('cleanup_errors')==[] and ps.get('new_shots')==0
+-         and sorted(a.get('ordinal') for a in ps.get('actors',[]))==[47,48] and all(a.get('native',{}).get('lease_cleanup_confirmed') is True and a.get('native',{}).get('native_exit_code')==0 for a in ps['actors']),'PRIOR_V1_EXACT_PREBUY_FAILURE_TWO_CLEAN_LEASES')
+-    need(pp.get('purchases')==[] and pp.get('spent')==0 and pp.get('new_UIDs')=={} and pp.get('uncertain_stage') is None,'PRIOR_V1_NO_COMMITTED_OR_PENDING_BUY')
+-    need(type(pi) is list and len(pi)==25 and all('buy' not in str(r.get('label','')).lower() for r in pi)
+-         and sum(r.get('label')=='ordinary-quote-ArmorVest' and r.get('kind')=='request' for r in pi)==1,'PRIOR_V1_INDEX_NO_BUY_AND_ONE_QUOTE')
+-    need(pt.get('purpose')=='devgame-s3-armor-v1-no-buy-typed-link-v1' and pt.get('prior_summary_sha256')==own['input_sha256'][prior['summary']]
+-         and pt.get('roles')==[47,48] and pt.get('same_body_full_items_wallet_health_ammo') is True and pt.get('no_purchases') is True,'ROOT_POST_V1_TYPED_EXACT_NO_BUY_LINK')
++    prior=own['prior_durable_proof'];need(own['input_sha256'].get(prior)=='ae3a9ceadc2924de360f3f486e998a129421fbff5330e119a750f75c303152c1','EXACT_PRIOR_PURCHASE_DURABLE_PROOF')
++    saved=json.loads((ROOT/prior).read_text());need(saved['status']=='SCOPED_ARMOR_TYPED_RECEIPTS_PASS_REVIEW_PENDING' and saved['full_progress_normalized_exact'] is True and saved['spent']==280 and saved['new_UIDs']==own['owned_gear_UIDs'] and len(saved['receipts'])==8,'PRIOR_DURABLE_TWO_GEAR_OWNERSHIP')
+     e=module('visual_economy',ROOT/'tools/s3/economic-route.py');n=e.native
+     metrics=module('visual_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('visual_phase',ROOT/'work/s3-t3-visual-two-client-staged/clothing-phases.py')
+-    armor=module('armor_phase',ROOT/'work/s3-t3-visual-armor-staged/runner/armor-phase-v2a.py')
++    armor=module('armor_phase',HERE/'phase.py')
+     values=n.isolated.load('t3-r1');population=n.read_private(n.isolated.run_path('t3-r1')/'private/population.json');runtime=n.read_private(args.runtime)
+     need(values['ready'] is True and population['seeded'] is True and values['run_id']==population['run_id']==runtime['run_id']
+          and values['server']==population['server_id']==runtime['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204
+@@ -122,11 +114,11 @@
+          and pre['world_log']==runtime['world_log'] and pre['default_fault_trace_off'] is True and pre['source'+str(counts['source_files'])+'_exact'] is True
+          and pre['server'+str(counts['server_full_bundle_files'])+'_exact'] is True and pre['authoritative_online_before_native']==0,'ROOT_ACTUAL_SERVER_SOURCE_RUNTIME_OUTER_GUARD')
+     await asyncio.to_thread(n.owned_common_preflight,values)
+-    output=HERE/'runs'/('armor-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
++    output=HERE/'runs'/('gear-two-'+uuid.uuid4().hex);n.isolated.private_directory(output.parent,create=True);output.mkdir(mode=0o700)
+     def save(name,data):
+         raw=json.dumps(data,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'PRIVATE_SUMMARY64K');n.isolated.private_write(output/name,raw)
+     args.client=args.client.absolute();args.headless=False;args.probe_metrics_only=False;args.probe_command_limit=600;args.probe_status_interval=.2
+-    args.route_id='armor-two-'+uuid.uuid4().hex;args.seconds=600
++    args.route_id='gear-two-'+uuid.uuid4().hex;args.seconds=600
+     telemetry=metrics.WorldLogMetrics(Path(runtime['world_log']),values)
+     class Visual(e.Route):
+         def __init__(self):
+@@ -144,17 +136,17 @@
+         need(cp['run_id']==values['run_id'] and cp['server_id']==values['server'] and cp['result']['readonly_inspection'] is True
+              and row['world_owner'] is False and row['account_id']!=values['owner_account'] and row['account_id']==s['character_id']
+              and s['health']==100 and s['blood_ml']==5000 and s['life']=='Conscious','SEALED_ORDINARY_HEALTHY_BASELINE')
+-        anchor_path=own['identity_anchors'][str(i)];anchor_hash={47:'f337aab499e599ab87fe6e4aec249746c03c2df174056cc8749328e7f0118d5e',48:'355d8996504515b448fa642b23cbdbb95c27238cb453cac7a07535281bece8cb'}[i]
++        anchor_path=own['identity_anchors'][str(i)];anchor_hash={47: 'ecf6f5d72c3207aaf7b69c2e591dfde66e6c98a84927d5268bd80eea926840f4', 48: 'cccf253600e164a16376bcf971f2916262957c9e170892be14e1bd135c200b67'}[i]
+         need(own['input_sha256'].get(anchor_path)==anchor_hash,'SEALED_ORDINARY_IDENTITY_ANCHOR')
+         anchor=n.read_private(ROOT/anchor_path)['result']['snapshot']
+-        need(all(s[k]==anchor[k] for k in ('character_id','body_id','public_id','money','health','life','blood_ml','ammunition'))
++        need(all(s[k]==anchor[k] for k in ('character_id','body_id','public_id','money','health','life','blood_ml','ammunition','general_xp','skills'))
+              and sorted(s['items'],key=lambda x:x['uid'])==sorted(anchor['items'],key=lambda x:x['uid']),'EXPLICIT_NEW_CHECKPOINT_SAME_BODY_ALL_TYPED_ITEMS_WALLET')
+         checkpoints[i]=s;credential=n.read_private(n.isolated.run_path('t3-r1')/f'private/client-{i:02}.json',2048)
+         route.actors[i]=e.Actor(route,i,row,credential)
+     lock=os.open(n.isolated.run_path('t3-r1')/'private/.economic-route.lock',os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+     try:
+         route.live();need(telemetry.sample(time.monotonic())['authoritative_online']==0,'FRESH_ZERO_BEFORE_BOTH_NATIVE')
+-        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/armor-two-buyer47-v2-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
++        n.isolated.private_write(n.isolated.run_path('t3-r1')/'private/armor-existing-gear-47-48-v1-one-attempt.json',json.dumps({'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'output':str(output)}))
+         loop=asyncio.get_running_loop()
+         for sig in (signal.SIGINT,signal.SIGTERM):loop.add_signal_handler(sig,route.interrupted.set)
+         heartbeat=asyncio.create_task(route.heartbeat())
+@@ -171,8 +163,8 @@
+                 actual=item_core(e.inventory(a.view));old=item_core(checkpoints[i]['items'],True)
+                 need({u:actual[u] for u in old}==old and sum(x['quantity'] for x in e.inventory(a.view) if x['template'] in (3,32))==checkpoints[i]['ammunition']
+                      and sample['clothing_projection']['owner_equipment_flags']==28,'FINAL_OLD_UID_FIELDS_SLOTS_AMMO_FLAGS28_EXACT')
+-                need(e.money(a.view)==checkpoints[i]['money']-(phase_result['spent'] if i==47 else 0),'FINAL_EXACT_PERSONAL_WALLET')
+-                need(set(actual)==set(old)|(set(phase_result['new_UIDs'].values()) if i==47 else set()),'ONLY_TWO_LEGITIMATE_BUYER_NEW_UIDS')
++                need(e.money(a.view)==checkpoints[i]['money'],'FINAL_EXACT_PERSONAL_WALLET')
++                need(set(actual)==set(old),'ALL_EXISTING_UIDS_NO_ADDITIONS_LOSS')
+                 proof.append({'actor':i,'old_native_visible_fields_ammo_flags28_exact':True,'final_position':sample['current_position'],'Body_Origin_XP_receipts':'ROOT_TYPED_REQUIRED'})
+         except Exception as error:failure=e.code(error)
+         finally:
+@@ -184,11 +176,11 @@
+             except Exception:failure=failure or 'FINAL_SOURCE_FULLAPP_INPUT_DRIFT'
+             if time.monotonic()-started>600:failure=failure or 'TOTAL600_WITH_CLEANUP'
+             save('binding.json',{'driver_sha256':args.driver_sha256,'binding_sha256':args.binding_manifest_sha256,'inputs':own['input_sha256'],'source_manifest_sha256':args.source_manifest_sha256,'full_source_count':len(sources),'full_app_count':len(files),'runtime_sha256':args.runtime_sha256,'full_build_manifest_sha256':args.client_build_manifest_sha256,'helper_sha256':args.helper_sha256})
+-            if phase_result is not None:save('armor-evidence.json',phase_result)
+-            save('summary.json',{'status':'NATIVE_ARMOR_TYPED_ART_REVIEW_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,
+-                 'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()], 'new_purchases':len(phase_result['new_UIDs']) if phase_result else 'SEE_PRIVATE_PROGRESS','new_shots':0,'medical_actions':0,'new_corpses':0,'corpse':'SEPARATE_PENDING_GATE','typed_XP':'TRADE_PLUS10_GENERAL_TRADING_ROOT_PROOF_REQUIRED','all_art_or_T3_PASS':False})
++            if phase_result is not None:save('gear-evidence.json',phase_result)
++            save('summary.json',{'status':'NATIVE_EXISTING_GEAR_TYPED_ART_REVIEW_PENDING' if not failure and not cleanup else 'FAILED','failure':failure,'cleanup_errors':cleanup,'elapsed_seconds':time.monotonic()-started,'proof':proof,
++                 'actors':[{'ordinal':a.ordinal,'native':a.client.metrics if a.client else None} for a in route.actors.values()], 'new_purchases':0,'new_shots':0,'medical_actions':0,'new_corpses':0,'corpse':'SEPARATE_PENDING_GATE','typed_XP':'ZERO_XP_DELTA_ROOT_TYPED_REQUIRED','all_art_or_T3_PASS':False})
+     finally:fcntl.flock(lock,fcntl.LOCK_UN);os.close(lock)
+-    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_ARMOR_TYPED_ART_REVIEW_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
++    print(json.dumps({'status':'FAILED' if failure or cleanup else 'NATIVE_EXISTING_GEAR_TYPED_ART_REVIEW_PENDING','output':str(output),'summary_sha256':sha(output/'summary.json')}));return 1 if failure or cleanup else 0
+ 
+ 
+ def main():
+--- armor-phase-v2a.py
++++ phase.py
+@@ -1,4 +1,4 @@
+-"""Ordinary bounded ArmorVest/Helmet intents and actual rendered evidence; no session/admission policy."""
++"""Only existing owned gear equip/restore and frames; no item acquisition or session policy."""
+ import asyncio
+ import hashlib
+ import json
+@@ -7,19 +7,22 @@
+ import time
+ import uuid
+ 
+-ITEMS=(('ArmorVest',28,10,1,'Бронежилет',6000,150,250),('Helmet',29,11,2,'Шлем',1200,60,100))
++ITEMS=(('ArmorVest',28,10,1,'Бронежилет'),('Helmet',29,11,2,'Шлем'))
++GEAR={'ArmorVest': 'a6126a88-f1e7-aa89-b173-d45e8e95cd26', 'Helmet': '80c9fea6-7a55-26cb-9558-9600924b66af'}
++ROUTES={'side': [[12, 3.655], [14, 0.71], [13, 0.71]], 'rear': [[12, -3.55], [11.4, -3.55], [10.7, -2.3]]}
+ 
+ 
+ async def run_phase(e,route,base,checkpoints,reviewed):
+     need=e.require;buyer,observer=route.actors[47],route.actors[48];until=min(time.monotonic()+180,route.work_deadline)
+-    state={'status':'IN_PROGRESS','proof':[],'purchases':[],'new_UIDs':{},'spent':0,'frames':[],'PNG_bytes':0,'pending_views':[],
+-           'uncertain_stage':None,'restoration_pending':False,'profile_is_appearance_context_not_armor_proof':True,'typed_XP_delta':None,'source_expected_trade_XP':{'General':10,'Trading':10}}
++    state={'status':'IN_PROGRESS','proof':[],'existing_UIDs':dict(GEAR),'new_purchases':0,'spent':0,'frames':[],'PNG_bytes':0,'pending_views':[],
++           'uncertain_stage':None,'restoration_pending':False,'profile_is_appearance_context_not_armor_proof':True,'typed_XP_delta':None,'source_expected_XP_delta':0}
+     original={i:base.fields(e,a) for i,a in route.actors.items()};wallet={i:e.money(a.view) for i,a in route.actors.items()};clients={};equipped=[]
+-    need(wallet[47]==10000 and not any(r['template'] in (28,29) for r in e.inventory(buyer.view)),'INITIAL_NO_ARMOR_NO_REPEAT_PURCHASE')
+-    need(checkpoints[47]['carry_limit_grams']-checkpoints[47]['weight_grams']>=7200,'SEALED_AVAILABLE_CARRY7200')
++    need(wallet=={47:9720,48:9985} and len(original[47])==20 and len(original[48])==17 and reviewed['owned_gear_UIDs']==GEAR,'EXACT_POST_PURCHASE_OWNED_BASELINE')
++    for catalog,template,slot,*_ in ITEMS:
++        rows=[r for r in e.inventory(buyer.view) if r['template']==template];need(len(rows)==1 and rows[0]['id']==GEAR[catalog] and rows[0]['slot']==0 and rows[0]['quantity']==1,'ONE_ALREADY_OWNED_STORAGE_GEAR')
+     def live():route.live();need(time.monotonic()<=until,'ARMOR_PHASE180')
+     def persist():
+-        raw=json.dumps(state,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'ARMOR_PROGRESS64K');e.native.write_private(route.evidence/'armor-progress.json',state)
++        raw=json.dumps(state,ensure_ascii=False,allow_nan=False);need(len(raw.encode())<=65536,'ARMOR_PROGRESS64K');e.native.write_private(route.evidence/'gear-progress.json',state)
+     async def snap(a,label):
+         live();s=await a.command({'kind':'snapshot'},label);live();base.health(s)
+         need(s['owner_public_id']==checkpoints[a.ordinal]['public_id']==a.owner and type(s.get('owner_client_id')) is int
+@@ -27,10 +30,12 @@
+         clients[a.ordinal]=s['owner_client_id'];return s
+     async def walk(a,points,label):
+         for j,(x,z) in enumerate(points):live();await a.move(x,z,label+'-'+str(j));live()
+-    def root_weight():return sum(r['weightGrams'] for r in e.inventory(buyer.view) if r['parent']==str(uuid.UUID(int=0)))
+     def old_exact():
+-        actual=base.fields(e,buyer);need(set(original[47])<=set(actual),'NO_ORIGINAL_BUYER_UID_LOST');need({u:actual[u] for u in original[47]}==original[47],'ALL_ORIGINAL18_NATIVE_FIELDS_HANDS_UNCHANGED')
+-        need(base.fields(e,observer)==original[48] and e.money(observer.view)==wallet[48],'OBSERVER_ALL17_FIELDS_WALLET_UNCHANGED')
++        actual=base.fields(e,buyer);need(set(actual)==set(original[47]),'ALL20_UIDS_NO_ADDITIONS_LOSS')
++        need({u:r for u,r in actual.items() if u not in GEAR.values()}=={u:r for u,r in original[47].items() if u not in GEAR.values()},'ORIGINAL18_FULL_NATIVE_FIELDS_HANDS_EXACT')
++        for catalog,_,slot,*_ in ITEMS:
++            uid=GEAR[catalog];need({k:v for k,v in actual[uid].items() if k!='slot'}=={k:v for k,v in original[47][uid].items() if k!='slot'} and actual[uid]['slot'] in (0,slot),'OWNED_GEAR_ONLY_EXPECTED_TRANSIENT_SLOT')
++        need(base.fields(e,observer)==original[48] and e.money(buyer.view)==wallet[47] and e.money(observer.view)==wallet[48],'BOTH_WALLETS_OBSERVER17_UNCHANGED')
+     async def pair(expected,label):
+         await buyer.refresh(label+'-fresh-owner');live();need(base.flags(e,buyer)==expected,'FLAGS_DERIVED_ACTUAL_OWNED_SLOTS')
+         end=min(time.monotonic()+5,until)
+@@ -63,7 +68,7 @@
+         with p.open('rb') as f:need(hashlib.file_digest(f,'sha256').hexdigest()==c['sha256'],'PNG_ACTUAL_SHA')
+         state['frames'].append({'actor':a.ordinal,'label':label,'expected_flags':expected,'capture':c,'file':str(p),'framing':framing,'human_review_pending':True});persist()
+     async def equip(item,on,label):
+-        catalog,template,slot,bit,name,*_=item;uid=state['new_UIDs'][catalog]
++        catalog,template,slot,bit,name,*_=item;uid=state['existing_UIDs'][catalog]
+         await buyer.command({'kind':'menu','menu':'inventory'},label+'-inventory')
+         await buyer.command({'kind':'ui-button','button_name':'item:'+uid,'label':name},label+'-select-actual-UID')
+         before=await snap(buyer,label+'-before');kind='Equip' if on else 'Unequip';state['uncertain_stage']=label;persist()
+@@ -77,32 +82,8 @@
+         old_exact();state['proof'].append({'catalog':catalog,'UID':uid,'ui_action':kind,'target':1 if on else 0,'actual_owner_ACK_operation':op});persist()
+     persist()
+     try:
+-        before=await snap(buyer,'armor-before');await snap(observer,'armor-observer-before');need(clients[47]!=clients[48],'TWO_DISTINCT_REAL_CLIENTS')
+-        state['native_level_before']=before.get('owner_view',{}).get('self',{}).get('level');need(root_weight()==checkpoints[47]['weight_grams'],'FRESH_ROOT_WEIGHT_EQUALS_SEALED_TYPED')
+-        await walk(buyer,((1,2.5),(1,5.8)),'ordinary-frontdoor-trader')
+-        for item in ITEMS:
+-            catalog,template,slot,bit,name,grams,minimum,maximum=item
+-            s=await snap(buyer,'at-trader-'+catalog);need(math.dist([s['current_position'][k] for k in ('x','y','z')],[0,0,6])<=2.5 and s.get('action_ends',0)<=0,'REAL_TRADER_3D25_NO_PENDING')
+-            await buyer.refresh('fresh-catalog-'+catalog);trader=e.find(buyer.view.get('traders',[]),lambda x:x.get('near') is True and x.get('name')=='Торговец заставы','FRESH_MAIN_TRADER')
+-            row=e.find(trader.get('rows',[]),lambda x:x.get('id')==catalog and x.get('template')==template,'EXACT_PUBLIC_CATALOG')
+-            need(row.get('name')==name and row.get('sell') is True and row.get('stock',0)>=1 and row.get('catalogSellMin')==minimum and row.get('catalogSellMax')==maximum,'EXACT_SOURCE_CATALOG_MINMAX_STOCK')
+-            need(checkpoints[47]['carry_limit_grams']-root_weight()>=grams,'AVAILABLE_CURRENT_CARRY_FOR_ITEM')
+-            parameters={'trader':trader['id'],'catalog':catalog,'quantity':1};qop=route.operation(47,'armor-quote-'+catalog)
+-            reply=await buyer.request('shop-quote',parameters,'ordinary-quote-'+catalog,operation=qop);q=reply.get('detail',{}).get('trade',{});lines=q.get('Lines',[])
+-            need('ActorId' not in q and reply.get('self',{}).get('publicId')==buyer.owner and q.get('TraderId')==trader['id'] and len(lines)==1 and lines[0].get('CatalogId')==catalog and lines[0].get('Template')==template and lines[0].get('Quantity')==1 and lines[0].get('Sold') is True
+-                 and type(q.get('Total')) is int and 0<q['Total']<=maximum and lines[0].get('Total')==q['Total'] and q.get('UsesTreasury') is False
+-                 and isinstance(q.get('Token'),str) and q['Token'] and state['spent']+q['Total']<=350 and e.money(buyer.view)>=q['Total'],'EXACT_PERSONAL_FRESH_QUOTE_CAP350')
+-            previous=e.ids(buyer.view);money=e.money(buyer.view);op=route.operation(47,'armor-buy-'+catalog)
+-            receipt={'catalog':catalog,'template':template,'quote_operation':qop,'buy_operation':op,'quoted_Total':q['Total'],'Token_sha256':hashlib.sha256(q['Token'].encode()).hexdigest(),'buy_response_observed':False}
+-            state['purchases'].append(receipt);state['uncertain_stage']='buy-'+catalog;persist()
+-            await buyer.request('shop-buy',dict(parameters,token=q['Token']),'ordinary-buy-'+catalog,operation=op);receipt['buy_response_observed']=True;persist()
+-            await buyer.refresh('issued-new-UID-'+catalog);new=e.ids(buyer.view)-previous;need(len(new)==1 and e.money(buyer.view)==money-q['Total'],'ONE_NEW_UID_EXACT_WALLET_DEBIT')
+-            uid=next(iter(new));r=next(x for x in e.inventory(buyer.view) if x['id']==uid)
+-            need(r['template']==template and r['slot']==0 and r['parent']==str(uuid.UUID(int=0)) and r['quantity']==1 and r['condition']==r['maximum']==100
+-                 and r['weightGrams']==grams and r['charge']==r['waterMl']==r['boltState']==r['chamberState']==0 and r['contaminated'] is False,'EXACT_NEW_NPC_ITEM_NATIVE_FIELDS')
+-            state['new_UIDs'][catalog]=uid;state['spent']+=q['Total'];state['uncertain_stage']=None;receipt['issued_UID']=uid;old_exact();persist()
+-        new_before=base.fields(e,buyer);state['new_items_storage_baseline']={u:new_before[u] for u in state['new_UIDs'].values()}
+-        await walk(buyer,((1,2.5),(8,2.5),(9,-1),(9,.2)),'ordinary-return-clear-camera')
++        before=await snap(buyer,'existing-gear-before');await snap(observer,'existing-gear-observer-before');need(clients[47]!=clients[48],'TWO_DISTINCT_REAL_CLIENTS');old_exact()
++        await walk(observer,((9,5.5),(9,4)),'ordinary-front-orientation')
+         await asyncio.sleep(.75);live();await capture(observer,'remote-front-before-equip',28,'front')
+         await equip(ITEMS[0],True,'armor-equip');await capture(observer,'remote-front-armor-only',29,'front')
+         await equip(ITEMS[1],True,'helmet-equip');await buyer.command({'kind':'menu','menu':'inventory'},'both-inventory')
+@@ -111,7 +92,7 @@
+         await capture(buyer,'owner-bare-profile-appearance-context-not-armor-proof',31)
+         await buyer.command({'kind':'menu','menu':'close'},'owner-world-FP');await capture(buyer,'owner-FP-original-hands-no-armor-intrusion',31)
+         await capture(observer,'remote-front-both-equipped',31,'front')
+-        routes=reviewed.get('optional_observer_routes',{})
++        routes=reviewed['observer_routes'];need(routes==ROUTES,'EXACT_ACCEPTED_FBA4_ROUTES')
+         for view in ('side','rear'):
+             points=routes.get(view)
+             if points:
+@@ -124,9 +105,9 @@
+         await capture(buyer,'owner-inventory-restored-new-items-storage',28);await buyer.command({'kind':'menu','menu':'close'},'owner-restored-world')
+         await capture(observer,'remote-front-restored-original-clothes',28,'front')
+         await buyer.refresh('armor-final');await observer.refresh('observer-final');after=await snap(buyer,'armor-final-healthy');await snap(observer,'observer-final-healthy');old_exact()
+-        actual=base.fields(e,buyer);need(set(actual)==set(original[47])|set(state['new_UIDs'].values()) and {u:actual[u] for u in state['new_UIDs'].values()}==state['new_items_storage_baseline']
+-             and e.money(buyer.view)==wallet[47]-state['spent'] and 8<=len(state['frames'])<=10,'FINAL_NEW_STORAGE_OLD_FIELDS_WALLET_FRAME_COUNT')
+-        state['native_level_after']=after.get('owner_view',{}).get('self',{}).get('level');state['native_level_delta']=state['native_level_after']-state['native_level_before'] if type(state['native_level_after']) is type(state['native_level_before']) is int else None;state['status']='NATIVE_ARMOR_FRAMES_TYPED_HUMAN_REVIEW_PENDING';persist();return state
++        actual=base.fields(e,buyer);need(actual==original[47] and base.fields(e,observer)==original[48] and e.money(buyer.view)==wallet[47] and len(state['frames'])==10,'ALL20_AND17_FULL_FIELDS_WALLETS_TEN_FRAMES')
++        need(not state['pending_views'],'ACTUAL_FRAME_GEOMETRY_PENDING_FAIL')
++        state['status']='NATIVE_EXISTING_GEAR_FRAMES_TYPED_HUMAN_REVIEW_PENDING';persist();return state
+     except Exception as error:state['failure']=e.code(error);persist();raise
+     finally:
+         if equipped and state['uncertain_stage'] is None and route.remaining()>=30 and time.monotonic()<until:

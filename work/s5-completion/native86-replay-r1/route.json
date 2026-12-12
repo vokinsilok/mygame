@@ -1,0 +1,51 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v86_respawn_exact_replay_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "beforeReplay",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 95000
+      }
+    },
+    {
+      "id": "sameRespawnOperation",
+      "kind": "request",
+      "action": "spawn-select",
+      "args": {
+        "point": "backup",
+        "kit": "base"
+      },
+      "operation": "cb443b5d-7740-59b7-bdd3-215f6f954ac0",
+      "retry_busy": true,
+      "timeout": 30,
+      "expect": {
+        "response.replayed": true
+      }
+    },
+    {
+      "id": "afterReplay",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 95000
+      }
+    }
+  ]
+}

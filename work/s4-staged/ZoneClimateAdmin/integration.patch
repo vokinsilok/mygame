@@ -1,0 +1,773 @@
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs
+@@ -31,6 +31,7 @@
+         public long Revision;
+         public Dictionary<Guid,S3WorldPermission> Roles=new Dictionary<Guid,S3WorldPermission>();
+         public Dictionary<string,decimal> Values=new Dictionary<string,decimal>();
++        public List<S4ZoneCalendarEntry> ZoneCalendar=new List<S4ZoneCalendarEntry>();
+         public List<S3AuditEntry> RecentAudit=new List<S3AuditEntry>();
+         public S3AdministrationState Copy()=>JsonConvert.DeserializeObject<S3AdministrationState>(JsonConvert.SerializeObject(this));
+     }
+@@ -54,7 +55,7 @@
+             new S3SettingDefinition("trader.step","Изменение запаса",20,1,200,"шт.",S3WorldPermission.Economy,true),
+             new S3SettingDefinition("trader.break","Перерыв на границе запаса",900,1,31536000,"с",S3WorldPermission.Economy,true),
+             new S3SettingDefinition("guide.fee","Услуга проводника",200,1,1000000,"₽",S3WorldPermission.Economy,true)
+-        }.Concat(S3LiveConfiguration.Definitions).Concat(S4LiveConfiguration.Definitions).ToArray();
++        }.Concat(S3LiveConfiguration.Definitions).Concat(S4LiveConfiguration.Definitions).Concat(S4ZoneClimateConfiguration.Definitions).ToArray();
+         public static S3AdministrationState Create(Guid server,Guid owner)
+         {
+             if(server==Guid.Empty)throw new ArgumentException("Не указан игровой мир");
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs
+@@ -202,6 +202,13 @@
+                 ReceiveS3OwnerProfile(incoming);
+                 FilterS3Navigation(incoming);
+                 Guid.TryParse(S(incoming,"operation"),out var op);Pending completed=null;
++                if(pending!=null&&pending.Operation==op&&V(view,"worldOperator") is JObject&&
++                    (pending.Action=="admin-change"||pending.Action=="admin-world-profile"||pending.Action=="admin-zone"||pending.Action=="admin-climate"||pending.Action=="admin-zone-calendar"))
++                {
++                    var terminal=V(incoming,"worldEdit");string outcome=S(terminal,"outcome");
++                    if(S(terminal,"operation")!=pending.Operation.ToString("D")||S(terminal,"action")!=pending.Action||outcome!="Accepted"&&outcome!="Rejected")
++                    {LastMessage=S(incoming,"error").Length>0?HumanError(S(incoming,"error")):"Исход изменения ещё не подтверждён. Повтор сохраняет ту же операцию.";pending.Sent=Time.unscaledTime;return;}
++                }
+                 if(pending!=null&&pending.Operation==op){completed=pending;pending=null;}
+                 if(deliveries.TryGetValue(op,out var delivered)){completed=delivered;deliveries.Remove(op);}
+                 foreach(var property in incoming.Properties())if(property.Name!="operation"&&property.Name!="message"&&property.Name!="error"&&property.Name!="detail")view[property.Name]=property.Value.DeepClone();
+@@ -713,9 +720,80 @@
+                 if(Button("admin-reveal","Раскрыть автора",confirmed))Request("admin-reveal",new JObject{["reference"]=reference.Trim(),["revision"]=N(settings,"revision"),["reason"]=reason.Trim()});
+                 if(anonymousAuthor!=null)GUILayout.Label("Автор: "+S(anonymousAuthor,"callsign")+" · "+S(anonymousAuthor,"public_id")+" · "+Date(N(anonymousAuthor,"at")),body);
+             }
++            WorldOperatorView(rights);
+             DataEditorsView(rights);
+             if(Fold("admin-audit","Журнал изменений",true))foreach(var item in Rows("audit").Reverse().Take(50))GUILayout.Label(Date(N(item,"unix"))+" · "+Visible(S(item,"actor"))+" · "+AuditAction(S(item,"action"))+" · "+Visible(S(item,"reason"))+" · "+AuditValue(S(item,"before"))+" → "+AuditValue(S(item,"after")),body);
+             if(rights==0)GUILayout.Label("Для этого персонажа локальные административные действия недоступны.",body);
++        }
++
++        static string WorldEventText(string value)=>value=="Emission"?"Выброс":value=="PsiStorm"?"Пси-буря":value=="Reform"?"Переформирование":value;
++        static string WorldWeatherText(string value)
++        {switch(value){case "Clear":return "ясно";case "Cloudy":return "облачно";case "Rain":return "дождь";case "Fog":return "туман";case "Wind":return "ветер";case "Thunderstorm":return "гроза";case "Snow":return "снег";case "Frost":return "мороз";default:return value;}}
++        void WorldOperatorView(int rights)
++        {
++            var world=V(view,"worldOperator") as JObject;if((rights&4)==0||world==null||world.Count==0)return;
++            long revision=N(world,"revision");
++            if(Fold("admin-world-operator","Зона, погода и календарь",true))
++            {
++                GUILayout.Label("Время суток: "+F(world,"hour").ToString("F2",CultureInfo.InvariantCulture)+" · погода: "+WorldWeatherText(S(world,"weather"))+
++                    " · очередь событий: "+Rows(world,"queue").Count(),body);
++                if(world["active"] is JObject active)GUILayout.Label("Сейчас: "+WorldEventText(S(active,"Kind"))+" / "+(S(active,"Phase")=="Warning"?"предупреждение":"вредная фаза")+" · осталось "+(N(active,"remaining")/1000)+" с",body);
++                string reason=Field("world-operator-reason","Основание операции","",256);
++                GUILayout.Label("События проходят общую очередь: предупреждение → вредная фаза. Вред получает только игрок; укрытие и специальная защита проверяются сервером.",small);
++                GUILayout.BeginHorizontal();
++                if(Button("admin-zone-emission","Поставить выброс"))WorldOperatorRequest("admin-zone",revision,reason,new JObject{["command"]="Emission"});
++                if(Button("admin-zone-psi","Поставить пси-бурю"))WorldOperatorRequest("admin-zone",revision,reason,new JObject{["command"]="PsiStorm"});
++                GUILayout.EndHorizontal();
++                bool reform=Check("world-reform-confirm","Подтверждаю одноразовое переформирование: существующие артефакты сохраняются, новые получат устойчивые UID");
++                if(Button("admin-zone-reform","Переформировать поля",reform))WorldOperatorRequest("admin-zone",revision,reason,new JObject{["command"]="Reform"});
++                string hour=Field("world-hour","Новый час суток · 0…24",F(world,"hour").ToString("F2",CultureInfo.InvariantCulture),16);
++                if(Button("admin-climate-time","Установить время суток")&&DecimalValue(hour,out var hours)&&hours>=0&&hours<24)
++                    WorldOperatorRequest("admin-climate",revision,reason,new JObject{["command"]="Time",["weather"]="Clear",["hour"]=hours});
++                string[] weather={"Clear","Cloudy","Rain","Fog","Wind","Thunderstorm","Snow","Frost"};
++                string[] weatherNames={"Ясно","Облачно","Дождь","Туман","Ветер","Гроза","Снег","Мороз"};
++                int weatherIndex=I(new JObject{["value"]=GetInput("world-weather","0")},"value");weatherIndex=Math.Max(0,Math.Min(7,weatherIndex));
++                for(int n=0;n<weather.Length;n++)if(Button("admin-weather-choice:"+n,(weatherIndex==n?"● ":"○ ")+weatherNames[n]))inputs["world-weather"]=n.ToString(CultureInfo.InvariantCulture);
++                GUILayout.Label("Выбрано: "+weatherNames[weatherIndex]+". Погода перейдёт плавно; календарные сроки останутся прежними.",small);
++                if(Button("admin-climate-weather","Начать переход погоды"))WorldOperatorRequest("admin-climate",revision,reason,new JObject{["command"]="Weather",["weather"]=weather[weatherIndex],["hour"]=0});
++                if(Fold("world-profile-groups","Связанные интервалы одной ревизией"))
++                {
++                    WorldProfileGroup(world,revision,reason,"day","День и ночь",new[]{"climate.day.seconds","climate.night.seconds"});
++                    WorldProfileGroup(world,revision,reason,"weather","Переход и интервалы погоды",new[]{"climate.transition.seconds","climate.weather.minimum.seconds","climate.weather.maximum.seconds"});
++                    WorldProfileGroup(world,revision,reason,"event","Фазы и интервалы событий",new[]{"zone.warning.seconds","zone.harm.seconds","zone.emission.minimum.seconds","zone.emission.maximum.seconds","zone.psi.minimum.seconds","zone.psi.maximum.seconds"});
++                    WorldProfileGroup(world,revision,reason,"detector","Поиск и проявление",new[]{"zone.detector.meters","zone.reveal.meters"});
++                }
++                if(Fold("world-calendar","Одноразовые события по календарю МСК"))
++                {
++                    string at=Field("world-calendar-at","Начало · ГГГГ-ММ-ДД ЧЧ:ММ МСК","",32);
++                    GUILayout.Label("Календарь задаёт срок постановки в общую очередь. После остановки мира просроченная запись исполняется один раз; выброс и буря начинают с предупреждения.",small);
++                    foreach(var command in new[]{"Emission","PsiStorm","Reform"})
++                        if(Button("world-calendar-add:"+command,"Назначить: "+(command=="Emission"?"выброс":command=="PsiStorm"?"пси-буря":"переформирование"))&&
++                            DateTime.TryParseExact(at,"yyyy-MM-dd HH:mm",CultureInfo.InvariantCulture,DateTimeStyles.None,out var date))
++                            WorldOperatorRequest("admin-zone-calendar",revision,reason,new JObject{["command"]="Add",["event"]=command,["id"]="",["at"]=new DateTimeOffset(DateTime.SpecifyKind(date,DateTimeKind.Unspecified),TimeSpan.FromHours(3)).ToUnixTimeSeconds()});
++                    foreach(var entry in Rows(world,"calendar"))
++                    {
++                        GUILayout.Label(Date(N(entry,"at"))+" · "+WorldEventText(S(entry,"event"))+" · "+(B(entry,"completed")?"Исполнено":"Ожидает"),body);
++                        if(Button("world-calendar-remove:"+S(entry,"id"),B(entry,"completed")?"Убрать исполненную запись · результат сохранится":"Удалить ожидающую запись"))
++                            WorldOperatorRequest("admin-zone-calendar",revision,reason,new JObject{["command"]="Remove",["event"]="Emission",["id"]=S(entry,"id"),["at"]=0});
++                    }
++                }
++            }
++        }
++        void WorldOperatorRequest(string action,long revision,string reason,JObject args)
++        {args["revision"]=revision;args["reason"]=reason.Trim();Request(action,args);}
++        void WorldProfileGroup(JObject world,long revision,string reason,string id,string title,string[] keys)
++        {
++            if(!Fold("world-profile:"+id,title))return;var values=new JObject();bool valid=true;
++            foreach(string key in keys)
++            {
++                var d=S4ZoneClimateConfiguration.Definitions.Single(x=>x.Key==key);string current=S(world["profile"],key);
++                string stamp=revision.ToString(CultureInfo.InvariantCulture);
++                if(GetInput("world-profile-stamp:"+id,"")!=stamp){foreach(string reset in keys)inputs["world-value:"+reset]=S(world["profile"],reset);inputs["world-profile-stamp:"+id]=stamp;}
++                string value=Field("world-value:"+key,d.Name+" · сейчас "+current+" · "+d.Minimum+"…"+d.Maximum+" "+d.Unit,current,32);
++                if(DecimalValue(value,out var number))values[key]=number;else valid=false;
++            }
++            GUILayout.Label("После подтверждения сохранятся текущая часть суток, доли оставшихся фаз и остатки уже выданного лечения. Прошлая доза и UID не пересчитываются.",small);
++            if(Button("world-profile-apply:"+id,"Применить связанные значения",valid))WorldOperatorRequest("admin-world-profile",revision,reason,new JObject{["values"]=values});
+         }
+ 
+         void DataEditorsView(int rights)
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4Climate.cs
+@@ -44,6 +44,7 @@
+         public const int Format = 1;
+         public Guid ServerId;
+         public long RunningMilliseconds, CycleMilliseconds = 1800000, TransitionStartedMilliseconds, TransitionEndsMilliseconds, NextWeatherMilliseconds;
++        public long WeatherIntervalMilliseconds; // 0 мигрирует из исходного transition start/deadline.
+         public uint RandomState;
+         public S4Weather Weather;
+         public S4WeatherValues From;
+@@ -67,7 +68,7 @@
+             if (world == Guid.Empty || seed == 0) throw new ArgumentException("S4_CLIMATE_IDENTITY");
+             var state = new S4ClimateState { ServerId = world, RandomState = seed, Weather = S4Weather.Clear,
+                 From = settings.Weather[S4Weather.Clear].Copy(), CycleMilliseconds = settings.DayMilliseconds / 6 };
+-            state.NextWeatherMilliseconds = Interval(state, settings); return state;
++            state.WeatherIntervalMilliseconds=Interval(state,settings);state.NextWeatherMilliseconds = state.WeatherIntervalMilliseconds; return state;
+         }
+ 
+         // Дельта только от dedicated monotonic simulation clock, не от клиентского wall-clock или офлайн-догонки.
+@@ -86,7 +87,7 @@
+                 state.Weather = (S4Weather)next;
+                 state.TransitionStartedMilliseconds = at;
+                 state.TransitionEndsMilliseconds = checked(at + settings.WeatherTransitionMilliseconds);
+-                state.NextWeatherMilliseconds = checked(at + Interval(state, settings));
++                state.WeatherIntervalMilliseconds=Interval(state,settings);state.NextWeatherMilliseconds = checked(at + state.WeatherIntervalMilliseconds);
+             }
+             state.RunningMilliseconds = end; return state;
+         }
+@@ -98,9 +99,40 @@
+             var state = current.Copy(); state.From = ValuesAt(state, state.RunningMilliseconds, settings);
+             state.Weather = weather; state.TransitionStartedMilliseconds = state.RunningMilliseconds;
+             state.TransitionEndsMilliseconds = checked(state.RunningMilliseconds + settings.WeatherTransitionMilliseconds);
+-            state.NextWeatherMilliseconds = checked(state.RunningMilliseconds + Interval(state, settings)); return state;
+-        }
+-
++            state.WeatherIntervalMilliseconds=Interval(state,settings);state.NextWeatherMilliseconds = checked(state.RunningMilliseconds + state.WeatherIntervalMilliseconds); return state;
++        }
++
++        public static S4ClimateState SetTime(S4ClimateState current,double hour,S4ClimateSettings settings)
++        {
++            Validate(settings);ValidateState(current,settings);
++            if(double.IsNaN(hour)||double.IsInfinity(hour)||hour<0||hour>=24)throw new ArgumentException("S4_CLIMATE_HOUR");
++            var state=current.Copy();
++            state.CycleMilliseconds=hour>=6&&hour<18?(long)((hour-6)/12*settings.DayMilliseconds):
++                checked(settings.DayMilliseconds+(long)(((hour+6)%24)/12*settings.NightMilliseconds));return state;
++        }
++        public static S4ClimateState Reconfigure(S4ClimateState current,S4ClimateSettings previous,S4ClimateSettings next)
++        {
++            Validate(previous);Validate(next);ValidateState(current,previous);var state=current.Copy();
++            long phase=state.CycleMilliseconds%checked(previous.DayMilliseconds+previous.NightMilliseconds);
++            state.CycleMilliseconds=phase<previous.DayMilliseconds?(long)((decimal)phase*next.DayMilliseconds/previous.DayMilliseconds):
++                checked(next.DayMilliseconds+(long)((decimal)(phase-previous.DayMilliseconds)*next.NightMilliseconds/previous.NightMilliseconds));
++            long sampled=state.WeatherIntervalMilliseconds>0?state.WeatherIntervalMilliseconds:state.NextWeatherMilliseconds-state.TransitionStartedMilliseconds;
++            state.NextWeatherMilliseconds=checked(state.RunningMilliseconds+S4ZoneClimateConfiguration.RetimedInterval(state.NextWeatherMilliseconds-state.RunningMilliseconds,sampled,
++                previous.MinimumWeatherMilliseconds,previous.MaximumWeatherMilliseconds,next.MinimumWeatherMilliseconds,next.MaximumWeatherMilliseconds,out long nextSpan));state.WeatherIntervalMilliseconds=nextSpan;
++            var before=previous.Weather[state.Weather];var after=next.Weather[state.Weather];
++            bool targetChanged=before.Cloud!=after.Cloud||before.Rain!=after.Rain||before.Snow!=after.Snow||before.Fog!=after.Fog||
++                before.WindMetersPerSecond!=after.WindMetersPerSecond||before.WindDegrees!=after.WindDegrees||before.AirCelsius!=after.AirCelsius;
++            if(targetChanged||previous.WeatherTransitionMilliseconds!=next.WeatherTransitionMilliseconds)
++            {
++                long remaining=Math.Max(0,state.TransitionEndsMilliseconds-state.RunningMilliseconds);
++                // Current sampled value is the new origin; no discontinuity and no new random draw.
++                state.From=ValuesAt(current,current.RunningMilliseconds,previous);state.TransitionStartedMilliseconds=state.RunningMilliseconds;
++                long duration=remaining>0&&previous.WeatherTransitionMilliseconds>0?
++                    S4ZoneClimateConfiguration.Remaining(remaining,previous.WeatherTransitionMilliseconds,next.WeatherTransitionMilliseconds):targetChanged?next.WeatherTransitionMilliseconds:0;
++                state.TransitionEndsMilliseconds=checked(state.RunningMilliseconds+duration);
++            }
++            ValidateState(state,next);return state;
++        }
+         public static S4ClimateFrame Sample(S4ClimateState state, S4ClimateSettings settings, float x, float y, float z)
+         {
+             Validate(settings); ValidateState(state, settings);
+@@ -154,12 +186,12 @@
+         static void ValidateState(S4ClimateState state, S4ClimateSettings settings)
+         {
+             if (state == null || state.ServerId == Guid.Empty || state.RandomState == 0 || state.RunningMilliseconds < 0 ||
+-                state.CycleMilliseconds < 0 || state.TransitionStartedMilliseconds < 0 ||
++                state.CycleMilliseconds < 0 || state.WeatherIntervalMilliseconds<0 || state.WeatherIntervalMilliseconds>604800000 || state.TransitionStartedMilliseconds < 0 ||
+                 state.TransitionEndsMilliseconds < state.TransitionStartedMilliseconds || state.NextWeatherMilliseconds < state.RunningMilliseconds ||
+                 !settings.Weather.ContainsKey(state.Weather)) throw new InvalidOperationException("S4_CLIMATE_STATE");
+             ValidateValues(state.From);
+         }
+-        static void Validate(S4ClimateSettings settings)
++        public static void Validate(S4ClimateSettings settings)
+         {
+             if (settings == null || settings.DayMilliseconds < 60000 || settings.NightMilliseconds < 60000 ||
+                 settings.DayMilliseconds > 604800000 || settings.NightMilliseconds > 604800000 ||
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4LiveConfiguration.cs b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4LiveConfiguration.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4LiveConfiguration.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4LiveConfiguration.cs
+@@ -85,17 +85,18 @@
+                     definition.Unit=="кг"&&decimal.Truncate(value*1000)!=value*1000)
+                     throw new InvalidOperationException("Значение вне допустимых границ: "+definition.Name);
+             }
++            S4ZoneClimateConfiguration.Validate(administration);
+             BuildTerritories(administration).Validate();
+             S4VehicleRules.ValidateSettings(BuildVehicles(administration,S4VehicleSettings.Initial(administration.ServerId)));
+         }
+ 
+-        public static S4PublishedProfile Prepare(Guid world,S3AdministrationState administration,S4VehicleSettings vehicleContent=null)
++        public static S4PublishedProfile Prepare(Guid world,S3AdministrationState administration,S4VehicleSettings vehicleContent=null,S4ClimateSettings climateContent=null)
+         {
+             if(world==Guid.Empty||administration==null||administration.ServerId!=world)
+                 throw new InvalidOperationException("S4_LIVE_WORLD: настройки принадлежат другому миру");
+             Validate(administration);
+             var vehicles=vehicleContent==null?null:BuildVehicles(administration,vehicleContent);
+-            return new S4PublishedProfile(world,administration.Revision,BuildTerritories(administration),vehicles);
++            return new S4PublishedProfile(world,administration.Revision,BuildTerritories(administration),vehicles,S4ZoneClimateConfiguration.Zone(administration),S4ZoneClimateConfiguration.Climate(administration,climateContent));
+         }
+ 
+         static S4TerritorySettings BuildTerritories(S3AdministrationState a)
+@@ -168,9 +169,14 @@
+         public long AdministrationRevision { get; }
+         readonly S4TerritorySettings territories;
+         readonly S4VehicleSettings vehicles;
+-        internal S4PublishedProfile(Guid world,long revision,S4TerritorySettings source,S4VehicleSettings vehicleSource)
+-        {WorldId=world;AdministrationRevision=revision;territories=source.Copy();vehicles=CopyVehicles(vehicleSource);}
++        readonly S4ZoneSettings zone;
++        readonly S4ClimateSettings climate;
++        internal S4PublishedProfile(Guid world,long revision,S4TerritorySettings source,S4VehicleSettings vehicleSource,S4ZoneSettings zoneSource,S4ClimateSettings climateSource)
++        {WorldId=world;AdministrationRevision=revision;territories=source.Copy();vehicles=CopyVehicles(vehicleSource);zone=zoneSource.Copy();climate=CopyClimate(climateSource);}
+         public S4TerritorySettings Territories()=>territories.Copy();
++        public S4ZoneSettings Zone()=>zone.Copy();
++        public S4ClimateSettings Climate()=>CopyClimate(climate);
++        static S4ClimateSettings CopyClimate(S4ClimateSettings source)=>JsonConvert.DeserializeObject<S4ClimateSettings>(JsonConvert.SerializeObject(source));
+         public int MaximumParallelMainBattles=>territories.MaximumParallelMainBattles;
+         public S4VehicleSettings Vehicles()=>CopyVehicles(vehicles);
+         static S4VehicleSettings CopyVehicles(S4VehicleSettings source)=>source==null?null:
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneArtifactRules.cs
+@@ -19,6 +19,8 @@
+     }
+     public static class S4ZoneArtifactRules
+     {
++        public static void Bind(ExpeditionState character,S4ZoneSettings settings)
++        {if(character==null||settings==null)throw new ArgumentNullException();character.S4RuntimeZoneSettings=settings;}
+         public static int ActivePlaces(ExpeditionState c)=>c.Items.Any(i=>i.Template==S4ZoneItems.Belt&&i.Slot==S4ZoneItems.BeltSlot&&i.H>0)?2+S2Skills.Level(c.ArtifactSearchXp)/25:0;
+         // UID выбирает неизменяемый профиль. Charge живёт только в реальной вещи; metadata не дублирует его.
+         public static S4ArtifactMetadata Profile(Guid uid,Guid bornEvent)
+@@ -29,13 +31,13 @@
+         {
+             var b=new S4ArtifactBenefits();int capacity=ActivePlaces(c);
+             foreach(var i in c.Items.Where(i=>i.Template==S1ItemTemplate.Artifact&&i.ChargeSeconds>0&&S4ZoneItems.ActiveSlot(i.Slot)&&(int)i.Slot-14<capacity))
+-            {var belt=c.Items.SingleOrDefault(p=>p.Id==i.ParentId&&p.Template==S4ZoneItems.Belt&&p.Slot==S4ZoneItems.BeltSlot);if(belt==null)continue;var profile=Profile(i.Id,Guid.Empty);b.Add(profile.Effect,profile.BenefitFraction*(activeSeconds>0?Math.Min(1,i.ChargeSeconds/activeSeconds):1));}
++            {var belt=c.Items.SingleOrDefault(p=>p.Id==i.ParentId&&p.Template==S4ZoneItems.Belt&&p.Slot==S4ZoneItems.BeltSlot);if(belt==null)continue;var profile=Profile(i.Id,Guid.Empty);b.Add(profile.Effect,profile.BenefitFraction*(c.S4RuntimeZoneSettings?.ArtifactBenefitScale??1)*(activeSeconds>0?Math.Min(1,i.ChargeSeconds/activeSeconds):1));}
+             return b;
+         }
+         public static float RadiationRate(ExpeditionState c,float seconds=0)
+         {
+             float rate=0;foreach(var i in c.Items.Where(i=>i.Template==S1ItemTemplate.Artifact&&i.ChargeSeconds>0))
+-            {if(i.Slot==S1ItemSlot.Attachment&&c.Items.Any(p=>p.Id==i.ParentId&&p.Template==S1ItemTemplate.ArtifactCase))continue;rate+=Profile(i.Id,Guid.Empty).RadiationPerSecond*(seconds>0&&IsActive(c,i)?Math.Min(1,i.ChargeSeconds/seconds):1);}return rate;
++            {if(i.Slot==S1ItemSlot.Attachment&&c.Items.Any(p=>p.Id==i.ParentId&&p.Template==S1ItemTemplate.ArtifactCase))continue;rate+=Profile(i.Id,Guid.Empty).RadiationPerSecond*(c.S4RuntimeZoneSettings?.ArtifactRadiationScale??1)*(seconds>0&&IsActive(c,i)?Math.Min(1,i.ChargeSeconds/seconds):1);}return rate;
+         }
+         public static bool IsActive(ExpeditionState c,S1InventoryItem item)=>item.Template==S1ItemTemplate.Artifact&&item.ChargeSeconds>0&&S4ZoneItems.ActiveSlot(item.Slot)&&(int)item.Slot-14<ActivePlaces(c)&&c.Items.Any(b=>b.Id==item.ParentId&&b.Template==S4ZoneItems.Belt&&b.Slot==S4ZoneItems.BeltSlot&&b.H>0);
+         // Authored residual10%; existing quote stamp already binds UID/H/M/ChargeSeconds.
+@@ -86,7 +88,7 @@
+             current.Validate();character.Validate();RequireConscious(character);var z=current.Copy();var c=character.Copy();var body=Body(z,c);
+             var item=c.Items.SingleOrDefault(i=>i.Id==uid&&i.Template==(psi?S4ZoneItems.PsiMedicine:S4ZoneItems.RadiationMedicine));
+             if(item==null||c.HandsId!=uid||item.ParentId!=Guid.Empty||c.Craft!=null||psi&&body.PsiMedicineSeconds>0||!psi&&body.RadiationMedicineSeconds>0|| (psi?c.Vitals.Psi:c.Vitals.Radiation)<=0)throw new InvalidOperationException("S4_MEDICINE_UNAVAILABLE");
+-            c.ConsumeS2(uid,1);if(psi)body.PsiMedicineSeconds=60;else body.RadiationMedicineSeconds=60;c.Validate();z.Validate();return new S4ZoneCharacterProposal{Zone=z,Character=c};
++            c.ConsumeS2(uid,1);if(psi){body.PsiMedicineSeconds=z.LiveSettings.MedicineSeconds;body.PsiMedicineRate=z.LiveSettings.MedicineDose/z.LiveSettings.MedicineSeconds;}else{body.RadiationMedicineSeconds=z.LiveSettings.MedicineSeconds;body.RadiationMedicineRate=z.LiveSettings.MedicineDose/z.LiveSettings.MedicineSeconds;}c.Validate();z.Validate();return new S4ZoneCharacterProposal{Zone=z,Character=c};
+         }
+         public static S4ZoneState Detector(S4ZoneState current,ExpeditionState character,bool active,bool boltOffhand,Guid offhandUid)
+         {
+@@ -111,6 +113,7 @@
+     public sealed partial class ExpeditionState
+     {
+         // Этот коэффициент читается основным CarryLimitGrams после объединения catalog-additions.json.
++        [NonSerialized] internal S4ZoneSettings S4RuntimeZoneSettings;
+         public float S4ArtifactCarryFraction=>S4ZoneArtifactRules.Benefits(this).CarryWeight;
+         internal void S4ReceiveArtifact(S3StorageItem source)
+         {
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneEventRules.cs
+@@ -22,14 +22,15 @@
+         public static S4ZoneState Create(Guid world,uint seed,long runningMilliseconds)
+         {
+             if(world==Guid.Empty||seed==0||runningMilliseconds<0)throw new ArgumentException("S4_ZONE_CREATE");
+-            var s=new S4ZoneState{ServerId=world,RandomState=seed,RunningMilliseconds=runningMilliseconds};
+-            s.NextEmissionMilliseconds=checked(runningMilliseconds+Interval(s,90,150));s.NextPsiStormMilliseconds=checked(runningMilliseconds+Interval(s,120,180));return s;
++            var s=new S4ZoneState{LiveProfileFormat=1,ServerId=world,RandomState=seed,RunningMilliseconds=runningMilliseconds};
++            s.EmissionIntervalMilliseconds=IntervalMilliseconds(s,s.LiveSettings.MinimumEmissionMilliseconds,s.LiveSettings.MaximumEmissionMilliseconds);s.PsiStormIntervalMilliseconds=IntervalMilliseconds(s,s.LiveSettings.MinimumPsiStormMilliseconds,s.LiveSettings.MaximumPsiStormMilliseconds);
++            s.NextEmissionMilliseconds=checked(runningMilliseconds+s.EmissionIntervalMilliseconds);s.NextPsiStormMilliseconds=checked(runningMilliseconds+s.PsiStormIntervalMilliseconds);return s;
+         }
+         // Root сохраняет BootId и этот proposal ДО допуска тел к симуляции; повтор того же boot идемпотентен.
+         public static S4ZoneState Restore(S4ZoneState current,Guid bootId)
+         {
+             current.Validate();if(bootId==Guid.Empty)throw new ArgumentException("S4_BOOT_ID");var s=current.Copy();if(s.LastBootId==bootId)return s;s.LastBootId=bootId;
+-            if(s.Active!=null){if(s.Active.Phase==S4ZoneEventPhase.Harmful)s.Active.HarmRemainingMilliseconds=Math.Max(0,s.Active.PhaseEndsMilliseconds-s.RunningMilliseconds);s.Active.Phase=S4ZoneEventPhase.Warning;s.Active.PhaseEndsMilliseconds=checked(s.RunningMilliseconds+300000);}
++            if(s.Active!=null){if(s.Active.Phase==S4ZoneEventPhase.Harmful)s.Active.HarmRemainingMilliseconds=Math.Max(0,s.Active.PhaseEndsMilliseconds-s.RunningMilliseconds);s.Active.Phase=S4ZoneEventPhase.Warning;s.Active.PhaseEndsMilliseconds=checked(s.RunningMilliseconds+s.LiveSettings.WarningMilliseconds);}
+             // Не восстанавливаем прошлую bolt/detector activity и не ловим offline elapsed.
+             s.RecentEvents.Clear();s.RecentAnomalies.Clear();
+             foreach(var b in s.Bodies.Values){b.LastTickMilliseconds=s.RunningMilliseconds;b.DetectorActive=false;b.RechargeBatteryUid=Guid.Empty;b.OffhandUid=Guid.Empty;b.BoltOffhand=false;}
+@@ -47,12 +48,12 @@
+             var s=current.Copy();var result=new S4EventAdvance{State=s};long cursor=s.RunningMilliseconds;
+             while(cursor<runningMilliseconds)
+             {
+-                if(cursor>=s.NextEmissionMilliseconds){Enqueue(s,EventId(s,"random-emission",s.NextEmissionMilliseconds),S4ZoneEventKind.Emission,"random",0);s.NextEmissionMilliseconds=checked(cursor+Interval(s,90,150));}
+-                if(cursor>=s.NextPsiStormMilliseconds){Enqueue(s,EventId(s,"random-psi",s.NextPsiStormMilliseconds),S4ZoneEventKind.PsiStorm,"random",0);s.NextPsiStormMilliseconds=checked(cursor+Interval(s,120,180));}
++                if(cursor>=s.NextEmissionMilliseconds){Enqueue(s,EventId(s,"random-emission",s.NextEmissionMilliseconds),S4ZoneEventKind.Emission,"random",0);s.EmissionIntervalMilliseconds=IntervalMilliseconds(s,s.LiveSettings.MinimumEmissionMilliseconds,s.LiveSettings.MaximumEmissionMilliseconds);s.NextEmissionMilliseconds=checked(cursor+s.EmissionIntervalMilliseconds);}
++                if(cursor>=s.NextPsiStormMilliseconds){Enqueue(s,EventId(s,"random-psi",s.NextPsiStormMilliseconds),S4ZoneEventKind.PsiStorm,"random",0);s.PsiStormIntervalMilliseconds=IntervalMilliseconds(s,s.LiveSettings.MinimumPsiStormMilliseconds,s.LiveSettings.MaximumPsiStormMilliseconds);s.NextPsiStormMilliseconds=checked(cursor+s.PsiStormIntervalMilliseconds);}
+                 if(s.Active==null)
+                 {
+                     var q=s.Queue.Where(e=>e.NotBeforeUnixSeconds==0||e.NotBeforeUnixSeconds<=unixSeconds).OrderBy(e=>e.Sequence).FirstOrDefault();
+-                    if(q!=null){s.Queue.Remove(q);s.Active=new S4ActiveZoneEvent{EventId=q.EventId,Kind=q.Kind,Sequence=q.Sequence,Phase=S4ZoneEventPhase.Warning,PhaseEndsMilliseconds=checked(cursor+300000)};}
++                    if(q!=null){s.Queue.Remove(q);s.Active=new S4ActiveZoneEvent{EventId=q.EventId,Kind=q.Kind,Sequence=q.Sequence,Phase=S4ZoneEventPhase.Warning,PhaseEndsMilliseconds=checked(cursor+s.LiveSettings.WarningMilliseconds),HarmRemainingMilliseconds=s.LiveSettings.HarmMilliseconds};}
+                 }
+                 long boundary=runningMilliseconds;
+                 if(s.NextEmissionMilliseconds>cursor)boundary=Math.Min(boundary,s.NextEmissionMilliseconds);
+@@ -101,7 +102,8 @@
+             s.Queue.Add(new S4QueuedZoneEvent{EventId=id,Kind=kind,Source=source,NotBeforeUnixSeconds=unix,Sequence=s.NextEventSequence++});
+         }
+         static Guid EventId(S4ZoneState s,string role,long stamp)=>S1InventoryCatalog.DeterministicId(s.ServerId,"s4-"+role+":"+stamp);
+-        static long Interval(S4ZoneState s,int lo,int hi){uint x=s.RandomState;x^=x<<13;x^=x>>17;x^=x<<5;s.RandomState=x;return (lo+(long)(x%(uint)(hi-lo+1)))*60000;}
++        static long IntervalMilliseconds(S4ZoneState s,long minimum,long maximum)
++        {uint x=s.RandomState;x^=x<<13;x^=x>>17;x^=x<<5;s.RandomState=x;return checked(minimum+(long)(x%(ulong)(maximum-minimum+1)));}
+         internal static uint Seed(Guid id,string role){var bytes=S1InventoryCatalog.DeterministicId(id,role).ToByteArray();return (uint)(bytes[0]|bytes[1]<<8|bytes[2]<<16|bytes[3]<<24);}
+     }
+ }
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneSimulation.cs
+@@ -36,7 +36,7 @@
+     {
+         public static S4ZoneState Trigger(S4ZoneState current,IEnumerable<string> serverTriggerIds)
+         {
+-            current.Validate();var z=current.Copy();foreach(var id in serverTriggerIds.Distinct()){var a=z.Anomalies.SingleOrDefault(x=>x.Id==id)??throw new InvalidOperationException("S4_UNKNOWN_ANOMALY");if(a.Phase!=S4AnomalyPhase.Rest)continue;a.Phase=S4AnomalyPhase.Preparing;a.PhaseEndsMilliseconds=checked(z.RunningMilliseconds+Preparation(a.Family));}z.Validate();return z;
++            current.Validate();var z=current.Copy();foreach(var id in serverTriggerIds.Distinct()){var a=z.Anomalies.SingleOrDefault(x=>x.Id==id)??throw new InvalidOperationException("S4_UNKNOWN_ANOMALY");if(a.Phase!=S4AnomalyPhase.Rest)continue;a.Phase=S4AnomalyPhase.Preparing;a.PhaseEndsMilliseconds=checked(z.RunningMilliseconds+PhaseDuration(a.Family,S4AnomalyPhase.Preparing,z.LiveSettings));}z.Validate();return z;
+         }
+         public static S4AnomalyAdvance AdvanceAnomalies(S4ZoneState before,S4ZoneState after)
+         {
+@@ -49,7 +49,7 @@
+                     long until=Math.Min(after.RunningMilliseconds,a.PhaseEndsMilliseconds);
+                     if(a.Phase==S4AnomalyPhase.Triggered&&until>cursor)result.Harm.Add(new S4AnomalyHarmWindow{AnomalyId=a.Id,StartMilliseconds=cursor,EndMilliseconds=until});cursor=until;
+                     if(cursor<a.PhaseEndsMilliseconds)break;
+-                    switch(a.Phase){case S4AnomalyPhase.Preparing:a.Phase=S4AnomalyPhase.Triggered;a.PhaseEndsMilliseconds=checked(cursor+Active(a.Family));break;case S4AnomalyPhase.Triggered:a.Phase=S4AnomalyPhase.Recovering;a.PhaseEndsMilliseconds=checked(cursor+Recovery(a.Family));break;case S4AnomalyPhase.Recovering:a.Phase=S4AnomalyPhase.Rest;a.PhaseEndsMilliseconds=0;break;default:throw new InvalidOperationException("S4_ANOMALY_PHASE");}
++                    switch(a.Phase){case S4AnomalyPhase.Preparing:a.Phase=S4AnomalyPhase.Triggered;a.PhaseEndsMilliseconds=checked(cursor+PhaseDuration(a.Family,S4AnomalyPhase.Triggered,result.State.LiveSettings));break;case S4AnomalyPhase.Triggered:a.Phase=S4AnomalyPhase.Recovering;a.PhaseEndsMilliseconds=checked(cursor+PhaseDuration(a.Family,S4AnomalyPhase.Recovering,result.State.LiveSettings));break;case S4AnomalyPhase.Recovering:a.Phase=S4AnomalyPhase.Rest;a.PhaseEndsMilliseconds=0;break;default:throw new InvalidOperationException("S4_ANOMALY_PHASE");}
+                 }
+             }
+             result.State.Validate();return result;
+@@ -60,7 +60,7 @@
+             current.Validate();character.Validate();position.Validate();if(exposure==null)throw new ArgumentNullException(nameof(exposure));
+             foreach(var rate in new[]{exposure.RadiationPerSecond,exposure.PsiPerSecond,exposure.DirectDamagePerSecond})S4ZoneState.Range(rate,0,500);
+             S4ZoneState.Range(exposure.EmissionHarmSeconds,0,10);S4ZoneState.Range(exposure.PsiStormHarmSeconds,0,10);S4ZoneState.Range(exposure.EmissionExposedSeconds,0,exposure.EmissionHarmSeconds);S4ZoneState.Range(exposure.PsiStormExposedSeconds,0,exposure.PsiStormHarmSeconds);
+-            var z=current.Copy();var c=character.Copy();var b=S4ZoneArtifactRules.Body(z,c);long delta=z.RunningMilliseconds-b.LastTickMilliseconds;if(delta<0||delta>10000)throw new InvalidOperationException("S4_BODY_SIMULATION_GAP");float dt=delta/1000f;
++            var z=current.Copy();var c=character.Copy();var b=S4ZoneArtifactRules.Body(z,c);long delta=z.RunningMilliseconds-b.LastTickMilliseconds;if(delta<0||delta>10000)throw new InvalidOperationException("S4_BODY_SIMULATION_GAP");float dt=delta/1000f;var settings=z.LiveSettings;S4ZoneArtifactRules.Bind(c,settings);
+             var result=new S4ZoneBodyStep{Zone=z,Character=c,Environment=baseEnvironment};if(dt==0)return result;b.LastTickMilliseconds=z.RunningMilliseconds;
+             if(c.Vitals.Life==S2LifeState.Dead){b.DetectorActive=false;b.RechargeBatteryUid=Guid.Empty;return result;}
+             bool conscious=c.Vitals.Life==S2LifeState.Conscious&&!c.Vitals.Sleeping;
+@@ -70,7 +70,7 @@
+             {
+                 float powered=Math.Min(dt,c.DetectorChargeSeconds);c.ConsumeDetectorCharge(dt);
+                 // Scan only when that interval had battery energy. Physical source becomes common to all players.
+-                if(powered>0)foreach(var field in z.Fields)foreach(var item in field.Items){double distance=position.Distance(item.Position);if(distance<=30)result.DetectedArtifacts.Add(item.Item.Id);if(distance<=3)item.Revealed=true;}
++                if(powered>0)foreach(var field in z.Fields)foreach(var item in field.Items){double distance=position.Distance(item.Position);if(distance<=settings.DetectorMeters)result.DetectedArtifacts.Add(item.Item.Id);if(distance<=settings.RevealMeters)item.Revealed=true;}
+                 if(c.DetectorChargeSeconds<=0)b.DetectorActive=false;
+             }
+             else {b.DetectorActive=false;b.OffhandUid=Guid.Empty;b.BoltOffhand=false;}
+@@ -78,18 +78,18 @@
+             {
+                 var battery=c.Items.SingleOrDefault(i=>i.Id==b.RechargeBatteryUid&&i.Template==S1ItemTemplate.Battery&&i.ParentId==Guid.Empty&&i.Slot==S1ItemSlot.Hands);
+                 if(!chargerInReach||!conscious||battery==null||position.Distance(b.RechargePosition)>.15)b.RechargeBatteryUid=Guid.Empty;
+-                else {battery.ChargeSeconds=Math.Min(3600,battery.ChargeSeconds+6*dt);if(battery.ChargeSeconds>=3600)b.RechargeBatteryUid=Guid.Empty;}
++                else {battery.ChargeSeconds=Math.Min(3600,battery.ChargeSeconds+settings.BatteryChargePerSecond*dt);if(battery.ChargeSeconds>=3600)b.RechargeBatteryUid=Guid.Empty;}
+             }
+-            var benefits=S4ZoneArtifactRules.Benefits(c,dt);float artifactRadiation=S4ZoneArtifactRules.RadiationRate(c,dt);
++            var benefits=S4ZoneArtifactRules.Benefits(c,settings.ArtifactDrainPerSecond*dt);float artifactRadiation=S4ZoneArtifactRules.RadiationRate(c,settings.ArtifactDrainPerSecond*dt);
+             // Истощение только активных мест. Нулевой Charge — инертный остаток с тем же UID; recharge API отсутствует.
+-            foreach(var item in c.Items.Where(i=>S4ZoneArtifactRules.IsActive(c,i)))item.ChargeSeconds=Math.Max(0,item.ChargeSeconds-dt);
++            foreach(var item in c.Items.Where(i=>S4ZoneArtifactRules.IsActive(c,i)))item.ChargeSeconds=Math.Max(0,item.ChargeSeconds-settings.ArtifactDrainPerSecond*dt);
+             float emissionShield=ConsumeSpecialProtection(c,S4ZoneItems.EmissionProtection,exposure.EmissionHarmSeconds);
+             float psiShield=ConsumeSpecialProtection(c,S4ZoneItems.PsiProtection,exposure.PsiStormHarmSeconds);
+             var env=baseEnvironment;env.PsiSource=exposure.PsiSource||exposure.PsiPerSecond>0||exposure.PsiStormExposedSeconds>0;
+-            // Authored event intensity: 1 dose/s; достаточная100%защита даёт ровно0 входа.
+-            env.RadiationPerSecond=exposure.RadiationPerSecond+artifactRadiation+exposure.EmissionExposedSeconds/dt*(1-emissionShield);
+-            env.PsiPerSecond=exposure.PsiPerSecond+exposure.PsiStormExposedSeconds/dt*(1-psiShield);
+-            env.RadiationReliefPerSecond=Math.Min(dt,b.RadiationMedicineSeconds)/dt*25/60;env.PsiReliefPerSecond=Math.Min(dt,b.PsiMedicineSeconds)/dt*25/60;
++            // Опубликованная интенсивность профиля; 100% защиты даёт ровно0 входа.
++            env.RadiationPerSecond=exposure.RadiationPerSecond+artifactRadiation+exposure.EmissionExposedSeconds/dt*(1-emissionShield)*settings.EmissionDosePerSecond;
++            env.PsiPerSecond=exposure.PsiPerSecond+exposure.PsiStormExposedSeconds/dt*(1-psiShield)*settings.PsiStormDosePerSecond;
++            env.RadiationReliefPerSecond=Math.Min(dt,b.RadiationMedicineSeconds)/dt*b.RadiationMedicineRate;env.PsiReliefPerSecond=Math.Min(dt,b.PsiMedicineSeconds)/dt*b.PsiMedicineRate;
+             b.RadiationMedicineSeconds=Math.Max(0,b.RadiationMedicineSeconds-dt);b.PsiMedicineSeconds=Math.Max(0,b.PsiMedicineSeconds-dt);
+             env.ArtifactStaminaRecovery=benefits.StaminaRecovery;env.ArtifactBleedingReduction=benefits.BleedingReduction;env.ArtifactTemperatureResistance=benefits.TemperatureResistance;
+             result.Environment=env;result.DirectDamage=exposure.DirectDamagePerSecond*dt;float hazard=Math.Max(c.Vitals.Radiation,c.Vitals.Psi);result.HazardSymptoms=hazard>=25;result.HazardImpairment=hazard>=50;result.ActionMultiplier=hazard>=50?.85f:1;
+@@ -101,8 +101,11 @@
+             {float usable=Math.Min(seconds,item.ChargeSeconds);shield=Math.Min(1,shield+item.H/100*usable/seconds);item.ChargeSeconds=Math.Max(0,item.ChargeSeconds-seconds);}return shield;
+         }
+         public static float WarningDistance(S4ZoneState z,S4ZonePoint serverPosition)
+-        {double distance=double.PositiveInfinity;foreach(var a in z.Anomalies)distance=Math.Min(distance,Math.Max(0,serverPosition.Distance(a.Center)-a.TriggerRadius));return distance<=15?(float)distance:-1;}
+-        public static float DamagePerSecond(S4AnomalyFamily family){switch(family){case S4AnomalyFamily.Fire:return 20;case S4AnomalyFamily.Gravity:return 35;case S4AnomalyFamily.Acid:return 12;case S4AnomalyFamily.Electric:return 45;default:throw new ArgumentOutOfRangeException(nameof(family));}}
++        {double distance=double.PositiveInfinity;foreach(var a in z.Anomalies)distance=Math.Min(distance,Math.Max(0,serverPosition.Distance(a.Center)-a.TriggerRadius));return distance<=z.LiveSettings.WarningMeters?(float)distance:-1;}
++        public static float DamagePerSecond(S4AnomalyFamily family,S4ZoneSettings settings=null)
++        {var s=settings??new S4ZoneSettings();switch(family){case S4AnomalyFamily.Fire:return s.FireDamagePerSecond;case S4AnomalyFamily.Gravity:return s.GravityDamagePerSecond;case S4AnomalyFamily.Acid:return s.AcidDamagePerSecond;case S4AnomalyFamily.Electric:return s.ElectricDamagePerSecond;default:throw new ArgumentOutOfRangeException(nameof(family));}}
++        public static long PhaseDuration(S4AnomalyFamily family,S4AnomalyPhase phase,S4ZoneSettings settings)
++        {switch(phase){case S4AnomalyPhase.Preparing:return Math.Max(1,(long)Math.Ceiling(Preparation(family)*settings.AnomalyPreparationScale));case S4AnomalyPhase.Triggered:return Math.Max(1,(long)Math.Ceiling(Active(family)*settings.AnomalyActiveScale));case S4AnomalyPhase.Recovering:return Math.Max(1,(long)Math.Ceiling(Recovery(family)*settings.AnomalyRecoveryScale));default:throw new ArgumentOutOfRangeException(nameof(phase));}}
+         static long Preparation(S4AnomalyFamily f)=>f==S4AnomalyFamily.Fire?450:f==S4AnomalyFamily.Gravity?800:f==S4AnomalyFamily.Acid?400:250;
+         static long Active(S4AnomalyFamily f)=>f==S4AnomalyFamily.Fire?1000:f==S4AnomalyFamily.Gravity?750:f==S4AnomalyFamily.Acid?3000:500;
+         static long Recovery(S4AnomalyFamily f)=>f==S4AnomalyFamily.Fire?5000:f==S4AnomalyFamily.Gravity?7000:f==S4AnomalyFamily.Acid?5000:4000;
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4ZoneState.cs
+@@ -61,6 +61,8 @@
+         public bool DetectorActive,BoltOffhand;
+         public long LastTickMilliseconds,EventAdmissionWarningEnds;
+         public float RadiationMedicineSeconds,PsiMedicineSeconds;
++        // Явные defaults мигрируют старые тела без сброса оставшегося лечения.
++        public float RadiationMedicineRate=25f/60,PsiMedicineRate=25f/60;
+         public Guid RechargeBatteryUid;
+         public S4ZonePoint RechargePosition;
+         public S4ZoneBody Copy(){var n=(S4ZoneBody)MemberwiseClone();n.RechargePosition=RechargePosition?.Copy();return n;}
+@@ -95,8 +97,12 @@
+         public Guid ServerId,LastBootId;
+         public long RunningMilliseconds,TickSequence,NextEventSequence=1,CompletedReformSequence;
+         public long NextEmissionMilliseconds,NextPsiStormMilliseconds;
++        // 0 — старый документ без sampled span; deadline не сбрасывается при миграции.
++        public long EmissionIntervalMilliseconds,PsiStormIntervalMilliseconds;
+         public uint RandomState;
+         public bool LegacyFieldImported;
++        public int LiveProfileFormat; // 0: исходный документ с прежними structural limits; 1: явная миграция.
++        public S4ZoneSettings LiveSettings=new S4ZoneSettings();
+         public S4ActiveZoneEvent Active;
+         public List<S4QueuedZoneEvent> Queue=new List<S4QueuedZoneEvent>();
+         public List<S4Anomaly> Anomalies=new List<S4Anomaly>();
+@@ -107,10 +113,13 @@
+         public List<S4ArtifactField> Fields=new List<S4ArtifactField>();
+         public Dictionary<Guid,S4ArtifactMetadata> Artifacts=new Dictionary<Guid,S4ArtifactMetadata>();
+         public Dictionary<Guid,S4ZoneBody> Bodies=new Dictionary<Guid,S4ZoneBody>();
+-        public S4ZoneState Copy(){var n=(S4ZoneState)MemberwiseClone();n.Active=Active?.Copy();n.RecentEvents=RecentEvents.Select(w=>new S4EventHarmWindow{EventId=w.EventId,Kind=w.Kind,StartMilliseconds=w.StartMilliseconds,EndMilliseconds=w.EndMilliseconds}).ToList();n.RecentAnomalies=RecentAnomalies.Select(w=>new S4AnomalyHarmWindow{AnomalyId=w.AnomalyId,StartMilliseconds=w.StartMilliseconds,EndMilliseconds=w.EndMilliseconds}).ToList();n.Bolts=Bolts.Select(b=>b.Copy()).ToList();n.Queue=Queue.Select(e=>e.Copy()).ToList();n.Anomalies=Anomalies.Select(a=>a.Copy()).ToList();n.Fields=Fields.Select(f=>f.Copy()).ToList();n.Artifacts=Artifacts.ToDictionary(p=>p.Key,p=>p.Value.Copy());n.Bodies=Bodies.ToDictionary(p=>p.Key,p=>p.Value.Copy());return n;}
++        public S4ZoneState Copy(){var n=(S4ZoneState)MemberwiseClone();n.LiveSettings=LiveSettings.Copy();n.Active=Active?.Copy();n.RecentEvents=RecentEvents.Select(w=>new S4EventHarmWindow{EventId=w.EventId,Kind=w.Kind,StartMilliseconds=w.StartMilliseconds,EndMilliseconds=w.EndMilliseconds}).ToList();n.RecentAnomalies=RecentAnomalies.Select(w=>new S4AnomalyHarmWindow{AnomalyId=w.AnomalyId,StartMilliseconds=w.StartMilliseconds,EndMilliseconds=w.EndMilliseconds}).ToList();n.Bolts=Bolts.Select(b=>b.Copy()).ToList();n.Queue=Queue.Select(e=>e.Copy()).ToList();n.Anomalies=Anomalies.Select(a=>a.Copy()).ToList();n.Fields=Fields.Select(f=>f.Copy()).ToList();n.Artifacts=Artifacts.ToDictionary(p=>p.Key,p=>p.Value.Copy());n.Bodies=Bodies.ToDictionary(p=>p.Key,p=>p.Value.Copy());return n;}
+         public void Validate()
+         {
+-            if(ServerId==Guid.Empty||RandomState==0||RunningMilliseconds<0||TickSequence<0||NextEventSequence<1||CompletedReformSequence<0||NextEmissionMilliseconds<0||NextPsiStormMilliseconds<0||Queue==null||Queue.Count>128||Anomalies==null||Anomalies.Count>8192||Fields==null||Fields.Count>4096||Artifacts==null||Bodies==null||Bolts==null||Bolts.Count>128||RecentEvents==null||RecentEvents.Count>8||RecentAnomalies==null||RecentAnomalies.Count>32768)throw new InvalidDataException("S4_ZONE_STATE");
++            if(LiveProfileFormat<0||LiveProfileFormat>1)throw new InvalidDataException("S4_ZONE_PROFILE_FORMAT");
++            if(LiveProfileFormat==0&&(Bodies==null||Bodies.Values.Any(b=>b==null||b.RadiationMedicineSeconds>60||b.PsiMedicineSeconds>60||b.RadiationMedicineRate!=25f/60||b.PsiMedicineRate!=25f/60)||Active!=null&&Active.HarmRemainingMilliseconds>180000))throw new InvalidDataException("S4_ZONE_LEGACY_PROFILE_LIMIT");
++            if(LiveSettings==null)throw new InvalidDataException("S4_ZONE_LIVE_SETTINGS");LiveSettings.Validate();
++            if(ServerId==Guid.Empty||RandomState==0||RunningMilliseconds<0||TickSequence<0||NextEventSequence<1||CompletedReformSequence<0||NextEmissionMilliseconds<0||NextPsiStormMilliseconds<0||EmissionIntervalMilliseconds<0||EmissionIntervalMilliseconds>604800000||PsiStormIntervalMilliseconds<0||PsiStormIntervalMilliseconds>604800000||Queue==null||Queue.Count>128||Anomalies==null||Anomalies.Count>8192||Fields==null||Fields.Count>4096||Artifacts==null||Bodies==null||Bolts==null||Bolts.Count>128||RecentEvents==null||RecentEvents.Count>8||RecentAnomalies==null||RecentAnomalies.Count>32768)throw new InvalidDataException("S4_ZONE_STATE");
+             if(Anomalies.Any(a=>a==null)||Fields.Any(f=>f==null)||Queue.Any(q=>q==null)||Anomalies.Select(a=>a.Id).Distinct().Count()!=Anomalies.Count||Fields.Select(f=>f.Id).Distinct().Count()!=Fields.Count||Queue.Select(e=>e.EventId).Distinct().Count()!=Queue.Count)throw new InvalidDataException("S4_ZONE_DUPLICATE");
+             var anomalyIds=new HashSet<string>(Anomalies.Select(a=>a.Id));
+             foreach(var w in RecentEvents)if(w==null||w.EventId==Guid.Empty||!Enum.IsDefined(typeof(S4ZoneEventKind),w.Kind)||w.EndMilliseconds>w.StartMilliseconds+10000||w.StartMilliseconds<Math.Max(0,RunningMilliseconds-10000)||w.EndMilliseconds>RunningMilliseconds||w.EndMilliseconds<=w.StartMilliseconds)throw new InvalidDataException("S4_EVENT_HISTORY");
+@@ -120,9 +129,9 @@
+             foreach(var a in Anomalies){Id(a.Id);a.Center.Validate();Range(a.TriggerRadius,.1f,30);Range(a.DamageRadius,a.TriggerRadius,50);if(!Enum.IsDefined(typeof(S4AnomalyFamily),a.Family)||!Enum.IsDefined(typeof(S4AnomalyPhase),a.Phase)||a.PhaseEndsMilliseconds<0)throw new InvalidDataException("S4_ANOMALY");}
+             var uids=new HashSet<Guid>();foreach(var f in Fields){Id(f.Id);if(!Enum.IsDefined(typeof(S4AnomalyFamily),f.Family)||f.SpawnPoints==null||f.SpawnPoints.Count<2||f.Items==null||f.Items.Count>2||f.LastReformSequence<0)throw new InvalidDataException("S4_FIELD");foreach(var p in f.SpawnPoints)p.Validate();foreach(var i in f.Items){if(i?.Item==null||!uids.Add(i.Item.Id)||i.Item.Id==Guid.Empty||i.Item.Template!=S1ItemTemplate.Artifact||i.Item.ParentId!=Guid.Empty||i.Item.Slot!=S1ItemSlot.Storage||i.Item.Quantity!=1||!Artifacts.ContainsKey(i.Item.Id))throw new InvalidDataException("S4_FIELD_ITEM");i.Position.Validate();Range(i.Item.ChargeSeconds,0,36000);}}
+             foreach(var pair in Artifacts){var a=pair.Value;if(a==null||pair.Key!=a.ItemUid||a.ItemUid==Guid.Empty||a.BornEvent==Guid.Empty||!Enum.IsDefined(typeof(S4ArtifactEffect),a.Effect))throw new InvalidDataException("S4_ARTIFACT_METADATA");Range(a.BenefitFraction,0,.2f);Range(a.RadiationPerSecond,0,1);}
+-            foreach(var pair in Bodies){var b=pair.Value;if(b==null||pair.Key!=b.BodyId||b.CharacterId==Guid.Empty||b.BodyId==Guid.Empty||b.LastTickMilliseconds<0||b.LastTickMilliseconds>RunningMilliseconds||b.EventAdmissionWarningEnds<0)throw new InvalidDataException("S4_ZONE_BODY");Range(b.RadiationMedicineSeconds,0,60);Range(b.PsiMedicineSeconds,0,60);if(b.RechargeBatteryUid!=Guid.Empty&&b.RechargePosition==null)throw new InvalidDataException("S4_RECHARGE");}
++            foreach(var pair in Bodies){var b=pair.Value;if(b==null||pair.Key!=b.BodyId||b.CharacterId==Guid.Empty||b.BodyId==Guid.Empty||b.LastTickMilliseconds<0||b.LastTickMilliseconds>RunningMilliseconds||b.EventAdmissionWarningEnds<0)throw new InvalidDataException("S4_ZONE_BODY");Range(b.RadiationMedicineSeconds,0,360000);Range(b.PsiMedicineSeconds,0,360000);Range(b.RadiationMedicineRate,1f/3600,100);Range(b.PsiMedicineRate,1f/3600,100);if(b.RechargeBatteryUid!=Guid.Empty&&b.RechargePosition==null)throw new InvalidDataException("S4_RECHARGE");}
+             foreach(var q in Queue){if(q.EventId==Guid.Empty||q.Sequence<1||q.Sequence>=NextEventSequence||q.NotBeforeUnixSeconds<0||!Enum.IsDefined(typeof(S4ZoneEventKind),q.Kind)||q.Source!="random"&&q.Source!="admin"&&q.Source!="calendar")throw new InvalidDataException("S4_EVENT_QUEUE");}
+-            if(Active!=null&&(Active.EventId==Guid.Empty||Active.Sequence<1||Active.Sequence>=NextEventSequence||Active.PhaseEndsMilliseconds<RunningMilliseconds||Active.HarmRemainingMilliseconds<0||Active.HarmRemainingMilliseconds>180000||!Enum.IsDefined(typeof(S4ZoneEventKind),Active.Kind)||!Enum.IsDefined(typeof(S4ZoneEventPhase),Active.Phase)))throw new InvalidDataException("S4_ACTIVE_EVENT");
++            if(Active!=null&&(Active.EventId==Guid.Empty||Active.Sequence<1||Active.Sequence>=NextEventSequence||Active.PhaseEndsMilliseconds<RunningMilliseconds||Active.PhaseEndsMilliseconds-RunningMilliseconds>3600000||Active.HarmRemainingMilliseconds<0||Active.HarmRemainingMilliseconds>3600000||!Enum.IsDefined(typeof(S4ZoneEventKind),Active.Kind)||!Enum.IsDefined(typeof(S4ZoneEventPhase),Active.Phase)))throw new InvalidDataException("S4_ACTIVE_EVENT");
+         }
+         internal static void Id(string id){if(string.IsNullOrWhiteSpace(id)||id.Length>96||id.Any(c=>!(c>='a'&&c<='z'||c>='0'&&c<='9'||c=='.'||c=='-'||c=='_')))throw new InvalidDataException("S4_ZONE_CONTENT_ID");}
+         internal static void Range(float n,float lo,float hi){if(float.IsNaN(n)||float.IsInfinity(n)||n<lo||n>hi)throw new InvalidDataException("S4_ZONE_RANGE");}
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -289,6 +289,7 @@
+         }
+         void AcceptSurvivor(Session s, ExpeditionState state, long version, string message)
+         {
++            if(S4WorldEnabled&&s3Realm?.Zone!=null)S4ZoneArtifactRules.Bind(state,s3Realm.Zone.LiveSettings);
+             SampleS4TerritoryBoundary();s.State=state;SampleS4TerritoryBoundary();s.Version=version;s.SimulationDirty=false;s.NextSnapshot=0;s.DetectorChargedAt=s.CapturedAt;
+             s.Detector=state.HandsId!=Guid.Empty&&state.HandsId==state.DetectorId&&state.DetectorChargeSeconds>0;
+             if(S4WorldEnabled)s.Detector=s.Detector&&s3Realm.Zone.Bodies.TryGetValue(state.BodyId,out var zoneBody)&&zoneBody.DetectorActive;
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
+@@ -113,7 +113,7 @@
+         async Task RunS3Calendar()
+         {
+             await s3Lane.WaitAsync(lifetime.Token);
+-            try{if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count>0)await SettleOneS3Lot();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0)await MaintainS3Calendar(true);await CheckpointS3PlayedTime();await CheckpointS4Territories();KickS4AwardDelivery();}
++            try{await DispatchS4ZoneCalendar();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count>0)await SettleOneS3Lot();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0)await MaintainS3Calendar(true);await CheckpointS3PlayedTime();await CheckpointS4Territories();KickS4AwardDelivery();}
+             catch(OperationCanceledException){}
+             catch(Exception e){Debug.LogWarning("S3_CALENDAR_PENDING "+e.GetType().Name);}
+             finally{s3MaintenanceRunning=false;s3Lane.Release();}
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
+@@ -25,7 +25,7 @@
+                 Society=S3Decode<S3SocietyState>(records[2])??S3SocietyRules.CreateState(worldId),Storage=S3Decode<S3StorageState>(records[3])??S3StorageRules.CreateState(worldId),
+                 Progress=S3Decode<S3ProgressState>(records[4])??new S3ProgressState{ServerId=worldId},Administration=S3Decode<S3AdministrationState>(records[5])??S3Administration.Create(worldId,owner),Spawn=S3Decode<S3SpawnState>(records[6])??S3SpawnRules.CreateState(worldId),
+                 Territories=S3Decode<S4TerritoryState>(records[7])??S4TerritoryRules.CreateState(worldId),Vehicles=S3Decode<S4VehicleState>(records[8])??S4VehicleRules.Create(worldId,s4TerritoryRun)};
+-            if(S4WorldEnabled){realm.Climate=RestoreS4ClimateDocument(records[10]);realm.Zone=RestoreS4ZoneDocument(records[9],realm.Climate);}
++            if(S4WorldEnabled){realm.Climate=RestoreS4ClimateDocument(records[10],realm.Administration);realm.Zone=RestoreS4ZoneDocument(records[9],realm.Climate);}
+             if(realm.Economy.ServerId!=serverId||realm.Auction.ServerId!=serverId||realm.Society.ServerId!=worldId||realm.Storage.ServerId!=worldId||realm.Progress.ServerId!=worldId||realm.Administration.ServerId!=worldId||realm.Spawn.ServerId!=worldId||realm.Territories.ServerId!=worldId||realm.Vehicles.ServerId!=worldId)throw new InvalidOperationException("S3_WORLD_NAMESPACE");
+             ApplyS3Settings(realm);economy.Validate();realm.Auction.Validate();S3SocietyRules.Validate(realm.Society);S3StorageRules.Validate(realm.Storage);S3SpawnRules.Validate(realm.Spawn,SpawnSettings(realm,Guid.Empty,null));ValidateS3LiveConfiguration(realm);S4TerritoryRules.Validate(realm.Territories,realm.Society);return realm;
+         }
+@@ -135,6 +135,7 @@
+             ApplyS3Settings(realm);S3Economy.Maintain(realm.Economy,work.Now);
+             if(ApplyS4TerritoryIntent(work,action,args)){foreach(var value in work.Characters.Values)value.Validate();return false;}
+             if(ApplyS4VehicleIntent(work,action,args))return false;
++            if(ApplyS4ZoneClimateOperator(work,action,args))return false;
+             var progressAccess=ProgressAccess(realm,work.Actor,work.Characters);var society=SocietySettings(realm,work.Characters);
+             switch(action){
+                 case "auction-money":work.Message=S3Auction.CollectMoney(realm.Auction,work.Characters,work.Actor)>0?"Начисление аукциона переведено в кошелёк":"Кошелёк заполнен или ожидающего начисления нет";break;
+@@ -174,6 +175,7 @@
+                 case "spawn-purchase":ApplyS3ServiceAction(work,"spawn-purchase",args);break;
+                 case "admin-change":case "admin-role":case "admin-money":{
+                     S3AuditEntry entry;
++                    if(action=="admin-change"&&!S4WorldEnabled&&S4ZoneClimateConfiguration.Definitions.Any(d=>d.Key==(string)args["key"]))throw new InvalidOperationException("Настройки Зоны доступны в мире S4");
+                     if(action=="admin-change")entry=S3Administration.Change(realm.Administration,worldId,work.Actor,work.Operation,work.Now,(long?)args["revision"]??-1,(string)args["key"],(decimal?)args["value"]??-1,(string)args["reason"]);
+                     else if(action=="admin-role")entry=S3Administration.AssignRole(realm.Administration,worldId,work.Actor,work.Operation,work.Now,(long?)args["revision"]??-1,Guid.Parse((string)work.Request["_recipient"]),(S3WorldPermission)((int?)args["rights"]??0),(string)args["reason"]);
+                     else entry=S3Administration.CorrectMoney(realm.Administration,worldId,work.Characters,work.Actor,work.Operation,work.Now,(long?)args["revision"]??-1,Guid.Parse((string)work.Request["_recipient"]),(int?)args["balance"]??-1,(string)args["reason"]);
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
+@@ -34,7 +34,7 @@
+                 if(realm.Society.ServerId!=worldId||realm.Storage.ServerId!=worldId||realm.Progress.ServerId!=worldId||realm.Administration.ServerId!=worldId||realm.Economy.ServerId!=serverId||realm.Auction.ServerId!=serverId)
+                     return S3ProjectionError(operation,"Сведения относятся к другому игровому миру");
+                 long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+-                var self=actor.State.Copy();var physical=actor.Player.transform.position;self.X=physical.x;self.Y=physical.y;self.Z=physical.z;
++                var self=actor.State.Copy();if(S4WorldEnabled&&realm.Zone!=null)S4ZoneArtifactRules.Bind(self,realm.Zone.LiveSettings);var physical=actor.Player.transform.position;self.X=physical.x;self.Y=physical.y;self.Z=physical.z;
+                 var characters=new Dictionary<Guid,ExpeditionState>{{actor.Character,self}};
+                 var societySettings=SocietySettings(realm,characters);var storageSettings=StorageSettings(realm,characters);
+                 var group=S3SocietyRules.Membership(realm.Society,actor.Character);
+@@ -296,8 +296,9 @@
+             var admin=realm.Administration;S3WorldPermission rights=S3WorldPermission.None;
+             foreach(var permission in new[]{S3WorldPermission.Moderation,S3WorldPermission.Economy,S3WorldPermission.World,S3WorldPermission.Content,S3WorldPermission.Audit,S3WorldPermission.Roles})if(S3Administration.Has(admin,worldId,actor,permission))rights|=permission;
+             var settings=new JObject{["revision"]=rights==S3WorldPermission.None?0:admin.Revision,["rights"]=(int)rights};
+-            S3ProjectionPage(settings,"entries",S3Administration.Definitions.Where(d=>S3Administration.Has(admin,worldId,actor,d.Permission)),d=>new JObject{["key"]=d.Key,["name"]=S3ProjectionText(d.Name,100),["value"]=S3Administration.Value(admin,d.Key),["initial"]=d.Initial,["integer"]=d.Integer,["min"]=d.Minimum,["max"]=d.Maximum,["unit"]=S3ProjectionText(d.Unit,48)},budget);
++            S3ProjectionPage(settings,"entries",S3Administration.Definitions.Where(d=>(S4WorldEnabled||!d.Key.StartsWith("zone.",StringComparison.Ordinal)&&!d.Key.StartsWith("climate.",StringComparison.Ordinal))&&S3Administration.Has(admin,worldId,actor,d.Permission)),d=>new JObject{["key"]=d.Key,["name"]=S3ProjectionText(d.Name,100),["value"]=S3Administration.Value(admin,d.Key),["initial"]=d.Initial,["integer"]=d.Integer,["min"]=d.Minimum,["max"]=d.Maximum,["unit"]=S3ProjectionText(d.Unit,48)},budget);
+             reply["settings"]=settings;
++            if(S4WorldEnabled&&(rights&S3WorldPermission.World)!=0)reply["worldOperator"]=ProjectS4ZoneClimateOperator(realm);
+             if(S3Administration.Has(admin,worldId,actor,S3WorldPermission.Audit))S3ProjectionPage(reply,"audit",admin.RecentAudit.OrderByDescending(e=>e.Unix).ThenByDescending(e=>e.Revision),e=>new JObject
+             { ["unix"]=e.Unix,["actor"]=S3ProjectionCallsign(e.Actor),["action"]=S3ProjectionText(e.Action,160),["reason"]=S3ProjectionText(e.Reason,256),["before"]=S3ProjectionText(e.Before,256),["after"]=S3ProjectionText(e.After,256) },budget);
+         }
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -209,8 +209,10 @@
+                     else SendS3(session,new JObject{["error"]="Недопустимая команда"});}
+             });
+         }
+-        async Task RunS3Request(Session actor,Guid operation,JObject request)
+-        {
++        async Task RunS3Request(Session actor,Guid operation,JObject request,bool s4BoundaryHeld=false)
++        {
++            if(!s4BoundaryHeld&&S4WorldEnabled&&IsS4WorldEdit((string)request["action"]))
++            {await RunS4WorldEdit(actor,operation,request);return;}
+             await s3Lane.WaitAsync(lifetime.Token);
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+             ObserveS3AuctionRace(actor,operation,request,"lane_start");
+@@ -230,7 +232,7 @@
+                 string intent=S3Hash(request.ToString(Formatting.None));
+                 RejectS3DocumentOperationReuse(operation,action);
+                 var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
+-                if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation);replay["message"]=(string)old["message"];replay["replayed"]=true;if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,replay);return;}
++                if(previous!=null){var old=JObject.Parse(Encoding.UTF8.GetString(previous.Result));if(previous.ActorCharacterId!=actor.Character||(string)old["kind"]!="S3_INTENT_1"||(string)old["intent"]!=intent)throw new InvalidOperationException("Идентификатор операции уже принадлежит другому действию");var replay=ProjectS3(actor,operation);replay["message"]=(string)old["message"];replay["replayed"]=true;if(action=="admin-reveal")replay["detail"]=new JObject{["anonymous_author"]=await ReplayS3AnonymousReveal(actor,operation,request)};SendS3(actor,S4WorldEditReply(request,operation,replay,"Accepted"));return;}
+                 if(action=="show-documents"){ShowS3OwnDocuments(actor,operation,request,intent);return;}
+                 var resolved=await ResolveS3Request(request);
+                 var affected=S3AffectedCharacters(actor.Character,resolved).Append(actor.Character).Distinct().ToArray();
+@@ -241,16 +243,16 @@
+                     if(actor.Closing||!actor.Authority.IsActive(Time.realtimeSinceStartupAsDouble))throw new InvalidOperationException("Сессия завершена до подтверждения");
+                     await CommitS3Work(work,intent);
+                 }
+-                var reply=ProjectS3(actor,operation);if(work.Detail["transfer"] is JObject transfer){transfer.Remove("SenderId");transfer.Remove("RecipientId");}if(work.Detail["trade"] is JObject trade)trade.Remove("ActorId");reply["detail"]=work.Detail;reply["message"]=work.Message;SendS3(actor,reply);
+-            }catch(InvalidOperationException e){SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["error"]=e.Message});}
+-            catch(DBConcurrencyException){SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["error"]="Объект изменился. Обновите окно и подтвердите заново"});}
++                var reply=ProjectS3(actor,operation);if(work.Detail["transfer"] is JObject transfer){transfer.Remove("SenderId");transfer.Remove("RecipientId");}if(work.Detail["trade"] is JObject trade)trade.Remove("ActorId");reply["detail"]=work.Detail;reply["message"]=work.Message;SendS3(actor,S4WorldEditReply(request,operation,reply,"Accepted",work));
++            }catch(InvalidOperationException e){SendS3(actor,S4WorldEditReply(request,operation,new JObject{["operation"]=operation.ToString("D"),["error"]=e.Message},"Rejected",work));}
++            catch(DBConcurrencyException){SendS3(actor,S4WorldEditReply(request,operation,new JObject{["operation"]=operation.ToString("D"),["error"]="Объект изменился. Обновите окно и подтвердите заново"},"Rejected",work));}
+             catch(OperationCanceledException){}
+-            catch(Exception e){Debug.LogWarning("S3_REQUEST_FAILED "+e.GetType().Name);SendS3(actor,new JObject{["operation"]=operation.ToString("D"),["error"]="Операция не подтверждена. Повторите с тем же идентификатором"});}
++            catch(Exception e){Debug.LogWarning("S3_REQUEST_FAILED "+e.GetType().Name);SendS3(actor,S4WorldEditReply(request,operation,new JObject{["operation"]=operation.ToString("D"),["error"]="Операция не подтверждена. Повторите с тем же идентификатором"},"RetrySameOperation",work));}
+             finally{
+ #if UNITY_SERVER && (DEVELOPMENT_BUILD || UNITY_EDITOR)
+                 ObserveS3AuctionRace(actor,operation,request,"terminal");
+ #endif
+-                UnlockS3Work(work);s3Lane.Release();s3Queued--;}
++                if(!s4WorldEditQuarantined){UnlockS3Work(work);s3Lane.Release();}s3Queued--;}
+         }
+         async Task<S3Work> LockS3Work(Guid actor,Guid operation,JObject request,IEnumerable<Guid> affected)
+         {
+@@ -274,6 +276,7 @@
+                     if(live!=null){state=live.State.Copy();if(live.Player!=null)Capture(live,state);version=live.Version;}
+                     else{var saved=await store.LoadAsync(worldId,id,lifetime.Token);if(saved==null)throw new InvalidOperationException("Персонаж отсутствует в этом мире");state=ExpeditionState.Decode(saved.State);version=saved.Version;}
+                     if(state.CharacterId!=id)throw new InvalidOperationException("S3_CHARACTER_NAMESPACE");
++                    if(S4WorldEnabled)S4ZoneArtifactRules.Bind(state,S4Profile(work.Realm).Zone());
+                     work.Characters.Add(id,state);work.Versions.Add(id,version);work.Before.Add(id,state.Encode());
+                 }
+                 return work;
+@@ -299,7 +302,9 @@
+             work.S4MenuDurableAcknowledged=true; // До публикации/presentation/Complete: durable ACK уже получен.
+             work.S4MenuDurableResult=result;
+             // Replay того же immutable request также подтверждает исход при потере ответа commit.
++            if(s4WorldEditQuarantined)throw new InvalidOperationException("S4_ADMIN_COMMIT_RECOVERY_REQUIRED");
+             s3Realm=work.Realm;s3WeaponCatalogPending=false;
++            PublishS4ZoneClimateAfterAck();
+             for(int i=0;i<S3DocumentNames.Length;i++){var version=result.Entities.FirstOrDefault(x=>x.Id==S3Entity(S3DocumentNames[i]));if(version!=null)s3Versions[S3DocumentNames[i]]=version.Version;}
+             CompleteS4VehicleCommit(work);
+             foreach(var saved in result.Characters){var live=work.Sessions.FirstOrDefault(s=>s.Character==saved.Id);if(live==null)continue;
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4DedicatedZoneAuthority.cs
+@@ -21,6 +21,7 @@
+                 var s=root.sessions.Values.SingleOrDefault(x=>x.Character==characterId&&(root.CurrentS3Admission(x)||x.Detached&&Time.realtimeSinceStartupAsDouble<x.VulnerableUntil));
+                 if(s==null||s.Player==null||s.Player.Avatar==null||s.Busy&&!root.s4WorldCaptureOwners.Contains(s)||s.Freezing||root.HasQueuedCombat(s))throw new InvalidOperationException("S4_SESSION_NOT_CURRENT");
+                 if(!Guid.TryParseExact(root.S3NavigationContextFor(s,out _).Scope,"N",out var admission)||admission==Guid.Empty)throw new InvalidOperationException("S4_ADMISSION_CONTEXT_MISSING");
++                S4ZoneArtifactRules.Bind(s.State,root.S4Profile(root.s3Realm).Zone());
+                 var avatar=s.Player.Avatar;var env=climate(characterId,new S2Environment{AmbientTemperature=avatar.ServerSwimming?6:15,Sprinting=avatar.ServerIsSprinting,Swimming=avatar.ServerSwimming,Submerged=avatar.ServerHeadSubmerged,HeavyLoad=s.State.Overweight});
+                 var position=s.Player.transform.position;var exposure=localExposure(position)??throw new InvalidOperationException("S4_LOCAL_EXPOSURE_UNAVAILABLE");
+                 return new S4ZoneActor{CurrentAdmission=root.CurrentS3Admission(s),InputAllowed=!s.Player.S3ControlBlocked.Value,ServerId=root.worldId,AdmissionId=admission,Character=s.State.Copy(),CharacterVersion=s.Version,Position=position,Eye=avatar.ServerEyePosition,Environment=env,PoweredChargerInReach=poweredCharger(position),RadiationPerSecond=exposure.RadiationPerSecond,PsiPerSecond=exposure.PsiPerSecond,PsiSource=exposure.PsiSource};
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4LiveConfigurationServer.cs b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4LiveConfigurationServer.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4LiveConfigurationServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4LiveConfigurationServer.cs
+@@ -7,6 +7,8 @@
+     public sealed partial class S1Dedicated
+     {
+         S4PublishedProfile s4PublishedProfile,s4VehiclePublishedProfile;
++        S4VehicleSettings s4PreparedVehicleContent;
++        S4ClimateSettings s4PreparedClimateContent;
+         S4VehicleSettings s4VehiclePublishedSettings;
+ 
+         // Только active snapshot. Candidate commands используют отдельный accessor ниже.
+@@ -30,11 +32,11 @@
+             if(realm==null||realm.Administration==null||realm.Administration.ServerId!=worldId)
+                 throw new InvalidOperationException("S4_LIVE_WORLD");
+             // Рабочий клон с proposed revision никогда не попадает в cache active runtime.
+-            if(!ReferenceEquals(realm,s3Realm))return S4LiveConfiguration.Prepare(worldId,realm.Administration,s4VehicleBaseSettings);
++            if(!ReferenceEquals(realm,s3Realm))return S4LiveConfiguration.Prepare(worldId,realm.Administration,s4VehicleBaseSettings,s4ClimateAuthored);
+             var current=s4PublishedProfile;
+-            if(current!=null&&current.WorldId==worldId&&current.AdministrationRevision==realm.Administration.Revision)return current;
+-            var prepared=S4LiveConfiguration.Prepare(worldId,realm.Administration,s4VehicleBaseSettings);
+-            s4PublishedProfile=prepared;return prepared; // Только после полного Validate.
++            if(current!=null&&current.WorldId==worldId&&current.AdministrationRevision==realm.Administration.Revision&&ReferenceEquals(s4PreparedVehicleContent,s4VehicleBaseSettings)&&ReferenceEquals(s4PreparedClimateContent,s4ClimateAuthored))return current;
++            var prepared=S4LiveConfiguration.Prepare(worldId,realm.Administration,s4VehicleBaseSettings,s4ClimateAuthored);
++            s4PreparedVehicleContent=s4VehicleBaseSettings;s4PreparedClimateContent=s4ClimateAuthored;s4PublishedProfile=prepared;return prepared; // Только после полного Validate.
+         }
+ 
+         // Вызывается после admin-change на клоне WorldTransaction. Все старые наблюдения
+@@ -50,6 +52,7 @@
+                 new S4TerritoryCommand{Action=S4TerritoryAction.Reconfigure},context,settings));
+             work.S4Context=context;
+             ApplyS4TerritoryServices(work.Realm,work.Now);
++            RefreshS4ZoneClimateConfiguration(work,profile);
+             // Нет мутации cache, active realm или physics. Исключение отклоняет ВСЮ WorldTransaction.
+         }
+ 
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4WorldHostServer.cs
+@@ -23,7 +23,18 @@
+         readonly HashSet<Guid> s4ActiveWorldBodies=new HashSet<Guid>();
+         readonly Dictionary<Guid,S4ZoneBodyStep> s4LastBodySteps=new Dictionary<Guid,S4ZoneBodyStep>();
+         S4ZoneHostContent s4ZoneContent;
+-        S4ClimateSettings s4ClimateSettings;
++        S4ClimateSettings s4ClimateAuthored,s4ClimatePublishedSettings;
++        S4PublishedProfile s4ClimatePublishedProfile;
++        S4ClimateSettings s4ClimateSettings
++        {
++            get
++            {
++                if(s3Realm==null)return s4ClimateAuthored;
++                var profile=S4Profile(s3Realm);
++                if(!ReferenceEquals(profile,s4ClimatePublishedProfile)){s4ClimatePublishedSettings=profile.Climate();s4ClimatePublishedProfile=profile;}
++                return s4ClimatePublishedSettings;
++            }
++        }
+         S4ZoneServerBridge s4ZoneBridge;
+         S4ClimateState s4SamplingClimate;
+         bool s4WorldRunning,s4WorldFailed;
+@@ -32,13 +43,14 @@
+         S4ZoneHostContent S4HostContent=>s4ZoneContent??(s4ZoneContent=game.GetComponent<S4ZoneHostContent>()??throw new InvalidOperationException("S4_ZONE_HOST_CONTENT_REQUIRED"));
+         uint S4WorldSeed(string purpose)
+         {uint seed=BitConverter.ToUInt32(S1InventoryCatalog.DeterministicId(worldId,purpose).ToByteArray(),0);return seed==0?1:seed;}
+-        S4ClimateState RestoreS4ClimateDocument(WorldEntityRecord record)
++        S4ClimateState RestoreS4ClimateDocument(WorldEntityRecord record,S3AdministrationState administration=null)
+         {
+             if(!S4WorldEnabled)return null;
+-            s4ClimateSettings=S4HostContent.ReadClimate();
+-            var state=S3Decode<S4ClimateState>(record)??S4ClimateRules.Create(worldId,S4WorldSeed("s4-climate-seed"),s4ClimateSettings);
++            s4ClimateAuthored=s4ClimateAuthored??S4HostContent.ReadClimate();
++            var settings=S4ZoneClimateConfiguration.Climate(administration??s3Realm.Administration,s4ClimateAuthored);
++            var state=S3Decode<S4ClimateState>(record)??S4ClimateRules.Create(worldId,S4WorldSeed("s4-climate-seed"),settings);
+             if(state.ServerId!=worldId)throw new InvalidDataException("S4_CLIMATE_WORLD");
+-            S4ClimateRules.Sample(state,s4ClimateSettings,0,0,0);return state;
++            S4ClimateRules.Sample(state,settings,0,0,0);return state;
+         }
+         S4ZoneState RestoreS4ZoneDocument(WorldEntityRecord record,S4ClimateState climate)
+         {
+@@ -72,6 +84,7 @@
+                     var definition=S4HostContent.ReadDefinition();var custody=await ScanS4LegacyCustody(field.ItemId);
+                     zone=S4ZoneLegacyImport.Propose(zone,field,definition.LegacyFieldId,definition.LegacyPosition,custody);
+                 }
++                zone=S4ZoneClimateConfiguration.Reconfigure(zone,S4Profile(s3Realm).Zone());
+                 zone=S4ZoneEventRules.Restore(zone,s4WorldBoot);
+                 var writes=new[]{new EntityWrite(S3Entity("zone"),"s3-zone",s3Versions["zone"],1,S3Bytes(zone)),
+                     new EntityWrite(S3Entity("climate"),"s3-climate",s3Versions["climate"],1,S3Bytes(s3Realm.Climate))};
+@@ -150,13 +163,14 @@
+             ReferenceEquals(s.Player,player)&&ReferenceEquals(s.Authority,authority)&&s.State?.BodyId==body&&s.Version==version&&S4SimulatedBody(s);
+         void StepS4WorldHost()
+         {
++            WatchS4WorldEdit();
+             if(!S4WorldEnabled||s4WorldFailed||s4WorldRunning||s4ZoneBridge==null||stopping)return;
+             double now=Time.realtimeSinceStartupAsDouble;if(now<s4NextWorldStep)return;
+             s4NextWorldStep=now+1;s4WorldRunning=true;_ = RunS4WorldTick(now);
+         }
+-        async Task RunS4WorldTick(double sampledNow)
+-        {
+-            await s4WorldGate.WaitAsync(lifetime.Token);
++        async Task RunS4WorldTick(double sampledNow,bool gateHeld=false)
++        {
++            if(!gateHeld)await s4WorldGate.WaitAsync(lifetime.Token);
+             try
+             {
+                 // Один атомарный cut: shared clock, все затронутые тела/дозы/charge и corpses.
+@@ -223,7 +237,7 @@
+             catch(InvalidOperationException error) when(error.Message=="Сессия завершена до принятия действия"){}
+             catch(OperationCanceledException){}
+             catch(Exception error){s4WorldFailed=true;Debug.LogError("S4_WORLD_HOST_HOLD "+error.GetType().Name);_ = Shutdown();}
+-            finally{s4SamplingClimate=null;s4WorldGate.Release();s4WorldRunning=false;}
++            finally{s4SamplingClimate=null;if(!gateHeld)s4WorldGate.Release();s4WorldRunning=false;}
+         }
+         async Task AdvanceS4EmptyWorld(double sampledNow)
+         {
+diff --git a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S4ZoneServerBridge.cs
+@@ -68,7 +68,7 @@
+         public S4ZoneState Admit(S4ZoneState current,Guid actorId)
+         {
+             current.Validate();var actor=Capture(current,actorId,false);var z=current.Copy();var b=S4ZoneArtifactRules.Body(z,actor.Character);b.LastTickMilliseconds=z.RunningMilliseconds;
+-            if(z.Active!=null&&b.WarnedEvent!=z.Active.EventId){b.WarnedEvent=z.Active.EventId;b.EventAdmissionWarningEnds=checked(z.RunningMilliseconds+300000);}z.Validate();return z;
++            if(z.Active!=null&&b.WarnedEvent!=z.Active.EventId){b.WarnedEvent=z.Active.EventId;b.EventAdmissionWarningEnds=checked(z.RunningMilliseconds+z.LiveSettings.WarningMilliseconds);}z.Validate();return z;
+         }
+         public S4ZoneIntentProposal Intent(S4ZoneState current,Guid actorId,S4ZoneIntent request)
+         {
+@@ -124,12 +124,12 @@
+             foreach(var w in z.RecentAnomalies.Where(w=>w.EndMilliseconds>bodyStart))
+             {
+                 var a=z.Anomalies.Single(x=>x.Id==w.AnomalyId);if(Vector3.Distance(actor.Position,Vector(a.Center))>a.DamageRadius||!Visible(actor.Eye,Vector(a.Center)))continue;
+-                float seconds=(w.EndMilliseconds-Math.Max(bodyStart,w.StartMilliseconds))/1000f;exposure.DirectDamagePerSecond+=S4ZoneSimulation.DamagePerSecond(a.Family)*seconds/dt;
++                float seconds=(w.EndMilliseconds-Math.Max(bodyStart,w.StartMilliseconds))/1000f;exposure.DirectDamagePerSecond+=S4ZoneSimulation.DamagePerSecond(a.Family,z.LiveSettings)*seconds/dt;
+             }
+             foreach(var w in z.RecentEvents.Where(w=>w.EndMilliseconds>bodyStart))
+             {
+                 float harmful=(w.EndMilliseconds-Math.Max(bodyStart,w.StartMilliseconds))/1000f;
+-                if(body.WarnedEvent!=w.EventId){body.WarnedEvent=w.EventId;body.EventAdmissionWarningEnds=checked(frame.StartMilliseconds+300000);}
++                if(body.WarnedEvent!=w.EventId){body.WarnedEvent=w.EventId;body.EventAdmissionWarningEnds=checked(frame.StartMilliseconds+z.LiveSettings.WarningMilliseconds);}
+                 float exposed=0;if(frame.EndMilliseconds>body.EventAdmissionWarningEnds)
+                 {var shelter=shelters.Sample(actor.Eye);if(!shelter.GeometryReady)throw new InvalidOperationException("S4_ZONE_SHELTER_GEOMETRY_UNKNOWN");if(!shelter.Protected)exposed=(Math.Max(0,w.EndMilliseconds-Math.Max(bodyStart,Math.Max(w.StartMilliseconds,body.EventAdmissionWarningEnds))))/1000f;}
+                 if(w.Kind==S4ZoneEventKind.Emission){exposure.EmissionHarmSeconds+=harmful;exposure.EmissionExposedSeconds+=exposed;}else{exposure.PsiStormHarmSeconds+=harmful;exposure.PsiStormExposedSeconds+=exposed;}
+@@ -151,8 +151,8 @@
+             foreach(var anomaly in current.Anomalies)if(Vector3.Distance(actor.Position,Vector(anomaly.Center))<=60)frame.Anomalies.Add(new S4AnomalyVisualFrame{Id=anomaly.Id,Family=anomaly.Family,Phase=anomaly.Phase,Position=anomaly.Center.Copy(),PhaseEndsMilliseconds=anomaly.PhaseEndsMilliseconds});
+             foreach(var field in current.Fields)foreach(var item in field.Items)
+             {
+-                float distance=Vector3.Distance(actor.Position,Vector(item.Position));if(frame.DetectorWorking&&distance<=30)frame.DetectorSignals.Add(new S4DetectorSignal{ItemUid=item.Item.Id,DistanceMeters=distance});
+-                if(item.Revealed&&distance<=30&&Visible(actor.Eye,Vector(item.Position)))frame.PhysicalArtifacts.Add(new S4RevealedArtifactFrame{ItemUid=item.Item.Id,Position=item.Position.Copy()});
++                float distance=Vector3.Distance(actor.Position,Vector(item.Position));if(frame.DetectorWorking&&distance<=current.LiveSettings.DetectorMeters)frame.DetectorSignals.Add(new S4DetectorSignal{ItemUid=item.Item.Id,DistanceMeters=distance});
++                if(item.Revealed&&distance<=current.LiveSettings.DetectorMeters&&Visible(actor.Eye,Vector(item.Position)))frame.PhysicalArtifacts.Add(new S4RevealedArtifactFrame{ItemUid=item.Item.Id,Position=item.Position.Copy()});
+             }
+             return frame;
+         }

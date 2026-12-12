@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "status": "static-preview-reviewed-awaiting-unity-review",
+  "assetId": "full_gloves",
+  "source": {
+    "path": "assets-source/meshy/full_gloves/v1/raw/full_gloves-original.glb",
+    "sha256": "8f5732822295a9e64f595a56dc62b6e07bc8890e0957bd23a4e5ab9866a2b9aa"
+  },
+  "itemMapping": [],
+  "fbx": "work/meshy-import/s3b/prepared/full_gloves/FullGloves_StaticLODs.fbx",
+  "fbxSHA256": "4987230dd6edd3dc754cdf0d5f04eea373ed0806319d73f823119e04b367705a",
+  "authoringBlend": "work/meshy-import/s3b/prepared/full_gloves/FullGloves_StaticLODs.blend",
+  "blendSHA256": "89a4ba913d4a8829f6b8d046f5bd36b72799993ab122cfe1142f2beaef999322",
+  "fbxExportAxes": {
+    "forward": "-Z",
+    "up": "Y"
+  },
+  "scalePlan": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Длина взрослых перчаток от манжеты до пальцев; парность/rig/fit отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.25,
+    "uniformScaleToTarget": 0.16756099293426452,
+    "physicalDimensionsVerified": false
+  },
+  "uniformScaleApplied": 0.16756099293426452,
+  "pivot": "Центр основания bounds до LOD; фактический min каждого LOD указан отдельно.",
+  "maxLodBelowAuthoredBottomMeters": 0.0003457367420196533,
+  "lods": [
+    {
+      "name": "FullGloves_LOD0",
+      "budget": 25000,
+      "topology": {
+        "vertices": 12491,
+        "edges": 37500,
+        "faces": 25000,
+        "boundaryEdges": 3,
+        "nonManifoldEdgesIncludingBoundary": 6,
+        "sharpEdges": 0,
+        "connectedComponents": 2,
+        "triangles": 25000,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.15954121947288513,
+          -0.049223415553569794,
+          -4.7266483306884766e-05
+        ],
+        "max": [
+          0.15944726765155792,
+          0.04929251968860626,
+          0.24993659555912018
+        ],
+        "size": [
+          0.31898848712444305,
+          0.09851593524217606,
+          0.24998386204242706
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.31898848712444305,
+        0.24998386204242706,
+        0.09851593524217606
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "FullGloves_LOD1",
+      "budget": 9000,
+      "topology": {
+        "vertices": 4491,
+        "edges": 13500,
+        "faces": 9000,
+        "boundaryEdges": 3,
+        "nonManifoldEdgesIncludingBoundary": 6,
+        "sharpEdges": 0,
+        "connectedComponents": 2,
+        "triangles": 9000,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.15959978103637695,
+          -0.049415022134780884,
+          -0.0001051872968673706
+        ],
+        "max": [
+          0.15951229631900787,
+          0.04926154762506485,
+          0.25011369585990906
+        ],
+        "size": [
+          0.3191120773553848,
+          0.09867656975984573,
+          0.25021888315677643
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.3191120773553848,
+        0.25021888315677643,
+        0.09867656975984573
+      ],
+      "unityAxisMappingVerified": false
+    },
+    {
+      "name": "FullGloves_LOD2",
+      "budget": 2500,
+      "topology": {
+        "vertices": 1241,
+        "edges": 3750,
+        "faces": 2500,
+        "boundaryEdges": 3,
+        "nonManifoldEdgesIncludingBoundary": 6,
+        "sharpEdges": 0,
+        "connectedComponents": 2,
+        "triangles": 2500,
+        "hasCustomNormals": false
+      },
+      "boundsBlenderZUpMeters": {
+        "min": [
+          -0.1595294326543808,
+          -0.0490645095705986,
+          -0.0003457367420196533
+        ],
+        "max": [
+          0.1597183793783188,
+          0.04977446794509888,
+          0.2509538233280182
+        ],
+        "size": [
+          0.3192478120326996,
+          0.09883897751569748,
+          0.25129956007003784
+        ]
+      },
+      "visualQualityVerified": false,
+      "expectedDimensionsUnityYUpMeters": [
+        0.3192478120326996,
+        0.25129956007003784,
+        0.09883897751569748
+      ],
+      "unityAxisMappingVerified": false
+    }
+  ],
+  "materialRemap": [
+    {
+      "fbxMaterialName": "FullGloves_M0",
+      "gltfMaterialIndex": 0,
+      "pbrSource": {
+        "name": "material-0",
+        "stagedName": "m000_material-0",
+        "gltfMaterialIndex": 0,
+        "maps": {
+          "BaseColor": "textures/m000_material-0_BaseColor.png",
+          "Normal": "textures/m000_material-0_Normal.png",
+          "MetallicSmoothness": "textures/m000_material-0_MetallicSmoothness.png",
+          "AO": "textures/m000_material-0_AO.png"
+        },
+        "alphaMode": "Opaque",
+        "cutoff": 0.5,
+        "normalStrength": 1.0,
+        "normalConvention": "glTF/OpenGL+Y",
+        "occlusionStrength": 1.0,
+        "doubleSided": true,
+        "textureSlots": {
+          "BaseColor": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "MetallicRoughness": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          },
+          "Normal": {
+            "texCoord": 0,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            },
+            "extensions": {}
+          }
+        },
+        "factorsBaked": {
+          "baseColor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 1.0,
+          "roughness": 1.0
+        },
+        "unityTextureImport": {
+          "BaseColor": {
+            "sRGBTexture": true,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "Normal": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "NormalMap",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          },
+          "MetallicSmoothness": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "smoothness-data"
+          },
+          "AO": {
+            "sRGBTexture": false,
+            "alphaSource": "FromInput",
+            "alphaIsTransparency": false,
+            "textureType": "Default",
+            "flipGreenChannel": false,
+            "compression": "Uncompressed",
+            "alphaMeaning": "source-or-opaque"
+          }
+        }
+      },
+      "maps": {
+        "BaseColor": "work/meshy-import/s3b/staged/full_gloves-v1/textures/m000_material-0_BaseColor.png",
+        "Normal": "work/meshy-import/s3b/staged/full_gloves-v1/textures/m000_material-0_Normal.png",
+        "MetallicSmoothness": "work/meshy-import/s3b/staged/full_gloves-v1/textures/m000_material-0_MetallicSmoothness.png",
+        "AO": "work/meshy-import/s3b/staged/full_gloves-v1/textures/m000_material-0_AO.png"
+      }
+    }
+  ],
+  "modelImporterSettingsSuggested": {
+    "globalScale": 1,
+    "useFileScale": true,
+    "importAnimation": false,
+    "addCollider": false
+  },
+  "rawAndPbrHashesUnchanged": true,
+  "wearableRigFitVerified": false,
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "limitations": [
+    "Только static icon/held/world; rig/носимость не произведены.",
+    "UV сохранены оператором BMesh; для large source лишь ограниченная summary, не full multiset proof.",
+    "Mixed source пока использует общий angle60, не семантическое разделение материалов/панелей.",
+    "LOD0 из welded source, LOD1/2 последовательно из предыдущего LOD для ограничения RAM.",
+    "Размеры рабочие; точной метрической калибровки/fit в исходном reference не было.",
+    "Double-sided/alpha/normal/occlusion policy в PBR source требует точной настройки Unity материала."
+  ],
+  "visualReview": {
+    "disposition": "static-preview-reviewed",
+    "findings": "Две отдельные связные перчатки; пальцы разделены, в front/back крупных разрывов не видно. Перчатки не скиннены и не подогнаны к рукам.",
+    "source": "Blender LOD0 contacts plus addressed full-size previews",
+    "ownerAccepted": false
+  },
+  "lodBudgetMet": [
+    true,
+    true,
+    true
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "purpose": "devgame-s3-targeted-common-api-test-source-v1",
+  "status": "SOURCE_READY_UNTESTED_REVIEW_REQUIRED",
+  "files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/targeted-api-test/run_targeted_api.py",
+      "sha256": "f91519e071ddac04ee62539eda16bb490f69ade35c0243c3498947711181ed5d",
+      "bytes": 27937
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/targeted-api-test/README.md",
+      "sha256": "d1a4e2114a326496b33a80e07718f23e4e096060997efd18f2ad8adcfb259faa",
+      "bytes": 10828
+    }
+  ],
+  "reference_inputs": [
+    {
+      "path": "/Users/vokinsilok/DevGame/tests/s1/run_api.py",
+      "sha256": "69e42f9de21b0b5ca169db3a0bf50092c6045a0235a91bdff7f53f69c2d986f4",
+      "bytes": 8022
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/tools/s3/isolated-world.py",
+      "sha256": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+      "bytes": 29321
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/manifest-v2-alias-classification.json",
+      "sha256": "29952e00742c994a8f70234cf72b65eb3b98347e7fcbdb4a8c9ae5eb61b5fffe",
+      "bytes": 6023
+    }
+  ],
+  "product_alias_fix_v2_required": true,
+  "actual_runtime_executed": false,
+  "tests_or_compilation_executed": false,
+  "SQL_or_processes_executed": false,
+  "DB_created_or_reset_or_dropped_by_agent": false,
+  "private_bindings_created_by_agent": false,
+  "product_files_or_existing_tests_modified": false,
+  "root_already_created_namespace": {
+    "run": "t3-common-rate-r1",
+    "namespace_config_ref": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-common-rate-r1/private/config.json",
+      "sha256": "c99973a8d354878331dba28730cb4c6d64fa6f8815e4838b8e5b6da8576a1243"
+    },
+    "created_by_test": false
+  },
+  "required_rate_contract": {
+    "window_seconds": 60,
+    "window_anchor": "first_request_monotonic",
+    "queue_limit": 0,
+    "auth_login_accounts_shared_IP": 120,
+    "validated_account_shared_tokens": 120,
+    "protected_coarse_IP_before_DB": 1024,
+    "trusted_world": 4096,
+    "map_hard_cap": 4096,
+    "active_bucket_eviction": false,
+    "stamina_max": 125,
+    "hunger_thirst_max": 100
+  },
+  "required_root_config_keys": [
+    "purpose",
+    "source_review_accepted",
+    "test_source",
+    "test_manifest",
+    "namespace_config",
+    "bundle_manifest",
+    "dotnet",
+    "psql",
+    "listen_port",
+    "afterfix_sources",
+    "expected_rate_contract"
+  ],
+  "root_config_purpose": "ROOT_TARGETED_COMMON_API_AFTERFIX_V1",
+  "root_preferred_port": 5281,
+  "bundle_manifest_schema": {
+    "purpose": "ROOT_COMMON_API_TEST_BUNDLE_V1",
+    "root": "ABSOLUTE_IMMUTABLE_BUNDLE_DIRECTORY",
+    "dll": "CommonServer.dll",
+    "files": "EXACT relative_path -> SHA256 map;4..64files/total256MiB/no symlink, including schema/deps/runtimeconfig/Npgsql."
+  },
+  "execution_contract": {
+    "new_namespace_pattern": "t3-common-rate-r[1-9][0-9]{0,2}",
+    "only_common_role_DB_connected": true,
+    "initial_empty_common_tables_RO_RR_guard": true,
+    "test_never_create_drop_reset_or_reseed_DB": true,
+    "no_automatic_retry_once_marker": true,
+    "source_and_complete_binary_bundle_pins_before_stages_and_after": true,
+    "execution_cap_seconds": 165,
+    "whole_budget_seconds": 180,
+    "HTTP_timeout_seconds_max": 3,
+    "startup_seconds_max": 12,
+    "psql_RO_guard_timeout_seconds_max": 5,
+    "workers_max": 8,
+    "quota_probe_seconds_max_exclusive": 55,
+    "common_owned_SIGTERM_grace_seconds_max": 8,
+    "owned_recheck_before_forced_kill": true,
+    "forced_kill_never_counts_as_test_PASS": true,
+    "same_actual_loopback_IP": true,
+    "proxy_and_redirects": false,
+    "fake_IP_or_429_retries": false,
+    "own_common_restarts_between_stages_only": true
+  },
+  "real_HTTP_cases": [
+    "50NEW accounts via API; empty marker/role/database guarded, no direct account SQL seed.",
+    "50*(login+3catalog+issue)=250success public calls +150publiccleanup +50trustedstopped in one<55s stage; synthetic knownworld heartbeat online0/cap50 keepscatalog available.",
+    "Snapshots110/125accepted;125.001/negative/Hunger101/Thirst101/Health101/Blood5000.001/NaN/Inf rejected400; latestown125revision2 unchanged and otheraccount view empty.",
+    "ValidatedsameGuid across2distinctreal tokens:60+60catalog calls mixedcanon/trailing/casealiases; nextaliases429; otherGuid200.",
+    "Credentialshared120 includes1validlogin+119negative requests throughlogin/accounts/canonical/trailing/supportedcasealiases; every supportedalias429after120. Optionalcaseclassification is real HTTP; unsupportedcase flagged, never silently claimed tested.",
+    "2200valid trustedheartbeat200in<55s, wrongkey401before/after; cheapendpoint budget only.",
+    "1024anonymouscatalog401acrosssupportedaliases then everyalias429, noBearer/DB lookup required by source contract.",
+    "Final RO/RR proof50accounts/50stoppedleases/1snapshot125revision2; commononlyprocess stopped, DB retained."
+  ],
+  "privacy": {
+    "RESULTS_has_logical_IDs_tokens_passwords_keys_rawlogs": false,
+    "credentials_and_tokens_memory_only": true,
+    "PGpassword_and_worldkey_env_only_from_private_config": true,
+    "owned_PID_lstart_argv_audit_private0600": true,
+    "child_stdout_stderr": "DEVNULL",
+    "output_dir_mode": "0700",
+    "output_file_mode": "0600"
+  },
+  "not_verified": [
+    "Actual execution/portability/startup/durations/new DLL bundle binding.",
+    "Map4096 saturation or trusted4096 exactupperboundary (source review only).",
+    "Real50gamecapacity/renew+publish work/GPU/8h/T3/owneracceptance.",
+    "Unsupported frameworkcasealiases, if actualrouter404; requiredtrailingslash failureisFAIL."
+  ],
+  "game50_capacity_or_T3_PASS": false,
+  "validation": "Только чтение исходников и договорённость с product writer о Root-approved contract; ручной source review и SHA новых файлов. Actual Root ещё не выполнял этот test."
+}

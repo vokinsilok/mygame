@@ -1,0 +1,354 @@
+{
+  "schema": "devgame-t4-domain51-aggregate-v1",
+  "status": "PASS_DOMAIN_SCENARIOS",
+  "passed": 21,
+  "failed": 0,
+  "assertions": 83,
+  "rejectionCategoriesVerified": 22,
+  "synthetic": true,
+  "existingSaveRead": false,
+  "sourceFilesLinked": 50,
+  "manifestPath": "apps/unity/DevGame/Assets/DevGame/S4/OriginalWorld/original-002/manifest-runtime.json",
+  "manifestSha256": "a9c17faf057db826f3fb40bd29a9b1e419fee16c177999e3b6aa24d634e141ab",
+  "resourceSignature": "e1af3b9ed972ae14c8358e08a827d1aa59d04e863d109aa9919d5cbc1cede2c0",
+  "linkedSourcesSha256": "35adf88f14eb7fcbdfe9425a02b1459d41d31a5fd07ac254d3204cf055b365f4",
+  "aggregation": "20 initial PASS plus targeted V07; strengthened V02/T01 replaced by address retest. Unchanged 18 case call bodies compared exactly against final source. No gameplay/DB assertion.",
+  "scenarios": [
+    {
+      "id": "R01",
+      "name": "actual51 measured manifest binding + deterministic source/item UIDs",
+      "status": "PASS",
+      "assertions": 4,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "R02",
+      "name": "partial stock preserves remaining UID; one refill per working period",
+      "status": "PASS",
+      "assertions": 5,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "R03",
+      "name": "large working-clock jump gives one bounded refill, no backlog batches",
+      "status": "PASS",
+      "assertions": 2,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "R04",
+      "name": "two actors same revision/UID: one winner, stale/replay no second credit",
+      "status": "PASS",
+      "assertions": 3,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "R05",
+      "name": "weight and 64-item refusal preserve stock/actor",
+      "status": "PASS",
+      "assertions": 5,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "R06",
+      "name": "content/clock mismatch rejected; JSON residual quantities preserved",
+      "status": "PASS",
+      "assertions": 4,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "V01",
+      "name": "factory complete exact slots and installed custody UIDs",
+      "status": "PASS",
+      "assertions": 4,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "V02",
+      "name": "personal/group leader/rank/character rights do not bleed",
+      "status": "PASS",
+      "assertions": 6,
+      "evidence": "evidence/attempt-06-rights/RESULTS.json",
+      "evidenceSha256": "599d96907006482002921df08d7e82164d446a87e1d75afb58dfdcff6b7de5ef"
+    },
+    {
+      "id": "V03",
+      "name": "driver/engine needs exact operational installed nodes",
+      "status": "PASS",
+      "assertions": 4,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "V04",
+      "name": "garage blocked by combat and live passengers",
+      "status": "PASS",
+      "assertions": 5,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "V05",
+      "name": "garage issue uses current reservation; preserves same vehicle/parts",
+      "status": "PASS",
+      "assertions": 4,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "V06",
+      "name": "repair quote matches charged completion; no new installed UID",
+      "status": "PASS",
+      "assertions": 3,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "V07",
+      "name": "work stale part/body/continuity and engine field service refuse",
+      "status": "PASS",
+      "assertions": 9,
+      "evidence": "evidence/attempt-05-v07/RESULTS.json",
+      "evidenceSha256": "481607b4e4f238fa9022fc2491f47128481fdb9810c59aaf2eb8872ed42b1706"
+    },
+    {
+      "id": "V08",
+      "name": "operation replay/fingerprint conflict and restart ownership/custody",
+      "status": "PASS",
+      "assertions": 4,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "T01",
+      "name": "admin/attack permissions, declaration replay and private progress",
+      "status": "PASS",
+      "assertions": 4,
+      "evidence": "evidence/attempt-06-rights/RESULTS.json",
+      "evidenceSha256": "599d96907006482002921df08d7e82164d446a87e1d75afb58dfdcff6b7de5ef"
+    },
+    {
+      "id": "T02",
+      "name": "25min live preparation; restart JSON suspends without offline timer drain",
+      "status": "PASS",
+      "assertions": 3,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "T03",
+      "name": "living/connected/foot participants alone earn progress and timer",
+      "status": "PASS",
+      "assertions": 3,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "T04",
+      "name": "membership boundary changes side without rewriting earlier contribution",
+      "status": "PASS",
+      "assertions": 3,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "T05",
+      "name": "running owner override refused; capture owns territory and survives JSON",
+      "status": "PASS",
+      "assertions": 4,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "J01",
+      "name": "explicit territory/settings window arrays roundtrip once without overlap",
+      "status": "PASS",
+      "assertions": 2,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    },
+    {
+      "id": "J02",
+      "name": "missing territory/settings Windows fields keep legacy default compatibility",
+      "status": "PASS",
+      "assertions": 2,
+      "evidence": "evidence/attempt-02/RESULTS.json",
+      "evidenceSha256": "7fb7330e4e1d63933ac7322c731043d90d8fc40a57d6e1b87b6f68a1fbf476f0"
+    }
+  ],
+  "rejections": [
+    {
+      "scenario": "R04",
+      "message": "stale revision",
+      "expected": "Запас изменился. Обновите окно",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "Запас изменился. Обновите окно"
+    },
+    {
+      "scenario": "R04",
+      "message": "replay same UID",
+      "expected": "Предмет уже забрали",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "Предмет уже забрали"
+    },
+    {
+      "scenario": "R05",
+      "message": "weight",
+      "expected": "Превышен допустимый вес",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "Превышен допустимый вес"
+    },
+    {
+      "scenario": "R05",
+      "message": "capacity",
+      "expected": "S1_ITEM_COUNT",
+      "actualType": "InvalidDataException",
+      "actualMessage": "S1_ITEM_COUNT"
+    },
+    {
+      "scenario": "R06",
+      "message": "clock regression",
+      "expected": "S4_RESOURCE_CLOCK_REGRESSION",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_RESOURCE_CLOCK_REGRESSION"
+    },
+    {
+      "scenario": "R06",
+      "message": "content migration",
+      "expected": "S4_RESOURCE_STATE_OR_CONTENT_MIGRATION_REQUIRED",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_RESOURCE_STATE_OR_CONTENT_MIGRATION_REQUIRED"
+    },
+    {
+      "scenario": "V01",
+      "message": "incomplete initial parts",
+      "expected": "S4_VEHICLE_REGISTER:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_REGISTER: Нужен полный набор пригодных узлов модели"
+    },
+    {
+      "scenario": "V01",
+      "message": "part/item duplicate UID",
+      "expected": "S4_VEHICLE_GLOBAL_UID:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_GLOBAL_UID: Повтор UID в мировом владении"
+    },
+    {
+      "scenario": "V02",
+      "message": "stranger cannot issue electronic rights",
+      "expected": "S4_VEHICLE_ACCESS:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_ACCESS: Нет текущего электронного права"
+    },
+    {
+      "scenario": "V03",
+      "message": "missing installed engine",
+      "expected": "S4_VEHICLE_NODES:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_NODES: Отсутствует/разрушен обязательный узел или расходник"
+    },
+    {
+      "scenario": "V04",
+      "message": "combat",
+      "expected": "S4_VEHICLE_COMBAT:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_COMBAT: Гаражная сдача запрещена в боевой период"
+    },
+    {
+      "scenario": "V04",
+      "message": "passenger",
+      "expected": "S4_VEHICLE_GARAGE:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_GARAGE: В гараж сдаётся свободный исправный транспорт"
+    },
+    {
+      "scenario": "V05",
+      "message": "wrong operation reservation",
+      "expected": "S4_VEHICLE_RESERVATION:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_RESERVATION: Не подтверждено свободное место под этот UID/OperationId"
+    },
+    {
+      "scenario": "V07",
+      "message": "installed UID changed",
+      "expected": "S4_VEHICLE_PART_CHANGED:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_PART_CHANGED: Узел изменён после начала работы"
+    },
+    {
+      "scenario": "V07",
+      "message": "context is different body",
+      "expected": "S4_VEHICLE_LIFE:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_LIFE: Требуется текущее сознательное тело"
+    },
+    {
+      "scenario": "V07",
+      "message": "work current body changed",
+      "expected": "S4_VEHICLE_WORK:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_WORK: Работа принадлежит другому телу/запуску"
+    },
+    {
+      "scenario": "V07",
+      "message": "continuity",
+      "expected": "S4_VEHICLE_CONTINUITY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_CONTINUITY: Сервер не подтвердил непрерывное действие нужной длительности"
+    },
+    {
+      "scenario": "V07",
+      "message": "engine requires workshop",
+      "expected": "S4_VEHICLE_WORKSHOP:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_WORKSHOP: Двигатель/разрушенный узел требуют мастерской"
+    },
+    {
+      "scenario": "V08",
+      "message": "operation intent changed",
+      "expected": "S4_VEHICLE_REPLAY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_VEHICLE_REPLAY: OperationId принадлежит другому намерению"
+    },
+    {
+      "scenario": "T01",
+      "message": "member cannot declare without attacks permission",
+      "expected": "S4_TERRITORY_PERMISSION:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_TERRITORY_PERMISSION: Нет текущего права группы"
+    },
+    {
+      "scenario": "T01",
+      "message": "nonadmin owner edit",
+      "expected": "S4_TERRITORY_ADMIN_ONLY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_TERRITORY_ADMIN_ONLY: Требуется серверное административное право"
+    },
+    {
+      "scenario": "T05",
+      "message": "owner during running battle",
+      "expected": "S4_TERRITORY_OWNER_BUSY:",
+      "actualType": "InvalidOperationException",
+      "actualMessage": "S4_TERRITORY_OWNER_BUSY: Во время начатого боя владелец меняется только результатом боя"
+    }
+  ],
+  "sourceTransition": "SOURCE-TRANSITIONS.json",
+  "notVerified": [
+    "Unity physics/nav/actual observations",
+    "server quote-token confirmation/admission/deadline wrapper",
+    "durable WorldTransaction/DB atomicity/crash recovery",
+    "real gameplay/native multi-client/visual art",
+    "Unity JsonUtility serializer equivalence: only actual Content constructor is exercised with field-only JSON binding",
+    "No offline wallclock integration proof; resource rules receive synthetic working milliseconds",
+    "No server private quote token/quote confirmation replay and stale invalidation wrapper",
+    "No true parallel execution; serialized stale-revision interleaving is tested",
+    "Vehicle custody externalItemIds=null: local namespace only, not global unopened containers"
+  ]
+}

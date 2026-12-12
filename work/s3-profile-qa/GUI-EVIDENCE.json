@@ -1,0 +1,106 @@
+{
+  "state": "SCOPED_GUI_NONEMPTY_FRESH_UNCHANGED_AND_INTENTIONAL_CLEAR_RECONNECT_TYPED_PASS",
+  "build": "Mac23/Linux10",
+  "actions": "CUA standard keyboard Tab focus, paste biography, F6/Up/Enter confirmation, Down/Enter Save; no editor field injection or direct ProfileRpc",
+  "cases": {
+    "nonempty": {
+      "native_directory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/native-1dc7fd9873734337a12e3f93ab462ce6",
+      "native_summary_sha256": "275f7d8da1613befb883af072cb78ccd1cad688b536569f071c76fdbf4c0598d",
+      "route_complete": true,
+      "native_exit_code": 0,
+      "lease_cleanup_confirmed": true,
+      "loaded_editor": true,
+      "editor_biography": "Проверка профиля S3 R8",
+      "server_own_biography": "Проверка профиля S3 R8",
+      "client_context": "5b5d17cf081c47309954e6ef409e9d7d",
+      "actual_frame": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/native-1dc7fd9873734337a12e3f93ab462ce6/step-0016.png",
+        "sha256": "c26f413e40fec08c9f542be20b5f9b9d4edaf9d1aab0555c5b3e7aeb39fa5d1c",
+        "focused": true,
+        "actual_screen_readback": true
+      }
+    },
+    "fresh_unchanged_then_intentional_clear": {
+      "native_directory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/native-ebde564cf59c483398b237bf548f5ba6",
+      "native_summary_sha256": "354f3cba3c5dbef36affcd17bb8c5291adfcd699819fdf1fff3770586c4b572a",
+      "route_complete": true,
+      "native_exit_code": 0,
+      "lease_cleanup_confirmed": true,
+      "loaded_editor": true,
+      "editor_biography": "",
+      "server_own_biography": "",
+      "client_context": "66c7704f74be44d296b799e168096869",
+      "actual_frame": {
+        "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/native-ebde564cf59c483398b237bf548f5ba6/step-0010.png",
+        "sha256": "35035451b5941a46c6c22bf642479a6481dab50fe0c1b1e6d3152cb98d656b7d",
+        "focused": true,
+        "actual_screen_readback": true
+      }
+    },
+    "clear_fresh_reconnect": {
+      "native_directory": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/native-4e313a74b0054e4683562792fc15ccc7",
+      "native_summary_sha256": "d37675eb8390789d49e5bf5941ba55aa78298d254dccfa8adc163bd430131c3c",
+      "client_context": "3e5b3142b67c47cf97e6514093376698",
+      "loaded_editor": true,
+      "editor_biography": "",
+      "server_own_biography": "",
+      "route_complete": true,
+      "native_exit_code": 0,
+      "lease_cleanup_confirmed": true,
+      "actual_frame": {
+        "file": "step-0005.png",
+        "sha256": "4a66f3370867b534ea9b1f8d25cfd2b3948151761e240e73ee1533ab25f7843b",
+        "width": 1600,
+        "height": 900,
+        "format": "RGBA32",
+        "frame": 1033,
+        "actual_screen_readback": true,
+        "focused_at_capture": false,
+        "graphics_device": "Metal",
+        "captured_unix_seconds": 1793511234.653,
+        "warning_paint_instance": "e2001ac493104585a777c5c5892222be",
+        "warning_paint_binding_epoch": 1,
+        "avatar_camera_present": true,
+        "owner_ready_at_capture": true,
+        "warning_repaints_in_frame": []
+      },
+      "focus_verified": false,
+      "focus_note": "actual_screen_readback true, focused_at_capture false; no focused-frame PASS claimed"
+    }
+  },
+  "typed_phases": {
+    "before": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-profile-qa/typed/evidence/r8-gui-ts-v2-r1/before/summary.json",
+      "sha256": "3729e63c19acb96e8bc69b4af3fa9b91ad14df35748044ae8b33c520c58fd3d9",
+      "readonly_wrapper_completed": true
+    },
+    "nonempty": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-profile-qa/typed/evidence/r8-gui-ts-v2-r1/nonempty/summary.json",
+      "sha256": "367a7c47092f8daa139a4cf39903ff704ee5982c23172124d3eb1933b5503a4e",
+      "readonly_wrapper_completed": true
+    },
+    "unchanged": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-profile-qa/typed/evidence/r8-gui-ts-v2-r1/unchanged/summary.json",
+      "sha256": "fd6b03a9d5f88f56b9288cd3d36e5af9d0ed2fabd735ae9e4d10d5b158bdc3f2",
+      "readonly_wrapper_completed": true
+    },
+    "clear": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-profile-qa/typed/evidence/r8-gui-ts-v2-r1/clear/summary.json",
+      "sha256": "dfd8429b2e1a4c7e569caa4608e25f42357ee3720604546ce44b64f9822e002e",
+      "readonly_wrapper_completed": true,
+      "timing": "typed read began about .04s after actual final PNG; session-cleanup ordering not asserted"
+    }
+  },
+  "intentional_clear": {
+    "gui_text_selected_and_deleted": true,
+    "ordinary_confirm_and_save_pressed": true,
+    "fresh_clear_reconnect": true,
+    "typed_clear_phase": true
+  },
+  "blocked_action": null,
+  "not_verified": [
+    "same-process owner-object rebind",
+    "late-reply injected while editing"
+  ],
+  "t3_go": false
+}

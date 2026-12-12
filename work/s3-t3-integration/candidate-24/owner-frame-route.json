@@ -1,0 +1,46 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "candidate24-owner-focus-frame",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "inventory",
+      "kind": "menu",
+      "menu": "inventory"
+    },
+    {
+      "id": "focus-window",
+      "kind": "wait",
+      "seconds": 20,
+      "timeout": 25
+    },
+    {
+      "id": "focused-state",
+      "kind": "snapshot",
+      "expect": {
+        "application_focused": true,
+        "ready": true
+      }
+    },
+    {
+      "id": "inventory-frame",
+      "kind": "capture",
+      "timeout": 15
+    },
+    {
+      "id": "close-inventory",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "world-frame",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

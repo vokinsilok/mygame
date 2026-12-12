@@ -1,0 +1,45 @@
+{
+  "status": "SOURCE_WIP_NOT_COMPILED_OR_RUNTIME_PROVEN",
+  "changes": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "before": "e96a078a408d0725779b59c20e36376d44ac37011283e43e49f8e61baef1bbd7",
+      "after": "c8b37a256a45e720fa1468146cc7b17be1c7becfc00b0e4217f44414c0c30344"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "before": "7aedad29d63899184de56f0ace824731f80d1dbf452f2878eabe655e9ea85b57",
+      "after": "13c2320e250e796baffa913f4e63e5b03e765ac51b5d72a6c89e4d1fb50557da"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5S9RemotePose.cs",
+      "before": "96b0024549bd6d82b696bd14949e6cc8d7dccebc8005e6b13ae940bb7ec0a081",
+      "after": "0b27a93d6c3b4505d644ec2f3e2d2b29beea3ff2723651b57dd541e806ef7fd6"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5WeaponRenderClone.cs",
+      "before": "089ae755168eef19d225f3f92bd06819bbebd15796484d9b45413f534658c837",
+      "after": "ef7ec45fcac6fb2425b24e8720154dc50f98d0c3fa6c3bb4604cf4c13133739d"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "before": "e06838f18f7f50e45123b85df28e42b90575e221c372007ae9a88fe534831e5b",
+      "after": "6316f221582dfb6ea2c11f3b289b242dc97ddd815cec3751a55ff5ef2f7b0d6f"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1PlayerFirearmMotion.cs",
+      "before": null,
+      "after": "f2fbc840525b723dc5cb2f62c5f4a67fa8d580ecc6f3e843687e098f018b6a5a"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5FirearmMotion.cs",
+      "before": null,
+      "after": "da5788e79ab91a84a4666d6f6598b5a59e333c9882e21874bd1d8493365b19fa"
+    }
+  ],
+  "publicFields": "template, flags, quantized pitch, action timeline, ephemeral confirmed shot sequence/time; no UID/body/ammo/condition",
+  "serverGuard": "existing Owner RPC + session/authority/life/sleep/block/hand/body; shot effects after committed real projectile only; exact replay does not add effect",
+  "scope": "S9 consumer; prior weapon public presentation unchanged, native replication pending",
+  "savedWorldModified": false,
+  "fullS5Acceptance": false
+}

@@ -1,0 +1,121 @@
+{
+  "status": "bounded-plan-only-stop-before-patch",
+  "reason_to_stop": "Безопасный вариант с явной durable миграцией, сохранением входящего corpse ReceiveTree и согласованным активным UI требует минимум 7 source files; заданный предел — 6.",
+  "baseline": {
+    "prerequisite": "work/s5-completion/ammo-state/proposed/S1Inventory.cs",
+    "wg01_must_remain": true,
+    "active_source_changes": false,
+    "patch_created": false
+  },
+  "persisted_shape": {
+    "format": 6,
+    "new_format": false,
+    "new_persisted_field": false,
+    "enum_numeric_changes": false,
+    "representation": "Существующие S1InventoryItem.BoltState/ChamberState и Ammo child с ParentId=Rifle.Id, Slot=Chamber, Quantity=0/1. Никаких новых полей версии/миграции в item/save.",
+    "legacy_discriminator": "Rifle имеет Bolt=None, Chamber=None и не имеет Chamber child.",
+    "canonical_discriminator": "Rifle имеет допустимые Bolt/Chamber states и ровно один соответствующий Chamber child.",
+    "mixed_shape": "Частичное либо противоречивое состояние не чинится догадкой и не трактуется как legacy; отказ до записи."
+  },
+  "migration": [
+    "Decode и Validate читают и проверяют оба shape без изменения объектов. Миграция — отдельный proposal над копией; результат Changed/Unchanged/DeferredCapacity остаётся локальным результатом операции, не сохраняемым полем.",
+    "Для каждого legacy K1 сохранить все существующие UID, ParentId и metadata. Создать только новый технический chamber UID через существующий DeterministicId(weaponUID, \"k1-chamber-ammo-v1\"). Проверить коллизию до любой мутации; случайной подмены UID нет.",
+    "Если у присоединённого магазина N>0 патронов: скопировать template/H/M/Origin одного патрона в chamber, magazine ammo Quantity=N-1, chamber Quantity=1, root Closed/Live. Старый magazine-ammo UID сохраняется, даже когда его Quantity становится 0.",
+    "Если магазин пуст или отсутствует: chamber Quantity=0, root Closed/Empty; существующие предметы и количества не изменяются.",
+    "Инварианты: сумма Ammo Quantity до/после одинакова; масса в граммах та же; все старые UID остаются ровно по одному; H/M/Origin не объединяются с другим состоянием; повтор canonical proposal ничего не меняет.",
+    "До начала вычислить требуемое число новых chamber nodes и headroom. При превышении старого лимита 64 не обрезать список и не удалять вещи: оставить исходный legacy snapshot, пометить отложенность только выводом UI и заблокировать chamber-dependent действие до освобождения места. Допуск персонажа и операции освобождения места должны оставаться доступны.",
+    "PrepareCharacter явно применяет успешный proposal до своего early return, фиксирует его существующим CAS, затем допускает оружейные действия. SourceFormat остаётся исходным 6; нельзя подделывать его для NeedsMigration.",
+    "ReceiveTree нормализует копию входящего tree внутри receiver proposal до успешного loot/transfer commit. При capacity/UID конфликте вся передача отклоняется: corpse/source tree и receiver сохраняются. Валидатор никогда не выполняет скрытую миграцию.",
+    "Склады/трупы/торговые деревья могут читаться как legacy до явной операции передачи; исходная запись не меняется при read/hash/Stamp. Новый canonical tree переносится целиком существующими полями."
+  ],
+  "weapon_path": {
+    "swap": "Меняется только размещение существующих magazine UID. При live chamber его UID/Quantity/H/M/Origin и root chamber state сохраняются; замена магазина не подменяет патрон в патроннике.",
+    "shot": "Сервер проверяет исправное оружие в руках и Closed+Live+Quantity=1, расходует ровно chamber round, затем самозарядная подача перемещает максимум один патрон из текущего магазина с H/M/Origin; при отсутствии патрона chamber Empty. Fire не читает патрон напрямую из магазина в обход chamber.",
+    "launch": "Существующие rate/authority/muzzle checks, OperationId replay protection и launch после durable commit сохраняются. Ballistics/recoil не меняются.",
+    "manual_chamber_actions": "Если для полного пользовательского пути используются существующие OpenBolt/CloseBolt, переиспользовать числовые команды и M700-compatible перенос H/M/Origin; это дополнительно затрагивает Dedicated/Game/policy и подтверждает выход за лимит. LoadFixedRound остаётся M700-only.",
+    "ui": "Magazine count показывает только магазин; total включает chamber; reserve исключает live chamber K1/M700. До завершения отложенной миграции UI явно показывает отсутствие готового chamber path, а не выдаёт резерв за патронник."
+  },
+  "rollout": {
+    "old_decoder_forbidden": true,
+    "reason": "Старый Format6 decoder через validators отвергает K1 Bolt/Chamber и Ammo/Chamber parent. Совпадающий номер и byte layout не означают совместимость semantics.",
+    "required_gate": "Перед первым canonical write все читающие/пишущие потребители этого мира должны поддерживать dual shape; старые binary/decoder не допускать к canonical записям. Gate — согласованная версия приложения/профиля развёртывания, не новое поле save.",
+    "rollback": "Не запускать старый decoder над новыми данными и не делать wipe. Предпочтителен forward-compatible rollback build с dual reader; обратная миграция требует отдельного плана, поскольку chamber может отличаться H/M/Origin от магазина."
+  },
+  "required_source_files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs",
+      "purpose": "Поверх WG-01: отдельный K1 chamber child, feed/consume и swap без изменения патронника."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs",
+      "purpose": "Dual-shape rules, чистый proposal семантической миграции, K1 chamber/state invariants и повторное использование совместимых M700 transfer rules."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "purpose": "Разрешить Ammo/Chamber у Rifle; считать отдельно максимум один magazine и один chamber, сохранив legacy tree validation."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs",
+      "purpose": "Явный migration proposal в PrepareCharacter перед early return и durable CAS; локальный changed result, без нового сохраняемого поля."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs",
+      "purpose": "Нормализовать входящий legacy tree в receiver proposal ReceiveTree; покрыть ProposeLoot из corpse, обходящий S3ImportTree."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs",
+      "purpose": "Создание новых K1 trees; generic tree/import/sale должны сохранять chamber child и согласованное root state при возврате частей."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "purpose": "HUD и item details показывают chamber K1; AmmoReserve исключает live chamber обоих firearm, а не только M700."
+    }
+  ],
+  "reuse_or_conditional_files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs",
+      "purpose": "Сохраняются Format=6, SourceFormat и byte layout; Decode/Validate остаются без побочных эффектов."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs",
+      "purpose": "Уже проецирует WeaponBolt/WeaponChamber из HeldFirearm для K1; не требует нового wire field."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs",
+      "purpose": "Уже переносит Bolt/Chamber и всё дерево; validator принимает оба shape; исходное хранилище не мигрируется при read."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3InventoryProjectionServer.cs",
+      "purpose": "Уже выдаёт boltState/chamberState K1; если переиспользуются OpenBolt/CloseBolt, добавить K1 actions в policy."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "purpose": "Сохранить server checks и launch-after-commit. При поддержке ручного затвора K1 обобщить M700-only маршрутизацию и pending binding."
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs",
+      "purpose": "Сохранить input/RPC numeric values. При поддержке ручного затвора K1 обобщить M700-only OperateBolt binding."
+    }
+  ],
+  "evidence": [
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs:60",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs:13",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs:35",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs:65",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:41",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs:126",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs:218",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs:459",
+    "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs:381",
+    "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs:383"
+  ],
+  "verification": "Только source inspection и целостность artifacts. Тесты, Unity, сервисы и код игры не выполнялись; активные apps/packages не изменялись.",
+  "out_of_scope": [
+    "Новые категории оружия",
+    "Новые ammo types",
+    "Изменения баллистики/отдачи",
+    "Револьверы",
+    "Новая persisted schema",
+    "Массовый patch сверх шести файлов"
+  ]
+}

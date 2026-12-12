@@ -1,0 +1,19 @@
+{
+  "source_path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+  "preimage_path": "work/s3-t3-load/arrival-restore-fix-staged/before-S3WorldServer.cs",
+  "before_sha256": "084309a94bd7bc5a62ddc2699b2068e9563493e719e30d753f25750885f0930f",
+  "after_sha256": "519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17",
+  "inverse_byte_exact": true,
+  "replacements": [
+    {
+      "find": "                if(live.Player!=null&&(moved||(actorSpawnSelection&&!live.Player.Avatar.Ready.Value)))live.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);",
+      "replace": "                if(moved&&live.Player!=null)live.Player.Avatar.SetServerState(new Vector3(next.X,next.Y,next.Z),next.Health);",
+      "expected_occurrences": 1
+    },
+    {
+      "find": "                bool actorSpawnSelection=saved.Id==work.Actor&&(string)work.Request[\"action\"]==\"spawn-select\";\n                if(actorSpawnSelection){arrivalChosenThisRun.Add(saved.Id);if(live.Player!=null)live.Player.ArrivalSelectionAllowed.Value=false;}",
+      "replace": "                if(saved.Id==work.Actor&&(string)work.Request[\"action\"]==\"spawn-select\"){arrivalChosenThisRun.Add(saved.Id);if(live.Player!=null)live.Player.ArrivalSelectionAllowed.Value=false;}",
+      "expected_occurrences": 1
+    }
+  ]
+}

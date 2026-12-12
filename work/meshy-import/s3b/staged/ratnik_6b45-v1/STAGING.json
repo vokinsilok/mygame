@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "assetId": "ratnik_6b45",
+  "version": "v1",
+  "status": "staged-not-unity-verified",
+  "model": "source/raw/ratnik_6b45-original.glb",
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Высота собранного бронежилета включая воротник/паховую панель; fit отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.8,
+    "uniformScaleToTarget": 0.4205811362751699,
+    "physicalDimensionsVerified": false
+  },
+  "targetAxes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "left"
+  },
+  "itemMapping": [
+    {
+      "itemType": "ArmorVest",
+      "templateId": 28
+    }
+  ],
+  "materials": "MATERIALS.json",
+  "inspection": "INSPECTION.json",
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "taskId": "01a19775-8776-71bf-a933-0ff4dd9f0ab0",
+    "taskIdConfirmed": true
+  },
+  "sourceFiles": [
+    {
+      "source": "assets-source/meshy/ratnik_6b45/v1/READY.json",
+      "staged": "provenance/READY.json",
+      "sha256": "6949e5de3c23f7f007f8fc6014312959f7f282112478dd47d8e47d3fd8486f5a"
+    },
+    {
+      "source": "assets-source/meshy/ratnik_6b45/v1/PASSPORT.json",
+      "staged": "provenance/PASSPORT.json",
+      "sha256": "bd482ad407ec32074e6daa6de6620788ca0b337d6cbc9cb473fd8cdcd2c6051c"
+    },
+    {
+      "source": "assets-source/meshy/ratnik_6b45/v1/raw/ratnik_6b45-original.glb",
+      "staged": "source/raw/ratnik_6b45-original.glb",
+      "sha256": "430de3e3a74ea935e592f6863de6085ce470af1cdbc4881f52e912a7bd3f7f46"
+    }
+  ],
+  "textureSources": [
+    {
+      "original": "textures/original/glb-image-0.bin",
+      "sha256": "21ebb9b5849400cd1d9b48662ee843507599441cdf32b19c7c4927ffa19aa9c5",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-2.bin",
+      "sha256": "deb4e49d814cbab45e2573506bbb3706c09686faaf4ec53a60cc36f57b2e3481",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-1.bin",
+      "sha256": "a90c0b41a520088ebec07b332e932c956d529d4963c4d02afb90441b810e5dba",
+      "role": "glTF-image",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "blockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "limitations": [
+    "Геометрия, масштаб, pivot, UV/LOD/коллизии и скрытые поверхности не проверены",
+    "S3ApprovedItemImporter frozen ItemsV2 не читает этот staging manifest без отдельной адаптации",
+    "Alpha metallic-smoothness — данные; не включать alphaIsTransparency для этой карты",
+    "Исходники сохранены; преобразованы только производные PNG, координаты модели не менялись"
+  ]
+}

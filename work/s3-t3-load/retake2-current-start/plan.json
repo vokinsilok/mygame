@@ -1,0 +1,161 @@
+{
+  "purpose": "devgame-s3-retake2-ordinary-current-start-plan",
+  "state": "SOURCE_PREPARED_ROOT_REVIEW_RUNTIME_BINDING_PENDING",
+  "execution_ready": false,
+  "run": "t3-load-meshy-smoke1",
+  "run_id": "af7112888c5d475180f010240963802a",
+  "server_id": "b70abf8f-b532-4226-a60b-ed3d4200edce",
+  "docs_profiles_present": false,
+  "assigned_profile": "/Users/vokinsilok/DevGame/agents/verification/AGENTS.md",
+  "assessment": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/retake-capture-419c2f03382d4a4596a597b492703721/baseline-assessment.json",
+    "sha256": "8ed5207f17d5f2ed8eab076d7c44737156a32f54c54e79deb8cfd1177205ef1b"
+  },
+  "decoded": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/retake-capture-419c2f03382d4a4596a597b492703721/decoded-current-baseline.json",
+    "sha256": "5ec8a35f7a1e740baf3cd798400b515f975c4f933542c167cfc31eea2c84b4d1"
+  },
+  "actor0": {
+    "character_id": "f4a8e9a3-8aa8-430e-8e52-7118e2986a39",
+    "body_id": "2a4cf4cf-5b51-4215-b3cc-efb12cfc0083",
+    "public_id": "DG-18c5acc1eaf85adb2871786ceb6a5ec3",
+    "position": {
+      "x": 7.9302487,
+      "y": 0.029999703,
+      "z": 5.5252695
+    },
+    "money": 100000,
+    "ammunition": 60,
+    "general_xp": 100000,
+    "skills": {
+      "Strength": 80000,
+      "Endurance": 80000,
+      "Weapons": 80000,
+      "Medicine": 80000,
+      "Repair": 80000,
+      "Crafting": 80000,
+      "Gathering": 80000,
+      "Trading": 80000,
+      "ArtifactSearch": 80000
+    }
+  },
+  "first5_saved_positions": [
+    {
+      "ordinal": 0,
+      "position": {
+        "x": 7.9302487,
+        "y": 0.029999703,
+        "z": 5.5252695
+      }
+    },
+    {
+      "ordinal": 1,
+      "position": {
+        "x": -6.7979994,
+        "y": 0.02999971,
+        "z": -2.9999998
+      }
+    },
+    {
+      "ordinal": 2,
+      "position": {
+        "x": -3.791201,
+        "y": 0.02999977,
+        "z": -3.0
+      }
+    },
+    {
+      "ordinal": 3,
+      "position": {
+        "x": -3.061201,
+        "y": 0.02999977,
+        "z": -3.0
+      }
+    },
+    {
+      "ordinal": 4,
+      "position": {
+        "x": -0.7872017,
+        "y": 0.02999971,
+        "z": -2.9999998
+      }
+    }
+  ],
+  "route_payload": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/retake2-current-start/route-proposed.json",
+    "sha256": "e06d0bbf466ef3493b73f33866ed1ce06ae2b0252ba4c911bbb43c38d95f8086"
+  },
+  "return_waypoints_xz": [
+    [
+      7.75,
+      5.5
+    ],
+    [
+      7.75,
+      3.25
+    ],
+    [
+      9.0,
+      3.25
+    ],
+    [
+      9.0,
+      -4.0
+    ],
+    [
+      -7.8,
+      -4.0
+    ],
+    [
+      -7.8,
+      -3.0
+    ]
+  ],
+  "geometry_basis": "reverse accepted V2 east approach/perimeter, outside row z=-4; certified ordinal0 minus endpoint; no new diagonal through rows/NPCcenter",
+  "actual_return_runtime_verified": false,
+  "current_runtime_binding": null,
+  "return_first_only_marker": null,
+  "fresh_guard_binding": null,
+  "execute_only_after": "Corpse/GUI native+UI clean boundary; Root explicit current own smoke runtime/fullguard+firstonly route binding; never parallel foreground",
+  "future_private_route_copy": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/load-handoff/retake2-return0.route.json",
+  "future_root_argv": [
+    "python3",
+    "/Users/vokinsilok/DevGame/tools/s3/gameplay-probe.py",
+    "--run",
+    "t3-load-meshy-smoke1",
+    "--ordinal",
+    "0",
+    "--client",
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FrozenBuilds/Mac33/DevGameS1.app/Contents/MacOS/DevGameS3",
+    "--route",
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/load-handoff/retake2-return0.route.json",
+    "--seconds",
+    "180",
+    "--headless",
+    "--expected-owner",
+    "DG-18c5acc1eaf85adb2871786ceb6a5ec3"
+  ],
+  "per_command_seconds_max": 25,
+  "case_seconds": 180,
+  "tolerance_unchanged": 0.08,
+  "only_actor0_admitted_for_prep": true,
+  "other4_startup": "unchanged V2 local move to fixed x−.3,z−3; actual positions checked by Root before retake, no preposition/kit/reset added",
+  "post_return_required": [
+    "route_complete and all steps passed + actual endpoint snapshot, clean exit0/ownlease cleanup/logout",
+    "new readonly all50 current baseline, body/UID/items/parts/ammo/money/XP exact, legitimate pose/played/nutrition/clock receipts accounted",
+    "Root normal stop/restart same saved world if needed to avoid detached120s overlap, then fresh runtime/fullsource459/server956/defaulttraceoff/online0; not reset",
+    "reviewed externalV2 SHA carry + fresh firstonly retake2 phasebinding and samplers; only then same5/cluster5/240"
+  ],
+  "no_gate_credit_from_return_prep": true,
+  "no_threshold_or_source_or_state_mutations_by_packet": true,
+  "current_start_guard": {
+    "pinned_pose": {
+      "x": 7.9302487,
+      "y": 0.029999703,
+      "z": 5.5252695
+    },
+    "per_axis_tolerance": 0.08,
+    "executed_as_two_actual_snapshot_bounds_before_first_move": true,
+    "scope": "prep-only fail-closed; no driver/load threshold changes"
+  }
+}

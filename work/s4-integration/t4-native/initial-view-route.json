@@ -1,0 +1,32 @@
+{
+  "route_id": "t4-initial71-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "view",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 25,
+      "expect": {
+        "response.server": "627b1fae-7420-4177-9128-3ad5e7bab657"
+      }
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 20
+    },
+    {
+      "id": "frame",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ],
+  "purpose": "devgame-s3-qa-v1"
+}

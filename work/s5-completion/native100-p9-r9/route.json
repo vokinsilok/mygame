@@ -1,0 +1,238 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v100_p9_existing_weapon_keyboard_fire_r9",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 15
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 20,
+      "expect": {
+        "life": 0,
+        "money": 10736,
+        "shots": 0,
+        "weapon_template": 33,
+        "weapon_bolt": 1,
+        "weapon_chamber": 1,
+        "p9_projection.owner_ready": true
+      }
+    },
+    {
+      "id": "carrySettle",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 5
+    },
+    {
+      "id": "ownerP9Carry",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "keyboardLoadAndReload1",
+      "kind": "manual",
+      "timeout": 30,
+      "seconds": 25
+    },
+    {
+      "id": "keyboardMagazine1Ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "weapon_template": 33,
+        "last_weapon_result": 1
+      }
+    },
+    {
+      "id": "open",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "OpenBolt",
+      "operation": "a002f8fe-f1cb-50ac-a89f-df69e641f754",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0
+    },
+    {
+      "id": "close1",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "CloseBolt",
+      "operation": "5012a205-013e-5883-8cd2-f67b39128ca8",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "expect": {
+        "weapon_bolt": 1,
+        "weapon_chamber": 2
+      }
+    },
+    {
+      "id": "keyboardAim",
+      "kind": "manual",
+      "timeout": 15,
+      "seconds": 6
+    },
+    {
+      "id": "adsSettle",
+      "kind": "wait",
+      "timeout": 25,
+      "seconds": 0.3
+    },
+    {
+      "id": "ownerP9Ads",
+      "kind": "capture",
+      "timeout": 25,
+      "expect": {
+        "p9_projection.aiming": true,
+        "owner_aim_projection.camera_forward.y": {
+          "$gte": 0.4
+        }
+      }
+    },
+    {
+      "id": "keyboardLower",
+      "kind": "manual",
+      "timeout": 15,
+      "seconds": 6
+    },
+    {
+      "id": "lowerConfirmed",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "p9_projection.aiming": false
+      }
+    },
+    {
+      "id": "shot1",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "7dd5aad4-aad8-5f21-9f42-2a238f6ae154",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 1,
+      "expect": {
+        "shots": 1,
+        "weapon_bolt": 1
+      }
+    },
+    {
+      "id": "shot2",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "ec0f7965-9afb-57bf-938e-b61e8578ac05",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 1,
+      "expect": {
+        "shots": 2,
+        "weapon_bolt": 2,
+        "weapon_chamber": 1
+      }
+    },
+    {
+      "id": "replayShot1",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "7dd5aad4-aad8-5f21-9f42-2a238f6ae154",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "expect": {
+        "shots": 2,
+        "response.result": 1,
+        "response.new_timer_observed": false,
+        "weapon_bolt": 2,
+        "weapon_chamber": 1
+      },
+      "aim": {
+        "$ref": "shot1.response.sent_aim"
+      }
+    },
+    {
+      "id": "ownerP9SlideOpen",
+      "kind": "capture",
+      "timeout": 25
+    },
+    {
+      "id": "keyboardLoadAndReload2",
+      "kind": "manual",
+      "timeout": 30,
+      "seconds": 25
+    },
+    {
+      "id": "keyboardMagazine2Ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "weapon_template": 33,
+        "last_weapon_result": 1
+      }
+    },
+    {
+      "id": "close2",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "CloseBolt",
+      "operation": "7048ff14-b5d8-58e4-96e1-1be55835a6bd",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 0,
+      "expect": {
+        "weapon_bolt": 1,
+        "weapon_chamber": 2
+      }
+    },
+    {
+      "id": "shot3",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "7666d641-4a8a-5999-b4d7-803c153d81b7",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 1,
+      "expect": {
+        "shots": 3
+      }
+    },
+    {
+      "id": "shot4",
+      "kind": "weapon-action",
+      "timeout": 25,
+      "action": "Fire",
+      "operation": "8f81e60a-300e-5e50-90c2-1e06d0d7eccd",
+      "owner_nv_commit": true,
+      "expect_shots_delta": 1,
+      "expect": {
+        "shots": 4,
+        "weapon_bolt": 2,
+        "weapon_chamber": 1
+      }
+    },
+    {
+      "id": "finalHeldP9",
+      "kind": "snapshot",
+      "timeout": 25,
+      "expect": {
+        "life": 0,
+        "shots": 4,
+        "weapon_template": 33,
+        "p9_projection.owner_ready": true
+      }
+    },
+    {
+      "id": "ownerP9Final",
+      "kind": "capture",
+      "timeout": 25
+    }
+  ]
+}

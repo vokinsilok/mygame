@@ -1,0 +1,26 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs
+@@ -468,6 +468,12 @@
+                 if(!player.Avatar.Ready.Value||Capturing||player.Life.Value!=0||player.Sleeping.Value||player.ArrivalSelectionAllowed.Value||player.S3ControlBlocked.Value||game.S3Blocking||(game.Presentation?.BlocksInput??false)||(game.GetComponent<S2Hud>()?.Open??false)){Finish("movement_blocked");return;}
+                 float x=(float?)command["x"]??float.NaN,z=(float?)command["z"]??float.NaN,tolerance=(float?)command["tolerance"]??.4f;
+                 if(!float.IsFinite(x)||!float.IsFinite(z)||Math.Abs(x)>10000||Math.Abs(z)>10000||!float.IsFinite(tolerance)||tolerance<.05f||tolerance>2)throw new IOException("MOVEMENT_INVALID");
++                var stanceProperty=command.Property("stance");
++                if(stanceProperty!=null){
++                    var stanceToken=stanceProperty.Value;
++                    if(stanceToken.Type!=JTokenType.Integer||!int.TryParse(stanceToken.ToString(Formatting.None),System.Globalization.NumberStyles.Integer,System.Globalization.CultureInfo.InvariantCulture,out int posture)||posture<0||posture>2)throw new IOException("MOVEMENT_STANCE_INVALID");
++                    player.Avatar.SetDiagnosticLocomotion((DevGame.Prototype.Core.PrototypeStance)posture,false,0,0,false,false);
++                }
+                 var delta=new Vector3(x,player.Avatar.Position.Value.y,z)-player.Avatar.Position.Value;
+                 if(delta.magnitude<=tolerance){Finish("movement_arrived");return;}
+                 player.Avatar.SetDiagnosticInput(Vector2.up,Mathf.Repeat(Mathf.Atan2(delta.x,delta.z)*Mathf.Rad2Deg,360),(bool?)command["sprint"]??false);status="network_movement_input";return;
+--- a/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs
++++ b/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs
+@@ -211,7 +211,7 @@
+         private PrototypeStance diagnosticStance;
+         public void SetDiagnosticLocomotion(PrototypeStance stance,bool walk,float lean,float vertical,bool jump,bool vault)
+         {
+-            if(!IsOwner||!IsClient||(!Application.isEditor&&!Debug.isDebugBuild)||Environment.GetEnvironmentVariable("DEVGAME_SYNTHETIC_TEST")!="1"||Array.IndexOf(Environment.GetCommandLineArgs(),"--s2-gameplay-probe")<0)return;
++            if(!IsOwner||!IsClient||(!Application.isEditor&&!Debug.isDebugBuild)||Environment.GetEnvironmentVariable("DEVGAME_SYNTHETIC_TEST")!="1"||(Array.IndexOf(Environment.GetCommandLineArgs(),"--s2-gameplay-probe")<0&&Array.IndexOf(Environment.GetCommandLineArgs(),"--s3-gameplay-probe")<0))return;
+             if(!Enum.IsDefined(typeof(PrototypeStance),stance)||!float.IsFinite(lean)||!float.IsFinite(vertical))return;
+             diagnosticLocomotionActive=true;diagnosticLocomotionUntil=Time.realtimeSinceStartupAsDouble+.25;
+             diagnosticStance=stance;diagnosticWalk=walk;diagnosticLean=Mathf.Clamp(lean,-1,1);diagnosticVertical=Mathf.Clamp(vertical,-1,1);

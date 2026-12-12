@@ -1,0 +1,77 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -84,11 +84,12 @@
+                     var job = s.SurvivalJob;
+                     bool cancelled = (job.AllowsWalking ? s.Player.Avatar.ServerHorizontalSpeed > 1.6f || s.Player.Avatar.ServerIsSprinting : Vector3.Distance(job.Position, s.Player.transform.position) > .15f) || s.ExternalDamageRevision != job.ExternalDamageRevision || s.State.Vitals.Life != S2LifeState.Conscious;
+                     if(job.RepairPlan!=null&&(!S3RepairTableAvailable(s,job,false)||now>s.WorkbenchWindowUntil))cancelled=true;
+-                    if ((job.Action == S2Action.Aid || job.Action == S2Action.Revive || job.Action == S2Action.LootUnconscious || (job.Action == S2Action.StationTreatment && job.Target != ulong.MaxValue)) && (!sessions.TryGetValue(job.Target, out var target) || (target.Closing&&!target.Detached) || target.Player == null || Vector3.Distance(target.Player.transform.position, s.Player.transform.position) > 2.5f)) cancelled = true;
++                    if ((job.Action == S2Action.Aid || job.Action == S2Action.Revive || job.Action == S2Action.LootUnconscious || (job.Action == S2Action.StationTreatment && job.Target != ulong.MaxValue)) && (!sessions.TryGetValue(job.Target, out var target) || (target.Closing&&!target.Detached) || target.Player == null || S4WorldEnabled&&S4CharacterSpace(target.Character)!=S4CharacterSpace(s.Character) || Vector3.Distance(target.Player.transform.position, s.Player.transform.position) > 2.5f)) cancelled = true;
+                     if (cancelled) { TraceSurvivalQa("job-cancelled",s.Player,job.Request.ToString("D"),(int)job.Action); s.SurvivalJob = null; s.Player.ActionEnds.Value = 0; _ = CancelSurvivalJob(s,job); continue; }
+                     else if (now >= job.Due) { TraceSurvivalQa("job-due",s.Player,job.Request.ToString("D"),(int)job.Action); s.SurvivalJob = null; s.Player.ActionEnds.Value = 0; _ = FinishSurvival(s, job); continue; }
+                 }
+                 if (now - s.LastSimulation < 1 || s.State.Vitals.Life == S2LifeState.Dead) continue;
++                if(S4WorldEnabled)continue; // Единственный физиологический tick принадлежит S4 world/body commit.
+                 float dt = (float)Math.Min(10, now - s.LastSimulation); s.LastSimulation = now;
+                 try {
+                     var next = S2Rules.ProposeTick(s.State, dt, new S2Environment { AmbientTemperature = s.Player.Avatar.ServerSwimming ? 6 : 15, Sprinting = s.Player.Avatar.ServerIsSprinting, Swimming = s.Player.Avatar.ServerSwimming, Submerged = s.Player.Avatar.ServerHeadSubmerged, HeavyLoad = s.State.Overweight });
+@@ -115,6 +116,13 @@
+             TraceSurvivalQa("intent-entry",player,operation,action);
+             if (!sessions.TryGetValue(player.OwnerClientId, out var s) || s.Closing || s.State == null || !Guid.TryParse(operation, out var op) || !Guid.TryParse(item, out var uid) || !Enum.IsDefined(typeof(S2Action), action) || (bodyPart<0||bodyPart>(int)S2BodyPart.RightLeg) || s.Authority == null || !s.Authority.IsActive(Time.realtimeSinceStartupAsDouble)) return;
+             var kind = (S2Action)action;
++            // Сохранённый результат обыска читается до изменяемых ограничений входа, управления и пространства.
++            if(kind==S2Action.LootCorpse){
++                if(s.Busy||HasQueuedCombat(s)||op==Guid.Empty||Time.realtimeSinceStartupAsDouble<s.NextIntent)return;
++                s.NextIntent=Time.realtimeSinceStartupAsDouble+.12;
++                _=FinishSurvival(s,new S2ActionJob{Operation=op,Request=op,Action=kind,Item=uid,Target=target,Part=(S2BodyPart)bodyPart,Result=S1InventoryCatalog.DeterministicId(op,"result"),Position=player.transform.position,ExternalDamageRevision=s.ExternalDamageRevision});return;
++            }
++            if(S4WorldEnabled&&(kind==S2Action.ChooseArrival||kind==S2Action.Respawn)){Say(s,"Выберите точку через штатное меню входа мира");return;}
+             if(player.S3ControlBlocked.Value){TraceSurvivalQa("intent-control-blocked",player,operation,action);return;}
+             if(kind==S2Action.Purchase){Say(s,"Откройте Мир / RP → Торговля: для новой цены нужно подтверждение");return;}
+             if(s.SurvivalJob!=null&&s.SurvivalJob.Request==op){if(!SameIntent(s.SurvivalJob,kind,uid,target,(S2BodyPart)bodyPart)){Say(s,"Идентификатор действия уже относится к другому намерению");AckS3UiAction(s,op,kind,true);}return;}
+@@ -190,7 +198,7 @@
+                         duration = S2MedicalCatalog.StationDuration(s.State.Skills.MedicineXp); break;
+                 }
+                 job.AllowsWalking=kind==S2Action.Use&&selected!=null&&(selected.Template==S1ItemTemplate.Food||selected.Template==S1ItemTemplate.Water);
+-                if ((kind == S2Action.Aid || kind == S2Action.Revive || kind == S2Action.LootUnconscious) && (!sessions.TryGetValue(target, out var patient) || patient == s || patient.Player == null || (patient.Closing&&!patient.Detached) || Vector3.Distance(player.transform.position, patient.Player.transform.position) > 2.5f)) throw new InvalidOperationException("Подойдите к другому персонажу");
++                if ((kind == S2Action.Aid || kind == S2Action.Revive || kind == S2Action.LootUnconscious) && (!sessions.TryGetValue(target, out var patient) || patient == s || patient.Player == null || (patient.Closing&&!patient.Detached) || S4WorldEnabled&&S4CharacterSpace(s.Character)!=S4CharacterSpace(patient.Character) || Vector3.Distance(player.transform.position, patient.Player.transform.position) > 2.5f)) throw new InvalidOperationException("Подойдите к другому персонажу");
+                 if (duration <= 0) { _ = FinishSurvival(s, job); return; }
+                 job.Due = Time.realtimeSinceStartupAsDouble + duration; s.SurvivalJob = job;TraceSurvivalQa("job-started",player,operation,(int)kind);
+                 player.ActionDuration.Value = (float)duration; player.ActionEnds.Value = (float)(game.Network.ServerTime.Time + duration); Say(s, "Действие: " + duration.ToString("F1") + " с");
+@@ -263,6 +271,7 @@
+                 // Повторения intent не запускают доменные эффекты повторно.
+                 var old = await store.LoadWorldOperationAsync(worldId, job.Operation, lifetime.Token);
+                 if (old != null) { Say(s,ValidateSurvivalReceipt(old,s,job));uiReplayed=true;return; }
++                if(job.Action==S2Action.LootCorpse)RequireNewCorpseLootIntent(s);
+                 ExpeditionState next = s.State.Copy(); Capture(s, next); string message = "Сохранено";
+                 switch (job.Action) {
+                     case S2Action.AcceptMission: case S2Action.CompleteMission:
+@@ -311,7 +320,7 @@
+                         next = S2Rules.ProposeDamage(next, S2BodyPart.Head, 500); await RegisterDeathLocked(s, next, job.Operation,job); return;
+                     case S2Action.Aid: case S2Action.Revive: case S2Action.LootUnconscious: case S2Action.StationTreatment:
+                         if (job.Action == S2Action.StationTreatment && job.Target == ulong.MaxValue) patient = s;
+-                        else if (!sessions.TryGetValue(job.Target, out patient) || patient.Busy || HasQueuedCombat(patient) || (patient.Closing&&!patient.Detached) || patient.Player == null || Vector3.Distance(patient.Player.transform.position, s.Player.transform.position) > 2.5f) throw new InvalidOperationException("Персонаж недоступен");
++                        else if (!sessions.TryGetValue(job.Target, out patient) || patient.Busy || HasQueuedCombat(patient) || (patient.Closing&&!patient.Detached) || patient.Player == null || S4WorldEnabled&&S4CharacterSpace(patient.Character)!=S4CharacterSpace(s.Character) || Vector3.Distance(patient.Player.transform.position, s.Player.transform.position) > 2.5f) throw new InvalidOperationException("Персонаж недоступен");
+                         if (patient != s) patient.Busy = true;
+                         var target = patient == s ? next : patient.State.Copy(); if (patient != s) Capture(patient, target);
+                         S2AidProposal pair;
+@@ -363,8 +372,10 @@
+         }
+         void AcceptSurvivor(Session s, ExpeditionState state, long version, string message)
+         {
+-            s.State=state;s.Version=version;s.SimulationDirty=false;s.NextSnapshot=0;s.DetectorChargedAt=s.CapturedAt;
++            if(S4WorldEnabled&&s3Realm?.Zone!=null)S4ZoneArtifactRules.Bind(state,s3Realm.Zone.LiveSettings);
++            SampleS4TerritoryBoundary();s.State=state;SampleS4TerritoryBoundary();s.Version=version;s.SimulationDirty=false;s.NextSnapshot=0;s.DetectorChargedAt=s.CapturedAt;
+             s.Detector=state.HandsId!=Guid.Empty&&state.HandsId==state.DetectorId&&state.DetectorChargeSeconds>0;
++            if(S4WorldEnabled)s.Detector=s.Detector&&s3Realm.Zone.Bodies.TryGetValue(state.BodyId,out var zoneBody)&&zoneBody.DetectorActive;
+             if(s.Player!=null){s.Player.DetectorActive.Value=s.Detector;s.Player.Project(state,message);}
+         }
+         async Task<ExpeditionState> WriteSurvivor(Session s, ExpeditionState state, Guid operation, string message, S2ActionJob job=null,S3AuthoritativeEvent extraEvent=null)
+@@ -400,7 +411,7 @@
+             Capture(s,candidate);var proposal=S2LifeRules.ProposeDeath(candidate,operation,S1InventoryCatalog.DeterministicId(operation,"corpse"),DateTimeOffset.UtcNow);
+             var raw=new WorldTransaction(worldId,s.Character,operation,new[]{new CharacterWrite(s.Character,s.Version,ExpeditionState.Format,proposal.Character.Encode())},new[]{new EntityWrite(proposal.Corpse.Id,"corpse",0,S2Corpse.Format,proposal.Corpse.Encode(),false,DateTimeOffset.FromUnixTimeSeconds(proposal.Corpse.ExpiresUnixSeconds))},job==null?Encoding.UTF8.GetBytes("S2_DEATH_REGISTERED"):SurvivalReceipt(job,"Персонаж погиб"));
+             var interrupted=s.SurvivalJob;
+-            if(!s3Ready){var saved=await CommitWorldDurableAsync(raw,lifetime.Token);AcceptSurvivor(s,proposal.Character,saved.Characters[0].Version,"Персонаж погиб; вещи остались на теле. Возрождение через180с");}
++            if(!s3Ready){raw=await PrepareRestoreCorpseScope(raw,proposal.Character);var saved=await CommitWorldDurableAsync(raw,lifetime.Token);AcceptSurvivor(s,proposal.Character,saved.Characters[0].Version,"Персонаж погиб; вещи остались на теле. Возрождение через180с");}
+             else{
+                 var result=await CommitS3EventsAsync(raw,new Dictionary<Guid,ExpeditionState>{{s.Character,proposal.Character}},events??Array.Empty<S3AuthoritativeEvent>(),null,
+                     interrupted!=null&&interrupted.BunkerId!=Guid.Empty?(Action<S3Realm>)(r=>EditS3JobReservation(r,interrupted,false)):null);

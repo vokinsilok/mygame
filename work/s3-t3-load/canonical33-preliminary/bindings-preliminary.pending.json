@@ -1,0 +1,68 @@
+{
+  "purpose": "devgame-s3-preliminary-headless-load33-binding-v1",
+  "execution_ready": false,
+  "final_candidate_accepted": false,
+  "client_server_pair_reviewed": false,
+  "guard_sha256": "6dd72a2b4e4f60031ccef06b68ea63bd7ebe7f7632f904b8bdaed72a258f9f12",
+  "source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json",
+    "sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14"
+  },
+  "client_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+    "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+  },
+  "client_build_key": "Mac33",
+  "server_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+    "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+  },
+  "server_build_key": "LinuxARM64r18",
+  "game_assembly_sha256": "bc24911dcae8cea36fc4d3085d94fbb9709a21fad00bc832a3fde39349adebb1",
+  "compile_witness": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/compile-witness.json",
+    "sha256": "e1a2fa38aa8f24370995a917df40553896c990a31f7109ecd743fce21d316e1c"
+  },
+  "expected_counts": {
+    "source_files": 459,
+    "client_full_bundle_files": 311,
+    "server_full_bundle_files": 956
+  },
+  "load_layout": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/load-sites-s3b-r3.json",
+    "sha256": "44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64"
+  },
+  "phase_load_runtimes": {
+    "t3-load-meshy-smoke1": null,
+    "t3-load-meshy-r1": null,
+    "t3-soak-meshy-r1": null
+  },
+  "note": "Preliminary measurement authorization is separate from finalcandidate acceptance. Root explicitly authorized staging; code+actualperphasebinding review required before true. Three legacy finalflags remainfalse; phase runtimes allnull. Game33 exact, no runtime reused fromgear/corpse. No T3GO/Corpse/ordinaryLauncher/Metal acceptance.",
+  "root_reviewed_preliminary_measurement": false,
+  "measurement_mode": "headless-measurement-only-not-final-candidate-acceptance",
+  "pending_final_gates": [
+    "corpse_visual_runtime",
+    "ordinary_launcher_install_login_installed_child_cleanup",
+    "installed_child_metal20s"
+  ],
+  "accepted_scoped_visual_proofs": {
+    "main_Mac32_scoped_carry33": {
+      "path": "/Users/vokinsilok/DevGame/work/meshy-integration/evidence/Mac32-S3B-final/RESULT.json",
+      "sha256": "1964eedf54155758f76191dc335301648abb5177ebf66351b2d33192d1082303"
+    },
+    "clothing_Mac31_scoped_carry33": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-visual-two-client-staged/runner/v2-typed-and-receipts-link.json",
+      "sha256": "80e52e8b29d89496a40622b27789dd83f5dd84954353e5bc93048e28750fe3ec"
+    },
+    "gear_Mac33_actual_angle_classification": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-visual-armor-staged/evidence/Mac33-existing-gear-v2/CLASSIFICATION.json",
+      "sha256": "c464c07ede05b8ad98f00340a9a42191fc163abf1bf7d5c07cd3e3bcbc378017"
+    },
+    "gear_Mac33_actual_durable": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-r1/private/gear-durable-d981abfdf86749f6ab35c9d6df5a283e/summary.json",
+      "sha256": "3ef369647369f8aa87f974779e0a08e6abda9753db8a5c9d55de33aaf98c1a12"
+    }
+  },
+  "selected_measurement_pid": null,
+  "selected_measurement_world_log": null
+}

@@ -1,0 +1,67 @@
+{
+  "profile": "s2.0.2-dev",
+  "test_only": true,
+  "mode": "pm",
+  "elapsed_seconds": 21.102,
+  "passed": true,
+  "failure": null,
+  "observed": {
+    "offline_pm_durable_notice": true,
+    "world-restart_acknowledged": true,
+    "delivery_before_ack": true,
+    "ack_retry_confirmed": true,
+    "same_process_single_display": true,
+    "pm_counters": {
+      "deliveries": 1,
+      "duplicates": 0,
+      "displayed": 1,
+      "acks_sent": 2,
+      "acks_held": 29,
+      "confirms_received": 2,
+      "confirms_dropped": 1,
+      "confirms_accepted": 1,
+      "pending_acks": 0
+    },
+    "reconnect_without_redelivery": true
+  },
+  "clients": [
+    {
+      "samples": 3,
+      "pongs": 36,
+      "errors": 0,
+      "exit_code": 0,
+      "lease_cleanup_confirmed": true
+    },
+    {
+      "samples": 4,
+      "pongs": 5,
+      "errors": 0,
+      "exit_code": 0,
+      "lease_cleanup_confirmed": true
+    },
+    {
+      "samples": 27,
+      "pongs": 29,
+      "errors": 0,
+      "exit_code": 0,
+      "lease_cleanup_confirmed": true
+    },
+    {
+      "samples": 19,
+      "pongs": 21,
+      "errors": 0,
+      "exit_code": 0,
+      "lease_cleanup_confirmed": true
+    }
+  ],
+  "not_verified": [
+    "real_voice_devices",
+    "Windows_runtime",
+    "second_physical_computer",
+    "full_T2"
+  ],
+  "release": "s2.0.2-dev-macos-r2",
+  "sequence": 25,
+  "client_build": "Macr28",
+  "server_build": "LinuxARM64r18"
+}

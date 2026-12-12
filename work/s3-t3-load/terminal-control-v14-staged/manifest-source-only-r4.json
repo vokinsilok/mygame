@@ -1,0 +1,27 @@
+{
+  "status": "SOURCE_R4_REVIEW_PENDING_NOT_EXECUTED",
+  "r3_sha256": "adcb8504e61f2dcabe92011ea6255208c91142a3be13265d425d93ba130ee1a5",
+  "new_sha256": "15efe2e24f8ae1dbefe3fdbf32c6677f69a7c4156f1143222c9cb415098eca60",
+  "r3_to_r4_replacements": [
+    [
+      "        self._native_control_unusable = False\n",
+      "        self._native_control_unusable = False\n        self.cancelled_terminal_proof = None\n"
+    ],
+    [
+      "                await self._bounded_control_terminal(terminal, until)\n            except BaseException:",
+      "                full = await self._bounded_control_terminal(terminal, until)\n                if self.cancelled_terminal_proof is not None:\n                    raise ValueError('CANCELLED_TERMINAL_PROOF_BUDGET_EXHAUSTED')\n                # ONE raw terminal/actor \u0432\u043d\u0435 deque8: caller \u043e\u0442\u043c\u0435\u043d\u0451\u043d, \u043d\u043e ACK \u043c\u043e\u0433 \u0443\u0436\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u0442\u044c\u0441\u044f.\n                # \u041d\u0438\u043a\u0430\u043a\u043e\u0433\u043e business-success/cycle credit/retry; native action counters \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044e\u0442 \u0444\u0430\u043a\u0442.\n                if step in self.steps:\n                    self.steps.remove(step)\n                self.cancelled_terminal_proof = {\n                    'path': str(step), 'sha256': hashlib.sha256(step.read_bytes()).hexdigest(),\n                    'sequence': full['sequence'], 'kind': kind, 'operation': payload.get('operation'),\n                    'status': full['status'], 'caller_cancelled': True}\n            except BaseException:"
+    ],
+    [
+      "                'request_terminal_error': self.request_terminal_error,\n",
+      "                'request_terminal_error': self.request_terminal_error,\n                'cancelled_terminal': self.cancelled_terminal_proof,\n"
+    ]
+  ],
+  "r3_to_r4_full_inverse_exact": true,
+  "previous_manifest_sha256": "2b77187f271c637a11b7ba4581db2f6d98ce50429057c811052f36fc5662ba86",
+  "prior_v13_to_r1_r2_r3_inverses_retained": true,
+  "one_cancelled_terminal_raw_pin_per_actor_outside_deque8": true,
+  "second_pin_fails_closed_no_new_business_or_retry": true,
+  "native_ack_counter_fact_kept_no_caller_success_or_cycle_credit": true,
+  "same_deadline_14roles600_FIFO1_precision_caps_SDK_production53": true,
+  "runtime_or_capacity_PASS": false
+}

@@ -1,0 +1,47 @@
+{
+  "purpose": "FAILED50_EXACT_SETTLED_HANDS_ONLY25_AND_DEPLETED_WATER_AUDIT_SCOPE",
+  "initial_audit_failure": "CANONICAL_ITEM_DTO_13_FIELDS_25 before extraHands; preserved initial-incomplete-hands-audit-preserved",
+  "before_native": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/native-82218005796f4a148372de6df3b47d22/step-0005.json",
+    "sha256": "b1475085696bb7eb9ae813dc382df38710b0176b9da4d18ddd36a3d4cdb0c2c5"
+  },
+  "confirmed_hands_native": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/native-82218005796f4a148372de6df3b47d22/step-0006.json",
+    "sha256": "f87c794a6f8122c05d22560531ff5d74a317ddaa6284b8ce432fbd74ac7b4071"
+  },
+  "operation": "9d390467-8e48-587b-b754-b7d0103c675f",
+  "actor25_namespace_owner_protocol_exact": true,
+  "hands_item_template": 10,
+  "hands_item_uid": "172cfaa5-efd7-8a77-6022-1051a284cc53",
+  "water_unchanged_ml": 1000,
+  "no_confirmed_use_actor25": true,
+  "driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/native-first-response30-staged/load-clients-first-response30-v13.py",
+    "sha256": "13c7d65c95fdc2111ae0f7edbcf164121ce1c1c2e7aeb1f17abcf3f4e5334876"
+  },
+  "driver_order": "Hands→Use→3xwait→snapshot→supply_use_acks; final seq6 confirms Hands only",
+  "initial_expected2165_incorrect_because_two_empty_water_uids_removed": true,
+  "depleted_water_ordinals": [
+    0,
+    2
+  ],
+  "each_old_quantity1_water250_confirmedUseCount1_canonical_RemovesUID": true,
+  "actual_remaining_uids": 2163,
+  "final_replay": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-r1/private/retake-capture-e7846a376a434af2a1d4bce62c346276/canonical-consumption-replay.json",
+    "sha256": "f1b7fbd11a8e8f64e859a28b18c98171572e30c2f74bf2a621a9ecd9ddbde277"
+  },
+  "final_program": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-full50-consumption-audit/Program.cs",
+    "sha256": "7a9ee91e23cf29fee6f4f9cacbdde571561f40d311fed8e8a1cf361a6cb32cf8"
+  },
+  "initial_program": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-full50-consumption-audit/initial-incomplete-hands-audit-preserved/Program.cs",
+    "sha256": "5b8ba114b46e8adbba444c93c298b8a22cdc586487d5c1edd8e62014f26b3efa"
+  },
+  "final_assessor": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-full50-consumption-audit/assess-protected50.py",
+    "sha256": "bcc2bdfe7ef9cc9967a6f2c3bfbf11779fc03db25974d166d07e03264c93a0c4"
+  },
+  "writes_SQL_refunds_or_unconfirmed_consumption_exceptions": false
+}

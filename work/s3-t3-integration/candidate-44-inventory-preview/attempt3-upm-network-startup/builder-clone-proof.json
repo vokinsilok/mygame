@@ -1,0 +1,20 @@
+{
+  "purpose": "COHERENT44_NORMAL_UPM_BUILD_RETRY",
+  "status": "BUILD_RUNNING_NOT_PASS",
+  "base_driver_sha256": "dac4716335d353cca299c2ad7af3704829a3724ad1c4f4e18c2744930a38861d",
+  "new_driver_sha256": "94907ad1b5ec48f07d311c13450eebd8a33f4af236f10bdb99417740be65c212",
+  "literal_replacements": [
+    [
+      "'-quit','-noUpm','-job-worker-count'",
+      "'-quit','-job-worker-count'"
+    ]
+  ],
+  "inverse_exact": true,
+  "reason": "noUpm fails required package references; restore standard package resolution and allow original bounded900s build",
+  "prior_attempts_preserved": [
+    "attempt1-upm-network-startup",
+    "attempt2-noUpm-dependencies-unavailable"
+  ],
+  "manifest_and_lock_before_after_checks_retained": true,
+  "build_and_product_checks_unchanged": true
+}

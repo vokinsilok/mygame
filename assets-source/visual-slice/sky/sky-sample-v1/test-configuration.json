@@ -1,0 +1,32 @@
+{
+  "revision": "SKY-SAMPLE-v1-r1",
+  "canonicalWorld": false,
+  "latitude": 39.742476,
+  "longitude": -105.1786,
+  "utc": "2003-10-17T22:00:00Z",
+  "astronomy": "low-order NOAA solar equations; no refraction; approximate illustrative moon, synthetic stars",
+  "sunSource": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
+  "testLocationNote": "published SPA example date/location, not Zone geography; rendering uses approximate NOAA, not SPA",
+  "lowerHeightM": 1200,
+  "upperHeightM": 3800,
+  "lowerFieldPeriodM": 12000,
+  "upperFieldPeriodM": 17000,
+  "lowerWindCalmMps": [
+    5,
+    2
+  ],
+  "upperWindCalmMps": [
+    11,
+    -3
+  ],
+  "windyMultipliers": [
+    4.2,
+    3
+  ],
+  "calmTimeline": "30s normal1x, then30s astronomy720x; clouds always1x transport",
+  "windyTimeline": "60s normal1x; camera ascends2m->150m after20s",
+  "transitionTimeline": "64s normal1x; smooth weather blend8s->52s",
+  "audio": "not implemented/unverified",
+  "model": "two textured height layers, no volume/interior cloud view, global dimming/no local cloud shadows, analytic approximate sky colors/no GI/reflection update",
+  "testLocationSource": "https://www.nlr.gov/docs/fy08osti/34302.pdf appendix example; date/location reused, preview time22UTC is own observation schedule"
+}

@@ -1,0 +1,38 @@
+{
+  "purpose": "ROOT_QA_STANCE_AWARE_PROPORTIONAL_APPROACH_SOURCE",
+  "status": "WRITTEN_SOURCE_REVIEW_BUILD_PENDING",
+  "product_file": "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+  "before_sha256": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639",
+  "after_sha256": "27c87a74760f29606ff5e329632bf0bdc6e3d967fd9e5027b870a7602d2914a2",
+  "meta_sha256": "d124094127fc4ef7bf8f63183370b7abc9c5906b9bb12df80c17fbe54f37369d",
+  "v1_preserved_manifest_sha256": "7dd2176d46f5ead8ac22bb4be7deb39893e9097362cd6ff467c29044087c9f35",
+  "v1_finding": "Fixed4m approach gives prone nominal .125/s gain; can exceed existing25s tolerance.05 route from1.2m even withoutRTT",
+  "v2_delta_before": "                float amount=Mathf.Clamp01(delta.magnitude/4f);",
+  "v2_delta_after": "                var moveStance=player.Avatar.Stance.Value;\n                float approachMeters=moveStance==DevGame.Prototype.Core.PrototypeStance.Prone?.5f:moveStance==DevGame.Prototype.Core.PrototypeStance.Crouched?1.5f:4f;\n                float amount=Mathf.Clamp01(delta.magnitude/approachMeters);",
+  "inverse_to_v1_byte_exact": true,
+  "standing_crouch_prone_approach_meters": [
+    4,
+    1.5,
+    0.5
+  ],
+  "canonical_nominal_stance_speeds_mps": [
+    3.2,
+    1.2,
+    0.5
+  ],
+  "nominal_near_target_gains_per_second": [
+    0.8,
+    0.8,
+    1
+  ],
+  "diagnostic_only_development_not_server": true,
+  "ordinary_inputs_only": true,
+  "protocol_unchanged": 204,
+  "tolerance_deadline_fps_physics_or_server_caps_changed": false,
+  "actual_runtime_or_capacity_PASS": false,
+  "files": {
+    "S3GameplayProbe.before.cs": "f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639",
+    "S3GameplayProbe.after-v2.cs": "27c87a74760f29606ff5e329632bf0bdc6e3d967fd9e5027b870a7602d2914a2",
+    "change-v2.patch": "59c3d817736d3c0e71b0b93c3121a5603c06f3b35d9e50d3ee2bfd12dacd24af"
+  }
+}

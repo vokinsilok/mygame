@@ -1,0 +1,593 @@
+{
+  "kind": "vehicle",
+  "model_id": "quad",
+  "label_ru": "Квадроцикл",
+  "seats": 2,
+  "empty_chassis_kg": 295,
+  "wheel_rigs": [
+    {
+      "index": 0,
+      "mesh": "Wheel_00",
+      "pivot": "WheelAnchor_00",
+      "position_unity_m": [
+        -0.54,
+        0.3,
+        0.65
+      ],
+      "radius_m": 0.3,
+      "width_m": 0.25,
+      "steering": true,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-0"
+    },
+    {
+      "index": 1,
+      "mesh": "Wheel_01",
+      "pivot": "WheelAnchor_01",
+      "position_unity_m": [
+        0.54,
+        0.3,
+        0.65
+      ],
+      "radius_m": 0.3,
+      "width_m": 0.25,
+      "steering": true,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-1"
+    },
+    {
+      "index": 2,
+      "mesh": "Wheel_02",
+      "pivot": "WheelAnchor_02",
+      "position_unity_m": [
+        -0.54,
+        0.3,
+        -0.65
+      ],
+      "radius_m": 0.3,
+      "width_m": 0.25,
+      "steering": false,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-2"
+    },
+    {
+      "index": 3,
+      "mesh": "Wheel_03",
+      "pivot": "WheelAnchor_03",
+      "position_unity_m": [
+        0.54,
+        0.3,
+        -0.65
+      ],
+      "radius_m": 0.3,
+      "width_m": 0.25,
+      "steering": false,
+      "rotation_axis_unity": "+X",
+      "part_slot": "wheel-3"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "WheelAnchor_00",
+      "parent": "quad",
+      "local_position_unity_m": [
+        -0.54,
+        0.3,
+        0.65
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WheelAnchor_01",
+      "parent": "quad",
+      "local_position_unity_m": [
+        0.54,
+        0.3,
+        0.65
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WheelAnchor_02",
+      "parent": "quad",
+      "local_position_unity_m": [
+        -0.54,
+        0.3,
+        -0.65
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "WheelAnchor_03",
+      "parent": "quad",
+      "local_position_unity_m": [
+        0.54,
+        0.3,
+        -0.65
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_00",
+      "parent": "quad",
+      "local_position_unity_m": [
+        0,
+        0.94,
+        -0.2
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_00",
+      "parent": "Seat_00",
+      "local_position_unity_m": [
+        0,
+        0.69,
+        0.08
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_00",
+      "parent": "quad",
+      "local_position_unity_m": [
+        -0.95,
+        0.1,
+        -0.15
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Seat_01",
+      "parent": "quad",
+      "local_position_unity_m": [
+        0,
+        0.94,
+        -0.55
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Eye_01",
+      "parent": "Seat_01",
+      "local_position_unity_m": [
+        0,
+        0.69,
+        0.08
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Exit_01",
+      "parent": "quad",
+      "local_position_unity_m": [
+        0.95,
+        0.1,
+        -0.55
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SteeringPivot",
+      "parent": "quad",
+      "local_position_unity_m": [
+        0,
+        0.99,
+        0.48
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "EngineService",
+      "parent": "quad",
+      "local_position_unity_m": [
+        0.1,
+        0.56,
+        -0.05
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "BatteryService",
+      "parent": "quad",
+      "local_position_unity_m": [
+        0.35,
+        0.56,
+        -0.25
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "FuelService",
+      "parent": "quad",
+      "local_position_unity_m": [
+        -0.55,
+        0.65,
+        -0.85
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "FluidService",
+      "parent": "quad",
+      "local_position_unity_m": [
+        -0.04999999999999999,
+        0.68,
+        -0.05
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "CargoAnchor",
+      "parent": "quad",
+      "local_position_unity_m": [
+        0,
+        0.65,
+        -0.8
+      ],
+      "local_rotation_unity_deg": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "mechanical_meshes": {
+    "wheels": [
+      "Wheel_00",
+      "Wheel_01",
+      "Wheel_02",
+      "Wheel_03"
+    ],
+    "steering": "SteeringHandlebar",
+    "rotor": [],
+    "propeller": []
+  },
+  "collision_recommendation": {
+    "type": "compound_box_capsule_convex_hull; exclude glazing, cabin interior, fine details and spinning blades",
+    "wheel_colliders": "Use WheelAnchor_## centres and measured wheel radii, keep render meshes separate",
+    "mass_kg": 295,
+    "draft_m": 0,
+    "convex_hull_authoring_pending": true
+  },
+  "source_method": "original metric panel/loft/tube geometry, open glazing, driver dashboard/pedals and individual seats, separate service nodes; no external meshes",
+  "integration_status": "Blender/FBX осмотрены; Unity импорт, controller, shader, коллизии и игра не проверены",
+  "lods": [
+    {
+      "level": 0,
+      "screen_relative_transition_height": 0.45,
+      "triangles": 27020,
+      "vertices": 13856,
+      "bounds_unity_m": {
+        "min": [
+          -0.705,
+          -0.0135,
+          -1.0
+        ],
+        "max": [
+          0.705,
+          1.41,
+          0.97
+        ],
+        "size": [
+          1.41,
+          1.4235,
+          1.97
+        ]
+      },
+      "meshes": [
+        "Wheel_00",
+        "Wheel_01",
+        "Wheel_02",
+        "Wheel_03",
+        "FrameTube",
+        "FrameTube.001",
+        "FrameTube.002",
+        "FrameTube.003",
+        "FrameTube.004",
+        "FrameTube.005",
+        "Fork",
+        "FootRest",
+        "RearSuspension",
+        "SpringCoil",
+        "SpringCoil.001",
+        "SpringCoil.002",
+        "SpringCoil.003",
+        "SpringCoil.004",
+        "SpringCoil.005",
+        "Fork.001",
+        "FootRest.001",
+        "RearSuspension.001",
+        "SpringCoil.006",
+        "SpringCoil.007",
+        "SpringCoil.008",
+        "SpringCoil.009",
+        "SpringCoil.010",
+        "SpringCoil.011",
+        "Saddle",
+        "EngineBlock",
+        "CoolingFin",
+        "CoolingFin.001",
+        "CoolingFin.002",
+        "CoolingFin.003",
+        "CoolingFin.004",
+        "CoolingFin.005",
+        "CoolingFin.006",
+        "FuelTank",
+        "ExhaustPipe",
+        "MirrorStem",
+        "Mirror",
+        "MirrorStem.001",
+        "Mirror.001",
+        "Headlamp",
+        "Mudguard",
+        "Mudguard.001",
+        "Mudguard.002",
+        "Mudguard.003",
+        "CargoRack",
+        "CargoRack.001",
+        "BatteryCase",
+        "BatteryTerminal",
+        "BatteryTerminal.001",
+        "SteeringHandlebar"
+      ]
+    },
+    {
+      "level": 1,
+      "screen_relative_transition_height": 0.16,
+      "triangles": 13990,
+      "vertices": 7341,
+      "bounds_unity_m": {
+        "min": [
+          -0.70423,
+          -0.01327,
+          -0.99922
+        ],
+        "max": [
+          0.70429,
+          1.41037,
+          0.96922
+        ],
+        "size": [
+          1.40852,
+          1.42364,
+          1.96844
+        ]
+      },
+      "meshes": [
+        "Wheel_00_LOD1",
+        "Wheel_01_LOD1",
+        "Wheel_02_LOD1",
+        "Wheel_03_LOD1",
+        "FrameTube_LOD1",
+        "FrameTube.001_LOD1",
+        "FrameTube.002_LOD1",
+        "FrameTube.003_LOD1",
+        "FrameTube.004_LOD1",
+        "FrameTube.005_LOD1",
+        "Fork_LOD1",
+        "FootRest_LOD1",
+        "RearSuspension_LOD1",
+        "SpringCoil_LOD1",
+        "SpringCoil.001_LOD1",
+        "SpringCoil.002_LOD1",
+        "SpringCoil.003_LOD1",
+        "SpringCoil.004_LOD1",
+        "SpringCoil.005_LOD1",
+        "Fork.001_LOD1",
+        "FootRest.001_LOD1",
+        "RearSuspension.001_LOD1",
+        "SpringCoil.006_LOD1",
+        "SpringCoil.007_LOD1",
+        "SpringCoil.008_LOD1",
+        "SpringCoil.009_LOD1",
+        "SpringCoil.010_LOD1",
+        "SpringCoil.011_LOD1",
+        "Saddle_LOD1",
+        "EngineBlock_LOD1",
+        "CoolingFin_LOD1",
+        "CoolingFin.001_LOD1",
+        "CoolingFin.002_LOD1",
+        "CoolingFin.003_LOD1",
+        "CoolingFin.004_LOD1",
+        "CoolingFin.005_LOD1",
+        "CoolingFin.006_LOD1",
+        "FuelTank_LOD1",
+        "ExhaustPipe_LOD1",
+        "MirrorStem_LOD1",
+        "Mirror_LOD1",
+        "MirrorStem.001_LOD1",
+        "Mirror.001_LOD1",
+        "Headlamp_LOD1",
+        "Mudguard_LOD1",
+        "Mudguard.001_LOD1",
+        "Mudguard.002_LOD1",
+        "Mudguard.003_LOD1",
+        "CargoRack_LOD1",
+        "CargoRack.001_LOD1",
+        "BatteryCase_LOD1",
+        "BatteryTerminal_LOD1",
+        "BatteryTerminal.001_LOD1",
+        "SteeringHandlebar_LOD1"
+      ]
+    },
+    {
+      "level": 2,
+      "screen_relative_transition_height": 0.045,
+      "triangles": 6714,
+      "vertices": 3703,
+      "bounds_unity_m": {
+        "min": [
+          -0.70368,
+          -0.01299,
+          -0.99865
+        ],
+        "max": [
+          0.70365,
+          1.40954,
+          0.96868
+        ],
+        "size": [
+          1.40733,
+          1.42253,
+          1.96733
+        ]
+      },
+      "meshes": [
+        "Wheel_00_LOD2",
+        "Wheel_01_LOD2",
+        "Wheel_02_LOD2",
+        "Wheel_03_LOD2",
+        "FrameTube_LOD2",
+        "FrameTube.001_LOD2",
+        "FrameTube.002_LOD2",
+        "FrameTube.003_LOD2",
+        "FrameTube.004_LOD2",
+        "FrameTube.005_LOD2",
+        "Fork_LOD2",
+        "FootRest_LOD2",
+        "RearSuspension_LOD2",
+        "SpringCoil_LOD2",
+        "SpringCoil.001_LOD2",
+        "SpringCoil.002_LOD2",
+        "SpringCoil.003_LOD2",
+        "SpringCoil.004_LOD2",
+        "SpringCoil.005_LOD2",
+        "Fork.001_LOD2",
+        "FootRest.001_LOD2",
+        "RearSuspension.001_LOD2",
+        "SpringCoil.006_LOD2",
+        "SpringCoil.007_LOD2",
+        "SpringCoil.008_LOD2",
+        "SpringCoil.009_LOD2",
+        "SpringCoil.010_LOD2",
+        "SpringCoil.011_LOD2",
+        "Saddle_LOD2",
+        "EngineBlock_LOD2",
+        "CoolingFin_LOD2",
+        "CoolingFin.001_LOD2",
+        "CoolingFin.002_LOD2",
+        "CoolingFin.003_LOD2",
+        "CoolingFin.004_LOD2",
+        "CoolingFin.005_LOD2",
+        "CoolingFin.006_LOD2",
+        "FuelTank_LOD2",
+        "ExhaustPipe_LOD2",
+        "MirrorStem_LOD2",
+        "Mirror_LOD2",
+        "MirrorStem.001_LOD2",
+        "Mirror.001_LOD2",
+        "Headlamp_LOD2",
+        "Mudguard_LOD2",
+        "Mudguard.001_LOD2",
+        "Mudguard.002_LOD2",
+        "Mudguard.003_LOD2",
+        "CargoRack_LOD2",
+        "CargoRack.001_LOD2",
+        "BatteryCase_LOD2",
+        "BatteryTerminal_LOD2",
+        "BatteryTerminal.001_LOD2",
+        "SteeringHandlebar_LOD2"
+      ]
+    }
+  ],
+  "export": {
+    "unit": "metre",
+    "scale": 1,
+    "authoring": "Blender X right / -Y forward / Z up",
+    "fbx_axis_forward": "-Z",
+    "fbx_axis_up": "Y",
+    "apply_unit_scale": true,
+    "apply_scale_options": "FBX_SCALE_UNITS",
+    "add_leaf_bones": false,
+    "root_identity": true,
+    "unity_expected": "Y up / +Z forward; verify imported dimensions against bounds_unity_m"
+  },
+  "license": "../../LICENSE.txt",
+  "provenance": "Собственная геометрия/rig/keyframes/пиксели DevGame, 21.11.2026; сторонние ассеты не переносились",
+  "art_status": "рабочий игровой контент для интеграции; художественная и игровая приёмка не выполнены",
+  "generator_source_sha256": "dbfba3fc25f9092e521aaba22f0d237fbeafdacefe573c1edc388ceb79a7f79b",
+  "materials": [
+    "Lamp_Warm",
+    "Paint_ServiceOlive",
+    "Steel_Dark",
+    "Steel_Edge",
+    "TyreRubber_PBR"
+  ],
+  "files": {
+    "blend": "vehicles/quad/quad.blend",
+    "fbx": "vehicles/quad/quad.fbx",
+    "blend_sha256": "e82996fce5a818723600dfe9917c6a7013d527596e3a4bd3bb7c2657fe967ae3",
+    "fbx_sha256": "383fe07f9986fa1522775d00e607ae9557c48aca653af68f57e3c37aacb66c8d"
+  },
+  "preview": "previews/quad.png",
+  "interchange_inspection": {
+    "source_reopened": true,
+    "fbx_reimported": true,
+    "foreign_roots": 0,
+    "max_dimension_delta_m": 2.128407359247575e-07,
+    "uv_present": true,
+    "root_identity": true,
+    "report": "../../../work/s4-integration/content-production/export-inspection.json"
+  }
+}

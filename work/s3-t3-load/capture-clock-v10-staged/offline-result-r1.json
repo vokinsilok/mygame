@@ -1,0 +1,96 @@
+{
+  "status": "OFFLINE_SOURCE_REGRESSION_PASS",
+  "checks": [
+    {
+      "case": "old_actual_trace",
+      "status": "EXPECTED_FAIL",
+      "code": "NATIVE_COUNTER_REGRESSION"
+    },
+    {
+      "case": "new_actual_trace_and_active",
+      "status": "PASS",
+      "input_hz": 18.731988472622408,
+      "host_receipt_span": 0.6940000000000026,
+      "raw_server_delta": -0.6179006407099905,
+      "backsteps": 1
+    },
+    {
+      "case": "accepted_regression",
+      "status": "EXPECTED_FAIL",
+      "code": "NATIVE_COUNTER_REGRESSION"
+    },
+    {
+      "case": "frame_regression",
+      "status": "EXPECTED_FAIL",
+      "code": "NATIVE_COUNTER_REGRESSION"
+    },
+    {
+      "case": "server_nan",
+      "status": "EXPECTED_FAIL",
+      "code": "NATIVE_SERVER_CLOCK_INVALID"
+    },
+    {
+      "case": "server_infinite",
+      "status": "EXPECTED_FAIL",
+      "code": "NATIVE_SERVER_CLOCK_INVALID"
+    },
+    {
+      "case": "server_negative",
+      "status": "EXPECTED_FAIL",
+      "code": "NATIVE_SERVER_CLOCK_INVALID"
+    },
+    {
+      "case": "host_wall_jump_gt5",
+      "status": "EXPECTED_FAIL",
+      "code": "HOST_WALL_MONOTONIC_DIVERGENCE"
+    },
+    {
+      "case": "host_monotonic_regression",
+      "status": "EXPECTED_FAIL",
+      "code": "HOST_CAPTURE_CLOCK_INVALID"
+    },
+    {
+      "case": "repeated_frame_no_progress_or_backstep_duplicate",
+      "status": "PASS",
+      "history_points": 2
+    },
+    {
+      "case": "stale_status_no_progress_baseline_preserved",
+      "status": "PASS"
+    }
+  ],
+  "check_count": 11,
+  "trace": [
+    {
+      "unix": 1793892191.065,
+      "accepted": 260,
+      "frame": 1077,
+      "server": 547.7677374983455,
+      "x": 2.62319922,
+      "z": -1.5
+    },
+    {
+      "unix": 1793892191.759,
+      "accepted": 273,
+      "frame": 1115,
+      "server": 547.1498368576355,
+      "x": 2.90479875,
+      "z": -1.50000012
+    }
+  ],
+  "trace_summary_sha256": "10baed7d8c8d4ed9f35784ec4d1360bf182568587f3c01593f996da055b6d028",
+  "host_receipts": "controlled offline clock values; historical receipt times were not retained",
+  "imports": "pinned V9/V10 plus immutable SDK/isolated/metrics definitions only",
+  "native_ctor_called": false,
+  "runtime_or_network_or_sql_called": false,
+  "gameplay_pass_claimed": false,
+  "actual50_pass": false,
+  "input_hz_clock": "host_monotonic_receipt_new_frames",
+  "source_pins": {
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py": "d481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/capture-clock-v10-staged/load-clients-capture-clock-v10.py": "017c524be71d50f038144868e1480bb0e5f2557cf7986dc0514ab7f70a8880db",
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py": "d1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f",
+    "/Users/vokinsilok/DevGame/tools/s3/isolated-world.py": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "/Users/vokinsilok/DevGame/tools/s3/load-metrics.py": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271"
+  }
+}

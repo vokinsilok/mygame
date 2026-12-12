@@ -1,0 +1,82 @@
+{
+  "updatedUtc": "2026-11-07T12:23:27.337940+00:00",
+  "objective": "Довести все S1–S5 до работающих игровых результатов по прямому поручению владельца07.11.2026",
+  "mode": "source-only; no active integration/build/tests/services; T3 runtime owned by gameplay Root",
+  "readFirst": [
+    "CURRENT.md",
+    "docs/tasks/S4.md"
+  ],
+  "packageIndex": "work/s4-staged/PACKAGES.json — select assigned packet only, not every handoff",
+  "activeWriters": {
+    "Main": "CompositionNext/ + FrameScheduling/ + ArtifactCustody/ finalized source-only; all specialists stopped/failed, no background source writers; no active/runtime writes"
+  },
+  "composition": {
+    "status": "source21 historical assembly248files; all frozen packets included; no C# compile/game/promote",
+    "tool": "work/s4-staged/assemble_sources.py",
+    "pinTool": "work/s4-staged/prepare_composition.py",
+    "historicalPlan": "work/s4-staged/COMPOSITION_PLAN-04.json",
+    "historicalReport": "work/s4-staged/composed/source-03/COMPOSITION.json",
+    "historicalOverlay": "work/s4-staged/composed/source-03/source-overlay",
+    "historicalSourceSetSha256": "5f410462120670f13653de8e6cd35d858d772aa19be3c4470b8ec9aab4f19213",
+    "historicalBase": "Root41;122files/72C#, NOT full S4 compilation candidate",
+    "rebaseRule": "Only once against final stable T3 source after T3/resource GO. Protect queue42 + timing43/current Root WIP. Never overwrite active from proposed full copies.",
+    "failedAppend": "COMPOSITION_PLAN-05.json / composed/source-04/COMPOSITION_FAILED.json stopped on changed Root S1Game; no active writes",
+    "mergeRule": "Pinned per-target parent/before/after + explicit three-way resolution. Folder source/proposed layout varies. copy_mapping only NEW files. Asmdef+.meta now supported; GUID preserved.",
+    "criticalFollowups": [
+      "PopulationInstall adds eight omitted flat Population C#+meta and neutral assembly/references; source03 had catalog patch only.",
+      "Latest ZoneEvents/WorldStreaming BindScope/SameStructure scope fix follows source03; WorldHost requires it.",
+      "VehicleClientServer COMPOSE_LIVE_PROFILES_FOLLOWUP binds ONE candidate settings across quote/context/ApplyIntent.",
+      "ZoneUI HOST_BASELINES parent WorldHost, ADAPTER_BASELINES parent source03; adapter OR/init/close/nav merges with VehicleClient.",
+      "WorldLifecycle depends PopulationHost frozen publication API, DurableFrames budget512, Main WorldBootstrap EnsureS4FirstWorldForAdmission.",
+      "DurableFrames early recovery precedes ALL restore writers. PopulationHost additive EntityVersions must be merged into its S3Events.",
+      "WorldBootstrap parent DurableFrames; exact prepared first admission coordinator avoids concurrent first-row race.",
+      "ZoneClimateAdmin per-target LiveProfiles/WorldHost/source03; do not alter sealed frame by new live profile.",
+      "CorpseSpace must replace WorldLifecycle temporary S4 corpse failclosed guards with durable exact-space checks; no owner-current-visit inference.",
+      "ArtifactRestore parent WorldLifecycle fixes exact legacy field UID verification for multiple advanced S4 artifacts; retain old custody checks.",
+      "PhysicsSpaces is required: existing rooms X1000+64n overlap20km surface; AOI alone does not isolate physics. Exact scene/space query path, no coordinate reset.",
+      "PopulationHost frozen40e32d6f; CorpseSpace6a9765e2 supplies central format4 before seal; ZoneClimateAdmin7b26f461 has its own gate/watchdog/profile consumers.",
+      "PopulationClient ccddb58e adds CarcassUID/trigger selection, immutable expected body/admission envelope v2, early finite real hold heartbeat and typed ACK/release fixes. Preserve client/physics space hooks in explicit merge.",
+      "FrameScheduling source-composed: one S4PhysicsSpaces capture owner + Core avatar hold; preserve rounds/velocities/contact state, 10s watchdog begins at requested priority. ArtifactCustody: atomic new factory metadata and full startup offline/body/storage/auction/vehicle/field census. Neither is gameplay-proven."
+    ],
+    "historicalResolution": "source-resolutions/lifecycle-01.patch preserves both menu teardown and vehicle close; triple SHA pinned in historical plan",
+    "latestHistoricalReport": "work/s4-staged/CompositionNext/source-21/COMPOSITION.json",
+    "latestHistoricalSourceSetSha256": "82b36e8b57640cd2c338a75db0e3d571e58fc3ef7a3b1b77f980a284df8b8fc7",
+    "actualFiles": {
+      "files": 248,
+      "csharp": 136,
+      "asmdef": 5,
+      "resolved": 15,
+      "pending": []
+    },
+    "latestTool": "work/s4-staged/CompositionNext/compose.py"
+  },
+  "knownBlockers": [
+    "S3/T3 HOLD; timing43 diagnosis→addressed50/600+1320→separate8h→final review/delivery/realgame remain Root-owned.",
+    "S4 source not compiled, integrated, reviewed at T4 or shown in game. No owner acceptance.",
+    "Durable frame max512 including retained/admitting, 192MiBplan/96pages; priority capture source replaces rounds==0 gate; actual latency/heap/continuous combat/500 not measured,1000 requires further work.",
+    "WorldProps/PopulationClient source-composed; real16models/rigs/animations/audio still not produced.",
+    "Original world Editor pipeline exists, actual scene generation/PBR/trees/LOD/NavMesh/rigs/VFX/audio not performed.",
+    "Full vehicle/container save scale/boot>128 seats/4MiB constraints and actual content/collision need closure.",
+    "FP/offhand/combat-action impairment and final UI/art/gameplay remain. Artifact new-factory metadata and full startup prune written; long-running bounded metadata cleanup and future admin factories remain before full content closure.",
+    "PhysicsSpaces source-composed for room/surface collider and query isolation; actual Unity/NGO/game behavior still unverified."
+  ],
+  "s3ProgressPointer": "CURRENT.md/gameplay chat only: coherent44 compiled; repeat30 not yet PASS. Root latest resumes binding/test run. Prior stoppedRO50/2200 intact; no50capacity/8hPASS, no S4 promotion.",
+  "next": [
+    "All frozen source packets composed. One guarded rebase after T3/resource GO, then full content/compilation/integration and T4; no premature source promotion.",
+    "After T3/resource release: guarded rebase/composition; real authored map/assets/rigs/UI/NGO/operation integration; full source compilation.",
+    "Single T4: meaningful tests/review/gameplay/conflict/restart/data/load100→250→500/8h and real versioned slice show.",
+    "Then docs/tasks/S5.md: complete requirement/content matrix and T5 full game/1000/72h/native/humans; no invented PASS."
+  ],
+  "dataSafety": [
+    "No reset/reseed/refund/forcepose",
+    "Keep prior FAIL/once/source freezes",
+    "No cloud/download/UI/Editor/Blender/Unity/native/heavy while Root load/soak"
+  ],
+  "doNotClaim": [
+    "S3/T3 PASS",
+    "S4 compiled",
+    "S4 gameplay",
+    "owner acceptance"
+  ],
+  "resourceNote": "Two specialist turns failed or were interrupted without output (one returned service403); Main completed the two packets. No source tasks are silently running."
+}

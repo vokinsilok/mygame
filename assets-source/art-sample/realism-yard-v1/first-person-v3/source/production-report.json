@@ -1,0 +1,113 @@
+{
+  "status": "Source/FBX готовы после производственного просмотра; Unity/runtime не проверены",
+  "weapon_meshes": 2,
+  "weapon_triangles": 12594,
+  "weapon_vertices": 10774,
+  "weapon_bones": 18,
+  "arm_vertices": {
+    "FP_R_Sleeve_Glove_LOD0": 5032,
+    "FP_L_Sleeve_Glove_LOD0": 5009
+  },
+  "arm_bones": 48,
+  "arm_uv_preserved": {
+    "FP_R_Sleeve_Glove_LOD0": true,
+    "FP_L_Sleeve_Glove_LOD0": true
+  },
+  "arms_hold": {
+    "r": {
+      "wrist_unity": [
+        0.1940000057220459,
+        -0.16500000655651093,
+        0.30000001192092896
+      ],
+      "elbow_unity": [
+        0.41999998688697815,
+        -0.47999998927116394,
+        0.14000000059604645
+      ],
+      "forearmLengthRatio": 0.9930131970882071,
+      "handUniformScale": 1,
+      "handRotationBlenderXDegrees": 60
+    },
+    "l": {
+      "wrist_unity": [
+        0.05999999865889549,
+        -0.23000000417232513,
+        0.7200000286102295
+      ],
+      "elbow_unity": [
+        -0.30000001192092896,
+        -0.4399999976158142,
+        0.2800000011920929
+      ],
+      "forearmLengthRatio": 0.937030159233705,
+      "handUniformScale": 1,
+      "handRotationBlenderXDegrees": 0
+    }
+  },
+  "contact_retouch": {
+    "FP_R_Sleeve_Glove_LOD0": {
+      "vertices": 181,
+      "maximumShiftMetres": 0.011711724683934638,
+      "clearanceMetres": 0.0008,
+      "scope": "hand vertices with >=.8 hand weight and surface penetration shallower than12mm"
+    },
+    "FP_L_Sleeve_Glove_LOD0": {
+      "vertices": 200,
+      "maximumShiftMetres": 0.012575589587461026,
+      "clearanceMetres": 0.0008,
+      "scope": "hand vertices with >=.8 hand weight and surface penetration shallower than12mm"
+    }
+  },
+  "render": "Cycles40 CPU2threads 1600x1000",
+  "source_geometry_unchanged": true,
+  "full_hand_reload": false,
+  "producer_review": {
+    "viewed": [
+      "preview/v3-production-closeup.png",
+      "preview/v3-right-side.png",
+      "preview/v3-fp-hold.png",
+      "preview/v3-bolt-open-demo.png"
+    ],
+    "normalComparisonViewed": [
+      "preview/normal-comparison/original.png",
+      "preview/normal-comparison/green-flipped.png"
+    ],
+    "normalDecision": "Original RGB retained: consistent rail tooth and screw bevel shading; Gflip creates alternating broken highlights. Integrability metrics mixed and not used as sole verdict.",
+    "corrected": [
+      "Right index placed along stock outside trigger guard, left thumb opposed around thinner wooden fore-end",
+      "Shallow hand contacts retouched against real source surfaces without modifying weapon",
+      "Actual Blender vertical angle_y70 verified"
+    ],
+    "runtimeGate": false,
+    "boltOpenGeometryActuallyViewed": true
+  },
+  "bolt_demo": {
+    "bone": "BOLT",
+    "weighted_vertices": 1203,
+    "blenderBoneLocalYRotationDegrees": 65,
+    "blenderBoneLocalYTranslationMetres": 0.092,
+    "maxVertexDisplacementMetres": 0.11156301987025002,
+    "rootSpaceUnityEquivalent": "lift about WeaponRoot +Z axis by65deg, slide toward WeaponRoot -Z by.092m; actual imported bone-parent transform must be respected",
+    "notFullHandReload": true
+  },
+  "exports": {
+    "source/realism-fp-v3.blend": {
+      "bytes": 1059614,
+      "sha256": "e9e1b44df820753cb7df1e7b1aa78dff33093ebabc0c0c7b6790c8615b61888d"
+    },
+    "export/realism-fp-v3.fbx": {
+      "bytes": 2625148,
+      "sha256": "ff616c6f3fe76e04d32365c7c2b8d4ba5a92b73613e74424351c19e50f893bb8"
+    }
+  },
+  "material_channel_inspection": {
+    "sourceMAOR_R_equals_MetallicSmoothness_R": true,
+    "sourceMAOR_B_equals_MetallicSmoothness_A_NO_REINVERSION": true,
+    "sourceMAOR_G_equals_AO_RGB": true,
+    "MS_G_and_B_zero": true,
+    "all_material_paths_exist": true,
+    "normal_original_reference": true,
+    "binary_FBX_7400": true
+  }
+}

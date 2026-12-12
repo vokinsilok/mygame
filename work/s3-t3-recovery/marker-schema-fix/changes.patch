@@ -1,0 +1,11 @@
+--- a/tools/s3/backup-restore.py
++++ b/tools/s3/backup-restore.py
+@@ -353,7 +353,7 @@
+                      '--exit-on-error', '--single-transaction', '--exclude-schema=devgame_s3_qa',
+                      str(backup_dir / (which + '.dump'))], env=iso.pg_environment(55432, database, database, values[which]), timeout=60)
+             pg(values, which, f'REVOKE ALL ON SCHEMA public FROM PUBLIC; GRANT ALL ON SCHEMA public TO {database}')
+-            pg(values, which, "CREATE SCHEMA devgame_s3_qa; CREATE TABLE devgame_s3_qa.isolation(singleton boolean PRIMARY KEY CHECK(singleton),purpose text NOT NULL,run_id uuid NOT NULL,server_id uuid NOT NULL,database_kind text NOT NULL);"
++            pg(values, which, "CREATE SCHEMA IF NOT EXISTS devgame_s3_qa; CREATE TABLE devgame_s3_qa.isolation(singleton boolean PRIMARY KEY CHECK(singleton),purpose text NOT NULL,run_id uuid NOT NULL,server_id uuid NOT NULL,database_kind text NOT NULL);"
+                f"INSERT INTO devgame_s3_qa.isolation VALUES(true,'{iso.PURPOSE}','{uuid.UUID(run_id)}','{values['server']}','{which}');")
+         population = iso.read_json(source_dir / 'private/population.json', private=True)
+         require(population.get('run_id') == source['run_id'] and population.get('server_id') == source['server'], 'RECOVERY_SOURCE_POPULATION_MISMATCH')

@@ -1,0 +1,78 @@
+{
+  "purpose": "devgame-s3-corpse-stock-society-ready-contract-v2",
+  "state": "SOURCE_ONLY_ACTUAL_BEFORE_UNKNOWN",
+  "execution_ready": false,
+  "run": "t3-visual-corpse-s3b-r1",
+  "roles": {
+    "2": "ordinary-nonowner-shooter",
+    "3": "ordinary-nonowner-victim"
+  },
+  "population_contract": {
+    "initial_profile": "baseline",
+    "kind": "society-ready",
+    "stock_prepare_population_ordinal_rule": "ordinal<8",
+    "count": 50,
+    "sustain_supplies": false,
+    "custom_profile_or_seed_mutation": false,
+    "synthetic_initial_prehistory_not_earned_progress": true
+  },
+  "opening_expected_per_actor": {
+    "money": 100000,
+    "general_xp": 100000,
+    "all_nonNone_skills_xp": 80000,
+    "played_seconds": 86400,
+    "completed_quests": [
+      "zastava-supply",
+      "zastava-workshop"
+    ],
+    "reputation": {
+      "zastava-registrar": 200,
+      "zastava-trader": 100
+    },
+    "items": 18,
+    "kit_source": "16 base + Cloth6 + Metal6",
+    "rifle": "Hands",
+    "ammunition": 60,
+    "life": "Conscious",
+    "health": 100,
+    "blood_ml": 5000,
+    "full_seven_body_parts": true,
+    "no_armor_helmet": true,
+    "body_ids_and_item_uids": "actual typed before only"
+  },
+  "after_expected": {
+    "victim_fee": "before.money // 20",
+    "victim_money": "before.money - before.money // 20 = 95000",
+    "shooter_money": "before.money = 100000",
+    "shooter_general_xp": "before.general_xp + 5 = 100005",
+    "shooter_weapons_xp": "before.Weapons + 5 = 80005",
+    "other_XP": "exact actual before",
+    "old_10000_9500_XP0_policy_superseded": true
+  },
+  "unchanged": {
+    "roles": [
+      2,
+      3
+    ],
+    "one_fire_cap": 1,
+    "aim_helper_sha256": "62dc279a91004fc4d91cb39c287d6732ead4975586db6416ec6b0b804ed158e8",
+    "geometry_proof_required": true,
+    "existing_first_only_markers_shared_with_v1": true,
+    "timeouts_and_native_policy": true,
+    "no_new_product_hook_or_profile": true
+  },
+  "source_sha256": {
+    "tools/s3/isolated-world.py": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3",
+    "tests/s3/ScenarioFixture/Program.cs": "669a9953daf224bfd71c68399872d86e55e130db35f07f111be0473644192c10",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs": "9b9ad14067f117cf4ddeee6fbe8d719169b53316af539e36dd533326c4509334",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs": "c969c2b02107b1f46f828ed9671e1db81ffea0bf90de9305caf0febc47b116be",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs": "15af2f02e23af4970d434c008e28cb5e1093ea85175fba72fbc377872a62a439",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Character.cs": "a444f46265041102e53625d28652129d31c464983bf89ed6df01b952d73cdd52"
+  },
+  "old_immutable": {
+    "runner_manifest_sha256": "9a44fc96b45e6b8276169ebc71029742b8af33784f42464e746e44e2a3f95ed4",
+    "typed_manifest_sha256": "d50eb06a19f3e614635c1e82475695da16eba378b35a9d992346800cda02d485",
+    "case_contract_sha256": "91269c2762f8116b8786734eb9b0a55ed2cb24ee7eb10cac8487760d88697f0e"
+  },
+  "actual_namespace_runtime_checkpoints_geometry_binaries": null
+}

@@ -1,0 +1,21 @@
+--- original/Checks.cs
++++ composite/source/Checks.cs
+@@ -51,9 +51,7 @@
+             &&(string?)before["actor_id"]==Actor.ToString("D")&&(bool?)before["read_only_verified"]==true,"BEFORE_MATCHES_OWN_NAMESPACE");
+         byte[] raw=Convert.FromBase64String((string)before["state_base64"]!);var previous=ExpeditionState.Decode(raw);
+         Check(Hash(raw)==(string)before["state_sha256"]!&&previous.SourceFormat==(int)before["format"]!,"BEFORE_RAW_DECODER_HASH");
+-        Check((bool?)native["native_chain_complete"]==true&&native["failure"]?.Type==JTokenType.Null&&native["cleanup_error"]?.Type==JTokenType.Null
+-            &&(bool?)native["lease_cleanup_confirmed"]==true&&(bool?)native["all_own_leases_cleaned"]==true&&(int?)native["native_sessions"]==2
+-            &&(bool?)native["C2_interruption_observed"]==true&&(bool?)native["craft_replay_fresh_ack_gap"]==false,"NATIVE_FULL_ROUTE_AND_OWN_CLEANUP");
++        VerifyComposite(native);
+         Check(State.SourceFormat==6&&(int)Snapshot["format"]! ==6&&State.Craft==null&&State.BodyId==previous.BodyId
+             &&State.PublicCharacterId==previous.PublicCharacterId,"AFTER_FORMAT6_NO_NEW_BODY_NO_CRAFT");
+         MatchCore(previous,(JObject)plan["initial_core"]!,"NATIVE_INITIAL_VS_TYPED_BEFORE");
+@@ -162,6 +160,7 @@
+         Check(Progress.Characters[Actor].Reputation.Single(r=>r.NpcId==S3ProgressRules.TraderNpcId).TradeRemainder==(previousRemainder+price)%1000,"TRADE_REPUTATION_REMAINDER");
+         Check(Progress.Characters[Actor].CompletedQuestIds.Contains("zastava-supply")&&Progress.Characters[Actor].CompletedQuestIds.Contains("zastava-workshop")
+             &&Progress.Characters[Actor].Access.Any(a=>a.SourceRunId==workshop.Id&&a.Key=="zastava-supply-repeat"),"COMPLETED_CHAIN_EARNED_ACCESS");
++        await VerifyC3(previous);
+         Save("verified-outcomes.json",new{checks=Checks,computed_earned_delta=new{GeneralXp=general,GatheringXp=gathering,CraftingXp=5,TradingXp=5,Money=rights.Sum(r=>r.Reward.Money)+price},native_plan_advisory=plan["expected_earned_delta"],event_count=acceptedEvents.Count,receipts=Receipts.Select(p=>new{operation=p.Key,actor=p.Value.ActorCharacterId,result_base64=Convert.ToBase64String(p.Value.Result),p.Value.Characters,p.Value.Entities})});
+     }
+ }

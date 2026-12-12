@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "status": "addressed-production-preview-reviewed",
+  "contactSheets": {
+    "front-neutral": "work/meshy-import/s3b/LOD0-CONTACT-front-neutral.png",
+    "back-neutral": "work/meshy-import/s3b/LOD0-CONTACT-back-neutral.png",
+    "front-pbr": "work/meshy-import/s3b/LOD0-CONTACT-front-pbr.png"
+  },
+  "scope": "Blender LOD0 neutral front/back и PBR front; не новый test gate, не Unity и не owner acceptance.",
+  "assets": [
+    {
+      "assetId": "combat_boots",
+      "disposition": "static-preview-reviewed",
+      "findings": "Оба ботинка связны по отдельности; в front/back крупных разрывов не видно. Подошва/шнуровка сохранились; rig/размер стопы не проверены.",
+      "lod0BoundaryEdges": 6,
+      "lod0Components": 2,
+      "lodTriangles": [
+        24999,
+        8999,
+        2499
+      ],
+      "targetDimensionRelativeError": 2.538093498784453e-05
+    },
+    {
+      "assetId": "ratnik_trousers",
+      "disposition": "static-preview-reviewed",
+      "findings": "Полный силуэт брюк и раздельные штанины сохранены; крупных треугольных разрывов в front/back не видно. Посадка/веса не произведены.",
+      "lod0BoundaryEdges": 10,
+      "lod0Components": 1,
+      "lodTriangles": [
+        29999,
+        9999,
+        2999
+      ],
+      "targetDimensionRelativeError": 0.00011439550490602169
+    },
+    {
+      "assetId": "ratnik_jacket",
+      "disposition": "static-preview-reviewed",
+      "findings": "Воротник, рукава и карманы сохраняются; крупных разрывов в нейтральном и PBR front/back не видно. Есть складки/локальная геометрическая грубость; это не rig/носимость.",
+      "lod0BoundaryEdges": 11,
+      "lod0Components": 1,
+      "lodTriangles": [
+        30000,
+        10000,
+        3000
+      ],
+      "targetDimensionRelativeError": 0.0003572525204838813
+    },
+    {
+      "assetId": "ratnik_6b45",
+      "disposition": "static-preview-reviewed",
+      "findings": "Собранные панели, воротник/плечи/паховая панель сохранены; крупных разрывов в front/back не видно. Посадка на тело не проверена.",
+      "lod0BoundaryEdges": 1,
+      "lod0Components": 1,
+      "lodTriangles": [
+        29999,
+        9999,
+        2999
+      ],
+      "targetDimensionRelativeError": 2.6203691959325592e-05
+    },
+    {
+      "assetId": "ratnik_6b47",
+      "disposition": "static-preview-reviewed-with-advisory",
+      "findings": "Крупных щелей не видно; локальные фасетки оболочки заметны в нейтральном виде. PBR cover читается; удержать пункт проверки shell normals/fit в Unity.",
+      "lod0BoundaryEdges": 2,
+      "lod0Components": 1,
+      "lodTriangles": [
+        18000,
+        6000,
+        1800
+      ],
+      "targetDimensionRelativeError": 0.0010525286197661985
+    },
+    {
+      "assetId": "pmk4",
+      "disposition": "quality-hold",
+      "findings": "Непрозрачный полигональный визор; локальные щели у верхнего края/фильтра и грубость ремней. LOD1/2 остановились на 6112/6018, дальний LOD почти не уменьшается. Не считать готовой прозрачной/носимой маской.",
+      "lod0BoundaryEdges": 154,
+      "lod0Components": 1,
+      "lodTriangles": [
+        18000,
+        6112,
+        6018
+      ],
+      "targetDimensionRelativeError": 0.0006173513829707891
+    },
+    {
+      "assetId": "canister",
+      "disposition": "static-preview-reviewed",
+      "findings": "Цельная замкнутая control topology LOD0, ручка/горловина/штамповка сохранены; крупных щелей в front/back не видно. Физический объём20л не измерен.",
+      "lod0BoundaryEdges": 0,
+      "lod0Components": 1,
+      "lodTriangles": [
+        12000,
+        4500,
+        1200
+      ],
+      "targetDimensionRelativeError": 0.00014609732526408268
+    },
+    {
+      "assetId": "full_gloves",
+      "disposition": "static-preview-reviewed",
+      "findings": "Две отдельные связные перчатки; пальцы разделены, в front/back крупных разрывов не видно. Перчатки не скиннены и не подогнаны к рукам.",
+      "lod0BoundaryEdges": 3,
+      "lod0Components": 2,
+      "lodTriangles": [
+        25000,
+        9000,
+        2500
+      ],
+      "targetDimensionRelativeError": 6.455183029174805e-05
+    },
+    {
+      "assetId": "wool_hat",
+      "disposition": "static-preview-reviewed",
+      "findings": "Общий силуэт/cuff и направление knit читаются в PBR; явных крупных щелей в front/back не видно. Нейтральный knit грубее source6.679M; для UV только sample4096, не full multiset proof.",
+      "lod0BoundaryEdges": 7,
+      "lod0Components": 1,
+      "lodTriangles": [
+        19999,
+        6999,
+        1999
+      ],
+      "targetDimensionRelativeError": 0.00418503776840546
+    }
+  ],
+  "staticImportReviewCandidates": [
+    "combat_boots",
+    "ratnik_trousers",
+    "ratnik_jacket",
+    "ratnik_6b45",
+    "ratnik_6b47",
+    "canister",
+    "full_gloves",
+    "wool_hat"
+  ],
+  "qualityHold": [
+    "pmk4"
+  ],
+  "wearableRigFitVerified": false,
+  "unityVerified": false,
+  "inGameVerified": false
+}

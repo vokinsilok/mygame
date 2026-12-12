@@ -1,0 +1,44 @@
+{
+  "status": "SOURCE_ONLY_REVIEW_PENDING",
+  "donor": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/paired-callback-rate-v15-staged/load-clients-paired-callback-v15.py",
+    "sha256": "0dbd3b22d83ccbd2b038d7b08597cbf37bba3bbae67a6d91899228d25a5fb7b8"
+  },
+  "driver": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/terminal-error-retention-v16-staged/load-clients-terminal-error-v16.py",
+    "sha256": "d2e80afc7bf1b82de5885df88ab33dabaf856c404b9cb474ccf0ce469e34b8c6"
+  },
+  "ordered_replacements": [
+    [
+      "import signal\n",
+      "import signal\nimport stat\n"
+    ],
+    [
+      "        self.request_terminal_error = None",
+      "        self.request_terminal_error = None\n        self._validated_request_step = None\n        self._request_proof_paths = set()"
+    ],
+    [
+      "                    if not isinstance(response, dict) or response.get('operation') != payload['operation']:\n                        raise ValueError('NATIVE_REQUEST_OPERATION_MISMATCH')",
+      "                    if not isinstance(response, dict) or response.get('operation') != payload['operation']:\n                        raise ValueError('NATIVE_REQUEST_OPERATION_MISMATCH')\n                    # Снимок байтов сохраняется до следующего await: Probe вправе заменить current step при expiry.\n                    descriptor = os.open(step, os.O_RDONLY | os.O_NOFOLLOW)\n                    with os.fdopen(descriptor, 'rb') as receipt:\n                        info = os.fstat(receipt.fileno())\n                        if (not stat.S_ISREG(info.st_mode) or stat.S_IMODE(info.st_mode) != 0o600\n                                or info.st_uid != os.getuid() or info.st_nlink > 1\n                                or not 2 <= info.st_size <= native.LIMIT):\n                            raise ValueError('REQUEST_PROOF_FILE_INVALID')\n                        raw = receipt.read(native.LIMIT + 1)\n                    if len(raw) > native.LIMIT or json.loads(raw) != full:\n                        raise ValueError('REQUEST_PROOF_RAW_MISMATCH')\n                    self._validated_request_step = (full, raw)"
+    ],
+    [
+      "    def pin_request_busy_step(self, full, operation):\n        step = self.directory / f'step-{full[\"sequence\"]:04}.json'\n        proof = {'path': str(step), 'sha256': hashlib.sha256(step.read_bytes()).hexdigest(),\n                 'sequence': full['sequence'], 'operation': operation}\n        # Не более FIRST busy + его same-operation success вне прежней deque8 на actor.\n        self.steps.remove(step)\n        return proof\n\n",
+      "    def pin_request_busy_step(self, full, operation, raw=None):\n        if raw is None:\n            validated, raw = self._validated_request_step\n            if validated != full:\n                raise ValueError('REQUEST_PROOF_VALIDATED_STEP_MISMATCH')\n        if len(raw) > native.LIMIT or json.loads(raw) != full:\n            raise ValueError('REQUEST_PROOF_RAW_MISMATCH')\n        step = self.directory / f'step-{full[\"sequence\"]:04}.json'\n        pinned = self.directory / f'request-proof-{full[\"sequence\"]:04}.json'\n        if pinned in self._request_proof_paths:\n            if native.read_private(pinned) != full or pinned.read_bytes() != raw:\n                raise ValueError('REQUEST_PROOF_EXISTING_BYTES_MISMATCH')\n        else:\n            # FIRST busy, его success и terminal error: максимум три независимых immutable доказательства на actor.\n            if len(self._request_proof_paths) >= 3:\n                raise ValueError('REQUEST_PROOF_BUDGET_EXHAUSTED')\n            descriptor = os.open(pinned, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)\n            with os.fdopen(descriptor, 'wb') as receipt:\n                receipt.write(raw)\n            self._request_proof_paths.add(pinned)\n        return {'path': str(pinned), 'source_path': str(step), 'sha256': hashlib.sha256(raw).hexdigest(),\n                'sequence': full['sequence'], 'operation': operation}\n\n"
+    ],
+    [
+      "        last_error, successful = None, False",
+      "        last_error, last_error_raw, successful = None, None, False"
+    ],
+    [
+      "                if full['status'] == 'response_error':\n                    last_error = full",
+      "                if full['status'] == 'response_error':\n                    last_error = full\n                    validated, last_error_raw = self._validated_request_step\n                    if validated != full:\n                        raise ValueError('REQUEST_PROOF_VALIDATED_STEP_MISMATCH')"
+    ],
+    [
+      "                step = self.directory / f'step-{last_error[\"sequence\"]:04}.json'\n                # Выполняется до внешнего storage finally; FIRST busy может быть уже вне deque.\n                if step in self.steps:\n                    self.steps.remove(step)\n                self.request_terminal_error = {\n                    'path': str(step), 'sha256': hashlib.sha256(step.read_bytes()).hexdigest(),\n                    'sequence': last_error['sequence'], 'operation': operation, 'status': last_error['status']}",
+      "                proof = self.pin_request_busy_step(last_error, operation, last_error_raw)\n                self.request_terminal_error = dict(proof, status=last_error['status'])"
+    ]
+  ],
+  "full_inverse_exact": true,
+  "same_requests_retries_deadlines_rates_fifo_and_success_credit": true,
+  "scope": "byteexact bounded immutable retained request proofs; no Unity source/build changes"
+}

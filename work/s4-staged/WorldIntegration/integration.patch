@@ -1,0 +1,257 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs
+@@ -262,6 +262,7 @@
+         public S1ItemTemplate ItemTemplate;
+         public int Quantity;
+         public long TradeTurnover, DamageMilliHp;
++        public long HealedMilliHp; // Фактический delta Parts HP подтверждённого heal/rescue, не Quantity/анимация.
+         public int AttackPenalty;
+         public bool Successful, Hostile, Killed, AwardSimpleActionXp;
+         public S3Skill Skill;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs
+@@ -81,6 +81,7 @@
+     [Serializable] public sealed class S3SocietyGroup
+     {
+         public Guid Id, LeaderId, InitialRankId;
++        public Guid MainTraderId; // S4: только серверное назначение администрацией; Guid.Empty — услуги нет.
+         public S3SocietyKind Kind;
+         public string Name="", Tag="";
+         public S3SocietyRecruitment Recruitment;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs
+@@ -38,6 +38,7 @@
+             public ulong ExternalDamageRevision;
+             public double LastSimulation, NextSimulationSave, NextIntent, RadioTransmitUntil, NextRadioHint, WorkbenchWindowUntil;
+             public double S3PlayedAnchor;
++            public int S4HistoryOffset,S4ScheduleOffset,S4RewardsOffset;
+             public float RadioTxPending;
+             public bool SimulationDirty;
+             public double NextRenew, NextSave, NextFire, NextSnapshot;
+@@ -302,6 +303,7 @@
+         void SimulateWorldFrame()
+         {
+             if (game == null || !game.Network.IsServer || stopping) return;
++            SampleS4TerritoryBoundary();
+             double now = Time.realtimeSinceStartupAsDouble;
+             foreach (Session closed in new List<Session>(pendingStopAcknowledgements))
+                 if (!closed.StopAckSending && now >= closed.NextStopAck) _ = AcknowledgeStopped(closed);
+@@ -640,7 +642,7 @@
+         }
+         async void Close(ulong client, Session s)
+         {
+-            if(s.Closing)return;var closingJob=s.SurvivalJob;s.Closing=true;s.Authority?.Revoke();s.Pending=null;s.SurvivalJob=null;
++            if(s.Closing)return;SampleS4TerritoryBoundary();var closingJob=s.SurvivalJob;s.Closing=true;SampleS4TerritoryBoundary();s.Authority?.Revoke();s.Pending=null;s.SurvivalJob=null;
+             if(s.Player!=null&&s.State!=null){s.Detached=true;s.VulnerableUntil=Time.realtimeSinceStartupAsDouble+120;}
+             if(s.Player!=null){
+                 // The revoked admission has no live jobs; a warm reconnect may reuse this detached body.
+@@ -687,8 +689,9 @@
+         }
+         async Task Shutdown()
+         {
+-            stopping = true;
++            stopping = true;SampleS4TerritoryBoundary();s4SamplingStopped=true;
+             foreach (Session s in sessions.Values) { s.Authority?.Revoke(); if (s.Player != null) s.Player.Avatar.StopServerSimulation(); }
++            try{await DrainS4TerritoriesForShutdown();}catch(Exception e){Debug.LogError("S4_STOP_TERRITORIES_UNSAVED "+e.GetType().Name);return;}
+             double drainUntil=Time.realtimeSinceStartupAsDouble+15;
+             while(combatHits.Count>0 && Time.realtimeSinceStartupAsDouble<drainUntil){StepCombatDamage();await Task.Delay(25);}
+             if(combatHits.Count>0||CombatPersistenceFailed){Debug.LogError("S2_STOP_COMBAT_UNSAVED");return;}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs
+@@ -288,7 +288,7 @@
+         }
+         void AcceptSurvivor(Session s, ExpeditionState state, long version, string message)
+         {
+-            s.State=state;s.Version=version;s.SimulationDirty=false;s.NextSnapshot=0;s.DetectorChargedAt=s.CapturedAt;
++            SampleS4TerritoryBoundary();s.State=state;SampleS4TerritoryBoundary();s.Version=version;s.SimulationDirty=false;s.NextSnapshot=0;s.DetectorChargedAt=s.CapturedAt;
+             s.Detector=state.HandsId!=Guid.Empty&&state.HandsId==state.DetectorId&&state.DetectorChargeSeconds>0;
+             if(s.Player!=null){s.Player.DetectorActive.Value=s.Detector;s.Player.Project(state,message);}
+         }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CalendarServer.cs
+@@ -112,7 +112,7 @@
+         async Task RunS3Calendar()
+         {
+             await s3Lane.WaitAsync(lifetime.Token);
+-            try{if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count>0)await SettleOneS3Lot();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0)await MaintainS3Calendar(true);await CheckpointS3PlayedTime();}
++            try{if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count>0)await SettleOneS3Lot();if(S3Auction.DueLotIds(s3Realm.Auction,DateTimeOffset.UtcNow.ToUnixTimeSeconds()).Count==0)await MaintainS3Calendar(true);await CheckpointS3PlayedTime();await CheckpointS4Territories();KickS4AwardDelivery();}
+             catch(OperationCanceledException){}
+             catch(Exception e){Debug.LogWarning("S3_CALENDAR_PENDING "+e.GetType().Name);}
+             finally{s3MaintenanceRunning=false;s3Lane.Release();}
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
+@@ -23,9 +23,10 @@
+             if(records[0]==null){S3Economy.AddTrader(economy,S3MainTrader,"Торговец заставы",now);S3Economy.AddTrader(economy,S3BackupTrader,"Торговец запасного лагеря",now);}
+             var realm=new S3Realm{Economy=economy,Auction=S3Decode<S3AuctionState>(records[1])??S3Auction.Create(serverId),
+                 Society=S3Decode<S3SocietyState>(records[2])??S3SocietyRules.CreateState(worldId),Storage=S3Decode<S3StorageState>(records[3])??S3StorageRules.CreateState(worldId),
+-                Progress=S3Decode<S3ProgressState>(records[4])??new S3ProgressState{ServerId=worldId},Administration=S3Decode<S3AdministrationState>(records[5])??S3Administration.Create(worldId,owner),Spawn=S3Decode<S3SpawnState>(records[6])??S3SpawnRules.CreateState(worldId)};
+-            if(realm.Economy.ServerId!=serverId||realm.Auction.ServerId!=serverId||realm.Society.ServerId!=worldId||realm.Storage.ServerId!=worldId||realm.Progress.ServerId!=worldId||realm.Administration.ServerId!=worldId||realm.Spawn.ServerId!=worldId)throw new InvalidOperationException("S3_WORLD_NAMESPACE");
+-            ApplyS3Settings(realm);economy.Validate();realm.Auction.Validate();S3SocietyRules.Validate(realm.Society);S3StorageRules.Validate(realm.Storage);S3SpawnRules.Validate(realm.Spawn,SpawnSettings(realm,Guid.Empty,null));ValidateS3LiveConfiguration(realm);return realm;
++                Progress=S3Decode<S3ProgressState>(records[4])??new S3ProgressState{ServerId=worldId},Administration=S3Decode<S3AdministrationState>(records[5])??S3Administration.Create(worldId,owner),Spawn=S3Decode<S3SpawnState>(records[6])??S3SpawnRules.CreateState(worldId),
++                Territories=S3Decode<S4TerritoryState>(records[7])??S4TerritoryRules.CreateState(worldId),Vehicles=S3Decode<S4VehicleState>(records[8])??S4VehicleRules.Create(worldId,s4TerritoryRun)};
++            if(realm.Economy.ServerId!=serverId||realm.Auction.ServerId!=serverId||realm.Society.ServerId!=worldId||realm.Storage.ServerId!=worldId||realm.Progress.ServerId!=worldId||realm.Administration.ServerId!=worldId||realm.Spawn.ServerId!=worldId||realm.Territories.ServerId!=worldId||realm.Vehicles.ServerId!=worldId)throw new InvalidOperationException("S3_WORLD_NAMESPACE");
++            ApplyS3Settings(realm);economy.Validate();realm.Auction.Validate();S3SocietyRules.Validate(realm.Society);S3StorageRules.Validate(realm.Storage);S3SpawnRules.Validate(realm.Spawn,SpawnSettings(realm,Guid.Empty,null));ValidateS3LiveConfiguration(realm);S4TerritoryRules.Validate(realm.Territories,realm.Society);return realm;
+         }
+         async Task ImportS2TradingStock(bool first,long now)
+         {
+@@ -112,9 +113,9 @@
+             if(trader==S3MainTrader)allowed=Near(actor,new Vector3(0,0,6),3.5f);
+             if(!allowed){var service=realm.Storage.Equipment.SingleOrDefault(e=>e.Id==trader&&e.Kind==S3StorageEquipmentKind.Trader);allowed=service!=null&&HasBunkerService(realm,actor,S3StorageEquipmentKind.Trader)&&Near(actor,new Vector3(service.Position.X,service.Position.Y,service.Position.Z),3);}
+             var group=S3SocietyRules.Membership(realm.Society,work.Actor);var settings=SocietySettings(realm,work.Characters);
+-            return new S3TradeAccess{Allowed=allowed,AccessRevision=realm.Administration.Revision+":"+(group?.Id.ToString()??"")+":"+(group?.Experience??0)+":"+S3ProgressRules.Reputation(realm.Progress,work.Actor,S3ProgressRules.TraderNpcId),
++            return ApplyS4TerritoryTradeAccess(work,trader,new S3TradeAccess{Allowed=allowed,AccessRevision=realm.Administration.Revision+":"+(group?.Id.ToString()??"")+":"+(group?.Experience??0)+":"+S3ProgressRules.Reputation(realm.Progress,work.Actor,S3ProgressRules.TraderNpcId),
+                 GroupId=group?.Id??Guid.Empty,GroupBonusPercent=group==null?0:S3SocietyRules.TradeBonusPercent(group,settings),ReputationBonusPercent=S3ProgressRules.ReputationPriceBonusPercent(realm.Progress,work.Actor,S3ProgressRules.TraderNpcId),SkillBonusPercent=S3ProgressRules.TradeBonusPercent(realm.Progress,actor),
+-                TreasuryFundingEnabled=group?.TreasuryFunding??false,TreasuryFundingAllowed=group!=null,TreasuryBalance=(int)Math.Min(int.MaxValue,group?.TreasuryBalance??0)};
++                TreasuryFundingEnabled=group?.TreasuryFunding??false,TreasuryFundingAllowed=group!=null,TreasuryBalance=(int)Math.Min(int.MaxValue,group?.TreasuryBalance??0)});
+         }
+         void ApplyProgress(S3Work work,S3ProgressProposal proposal)
+         {
+@@ -124,12 +125,14 @@
+         async Task<bool> ApplyS3Command(S3Work work)
+         {
+             var realm=work.Realm;var args=S3Args(work.Request);string action=(string)work.Request["action"];var actor=work.Characters[work.Actor];
++            StageS4TerritoryBoundary(work);
+             if(action=="admin-reveal"){await ApplyS3AnonymousReveal(work,args);return false;}
+             if(action!="spawn-select"&&action!="warning-delivered"&&(actor.Vitals.Life!=S2LifeState.Conscious||actor.Vitals.Sleeping))throw new InvalidOperationException("Персонаж сейчас не может действовать");
+             if(actor.Craft!=null||work.Sessions.Any(s=>s.Character==work.Actor&&(s.SurvivalJob!=null||s.Pending!=null)))throw new InvalidOperationException("Сначала завершите текущее действие");
+             if(actor.CombatUntilUnixSeconds>120)S3StorageRules.RecordCombat(realm.Storage,work.Actor,actor.CombatUntilUnixSeconds-120,StorageSettings(realm,work.Characters).CombatPeriodSeconds);
+             if(S3Auction.RequiresStorageWarningBeforeControl(realm.Auction,work.Actor,work.Now)&&action!="warning-delivered")throw new InvalidOperationException("Сначала дождитесь доставки предупреждения аукциона");
+             ApplyS3Settings(realm);S3Economy.Maintain(realm.Economy,work.Now);
++            if(ApplyS4TerritoryIntent(work,action,args)){foreach(var value in work.Characters.Values)value.Validate();return false;}
+             var progressAccess=ProgressAccess(realm,work.Actor,work.Characters);var society=SocietySettings(realm,work.Characters);
+             switch(action){
+                 case "auction-money":work.Message=S3Auction.CollectMoney(realm.Auction,work.Characters,work.Actor)>0?"Начисление аукциона переведено в кошелёк":"Кошелёк заполнен или ожидающего начисления нет";break;
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs
+@@ -32,6 +32,7 @@
+                 var prior=await store.LoadWorldOperationAsync(worldId,raw.OperationId,lifetime.Token);
+                 if(prior!=null){if(prior.ActorCharacterId!=raw.ActorCharacterId||!prior.Result.SequenceEqual(raw.Result))throw new InvalidOperationException("S3_EVENT_OPERATION_BINDING");return await ReloadS3EventCommit(poststates.Keys);}
+                 var work=new S3Work{Actor=raw.ActorCharacterId,Operation=raw.OperationId,Now=DateTimeOffset.UtcNow.ToUnixTimeSeconds(),Realm=s3Realm.Copy(),Characters=poststates.ToDictionary(p=>p.Key,p=>p.Value.Copy())};
++                StageS4TerritoryBoundary(work);
+                 edit?.Invoke(work.Realm);
+                 if(consumedBefore!=null){
+                     foreach(var pair in consumedBefore){
+@@ -47,6 +48,7 @@
+                 foreach(var e in events??Array.Empty<S3AuthoritativeEvent>()){
+                     if(e.Unix==0)e.Unix=work.Now;
+                     await VerifyS3EventUnclaimedAsync(e.Id);AddS3EventReceipt(work,e);
++                    StageS4TerritoryEvents(work,new[]{e});
+                     ApplyProgress(work,S3ProgressRules.ApplyEvent(work.Realm.Progress,work.Characters,e.Actor,
+                         S1InventoryCatalog.DeterministicId(raw.OperationId,"event:"+e.Id),work.Now,e,ProgressAccess(work.Realm,e.Actor,work.Characters),ProgressSettings(work.Realm)));
+                 }
+@@ -67,6 +69,7 @@
+                 // поэтому уже является подтверждённым poststate; дополнительного read/await здесь нет.
+                 s3Realm=work.Realm;s3WeaponCatalogPending=false;
+                 foreach(var name in S3DocumentNames){var version=committed.Entities.FirstOrDefault(x=>x.Id==S3Entity(name));if(version!=null)s3Versions[name]=version.Version;}
++                CompleteS4TerritoryCommit(work);
+                 return new S3EventCommitResult{Replayed=committed.Replayed,CommitAttempted=true,Characters=work.Characters,Versions=committed.Characters.ToDictionary(x=>x.Id,x=>x.Version)};
+             }finally{s3Lane.Release();}
+         }
+@@ -108,7 +111,7 @@
+                 bool rescue=old.Vitals.Life==S2LifeState.Unconscious&&next.Vitals.Life==S2LifeState.Conscious;
+                 bool useful=bleeding||rescue||next.Health>old.Health||next.Vitals.BloodMl>old.Vitals.BloodMl||next.Vitals.Shock<old.Vitals.Shock||next.Vitals.Pain<old.Vitals.Pain||
+                     next.Vitals.Fractures!=old.Vitals.Fractures||next.Vitals.StabilizedFractures!=old.Vitals.StabilizedFractures||next.Vitals.OpenWounds!=old.Vitals.OpenWounds||next.Vitals.Diseases!=old.Vitals.Diseases;
+-                if(useful){e=ResultEvent(job.Operation,after,rescue?S3ProgressEventKind.Rescue:bleeding?S3ProgressEventKind.StopBleeding:S3ProgressEventKind.Heal,S3Skill.Medicine,Math.Max(1,(int)Math.Ceiling(Math.Max(0,next.Health-old.Health))),rescue?"rescue":bleeding?"stop-bleeding":"heal");e.TargetCharacter=next.CharacterId;var group=S3SocietyRules.Membership(s3Realm.Society,next.CharacterId);if(group!=null)e.ReputationGroupIds.Add(group.Id);}
++                if(useful){e=ResultEvent(job.Operation,after,rescue?S3ProgressEventKind.Rescue:bleeding?S3ProgressEventKind.StopBleeding:S3ProgressEventKind.Heal,S3Skill.Medicine,Math.Max(1,(int)Math.Ceiling(Math.Max(0,next.Health-old.Health))),rescue?"rescue":bleeding?"stop-bleeding":"heal");e.HealedMilliHp=(long)Math.Round(Math.Max(0,next.Vitals.Parts.Sum()-old.Vitals.Parts.Sum())*1000d,MidpointRounding.AwayFromZero);e.TargetCharacter=next.CharacterId;var group=S3SocietyRules.Membership(s3Realm.Society,next.CharacterId);if(group!=null)e.ReputationGroupIds.Add(group.Id);}
+             }
+             return e;
+         }
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs
+@@ -101,7 +101,7 @@
+                 }
+ 
+                 var work=new S3Work{Actor=actor.Character,Now=now,Realm=realm,Characters=characters};
+-                var traders=realm.Economy.Traders.Where(t=>t.Id==S3MainTrader||t.Id==S3BackupTrader||S3TraderVisible(realm,t,room,roomAccess,actor.Character,now,storageSettings));
++                var traders=realm.Economy.Traders.Where(t=>t.Id==S3MainTrader||t.Id==S3BackupTrader||S4TerritoryTraderVisible(realm,t,actor.Character)||S3TraderVisible(realm,t,room,roomAccess,actor.Character,now,storageSettings));
+                 S3ProjectionPage(reply,"traders",traders,t=>S3ProjectTrader(realm,work,t,conscious),budget);
+                 var lots=realm.Auction.Lots.Where(l=>l.Status==S3AuctionStatus.Active||l.Status==S3AuctionStatus.Pending&&(l.SellerId==actor.Character||l.RecipientId==actor.Character))
+                     .OrderByDescending(l=>l.Status==S3AuctionStatus.Pending&&l.RecipientId==actor.Character).ThenByDescending(l=>l.SellerId==actor.Character).ThenBy(l=>l.EndsUnixSeconds).ThenBy(l=>l.Id);
+@@ -113,6 +113,7 @@
+                 },budget);
+                 S3ProjectProgress(reply,realm,self,group,now,budget);
+                 S3ProjectAdministration(reply,realm,actor.Character,budget);
++                reply["territory"]=ProjectS4Territories(actor);
+                 reply["dataEditors"]=ProjectS3DataEditors(actor);
+                 reply["spawns"]=ProjectS3Spawns(actor);
+                 reply["inventory"]=ProjectS3Inventory(actor);
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs
+@@ -22,7 +22,7 @@
+                 var entrance=storage.Entrances.Single(e=>e.Id==room.EntranceId);var inside=S3StorageRules.InteriorPoint(room,entrance.Interior);
+                 settings.Points.Add(new S3SpawnPoint{Id="bunker-"+room.Id.ToString("N"),Name=room.Kind==S3StorageBunkerKind.Personal?"Личная комната":"Комната объединения",BunkerId=room.Id,X=inside.X,Y=inside.Y,Z=inside.Z,OutsideX=entrance.Outside.X,OutsideY=entrance.Outside.Y,OutsideZ=entrance.Outside.Z});
+             }
+-            settings=ApplyS3SpawnConfiguration(realm,settings);settings.Validate();return settings;
++            settings=ApplyS3SpawnConfiguration(realm,settings);AddS4TerritorySpawnDefinitions(realm,settings);settings.Validate();return settings;
+         }
+         S3SpawnAccess SpawnAccess(S3Realm realm,Guid actor,ExpeditionState state)
+         {
+@@ -30,7 +30,7 @@
+             var access=new S3SpawnAccess{ServerId=worldId,ActorId=actor,Level=S3ProgressRules.GeneralLevel(state.Skills.GeneralXp),CurrentGroupId=group?.Id??Guid.Empty,CurrentGroupLevel=group==null?0:S3SocietyRules.Level(group,society),SupplyOperatorNear=ProgressAccess(realm,actor,characters).CanAccessPreparedQuest};
+             if(realm.Progress.Characters.TryGetValue(actor,out var progress)){access.CompletedQuests=new List<string>(progress.CompletedQuestIds);foreach(var rep in progress.Reputation.Where(r=>!string.IsNullOrEmpty(r.NpcId)))access.Reputation[rep.NpcId]=rep.Value;}
+             foreach(var room in realm.Storage.Bunkers.Where(b=>S3StorageRules.CanEnter(realm.Society,realm.Storage,b,actor,DateTimeOffset.UtcNow.ToUnixTimeSeconds())))access.AccessibleBunkers.Add(room.Id);
+-            return access;
++            AddS4TerritorySpawnAccess(realm,actor,access);return access;
+         }
+         void ApplyS3SpawnPurchase(S3Work work,JObject args)
+         {
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -26,10 +26,12 @@
+             public S3ProgressState Progress;
+             public S3AdministrationState Administration;
+             public S3SpawnState Spawn;
++            public S4TerritoryState Territories;
++            public S4VehicleState Vehicles;
+             public S3Realm Copy()=>JsonConvert.DeserializeObject<S3Realm>(JsonConvert.SerializeObject(this));
+-            public object[] Documents()=>new object[]{Economy,Auction,Society,Storage,Progress,Administration,Spawn};
+-        }
+-        static readonly string[] S3DocumentNames={"economy","auction","society","storage","progress","administration","spawn"};
++            public object[] Documents()=>new object[]{Economy,Auction,Society,Storage,Progress,Administration,Spawn,Territories,Vehicles};
++        }
++        static readonly string[] S3DocumentNames={"economy","auction","society","storage","progress","administration","spawn","territories","vehicles"};
+         readonly Dictionary<string,long> s3Versions=new Dictionary<string,long>();
+         readonly SemaphoreSlim s3Lane=new SemaphoreSlim(1,1);
+         S3Realm s3Realm;
+@@ -50,6 +52,9 @@
+             public List<EntityWrite> AdditionalEntities=new List<EntityWrite>();
+             public List<GameObject> Reservations=new List<GameObject>();
+             public HashSet<Guid> RequiredCharacterWrites=new HashSet<Guid>();
++            public S4TerritoryContext S4Context;
++            public long S4AdvancedThrough=-1;
++            public List<S4TerritoryNotice> S4Notices=new List<S4TerritoryNotice>();
+             public string Message="Сохранено";
+         }
+         Guid S3Entity(string name)=>S1InventoryCatalog.DeterministicId(worldId,"s3-"+name);
+@@ -70,6 +75,7 @@
+             s3Realm=CreateS3Realm(records,now);
+             await ImportS2TradingStock(records[0]==null,now);
+             await RestoreS3Deadlines();
++            await RestoreS4Territories();
+             s3Ready=true;
+             await RecoverS3EventReservations();
+         }
+@@ -200,6 +206,7 @@
+                 string action=(string)request["action"]??"";
+                 if(action.Length>64)throw new InvalidOperationException("Неизвестное действие");
+                 if(action=="view"){BindS3ClientProjection(actor,request);SendS3(actor,ProjectS3(actor,operation));return;}
++                if(action=="territory-view"){BindS4TerritoryView(actor,S3Args(request));SendS3(actor,ProjectS3(actor,operation));return;}
+                 string intent=S3Hash(request.ToString(Formatting.None));
+                 RejectS3DocumentOperationReuse(operation,action);
+                 var previous=await store.LoadWorldOperationAsync(worldId,operation,lifetime.Token);
+@@ -254,6 +261,7 @@
+         {if(work==null)return;foreach(var reservation in work.Reservations){if(reservation==null)continue;foreach(var collider in reservation.GetComponents<Collider>())collider.enabled=false;Destroy(reservation);}foreach(var s in work.Sessions){s.Busy=false;if(s.Player!=null)s.Player.Project(s.State,s.Player.Message.Value.ToString());}foreach(var id in work.OfflineLocks)stockActorLocks.Remove(id);}
+         async Task CommitS3Work(S3Work work,string intent)
+         {
++            S4TerritoryRules.Validate(work.Realm.Territories,work.Realm.Society);
+             ApplyS3CompletionSpawnRights(work);
+             var resourceMutation=await PrepareS3ResourceCustody(work);
+             await PrepareS3History(work);
+@@ -278,6 +286,7 @@
+             }
+             PresentS3Geometry(s3Realm);
+             SyncS3CommunicationMemberships();
++            CompleteS4TerritoryCommit(work);
+             if(resourceMutation!=null){var r=resourceMutation;var formed=field!=null&&field.Generation==r.ExpectedGeneration?field.PreparedEventId:null;field=new WorldResourceSnapshot(r.Key,r.ExpectedGeneration,r.ExpectedItemId,r.Kind==WorldResourceMutationKind.TransferOwnership?(Guid?)r.NewOwnerCharacterId:r.ExpectedOwnerCharacterId,r.Kind==WorldResourceMutationKind.TransferOwnership?WorldResourceState.Owned:WorldResourceState.Consumed,formed);if(game.Network.IsListening)BroadcastField();}
+         }
+         void SendS3(Session session,JObject message)

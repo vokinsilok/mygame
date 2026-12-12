@@ -1,0 +1,91 @@
+{
+  "id": "AK74M-MESHY-UNITY-HANDOFF-v1",
+  "dateMoscow": "2026-11-01",
+  "status": "derived-static-source-not-integrated",
+  "target": {
+    "template": "Rifle",
+    "templateId": 1,
+    "mustNotReplace": [
+      "M700",
+      "M700FixedMagazine"
+    ],
+    "gameplayChangesAllowed": false
+  },
+  "geometry": {
+    "path": "work/meshy-import/prepared/ak74m-v1/AK74M_StaticLODs.fbx",
+    "sha256": "7e89a450d47f68722ce602b4dd596c00ca4fa93e321a8cd77dac949b96c9657a",
+    "lodTriangles": [
+      40000,
+      12000,
+      3000
+    ],
+    "lengthMeters": 0.943,
+    "dimensionEvidence": "https://azersilah.com/en/mehsul/8",
+    "sourceRawUnchanged": true,
+    "pivot": "bottom centre of imported bounds, not a calibrated weapon grip",
+    "axisConversion": "FBX exported forward -Z/upY; actual Unity weapon pose pending"
+  },
+  "materials": {
+    "manifest": "work/meshy-import/staged/ak74m/v1/MATERIALS.json",
+    "sha256": "49451bf3f8def219fbd1313c2151bcedadff949afe9a7833ec75a99ba464aa6b",
+    "binding": [
+      {
+        "exportedMaterialName": "AK74M_M0",
+        "gltfMaterialIndex": 0,
+        "stagedMaterial": "m000_material-0"
+      }
+    ],
+    "mapsRoot": "work/meshy-import/staged/ak74m/v1",
+    "doubleSided": true,
+    "shaderCulling": "Cull Off shader variant required; not yet imported or compiled",
+    "baseColorSRGB": true,
+    "otherMapsSRGB": false,
+    "normalConvention": "glTF/OpenGL+Y, conversion tracked explicitly",
+    "metallicSmoothness": "R=metallic; A=1-roughness, alpha is data",
+    "suggestedTextureLimits": {
+      "heroBaseColor": 4096,
+      "heroNormal": 2048,
+      "heroMetallicSmoothness": 2048,
+      "worldLowerMips": true
+    },
+    "textureBudgetStatus": "Proposed for visual review/profile, not measured frame/memory target"
+  },
+  "verification": {
+    "realGLBInspected": true,
+    "realPBRStaged": true,
+    "blenderGeometryImported": true,
+    "rawSHAUnchanged": true,
+    "fbxExported": true,
+    "lodVisualQualityChecked": false,
+    "unityImported": false,
+    "inGameVerified": false,
+    "ownerAccepted": false
+  },
+  "remaining": [
+    "Разделить/довести магазин, затвор и нужные подвижные части, где этого требует существующая механика.",
+    "Настроить оружейный muzzle/grip/прицеливание и видимые руки, сохранить игровые сокеты/звуки/обратную связь.",
+    "Применить корректный двусторонний PBRshader и проверить освещение/normal.",
+    "Снять иконку с реального3D, не использовать 2Dреференс вместо предмета.",
+    "В отдельном окне перенести presentation-only пакет в новую производную сцену без правки gameplay/ID/save.",
+    "Проверить фактическую видимость, хват/перезарядку и вид с другого клиента/персонажа в рамках действующегоT."
+  ],
+  "license": {
+    "reference": "assets-source/meshy/ak74m/v1/PASSPORT.json",
+    "taskIdVerified": false,
+    "taskLicenseVerified": false,
+    "externalPublicationAuthorized": false
+  },
+  "activeGameModified": false,
+  "sourcePreview": {
+    "image": "work/meshy-import/previews/ak74m-v1/ak74m-lod0-source-preview.png",
+    "renderer": "Blender Cycles CPU, 8samples/2threads, 1.78sec, not Unity",
+    "reviewedByCoordinator": true,
+    "scope": "LOD0, one side only",
+    "findings": [
+      "Силуэт оружия и отдельные внешние узлы читаются.",
+      "На коробке/прикладе заметны неровности и упрощения; отдельные подвижные части отсутствуют.",
+      "Это не принятый эталон оружия от первого лица; нижние LOD и обратная сторона визуально не проверены."
+    ],
+    "acceptedForFirstPerson": false
+  }
+}

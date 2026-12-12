@@ -1,0 +1,406 @@
+{
+  "status": "FAILED",
+  "error": "System.InvalidOperationException: S5_REMOTE98_p9_remote_canonical_muzzle_error_below5mm\n  at DevGame.QA.S5P9Check100.Check (System.String name, System.Boolean pass) [0x00045] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/QAReadiness100/S5P9Check100.cs:28 \n  at DevGame.QA.S5P9Check100.Changed (UnityEditor.PlayModeStateChange state) [0x01aa0] in /Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/QAReadiness100/S5P9Check100.cs:199 ",
+  "checks": [
+    {
+      "case": "empty_isolated_scene",
+      "passed": true
+    },
+    {
+      "case": "real_ephemeral_host_started",
+      "passed": true
+    },
+    {
+      "case": "S1_spawn_installs_remote_projection",
+      "passed": true
+    },
+    {
+      "case": "physical_body_without_input_ready",
+      "passed": true
+    },
+    {
+      "case": "rules_select_actual_held_K1",
+      "passed": true
+    },
+    {
+      "case": "rules_do_not_mutate_saved_bytes",
+      "passed": true
+    },
+    {
+      "case": "sleeping_has_no_public_held_firearm",
+      "passed": true
+    },
+    {
+      "case": "unconscious_has_no_public_held_firearm",
+      "passed": true
+    },
+    {
+      "case": "dead_has_no_public_held_firearm",
+      "passed": true
+    },
+    {
+      "case": "invalid_combined_bits_decode_to_none",
+      "passed": true
+    },
+    {
+      "case": "K1_visible_with_ready_false",
+      "passed": true
+    },
+    {
+      "case": "K1_render_only_no_gameplay_or_FP_arms",
+      "passed": true
+    },
+    {
+      "case": "K1_all_bones_and_world_geometry_layer_bound",
+      "passed": true
+    },
+    {
+      "case": "K1_both_hands_reach_grips",
+      "passed": true
+    },
+    {
+      "case": "M700_visible_with_ready_false",
+      "passed": true
+    },
+    {
+      "case": "M700_render_only_no_gameplay_or_FP_arms",
+      "passed": true
+    },
+    {
+      "case": "M700_all_bones_and_world_geometry_layer_bound",
+      "passed": true
+    },
+    {
+      "case": "M700_both_hands_reach_grips",
+      "passed": true
+    },
+    {
+      "case": "all_grips_within_25mm",
+      "passed": true
+    },
+    {
+      "case": "unequip_hides_weapon_immediately",
+      "passed": true
+    },
+    {
+      "case": "death_hides_weapon_and_body",
+      "passed": true
+    },
+    {
+      "case": "living_model_rebinds_after_body_recreation",
+      "passed": true
+    },
+    {
+      "case": "owner_does_not_get_duplicate_third_person_weapon",
+      "passed": true
+    },
+    {
+      "case": "despawn_hides_weapon",
+      "passed": true
+    },
+    {
+      "case": "no_authoritative_root_movement",
+      "passed": true
+    },
+    {
+      "case": "inactive_asset_holder_never_booted_game_or_store",
+      "passed": true
+    },
+    {
+      "case": "S1_spawn_installs_knife_projection",
+      "passed": true
+    },
+    {
+      "case": "knife_public_flag_is_held_existing_template8",
+      "passed": true
+    },
+    {
+      "case": "mixed_firearm_knife_flags_hidden",
+      "passed": true
+    },
+    {
+      "case": "one_remote_body_after_destroy_frame",
+      "passed": true
+    },
+    {
+      "case": "remote_knife_visible_detached_ready_false",
+      "passed": true
+    },
+    {
+      "case": "knife_render_only_no_scripts_colliders_audio_camera",
+      "passed": true
+    },
+    {
+      "case": "knife_lods_are_real_meshes",
+      "passed": true
+    },
+    {
+      "case": "knife_thrust_changes_pose",
+      "passed": true
+    },
+    {
+      "case": "same_body_and_knife_keeps_attempt",
+      "passed": true
+    },
+    {
+      "case": "item_switch_cancels_knife_attempt_and_model",
+      "passed": true
+    },
+    {
+      "case": "knife_hidden_after_death",
+      "passed": true
+    },
+    {
+      "case": "knife_rebinds_after_body_recreation",
+      "passed": true
+    },
+    {
+      "case": "owner_knife_visible_with_existing_private_hands",
+      "passed": true
+    },
+    {
+      "case": "owner_knife_entirely_view_layer",
+      "passed": true
+    },
+    {
+      "case": "owner_arrival_blocks_knife",
+      "passed": true
+    },
+    {
+      "case": "owner_input_not_ready_blocks_knife",
+      "passed": true
+    },
+    {
+      "case": "knife_presentation_does_not_mutate_saved_bytes",
+      "passed": true
+    },
+    {
+      "case": "knife_despawn_hidden",
+      "passed": true
+    },
+    {
+      "case": "knife_no_authoritative_root_movement",
+      "passed": true
+    },
+    {
+      "case": "knife_no_dedicated_or_saved_store",
+      "passed": true
+    },
+    {
+      "case": "p9_public_bit_existing_template33",
+      "passed": true
+    },
+    {
+      "case": "p9_remote_model_visible_with_ready_false",
+      "passed": true
+    },
+    {
+      "case": "p9_remote_render_only_no_scripts_audio_colliders_network",
+      "passed": true
+    },
+    {
+      "case": "p9_remote_two_lods_four_parts",
+      "passed": true
+    },
+    {
+      "case": "p9_remote_canonical_muzzle_error_below5mm",
+      "passed": false
+    }
+  ],
+  "grips": [
+    {
+      "template": "K1",
+      "rightErrorMetres": 3.15036232E-06,
+      "leftErrorMetres": 5.6113555E-07,
+      "rightLocal": {
+        "x": 0.0157359987,
+        "y": 0.00178229809,
+        "z": 0.191275433
+      },
+      "leftLocal": {
+        "x": -0.0500000864,
+        "y": 5.96046448E-08,
+        "z": 0.53
+      },
+      "rightTarget": {
+        "x": 0.16,
+        "y": 1.32,
+        "z": 0.1
+      },
+      "leftTarget": {
+        "x": -0.0354892462,
+        "y": 1.21363342,
+        "z": 0.363683224
+      },
+      "eye": {
+        "x": 0.0,
+        "y": 1.6,
+        "z": 0.0
+      },
+      "bones": [
+        {
+          "name": "jnt_l_arm",
+          "position": {
+            "x": -0.192767009,
+            "y": 1.37197769,
+            "z": -0.0942979157
+          }
+        },
+        {
+          "name": "jnt_l_fore_arm",
+          "position": {
+            "x": -0.172142029,
+            "y": 1.271377,
+            "z": 0.131668463
+          }
+        },
+        {
+          "name": "jnt_l_hand",
+          "position": {
+            "x": -0.03548907,
+            "y": 1.213633,
+            "z": 0.363683462
+          }
+        },
+        {
+          "name": "jnt_r_arm",
+          "position": {
+            "x": 0.187750608,
+            "y": 1.37197936,
+            "z": -0.09492792
+          }
+        },
+        {
+          "name": "jnt_r_fore_arm",
+          "position": {
+            "x": 0.391436517,
+            "y": 1.24606025,
+            "z": -0.0296440274
+          }
+        },
+        {
+          "name": "jnt_r_hand",
+          "position": {
+            "x": 0.159998789,
+            "y": 1.320001,
+            "z": 0.09999725
+          }
+        }
+      ]
+    },
+    {
+      "template": "M700",
+      "rightErrorMetres": 3.24971734E-06,
+      "leftErrorMetres": 2.78874751E-07,
+      "rightLocal": {
+        "x": 0.194000036,
+        "y": -0.164999992,
+        "z": 0.299999952
+      },
+      "leftLocal": {
+        "x": 0.0600000471,
+        "y": -0.230000034,
+        "z": 0.615
+      },
+      "rightTarget": {
+        "x": 0.160000026,
+        "y": 1.32,
+        "z": 0.100000024
+      },
+      "leftTarget": {
+        "x": -0.0795656443,
+        "y": 1.160841,
+        "z": 0.296679229
+      },
+      "eye": {
+        "x": 0.0,
+        "y": 1.6,
+        "z": 0.0
+      },
+      "bones": [
+        {
+          "name": "jnt_l_arm",
+          "position": {
+            "x": -0.192767009,
+            "y": 1.37197769,
+            "z": -0.0942979157
+          }
+        },
+        {
+          "name": "jnt_l_fore_arm",
+          "position": {
+            "x": -0.2582279,
+            "y": 1.23097217,
+            "z": 0.09919348
+          }
+        },
+        {
+          "name": "jnt_l_hand",
+          "position": {
+            "x": -0.0795655,
+            "y": 1.16084087,
+            "z": 0.296679437
+          }
+        },
+        {
+          "name": "jnt_r_arm",
+          "position": {
+            "x": 0.187750608,
+            "y": 1.37197936,
+            "z": -0.09492792
+          }
+        },
+        {
+          "name": "jnt_r_fore_arm",
+          "position": {
+            "x": 0.391436577,
+            "y": 1.24606025,
+            "z": -0.0296440572
+          }
+        },
+        {
+          "name": "jnt_r_hand",
+          "position": {
+            "x": 0.159998715,
+            "y": 1.320001,
+            "z": 0.09999721
+          }
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "label": "K1-front100-r3",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/p9-100/K1-front100-r3.png"
+    },
+    {
+      "label": "K1-side100-r3",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/p9-100/K1-side100-r3.png"
+    },
+    {
+      "label": "M700-front100-r3",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/p9-100/M700-front100-r3.png"
+    },
+    {
+      "label": "M700-side100-r3",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/p9-100/M700-side100-r3.png"
+    },
+    {
+      "label": "knife-carry-front100-r3",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/p9-100/knife-carry-front100-r3.png"
+    },
+    {
+      "label": "knife-thrust-front100-r3",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/p9-100/knife-thrust-front100-r3.png"
+    },
+    {
+      "label": "knife-owner-carry100-r3",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/p9-100/knife-owner-carry100-r3.png"
+    },
+    {
+      "label": "knife-owner-thrust100-r3",
+      "path": "/Users/vokinsilok/DevGame/work/s5-completion/p9-100/knife-owner-thrust100-r3.png"
+    }
+  ]
+}

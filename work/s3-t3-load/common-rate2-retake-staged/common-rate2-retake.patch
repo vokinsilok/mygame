@@ -1,0 +1,262 @@
+--- a/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-worker-bounded9-candidate40-awake-phase.py
++++ b/work/s3-t3-load/common-rate2-retake-staged/Root-common-rate2-candidate40-awake-phase.py
+@@ -37,14 +37,14 @@
+ def main():
+     need(len(sys.argv) == 3, 'EXACT_CONFIG_AND_SHA_ARGS')
+     config = read({'path': sys.argv[1], 'sha256': sys.argv[2]})
++    need(config['purpose'] == 'ROOT40_ONE_COMMON_RATE2_AWAKE_AND_RESOURCE_FINALS' and config['source_review_accepted'] is True, 'REVIEWED_ONE_PHASE_ONLY')
+-    need(config['purpose'] == 'ROOT40_ONE_WORKER_BOUNDED_AWAKE_AND_RESOURCE_FINALS' and config['source_review_accepted'] is True, 'REVIEWED_ONE_PHASE_ONLY')
+     outer, manifest, binding = config['outer'], config['manifest'], config['binding']
+     read(manifest); read(binding)
+     need(sha(outer['path']) == outer['sha256'], 'EXACT_OUTER_SOURCE')
+     docker, host = Path(config['docker_output']), Path(config['host_output'])
+     need(docker.parent == host.parent == PRIVATE and docker.name.startswith('dockerstats-') and host.name.startswith('host-resource-'), 'OWN_EXISTING_COLLECTOR_OUTPUTS')
+     need((docker / 'metrics.jsonl').stat().st_size > 0 and (host / 'host-iostat.jsonl').stat().st_size > 0, 'BOTH_FIRST_ROWS_BEFORE_TRAFFIC')
++    need(not (PRIVATE / 'Root40-common-rate2-awake-owned-process.json').exists(), 'ONE_PHASE_PROCESS_RECORD')
+-    need(not (PRIVATE / 'Root40-worker-bounded9-awake-owned-process.json').exists(), 'ONE_PHASE_PROCESS_RECORD')
+     child = inhibitor = None
+     started, wall = time.monotonic(), time.time()
+     failure = None
+@@ -57,7 +57,7 @@
+         inhibitor = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(os.getpid())])
+         command = [sys.executable, outer['path'], '--execute-owned-qa', '--manifest', manifest['path'], '--manifest-sha256', manifest['sha256'], '--binding', binding['path'], '--binding-sha256', binding['sha256']]
+         child = subprocess.Popen(command)
++        save(PRIVATE / 'Root40-common-rate2-awake-owned-process.json', {
+-        save(PRIVATE / 'Root40-worker-bounded9-awake-owned-process.json', {
+             'traffic_driver_pid': child.pid, 'phase_driver_pid': os.getpid(), 'caffeinate_pid': inhibitor.pid,
+             'only_idle_inhibition': True, 'caffeinate_target_only_own_phase_driver': True,
+             'started_unix_seconds': wall, 'started_monotonic': started,
+@@ -88,7 +88,7 @@
+         if inhibitor is not None and inhibitor.poll() is None:
+             inhibitor.terminate()
+             inhibitor.wait(timeout=5)
++        save(PRIVATE / 'Root40-common-rate2-awake-phase-complete.json', {
+-        save(PRIVATE / 'Root40-worker-bounded9-awake-phase-complete.json', {
+             'traffic_exit_code': child.returncode if child is not None else None,
+             'phase_exit_code': result, 'failure': failure,
+             'elapsed_seconds': time.monotonic() - started, 'ended_unix_seconds': time.time(),
+--- a/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/load-material-r4-v9-worker-bounded-candidate40.py
++++ b/work/s3-t3-load/common-rate2-retake-staged/load-material-r4-v9-common-rate2-candidate40.py
+@@ -90,10 +90,11 @@
+     mr = {'path':a.manifest,'sha256':a.manifest_sha256}; br = {'path':a.binding,'sha256':a.binding_sha256}; m,b = read(mr),private(br)
+     need(m.get('execution_ready') is True and b.get('execution_ready') is True and b.get('root_current_candidate_baseline_and_live_preflight_reviewed') is True and m['wrapper_sha256']==sha(Path(__file__)),'ROOT_CURRENT_BINDINGS_PENDING_BEFORE_IMPORT')
+     need(b['run'] in RUNS and m['build_keys']['client']=='Mac40' and all(type(m['expected_counts'][k]) is int for k in ('source_files','client_full_bundle_files','server_full_bundle_files')),'EXACT_FUTURE_BUILD_COUNTS_PENDING')
++    build = candidate(m); runtime = private(b['runtime']); outer = read(b['live_outer_preflight']); common = private(b['live_common_preflight']); read(b['current_baseline']); private(b['reserved_once_marker'])
+-    build = candidate(m); runtime = private(b['runtime']); outer = read(b['live_outer_preflight']); read(b['current_baseline']); private(b['reserved_once_marker'])
+     run = b['run']; stand = ROOT/'work/s3-t3-stand/stands'/run
+     need(Path(b['runtime']['path']).parent==stand and runtime['run']==run and runtime['run_id']==b['run_id'] and runtime['server_id']==b['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204 and not any(v for k,v in runtime.items() if k.startswith('qa_')) and not runtime.get('world_bundle_manifest') and not runtime.get('world_bundle_path'),'EXACT_DEFAULT_CURRENT_PHASE_RUNTIME')
+     need(outer['runtime_path']==b['runtime']['path'] and outer['runtime_sha256']==b['runtime']['sha256'] and outer['run_id']==b['run_id'] and outer['server_id']==b['server_id'] and outer['source_manifest_sha256']==m['current_source']['sha256'] and outer['build_manifest_sha256']==m['current_build']['sha256'] and outer['server_game_assembly_sha256']==build['builds'][m['build_keys']['server']]['game_assembly_sha256'] and outer['authoritative_online_before_native']==0 and outer.get('server_job_worker_count')==2 and outer.get('actual_server_argv')==['-batchmode','-nographics','-logFile','-','--s1-server','-job-worker-count','2'] and outer.get('reader_source_sha256')==m['worker_experiment']['preflight']['sha256'],'CURRENT_OWN_LIVE_OUTER_PREFLIGHT_REFS')
++    need(common.get('status')=='COMMON_RATE2_DISK_AND_LAUNCH_VERIFIED' and common['runtime_path']==b['runtime']['path'] and common['runtime_sha256']==b['runtime']['sha256'] and common['world_preflight']==b['live_outer_preflight'] and common['common_pid']==outer['common_pid']==runtime['common_pid'] and common['common_manifest']==m['common_r2']['freeze_manifest'] and common['active_dll_sha256']==m['common_r2']['dll_sha256'] and common['reader_source_sha256']==m['common_r2']['live_common_reader']['sha256'] and common['source6_active9_frozen9_exact'] is True and common['disk_pins_verified'] is True and common['process_identity_stable_before_after'] is True and common['configured_role_namespace_verified'] is True and common['process_memory_hash_verified'] is False,'COMMON_R2_LIVE_DISK_AND_LAUNCH_PREFLIGHT_REQUIRED')
+     client = build['builds'][m['build_keys']['client']]; need(b['client']==str(Path(client['path'])/client['executable']) and sha(Path(b['client']))==client['executable_sha256'] and b['world_log']==runtime['world_log'],'EXACT_CLIENT_AND_WORLD_LOG')
+     need(sha(BASE)==BASE_SHA,'FROZEN_V2_UNCHANGED')
+     spec = importlib.util.spec_from_file_location('material_worker_bounded_v9_candidate40',BASE); d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
+@@ -122,7 +123,7 @@
+         need(values['load_sites_sha256']==r4sha,'FRESH_REQUIRES_REAL_R4_POPULATION'); d.TRAFFIC_LAYOUT_SHA256 = r4sha
+     out = Path(b['output']); need(out.parent==stand/'private' and re.fullmatch('material-r4-bridge-[0-9a-f]{32}',out.name) and not out.exists() and not any(p.is_symlink() for p in (out,*out.parents)),'NEW_OWN_PHASE_OUTPUT')
+     need(stat.S_IMODE(out.parent.stat().st_mode)==0o700 and out.parent.stat().st_uid==os.getuid(),'PRIVATE_PARENT700'); out.mkdir(mode=0o700)
++    save(stand/'private/load-material-r4-v9-common-rate2-candidate40-started.once.json',{'binding_sha256':a.binding_sha256,'wrapper_sha256':sha(Path(__file__)),'profile':'perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment'})
+-    save(stand/'private/load-material-r4-v9-worker-bounded-candidate40-started.once.json',{'binding_sha256':a.binding_sha256,'wrapper_sha256':sha(Path(__file__)),'profile':'perimeter14-fifo-storage-v9-head-wake-wait-refresh-cleanup-parking-resource-audit-busy-retry-start-clock-workers-client1-server2-runtime-config-experiment'})
+     save(out/'bridge-before.json',dict(bridge,manifest=mr,binding=br,current_source=m['current_source'],current_build=m['current_build'],external_V2_sha256=BASE_SHA,report_objects_not_mutated=True))
+     count,cluster,seconds,interval,rest = {SMOKE:(5,5,240,5,False),RUNS[1]:(50,30,600,5,False),RUNS[2]:(50,30,28800,2,True)}[run]
+     argv = ['--run',run,'--client',b['client'],'--world-log',b['world_log'],'--count',str(count),'--cluster',str(cluster),'--seconds',str(seconds),'--status-interval',str(interval)]+(['--rest-profile'] if rest else [])+CAPS
+--- a/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/guard-preliminary-v9-worker-bounded-candidate40.py
++++ b/work/s3-t3-load/common-rate2-retake-staged/guard-preliminary-v9-common-rate2-candidate40.py
+@@ -12,7 +12,7 @@
+ 
+ ROOT = Path('/Users/vokinsilok/DevGame')
+ PHASES = {'t3-load-meshy-smoke1', 't3-load-meshy-r1', 't3-soak-meshy-r1'}
++PINS = {'tools/s3/load-clients.py': 'f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c', 'tools/s3/isolated-world.py': '308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3', 'tools/s3/run-isolated.py': 'e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b', 'tools/s3/load-metrics.py': '8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs': '56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d', 'work/s3-t3-navigation/scene-colliders-south.json': 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9', 'work/s3-t3-load/load-sites-s3b-r4.json': '674c4bd6b3919e27e9314c17e84c5f21f5bb1bd3e4a1ea021d694da18f9230d9', 'work/s3-t3-load/load-clients-activity-storage-v2.py': '7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68', 'apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs': 'f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639', 'work/s3-t3-load/storage-headwake-v3-staged/load-clients-storage-headwake-v3.py': '77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178', 'work/s3-t3-load/storage-wait-refresh-v4-staged/load-clients-storage-wait-refresh-v4.py': '4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc', 'work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py': '992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b', 'work/s3-t3-load/storage-cleanup-parking-v5-staged/load-clients-storage-cleanup-parking-v5.py': '096ee91abfeca6ab19f229602f13e405a0f52b815bf65bdc533fe69683d007a0', 'work/s3-t3-load/storage-resource-audit-v6-staged/load-clients-storage-resource-audit-v6.py': 'ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b', 'work/s3-t3-load/storage-busy-retry-v7-staged/load-clients-storage-busy-retry-v7.py': '9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276', 'work/s3-t3-load/material-final-load-staged/load-material-r4-v8-start-heartbeat-candidate39.py': 'efb0e72fa4fe3f25a029e0d3e1542c4f35507529d41a5b4fc3976f9a840a0c25', 'work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py': 'db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0', 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py': 'd1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f', 'work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py': '515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb', 'work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py': 'd481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/load-material-r4-v9-worker-bounded-candidate39.py': '1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py': 'df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py': '32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-preflight-current40-workers2-live-pid.py': '9e56bc0d3ed42b8814cedade266b2252c8b3c11ae2db2093c59cedd3620c85bf', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-worker-bounded9-candidate40-awake-phase.py': 'e6177105c1bb44362394b7f77aefd04b32889275615b682802febe3e541e6402', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/dockerstats-observer-candidate40.py': '70b4e6d36876391ded2e832174605bd05939665587866fa1f47b55552d9933ae', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-bound-host-resource-candidate40-v2-interrupt.py': '462d409ddb045cecea55a4067fdf2c580d5ebcd5e83712ff526eb0614a8bd06b', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/observe-thread-cpu-candidate40.py': 'cd2debb15f0d707047dc10509ace027ab7d2b311e2f9c17f98a71d95ae87198a', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/load-material-r4-v9-worker-bounded-candidate40.py': '0c911737e25529477342c54622167d97c4c6d8a0bfc21c19dc0b3604c0422d94', 'work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json': 'a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f', 'work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json': '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0', 'work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json': 'a69aff470b81db39c6fc9d09a9747d1e6b42850e19e840fc8aea2ef20f05ab1e', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs': '519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17', 'apps/common-server/Program.cs': '772e5d75ec1561dafe017f7c54be9905114de956ba2a872f919b0386b3781643', 'apps/common-server/CommonRequestRateLimits.cs': '32a4dfbd36516737ead26438debd4be79b5a636784760c1b0e198a45d6cc77ce', 'apps/common-server/S1ReleaseEndpoints.cs': '97dcd640b03c4d781a749101ad62181e8ad77ab1129e3dd74447ef413704d783', 'apps/common-server/CommonServer.csproj': 'bed601734706a0a20498cfbf708d21209165ecf88c6e320fa6629b8c93e7b2fa', 'apps/common-server/schema.sql': '446dde69f1b4bffb22401f31cc60aa75b391aa7625230e6c9890c88c317ca4b9', 'apps/common-server/packages.lock.json': 'ef0b1094a4ffbf71f97742bf7e8ffc6a232e1a11aefd31161fb469345ed67d86', 'apps/common-server/bin/Release/net10.0/CommonServer.staticwebassets.endpoints.json': 'eb6525c892afda953a2560f151f9c5e5bc6e79ef6741d886488ac450262c91e3', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle/CommonServer.staticwebassets.endpoints.json': 'eb6525c892afda953a2560f151f9c5e5bc6e79ef6741d886488ac450262c91e3', 'apps/common-server/bin/Release/net10.0/CommonServer.deps.json': '8e401c8feeb665aa8018bb5dc8450f53f50ba8bab52e5047d9f55f8705564d40', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle/CommonServer.deps.json': '8e401c8feeb665aa8018bb5dc8450f53f50ba8bab52e5047d9f55f8705564d40', 'apps/common-server/bin/Release/net10.0/schema.sql': '446dde69f1b4bffb22401f31cc60aa75b391aa7625230e6c9890c88c317ca4b9', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle/schema.sql': '446dde69f1b4bffb22401f31cc60aa75b391aa7625230e6c9890c88c317ca4b9', 'apps/common-server/bin/Release/net10.0/Npgsql.dll': 'e2bcafe1660fe4543fe9dfcabed972ec8d32259e5ea8009462ce1de23c7034c2', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle/Npgsql.dll': 'e2bcafe1660fe4543fe9dfcabed972ec8d32259e5ea8009462ce1de23c7034c2', 'apps/common-server/bin/Release/net10.0/CommonServer': 'e4ae5d733f8819013329900e2d76ccec83c8628c59a4caf9c4c4df0a9f351cb8', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle/CommonServer': 'e4ae5d733f8819013329900e2d76ccec83c8628c59a4caf9c4c4df0a9f351cb8', 'apps/common-server/bin/Release/net10.0/CommonServer.pdb': '291ae788346be2f7b356f74f8d6fce377e906badb107bd19220d58f82976fb82', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle/CommonServer.pdb': '291ae788346be2f7b356f74f8d6fce377e906badb107bd19220d58f82976fb82', 'apps/common-server/bin/Release/net10.0/CommonServer.runtimeconfig.json': 'f71b4c67b5233a19be9131b5fe4b45fe7829997cf2b42e762d6baa037da93863', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle/CommonServer.runtimeconfig.json': 'f71b4c67b5233a19be9131b5fe4b45fe7829997cf2b42e762d6baa037da93863', 'apps/common-server/bin/Release/net10.0/global.json': '9b9825e14735c9623a531d5235f714c1011e9ca1d87578a0879e534a12e8facf', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle/global.json': '9b9825e14735c9623a531d5235f714c1011e9ca1d87578a0879e534a12e8facf', 'apps/common-server/bin/Release/net10.0/CommonServer.dll': '45592a1cd3b35238fcfb430f6fe5607a56c7980b127d4405596e14ebb3381e76', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle/CommonServer.dll': '45592a1cd3b35238fcfb430f6fe5607a56c7980b127d4405596e14ebb3381e76', 'work/s3-t3-common-rate-staged/Root-common-build-r2/FROZEN_COMMON_HASHES.json': '236ee90eecb56e6131146da70ad7b103f2c0f117ea3a50de300fad9eca0c4014', 'work/s3-t3-common-rate-staged/Root-common-build-r2/source-pins.json': '649c8aa07cdee416650f463d2dbdd7ce3fc19e369c39f621eb6a3332c3ff80d9', 'work/s3-t3-load/common-rate2-retake-staged/Root-live-common-rate2-proof.py': 'a98fc663620ca7d8c370533ceb9c64ce9374c819cf4c13c84e0c125a25cba192', 'work/s3-t3-load/common-rate2-retake-staged/load-material-r4-v9-common-rate2-candidate40.py': '3d09396aea5bf9153026eb74a8452f2b715c90ad90d67707cf2ea7f145f662ef', 'work/s3-t3-load/common-rate2-retake-staged/Root-common-rate2-candidate40-awake-phase.py': 'fd6d57c512f7c077b1d384afaf1f60521ce381788536bf6d8b18f41898f8059c'}
+-PINS = {'tools/s3/load-clients.py': 'f6a03daa52da51a26531c1fab09a60049712e22595b94424c83888c6f1f9c15c', 'tools/s3/isolated-world.py': '308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3', 'tools/s3/run-isolated.py': 'e1842fac5c35bab34439642e16c885adedc6d6b6137fa74ad0cfa37b76508b8b', 'tools/s3/load-metrics.py': '8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs': '56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d', 'work/s3-t3-navigation/scene-colliders-south.json': 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9', 'work/s3-t3-load/load-sites-s3b-r4.json': '674c4bd6b3919e27e9314c17e84c5f21f5bb1bd3e4a1ea021d694da18f9230d9', 'work/s3-t3-load/load-clients-activity-storage-v2.py': '7498d5732f7b81b19aae1e8c9c9787d58e6e2b460b5f2e97ee52f9495cb2ca68', 'apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs': 'f1d053d9355b17f35a952997e18b57a95a41b27c0c1c770bab39d571afa4a639', 'work/s3-t3-load/storage-headwake-v3-staged/load-clients-storage-headwake-v3.py': '77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178', 'work/s3-t3-load/storage-wait-refresh-v4-staged/load-clients-storage-wait-refresh-v4.py': '4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc', 'work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py': '992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b', 'work/s3-t3-load/storage-cleanup-parking-v5-staged/load-clients-storage-cleanup-parking-v5.py': '096ee91abfeca6ab19f229602f13e405a0f52b815bf65bdc533fe69683d007a0', 'work/s3-t3-load/storage-resource-audit-v6-staged/load-clients-storage-resource-audit-v6.py': 'ccd0e12bca7b4d9407fc460855d2c47cfafbc7a1eb9026ce402a3dbba432f82b', 'work/s3-t3-load/storage-busy-retry-v7-staged/load-clients-storage-busy-retry-v7.py': '9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276', 'work/s3-t3-load/material-final-load-staged/load-material-r4-v8-start-heartbeat-candidate39.py': 'efb0e72fa4fe3f25a029e0d3e1542c4f35507529d41a5b4fc3976f9a840a0c25', 'work/s3-t3-load/storage-start-heartbeat-v8-staged/load-clients-storage-start-heartbeat-v8.py': 'db3277362a33aeda9d47b677e9f747cab7c5c3695a30282e59fc7863b3ee0ea0', 'work/s3-t3-load/worker-bounded-v9-staged/gameplay-probe-workers1.py': 'd1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f', 'work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py': '515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb', 'work/s3-t3-load/worker-bounded-v9-staged/load-clients-workers-v9.py': 'd481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/load-material-r4-v9-worker-bounded-candidate39.py': '1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py': 'df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839', 'work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py': '32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-preflight-current40-workers2-live-pid.py': '9e56bc0d3ed42b8814cedade266b2252c8b3c11ae2db2093c59cedd3620c85bf', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-worker-bounded9-candidate40-awake-phase.py': 'e6177105c1bb44362394b7f77aefd04b32889275615b682802febe3e541e6402', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/dockerstats-observer-candidate40.py': '70b4e6d36876391ded2e832174605bd05939665587866fa1f47b55552d9933ae', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-bound-host-resource-candidate40-v2-interrupt.py': '462d409ddb045cecea55a4067fdf2c580d5ebcd5e83712ff526eb0614a8bd06b', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/observe-thread-cpu-candidate40.py': 'cd2debb15f0d707047dc10509ace027ab7d2b311e2f9c17f98a71d95ae87198a', 'work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/load-material-r4-v9-worker-bounded-candidate40.py': '0c911737e25529477342c54622167d97c4c6d8a0bfc21c19dc0b3604c0422d94', 'work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json': 'a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f', 'work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json': '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0', 'work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json': 'a69aff470b81db39c6fc9d09a9747d1e6b42850e19e840fc8aea2ef20f05ab1e', 'apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs': '519ba61b7092045e15e503248aff866c53c6f0d76b7d1387fe46365f8450bb17'}
+ 
+ EXPECTED_REFS = {'source_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json', 'sha256': 'a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f'}, 'client_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json', 'sha256': '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0'}, 'server_manifest': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json', 'sha256': '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0'}, 'compile_witness': {'path': '/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json', 'sha256': 'a69aff470b81db39c6fc9d09a9747d1e6b42850e19e840fc8aea2ef20f05ab1e'}}
+ COUNTS = {'source_files': 587, 'client_full_bundle_files': 311, 'server_full_bundle_files': 956}
+--- /dev/null
++++ b/work/s3-t3-load/common-rate2-retake-staged/Root-live-common-rate2-proof.py
+@@ -0,0 +1,187 @@
++#!/usr/bin/env python3
++"""Readonly Root proof: common R2 disk pins and owned launch identity; no process-memory hash."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import shlex
++import stat
++import subprocess
++import sys
++import uuid
++
++ROOT = Path('/Users/vokinsilok/DevGame')
++RUN = 't3-load-meshy-r1'
++FREEZE = ROOT / 'work/s3-t3-common-rate-staged/Root-common-build-r2/FROZEN_COMMON_HASHES.json'
++FREEZE_SHA = '236ee90eecb56e6131146da70ad7b103f2c0f117ea3a50de300fad9eca0c4014'
++SOURCE_REF = {"path":"/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/Root-common-build-r2/source-pins.json","sha256":"649c8aa07cdee416650f463d2dbdd7ce3fc19e369c39f621eb6a3332c3ff80d9"}
++SOURCES = {
++    "apps/common-server/Program.cs": "772e5d75ec1561dafe017f7c54be9905114de956ba2a872f919b0386b3781643",
++    "apps/common-server/CommonRequestRateLimits.cs": "32a4dfbd36516737ead26438debd4be79b5a636784760c1b0e198a45d6cc77ce",
++    "apps/common-server/S1ReleaseEndpoints.cs": "97dcd640b03c4d781a749101ad62181e8ad77ab1129e3dd74447ef413704d783",
++    "apps/common-server/CommonServer.csproj": "bed601734706a0a20498cfbf708d21209165ecf88c6e320fa6629b8c93e7b2fa",
++    "apps/common-server/schema.sql": "446dde69f1b4bffb22401f31cc60aa75b391aa7625230e6c9890c88c317ca4b9",
++    "apps/common-server/packages.lock.json": "ef0b1094a4ffbf71f97742bf7e8ffc6a232e1a11aefd31161fb469345ed67d86"
++}
++FILES = {
++    "CommonServer.staticwebassets.endpoints.json": "eb6525c892afda953a2560f151f9c5e5bc6e79ef6741d886488ac450262c91e3",
++    "CommonServer.deps.json": "8e401c8feeb665aa8018bb5dc8450f53f50ba8bab52e5047d9f55f8705564d40",
++    "schema.sql": "446dde69f1b4bffb22401f31cc60aa75b391aa7625230e6c9890c88c317ca4b9",
++    "Npgsql.dll": "e2bcafe1660fe4543fe9dfcabed972ec8d32259e5ea8009462ce1de23c7034c2",
++    "CommonServer": "e4ae5d733f8819013329900e2d76ccec83c8628c59a4caf9c4c4df0a9f351cb8",
++    "CommonServer.pdb": "291ae788346be2f7b356f74f8d6fce377e906badb107bd19220d58f82976fb82",
++    "CommonServer.runtimeconfig.json": "f71b4c67b5233a19be9131b5fe4b45fe7829997cf2b42e762d6baa037da93863",
++    "global.json": "9b9825e14735c9623a531d5235f714c1011e9ca1d87578a0879e534a12e8facf",
++    "CommonServer.dll": "45592a1cd3b35238fcfb430f6fe5607a56c7980b127d4405596e14ebb3381e76"
++}
++ACTIVE = ROOT / 'apps/common-server/bin/Release/net10.0'
++FROZEN = ROOT / 'work/s3-t3-common-rate-staged/Root-common-build-r2/FrozenBundle'
++DLL_SHA = '45592a1cd3b35238fcfb430f6fe5607a56c7980b127d4405596e14ebb3381e76'
++ROUTE = ROOT / 'work/s3-t3-load/worker-bounded-v9-staged/run-isolated-workers2.py'
++ROUTE_SHA = '515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb'
++ISOLATED = ROOT / 'tools/s3/isolated-world.py'
++ISOLATED_SHA = '308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3'
++WORLD_READER = Path('/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1/Root-preflight-current40-workers2-live-pid.py')
++WORLD_READER_SHA = '9e56bc0d3ed42b8814cedade266b2252c8b3c11ae2db2093c59cedd3620c85bf'
++SOURCE40 = 'a51506b226db5f6546ef7837297974b7626331042ce0315634704621bf84dd1f'
++BUILD40 = '522c500813a9bc5808e5bfe5336e1d1a33a31c54415dbc38667d18542168cfd0'
++
++
++def need(ok, code):
++    if not ok:
++        raise ValueError(code)
++
++def safe(path, private=False):
++    p = Path(path)
++    need(p.is_absolute() and '..' not in p.parts and not any(q.is_symlink() for q in (p, *p.parents)), 'ABSOLUTE_OWN_NO_SYMLINK')
++    info = p.stat()
++    need(stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid() and info.st_nlink == 1, 'OWN_REGULAR_FILE')
++    if private:
++        need(stat.S_IMODE(info.st_mode) == 0o600, 'PRIVATE600_REQUIRED')
++    return p
++
++def sha(path):
++    with safe(path).open('rb') as stream:
++        return hashlib.file_digest(stream, 'sha256').hexdigest()
++
++def unique(pairs):
++    result = {}
++    for key, value in pairs:
++        need(key not in result, 'DUPLICATE_JSON_KEY')
++        result[key] = value
++    return result
++
++def read(ref, private=False):
++    need(type(ref) is dict and set(ref) == {'path', 'sha256'} and re.fullmatch('[0-9a-f]{64}', ref['sha256']) is not None, 'EXPLICIT_REF_SCHEMA')
++    p = safe(ref['path'], private)
++    need(p.stat().st_size <= 1048576 and sha(p) == ref['sha256'], 'EXACT_JSON1M_PIN')
++    return json.loads(p.read_bytes(), object_pairs_hook=unique, parse_constant=lambda _: need(False, 'NONFINITE_JSON'))
++
++def command(args, code):
++    result = subprocess.run(args, capture_output=True, text=True, timeout=3)
++    need(result.returncode == 0 and 0 < len(result.stdout.encode()) <= 32768 and len(result.stderr.encode()) <= 4096, code)
++    return result.stdout
++
++def process(pid):
++    uid = command(['ps', '-p', str(pid), '-o', 'uid='], 'OWN_COMMON_PID_UID').strip()
++    need(uid.isdigit() and int(uid) == os.getuid(), 'COMMON_PID_NOT_OWNED')
++    started = command(['ps', '-p', str(pid), '-o', 'lstart='], 'COMMON_LSTART_REQUIRED').strip()
++    need(0 < len(started.encode()) <= 128, 'COMMON_LSTART_BOUND')
++    raw = command(['ps', '-ww', '-p', str(pid), '-o', 'comm=', '-o', 'command='], 'COMMON_LAUNCH_REQUIRED')
++    words = shlex.split(raw)
++    need(len(words) == 3 and Path(words[0]).name == Path(words[1]).name == 'dotnet' and words[2] == str(ACTIVE / 'CommonServer.dll'), 'EXACT_DOTNET_AND_ACTIVE_DLL_TWO_ARGV')
++    return {'pid': pid, 'lstart': started, 'owned_uid': int(uid), 'argv_count': 2, 'executable_basename': 'dotnet', 'dll_argument': words[2]}
++
++def lsof_names(args, pid, code):
++    raw = command(['/usr/sbin/lsof', '-nP', '-a', '-p', str(pid)] + args + ['-Fpnf'], code)
++    names, pids = [], []
++    for line in raw.splitlines():
++        if line.startswith('p') and line[1:].isdigit():
++            pids.append(int(line[1:]))
++        elif line.startswith('f') and line[1:].isdigit():
++            pass  # lsof emits numeric f-fields even for restricted field selection.
++        elif line.startswith('n'):
++            names.append(line[1:])
++        else:
++            need(False, 'UNEXPECTED_LSOF_FIELD')
++    need(pids == [pid] and len(names) == 1, 'ONE_OWN_LSOF_NAME')
++    return names[0]
++
++def launch_details(pid, stand):
++    identity = process(pid)
++    listener = lsof_names(['-iTCP:5280', '-sTCP:LISTEN'], pid, 'COMMON_LISTENER_REQUIRED')
++    need(listener == '127.0.0.1:5280', 'EXACT_COMMON_LOOPBACK5280')
++    log = safe(lsof_names(['-d', '1'], pid, 'COMMON_FD1_REQUIRED'), private=True)
++    need(log.parent == stand / 'logs' and re.fullmatch('[0-9]{8}-[0-9]{6}-[0-9a-f]{8}-[0-9]+-common[.]log', log.name) is not None, 'OWN_PHASE_COMMON_LOG')
++    return dict(identity, listener=listener, log_path=str(log))
++
++def disk_pins():
++    frozen = read({'path': str(FREEZE), 'sha256': FREEZE_SHA})
++    need(frozen['source_manifest'] == SOURCE_REF and frozen['source_files'] == SOURCES and len(SOURCES) == 6, 'COMMON_SOURCE6_FREEZE_EXACT')
++    need(read(SOURCE_REF) == SOURCES and all(sha(ROOT / path) == pin for path, pin in SOURCES.items()), 'COMMON_SOURCE6_CURRENT_EXACT')
++    need(frozen['files'] == FILES and frozen['full_file_count'] == len(FILES) == 9 and frozen['bundle_path'] == str(FROZEN) and frozen['active_bundle_path'] == str(ACTIVE), 'COMMON_BUNDLE9_SCHEMA')
++    need(frozen['entrypoint'] == 'CommonServer.dll' and frozen['dll_sha256'] == DLL_SHA and frozen['build_exit_code'] == 0 and frozen['source_review_accepted'] is True, 'COMMON_R2_REVIEWED_BUILD')
++    for root in (ACTIVE, FROZEN):
++        need(root.is_dir() and not any(q.is_symlink() for q in (root, *root.parents)), 'OWN_COMMON_BUNDLE_ROOT')
++        entries = list(root.iterdir())
++        need(len(entries) == 9 and all(p.name in FILES and p.is_file() for p in entries), 'EXACT_COMMON_FLAT9_INVENTORY')
++        need({p.name: sha(p) for p in entries} == FILES, 'COMMON_ACTIVE_OR_FROZEN9_DRIFT')
++    need(sha(ACTIVE / 'CommonServer.dll') == DLL_SHA and sha(ROUTE) == ROUTE_SHA and sha(ISOLATED) == ISOLATED_SHA and sha(WORLD_READER) == WORLD_READER_SHA, 'REVIEWED_ROUTE_AND_READER_EXACT')
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--execute-owned-readonly', action='store_true')
++    for name in ('world-preflight', 'world-preflight-sha256', 'runtime', 'runtime-sha256', 'config', 'config-sha256', 'common-freeze', 'common-freeze-sha256', 'output'):
++        parser.add_argument('--' + name, required=True)
++    args = parser.parse_args()
++    need(args.execute_owned_readonly and Path(args.common_freeze) == FREEZE and args.common_freeze_sha256 == FREEZE_SHA, 'EXPLICIT_ROOT_R2_READONLY')
++    runtime_ref = {'path': args.runtime, 'sha256': args.runtime_sha256}
++    world_ref = {'path': args.world_preflight, 'sha256': args.world_preflight_sha256}
++    config_ref = {'path': args.config, 'sha256': args.config_sha256}
++    runtime, world, config = read(runtime_ref, True), read(world_ref), read(config_ref, True)
++    stand = ROOT / 'work/s3-t3-stand/stands' / RUN
++    need(Path(args.runtime).parent == stand and runtime['run'] == RUN and runtime['profile'] == 's3.0.0-dev' and runtime['protocol_revision'] == 204 and not any(k.startswith('qa_') and value for k, value in runtime.items()), 'EXACT_R1_DEFAULT_RUNTIME')
++    need(re.fullmatch('[0-9a-f]{32}', runtime['run_id']) is not None and str(uuid.UUID(runtime['server_id'])) == runtime['server_id'], 'R1_NAMESPACE_IDS')
++    need(world['runtime_path'] == args.runtime and world['runtime_sha256'] == args.runtime_sha256 and world['run_id'] == runtime['run_id'] and world['server_id'] == runtime['server_id'] and world['reader_source_sha256'] == WORLD_READER_SHA, 'STRONG_WORLD_PREFLIGHT_REFS')
++    need(world['source_manifest_sha256'] == SOURCE40 and world['build_manifest_sha256'] == BUILD40 and world['canonical_server_build_key'] == 'LinuxARM64r25' and world['authoritative_online_before_native'] == 0 and world['server_job_worker_count'] == 2 and world['actual_server_argv'] == ['-batchmode','-nographics','-logFile','-','--s1-server','-job-worker-count','2'], 'DEFAULT40_WORKERS2_BEFORE_LOAD')
++    need(all(world.get(key) is True for key in ('source587_exact', 'server956_exact', 'actual_readonly_canonical_mount_verified', 'actual_binary_arguments_verified', 'fault_flags_off')), 'WORLD_STRONG_CHECKS')
++    pid = world['common_pid']
++    need(type(pid) is int and pid > 1 and runtime['common_pid'] == pid, 'EXACT_RUNTIME_COMMON_PID')
++    need(Path(args.config) == stand / 'private/config.json' and config.get('purpose') == 'devgame-s3-qa-v1' and config.get('root') == str(ROOT) and config.get('run') == RUN and config.get('run_id') == runtime['run_id'] and config.get('server') == runtime['server_id'], 'PINNED_ROLE_NAMESPACE_CONFIG')
++    need(config.get('common_database') == 's3qa_' + runtime['run_id'] + '_common' and config.get('world_database') == 's3qa_' + runtime['run_id'] + '_world' and config.get('common_port') == 5280 and config.get('world_port') == 7977 and config.get('port') == 55432 and config.get('ready') is True, 'REVIEWED_CONFIG_ROLE_PORTS')
++    output = Path(args.output)
++    need(output.parent == stand / 'private' and re.fullmatch('common-rate2-live-[0-9a-f]{32}[.]json', output.name) is not None and not output.exists() and not any(q.is_symlink() for q in (output, *output.parents)), 'NEW_OWN_PRIVATE_PROOF')
++    parent_info = output.parent.stat()
++    need(parent_info.st_uid == os.getuid() and stat.S_IMODE(parent_info.st_mode) == 0o700, 'PRIVATE_PARENT700')
++    disk_pins()
++    before = launch_details(pid, stand)
++    disk_pins()
++    after = launch_details(pid, stand)
++    need(before == after and sha(ACTIVE / 'CommonServer.dll') == DLL_SHA, 'COMMON_PID_LSTART_DLL_CHANGED')
++    for value in (runtime_ref, world_ref, config_ref):
++        need(sha(value['path']) == value['sha256'], 'INPUT_CHANGED_DURING_PREFLIGHT')
++    proof = {'status':'COMMON_RATE2_DISK_AND_LAUNCH_VERIFIED', 'run':RUN, 'run_id':runtime['run_id'], 'server_id':runtime['server_id'],
++             'runtime_path':args.runtime, 'runtime_sha256':args.runtime_sha256, 'world_preflight':world_ref, 'private_config':config_ref,
++             'common_pid':pid, 'common_lstart':after['lstart'], 'common_log':after['log_path'], 'listener':after['listener'],
++             'exact_dotnet_active_dll_two_argv':True, 'active_dll_path':str(ACTIVE/'CommonServer.dll'), 'active_dll_sha256':DLL_SHA,
++             'common_manifest':{'path':str(FREEZE),'sha256':FREEZE_SHA}, 'source_manifest':SOURCE_REF,
++             'source6_active9_frozen9_exact':True, 'disk_pins_verified':True, 'process_identity_stable_before_after':True,
++             'configured_role_namespace_verified':True, 'role_binding_basis':'pinned config + reviewed route + same runtime/launch identity; environment and DB not queried',
++             'route':{'path':str(ROUTE),'sha256':ROUTE_SHA}, 'reader_source_sha256':sha(Path(__file__)),
++             'process_memory_hash_verified':False, 'process_environment_read':False, 'database_queried':False, 'secrets_serialized':False}
++    raw = (json.dumps(proof, ensure_ascii=False, allow_nan=False, indent=2) + '\n').encode()
++    need(len(raw) <= 65536, 'PROOF64K_BOUND')
++    fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
++    with os.fdopen(fd, 'wb') as stream:
++        stream.write(raw)
++    print(json.dumps({'status':proof['status'],'proof':str(output),'sha256':sha(output),'common_pid':pid,'process_memory_hash_verified':False}))
++
++if __name__ == '__main__':
++    try:
++        main()
++    except Exception as error:
++        code = str(error) if type(error) is ValueError and re.fullmatch('[A-Z0-9_]{1,96}', str(error)) else type(error).__name__
++        print(json.dumps({'status':'COMMON_RATE2_PREFLIGHT_REFUSED','code':code}))
++        raise SystemExit(1)

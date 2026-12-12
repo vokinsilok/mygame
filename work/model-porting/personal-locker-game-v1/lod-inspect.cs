@@ -1,0 +1,1 @@
+return UnityEngine.GameObject.Find("LockerClosed").GetComponentsInChildren<UnityEngine.LODGroup>().Select(g=>new{g.name,path=UnityEditor.AnimationUtility.CalculateTransformPath(g.transform,null),lods=g.GetLODs().Select(l=>new{l.screenRelativeTransitionHeight,renderers=l.renderers.Select(r=>r.name)})});

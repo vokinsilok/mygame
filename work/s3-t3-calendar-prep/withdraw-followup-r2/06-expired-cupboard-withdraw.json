@@ -1,0 +1,159 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "run_id": "f78798d1c86f419b9a4d4fa711a9a2b3",
+  "route_id": "calendar-r1-withdraw-6-expired-cupboard-withdraw",
+  "steps": [
+    {
+      "id": "arrival",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close"
+    },
+    {
+      "id": "before",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "operation": "232fb100-9d00-5051-bff6-6251b94c05d1",
+      "timeout": 25
+    },
+    {
+      "id": "entry-origin",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "sleeping": false,
+        "current_position.x": {
+          "$gte": -5.7
+        },
+        "current_position.y": {
+          "$gte": -0.1
+        },
+        "current_position.z": {
+          "$gte": 5.5
+        }
+      }
+    },
+    {
+      "id": "entry-origin-upper",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "current_position.x": {
+          "$lte": -4.0
+        },
+        "current_position.y": {
+          "$lte": 0.6
+        },
+        "current_position.z": {
+          "$lte": 6.5
+        }
+      }
+    },
+    {
+      "id": "entrance-walk",
+      "kind": "move",
+      "x": -4.5,
+      "z": 6,
+      "tolerance": 0.15,
+      "timeout": 25,
+      "sprint": false
+    },
+    {
+      "id": "landing-wait",
+      "kind": "wait",
+      "seconds": 2,
+      "timeout": 5
+    },
+    {
+      "id": "landing-state",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 0,
+        "blood": {
+          "$ref": "entry-origin.blood"
+        },
+        "current_position.y": {
+          "$lte": 0.6
+        }
+      }
+    },
+    {
+      "id": "entry-permission",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "operation": "ac7d288e-c16c-5b60-b167-ca53b2808bd8",
+      "timeout": 25,
+      "expect": {
+        "response.self.money": 0,
+        "response.storageAvailability.bunkers.0.id": "fd2d69c0-775d-b27a-e0ec-4c93681e32c6",
+        "response.storageAvailability.bunkers.0.actions.enter.can": true
+      }
+    },
+    {
+      "id": "enter",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "EnterBunker",
+        "bunker": "fd2d69c0-775d-b27a-e0ec-4c93681e32c6",
+        "point": "shared"
+      },
+      "operation": "3391d0b8-a2cc-5bf1-a557-83809e6391f6",
+      "timeout": 25
+    },
+    {
+      "id": "cupboard-walk",
+      "kind": "move",
+      "x": 1060.0,
+      "z": 6.0,
+      "tolerance": 0.6,
+      "timeout": 25
+    },
+    {
+      "id": "expired-deposit",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "DepositCupboard",
+        "equipment": "34ab4799-b67b-4ceb-0568-d22fd7c657b8",
+        "item": "9d8bfa80-c525-4f9f-8246-1cf9c65bddc4"
+      },
+      "operation": "e88d7150-3e23-50e3-b404-ac9242409646",
+      "timeout": 25,
+      "allow_error": true,
+      "expect": {
+        "status": "response_error"
+      }
+    },
+    {
+      "id": "withdraw-exact-uid",
+      "kind": "request",
+      "action": "storage",
+      "args": {
+        "command": "WithdrawCupboard",
+        "equipment": "34ab4799-b67b-4ceb-0568-d22fd7c657b8",
+        "item": "04777fc8-4dce-4701-8344-0f4031a2c5c9"
+      },
+      "operation": "23bd5e72-3dd4-540a-8790-d429b3de8f09",
+      "timeout": 25
+    },
+    {
+      "id": "after",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "operation": "191b777b-3559-5daf-81a3-f92ee054726c",
+      "timeout": 25
+    }
+  ]
+}

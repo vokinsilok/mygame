@@ -1,0 +1,32 @@
+{
+  "purpose": "ROOT_COHERENT44_BUILD_RETRY_LOCAL_RESOLVED_PACKAGES",
+  "prior_attempt": "attempt1-upm-network-startup",
+  "previous_driver_sha256": "040a0cbf3fc1fde0b20ee8dba9c786ebaaf50938aa24bda9e690eab043c4c881",
+  "new_driver_sha256": "dac4716335d353cca299c2ad7af3704829a3724ad1c4f4e18c2744930a38861d",
+  "literal_replacements": [
+    [
+      "'-quit','-job-worker-count'",
+      "'-quit','-noUpm','-job-worker-count'"
+    ],
+    [
+      "pins = json.loads((OUT/'source-pins.json').read_text())",
+      "dependency_pins={str(p.relative_to(ROOT)):sha(p) for p in (PROJECT/'Packages/manifest.json',PROJECT/'Packages/packages-lock.json')}\nwrite('offline-dependency-pins-before.json',dependency_pins)\npins = json.loads((OUT/'source-pins.json').read_text())"
+    ],
+    [
+      "def verify():\n    drift",
+      "def verify():\n    assert all(sha(ROOT/p)==h for p,h in dependency_pins.items()), 'PACKAGE_MANIFEST_OR_LOCK_DRIFT'\n    drift"
+    ],
+    [
+      "write('source-after-build.json',pins)",
+      "write('source-after-build.json',pins)\nwrite('offline-dependency-pins-after.json',dependency_pins)"
+    ]
+  ],
+  "inverse_exact": true,
+  "reason": "UPM list-packages blocked in InitializeOnLoad; exactowned Unity terminated154.84s before build",
+  "official_cli_reference": "https://docs.unity.com/en-us/engine/6000.3/manual/unity-editor/command-line-arguments/editor",
+  "documented_noUpm_disables_package_manager": true,
+  "no_dependency_version_change": true,
+  "extra_manifest_and_lock_before_after_checks": true,
+  "no_prepare_or_generator": true,
+  "targets_and_build_assertions_unchanged": true
+}

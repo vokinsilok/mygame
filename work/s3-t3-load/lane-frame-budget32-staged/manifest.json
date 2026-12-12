@@ -1,0 +1,74 @@
+{
+  "status": "SOURCE_ONLY_PRIVATE_PUMP_POLICY32_PROPERTY_PROOFS_PASS_REVIEW_PENDING_NOT_APPLIED",
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+  "before_sha256": "4f09fefa0e5fe7ef40cd8a97a4e805e9d22221b19529f08423d44f7625bcba14",
+  "after_sha256": "1b71cfd63cf8d6154d8865913848e60eec2f29a85e2389618569b2984772c22d",
+  "meta_sha256": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af",
+  "full_inverse_exact": true,
+  "replacements": [
+    [
+      "frameBudgetTicks=Math.Max(1,frequency/125); // 8 ms на добавленную передачу queued owners за кадр.",
+      "frameBudgetTicks=Math.Max(1,frequency/125*4); // 32 ms queued work на кадр; один owner может превысить бюджет."
+    ]
+  ],
+  "old_shared_frame_soft_budget_ms": 8,
+  "new_shared_frame_soft_budget_ms": 32,
+  "frequency_floor_before_multiply_no_long_overflow": true,
+  "one_owner_can_overshoot_budget": true,
+  "shared_frame_FIFO_cancel_default_events_counter_cleanup_authority_unchanged": true,
+  "physics_targetFPS60_traffic_queue64_acceptance500ms_and_all_gates_unchanged": true,
+  "hypothesis_only_not_CPU_or_sole_queue_cause_proof": true,
+  "runtime_capacity_PASS": false,
+  "property_proof": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/property-result.json",
+    "sha256": "1a03c919766342e98306b881b8460aafb27332e0f10e5d6446450e9b9f2831bb"
+  },
+  "property_source": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/Program.cs",
+    "sha256": "9530378c666f9107ceaf870ea708bff11cb64ce13f13e75103c9bfdf37ad3500"
+  },
+  "test_project": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/GateExperiment.csproj",
+    "sha256": "572db32f1917ca2c05eea9d77929b1ac641712f019a8c0c42acb60fb309ba1c1"
+  },
+  "actual_extracted_gate": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/GateExtracted.cs",
+    "sha256": "71bf91b7257c96cc5560aef9dd9c45e4205f612fc649acbef64f2f46f56d6ff2"
+  },
+  "extraction_proof": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/extraction-proof.json",
+    "sha256": "77c0f2845d74cfc1f60f1f056940f5c3f9e60b7a773ae6dc9b35397e38ae742b"
+  },
+  "compiled_test_binary": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/bin/Release/net10.0/GateExperiment.dll",
+    "sha256": "123e819353b8047303c24b7b773ff697c0d9f76a07d7d74531ff2089ead63ea6"
+  },
+  "compile_log": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/build.log",
+    "sha256": "860df835dde7c68c50a55aad963fa5fdbe5bad30a8fa8f16918e20df799c8385"
+  },
+  "run_log": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/run.log",
+    "sha256": "1252170118c76bff67cc21acd31320e1b98c28324910f2264bdf95f79233255c"
+  },
+  "unchanged_bridge_actual_member": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/BridgeExtracted.cs",
+    "sha256": "c34d6bf7f020b553ba3e6f56bd5b03c79f43f61ceb78f181a9c7d1dce7385c58"
+  },
+  "unchanged_bridge_boundary_fixture": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/lane-frame-budget32-staged/tests/BridgeFixture.cs",
+    "sha256": "7331471061db512e9a5f05dcbe48504fb20ca57a7147a819d68745dcca40ad06"
+  },
+  "current587_source_manifest": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-50-inventory-hands-preview/source-pins.json",
+    "sha256": "e6e05c829c1ec360d426b4d365f771b28b97151a6ce40d3a72ff263a490611e9"
+  },
+  "rationale": "Observed queue64/reject2 and shared8ms scheduling;32ms is bounded implementation-policy experiment, not assertion all89 frame gaps werebudget yields or sole bottleneck",
+  "risks": [
+    "32ms exceeds16.7ms target60FPS and competeswithphysics/network/Update",
+    "Budget checkedbeforegrant; oneowner mayovershoot; test3x12ms=36ms thenyield4th",
+    "Cannotpreempt synchronousprojection>500ms orpromise50capacity",
+    "Actual500ms/Hz/physics/cadences/FIFO/queue64/traffic50-30-600/resource1320/deadlinesunchanged mustpassnewretake",
+    "NoactualdefaultEventsfenceproofyet; gatepublicationcontract current8auditedpaths remains"
+  ]
+}

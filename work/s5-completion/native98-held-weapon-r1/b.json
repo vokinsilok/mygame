@@ -1,0 +1,251 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v98_actor4_visibility_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 10
+    },
+    {
+      "id": "takeFood",
+      "kind": "item-action",
+      "action": "Hands",
+      "item": "a08712dc-c716-40af-383d-42408ca1eb4b",
+      "operation": "ecfb9e25-6be6-5545-b1f2-d4490a815e78",
+      "timeout": 25,
+      "expect": {
+        "response.ack_observed": true,
+        "response.result": 1,
+        "shots": 0
+      }
+    },
+    {
+      "id": "eatFood",
+      "kind": "item-action",
+      "action": "Use",
+      "item": "a08712dc-c716-40af-383d-42408ca1eb4b",
+      "operation": "eae8b395-8545-59c4-a4c1-3e9fe60ca28d",
+      "timeout": 25,
+      "expect": {
+        "response.ack_observed": true,
+        "response.result": 1,
+        "shots": 0
+      }
+    },
+    {
+      "id": "takeWater",
+      "kind": "item-action",
+      "action": "Hands",
+      "item": "6903d953-6516-0ed5-bb7f-8284b68ce22c",
+      "operation": "85c3ff3d-4ff5-5006-ae9d-fd7e84000c9b",
+      "timeout": 25,
+      "expect": {
+        "response.ack_observed": true,
+        "response.result": 1,
+        "shots": 0
+      }
+    },
+    {
+      "id": "drinkWater",
+      "kind": "item-action",
+      "action": "Use",
+      "item": "6903d953-6516-0ed5-bb7f-8284b68ce22c",
+      "operation": "1c284a06-9e55-5226-8749-aaff06f2c75c",
+      "timeout": 25,
+      "expect": {
+        "response.ack_observed": true,
+        "response.result": 1,
+        "shots": 0
+      }
+    },
+    {
+      "id": "restoreK1",
+      "kind": "item-action",
+      "action": "Hands",
+      "item": "e16667c5-3841-4a0b-85f0-cb48c67fa94e",
+      "operation": "07acb89a-faad-531c-91e9-34c2e4533013",
+      "timeout": 25,
+      "expect": {
+        "response.ack_observed": true,
+        "response.result": 1,
+        "shots": 0
+      }
+    },
+    {
+      "id": "ready",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    },
+    {
+      "id": "moveGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-ready",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "faceShooter",
+      "kind": "move",
+      "x": 109.8,
+      "z": -25,
+      "tolerance": 0.06,
+      "timeout": 12
+    },
+    {
+      "id": "k1Seen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "clothing_projection.remote_players.0.held_weapon.public_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "k1View",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "m700Gate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-m700",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "m700Settle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "m700Seen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 540,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "clothing_projection.remote_players.0.held_weapon.public_template": 30,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 30,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "m700View",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "restoreGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-restored",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "restoreSettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "restoredSeen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "clothing_projection.remote_players.0.held_weapon.public_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "restoredView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "exitGate",
+      "kind": "snapshot",
+      "timeout": 15,
+      "wait_signal": {
+        "name": "a-exited",
+        "seconds": 180
+      }
+    },
+    {
+      "id": "detachSettle",
+      "kind": "wait",
+      "seconds": 0.8,
+      "timeout": 4
+    },
+    {
+      "id": "detachedSeen",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "clothing_projection.remote_players.0.public_id": "DG-9876b2842f729722e788410932f859d0",
+        "clothing_projection.remote_players.0.equipment_flags": 284,
+        "clothing_projection.remote_players.0.matching_renderers": 6,
+        "clothing_projection.remote_players.0.held_weapon.public_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.shown_template": 1,
+        "clothing_projection.remote_players.0.held_weapon.visible": true
+      }
+    },
+    {
+      "id": "detachedView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "final",
+      "kind": "snapshot",
+      "timeout": 15,
+      "expect": {
+        "life": 0,
+        "money": 100000,
+        "shots": 0,
+        "weapon_template": 1
+      }
+    }
+  ]
+}

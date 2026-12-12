@@ -1,0 +1,47 @@
+{
+  "gap_id": "C5-CHAR-04",
+  "requirement": "NLR-001",
+  "scope": "staged-only",
+  "patch": "death-map.patch",
+  "patch_sha256": "b33ef75a3f267d5f375c0fc71be2795bea3e27949367162c0c38dec8d4775417",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "before_sha256": "e56f1d0ed6c0106d7cdd7f53cf54a57f4c498c09f87e929ba4a1f042eb2172f9",
+      "proposed_sha256": "b657a23ae6881d03d71bb2e41e6ef6bdb26220dfab87a8464905f814c9ba875e",
+      "active_matches_before": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ClockServer.cs",
+      "before_sha256": "8b0a004a5126c2a37425b0a901ef1c9f134d44f38e7f9e1bdbdd44e2f36b5114",
+      "proposed_sha256": "e9c892caa8d51e5f4c103fb4e8cce9d443376bc4c1b95d260ad17dc9c0645804",
+      "active_matches_before": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs",
+      "before_sha256": "1f34b0281ce52394d8dc23f99b4a3bedf50392a1cebe29a61aa09dd1b33cf3e3",
+      "proposed_sha256": "d791314a2c214374c7fa0f9b37f74c11af9e7c77c6db5f35f8bc0c3b16b41ac5",
+      "active_matches_before": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs",
+      "before_sha256": "67305422cf36127fb9642272730e03596db2008d804a0a4cfc868b3e3b90e5a5",
+      "proposed_sha256": "e9acc108244579b9abb403d67c99f15310780d4349617f94763c41664b7472c7",
+      "active_matches_before": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "before_sha256": "1e06e41d86d8211ab39c0c58ba815b23a2ab0be21b275f90aa70195be2b5c953",
+      "proposed_sha256": "682a4b02b827186d253dc56d98bd4f151f92bb3bd2a94bf19819a76e9db8b445",
+      "active_matches_before": true
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3OwnerMapTexture.cs",
+      "before_sha256": "b45daabbf5f379f0d31268802ef28628899af36e31607a906d64d0d2bcc9ab80",
+      "proposed_sha256": "e5012a4572388c6fdb897e69e8f6b8ae75ff942ecb0842c5d4a35b3ba8f2168b",
+      "active_matches_before": true
+    }
+  ],
+  "validation": "Static source review only. No tests, Unity, services, SQL or downloads were run.",
+  "integration_note": "integration-note.md"
+}

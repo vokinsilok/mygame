@@ -1,0 +1,541 @@
+{
+  "phase": "S3B source frozen after actual isolated Unity import, fit and Editor previews; no client build/game acceptance",
+  "sourceBody": "Assets/DevGame/VisualSlice/Content/ModelPorting/OwnerKolyaRunV1/RunSample.prefab",
+  "sourceProfile": "Assets/DevGame/V01/CharacterNetworkSlice/FirstServerMaleR3.asset",
+  "playerPrefab": "Assets/DevGame/S1/Prefabs/S1Player.prefab",
+  "sourceScene": "Assets/DevGame/S3/Scenes/S3_Meshy.unity",
+  "outputScene": "Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity",
+  "bodyPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/Characters/DerivedRunSampleMeshyS3B.prefab",
+  "profileAsset": "Assets/DevGame/S3/Content/Meshy/S3B/Characters/FirstServerMaleMeshyS3B.asset",
+  "garments": [
+    {
+      "name": "MeshyJacket",
+      "fallbackName": "BaseTorso",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_jacket/Generated/Prefabs/Visual.prefab",
+      "basePrefixes": [
+        "MI_tor_ban_01_a_01"
+      ],
+      "fit": {
+        "position": {
+          "x": 0,
+          "y": 0.84,
+          "z": -0.04
+        },
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 0.88
+        },
+        "bodyMaterialPrefixes": [
+          "MI_tor_ban_01_a_01"
+        ],
+        "allowedBonePrefixes": [
+          "jnt_hips",
+          "jnt_spine_",
+          "jnt_neck",
+          "jnt_l_shoulder",
+          "jnt_r_shoulder",
+          "jnt_l_arm",
+          "jnt_r_arm",
+          "jnt_l_fore_arm",
+          "jnt_r_fore_arm",
+          "jnt_l_hand",
+          "jnt_r_hand",
+          "jnt_l_up_leg",
+          "jnt_r_up_leg"
+        ],
+        "cages": [
+          {
+            "sourceStart": {
+              "x": -0.22085581655172415,
+              "y": 0.59256998,
+              "z": -0.03407941173728735
+            },
+            "sourceJoint": {
+              "x": -0.31624477969432313,
+              "y": 0.3435720299126638,
+              "z": -0.02228719276113537
+            },
+            "sourceEnd": {
+              "x": -0.3294887204481793,
+              "y": 0.09725128701213819,
+              "z": 0.09381641990756302
+            },
+            "targetStart": "jnt_l_arm",
+            "targetJoint": "jnt_l_fore_arm",
+            "targetEnd": "jnt_l_hand",
+            "side": -1,
+            "edgeBlend": 0.03,
+            "jointBlend": 0.06,
+            "sourceCenter": {
+              "x": -0.32,
+              "y": 0.34,
+              "z": 0
+            },
+            "sourceSize": {
+              "x": 0.32,
+              "y": 0.76,
+              "z": 0.5
+            },
+            "sourceRadius": 0,
+            "sleeveBoundary": true,
+            "innerXAtZero": 0.245,
+            "innerXSlope": -0.14
+          },
+          {
+            "sourceStart": {
+              "x": 0.22299668510638299,
+              "y": 0.5913332216312057,
+              "z": -0.028124465517695034
+            },
+            "sourceJoint": {
+              "x": 0.32220500167014615,
+              "y": 0.34538691294363255,
+              "z": -0.027438770789478078
+            },
+            "sourceEnd": {
+              "x": 0.33440287177177175,
+              "y": 0.09633353688438438,
+              "z": 0.10131558746861861
+            },
+            "targetStart": "jnt_r_arm",
+            "targetJoint": "jnt_r_fore_arm",
+            "targetEnd": "jnt_r_hand",
+            "side": 1,
+            "edgeBlend": 0.03,
+            "jointBlend": 0.06,
+            "sourceCenter": {
+              "x": 0.32,
+              "y": 0.34,
+              "z": 0
+            },
+            "sourceSize": {
+              "x": 0.32,
+              "y": 0.76,
+              "z": 0.5
+            },
+            "sourceRadius": 0,
+            "sleeveBoundary": true,
+            "innerXAtZero": 0.245,
+            "innerXSlope": -0.14
+          }
+        ],
+        "maximumSurfaceDistance": 0.14
+      },
+      "calibrationStatus": "Actual bind-pose body and source anchors calibrated; FIT07 front/back/side bind/idle/run Editor contacts reviewed for further game viewing"
+    },
+    {
+      "name": "MeshyTrousers",
+      "fallbackName": "BasePants",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_trousers/Generated/Prefabs/Visual.prefab",
+      "basePrefixes": [
+        "MI_leg_sel_01_a_01"
+      ],
+      "fit": {
+        "position": {
+          "x": 0,
+          "y": 0.02,
+          "z": -0.035
+        },
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 0.85,
+          "y": 0.95,
+          "z": 0.85
+        },
+        "bodyMaterialPrefixes": [
+          "MI_leg_sel_01_a_01"
+        ],
+        "allowedBonePrefixes": [
+          "jnt_hips",
+          "jnt_l_up_leg",
+          "jnt_r_up_leg",
+          "jnt_l_leg",
+          "jnt_r_leg",
+          "jnt_spine_01",
+          "jnt_spine_02",
+          "jnt_l_foot",
+          "jnt_r_foot"
+        ],
+        "cages": [
+          {
+            "sourceStart": {
+              "x": -0.11,
+              "y": 0.91,
+              "z": 0
+            },
+            "sourceJoint": {
+              "x": -0.15,
+              "y": 0.53,
+              "z": -0.015
+            },
+            "sourceEnd": {
+              "x": -0.18,
+              "y": 0.045,
+              "z": -0.04
+            },
+            "targetStart": "jnt_l_up_leg",
+            "targetJoint": "jnt_l_leg",
+            "targetEnd": "jnt_l_foot",
+            "side": -1,
+            "edgeBlend": 0.03,
+            "jointBlend": 0.07,
+            "sourceCenter": {
+              "x": -0.155,
+              "y": 0.47,
+              "z": 0
+            },
+            "sourceSize": {
+              "x": 0.29,
+              "y": 1.12,
+              "z": 0.45
+            }
+          },
+          {
+            "sourceStart": {
+              "x": 0.11,
+              "y": 0.91,
+              "z": 0
+            },
+            "sourceJoint": {
+              "x": 0.15,
+              "y": 0.53,
+              "z": -0.015
+            },
+            "sourceEnd": {
+              "x": 0.18,
+              "y": 0.045,
+              "z": -0.04
+            },
+            "targetStart": "jnt_r_up_leg",
+            "targetJoint": "jnt_r_leg",
+            "targetEnd": "jnt_r_foot",
+            "side": 1,
+            "edgeBlend": 0.03,
+            "jointBlend": 0.07,
+            "sourceCenter": {
+              "x": 0.155,
+              "y": 0.47,
+              "z": 0
+            },
+            "sourceSize": {
+              "x": 0.29,
+              "y": 1.12,
+              "z": 0.45
+            }
+          }
+        ],
+        "maximumSurfaceDistance": 0.12
+      },
+      "calibrationStatus": "Actual bind-pose body and source anchors calibrated; FIT07 front/back/side bind/idle/run Editor contacts reviewed for further game viewing"
+    },
+    {
+      "name": "MeshyBoots",
+      "fallbackName": "BaseBoots",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/combat_boots/Generated/Prefabs/Visual.prefab",
+      "basePrefixes": [
+        "MI_sho_sel_02_a"
+      ],
+      "fit": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -0.02
+        },
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "bodyMaterialPrefixes": [
+          "MI_sho_sel_02_a",
+          "MI_leg_sel_01_a_01"
+        ],
+        "allowedBonePrefixes": [
+          "jnt_l_leg",
+          "jnt_r_leg",
+          "jnt_l_foot",
+          "jnt_r_foot",
+          "jnt_l_toe",
+          "jnt_r_toe"
+        ],
+        "cages": [
+          {
+            "sourceStart": {
+              "x": -0.08,
+              "y": 0.55,
+              "z": -0.04
+            },
+            "sourceJoint": {
+              "x": -0.08,
+              "y": 0.105,
+              "z": -0.075
+            },
+            "sourceEnd": {
+              "x": -0.08,
+              "y": 0.034,
+              "z": 0.065
+            },
+            "targetStart": "jnt_l_leg",
+            "targetJoint": "jnt_l_foot",
+            "targetEnd": "jnt_l_toe_base",
+            "side": -1,
+            "edgeBlend": 0.015,
+            "jointBlend": 0.04,
+            "sourceCenter": {
+              "x": -0.12,
+              "y": 0.16,
+              "z": 0
+            },
+            "sourceSize": {
+              "x": 0.235,
+              "y": 0.4,
+              "z": 0.5
+            }
+          },
+          {
+            "sourceStart": {
+              "x": 0.08,
+              "y": 0.55,
+              "z": -0.04
+            },
+            "sourceJoint": {
+              "x": 0.08,
+              "y": 0.105,
+              "z": -0.075
+            },
+            "sourceEnd": {
+              "x": 0.08,
+              "y": 0.034,
+              "z": 0.065
+            },
+            "targetStart": "jnt_r_leg",
+            "targetJoint": "jnt_r_foot",
+            "targetEnd": "jnt_r_toe_base",
+            "side": 1,
+            "edgeBlend": 0.015,
+            "jointBlend": 0.04,
+            "sourceCenter": {
+              "x": 0.12,
+              "y": 0.16,
+              "z": 0
+            },
+            "sourceSize": {
+              "x": 0.235,
+              "y": 0.4,
+              "z": 0.5
+            }
+          }
+        ],
+        "maximumSurfaceDistance": 0.12
+      },
+      "calibrationStatus": "Actual bind-pose body and source anchors calibrated; FIT07 front/back/side bind/idle/run Editor contacts reviewed for further game viewing"
+    }
+  ],
+  "removeBakedPrefixes": [
+    "MI_tor_sta_17_a_05"
+  ],
+  "equipment": [
+    {
+      "templateName": "ArmorVest",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_6b45/Generated/Prefabs/Visual.prefab",
+      "equippedPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/Equipment/Meshy6b45Equipped.prefab",
+      "position": {
+        "x": 0,
+        "y": -0.12,
+        "z": -0.035
+      },
+      "euler": {
+        "x": 0,
+        "y": 180,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.65,
+        "y": 0.7,
+        "z": 0.65
+      },
+      "fitStatus": "Actual existing attachment offsets retained; child GeometryPose calibrated and reviewed in Editor contacts; game verification pending"
+    },
+    {
+      "templateName": "Helmet",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_6b47/Generated/Prefabs/Visual.prefab",
+      "equippedPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/Equipment/Meshy6b47Equipped.prefab",
+      "position": {
+        "x": 0,
+        "y": -0.06,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 180,
+        "z": 0
+      },
+      "scale": {
+        "x": 0.9,
+        "y": 0.9,
+        "z": 0.9
+      },
+      "fitStatus": "Actual existing attachment offsets retained; child GeometryPose calibrated and reviewed in Editor contacts; game verification pending"
+    }
+  ],
+  "icons": [
+    {
+      "templateName": "Torso",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_jacket/Generated/Prefabs/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    },
+    {
+      "templateName": "Pants",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_trousers/Generated/Prefabs/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    },
+    {
+      "templateName": "Boots",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/combat_boots/Generated/Prefabs/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    },
+    {
+      "templateName": "ArmorVest",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_6b45/Generated/Prefabs/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    },
+    {
+      "templateName": "Helmet",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/ratnik_6b47/Generated/Prefabs/Visual.prefab",
+      "viewEuler": {
+        "x": 12,
+        "y": 145,
+        "z": 0
+      }
+    }
+  ],
+  "props": [
+    {
+      "name": "Канистра",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/canister/Generated/Prefabs/Visual.prefab",
+      "position": {
+        "x": 1.35,
+        "y": 0.86,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "name": "Перчатки",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/full_gloves/Generated/Prefabs/Visual.prefab",
+      "position": {
+        "x": 1.9,
+        "y": 0.86,
+        "z": 0.05
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "name": "Шапка",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/wool_hat/Generated/Prefabs/Visual.prefab",
+      "position": {
+        "x": 2.5,
+        "y": 0.86,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "name": "Противогаз ПМК-4",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/pmk4-safe-v3/Generated/Prefabs/Visual.prefab",
+      "position": {
+        "x": 0.7,
+        "y": 0.86,
+        "z": 0
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    },
+    {
+      "name": "Полевые брюки",
+      "visualPrefab": "Assets/DevGame/S3/Content/Meshy/S3B/field_trousers-v4/Generated/Prefabs/Visual.prefab",
+      "position": {
+        "x": 3.35,
+        "y": 0.2,
+        "z": -0.05
+      },
+      "euler": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    }
+  ],
+  "maskLegacyFace": true
+}

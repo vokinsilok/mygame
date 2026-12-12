@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="[10.0.3]" />
+    <Compile Include="../../../packages/com.devgame.world/Runtime/Server/*.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory*.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Radio.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2SupplyCatalog.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Progression.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Character.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs" />
+    <Compile Include="../../../apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2RepairCatalog.cs" />
+  </ItemGroup>
+</Project>

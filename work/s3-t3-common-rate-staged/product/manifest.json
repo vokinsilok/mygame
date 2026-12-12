@@ -1,0 +1,115 @@
+{
+  "schema": "devgame-common-api-rate-source-v1",
+  "status": "WRITTEN_SOURCE_ONLY_REVIEW_PENDING",
+  "active_files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/apps/common-server/Program.cs",
+      "before_sha256": "a469d28d3680c6584912a0865d0d6e195daa805d8f26ead7b5b7fafdcdf37b0a",
+      "after_sha256": "9e4b5a6750d71e56859ca0e4aa42415b739e4ef2722064dacd532dad5376a617",
+      "literal_replacements": 6,
+      "inverse_byte_exact": true
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/apps/common-server/CommonRequestRateLimits.cs",
+      "new_file": true,
+      "sha256": "ca6a304d1322b5a87a55265f0d654a469cbd32e83bf57a1fcf7a89ceeed1f37a"
+    }
+  ],
+  "files": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/before-Program.cs",
+      "bytes": 20817,
+      "sha256": "a469d28d3680c6584912a0865d0d6e195daa805d8f26ead7b5b7fafdcdf37b0a"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/after-Program.cs",
+      "bytes": 21376,
+      "sha256": "9e4b5a6750d71e56859ca0e4aa42415b739e4ef2722064dacd532dad5376a617"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/CommonRequestRateLimits.cs",
+      "bytes": 3073,
+      "sha256": "ca6a304d1322b5a87a55265f0d654a469cbd32e83bf57a1fcf7a89ceeed1f37a"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/common-rate.patch",
+      "bytes": 9854,
+      "sha256": "709b225479ac7c26a42c336186af4bc13772e701f168584585ea629340e5554d"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-common-rate-staged/product/inverse-manifest.json",
+      "bytes": 4413,
+      "sha256": "0014588142443ea0a6cd1677666c8ed6691fb89f8b70cd15fd953010664b1ad7"
+    }
+  ],
+  "contract": {
+    "window_seconds": 60,
+    "window_anchor": "per key first acquisition; monotonic Stopwatch.GetTimestamp; not UTC minute",
+    "queue_limit": 0,
+    "state": {
+      "single_map": true,
+      "maximum_entries": 4096,
+      "expired_only_purge": true,
+      "no_active_window_eviction": true,
+      "overflow": "429 RATE_LIMITED"
+    },
+    "endpoint_scope": "ApiScope metadata on existing /s1/v1 API group only; S1ReleaseEndpoints.Map(app) remains outside",
+    "credentials": {
+      "routes": [
+        "POST /s1/v1/login",
+        "POST /s1/v1/accounts"
+      ],
+      "shared_per_actual_remote_ip": 120,
+      "also_coarse": true
+    },
+    "protected": {
+      "routes": [
+        "POST /s1/v1/logout",
+        "GET /s1/v1/catalog",
+        "GET /s1/v1/sessions/current",
+        "POST /s1/v1/sessions/issue",
+        "POST /s1/v1/sessions/revoke",
+        "GET /s1/v1/snapshots"
+      ],
+      "coarse_per_actual_remote_ip_before_db": 1024,
+      "per_db_validated_account_guid": 120,
+      "same_account_different_tokens_share_budget": true,
+      "account_cache": "request-local private key after real DB bearer+expiry validation and account budget success"
+    },
+    "server": {
+      "routes": "existing /s1/v1/server/* group endpoints",
+      "known_valid_server_key_per_configured_world_guid": 4096,
+      "trusted_bypasses_public_coarse": true,
+      "wrong_key": "coarse IP1024 plus distinct untrusted-world IP120; handler preserves 401/JSON validation; no login budget consumption"
+    },
+    "identity_keys": [
+      "actual RemoteIpAddress (IPv4-mapped normalized)",
+      "DB-validated account Guid",
+      "configured world Guid"
+    ],
+    "forbidden_keys": [
+      "raw bearer/token",
+      "raw login",
+      "raw X-Server-Key",
+      "client-supplied account/world partition"
+    ],
+    "snapshot_validation": {
+      "stamina": "finite inclusive0..125",
+      "hunger": "finite inclusive0..100 unchanged",
+      "thirst": "finite inclusive0..100 unchanged",
+      "schema_legacy_and_other_fields_unchanged": true
+    }
+  },
+  "changes_outside_rate_account_cache_and_stamina": false,
+  "lease_transaction_or_json_contract_changes": false,
+  "release_endpoints_changed": false,
+  "unity_source587_changed": false,
+  "source_review_accepted": false,
+  "compile_or_tests_executed": false,
+  "services_started": false,
+  "sql_executed": false,
+  "saved_data_modified": false,
+  "binary": null,
+  "runtime_verified": false,
+  "actual50_pass": false
+}

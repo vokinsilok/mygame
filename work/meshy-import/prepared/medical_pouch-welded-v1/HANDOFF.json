@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-01",
+  "status": "welded-derived-repair-previewed-awaiting-unity",
+  "assetId": "medical_pouch",
+  "itemType": "Medkit",
+  "templateId": 12,
+  "tool": "tools/art-sample/meshy-import/prepare_welded_geometry.py",
+  "toolSHA256": "188f183e5ead14afeca521a278d840058a4b05b4a0d0f90ac32c4b8a3dfa8d6c",
+  "prepared": "work/meshy-import/prepared/medical_pouch-welded-v1/PREPARED.json",
+  "unityImportReady": "work/meshy-import/prepared/medical_pouch-welded-v1/UNITY-IMPORT-READY.json",
+  "fbx": "work/meshy-import/prepared/medical_pouch-welded-v1/Medkit_WeldedLODs.fbx",
+  "fbxSHA256": "10cdd15068f0ed5626a5053232a75ad60aef0e2d99695d5c624c8664a07de624",
+  "blend": "work/meshy-import/prepared/medical_pouch-welded-v1/Medkit_WeldedLODs.blend",
+  "blendSHA256": "8e499f3b4712afbeb9b46626f7a6f8f5a9cfcad07f353e497e2c481605d7e74f",
+  "materialRemap": [
+    {
+      "name": "Medkit_M0",
+      "gltfMaterialIndex": 0
+    }
+  ],
+  "weldDistanceMeters": 2e-05,
+  "before": {
+    "vertices": 279504,
+    "edges": 792418,
+    "faces": 513810,
+    "triangles": 513810,
+    "connectedComponents": 896,
+    "largestComponentVertices": [
+      3828,
+      3755,
+      3074,
+      2912,
+      2807,
+      2505,
+      2488,
+      2453,
+      2341,
+      2297
+    ],
+    "boundaryEdges": 43406,
+    "wireEdges": 0,
+    "nonManifoldEdgesIncludingBoundary": 43406,
+    "exactDuplicatePositions": 22617,
+    "mergeCandidatesAtDistance": 22695,
+    "distanceMeters": 2e-05,
+    "hasCustomNormals": true,
+    "smoothFaces": 513810
+  },
+  "after": {
+    "vertices": 256809,
+    "edges": 770464,
+    "faces": 513638,
+    "triangles": 513638,
+    "connectedComponents": 1,
+    "largestComponentVertices": [
+      256809
+    ],
+    "boundaryEdges": 32,
+    "wireEdges": 0,
+    "nonManifoldEdgesIncludingBoundary": 47,
+    "exactDuplicatePositions": 0,
+    "mergeCandidatesAtDistance": 0,
+    "distanceMeters": 2e-05,
+    "hasCustomNormals": false,
+    "smoothFaces": 513638
+  },
+  "removedVertices": 22695,
+  "removedDegenerateTriangles": 172,
+  "uvSurvivingLoopValuesPreserved": true,
+  "uvReunwrap": false,
+  "customNormalAttributeRemoved": true,
+  "lodTriangles": [
+    20000,
+    6000,
+    1500
+  ],
+  "sharpEdgesByLod": [
+    0,
+    0,
+    0
+  ],
+  "smoothFacesByLod": [
+    20000,
+    6000,
+    1500
+  ],
+  "sourceRawSHA256": "a74cfe85bf7dff7a7a839fb336344cfed6c34380b2d5962c44a8d798f95cb55a",
+  "rawUnchanged": true,
+  "previousBadBlendAndFbxUnchanged": true,
+  "previousStagingIncludingPbrHashesUnchanged": true,
+  "preview": "work/meshy-import/prepared/medical_pouch-welded-v1/PREVIEW.json",
+  "goodFront": "work/meshy-import/prepared/medical_pouch-welded-v1/welded-20k-front-neutral.png",
+  "oldBadFront": "work/meshy-import/prepared/medical_pouch-welded-v1/old-bad-8k-front-neutral.png",
+  "goodBack": "work/meshy-import/prepared/medical_pouch-welded-v1/welded-20k-back-neutral.png",
+  "visualFinding": "Одинаковая нейтральная single-sided съёмка воспроизвела крупные треугольные разрывы old8k и показала их устранение на welded20k. Остаточные 32 boundary/47nonmanifold не скрываются; утверждения watertight нет.",
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "processesActive": false,
+  "limitations": [
+    "Реальный Unity preview/reimport новых FBX и материала Medkit_M0; active пока не менялся",
+    "32 boundary edges/47 nonmanifold edges остались; не утверждать watertight",
+    "Качество PBR/UV/normals после decimation и close-held проверяется в игре",
+    "Исходный doubleSided=true требует явного shader/culling решения"
+  ]
+}

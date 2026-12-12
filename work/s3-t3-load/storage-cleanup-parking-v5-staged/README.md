@@ -1,0 +1,15 @@
+# Cleanup-parking V5 — source-only, runtime pending
+
+`load-clients-storage-cleanup-parking-v5.py` SHA256 `096ee91abfeca6ab19f229602f13e405a0f52b815bf65bdc533fe69683d007a0`. Отдельный successor V4 `4bb4991a…`; старые файлы/FAIL/once, SDK/Unity/source38 не менялись. execution_ready=false; runtime/phase/outer/once/RO50/resources NULL. Root позже связывает новый outer/once, этот пакет ничего не запускает.
+
+Root actual V4:240.014s/all5awake+online/all5storage within deadline/late0, но whole9fe800d8… FAILED NATIVE_PROBE_FAILED/301.564s/all5clean. Завершивший actor1 стоял в−5.183265, пока actor2 шёл к−4.8: gap.3833m меньше двух capsules≈.73; припаркованные hold peers перекрыли pending targets. Шестой grant был повторным, начатым до cutoff. Whole FAIL не переименован в PASS.
+
+После успешных measured/active/storage gates явный normal_cutoff=True ставится перед прежним stop.set. После завершения текущего cycle/owned actual service return worker выполняет обычную парковку; на failure-stop прежний snapshot/hold путь сохранён. Один дополнительный stop-check после обычных move/view/nourish/bank, непосредственно перед storage enqueue/claim, запрещает новые grants после cutoff. Уже начатые команды/return не отменяются.
+
+Парковка: один обычный move к собственному genuine row(x,z), tolerance.05/sprintFalse/stance2 → wait1(defaulttimeout25) → full snapshot/actual stance2 → обычный stance0 move с нулевой XZ-дельтой к этому свежему actual position → wait1 → два full standing snapshots, разделённые wait1. Каждый требует integer stance0/life0/sleepFalse и EACH XYZ center±.08, причём Y берётся из genuine row.y, уже проверенного population/layout. Никакого correction loop/force position/velocity/new physics. final_snapshot устанавливается только после обеих успешных проверок; ошибка fail-closed.
+
+В Actor.summary сохранены cleanup_started/complete/times и2refs(path/SHA/seq/unix/actualposition/stance). Только эти2validated native step paths исключаются из штатного удаления deque; payload не копируется, остальная deque8/aggregate evidence/4096 caps прежние. После парковки остаётся прежний hold wait15/timeout20. Это cleanup AFTER measurement: ни active, ни storage credit не добавляется; 120s drain не увеличен.
+
+Профиль честно назван `perimeter14-fifo-storage-v5-head-wake-wait-refresh-cleanup-parking`. FIFO1/roles14/5smoke/240/600/28800/latecredit0, пути service, return timestamps, telemetry, resource/command limits сохранены. Source подтверждает existing f1d0 stance2/0 и full owner_aim_projection.stance; новых helper/game изменений нет. Фактическая проходимость парковки/укладывание cleanup в120s ещё не проверены; любой blocked move/поза за±.08 остаётся FAIL.
+
+`source-checks.json`: inverse8малыхблоков восстанавливает весь V4 byte-exact; command/ServiceQueue/storage_roundtrip/nourish/rest отдельно совпадают. Только saved-file metadata/hash/text checks. Python AST/import/CLI/tests/runtime/SQL не выполнялись. Root: same-review diff → fresh actual boundaries/RO50/ordinary restoration + exact outer V6-once binding → один согласованный retest. Runtime/T3/whole smoke PASS пакет не заявляет.

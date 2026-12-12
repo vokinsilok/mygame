@@ -1,0 +1,47 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "status": "STAGED_NOT_APPLIED_REVIEW_PENDING",
+  "scope": "S3 Meshy permanent build routing and fresh create-new Editor loadsites proof; no physics/gameplay changes",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3Builder.cs",
+      "beforeSHA256": "a2e3390cdf0be14c73ba6ce38bf7bea766aeeb179549010a4d31bf021e6a7837",
+      "afterSHA256": "2f109d5a01231fbaf84e32191484fe8f1126e3e7eb9ef59904316ec39ab78dab",
+      "stagedPath": "work/s3-t3-integration/meshy-routing-r1/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3Builder.cs",
+      "diff": "S3Builder.cs.diff"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs",
+      "beforeSHA256": "e1503914ceff2b6caff35738f7f60014684ae51c82355801dbb4166bbc76d1ef",
+      "afterSHA256": "719ce0ea552bd35d5874c6a6fe361335536354ca2eed26f4c89725e8bc694b8c",
+      "stagedPath": "work/s3-t3-integration/meshy-routing-r1/apps/unity/DevGame/Assets/DevGame/S1/Editor/S3NavigationDiagnostics.cs",
+      "diff": "S3NavigationDiagnostics.cs.diff"
+    },
+    {
+      "path": "tools/s3/isolated-world.py",
+      "beforeSHA256": "f629a5d364ea541c2ae59c71397b20a7500fb51f1962d134f004dbcacaad18ab",
+      "afterSHA256": "5b31b72eefb261c9ee6f26c40f61fa614709aeab98f6f1e8331fcbb882300d9e",
+      "stagedPath": "work/s3-t3-integration/meshy-routing-r1/tools/s3/isolated-world.py",
+      "diff": "isolated-world.py.diff"
+    }
+  ],
+  "requires_before_apply": [
+    "Main native49 cleanup and presentation promotion agreed",
+    "All three active preimages still exact",
+    "Meshy78-file overlay applied by its single writer before Editor build"
+  ],
+  "unchanged_guards": [
+    "No author scene overwrite",
+    "No fallback to old scene on missing Meshy",
+    "Editor clean-scene/project/CreateNew/full scene pre-post hash guard",
+    "Same55candidate/50pose/capsule/corridor/physics/threshold validation",
+    "No old loadsites report overwrite",
+    "Loaddriver exact reportSHA rebind only after actual new Editor output"
+  ],
+  "remaining": [
+    "Actual new native picture review",
+    "Actual package-compatible S3Builder Mac/Windows compile",
+    "Actual load-sites-meshy-r1.json and reviewed new exact loaddriver layout hash",
+    "Actual load/soak/resource/launcher GUI"
+  ]
+}

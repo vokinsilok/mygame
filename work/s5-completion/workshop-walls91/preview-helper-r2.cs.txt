@@ -1,0 +1,81 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace DevGame.S1.Editor
+{
+    // Explicit, isolated Editor rendering only. Never saves a scene, asset or game state.
+    public static class S5WorkshopWallPreview91
+    {
+        public static void Run()
+        {
+            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("S5_WALL_PREVIEW_BATCH_EDIT_ONLY");
+            string repo=Path.GetFullPath(Path.Combine(Application.dataPath,"../../../.."));
+            string output=Path.Combine(repo,"work/s5-completion/workshop-walls91/preview-r2");
+            if(Directory.Exists(output))throw new InvalidOperationException("S5_WALL_PREVIEW_CREATE_ONLY");
+            Directory.CreateDirectory(output);
+            string main="Assets/DevGame/S4/Scenes/ZoneWorld_S4.unity";
+            string root="Assets/DevGame/S4/OriginalWorld/original-002/Repairs/unified-ground-081/Visual/";
+            var paths=new[]{main,root+"surface-15-15-visual.unity",root+"surface-15-16-visual.unity",root+"surface-16-15-visual.unity",root+"surface-16-16-visual.unity"};
+            var pins=paths.ToDictionary(p=>p,p=>Hash(Path.Combine(repo,"apps/unity/DevGame",p)));
+            var scenes=new List<Scene>();RenderTexture texture=null;var frames=new JArray();
+            try
+            {
+                Scene scene=EditorSceneManager.OpenPreviewScene(main);scenes.Add(scene);
+                foreach(string path in paths.Skip(1))
+                {
+                    Scene tile=EditorSceneManager.OpenPreviewScene(path);scenes.Add(tile);
+                    foreach(var go in tile.GetRootGameObjects())SceneManager.MoveGameObjectToScene(go,scene);
+                }
+                foreach(var behaviour in scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MonoBehaviour>(true)))
+                    if(behaviour!=null)behaviour.enabled=false;
+                var renderers=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MeshRenderer>(true)).ToArray();
+                var lights=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Light>(true)).ToArray();
+                var original=lights.Select(l=>(light:l,enabled:l.enabled,shadows:l.shadows,bias:l.shadowBias,normal:l.shadowNormalBias)).ToArray();
+                var configured=RenderSettings.sun;
+                var primary=lights.FirstOrDefault(l=>configured!=null&&l.name==configured.name&&l.type==LightType.Directional)??lights.Where(l=>l.type==LightType.Directional&&l.enabled).OrderByDescending(l=>l.intensity).FirstOrDefault();
+                var lightReport=JArray.FromObject(original.Select(x=>new{name=x.light.name,enabled=x.enabled,active=x.light.gameObject.activeInHierarchy,type=x.light.type.ToString(),intensity=x.light.intensity,primary=x.light==primary,shadows=x.shadows.ToString(),bias=x.bias,normal=x.normal,rotation=V(x.light.transform.eulerAngles)}));
+                var walls=renderers.Where(r=>r.name.Contains("GEO_Building_BackWall")||r.name.Contains("GEO_Building_RightWall")||r.name.Contains("GEO_Building_GarageLintel")).ToArray();
+                var wallReport=JArray.FromObject(walls.Select(r=>new{name=r.name,position=V(r.transform.position),rotation=V(r.transform.eulerAngles),scale=V(r.transform.lossyScale),bounds=new{center=V(r.bounds.center),size=V(r.bounds.size)},mesh=AssetDatabase.GetAssetPath(r.GetComponent<MeshFilter>().sharedMesh),materials=r.sharedMaterials.Select(m=>new{path=AssetDatabase.GetAssetPath(m),shader=m.shader.name}),r.receiveShadows,casting=r.shadowCastingMode.ToString()}));
+                var cameraObject=new GameObject("S5 read-only workshop diagnostic camera");SceneManager.MoveGameObjectToScene(cameraObject,scene);
+                var camera=cameraObject.AddComponent<Camera>();camera.scene=scene;camera.fieldOfView=75;camera.nearClipPlane=.05f;camera.farClipPlane=1200;
+                camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.40f,.48f,.60f);camera.allowHDR=true;camera.allowMSAA=true;
+                QualitySettings.shadows=ShadowQuality.All;QualitySettings.shadowResolution=ShadowResolution.VeryHigh;QualitySettings.shadowDistance=70;QualitySettings.shadowCascades=4;QualitySettings.shadowCascade4Split=new Vector3(.10f,.28f,.56f);QualitySettings.shadowProjection=ShadowProjection.StableFit;QualitySettings.antiAliasing=4;
+                texture=new RenderTexture(1600,900,24){antiAliasing=4};texture.Create();camera.targetTexture=texture;
+                foreach(var mode in new[]{"original","no-shadows","only-primary-sun"})
+                {
+                    foreach(var x in original){x.light.enabled=x.enabled;x.light.shadows=x.shadows;}
+                    if(mode=="no-shadows")foreach(var x in original)x.light.shadows=LightShadows.None;
+                    if(mode=="only-primary-sun")foreach(var x in original)if(x.light.type==LightType.Directional&&x.light!=primary)x.light.enabled=false;
+                    foreach(var view in new[]{"front","right"})
+                    {
+                        camera.transform.position=view=="front"?new Vector3(-1.03630471f,1.91999984f,8.162212f):new Vector3(-1.375f,2.705f,10);
+                        camera.transform.rotation=view=="front"?Quaternion.LookRotation(new Vector3(-.00008156f,.03954046f,-.9992181f)):Quaternion.Euler(0,90,0);
+                        camera.Render();var previous=RenderTexture.active;RenderTexture.active=texture;
+                        var pixels=new Texture2D(texture.width,texture.height,TextureFormat.RGB24,false);
+                        try{pixels.ReadPixels(new Rect(0,0,texture.width,texture.height),0,0);pixels.Apply();string file=Path.Combine(output,mode+"-"+view+".png");File.WriteAllBytes(file,pixels.EncodeToPNG());frames.Add(new JObject{["mode"]=mode,["view"]=view,["file"]=file,["sha256"]=Hash(file)});}
+                        finally{RenderTexture.active=previous;UnityEngine.Object.DestroyImmediate(pixels);}
+                    }
+                }
+                foreach(var p in pins)if(Hash(Path.Combine(repo,"apps/unity/DevGame",p.Key))!=p.Value)throw new InvalidOperationException("S5_WALL_SOURCE_SCENE_CHANGED");
+                File.WriteAllText(Path.Combine(output,"RESULT.json"),new JObject{["scope"]="ISOLATED_ACTUAL_EDITOR_RENDER_NOT_NATIVE_OR_RUNTIME_CAUSE_PROOF",["graphics"]=SystemInfo.graphicsDeviceType.ToString(),["device"]=SystemInfo.graphicsDeviceName,["wallRendererCount"]=walls.Length,["wallRenderers"]=wallReport,["lights"]=lightReport,["frames"]=frames,["sourceScenePins"]=JObject.FromObject(pins),["sourceScenesUnchanged"]=true,["networkOrDatabaseStarted"]=false,["savedAnySceneOrAsset"]=false,["nativeWeatherLightingExactlyReplayed"]=false}.ToString());
+                Debug.Log("S5_WALL_PREVIEW91_RENDERED_REVIEW_REQUIRED");
+            }
+            finally
+            {
+                if(texture!=null){texture.Release();UnityEngine.Object.DestroyImmediate(texture);}
+                for(int i=scenes.Count-1;i>=0;i--)if(scenes[i].IsValid())EditorSceneManager.ClosePreviewScene(scenes[i]);
+            }
+        }
+        static JObject V(Vector3 v)=>new JObject{["x"]=v.x,["y"]=v.y,["z"]=v.z};
+        static string Hash(string path){using(var h=SHA256.Create())using(var stream=File.OpenRead(path))return BitConverter.ToString(h.ComputeHash(stream)).Replace("-","").ToLowerInvariant();}
+    }
+}

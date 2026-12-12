@@ -1,0 +1,117 @@
+{
+  "status": "GENERATOR_SOURCE_ONLY_REVIEW_PENDING_NOT_EXECUTED",
+  "generator": "generate-candidate40-load-adapters.py",
+  "actual_inputs_required": {
+    "source40": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/source-pins.json",
+    "build40": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/FROZEN_BUILD_HASHES.json",
+    "witness40": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-40-arrival-restore/compile-witness.json"
+  },
+  "output_contract": {
+    "parent": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged",
+    "new_direct_child_pattern": "generated40-[a-z0-9-]{1,48}",
+    "example": "/Users/vokinsilok/DevGame/work/s3-t3-load/candidate40-load-adapters-staged/generated40-r1",
+    "must_not_exist": true
+  },
+  "generated_names": {
+    "preflight": "Root-preflight-current40-workers2-live-pid.py",
+    "phase": "Root-worker-bounded9-candidate40-awake-phase.py",
+    "docker": "dockerstats-observer-candidate40.py",
+    "host": "Root-bound-host-resource-candidate40-v2-interrupt.py",
+    "observer": "observe-thread-cpu-candidate40.py",
+    "outer": "load-material-r4-v9-worker-bounded-candidate40.py",
+    "guard": "guard-preliminary-v9-worker-bounded-candidate40.py",
+    "template": "Root-manifest-candidate40-v9-worker-bounded-static-pending.json"
+  },
+  "crosspin_order": [
+    "preflight",
+    "phase",
+    "docker",
+    "host",
+    "observer(readerpin)",
+    "outer",
+    "guard(PINS)",
+    "template"
+  ],
+  "donors": {
+    "preflight": {
+      "path": "work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-preflight-current39-workers2-live-pid.py",
+      "sha256": "df496503e7f8169f81eaa8816ef0d62db99defdca259c7f40901700a3e80d839"
+    },
+    "phase": {
+      "path": "work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-worker-bounded9-awake-phase.py",
+      "sha256": "32a888f3a94099b0c4c5601c32f00488feda32b8bcef1c766b01729deb54830b"
+    },
+    "outer": {
+      "path": "work/s3-t3-load/worker-bounded-v9-root-adapters-staged/load-material-r4-v9-worker-bounded-candidate39.py",
+      "sha256": "1d5819c2139afeebf7532d6755a63aa087b280ad67f990b79cd71627d444d4e7"
+    },
+    "guard": {
+      "path": "work/s3-t3-load/worker-bounded-v9-root-adapters-staged/guard-preliminary-v9-worker-bounded.py",
+      "sha256": "b60284645d15b7a0fbac41c6f27e1e8ba879da5811090f36dd6b50da0917343e"
+    },
+    "template": {
+      "path": "work/s3-t3-load/worker-bounded-v9-root-adapters-staged/Root-manifest-candidate39-v9-worker-bounded-static-pending.json",
+      "sha256": "c2d45dd437f3be9c7b4090702db28a1b88d373b86ef727dd14c256091457525e"
+    },
+    "docker": {
+      "path": "work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py",
+      "sha256": "992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b"
+    },
+    "host": {
+      "path": "work/s3-t3-metrics-prep/canonical39-host-resource/Root-bound-host-resource-v2-interrupt.py",
+      "sha256": "cfecac6216e08ff6cf7acf5366fe1000616fdc325bb90abf37a124965d8dcf52"
+    },
+    "observer": {
+      "path": "work/s3-t3-metrics-prep/thread-cpu-observer-v1-staged/observe-thread-cpu.py",
+      "sha256": "e29d4f6ce3069a152aad07493ee5ac3043220243e45bb299d61e9fe0d8b8b286"
+    }
+  },
+  "immutable_approved_triple": {
+    "sdk": "d1fc259cd91ee6b20e2c7c8556e9051e27010595c408d0c0353062e3553b4c6f",
+    "route": "515511f88042dc32f18a5e96f870254907a96455b9908d4e2f9b12c8fb5a55fb",
+    "driver": "d481b8d3026ec51f724f45da503b98c44026d8d0ecc375d3a1eb3d902ba9cb73"
+  },
+  "literal_substitution_counts": {
+    "preflight": {
+      "candidate_dir": 2,
+      "source_sha": 1,
+      "build_sha": 1,
+      "mac": 1,
+      "linux": 2,
+      "LINUX": 1
+    },
+    "phase": {},
+    "host": {
+      "candidate_dir": 1,
+      "source_sha": 1,
+      "build_sha": 1,
+      "ga": 1,
+      "BUILD": 1
+    },
+    "observer": {
+      "source_sha": 1,
+      "build_sha": 1,
+      "ga": 1,
+      "linux": 1,
+      "SOURCE": 2,
+      "BUILD": 2,
+      "GA": 2
+    },
+    "outer": {
+      "mac": 1
+    },
+    "guard": {
+      "candidate_dir": 4,
+      "source_sha": 1,
+      "build_sha": 2,
+      "witness_sha": 1,
+      "ga": 1,
+      "mac": 2,
+      "linux": 2
+    }
+  },
+  "generated_execution_ready": false,
+  "generated_runtime_bindings": null,
+  "post_generation_source_review_required": true,
+  "actual50_pass": false
+}

@@ -1,0 +1,34 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs
+@@ -240,7 +240,8 @@
+             public long S4AdvancedThrough=-1;
+             public List<S4TerritoryNotice> S4Notices=new List<S4TerritoryNotice>();
+             public S4VehicleCommitPlan S4Vehicles;
+-            public bool S4VehicleAcquisition;
++            public bool S4VehicleAcquisition,S4ResourceMutation;
++            public S4ResourceHold S4ResourceFence;
+             public List<GameObject> S4AcquisitionReservations;
+             public S4VehicleQuote VehicleConfirmation;
+             public S4VehicleSettings VehicleRequestSettings;
+@@ -520,9 +521,10 @@
+             var request=PrepareCorpseScopes(new WorldTransaction(worldId,work.Actor,work.Operation,characterWrites,entities,receipt,resourceMutation),s3Realm.Storage,work.Characters);
+             if(work.VehicleRequestFence!=null)RequireS4VehicleRequestFence(work.Sessions.Single(s=>s.Character==work.Actor),work.VehicleRequestFence);
+             WorldTransactionResult result;
++            if(work.S4ResourceFence!=null)RequireS4ResourceFence(work.S4ResourceFence);
+             try{result=await CommitWorldDurableAsync(request,lifetime.Token);}
+-            catch(Exception error)when(work.S4VehicleAcquisition&&(error is OperationCanceledException||UncertainStoreFailure(error)))
+-            {QuarantineS4VehicleAcquisition();throw;}
++            catch(Exception error)when((work.S4VehicleAcquisition||work.S4ResourceMutation)&&(error is OperationCanceledException||UncertainStoreFailure(error)))
++            {if(work.S4ResourceMutation)QuarantineS4WorldResources();else QuarantineS4VehicleAcquisition();throw;}
+             work.S4MenuDurableAcknowledged=true; // До публикации/presentation/Complete: durable ACK уже получен.
+             work.S4MenuDurableResult=result;
+             // Replay того же immutable request также подтверждает исход при потере ответа commit.
+@@ -552,7 +554,7 @@
+                 await RefreshS4VehicleCorpsesAfterAck(work);
+                 await RefreshResolvedCorpses(work);
+             }
+-            catch{if(work.S4VehicleAcquisition)QuarantineS4VehicleAcquisition();throw;}
++            catch{if(work.S4ResourceMutation)QuarantineS4WorldResources();else if(work.S4VehicleAcquisition)QuarantineS4VehicleAcquisition();throw;}
+         }
+         void SendS3(Session session,JObject message)
+         {

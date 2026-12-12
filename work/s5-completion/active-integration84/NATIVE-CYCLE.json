@@ -1,0 +1,153 @@
+{
+  "status": "BOUNDED_NATIVE84_K1_CYCLE_18_OF_18_PASS_NOT_FULL_S5",
+  "nativeSummarySha256": "5a1ff0239f97bf766dcfcd21b1aa303fe95142433120eb443fcde6769313f468",
+  "steps": 18,
+  "elapsedSeconds": 36.536,
+  "leaseCleanupConfirmed": true,
+  "nativeExitCode": 0,
+  "weaponActions": [
+    {
+      "sequence": 9,
+      "status": "weapon_action_owner_rejected",
+      "response": {
+        "operation": "4aada22e-f33e-59ea-a2f2-73de7fec6602",
+        "result": 2,
+        "expected_result": 2,
+        "fresh_owner_nv": true,
+        "fresh_server_ack_trace": false,
+        "owner_nv_changed": true,
+        "request_attempts": 1,
+        "owner_nv_before": {
+          "operation": "",
+          "result": 0
+        },
+        "owner_nv_after": {
+          "operation": "4aada22e-f33e-59ea-a2f2-73de7fec6602",
+          "result": 2
+        },
+        "new_timer_observed": false,
+        "maximum_action_end": 0.0,
+        "shots_delta": 0,
+        "sent_aim": {
+          "x": -0.000154344249,
+          "y": -0.000184182631,
+          "z": -1.0
+        }
+      },
+      "actorMessage": "Нет патрона в закрытом патроннике; передёрните затвор"
+    },
+    {
+      "sequence": 11,
+      "status": "weapon_action_owner_confirmed",
+      "response": {
+        "operation": "d8e922b5-ca2e-5ab5-b348-e9516272c78f",
+        "result": 1,
+        "expected_result": 1,
+        "fresh_owner_nv": true,
+        "fresh_server_ack_trace": false,
+        "owner_nv_changed": true,
+        "request_attempts": 3,
+        "owner_nv_before": {
+          "operation": "4aada22e-f33e-59ea-a2f2-73de7fec6602",
+          "result": 2
+        },
+        "owner_nv_after": {
+          "operation": "d8e922b5-ca2e-5ab5-b348-e9516272c78f",
+          "result": 1
+        },
+        "new_timer_observed": true,
+        "maximum_action_end": 96.26934,
+        "shots_delta": 0,
+        "sent_aim": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "actorMessage": "Затвор закрыт"
+    },
+    {
+      "sequence": 13,
+      "status": "weapon_action_owner_confirmed",
+      "response": {
+        "operation": "1654d9a2-e931-59a0-a5ab-96e349b48a85",
+        "result": 1,
+        "expected_result": 1,
+        "fresh_owner_nv": true,
+        "fresh_server_ack_trace": false,
+        "owner_nv_changed": true,
+        "request_attempts": 3,
+        "owner_nv_before": {
+          "operation": "d8e922b5-ca2e-5ab5-b348-e9516272c78f",
+          "result": 1
+        },
+        "owner_nv_after": {
+          "operation": "1654d9a2-e931-59a0-a5ab-96e349b48a85",
+          "result": 1
+        },
+        "new_timer_observed": true,
+        "maximum_action_end": 98.93036,
+        "shots_delta": 0,
+        "sent_aim": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "actorMessage": "Затвор открыт"
+    },
+    {
+      "sequence": 16,
+      "status": "weapon_action_owner_confirmed",
+      "response": {
+        "operation": "3d481fb2-c043-55af-b787-0589d49f9a01",
+        "result": 1,
+        "expected_result": 1,
+        "fresh_owner_nv": true,
+        "fresh_server_ack_trace": false,
+        "owner_nv_changed": true,
+        "request_attempts": 3,
+        "owner_nv_before": {
+          "operation": "1654d9a2-e931-59a0-a5ab-96e349b48a85",
+          "result": 1
+        },
+        "owner_nv_after": {
+          "operation": "3d481fb2-c043-55af-b787-0589d49f9a01",
+          "result": 1
+        },
+        "new_timer_observed": true,
+        "maximum_action_end": 101.585854,
+        "shots_delta": 0,
+        "sent_aim": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "actorMessage": "Затвор закрыт"
+    }
+  ],
+  "final": {
+    "money": 99393,
+    "life": 0,
+    "weapon_bolt": 1,
+    "weapon_chamber": 2,
+    "shots": 0,
+    "inventory_count": 20
+  },
+  "actualImagesViewed": [
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-a1552c532efd4eb09fbfa5dbe0303730/step-0015.png",
+      "sha256": "550e351400a879bc57675b7399d66b6caf2b1e44596fd74526f5917d741e4a71"
+    },
+    {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t4-world-migration-r1/private/native-a1552c532efd4eb09fbfa5dbe0303730/step-0018.png",
+      "sha256": "d3028c688b7d3c7be4a4809b6c39508fd5e78157aa38989fffc858794aa81233"
+    }
+  ],
+  "visualReview": "open K1 HUD reads bolt open/chamber0, closed chamber1; gun/arms and continuous repaired ground visible. Not full world art quality or near-wall animation proof.",
+  "freshFaultTraceOrLostAckProven": false,
+  "recoilProven": false,
+  "WindowsRuntime": false,
+  "scope": "one native Mac client, ordinary owner intents and original found e760 exact replay; no new activation/reset/refund"
+}

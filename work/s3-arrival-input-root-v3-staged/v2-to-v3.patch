@@ -1,0 +1,25 @@
+--- staged-root-v2
++++ staged-root-v3
+@@ -60,8 +60,9 @@
+         void PrepareArrivalEnter(bool blocked)
+         {
+             var e=Event.current;bool enter=e!=null&&(e.keyCode==KeyCode.Return||e.keyCode==KeyCode.KeypadEnter);
++            if(!Application.isFocused){arrivalEnterMustSeeKeyUp=true;arrivalEnterArmed=false;}
+             // После потери фокуса device-neutral не доказывает release: нужен настоящий KeyUp в этом окне.
+-            if(enter&&e.rawType==EventType.KeyUp&&ArrivalEnterUp())arrivalEnterMustSeeKeyUp=false;
++            if(Application.isFocused&&enter&&e.rawType==EventType.KeyUp&&ArrivalEnterUp())arrivalEnterMustSeeKeyUp=false;
+             if(blocked||arrivalEnterMustSeeKeyUp)arrivalEnterArmed=false;
+             else if(ArrivalEnterUp()&&e!=null&&(e.type==EventType.Layout||e.type==EventType.Repaint||enter&&e.rawType==EventType.KeyUp))arrivalEnterArmed=true;
+             // Capture получает свои клавиши; блокируется только Enter arrival, мышь и стрелки остаются штатными.
+@@ -77,6 +78,11 @@
+         {
+             var player=Game?.LocalPlayer;
+             if(player==null||player!=arrivalOwner||!player.ArrivalSelectionAllowed.Value||!Application.isFocused||Game.S3Blocking)ResetArrivalNavigation();
++        }
++        void OnApplicationFocus(bool focused)
++        {
++            if(focused||ReferenceEquals(arrivalOwner,null))return;
++            arrivalEnterMustSeeKeyUp=true;arrivalEnterArmed=false;ResetArrivalNavigation();
+         }
+         void OnDisable(){ResetArrivalNavigation();}
+ 

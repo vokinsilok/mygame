@@ -1,0 +1,133 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v88_nlr_a_r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "takeRifle",
+      "kind": "item-action",
+      "action": "Hands",
+      "item": "1a854e89-094b-4898-bed8-492b635f3bc3",
+      "timeout": 20
+    },
+    {
+      "id": "walk1",
+      "kind": "move",
+      "x": 273.00070833333336,
+      "z": 79.16666666666667,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk2",
+      "kind": "move",
+      "x": 297.00056666666666,
+      "z": 58.333333333333336,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk3",
+      "kind": "move",
+      "x": 321.000425,
+      "z": 37.5,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk4",
+      "kind": "move",
+      "x": 345.00028333333336,
+      "z": 16.66666666666667,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk5",
+      "kind": "move",
+      "x": 369.00014166666665,
+      "z": -4.166666666666671,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "walk6",
+      "kind": "move",
+      "x": 393.0,
+      "z": -25.0,
+      "tolerance": 0.3,
+      "timeout": 30
+    },
+    {
+      "id": "faceTarget",
+      "kind": "move",
+      "x": 394,
+      "z": -25,
+      "tolerance": 0.1,
+      "timeout": 8
+    },
+    {
+      "id": "firingPose",
+      "kind": "snapshot",
+      "timeout": 8,
+      "expect": {
+        "life": 0,
+        "money": 99393,
+        "weapon_template": 1,
+        "weapon_bolt": 1,
+        "weapon_chamber": 2
+      }
+    },
+    {
+      "id": "headHit",
+      "kind": "weapon-action",
+      "action": "Fire",
+      "aim_target": {
+        "x": 399.806824,
+        "y": 12.0473071,
+        "z": -24.8389511
+      },
+      "aim_from": "firingPose",
+      "owner_nv_commit": true,
+      "expect_result": 1,
+      "expect_shots_delta": 1,
+      "timeout": 20,
+      "expect": {
+        "response.result": 1,
+        "response.shots_delta": 1,
+        "response.fresh_owner_nv": true
+      }
+    },
+    {
+      "id": "impact",
+      "kind": "wait",
+      "seconds": 1.2,
+      "timeout": 4
+    },
+    {
+      "id": "afterShot",
+      "kind": "snapshot",
+      "timeout": 8,
+      "expect": {
+        "life": 0,
+        "money": 99393
+      }
+    },
+    {
+      "id": "deadRemoteView",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

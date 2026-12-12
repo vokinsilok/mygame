@@ -1,0 +1,1628 @@
+{
+  "purpose": "devgame-s3-v7-smoke-observed-resource-assessment-v1",
+  "status": "ARTIFACT_ONLY_OBSERVED_SMOKE5_WITHIN_SAMPLED_CAPS",
+  "conclusion": "Наблюдённый smoke5 завершён; доступные sampled resource значения укладываются в фактические caps, Source39/Runtime сопоставлены по артефактам Root. Это не завершение resource gate50/8h/T3 и не доказательство отсутствия утечки.",
+  "observed_smoke_caps_within_limits": true,
+  "resource_gate_verdict": false,
+  "review_go": false,
+  "t3_go": false,
+  "fifty_capacity_verified": false,
+  "eight_hour_verified": false,
+  "windows_runtime_verified": false,
+  "gpu_or_per_pid_rendering_verified": false,
+  "leak_absence_verified": false,
+  "execution_scope": {
+    "read_only_artifact_analysis": true,
+    "writes_only_new_report_files": true,
+    "product_import_or_CLI_or_tests": false,
+    "SQL_or_services_or_collectors_or_signals_or_GUI": false,
+    "new_OS_samples": false,
+    "mass_bundle_rehash": false,
+    "durable_readback_done_here": false
+  },
+  "identity": {
+    "run": "t3-load-meshy-smoke1",
+    "run_id": "af7112888c5d475180f010240963802a",
+    "server_id": "b70abf8f-b532-4226-a60b-ed3d4200edce",
+    "version": "s3.0.0-dev",
+    "protocol": 204,
+    "runtime_path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/runtime-20261105-130550-be2f6807-2.json",
+    "runtime_sha256": "d23341a4ad7d0a0eb14681852afb52a26bc902885f7b113452760cd707361c80",
+    "world_image": "sha256:f33867efabcc568bcfc7d2631a99cb85e91b5dcce1bbddddab98cef500acb7f3",
+    "container_identity": [
+      "008d640e261d4d5a03cc3b51b9cd5bade7aa6f484c60118add57717d1c654ac6",
+      "2026-11-05T10:05:52.197422583Z",
+      0
+    ],
+    "binding_equals_final_summary_binding": true,
+    "root_before_after_preflight_byte_exact": true,
+    "root_source587_exact": true,
+    "root_server956_exact": true,
+    "root_mount_and_arguments_verified": true,
+    "root_preflight_authoritative_online": 0,
+    "source_manifest_sha256": "316ecbf6b0475f977cae111a5b210aae8ce5e054fd2837343c5029da7466b3b8",
+    "source_manifest_entries": 587,
+    "build_manifest_sha256": "6c9d9fbd69bd47a0f0f2b1fe56611086b4edabdfad98ac5ced0cc1a9dd6ae721",
+    "compile_witness_sha256": "6df1f8240667a681a814da7d318236ec53a495d3dd87e7aadac3b9a320a581b7",
+    "build_metadata_full_file_counts": {
+      "Mac39": 311,
+      "Windows17": 318,
+      "LinuxARM64r24": 956
+    },
+    "linux_game_assembly_sha256": "529f354e78abf9108100e6e984358947c3464edb8fda19c426a11661a5f79bb0",
+    "client_executable_summary_matches_frozen_manifest": true,
+    "actual_bundle_files_rehashed_here": false,
+    "live_OS_identity_rechecked_here": false
+  },
+  "statistics_method": "Среднее и nearest-rank p95 по наблюдаемым samples, без весов времени; это не непрерывный profiler. Для производных rates используются source elapsed clocks.",
+  "input_refs_sha256": {
+    "/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Server/S2RuntimeMetricsServer.cs": {
+      "before": "56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d",
+      "after": "56c6f82271b15398b01c910cb43abcdad3de12b94d3a98929c59b6c96f48ae5d",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/tools/s3/load-metrics.py": {
+      "before": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+      "after": "8183b81d9d292894eeead9702c1dbc00eca2c15e1c556119580b3c2701ed8271",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/FROZEN_BUILD_HASHES.json": {
+      "before": "6c9d9fbd69bd47a0f0f2b1fe56611086b4edabdfad98ac5ced0cc1a9dd6ae721",
+      "after": "6c9d9fbd69bd47a0f0f2b1fe56611086b4edabdfad98ac5ced0cc1a9dd6ae721",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/after-busy-retry7-smoke39-clean-live.json": {
+      "before": "2592114010563fc2eff8e732bf08d74883ea899c087200c73102317335253861",
+      "after": "2592114010563fc2eff8e732bf08d74883ea899c087200c73102317335253861",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/before-busy-retry7-smoke39-live.json": {
+      "before": "2592114010563fc2eff8e732bf08d74883ea899c087200c73102317335253861",
+      "after": "2592114010563fc2eff8e732bf08d74883ea899c087200c73102317335253861",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/compile-witness.json": {
+      "before": "6df1f8240667a681a814da7d318236ec53a495d3dd87e7aadac3b9a320a581b7",
+      "after": "6df1f8240667a681a814da7d318236ec53a495d3dd87e7aadac3b9a320a581b7",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-39-working-set/source-pins.json": {
+      "before": "316ecbf6b0475f977cae111a5b210aae8ce5e054fd2837343c5029da7466b3b8",
+      "after": "316ecbf6b0475f977cae111a5b210aae8ce5e054fd2837343c5029da7466b3b8",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/material-final-load-staged/Root39-v7-busy-retry-adoption.json": {
+      "before": "d856ed9fb9e142df2127e625f3d8078c7f954b23ffecb30c91a54773a7ef5fa4",
+      "after": "d856ed9fb9e142df2127e625f3d8078c7f954b23ffecb30c91a54773a7ef5fa4",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/material-final-load-staged/load-material-r4-v7-busy-retry-candidate39.py": {
+      "before": "349dcf4b0be452881e6de9c0687585602d2012b507278514941d2cabaf8cef1a",
+      "after": "349dcf4b0be452881e6de9c0687585602d2012b507278514941d2cabaf8cef1a",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/resource-audit39-smoke/Root-busy-retry7-phase.py": {
+      "before": "b9d8281da05b47705197682a3d5d8cd5a2edd54f8440d7237d1b1f5e19e40ddc",
+      "after": "b9d8281da05b47705197682a3d5d8cd5a2edd54f8440d7237d1b1f5e19e40ddc",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/storage-busy-retry-v7-staged/load-clients-storage-busy-retry-v7.py": {
+      "before": "9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276",
+      "after": "9a825c5e3f97607685ea00ec0f00d1fdc163cb29613490c05700ce9e984f7276",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261105-130755-a03caac3/metrics.jsonl": {
+      "before": "d1680063a145a7ad7ed33840c08fa3964ad38ede5a425344a6b7c09a9d87605c",
+      "after": "d1680063a145a7ad7ed33840c08fa3964ad38ede5a425344a6b7c09a9d87605c",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-load/t3-load-meshy-smoke1-20261105-130755-a03caac3/summary.json": {
+      "before": "9409bbf1f0a82d142125c00c6edd20548c80b4c74b606b1c204125c60857e066",
+      "after": "9409bbf1f0a82d142125c00c6edd20548c80b4c74b606b1c204125c60857e066",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/V4-smoke-observed-profile/ASSESSMENT.json": {
+      "before": "d6c07f27f8820bfc9b0c5a3ef8d37eb21a70ca16b227c4232e2cfb179d2e83d1",
+      "after": "d6c07f27f8820bfc9b0c5a3ef8d37eb21a70ca16b227c4232e2cfb179d2e83d1",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/V4-smoke-observed-profile/README.md": {
+      "before": "edbc7b690254dca78fe201ca6a1398747dda2bff5bcf901da78fd6a10c404f44",
+      "after": "edbc7b690254dca78fe201ca6a1398747dda2bff5bcf901da78fd6a10c404f44",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical39-host-resource/Root-bound-host-resource-v2-interrupt.py": {
+      "before": "cfecac6216e08ff6cf7acf5366fe1000616fdc325bb90abf37a124965d8dcf52",
+      "after": "cfecac6216e08ff6cf7acf5366fe1000616fdc325bb90abf37a124965d8dcf52",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/dockerstats-observer-candidate39.py": {
+      "before": "992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b",
+      "after": "992692960f5debef713f1311cfee5351b5266bfb68327a427d41a6d2a17c360b",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/logs/20261105-130550-be2f6807-2-world.log": {
+      "before": "7bbc568ebd6feae5c0a871833bfcad470156254c58097a1c83b7f8129881d1d4",
+      "after": "7bbc568ebd6feae5c0a871833bfcad470156254c58097a1c83b7f8129881d1d4",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/Root39-busy-retry7-smoke-material-binding.json": {
+      "before": "b95b87c7cda1f31a0593b548fba05b565148764703bce4ce0aad0cb51ae8dc8c",
+      "after": "b95b87c7cda1f31a0593b548fba05b565148764703bce4ce0aad0cb51ae8dc8c",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/Root39-busy-retry7-smoke-owned-process.json": {
+      "before": "0b2493be4e863b276f0c5090ec7ecf03930fddbf463f41b3c9feb99ef7c3223b",
+      "after": "0b2493be4e863b276f0c5090ec7ecf03930fddbf463f41b3c9feb99ef7c3223b",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/Root39-busy-retry7-smoke-phase-complete.json": {
+      "before": "4ed2909e542cb95405ed3bb465231fe9c965adf043817a11ab7728bb9c7f9e47",
+      "after": "4ed2909e542cb95405ed3bb465231fe9c965adf043817a11ab7728bb9c7f9e47",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/Root39-busy-retry7-smoke-phase-config.json": {
+      "before": "f908547a024e2abccbdfeeb9ba38685317d66c31289344977a80f5e2eb777477",
+      "after": "f908547a024e2abccbdfeeb9ba38685317d66c31289344977a80f5e2eb777477",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/dockerstats-1c385e0d6beb4a37a0da01a54a12d235/binding.json": {
+      "before": "abd2aadfc6ae8f33b26ec6946ee6a4ce674c77556ba9074d667ee738d3b0d106",
+      "after": "abd2aadfc6ae8f33b26ec6946ee6a4ce674c77556ba9074d667ee738d3b0d106",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/dockerstats-1c385e0d6beb4a37a0da01a54a12d235/metrics.jsonl": {
+      "before": "53d8336c7fa688630f624c99b6b04f5128faa7b3d3e17c9190dbf7b58441c829",
+      "after": "53d8336c7fa688630f624c99b6b04f5128faa7b3d3e17c9190dbf7b58441c829",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/dockerstats-1c385e0d6beb4a37a0da01a54a12d235/summary.json": {
+      "before": "daea1c2225a6b725fc08ab4534a712e6c45daa770b29d73b553e77741fdb6281",
+      "after": "daea1c2225a6b725fc08ab4534a712e6c45daa770b29d73b553e77741fdb6281",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/host-resource-252343e6a9a04de087acc79380bdc797/binding.json": {
+      "before": "ce42e3ad03f23909b354166801e134dddea0dfd70c7633ee312e28bd604c4c72",
+      "after": "ce42e3ad03f23909b354166801e134dddea0dfd70c7633ee312e28bd604c4c72",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/host-resource-252343e6a9a04de087acc79380bdc797/host-iostat.jsonl": {
+      "before": "8f1b8d39e5674b580f830e630192f4fecd0a71367bb14dcf7fe188a33c04852c",
+      "after": "8f1b8d39e5674b580f830e630192f4fecd0a71367bb14dcf7fe188a33c04852c",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/host-resource-252343e6a9a04de087acc79380bdc797/summary.json": {
+      "before": "4ece1a1757a0f3a972b6ce4424e1c0cb2f1d7bd085edacf2ff0adefd5178c7cb",
+      "after": "4ece1a1757a0f3a972b6ce4424e1c0cb2f1d7bd085edacf2ff0adefd5178c7cb",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-2417653c98c44fe3bc67640dd2de3b9a/step-0059.json": {
+      "before": "4cd3b4c7ed70cb72d88b19c1eeca9a9245a4defd110e062140f59f2aa66b2be6",
+      "after": "4cd3b4c7ed70cb72d88b19c1eeca9a9245a4defd110e062140f59f2aa66b2be6",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-2417653c98c44fe3bc67640dd2de3b9a/step-0061.json": {
+      "before": "1314dc83dbcec6fa8c6193e2ab33079c4e4f4241a85d3d22b908729bbb48ad0f",
+      "after": "1314dc83dbcec6fa8c6193e2ab33079c4e4f4241a85d3d22b908729bbb48ad0f",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-8fdb6448a8774f71ab086397b2dbc458/step-0059.json": {
+      "before": "f118785842610d8b93225fa0434415c196f06ca48d44151c562f9ce9bf8d960b",
+      "after": "f118785842610d8b93225fa0434415c196f06ca48d44151c562f9ce9bf8d960b",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-8fdb6448a8774f71ab086397b2dbc458/step-0061.json": {
+      "before": "25a8f725a937cf3ea661d07c49027cd1af0fefe40a56c715f14a552b908bee84",
+      "after": "25a8f725a937cf3ea661d07c49027cd1af0fefe40a56c715f14a552b908bee84",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-971a8e42bcb548f29ab9288913a4a18d/step-0058.json": {
+      "before": "7fb6e198b3be86d4b5b949feff480087ba44377178f302440d6fe7f8507ba9cc",
+      "after": "7fb6e198b3be86d4b5b949feff480087ba44377178f302440d6fe7f8507ba9cc",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-971a8e42bcb548f29ab9288913a4a18d/step-0060.json": {
+      "before": "26f9d066195ff35a31f78f75bf2152ae06c39c628bb81b6b5d2e6f06c6bffc4a",
+      "after": "26f9d066195ff35a31f78f75bf2152ae06c39c628bb81b6b5d2e6f06c6bffc4a",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-aa441703da174245bb91803d223b4f80/step-0079.json": {
+      "before": "7c36b48bc069222c8eb967b61e6fa4cebcb4bfe3375347b4c9890278c37ededb",
+      "after": "7c36b48bc069222c8eb967b61e6fa4cebcb4bfe3375347b4c9890278c37ededb",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-aa441703da174245bb91803d223b4f80/step-0081.json": {
+      "before": "0480d3c8ad784fc4982b2a6c9d5e7735256db34853bbf79c55fd51945f9594e4",
+      "after": "0480d3c8ad784fc4982b2a6c9d5e7735256db34853bbf79c55fd51945f9594e4",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-c826956e8ddd4428950078051374ac79/step-0047.json": {
+      "before": "5dd0800e157c6e409ce0fec51256123ec971ecb2982f7f52d0eea2116db5a02f",
+      "after": "5dd0800e157c6e409ce0fec51256123ec971ecb2982f7f52d0eea2116db5a02f",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-c826956e8ddd4428950078051374ac79/step-0048.json": {
+      "before": "fd9dbf9fb06c970233e8cd01dd872fd6bf3d01b505836e5ebcc19355dc3d9f04",
+      "after": "fd9dbf9fb06c970233e8cd01dd872fd6bf3d01b505836e5ebcc19355dc3d9f04",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-c826956e8ddd4428950078051374ac79/step-0059.json": {
+      "before": "707be6f00ec460906ec676be27b2e30e399f6092ab68a1a31e53489878465276",
+      "after": "707be6f00ec460906ec676be27b2e30e399f6092ab68a1a31e53489878465276",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-c826956e8ddd4428950078051374ac79/step-0061.json": {
+      "before": "417e2ca04ae26ad9dde8167c2b40f4eca0edc0a84a3f3a3039d262e6ffaf3e78",
+      "after": "417e2ca04ae26ad9dde8167c2b40f4eca0edc0a84a3f3a3039d262e6ffaf3e78",
+      "byte_exact": true
+    },
+    "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/runtime-20261105-130550-be2f6807-2.json": {
+      "before": "d23341a4ad7d0a0eb14681852afb52a26bc902885f7b113452760cd707361c80",
+      "after": "d23341a4ad7d0a0eb14681852afb52a26bc902885f7b113452760cd707361c80",
+      "byte_exact": true
+    }
+  },
+  "format_reference": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/V4-smoke-observed-profile/ASSESSMENT.json",
+    "sha256": "d6c07f27f8820bfc9b0c5a3ef8d37eb21a70ca16b227c4232e2cfb179d2e83d1",
+    "used_for_schema_only_no_old_values_carried": true
+  },
+  "world_metrics_stream": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/logs/20261105-130550-be2f6807-2-world.log",
+    "filter": "Только строки с точным префиксом S2_WORLD_METRICS и точными purpose/run_id/server_id/version/protocol.",
+    "filtered_payload_lines_sha256": "588a7d659df5baffa9a7fa38c8cf2cf94ec7a79656558f44289a11af5970c47c",
+    "hash_definition": "SHA256 подходящих JSON payload bytes после strip + один LF в порядке потока; прочие строки не выводились и не включены в этот filtered digest.",
+    "rows": 550,
+    "invalid_metric_json_rows": 0,
+    "wrong_identity_metric_rows": 0,
+    "interval": {
+      "samples": 550,
+      "first_unix": 1793873153.882,
+      "last_unix": 1793874257.258,
+      "first_utc": "2026-11-05T10:05:53.882+00:00",
+      "last_utc": "2026-11-05T10:24:17.258+00:00",
+      "sample_span_seconds": 1103.3759999275208
+    },
+    "load_rows_joined_exactly_by_elapsed_updates_network": 49,
+    "all_shared_snapshot_fields_match": true,
+    "source_sampler_target_seconds": 2,
+    "actual_inter_sample_seconds": {
+      "samples": 549,
+      "min": 1.997807918000035,
+      "max": 2.0508475430000317,
+      "mean": 2.0097715314681235,
+      "p95_of_samples_nearest_rank": 2.0198174590000235
+    }
+  },
+  "load_outcome": {
+    "whole_complete": true,
+    "whole_final": true,
+    "whole_failure": null,
+    "whole_elapsed_seconds": 309.86,
+    "measurement_seconds": 240.01,
+    "requested_count": 5,
+    "measured_samples": 25,
+    "measurement_online_min": 5,
+    "measurement_awake_min": 5,
+    "measurement_cluster_awake_min": 5,
+    "first_storage_returns_within_deadline": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "storage_roundtrips_within_deadline": 5,
+    "storage_repeat_roundtrips_after_deadline_or_drain_no_late_credit": 1,
+    "storage_deposits_raw": 6,
+    "storage_withdrawals_raw": 6,
+    "queue_owner_final": null,
+    "all_applicable_storage_roles_completed": true,
+    "native_cleanup": [
+      {
+        "ordinal": 0,
+        "cleanup_complete": true,
+        "pongs": 157,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      },
+      {
+        "ordinal": 1,
+        "cleanup_complete": true,
+        "pongs": 143,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      },
+      {
+        "ordinal": 2,
+        "cleanup_complete": true,
+        "pongs": 129,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      },
+      {
+        "ordinal": 3,
+        "cleanup_complete": true,
+        "pongs": 193,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      },
+      {
+        "ordinal": 4,
+        "cleanup_complete": true,
+        "pongs": 134,
+        "lease_cleanup_confirmed": true,
+        "native_exit_code": 0
+      }
+    ],
+    "pinned_parking_snapshot_count": 10,
+    "parking_snapshot_input_SHAs_checked": true,
+    "parking_full_XYZ_bounds_proof_recalculated_here": false,
+    "busy_retry_observed": [
+      {
+        "ordinal": 2,
+        "request_busy_retry": {
+          "rejections": 1,
+          "retry_attempts": 1,
+          "successful_requests": 1,
+          "actions": {
+            "rejections": {
+              "bank-transfer": 1
+            },
+            "retry_attempts": {
+              "bank-transfer": 1
+            },
+            "successful_requests": {
+              "bank-transfer": 1
+            }
+          },
+          "first_rejection": {
+            "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-c826956e8ddd4428950078051374ac79/step-0047.json",
+            "sha256": "5dd0800e157c6e409ce0fec51256123ec971ecb2982f7f52d0eea2116db5a02f",
+            "sequence": 47,
+            "operation": "b19788d1-d431-5c29-9e7c-0acfc87f1797"
+          },
+          "same_operation_success": {
+            "path": "/Users/vokinsilok/DevGame/work/s3-t3-stand/stands/t3-load-meshy-smoke1/private/native-c826956e8ddd4428950078051374ac79/step-0048.json",
+            "sha256": "fd9dbf9fb06c970233e8cd01dd872fd6bf3d01b505836e5ebcc19355dc3d9f04",
+            "sequence": 48,
+            "operation": "b19788d1-d431-5c29-9e7c-0acfc87f1797"
+          }
+        }
+      }
+    ],
+    "busy_pinned_input_SHAs_checked": true,
+    "business_and_durable_semantics_reviewed_separately_by_Root": true
+  },
+  "timeline": {
+    "phase_start_unix": 1793873272.2204978,
+    "phase_start_utc": "2026-11-05T10:07:52.220+00:00",
+    "phase_start_monotonic": 811456.73572625,
+    "phase_complete": {
+      "traffic_exit_code": 0,
+      "phase_exit_code": 0,
+      "failure": null,
+      "elapsed_seconds": 870.3599736660253,
+      "ended_unix_seconds": 1793874142.572927,
+      "resource_profile_verdict_required_separately": true,
+      "T3_PASS": false
+    },
+    "phase_started_pair_offset_unix_minus_monotonic": 1793061815.4847715,
+    "measurement_started_monotonic": 811499.870401,
+    "measurement_deadline_monotonic": 811739.870401,
+    "measurement_unix": [
+      1793873315.3551724,
+      1793873555.3551724
+    ],
+    "measurement_utc": [
+      "2026-11-05T10:08:35.355+00:00",
+      "2026-11-05T10:12:35.355+00:00"
+    ],
+    "mapping_method": "Синхронная пара started Unix+monotonic из phase-owned-process переводит coverage endpoints summary; исходник читает monotonic перед time.time, задержка между чтениями не измерена. Это сопоставление часов, а не точная аппаратная синхронизация.",
+    "client_sample_exact_wall_timestamp_available": false,
+    "measured_client_elapsed_first_last": [
+      40.203,
+      280.205
+    ],
+    "measurement_snapshot_world_stamp_anchors_utc": [
+      "2026-11-05T10:08:34.827+00:00",
+      "2026-11-05T10:12:33.912+00:00"
+    ],
+    "world_snapshot_freshness_allowed_seconds": [
+      -0.5,
+      20
+    ],
+    "first_last_connected_gt0_utc": [
+      "2026-11-05T10:07:58.705+00:00",
+      "2026-11-05T10:13:04.066+00:00"
+    ],
+    "first_postload_connected0_utc": "2026-11-05T10:13:06.084+00:00",
+    "simulated_bodies_at_first_connected0": 5,
+    "first_postload_connected0_simulated0_utc": "2026-11-05T10:15:06.687+00:00",
+    "crosscollector_data_intersection_utc": [
+      "2026-11-05T10:07:31.773+00:00",
+      "2026-11-05T10:21:48.882+00:00"
+    ],
+    "both_collector_data_windows_cover_translated_measurement": true,
+    "docker_first_data_before_phase_seconds": 52.06195878982544,
+    "host_first_raw_before_phase_seconds": 20.44672203063965,
+    "cleanup_scope": "После connected0 могут сохраняться detached simulated bodies; cooldown без тел начинается только при connected0 AND simulated0. Сервер работал до завершения обоих collectors."
+  },
+  "caps": {
+    "actual_outer_source_caps": {
+      "client_aggregate_rss_MiB_max": 12288,
+      "world_working_set_MiB_max": 4096,
+      "host_memory_available_percent_min": 10,
+      "disk_free_GiB_min": 5,
+      "world_rolling_frame_interval_p99_ms_max": 500,
+      "measured_network_hz_min": 27,
+      "awake_input_accepted_hz_min": 5,
+      "evidence_MiB_max": 64,
+      "private_evidence_MiB_max": 256,
+      "world_log_MiB_max": 512
+    },
+    "scope": "Исходник outer связан с actual phase config/material/runtime/V7 SHA. Проверки ниже пересчитаны по49 сохранённым load rows. Значения caps для evidence/private/log известны, но размеры каталогов в rows не сохранены и отдельно не пересчитывались. Caps CPU/RTT/GPU отсутствуют.",
+    "recomputed_checks": {
+      "client_aggregate_rss": true,
+      "world_positive_working_set": true,
+      "world_working_set": true,
+      "host_memory_available": true,
+      "disk_free": true,
+      "world_rolling_frame_interval_p99": true,
+      "measured_network_hz": true,
+      "measured_awake_input_accepted": true
+    },
+    "all_recomputed_checks_pass": true,
+    "all_load_row_observations": {
+      "client_aggregate_rss_max_bytes": 1290829824,
+      "world_working_set_min_bytes": 436506624,
+      "world_working_set_max_bytes": 518418432,
+      "host_memory_available_min_percent": 54,
+      "disk_free_min_bytes": 247308578816,
+      "world_rolling_frame_interval_p99_max_ms": 61.97819900512695
+    },
+    "unavailable_independent_size_checks": [
+      "evidence_bytes",
+      "private_evidence_bytes",
+      "world_log_bytes"
+    ]
+  },
+  "client_metrics_measured": {
+    "statistics": {
+      "rss_bytes": {
+        "samples": 25,
+        "min": 1005535232.0,
+        "max": 1029898240.0,
+        "mean": 1017994280.96,
+        "p95_of_samples_nearest_rank": 1027801088.0
+      },
+      "cpu_percent": {
+        "samples": 25,
+        "min": 85.30000000000001,
+        "max": 105.0,
+        "mean": 93.34,
+        "p95_of_samples_nearest_rank": 105.0
+      },
+      "input_accepted_hz_min": {
+        "samples": 25,
+        "min": 16.512010513039602,
+        "max": 17.612157798236915,
+        "mean": 16.991946327805575,
+        "p95_of_samples_nearest_rank": 17.57967869527893
+      },
+      "client_frame_delta_seconds_max": {
+        "samples": 25,
+        "min": 0.0168474633,
+        "max": 0.0326374136,
+        "mean": 0.022189695648,
+        "p95_of_samples_nearest_rank": 0.03220742
+      },
+      "client_transport_rtt_ms_max": {
+        "samples": 25,
+        "min": 67.0,
+        "max": 145.0,
+        "mean": 81.76,
+        "p95_of_samples_nearest_rank": 99.0
+      },
+      "client_managed_bytes_max": {
+        "samples": 25,
+        "min": 9388032.0,
+        "max": 20639744.0,
+        "mean": 13096878.08,
+        "p95_of_samples_nearest_rank": 19603456.0
+      },
+      "host_memory_available_percent": {
+        "samples": 25,
+        "min": 54.0,
+        "max": 57.0,
+        "mean": 55.44,
+        "p95_of_samples_nearest_rank": 56.0
+      },
+      "disk_free_bytes": {
+        "samples": 25,
+        "min": 250943287296.0,
+        "max": 252597469184.0,
+        "mean": 251764333608.96,
+        "p95_of_samples_nearest_rank": 252538605568.0
+      },
+      "fatigue_max": {
+        "samples": 25,
+        "min": 47.414978,
+        "max": 51.4577332,
+        "mean": 49.429048272,
+        "p95_of_samples_nearest_rank": 51.2546463
+      },
+      "fatigue_min": {
+        "samples": 25,
+        "min": 38.4694443,
+        "max": 42.47838,
+        "mean": 40.481042091999996,
+        "p95_of_samples_nearest_rank": 42.30911
+      }
+    },
+    "scope": "Суммарные ps RSS/%CPU пяти собственных native clients. Поля deltaTime/RTT/managed — максимум по клиентам на sample, input — минимум. Разбивки RSS по клиентам и непрерывного whole-run frame percentile нет.",
+    "client_gc_rate_available": false,
+    "headless_gpu_or_rendering_verified": false
+  },
+  "server_metrics_measured": {
+    "load_snapshot_series": {
+      "interval": {
+        "samples": 25,
+        "first_unix": 1793873314.827,
+        "last_unix": 1793873553.912,
+        "first_utc": "2026-11-05T10:08:34.827+00:00",
+        "last_utc": "2026-11-05T10:12:33.912+00:00",
+        "sample_span_seconds": 239.08500003814697
+      },
+      "sampled_statistics": {
+        "working_set_bytes": {
+          "samples": 25,
+          "min": 490242048.0,
+          "max": 518418432.0,
+          "mean": 498821693.44,
+          "p95_of_samples_nearest_rank": 517296128.0
+        },
+        "managed_bytes": {
+          "samples": 25,
+          "min": 8351744.0,
+          "max": 12697600.0,
+          "mean": 10122035.2,
+          "p95_of_samples_nearest_rank": 11620352.0
+        },
+        "update_cpu_ms_p95": {
+          "samples": 25,
+          "min": 1.4521000385284424,
+          "max": 2.4897000789642334,
+          "mean": 2.049027991294861,
+          "p95_of_samples_nearest_rank": 2.321199893951416
+        },
+        "update_cpu_ms_p99": {
+          "samples": 25,
+          "min": 7.377200126647949,
+          "max": 11.098999977111816,
+          "mean": 8.85011999130249,
+          "p95_of_samples_nearest_rank": 10.586899757385254
+        },
+        "frame_interval_ms_p95": {
+          "samples": 25,
+          "min": 20.150999069213867,
+          "max": 21.03230094909668,
+          "mean": 20.62603614807129,
+          "p95_of_samples_nearest_rank": 21.000699996948242
+        },
+        "frame_interval_ms_p99": {
+          "samples": 25,
+          "min": 46.34600067138672,
+          "max": 61.97819900512695,
+          "mean": 57.66175994873047,
+          "p95_of_samples_nearest_rank": 61.97819900512695
+        }
+      },
+      "working_set_all_finite_positive": true,
+      "endpoint_counter_span_seconds": 239.08610407199996,
+      "update_count_delta": 13028,
+      "network_tick_count_delta": 7172,
+      "endpoint_update_hz": 54.49082894452395,
+      "endpoint_network_hz": 29.99756103700689,
+      "gc": {
+        "api": "GC.CollectionCount(0)",
+        "both_validity_flags_true_and_nondecreasing": true,
+        "first_count": 790,
+        "last_count": 3710,
+        "delta_collections": 2920,
+        "collections_per_second_over_endpoint_span": 12.213173205250992,
+        "gen1_counts_available": false,
+        "gen2_counts_available": false,
+        "pause_times_available": false,
+        "allocation_rate_available": false,
+        "managed_bytes_is_not_gc_rate": true
+      }
+    },
+    "load_sample_tick_and_network_hz": {
+      "tick_hz": {
+        "samples": 25,
+        "min": 52.428197355523174,
+        "max": 55.67955716075531,
+        "mean": 54.61897326800802,
+        "p95_of_samples_nearest_rank": 55.65563537553126
+      },
+      "network_hz": {
+        "samples": 25,
+        "min": 29.464559644619996,
+        "max": 30.832871054522716,
+        "mean": 30.025135027710995,
+        "p95_of_samples_nearest_rank": 30.346475269782093
+      }
+    },
+    "dense_world_samples_in_translated_measurement": {
+      "interval": {
+        "samples": 119,
+        "first_unix": 1793873316.827,
+        "last_unix": 1793873553.912,
+        "first_utc": "2026-11-05T10:08:36.827+00:00",
+        "last_utc": "2026-11-05T10:12:33.912+00:00",
+        "sample_span_seconds": 237.08500003814697
+      },
+      "sampled_statistics": {
+        "working_set_bytes": {
+          "samples": 119,
+          "min": 490315776.0,
+          "max": 518418432.0,
+          "mean": 498967629.4453781,
+          "p95_of_samples_nearest_rank": 517574656.0
+        },
+        "managed_bytes": {
+          "samples": 119,
+          "min": 8032256.0,
+          "max": 12791808.0,
+          "mean": 10340472.470588235,
+          "p95_of_samples_nearest_rank": 12181504.0
+        },
+        "update_cpu_ms_p95": {
+          "samples": 119,
+          "min": 1.7634999752044678,
+          "max": 2.5571999549865723,
+          "mean": 2.0637252050287582,
+          "p95_of_samples_nearest_rank": 2.321199893951416
+        },
+        "update_cpu_ms_p99": {
+          "samples": 119,
+          "min": 7.377200126647949,
+          "max": 11.471199989318848,
+          "mean": 8.85546554036501,
+          "p95_of_samples_nearest_rank": 10.586899757385254
+        },
+        "frame_interval_ms_p95": {
+          "samples": 119,
+          "min": 20.03890037536621,
+          "max": 21.197799682617188,
+          "mean": 20.61819499680976,
+          "p95_of_samples_nearest_rank": 21.088899612426758
+        },
+        "frame_interval_ms_p99": {
+          "samples": 119,
+          "min": 46.34600067138672,
+          "max": 62.395999908447266,
+          "mean": 57.62046192073021,
+          "p95_of_samples_nearest_rank": 61.97819900512695
+        },
+        "derived_update_hz": {
+          "samples": 118,
+          "min": 51.30083410484437,
+          "max": 56.537248500894655,
+          "mean": 54.483108122638434,
+          "p95_of_samples_nearest_rank": 55.981936448520955
+        },
+        "derived_network_hz": {
+          "samples": 118,
+          "min": 29.258670201779868,
+          "max": 30.946205159400147,
+          "mean": 29.99749585717599,
+          "p95_of_samples_nearest_rank": 30.385672615393535
+        }
+      },
+      "working_set_all_finite_positive": true,
+      "endpoint_counter_span_seconds": 237.08606440499997,
+      "update_count_delta": 12917,
+      "network_tick_count_delta": 7112,
+      "endpoint_update_hz": 54.4823249414384,
+      "endpoint_network_hz": 29.997545481420598,
+      "gc": {
+        "api": "GC.CollectionCount(0)",
+        "both_validity_flags_true_and_nondecreasing": true,
+        "first_count": 801,
+        "last_count": 3710,
+        "delta_collections": 2909,
+        "collections_per_second_over_endpoint_span": 12.269805934399962,
+        "gen1_counts_available": false,
+        "gen2_counts_available": false,
+        "pause_times_available": false,
+        "allocation_rate_available": false,
+        "managed_bytes_is_not_gc_rate": true
+      }
+    },
+    "pre_native_idle_world_samples": {
+      "interval": {
+        "samples": 62,
+        "first_unix": 1793873153.882,
+        "last_unix": 1793873276.698,
+        "first_utc": "2026-11-05T10:05:53.882+00:00",
+        "last_utc": "2026-11-05T10:07:56.698+00:00",
+        "sample_span_seconds": 122.81599998474121
+      },
+      "sampled_statistics": {
+        "working_set_bytes": {
+          "samples": 62,
+          "min": 431112192.0,
+          "max": 438009856.0,
+          "mean": 436115389.9354839,
+          "p95_of_samples_nearest_rank": 436858880.0
+        },
+        "managed_bytes": {
+          "samples": 62,
+          "min": 4767744.0,
+          "max": 6344704.0,
+          "mean": 5575713.0322580645,
+          "p95_of_samples_nearest_rank": 6160384.0
+        },
+        "update_cpu_ms_p95": {
+          "samples": 62,
+          "min": 0.17430000007152557,
+          "max": 7.184999942779541,
+          "mean": 0.31128225739925136,
+          "p95_of_samples_nearest_rank": 0.22200000286102295
+        },
+        "update_cpu_ms_p99": {
+          "samples": 62,
+          "min": 7.184999942779541,
+          "max": 9.671500205993652,
+          "mean": 8.767887000114687,
+          "p95_of_samples_nearest_rank": 9.246899604797363
+        },
+        "frame_interval_ms_p95": {
+          "samples": 62,
+          "min": 0.0,
+          "max": 24.069700241088867,
+          "mean": 21.17813867138278,
+          "p95_of_samples_nearest_rank": 23.958200454711914
+        },
+        "frame_interval_ms_p99": {
+          "samples": 62,
+          "min": 0.0,
+          "max": 25.4153995513916,
+          "mean": 22.04400170233942,
+          "p95_of_samples_nearest_rank": 25.25670051574707
+        },
+        "derived_update_hz": {
+          "samples": 61,
+          "min": 49.29162068403633,
+          "max": 54.62277508793122,
+          "mean": 52.980448880711684,
+          "p95_of_samples_nearest_rank": 54.367809937143086
+        },
+        "derived_network_hz": {
+          "samples": 61,
+          "min": 29.600224299054325,
+          "max": 30.459989524439923,
+          "mean": 30.000726916450947,
+          "p95_of_samples_nearest_rank": 30.320617526437488
+        }
+      },
+      "working_set_all_finite_positive": true,
+      "endpoint_counter_span_seconds": 122.796941183,
+      "update_count_delta": 6506,
+      "network_tick_count_delta": 3684,
+      "endpoint_update_hz": 52.981775745572804,
+      "endpoint_network_hz": 30.000747286610853,
+      "gc": {
+        "api": "GC.CollectionCount(0)",
+        "both_validity_flags_true_and_nondecreasing": false,
+        "first_count": 52,
+        "last_count": 186,
+        "delta_collections": null,
+        "collections_per_second_over_endpoint_span": null,
+        "gen1_counts_available": false,
+        "gen2_counts_available": false,
+        "pause_times_available": false,
+        "allocation_rate_available": false,
+        "managed_bytes_is_not_gc_rate": true
+      }
+    },
+    "post_no_body_cooldown_world_samples": {
+      "interval": {
+        "samples": 275,
+        "first_unix": 1793873706.687,
+        "last_unix": 1793874257.258,
+        "first_utc": "2026-11-05T10:15:06.687+00:00",
+        "last_utc": "2026-11-05T10:24:17.258+00:00",
+        "sample_span_seconds": 550.5709998607635
+      },
+      "sampled_statistics": {
+        "working_set_bytes": {
+          "samples": 275,
+          "min": 520339456.0,
+          "max": 525086720.0,
+          "mean": 522927159.8545455,
+          "p95_of_samples_nearest_rank": 524840960.0
+        },
+        "managed_bytes": {
+          "samples": 275,
+          "min": 6021120.0,
+          "max": 9404416.0,
+          "mean": 7604708.072727272,
+          "p95_of_samples_nearest_rank": 8593408.0
+        },
+        "update_cpu_ms_p95": {
+          "samples": 275,
+          "min": 0.12549999356269836,
+          "max": 1.023300051689148,
+          "mean": 0.23492836399511857,
+          "p95_of_samples_nearest_rank": 0.2775000035762787
+        },
+        "update_cpu_ms_p99": {
+          "samples": 275,
+          "min": 8.427399635314941,
+          "max": 11.264900207519531,
+          "mean": 9.725265426635742,
+          "p95_of_samples_nearest_rank": 10.581899642944336
+        },
+        "frame_interval_ms_p95": {
+          "samples": 275,
+          "min": 20.785600662231445,
+          "max": 24.744300842285156,
+          "mean": 21.3683399477872,
+          "p95_of_samples_nearest_rank": 24.534400939941406
+        },
+        "frame_interval_ms_p99": {
+          "samples": 275,
+          "min": 21.368099212646484,
+          "max": 25.73150062561035,
+          "mean": 22.157598114013673,
+          "p95_of_samples_nearest_rank": 25.569799423217773
+        },
+        "derived_update_hz": {
+          "samples": 274,
+          "min": 47.797723999245,
+          "max": 54.920785910635054,
+          "mean": 53.48583535448001,
+          "p95_of_samples_nearest_rank": 54.36056626193011
+        },
+        "derived_network_hz": {
+          "samples": 274,
+          "min": 29.4514057695077,
+          "max": 30.476178401818785,
+          "mean": 29.999525461815463,
+          "p95_of_samples_nearest_rank": 30.384543777479667
+        }
+      },
+      "working_set_all_finite_positive": true,
+      "endpoint_counter_span_seconds": 550.5751535129997,
+      "update_count_delta": 29448,
+      "network_tick_count_delta": 16517,
+      "endpoint_update_hz": 53.48588619029409,
+      "endpoint_network_hz": 29.999537564693274,
+      "gc": {
+        "api": "GC.CollectionCount(0)",
+        "both_validity_flags_true_and_nondecreasing": true,
+        "first_count": 4298,
+        "last_count": 4843,
+        "delta_collections": 545,
+        "collections_per_second_over_endpoint_span": 0.9898739464041796,
+        "gen1_counts_available": false,
+        "gen2_counts_available": false,
+        "pause_times_available": false,
+        "allocation_rate_available": false,
+        "managed_bytes_is_not_gc_rate": true
+      }
+    },
+    "working_set_source": "Положительный Process.WorkingSet64; иначе bounded чтение собственного /proc/self/status VmRSS kB*1024; при ошибке/недоступности0. Положительные наблюдения дают approximate asynchronous process RSS; это не жёсткий OS limit и не cgroup usage. Выбранная ветвь чтения в метриках не записана.",
+    "counter_scope": "updates считает instrumented dedicated Update slices; network_ticks — callbacks NGO NetworkTickSystem. update_cpu_ms через Stopwatch измеряет elapsed source slice; это не время OS CPU/GPU.",
+    "percentile_scope": "Каждое server p95/p99 рассчитано по rolling1024 source samples. Статистика этих записей не является pooled whole-run percentile.",
+    "gen0_rate_scope": "Дельта CollectionCount(0) делится на фактический elapsed span исходных счётчиков при обоих validity flags. Gen1/2/pauses/allocation из managed bytes не выводятся."
+  },
+  "docker": {
+    "summary_status": "COLLECTED",
+    "failure": null,
+    "declared_window_seconds": 900,
+    "actual_elapsed_with_final_pins_seconds": 901.2779618749628,
+    "all": {
+      "interval": {
+        "samples": 81,
+        "first_unix": 1793873220.158539,
+        "last_unix": 1793874108.882414,
+        "first_utc": "2026-11-05T10:07:00.158+00:00",
+        "last_utc": "2026-11-05T10:21:48.882+00:00",
+        "sample_span_seconds": 888.7238750457764
+      },
+      "sampled_statistics": {
+        "cpu_percent": {
+          "samples": 81,
+          "min": 8.74,
+          "max": 37.9,
+          "mean": 17.49962962962963,
+          "p95_of_samples_nearest_rank": 32.12
+        },
+        "memory_usage_bytes_approx": {
+          "samples": 81,
+          "min": 470705766.4,
+          "max": 560568729.6,
+          "mean": 544740410.1530864,
+          "p95_of_samples_nearest_rank": 560044441.6
+        },
+        "pids_and_threads": {
+          "samples": 81,
+          "min": 48.0,
+          "max": 58.0,
+          "mean": 55.333333333333336,
+          "p95_of_samples_nearest_rank": 58.0
+        }
+      },
+      "fully_contained_delta_interval_endpoints": {
+        "samples": 80,
+        "first_unix": 1793873231.235171,
+        "last_unix": 1793874108.882414,
+        "first_utc": "2026-11-05T10:07:11.235+00:00",
+        "last_utc": "2026-11-05T10:21:48.882+00:00",
+        "sample_span_seconds": 877.6472430229187
+      },
+      "derived_rate_statistics": {
+        "net_rx_bytes_per_second_approx": {
+          "samples": 80,
+          "min": 0.0,
+          "max": 45239.28135848792,
+          "mean": 13495.211492074644,
+          "p95_of_samples_nearest_rank": 38913.326797413334
+        },
+        "net_tx_bytes_per_second_approx": {
+          "samples": 80,
+          "min": 0.0,
+          "max": 483362.46662657283,
+          "mean": 97301.48392217922,
+          "p95_of_samples_nearest_rank": 308079.7935320819
+        },
+        "block_read_bytes_per_second_approx": {
+          "samples": 80,
+          "min": 0.0,
+          "max": 12677.884730824173,
+          "mean": 158.47355913530217,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "block_write_bytes_per_second_approx": {
+          "samples": 80,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        }
+      },
+      "endpoint_counter_deltas_approx": {
+        "net_rx_bytes": 11994000.0,
+        "net_tx_bytes": 86446800.0,
+        "block_read_bytes": 140000.0,
+        "block_write_bytes": 0.0
+      },
+      "endpoint_mean_rates_approx": {
+        "net_rx_bytes_per_second": 13495.638404951764,
+        "net_tx_bytes_per_second": 97269.86443765083,
+        "block_read_bytes_per_second": 157.52787866376912,
+        "block_write_bytes_per_second": 0.0
+      }
+    },
+    "measurement": {
+      "interval": {
+        "samples": 22,
+        "first_unix": 1793873319.756219,
+        "last_unix": 1793873552.859818,
+        "first_utc": "2026-11-05T10:08:39.756+00:00",
+        "last_utc": "2026-11-05T10:12:32.859+00:00",
+        "sample_span_seconds": 233.10359907150269
+      },
+      "sampled_statistics": {
+        "cpu_percent": {
+          "samples": 22,
+          "min": 15.87,
+          "max": 37.9,
+          "mean": 25.725454545454546,
+          "p95_of_samples_nearest_rank": 34.94
+        },
+        "memory_usage_bytes_approx": {
+          "samples": 22,
+          "min": 525965721.6,
+          "max": 556374425.6,
+          "mean": 535407671.8545454,
+          "p95_of_samples_nearest_rank": 556269568.0
+        },
+        "pids_and_threads": {
+          "samples": 22,
+          "min": 58.0,
+          "max": 58.0,
+          "mean": 58.0,
+          "p95_of_samples_nearest_rank": 58.0
+        }
+      },
+      "fully_contained_delta_interval_endpoints": {
+        "samples": 21,
+        "first_unix": 1793873330.7974982,
+        "last_unix": 1793873552.859818,
+        "first_utc": "2026-11-05T10:08:50.797+00:00",
+        "last_utc": "2026-11-05T10:12:32.859+00:00",
+        "sample_span_seconds": 222.0623197555542
+      },
+      "derived_rate_statistics": {
+        "net_rx_bytes_per_second_approx": {
+          "samples": 21,
+          "min": 36219.09733235308,
+          "max": 40746.83346573781,
+          "mean": 37623.30721846409,
+          "p95_of_samples_nearest_rank": 38963.03271141036
+        },
+        "net_tx_bytes_per_second_approx": {
+          "samples": 21,
+          "min": 226386.42099690458,
+          "max": 317014.7201028628,
+          "mean": 274594.4906289236,
+          "p95_of_samples_nearest_rank": 316819.25893474143
+        },
+        "block_read_bytes_per_second_approx": {
+          "samples": 21,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "block_write_bytes_per_second_approx": {
+          "samples": 21,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        }
+      },
+      "endpoint_counter_deltas_approx": {
+        "net_rx_bytes": 8770000.0,
+        "net_tx_bytes": 64000000.0,
+        "block_read_bytes": 0.0,
+        "block_write_bytes": 0.0
+      },
+      "endpoint_mean_rates_approx": {
+        "net_rx_bytes_per_second": 37622.42945017491,
+        "net_tx_bytes_per_second": 274553.64707083174,
+        "block_read_bytes_per_second": 0.0,
+        "block_write_bytes_per_second": 0.0
+      }
+    },
+    "pre_native_idle": {
+      "interval": {
+        "samples": 6,
+        "first_unix": 1793873220.158539,
+        "last_unix": 1793873275.562654,
+        "first_utc": "2026-11-05T10:07:00.158+00:00",
+        "last_utc": "2026-11-05T10:07:55.562+00:00",
+        "sample_span_seconds": 55.404114961624146
+      },
+      "sampled_statistics": {
+        "cpu_percent": {
+          "samples": 6,
+          "min": 8.74,
+          "max": 13.83,
+          "mean": 12.118333333333334,
+          "p95_of_samples_nearest_rank": 13.83
+        },
+        "memory_usage_bytes_approx": {
+          "samples": 6,
+          "min": 470705766.4,
+          "max": 471439769.6,
+          "mean": 471090244.26666665,
+          "p95_of_samples_nearest_rank": 471439769.6
+        },
+        "pids_and_threads": {
+          "samples": 6,
+          "min": 48.0,
+          "max": 48.0,
+          "mean": 48.0,
+          "p95_of_samples_nearest_rank": 48.0
+        }
+      },
+      "fully_contained_delta_interval_endpoints": {
+        "samples": 5,
+        "first_unix": 1793873231.235171,
+        "last_unix": 1793873275.562654,
+        "first_utc": "2026-11-05T10:07:11.235+00:00",
+        "last_utc": "2026-11-05T10:07:55.562+00:00",
+        "sample_span_seconds": 44.32748293876648
+      },
+      "derived_rate_statistics": {
+        "net_rx_bytes_per_second_approx": {
+          "samples": 5,
+          "min": 270.83805216223766,
+          "max": 361.2831893604818,
+          "mean": 324.82833747842653,
+          "p95_of_samples_nearest_rank": 361.2831893604818
+        },
+        "net_tx_bytes_per_second_approx": {
+          "samples": 5,
+          "min": 333.9846648720616,
+          "max": 377.4517470932835,
+          "mean": 344.70240317442756,
+          "p95_of_samples_nearest_rank": 377.4517470932835
+        },
+        "block_read_bytes_per_second_approx": {
+          "samples": 5,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "block_write_bytes_per_second_approx": {
+          "samples": 5,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        }
+      },
+      "endpoint_counter_deltas_approx": {
+        "net_rx_bytes": 18000.0,
+        "net_tx_bytes": 19100.0,
+        "block_read_bytes": 0.0,
+        "block_write_bytes": 0.0
+      },
+      "endpoint_mean_rates_approx": {
+        "net_rx_bytes_per_second": 324.88279541423196,
+        "net_tx_bytes_per_second": 344.73674402287946,
+        "block_read_bytes_per_second": 0.0,
+        "block_write_bytes_per_second": 0.0
+      }
+    },
+    "post_no_body_cooldown": {
+      "interval": {
+        "samples": 37,
+        "first_unix": 1793873708.8644428,
+        "last_unix": 1793874108.882414,
+        "first_utc": "2026-11-05T10:15:08.864+00:00",
+        "last_utc": "2026-11-05T10:21:48.882+00:00",
+        "sample_span_seconds": 400.01797127723694
+      },
+      "sampled_statistics": {
+        "cpu_percent": {
+          "samples": 37,
+          "min": 9.67,
+          "max": 24.09,
+          "mean": 13.14027027027027,
+          "p95_of_samples_nearest_rank": 15.57
+        },
+        "memory_usage_bytes_approx": {
+          "samples": 37,
+          "min": 557527859.2,
+          "max": 560254156.8,
+          "mean": 558814490.2918918,
+          "p95_of_samples_nearest_rank": 560044441.6
+        },
+        "pids_and_threads": {
+          "samples": 37,
+          "min": 52.0,
+          "max": 58.0,
+          "mean": 53.810810810810814,
+          "p95_of_samples_nearest_rank": 57.0
+        }
+      },
+      "fully_contained_delta_interval_endpoints": {
+        "samples": 36,
+        "first_unix": 1793873719.949404,
+        "last_unix": 1793874108.882414,
+        "first_utc": "2026-11-05T10:15:19.949+00:00",
+        "last_utc": "2026-11-05T10:21:48.882+00:00",
+        "sample_span_seconds": 388.93301010131836
+      },
+      "derived_rate_statistics": {
+        "net_rx_bytes_per_second_approx": {
+          "samples": 36,
+          "min": 0.0,
+          "max": 9055.979765309463,
+          "mean": 502.7634001183477,
+          "p95_of_samples_nearest_rank": 9043.502638951055
+        },
+        "net_tx_bytes_per_second_approx": {
+          "samples": 36,
+          "min": 0.0,
+          "max": 9038.483864805672,
+          "mean": 501.6565972310319,
+          "p95_of_samples_nearest_rank": 9021.153635511475
+        },
+        "block_read_bytes_per_second_approx": {
+          "samples": 36,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        },
+        "block_write_bytes_per_second_approx": {
+          "samples": 36,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "p95_of_samples_nearest_rank": 0.0
+        }
+      },
+      "endpoint_counter_deltas_approx": {
+        "net_rx_bytes": 200000.0,
+        "net_tx_bytes": 200000.0,
+        "block_read_bytes": 0.0,
+        "block_write_bytes": 0.0
+      },
+      "endpoint_mean_rates_approx": {
+        "net_rx_bytes_per_second": 499.97318425078277,
+        "net_tx_bytes_per_second": 499.97318425078277,
+        "block_read_bytes_per_second": 0.0,
+        "block_write_bytes_per_second": 0.0
+      }
+    },
+    "scope": "Docker CLI показывает multicore CPU percent; cgroup MemUsage отличается от process RSS. Network/block — округлённые cumulative CLI counters, поэтому дельты/rates approximate; пересчёт использует их сохранённые значения и monotonic elapsed. Для rate оба endpoints должны попадать в выбранное окно. Docker BlockIO не атрибутирует PG/host disk."
+  },
+  "host": {
+    "summary_status": "RAW_COLLECTED_REVIEW_REQUIRED",
+    "failure": null,
+    "declared_window_seconds": 900,
+    "actual_elapsed_seconds": 890.1265705419937,
+    "own_iostat_exit_code": -15,
+    "raw_lines": 99,
+    "raw_interval": {
+      "samples": 99,
+      "first_unix": 1793873251.7737758,
+      "last_unix": 1793874132.351945,
+      "first_utc": "2026-11-05T10:07:31.773+00:00",
+      "last_utc": "2026-11-05T10:22:12.351+00:00",
+      "sample_span_seconds": 880.5781691074371
+    },
+    "numeric_reports_before_exclusion": 89,
+    "first_since_boot_excluded": {
+      "utc": "2026-11-05T10:07:31.773+00:00",
+      "reason": "Первый отчёт iostat может агрегировать время от загрузки ОС."
+    },
+    "parsed_headers": [
+      "KB/t  tps  MB/s  us sy id   1m   5m   15m",
+      "disk0       cpu    load average"
+    ],
+    "header_mapping_verified_against_exact_raw_header": true,
+    "numeric_report_fields": 9,
+    "all_interval_reports_excluding_first": {
+      "fully_contained_interval_reports": {
+        "samples": 88,
+        "first_unix": 1793873261.783818,
+        "last_unix": 1793874132.351945,
+        "first_utc": "2026-11-05T10:07:41.783+00:00",
+        "last_utc": "2026-11-05T10:22:12.351+00:00",
+        "sample_span_seconds": 870.5681269168854
+      },
+      "sampled_statistics": {
+        "cpu_us_percent": {
+          "samples": 88,
+          "min": 12.0,
+          "max": 43.0,
+          "mean": 17.318181818181817,
+          "p95_of_samples_nearest_rank": 22.0
+        },
+        "cpu_sy_percent": {
+          "samples": 88,
+          "min": 8.0,
+          "max": 15.0,
+          "mean": 9.943181818181818,
+          "p95_of_samples_nearest_rank": 12.0
+        },
+        "cpu_id_percent": {
+          "samples": 88,
+          "min": 46.0,
+          "max": 80.0,
+          "mean": 72.75,
+          "p95_of_samples_nearest_rank": 78.0
+        },
+        "cpu_busy_percent": {
+          "samples": 88,
+          "min": 20.0,
+          "max": 54.0,
+          "mean": 27.25,
+          "p95_of_samples_nearest_rank": 32.0
+        },
+        "tps": {
+          "samples": 88,
+          "min": 45.0,
+          "max": 3104.0,
+          "mean": 291.0,
+          "p95_of_samples_nearest_rank": 770.0
+        },
+        "MB_per_second_reported": {
+          "samples": 88,
+          "min": 2.2,
+          "max": 833.15,
+          "mean": 38.941022727272724,
+          "p95_of_samples_nearest_rank": 175.4
+        },
+        "load_1m": {
+          "samples": 88,
+          "min": 2.89,
+          "max": 5.17,
+          "mean": 3.748977272727273,
+          "p95_of_samples_nearest_rank": 4.38
+        },
+        "load_5m": {
+          "samples": 88,
+          "min": 3.2,
+          "max": 3.84,
+          "mean": 3.576477272727273,
+          "p95_of_samples_nearest_rank": 3.74
+        },
+        "load_15m": {
+          "samples": 88,
+          "min": 2.99,
+          "max": 3.45,
+          "mean": 3.263977272727273,
+          "p95_of_samples_nearest_rank": 3.41
+        }
+      }
+    },
+    "measurement": {
+      "fully_contained_interval_reports": {
+        "samples": 23,
+        "first_unix": 1793873331.850764,
+        "last_unix": 1793873552.034683,
+        "first_utc": "2026-11-05T10:08:51.850+00:00",
+        "last_utc": "2026-11-05T10:12:32.034+00:00",
+        "sample_span_seconds": 220.1839189529419
+      },
+      "sampled_statistics": {
+        "cpu_us_percent": {
+          "samples": 23,
+          "min": 20.0,
+          "max": 43.0,
+          "mean": 21.565217391304348,
+          "p95_of_samples_nearest_rank": 23.0
+        },
+        "cpu_sy_percent": {
+          "samples": 23,
+          "min": 8.0,
+          "max": 11.0,
+          "mean": 9.304347826086957,
+          "p95_of_samples_nearest_rank": 10.0
+        },
+        "cpu_id_percent": {
+          "samples": 23,
+          "min": 46.0,
+          "max": 72.0,
+          "mean": 69.08695652173913,
+          "p95_of_samples_nearest_rank": 72.0
+        },
+        "cpu_busy_percent": {
+          "samples": 23,
+          "min": 28.0,
+          "max": 54.0,
+          "mean": 30.91304347826087,
+          "p95_of_samples_nearest_rank": 33.0
+        },
+        "tps": {
+          "samples": 23,
+          "min": 54.0,
+          "max": 231.0,
+          "mean": 125.52173913043478,
+          "p95_of_samples_nearest_rank": 202.0
+        },
+        "MB_per_second_reported": {
+          "samples": 23,
+          "min": 2.2,
+          "max": 28.81,
+          "mean": 7.390434782608695,
+          "p95_of_samples_nearest_rank": 12.42
+        },
+        "load_1m": {
+          "samples": 23,
+          "min": 3.23,
+          "max": 5.17,
+          "mean": 3.887391304347826,
+          "p95_of_samples_nearest_rank": 4.6
+        },
+        "load_5m": {
+          "samples": 23,
+          "min": 3.47,
+          "max": 3.66,
+          "mean": 3.550869565217391,
+          "p95_of_samples_nearest_rank": 3.65
+        },
+        "load_15m": {
+          "samples": 23,
+          "min": 3.12,
+          "max": 3.2,
+          "mean": 3.1652173913043478,
+          "p95_of_samples_nearest_rank": 3.2
+        }
+      }
+    },
+    "pre_native_idle": {
+      "fully_contained_interval_reports": {
+        "samples": 2,
+        "first_unix": 1793873261.783818,
+        "last_unix": 1793873271.794689,
+        "first_utc": "2026-11-05T10:07:41.783+00:00",
+        "last_utc": "2026-11-05T10:07:51.794+00:00",
+        "sample_span_seconds": 10.010870933532715
+      },
+      "sampled_statistics": {
+        "cpu_us_percent": {
+          "samples": 2,
+          "min": 14.0,
+          "max": 14.0,
+          "mean": 14.0,
+          "p95_of_samples_nearest_rank": 14.0
+        },
+        "cpu_sy_percent": {
+          "samples": 2,
+          "min": 10.0,
+          "max": 10.0,
+          "mean": 10.0,
+          "p95_of_samples_nearest_rank": 10.0
+        },
+        "cpu_id_percent": {
+          "samples": 2,
+          "min": 76.0,
+          "max": 76.0,
+          "mean": 76.0,
+          "p95_of_samples_nearest_rank": 76.0
+        },
+        "cpu_busy_percent": {
+          "samples": 2,
+          "min": 24.0,
+          "max": 24.0,
+          "mean": 24.0,
+          "p95_of_samples_nearest_rank": 24.0
+        },
+        "tps": {
+          "samples": 2,
+          "min": 139.0,
+          "max": 207.0,
+          "mean": 173.0,
+          "p95_of_samples_nearest_rank": 207.0
+        },
+        "MB_per_second_reported": {
+          "samples": 2,
+          "min": 6.55,
+          "max": 10.86,
+          "mean": 8.705,
+          "p95_of_samples_nearest_rank": 10.86
+        },
+        "load_1m": {
+          "samples": 2,
+          "min": 3.84,
+          "max": 4.01,
+          "mean": 3.925,
+          "p95_of_samples_nearest_rank": 4.01
+        },
+        "load_5m": {
+          "samples": 2,
+          "min": 3.27,
+          "max": 3.28,
+          "mean": 3.275,
+          "p95_of_samples_nearest_rank": 3.28
+        },
+        "load_15m": {
+          "samples": 2,
+          "min": 3.0,
+          "max": 3.0,
+          "mean": 3.0,
+          "p95_of_samples_nearest_rank": 3.0
+        }
+      }
+    },
+    "post_no_body_cooldown": {
+      "fully_contained_interval_reports": {
+        "samples": 42,
+        "first_unix": 1793873722.177896,
+        "last_unix": 1793874132.351945,
+        "first_utc": "2026-11-05T10:15:22.177+00:00",
+        "last_utc": "2026-11-05T10:22:12.351+00:00",
+        "sample_span_seconds": 410.17404890060425
+      },
+      "sampled_statistics": {
+        "cpu_us_percent": {
+          "samples": 42,
+          "min": 12.0,
+          "max": 19.0,
+          "mean": 15.380952380952381,
+          "p95_of_samples_nearest_rank": 18.0
+        },
+        "cpu_sy_percent": {
+          "samples": 42,
+          "min": 8.0,
+          "max": 12.0,
+          "mean": 10.30952380952381,
+          "p95_of_samples_nearest_rank": 12.0
+        },
+        "cpu_id_percent": {
+          "samples": 42,
+          "min": 69.0,
+          "max": 79.0,
+          "mean": 74.30952380952381,
+          "p95_of_samples_nearest_rank": 78.0
+        },
+        "cpu_busy_percent": {
+          "samples": 42,
+          "min": 21.0,
+          "max": 31.0,
+          "mean": 25.69047619047619,
+          "p95_of_samples_nearest_rank": 30.0
+        },
+        "tps": {
+          "samples": 42,
+          "min": 45.0,
+          "max": 770.0,
+          "mean": 217.0,
+          "p95_of_samples_nearest_rank": 503.0
+        },
+        "MB_per_second_reported": {
+          "samples": 42,
+          "min": 5.42,
+          "max": 175.4,
+          "mean": 14.811428571428573,
+          "p95_of_samples_nearest_rank": 12.2
+        },
+        "load_1m": {
+          "samples": 42,
+          "min": 2.89,
+          "max": 4.43,
+          "mean": 3.6904761904761907,
+          "p95_of_samples_nearest_rank": 4.37
+        },
+        "load_5m": {
+          "samples": 42,
+          "min": 3.48,
+          "max": 3.84,
+          "mean": 3.633809523809524,
+          "p95_of_samples_nearest_rank": 3.79
+        },
+        "load_15m": {
+          "samples": 42,
+          "min": 3.27,
+          "max": 3.45,
+          "mean": 3.363095238095238,
+          "p95_of_samples_nearest_rank": 3.42
+        }
+      }
+    },
+    "scope": "disk0 — весь host, reported MB/s и transfers/s. MB сохраняется как единица из заголовка iostat без выбора decimal/binary conversion. Разбивки per-PID/per-database/read/write нет. CPU us/sy/id — весь host. В строгий scope включены только отчёты с обоими timestamps текущего и предыдущего numeric reports внутри окна.",
+    "natural_end_explanation": "Source while monotonic<deadline−10 резервирует tail для footprint/final pins; штатный terminate собственного iostat в finally даёт−15 при failure=null. Natural RAW_COLLECTED не означает900s numeric samples."
+  },
+  "postgresql_allocated_footprint": {
+    "scope": "Allocated footprint общего кластера; это не per-database или physical I/O.",
+    "paths": {
+      "data": "/Users/vokinsilok/DevGame/work/s1-local/postgres",
+      "wal": "/Users/vokinsilok/DevGame/work/s1-local/postgres/pg_wal"
+    },
+    "observations": {
+      "data": {
+        "before_allocated_KiB": 356164,
+        "after_allocated_KiB": 357764,
+        "delta_allocated_KiB": 1600,
+        "before_unix": 1793873251.768225,
+        "after_unix": 1793874141.7895548
+      },
+      "wal": {
+        "before_allocated_KiB": 49152,
+        "after_allocated_KiB": 49152,
+        "delta_allocated_KiB": 0,
+        "before_unix": 1793873251.7703528,
+        "after_unix": 1793874141.791682
+      }
+    },
+    "wal_is_inside_data": true,
+    "sum_data_plus_wal_for_total_allowed": false,
+    "physical_per_database_io_verified": false
+  },
+  "limits": [
+    "Измерены только5 клиентов/240s:50capacity,8h stability,T3GO,Windows runtime и принятие владельцем не доказаны.",
+    "GPU/Metal/per-PID render frame timing отсутствуют; частота server Update не является rendering FPS.",
+    "Server/client sample statistics не видят пики между samples; source p95/p99 rolling1024 не являются pooled percentiles.",
+    "Задержка чтения пары wall/monotonic не измерена; traffic rows содержат только elapsed. Покрытие collectors имеет запас в десятки секунд.",
+    "Host data относятся ко всему host, Docker network/block counters округлены; per-DB physical I/O не доказан.",
+    "GC gen1/gen2/pauses/allocation недоступны; client managed bytes не являются GC rate.",
+    "Ранний idle и поздний cooldown без тел различаются прогревом/кэшем/историей; плоская или изменившаяся память не доказывает отсутствие/наличие утечки.",
+    "Использовано сохранённое strong Root pre/post proof; фактические source/bundles/PID identity здесь повторно не измерялись.",
+    "Durable readback, геометрия pinned parking и бизнес-идемпотентность BUSY проверяются Root/review отдельно."
+  ]
+}

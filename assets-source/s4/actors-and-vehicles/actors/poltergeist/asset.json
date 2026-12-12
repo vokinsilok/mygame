@@ -1,0 +1,211 @@
+{
+  "kind": "actor",
+  "profile_key": "poltergeist",
+  "label_ru": "Полтергейст",
+  "anatomy": "hover",
+  "rig": {
+    "object": "Armature",
+    "bones": [
+      "Root",
+      "Pelvis",
+      "Spine",
+      "Head",
+      "WeaponRecoilBone",
+      "Tendril0",
+      "Tendril1",
+      "Tendril2",
+      "Tendril3",
+      "Tendril4",
+      "Tendril5",
+      "Tendril6"
+    ],
+    "weights": "normalized nearest anatomical segments, max 3 influences; detail groups rigid to anatomical bone",
+    "root_motion": false,
+    "aim_pivot": "AimPivot",
+    "aim_pivot_identity_forward": "+Z in world at bind pose; animated bone child, world LookRotation supported; weapon rigid meshes parented here",
+    "aim_parent_bone": "Head",
+    "recoil_bone": "WeaponRecoilBone"
+  },
+  "clips": [
+    {
+      "name": "Idle",
+      "frames": [
+        1,
+        72
+      ],
+      "fps": 24,
+      "seconds": 2.958,
+      "loop": true,
+      "root_motion": false
+    },
+    {
+      "name": "Walk",
+      "frames": [
+        1,
+        32
+      ],
+      "fps": 24,
+      "seconds": 1.292,
+      "loop": true,
+      "root_motion": false
+    },
+    {
+      "name": "Run",
+      "frames": [
+        1,
+        20
+      ],
+      "fps": 24,
+      "seconds": 0.792,
+      "loop": true,
+      "root_motion": false
+    },
+    {
+      "name": "Attack",
+      "frames": [
+        1,
+        36
+      ],
+      "fps": 24,
+      "seconds": 1.458,
+      "loop": false,
+      "root_motion": false
+    },
+    {
+      "name": "Death",
+      "frames": [
+        1,
+        48
+      ],
+      "fps": 24,
+      "seconds": 1.958,
+      "loop": false,
+      "root_motion": false
+    }
+  ],
+  "collision_recommendation": {
+    "type": "capsule_or_compound_convex",
+    "radius_m": 0.43,
+    "height_m": 1.2,
+    "physics": "kinematic query on server, trigger carcass on client; no NetworkTransform"
+  },
+  "source_method": "original lofted continuous torso, articulated limb chains, voxel welded anatomy, authored profile-specific details; no external meshes",
+  "integration_status": "Blender/FBX осмотрены; Unity импорт, controller, shader, коллизии и игра не проверены",
+  "lods": [
+    {
+      "level": 0,
+      "screen_relative_transition_height": 0.45,
+      "triangles": 15632,
+      "vertices": 7852,
+      "bounds_unity_m": {
+        "min": [
+          -0.5189,
+          0.09866,
+          -0.55474
+        ],
+        "max": [
+          0.56687,
+          1.09499,
+          0.55474
+        ],
+        "size": [
+          1.08577,
+          0.99633,
+          1.10948
+        ]
+      },
+      "meshes": [
+        "Body_LOD0"
+      ]
+    },
+    {
+      "level": 1,
+      "screen_relative_transition_height": 0.16,
+      "triangles": 7816,
+      "vertices": 3944,
+      "bounds_unity_m": {
+        "min": [
+          -0.5189,
+          0.09866,
+          -0.55474
+        ],
+        "max": [
+          0.56687,
+          1.09499,
+          0.55474
+        ],
+        "size": [
+          1.08577,
+          0.99633,
+          1.10948
+        ]
+      },
+      "meshes": [
+        "Body_LOD1"
+      ]
+    },
+    {
+      "level": 2,
+      "screen_relative_transition_height": 0.045,
+      "triangles": 3438,
+      "vertices": 1755,
+      "bounds_unity_m": {
+        "min": [
+          -0.5189,
+          0.09862,
+          -0.55474
+        ],
+        "max": [
+          0.56687,
+          1.09499,
+          0.55474
+        ],
+        "size": [
+          1.08577,
+          0.99637,
+          1.10948
+        ]
+      },
+      "meshes": [
+        "Body_LOD2"
+      ]
+    }
+  ],
+  "export": {
+    "unit": "metre",
+    "scale": 1,
+    "authoring": "Blender X right / -Y forward / Z up",
+    "fbx_axis_forward": "-Z",
+    "fbx_axis_up": "Y",
+    "apply_unit_scale": true,
+    "apply_scale_options": "FBX_SCALE_UNITS",
+    "add_leaf_bones": false,
+    "root_identity": true,
+    "unity_expected": "Y up / +Z forward; verify imported dimensions against bounds_unity_m"
+  },
+  "license": "../../LICENSE.txt",
+  "provenance": "Собственная геометрия/rig/keyframes/пиксели DevGame, 21.11.2026; сторонние ассеты не переносились",
+  "art_status": "рабочий игровой контент для интеграции; художественная и игровая приёмка не выполнены",
+  "generator_source_sha256": "e9232f67e99a15bd2df7d9ec6c9fd9146aea471a7d2799ca279bc8e7a99d1628",
+  "materials": [
+    "Keratin_Bone",
+    "Mineral_Psi",
+    "Tissue_Marrow"
+  ],
+  "files": {
+    "blend": "actors/poltergeist/poltergeist.blend",
+    "fbx": "actors/poltergeist/poltergeist.fbx",
+    "blend_sha256": "9e7ae5738ca4fc28236d3a75d81ad175b6848fbbf2add32cf1e322eb51822966",
+    "fbx_sha256": "944ff848938c48387066000405ef18bf0846ef1015c7191d2bca64530f168d1e"
+  },
+  "preview": "previews/poltergeist.png",
+  "interchange_inspection": {
+    "source_reopened": true,
+    "fbx_reimported": true,
+    "foreign_roots": 0,
+    "max_dimension_delta_m": 6.8326425551878955e-06,
+    "uv_present": true,
+    "root_identity": true,
+    "report": "../../../work/s4-integration/content-production/export-inspection.json"
+  }
+}

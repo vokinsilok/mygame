@@ -1,0 +1,43 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleReplica.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4VehicleReplica.cs
+@@ -20,6 +20,7 @@
+         [SerializeField,Range(0,.2f)] float maximumExtrapolationSeconds=.1f;
+         public readonly NetworkVariable<FixedString64Bytes> VehicleUid=new NetworkVariable<FixedString64Bytes>(default,NetworkVariableReadPermission.Everyone,NetworkVariableWritePermission.Server);
+         public readonly NetworkVariable<S4VehiclePublicMotion> Motion=new NetworkVariable<S4VehiclePublicMotion>(default,NetworkVariableReadPermission.Everyone,NetworkVariableWritePermission.Server);
++        public readonly NetworkVariable<S4VehiclePublicParts> Parts=new NetworkVariable<S4VehiclePublicParts>(default,NetworkVariableReadPermission.Everyone,NetworkVariableWritePermission.Server);
+         public NetworkList<S4VehiclePublicSeat> OccupiedSeats;
+         // Root обязан поставить ReleaseOccupant в общую очередь операции death/disconnect/restore.
+         public event Action<S4VehicleSeatLoss> ServerSeatLost;
+@@ -61,7 +62,7 @@
+         {
+             RequireServer();ValidateRig();
+             if(motor!=null||actualMotor==null||actualMotor.gameObject!=gameObject||actualMotor.VehicleId==Guid.Empty||runtimeEpoch==Guid.Empty||initialPoseRevision<=0)throw new InvalidOperationException("S4_REPLICA_BIND");
+-            motor=actualMotor;uid=actualMotor.VehicleId;epoch=runtimeEpoch;poseRevision=initialPoseRevision;sequence=0;VehicleUid.Value=new FixedString64Bytes(uid.ToString("D"));
++            motor=actualMotor;uid=actualMotor.VehicleId;epoch=runtimeEpoch;poseRevision=initialPoseRevision;sequence=0;Parts.Value=default;VehicleUid.Value=new FixedString64Bytes(uid.ToString("D"));
+         }
+         // Root вызывает из PublishPhysics/runtime projection, никогда не из клиентского RPC pose.
+         public void ServerPublishMotion(S4VehiclePhysicsSample sample,S4Vehicle committedVehicle,long explicitPoseRevision)
+@@ -74,6 +75,13 @@
+                 LinearVelocity=sample.LinearVelocityMetresPerSecond,AngularVelocity=sample.AngularVelocityRadiansPerSecond,EngineOn=committedVehicle.EngineOn,Wreck=committedVehicle.Wreck};
+             if(!Valid(value))throw new InvalidOperationException("S4_REPLICA_INVALID_MOTION");Motion.Value=value;
+         }
++        // Only the post-durable fleet index may publish this. Send/delta is not an operation ACK.
++        public void ServerPublishCommittedParts(Guid expectedVehicle,S4VehiclePublicParts value)
++        {
++            RequireServer();if(uid==Guid.Empty||uid!=expectedVehicle||!value.Valid()||Parts.Value.Sequence>value.Sequence)throw new InvalidOperationException("S4_REPLICA_PARTS_COMMITTED_SCOPE");
++            if(Parts.Value.Sequence==value.Sequence&&Parts.Value.Sequence>0&&!Parts.Value.SameContent(value))throw new InvalidOperationException("S4_REPLICA_PARTS_MUTATED_SEQUENCE");
++            if(!Parts.Value.Equals(value))Parts.Value=value;
++        }
+         // Фактическая post-durable посадка. Binding разрешён из текущей server session/body map.
+         public void ServerProjectCommittedSeats(S4Vehicle committedVehicle,S4VehiclePhysicsSample sample,IReadOnlyDictionary<Guid,S4VehicleAvatarBinding> avatars)
+         {
+@@ -200,6 +208,9 @@
+         void RequireServerOwned(){if(OwnerClientId!=Unity.Netcode.NetworkManager.ServerClientId)throw new InvalidOperationException("S4_REPLICA_SERVER_OWNERSHIP_REQUIRED");}
+         void ValidateRig()
+         {
++#if !UNITY_SERVER
++            S4VehicleVisiblePartsCatalog.ValidatePrefab(gameObject);
++#endif
+             if(body==null||body.gameObject!=gameObject||seats==null||seats.Length==0||seats.Length>64||GetComponent<NetworkTransform>()!=null)throw new InvalidOperationException("S4_REPLICA_AUTHORED_RIG");
+             foreach(var rig in seats)if(rig==null||rig.SeatAnchor==null||rig.EyeAnchor==null||!rig.SeatAnchor.IsChildOf(transform)||!rig.EyeAnchor.IsChildOf(rig.SeatAnchor)||!float.IsFinite(rig.LookYawDegrees)||rig.LookYawDegrees<0||rig.LookYawDegrees>180||!float.IsFinite(rig.MinimumLookPitch)||!float.IsFinite(rig.MaximumLookPitch)||rig.MinimumLookPitch>rig.MaximumLookPitch||rig.MinimumLookPitch< -89||rig.MaximumLookPitch>89)throw new InvalidOperationException("S4_REPLICA_SEAT_RIG");
+             if(seats.Select(x=>x.SeatAnchor).Distinct().Count()!=seats.Length)throw new InvalidOperationException("S4_REPLICA_DUPLICATE_ANCHOR");

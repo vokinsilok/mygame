@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "script-prepared-not-executed-waiting-ack",
+  "script": "tools/art-sample/meshy-import/s3b_prepare_batch.py",
+  "scriptSHA256": "245229a57a29d5010d498196fd9d451077dbe7dcc32d60af1216373f8eae91c6",
+  "phaseA": "work/meshy-import/s3b/PHASE-A.json",
+  "assetCount": 9,
+  "threads": 2,
+  "blenderStarted": false,
+  "commandAfterExplicitACK": "/Users/vokinsilok/DevGame/work/tools/blender-visual/Blender.app/Contents/MacOS/Blender --background --factory-startup --threads 2 --python /Users/vokinsilok/DevGame/tools/art-sample/meshy-import/s3b_prepare_batch.py -- --phase-a /Users/vokinsilok/DevGame/work/meshy-import/s3b/PHASE-A.json --output /Users/vokinsilok/DevGame/work/meshy-import/s3b/prepared --ack-blender-window",
+  "memoryPolicy": {
+    "oneAssetAtATime": true,
+    "oneLargeBmeshOnly": true,
+    "noUVcounterOrMultiset": true,
+    "largeUVSummary": "sample4096 above5Mloops",
+    "largeComponentCount": "not-counted while large, exact counts on reduced LODs",
+    "noHighPolyObjectCopiesForLOD": "LOD0 in-place; later copies only reduced meshes",
+    "defaultPeakProcessGuardGiB": 14
+  },
+  "verification": {
+    "pythonSyntax": true,
+    "blenderExecuted": false,
+    "runtimeCompatibility": "not-verified-until-ACK"
+  },
+  "limitations": [
+    "Hat 6.679M triangles: sampling summary не является full UV proof; RAM фактически ещё не измерена.",
+    "Mixed normals используют общий angle60, без семантической разметки жёстких деталей.",
+    "Все wearable требуют отдельного rig/fit.",
+    "Первые пять семей имеют существующие ItemTemplate IDs; PMK4/canister/gloves/hat новых IDs не создают."
+  ]
+}

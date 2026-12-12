@@ -1,0 +1,55 @@
+{
+  "id": "approved-runtime-next-02",
+  "dateMoscow": "2026-10-30",
+  "status": "source_frozen_for_later_gameplay_window",
+  "designScreens": [
+    "18-quests",
+    "19-rewards",
+    "24-group",
+    "26-treasury",
+    "30-storage"
+  ],
+  "foundation": "approved-runtime-v1 / 0.3.0",
+  "foundationDifferences": [],
+  "packetCs": 10,
+  "compatibleOtherStagedCs": 12,
+  "foundationCs": 13,
+  "compileExit": 0,
+  "nativeVerified": false,
+  "runtimeAcceptedByOwner": false,
+  "replacesNext01": [
+    "DraftUi.cs",
+    "JournalPresentation.cs",
+    "GroupDeskPresentation.cs",
+    "StoragePresentation.cs"
+  ],
+  "unchangedModels": [
+    "JournalModels.cs",
+    "GroupModels.cs",
+    "StorageModels.cs"
+  ],
+  "unchangedSharedNav": [
+    "MapGraphic.cs",
+    "NavigationModels.cs"
+  ],
+  "newComponent": "S3ItemGrid.cs",
+  "additiveViewApi": "GroupDeskPresentation.ApplyNavigation(NavigationSnapshot)",
+  "integrationSequence": "After root native review of first0.3.0; same T3, coordinated by gameplay",
+  "files": {
+    "README.md": "f5660b0b8aa8652ff60ea0b067ba62d34919a8ba044196b794adc989af3872bc",
+    "Runtime/DraftUi.cs": "a88cc0394aa4974155a2d044c57208b35ee561e633ad72c62f90fb4dae3b5324",
+    "Runtime/GroupDeskPresentation.cs": "f54af5534c4576b9c69514b9b84fe1c3538aebf98c9aefb6233d3e0da5f0bb2b",
+    "Runtime/GroupModels.cs": "0c1d56e85d2802fece6b1a01ff22f3eaa201420058ba64446197dd4037dade45",
+    "Runtime/JournalModels.cs": "10fc6846bcc671833325ee4fe70d8b9390c21cc5c4edcf3e02431fab2adc8352",
+    "Runtime/JournalPresentation.cs": "bed460b1ba2b276d5fd80a2cb3817a09711cec0e32aabe339fb93ce461c5360c",
+    "Runtime/MapGraphic.cs": "01d808ccd466b99d0eaa43d80d36bfc85165ae67192368c54b2d40a625053593",
+    "Runtime/NavigationModels.cs": "906c0d61d9e7e2e31ba702083a8041830fcb906b0222325d9b49bfb1a34d38f1",
+    "Runtime/S3ItemGrid.cs": "a5c79fae8517afa434d97e74cc72aeedaf94d5711681e188253a7e0e7d94ac00",
+    "Runtime/StorageModels.cs": "ad3777af1a62ec8f57d99dd9e88ef334f07fc423a700bb86bad44ee48d0c1e75",
+    "Runtime/StoragePresentation.cs": "faa0db6aeee3802e3edfe637032a6d30c2119cd651c21061350e69a65ab2c61f",
+    "compile.py": "f1548da942ac81e1c807b428d38b0152e03faf62b10cb18e1794b3872cb25e98",
+    "evidence/COMPILE.md": "b8611ec433ffd323b22d9f5f0bbabd31d693d092730e3b1b91b06d5858f7ccf6",
+    "evidence/PRESERVATION.json": "3a73944271f6aa192390adfc5660434ad9f2446ce8ec3c1d20f614895515d37a",
+    "source-baseline.json": "264e4756f31edec2b06639fd860d61422f4592bba5c3ef87f1bd4420604f8386"
+  }
+}

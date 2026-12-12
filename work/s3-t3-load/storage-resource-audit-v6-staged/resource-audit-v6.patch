@@ -1,0 +1,77 @@
+--- before/load-clients-storage-cleanup-parking-v5.py
++++ load-clients-storage-resource-audit-v6.py
+@@ -31,7 +31,7 @@
+ native = module('s3_load_native', ROOT / 'tools/s3/gameplay-probe.py')
+ metrics = module('s3_load_metrics', ROOT / 'tools/s3/load-metrics.py')
+ PURPOSE = native.PURPOSE
+-TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v5-head-wake-wait-refresh-cleanup-parking'
++TRAFFIC_PROFILE = 'perimeter14-fifo-storage-v6-head-wake-wait-refresh-cleanup-parking-resource-audit'
+ TRAFFIC_LAYOUT_SHA256 = '44634eca5f3da423d9c669fcc3e4eb25e7cae7e1f6d25877134a25f008784f64'
+ TRAFFIC_BOUNDS_SHA256 = 'ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9'
+ STORAGE_PERIMETER_POSES = {**{i: (-7.5 + i * 1.5, -3.0) for i in range(11)},
+@@ -144,6 +144,8 @@
+         self.steps = deque(maxlen=8)
+         self.counts = Counter()
+         self.expenses = self.fees = 0
++        self.supply_use_acks = {}
++        self.last_supply_uid = None
+         self.namespace = namespace
+         self.failure = None
+         self.evidence = evidence
+@@ -399,8 +401,15 @@
+                 if item is None:
+                     raise ValueError('PURCHASED_SUPPLY_NOT_OBSERVED')
+             before = number(self.latest_full.get(metric))
++            pre_quantity, pre_water_ml = item['quantity'], None
++            if template == 10:
++                water_charge = item.get('charge')
++                if (type(water_charge) not in (int, float) or not metrics.finite(water_charge)
++                        or water_charge <= 0 or int(water_charge) != water_charge):
++                    raise ValueError('SUPPLY_WATER_ML_INVALID')
++                pre_water_ml = int(water_charge)
+             await self.command('item-action', action='Hands', item=item['id'])
+-            await self.command('item-action', action='Use', item=item['id'])
++            use_ack = await self.command('item-action', action='Use', item=item['id'])
+             # Use ack подтверждает постановку action, физиология — только завершение её таймера.
+             for _ in range(3):
+                 observed = await self.command('wait', seconds=5, timeout=8)
+@@ -409,6 +418,21 @@
+             else:
+                 raise ValueError('SUPPLY_EFFECT_NOT_OBSERVED')
+             await self.command('snapshot')
++            operation = use_ack['last_action_operation']
++            aggregate = self.supply_use_acks.get(item['id'])
++            if aggregate is None:
++                aggregate = {'Template': template, 'confirmedUseCount': 0, 'expected_food_units': 0,
++                             'expected_water_ml': 0, 'first_preQuantity': pre_quantity}
++                if pre_water_ml is not None:
++                    aggregate['first_preWaterMl'] = pre_water_ml
++                self.supply_use_acks[item['id']] = aggregate
++            elif aggregate['Template'] != template:
++                raise ValueError('SUPPLY_UID_TEMPLATE_CHANGED')
++            aggregate['confirmedUseCount'] += 1
++            aggregate['expected_food_units'] += 1 if template == 9 else 0
++            aggregate['expected_water_ml'] += min(250, pre_water_ml) if template == 10 else 0
++            aggregate['last_confirmed_operation'] = operation
++            self.last_supply_uid = item['id']
+ 
+     async def rest(self, stop):
+         fatigue = number(self.latest.get('fatigue'), 'REST_FATIGUE_NOT_OBSERVED')
+@@ -603,6 +627,7 @@
+         return {'ordinal': self.ordinal, 'owner_public_id': self.owner, 'native_directory': str(self.directory),
+                 'commands': self.completed_commands, 'movement_metres': round(self.movement_metres, 3),
+                 'actions': dict(self.counts), 'fees': self.fees, 'purchases': self.expenses,
++                'supply_use_acks': self.supply_use_acks, 'last_supply_uid': self.last_supply_uid,
+                 'storage_role': self.storage_role, 'storage_phase': self.storage_phase,
+                 'storage_pending': self.storage_pending, 'storage_actual_returned': self.storage_actual_returned,
+                 'storage_deposits': self.storage_deposits, 'storage_withdrawals': self.storage_withdrawals,
+@@ -879,6 +904,9 @@
+         resource = resources['processes']
+         if resource['rss_bytes'] > args.max_rss_mb * 1024 * 1024:
+             raise ValueError('CLIENT_RSS_CAP')
++        if (not metrics.finite(last_world.get('working_set_bytes'))
++                or last_world['working_set_bytes'] <= 0):
++            raise ValueError('WORLD_RSS_UNAVAILABLE')
+         if last_world.get('working_set_bytes', 0) > args.max_world_rss_mb * 1024 * 1024:
+             raise ValueError('WORLD_RSS_CAP')
+         if (metrics.finite(resources.get('host_memory_available_percent'))

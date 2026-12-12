@@ -1,0 +1,60 @@
+{
+  "purpose": "devgame-s3-fresh-ro50-source-package-v1",
+  "status": "SOURCE_ONLY_NON_EXECUTABLE_WITHOUT_ACTUAL_PINS",
+  "execution_ready": false,
+  "runtime": null,
+  "allowed_runs": [
+    "t3-load-meshy-r1",
+    "t3-soak-meshy-r1"
+  ],
+  "source_parent": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/canonical33-preliminary/capture-retake-baseline.py",
+    "sha256": "8f97ab513b51116bf05f04892648518940a6612ef4e6342c1a6707b1c7db40f6"
+  },
+  "isolation_helper": {
+    "path": "/Users/vokinsilok/DevGame/tools/s3/isolated-world.py",
+    "sha256": "308902ce4496fd36ff955df24ac73fc33551a5ed6a2a7f6a8110eb26f3a959c3"
+  },
+  "files": {
+    "README.md": {
+      "sha256": "cb74091137f2bbb8ad1fe1e6ff28c2946a77fccf2ebdefaa03d88a8cccfa00e0",
+      "bytes": 3299
+    },
+    "binding.pending.json": {
+      "sha256": "2acd20510edca5709d610061ad9969d00e2ef28516ad2056c5f6b8246e1d5368",
+      "bytes": 659
+    },
+    "capture-fresh-ro50.py": {
+      "sha256": "9087e429e454758667b9ae908c447fb893a5a7166099d3358e4aa2ee551be2d7",
+      "bytes": 8199
+    },
+    "capture.patch": {
+      "sha256": "e0a42c00ebed18a4559ece8639c543bf56c4971dfbb644c3fa09d1510f9d72b2",
+      "bytes": 2805
+    },
+    "inverse-proof.json": {
+      "sha256": "076e376486fd338aa23f4d7403b301d21cdc0523b3bf7a3d02541fe97d7ae7d6",
+      "bytes": 2948
+    }
+  },
+  "source_checks": {
+    "ast_parse": true,
+    "inverse_all_bytes_equal": true,
+    "capture_function_ast_equal": true,
+    "all_sql_text_constants_equal": true,
+    "script_imported_or_executed": false,
+    "sql_executed": false,
+    "stand_data_written": false
+  },
+  "whole_deadline_seconds": 60,
+  "process_timeout_seconds": 15,
+  "statement_timeout_seconds": 5,
+  "per_output_max_bytes": 2097152,
+  "future_actual_pins_required": [
+    "run_id",
+    "server_id",
+    "population_sha256",
+    "quiescent_preflight_and_runtime_reference"
+  ],
+  "decoder_root_only_separate": true
+}

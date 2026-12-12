@@ -1,0 +1,29 @@
+{
+  "purpose": "s3-load-handoff-guard-v2-addressed-schema-coherence-fix",
+  "status": "SOURCE_PREPARED_SAME_REVIEW_PENDING_NOT_EXECUTED",
+  "old_packet_manifest_sha256": "1a58f393da434e7d4b0f7f324725591a94edd0ba175b1155d5e15d549ea40fe9",
+  "old_guard_sha256": "e08808f25ca052fd6739a832d39e2132fcfec58426681684d472d50981390b0f",
+  "new_guard_sha256": "17ed62447620aa7035f562ef509de1c72b7a8f15e78be4d1e1c4cc8915096bf9",
+  "files_sha256": {
+    "before/guard-final-pins.py": "e08808f25ca052fd6739a832d39e2132fcfec58426681684d472d50981390b0f",
+    "after/guard-final-pins-v2.py": "17ed62447620aa7035f562ef509de1c72b7a8f15e78be4d1e1c4cc8915096bf9",
+    "change.patch": "d8aba25f22c5b289cdd762dad4c5f44c3b9f46405033caabb407ce93d59b319f"
+  },
+  "actual_immutable_references_sha256": {
+    "work/s3-t3-integration/candidate-30-medical-preview/FROZEN_BUILD_HASHES.json": "6630274420046eef358f483ca4383178228ef3c0979f8c0003aca83f5fb75495",
+    "work/s3-t3-integration/candidate-30-medical-preview/source-pins.json": "27327cbdf1b7048faddd22ad5d2cbdcb0f96d42d45df96f0a340977b1359fc97"
+  },
+  "changes": [
+    "scene identity/current4hash before-after unchanged; missing cm.scene/scene_sha replaced by pinned flat source map scene key",
+    "cm and sm source_flat_pins_sha256 both equal reviewed source manifest SHA"
+  ],
+  "checks": {
+    "AST_only_no_import_or_execute": true,
+    "reverse_three_line_normalization_restores_old_guard_bytes": true,
+    "old_six_files_and_manifest_unchanged": true,
+    "v2_pending_binding_semantics_only_guard_sha_changed": true,
+    "caps_FIFO_roles_runtime_bindings_unchanged": true
+  },
+  "executed": false,
+  "active_or_FROZEN_writes": false
+}

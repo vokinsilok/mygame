@@ -1,0 +1,68 @@
+{
+  "status": "source_structure_and_patch_context_only",
+  "disclaimer": "Не компиляция/семантический C# анализ, не тесты и не независимое review. Patched full source существует только в памяти и не сохранён.",
+  "patch": [
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs",
+      "baseline_sha256": "e99993a3e5094a07c0805e99d83b67668e17041aab85f3d1f2a0b438ef740690",
+      "proposed_after_sha256": "9cbea19c6859325f620dcee9fd6e1683f08d2811f3d385fc4bedc4ea638b77bd",
+      "exact_contexts_match": true,
+      "active_written": false
+    },
+    {
+      "path": "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs",
+      "baseline_sha256": "10b87e796204dc5f2283f6384a9151e7019c4929f2d38eb5a44320125c9bfdbb",
+      "proposed_after_sha256": "ab0033af5a9b8e3afd195feaf491b85d5ff9b22cfa0c1ba56efab5f4ac41a011",
+      "exact_contexts_match": true,
+      "active_written": false
+    }
+  ],
+  "immutable_inputs": [
+    {
+      "package": "Vehicles",
+      "expected_source_sha256": "8d11b22aa861794528ae132e0d2ec4268aed3f70b986fc13dfcc68060cd84a2a",
+      "actual_source_sha256": "8d11b22aa861794528ae132e0d2ec4268aed3f70b986fc13dfcc68060cd84a2a",
+      "source_pin_matches": true,
+      "all_payload_pins_match": true
+    },
+    {
+      "package": "VehiclePhysics",
+      "expected_source_sha256": "eda0966eda9203f76998f244f919ed6f814332ff295fe2531941ad73c1e8e2b6",
+      "actual_source_sha256": "eda0966eda9203f76998f244f919ed6f814332ff295fe2531941ad73c1e8e2b6",
+      "source_pin_matches": true,
+      "all_payload_pins_match": true
+    }
+  ],
+  "files": [
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleReplica.cs",
+      "lines": 213,
+      "balanced_delimiters_literals_directives": true,
+      "errors": []
+    },
+    {
+      "path": "source/Assets/DevGame/S1/Runtime/S4VehicleReplicaData.cs",
+      "lines": 52,
+      "balanced_delimiters_literals_directives": true,
+      "errors": []
+    },
+    {
+      "path": "source/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.VehicleSeating.cs",
+      "lines": 152,
+      "balanced_delimiters_literals_directives": true,
+      "errors": []
+    },
+    {
+      "path": "in-memory-patched/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs",
+      "lines": 467,
+      "balanced_delimiters_literals_directives": true,
+      "errors": []
+    },
+    {
+      "path": "in-memory-patched/packages/com.devgame.prototype/Runtime/Core/PrototypeAvatarLocomotion.cs",
+      "lines": 240,
+      "balanced_delimiters_literals_directives": true,
+      "errors": []
+    }
+  ]
+}

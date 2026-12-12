@@ -1,0 +1,28 @@
+using DevGame.S1;
+using System.Reflection;
+using System.IO;
+int checks=0;void Check(bool ok,string label){if(!ok)throw new Exception(label);Console.WriteLine("PASS "+label);checks++;}
+void Invalid(Action action,string label){try{action();throw new Exception("invalid accepted: "+label);}catch(Exception ex)when(ex is InvalidDataException||ex is InvalidOperationException){Check(true,label);}}
+var id=Guid.NewGuid();var rifle=Guid.NewGuid();var detector=Guid.NewGuid();var artifact=Guid.NewGuid();
+byte[] Legacy(int quest=2,Guid found=default){using var s=new MemoryStream();using(var w=new BinaryWriter(s,System.Text.Encoding.UTF8,true)){w.Write(1);foreach(var g in new[]{id,rifle,detector,found})w.Write(g.ToByteArray());w.Write(18);w.Write(1500);w.Write(quest);w.Write(true);w.Write(2f);w.Write(.15f);w.Write(-4.2f);w.Write(88f);}return s.ToArray();}
+var legacyBytes=Legacy();Check(legacyBytes.Length==97,"independent legacy fixture exactly97bytes");var migrated=ExpeditionState.Decode(legacyBytes);
+Check(migrated.NeedsMigration&&migrated.SourceFormat==1&&migrated.Ammunition==18&&migrated.Money==1500&&migrated.Quest==2&&migrated.StashTaken&&migrated.RifleId==rifle&&migrated.DetectorId==detector&&migrated.CharacterId==id&&migrated.ArtifactId==Guid.Empty&&migrated.Health==88&&migrated.Z==-4.2f,"legacy migration preserves18ammo1500queststashUIDsposehealth");
+var encoded=migrated.Encode();var restored=ExpeditionState.Decode(encoded);Check(!restored.NeedsMigration&&restored.Encode().SequenceEqual(encoded)&&restored.Items.Select(x=>x.Id).SequenceEqual(migrated.Items.Select(x=>x.Id)),"format2 repeated encode/decode preserves all itemUIDs/bytes");
+Check(legacyBytes.SequenceEqual(Legacy()),"migration does not mutate input legacy bytes");
+var held=ExpeditionState.Decode(Legacy(1,artifact));Check(held.ArtifactId==artifact&&held.Items.Single(x=>x.Template==S1ItemTemplate.Artifact).ParentId==held.Items.Single(x=>x.Template==S1ItemTemplate.ArtifactCase).Id,"legacy held artifact exact UID migrates into protective case");
+var state=ExpeditionState.Create(Guid.NewGuid(),0,0,0);Check(state.Ammunition==60&&state.LoadedAmmo==30&&state.SpareAmmo==30&&state.Items.Count(x=>x.Template==S1ItemTemplate.Magazine)==2,"new kit has two30round magazines total60");
+for(int i=0;i<30;i++)state=ExpeditionRules.Propose(state,ExpeditionAction.Fire,out _);var emptyBytes=state.Encode();Invalid(()=>ExpeditionRules.Propose(state,ExpeditionAction.Fire,out _),"fire empty loaded magazine rejects despite30spare");Check(state.Encode().SequenceEqual(emptyBytes)&&state.Ammunition==30,"rejected fire leaves inventory unchanged");
+var before=state.Ammunition;state=ExpeditionRules.Propose(state,ExpeditionAction.ReloadMagazine,out _);Check(state.Ammunition==before&&state.LoadedAmmo==30,"swap conserves ammunition");
+state=ExpeditionRules.Propose(state,ExpeditionAction.SearchStash,out _);Check(state.Ammunition==42&&state.LooseAmmo==12,"stash adds exactly12loose rounds");
+for(int i=0;i<12;i++){int total=state.Ammunition;state=ExpeditionRules.Propose(state,ExpeditionAction.LoadSpareRound,out _);Check(state.Ammunition==total,"refill conservation round"+i);}
+Check(state.LooseAmmo==0&&state.SpareAmmo==12,"loose depleted into spare without duplicate ammo");Invalid(()=>ExpeditionRules.Propose(state,ExpeditionAction.LoadSpareRound,out _),"refill without loose ammo rejects");
+var quest=ExpeditionRules.Propose(ExpeditionState.Create(Guid.NewGuid(),0,0,0),ExpeditionAction.TakeQuest,out _);Invalid(()=>ExpeditionRules.Propose(quest,ExpeditionAction.RecoverArtifact,out _),"artifact cannot mint without shared source");var source=Guid.NewGuid();var original=quest.Encode();var recovered=ExpeditionRules.Propose(quest,ExpeditionAction.RecoverArtifact,out _,source);Check(recovered.ArtifactId==source&&quest.Encode().SequenceEqual(original),"artifact exact source UID and deep proposal isolation");
+recovered.ConsumeDetectorCharge(123.5f);Check(ExpeditionState.Decode(recovered.Encode()).DetectorChargeSeconds==3476.5f,"detector charge persists exact consumption");
+var corrupt=state.Copy();corrupt.Items[1].Id=corrupt.Items[0].Id;Invalid(()=>corrupt.Encode(),"duplicate UID rejected");
+corrupt=state.Copy();corrupt.Items[0].ParentId=corrupt.Items[1].Id;corrupt.Items[0].Slot=S1ItemSlot.Attachment;Invalid(()=>corrupt.Encode(),"cyclic attachment graph rejected");
+corrupt=state.Copy();corrupt.Items.Single(x=>x.Template==S1ItemTemplate.Ammo&&x.ParentId==corrupt.Items.Single(y=>y.Template==S1ItemTemplate.Magazine&&y.ParentId==corrupt.RifleId).Id).Quantity=31;Invalid(()=>corrupt.Encode(),"magazine overcapacity rejected");
+var heavy=ExpeditionState.Create(Guid.NewGuid(),0,0,0);var list=(List<S1InventoryItem>)typeof(ExpeditionState).GetField("items",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(heavy)!;
+for(int i=0;i<12;i++)list.Add(new S1InventoryItem{Id=Guid.NewGuid(),Template=S1ItemTemplate.Water,Quantity=5,Slot=S1ItemSlot.Storage,Origin="ordinary"});
+heavy.Validate();var heavyBytes=heavy.Encode();Check(heavy.Overweight&&ExpeditionState.Decode(heavyBytes).WeightGrams==heavy.WeightGrams,"valid overweight snapshot retained without deleting items");Invalid(()=>ExpeditionRules.Propose(heavy,ExpeditionAction.SearchStash,out _),"mass policy rejects new loot while overweight");Check(heavy.Encode().SequenceEqual(heavyBytes),"mass rejection leaves all saved items intact");
+Invalid(()=>ExpeditionState.Decode(encoded.Concat(new byte[]{0}).ToArray()),"trailing codec bytes rejected");Invalid(()=>ExpeditionState.Decode(encoded[..^1]),"truncated codec rejected");
+Console.WriteLine($"checks={checks}");

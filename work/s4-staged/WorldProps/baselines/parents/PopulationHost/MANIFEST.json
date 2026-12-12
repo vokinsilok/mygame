@@ -1,0 +1,200 @@
+{
+  "format": "devgame-s4-source-packet-v1",
+  "status": "written-source-only-not-integrated-not-compiled-not-tested-not-game",
+  "parent": "S4_WORLD_HOST_1",
+  "parent_manifest_sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968",
+  "copy_mapping": {
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationContent.cs": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationContent.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationContent.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationContent.cs.meta",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationReplica.cs": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationReplica.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationReplica.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationReplica.cs.meta",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs.meta",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCommandsServer.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCommandsServer.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCommandsServer.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCommandsServer.cs.meta",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs.meta",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationSnapshot.cs": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationSnapshot.cs",
+    "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationSnapshot.cs.meta": "apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationSnapshot.cs.meta"
+  },
+  "inputs": [
+    {
+      "path": "work/s4-staged/WorldHost/MANIFEST.json",
+      "sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968"
+    },
+    {
+      "path": "work/s4-staged/WorldHost/CHECKPOINT.json",
+      "sha256": "db2a3aa4ef91e79d0f4f37ac5228d480c31491dc8b57c82d27eafe7822b93824"
+    },
+    {
+      "path": "work/s4-staged/PopulationInstall/MANIFEST.json",
+      "sha256": "fe5e93d27b1f63ea16f8b86d8f74fb55b3251cd31b0b595595b764fd3ce512ac"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/PopulationPersistence.cs",
+      "sha256": "799dbba6e8bd4100f0d0bef2242bb8a64a0ca3e915d8e8dd656b5a0357d7fe19"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/PopulationSimulation.cs",
+      "sha256": "9a4957bc8915bea028f18b3d982b4ad85b0574b4b849cb8016f68489ce38841d"
+    },
+    {
+      "path": "work/s4-staged/ZonePopulation/ZoneS2PopulationBridge.cs",
+      "sha256": "2d151f1b74904aaa230824a0995975d2b3edc4cefec08f39a36b7e80279dc975"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "CHECKPOINT.json",
+      "sha256": "a6c1cf6950a88753ad249d4fd4bb650520d999f8aea232766ef5ec57ac5eae47"
+    },
+    {
+      "path": "COMPOSE_BASELINES.json",
+      "sha256": "23fa4c6628bbe4a7b83283135cf4d44602be7fc66e848a37a42dbf0c4765ac6a"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "538fa296ab2480d63497ff7aadcad6cf66580fbce768824457c63e42b328fc79"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneS2PopulationBridge.cs",
+      "sha256": "2d151f1b74904aaa230824a0995975d2b3edc4cefec08f39a36b7e80279dc975"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneS2PopulationBridge.cs.meta",
+      "sha256": "8656e22c7e7c2ecbe94dfc7f381a13b4db600213ab51fb3c941b141155d9330c"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "sha256": "77655d943dd2f5646f22569c2be8961b20ee57f52c1a3ec3c78c923d2084996f"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs.meta",
+      "sha256": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "sha256": "bd4d642e3d26440e0a0dc044731a0e108d3a1ecbfa721b7dda0e96db16aca808"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs.meta",
+      "sha256": "c7a110f35be6e26ca022c06a0b0363179fdcb9cd0aea91534cd18ed73a50d249"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "sha256": "db652cf28268181ef4bc2f741d62e83b757089c9a04cdbc833a58d7c01e41ec9"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs.meta",
+      "sha256": "a837134ece4ccfa3f8f2be5388c3f0100cf0dd880bd758d1712b348c11535838"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "sha256": "8b88d8cf6cb30fcfc1fdc50e18c8cc76f4053951d9e31d801e885714f881864e"
+    },
+    {
+      "path": "baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs.meta",
+      "sha256": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af"
+    },
+    {
+      "path": "baselines/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs",
+      "sha256": "9a4957bc8915bea028f18b3d982b4ad85b0574b4b849cb8016f68489ce38841d"
+    },
+    {
+      "path": "baselines/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs.meta",
+      "sha256": "bd45345257c973a87d945d3f91600d65150db295ab80d80ffba1ab86a958b709"
+    },
+    {
+      "path": "baselines/packages/com.devgame.world/Runtime/Population/PopulationState.cs",
+      "sha256": "4e9f6fd1cdd66d09015aab24338104e4c9b1f86528ef6aaaf9531e997fd4c500"
+    },
+    {
+      "path": "baselines/packages/com.devgame.world/Runtime/Population/PopulationState.cs.meta",
+      "sha256": "0786a406766cde8e2dc441f3f43a371c5785c2be263ec21f89e43af70038aead"
+    },
+    {
+      "path": "integration.patch",
+      "sha256": "614f948099b233123bc879ae7191d33a796984331564c047016ae14f4b19b9bb"
+    },
+    {
+      "path": "prepare_packet.py",
+      "sha256": "86f2529a36800ed7d6be8c36b73b74a062793f59429df7c9d650bbbf9ba06f1a"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneS2PopulationBridge.cs",
+      "sha256": "924c1a02d57a1106e9837f20afad1fd89a911c5bb91c26fd46eefa54d6b8be48"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "sha256": "33e38b8528bcd21c9c6e36715a060e2822786b5b73e0a349b005931b306f7f94"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "sha256": "e4e1bff9d9dce63a5c240112199a983e7dde21eee8611adad67bf4c16022dd30"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "sha256": "2e1713dda5ce9e34b4f03c2e4be2dc3ed11168f670dabd9f2b9a2487debe3df9"
+    },
+    {
+      "path": "proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "sha256": "164acafd2f43baafd19eca4262d147e133f9aa4fc712cccdafb299707f37908d"
+    },
+    {
+      "path": "proposed/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs",
+      "sha256": "44a12ab2d5bf7ff15425649562fffdc4febfd44e7778d242497c050e0b083362"
+    },
+    {
+      "path": "proposed/packages/com.devgame.world/Runtime/Population/PopulationState.cs",
+      "sha256": "c882bf300131e74ab918a9c36826933937397a21d1e8233e3c9f30ba1bf691f3"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationContent.cs",
+      "sha256": "a0a86bd8361059d6c189489c3e590dd5af7d8c694edcd26b5ab5f0a3795fd3d0"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationContent.cs.meta",
+      "sha256": "4f4641c14feb23e5c7be2ef95827b1b017d02d6148ea7209e659e318c017efaf"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationReplica.cs",
+      "sha256": "1643408eea53d2a5c4977d35d72dc564dfed5cd794cfb61b2b81406314718ee0"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S4PopulationReplica.cs.meta",
+      "sha256": "472d65afe17520610242d98eede79b2da9ce0208e23823af48f44f0dfee364ae"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs",
+      "sha256": "f8e8bc539c1a5faa18eff17ce1b93d1459492ba69521bd3430ec62f5a210d0fe"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCombatServer.cs.meta",
+      "sha256": "fb2aa981b285d14a3ce34cd016715311ec5339db5c6d448c5be5956afa400419"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCommandsServer.cs",
+      "sha256": "0843ef13d6818a9586838afb2d304e72ecc4fa415812d8f2564b139dbf235732"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationCommandsServer.cs.meta",
+      "sha256": "3e849d96702d0a0ceac18513f3e999eb825366a47a2c5ee8032dd35a68ef20d7"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs",
+      "sha256": "5aa502add5bee8e4e9aa6a4af1259626e3f5bb682eefa4c8655b0946410487d3"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationHostServer.cs.meta",
+      "sha256": "6844120f50261da49930a9aee6da82fa115ea184671e66e62347aacc09eda340"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationSnapshot.cs",
+      "sha256": "5e900403f0078862c2280a256e5c38917c1adbbc3c01193aabdf65822dfc0afa"
+    },
+    {
+      "path": "source/apps/unity/DevGame/Assets/DevGame/S1/Server/S4PopulationSnapshot.cs.meta",
+      "sha256": "0a44e0e383b9d3629f0f573ba3f068d8b48862bb4a87015c7c588abd3d9bcc76"
+    }
+  ]
+}

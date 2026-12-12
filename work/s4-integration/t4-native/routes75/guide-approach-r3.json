@@ -1,0 +1,74 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "t4-guide-front-door75-v1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 25
+    },
+    {
+      "id": "pause",
+      "kind": "wait",
+      "seconds": 0.6,
+      "timeout": 3
+    },
+    {
+      "id": "ownerView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20
+    },
+    {
+      "id": "hall",
+      "kind": "move",
+      "x": 0.0,
+      "z": 8.0,
+      "tolerance": 0.8,
+      "timeout": 20
+    },
+    {
+      "id": "door",
+      "kind": "move",
+      "x": 0.0,
+      "z": 2.0,
+      "tolerance": 0.8,
+      "timeout": 20
+    },
+    {
+      "id": "frontYard",
+      "kind": "move",
+      "x": 8.0,
+      "z": 2.0,
+      "tolerance": 0.8,
+      "timeout": 20
+    },
+    {
+      "id": "guide",
+      "kind": "move",
+      "x": 8.0,
+      "z": 6.0,
+      "tolerance": 1.5,
+      "timeout": 20
+    },
+    {
+      "id": "nearGuideView",
+      "kind": "request",
+      "action": "view",
+      "args": {},
+      "timeout": 20
+    },
+    {
+      "id": "state",
+      "kind": "snapshot",
+      "timeout": 20
+    },
+    {
+      "id": "frame",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

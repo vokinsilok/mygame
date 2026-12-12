@@ -1,0 +1,70 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "package": "s3-t3-comms-isolation-v1",
+  "state": "STAGED_ONLY_NOT_COMPILED_NOT_RUN",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Communication.cs",
+      "before_sha256": "b042a925277f35a443501ea84af823b2ae1f074dd8a769d57dd95c67f137c471",
+      "after_sha256": "d2720f6d3d68099e2d1fa1571ed7a05941ef15c96971e79c2147b369ba4d536e"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before_sha256": "cf6e0e680995f957d32642ce3886b81a57e9325302a3cfe981aab24466738120",
+      "after_sha256": "e464c0ba06caf1fc0de6cb08455e6adc1b4bfd3bee149af0a978f83f1fd80b8b"
+    },
+    {
+      "path": "tools/s3/comms-isolation-route.py",
+      "before_sha256": null,
+      "after_sha256": "19244d0ca714532a5f85f846b8329cb6445035068ad667aa2a33f1796934481e"
+    }
+  ],
+  "runtime_sources": {
+    "tools/s3/economic-route.py": "6aabbb08673ef93f762d6ee7d3841890132d85ded7eb94f96ea96ce1a50c1d4f",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd",
+    "tools/s3/isolated-world.py": "406c4d50f8e67d8313424abd1575db03618442e228f97b3b552863130fddb078",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs": "005784fec44985bab8296016625e8d4f12eaba99865604a3432f053e31ea711f",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs": "f0a9c9f88258c8358c1c92088c4627a27a883b43b10e368c3f38dbe76639241a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs": "e02592dd4287bc50107d0a3f6aca5d4e6eb54654d72442271997de9a28252a50",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs": "507117077d21bbe4836cac828e4f59f06e4568ba3a77bd6b44359d507cd6966a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ProjectionServer.cs": "d24e9325d21b9cf93ac7b6a016a676fd1b7689fc0d6dc0d3b78040f243bbe57a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommunicationServer.cs": "287961817e89e453ced974ed8e881b15bd9ea5b376ca2add2a6110559e819a9a",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3SpawnServer.cs": "aa455c3ab47bf183950e3a3bedfddb35189f88c363c4fa50c07e4b480ef424f9",
+    "apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Microphone.cs": "70d1f6f2bdc5a2e2c22ce8bdbf11ff452cdab4a455c400cf74b07f1adb8c250b",
+    "apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Communication.cs": "d2720f6d3d68099e2d1fa1571ed7a05941ef15c96971e79c2147b369ba4d536e",
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "e464c0ba06caf1fc0de6cb08455e6adc1b4bfd3bee149af0a978f83f1fd80b8b",
+    "tools/s3/comms-isolation-route.py": "19244d0ca714532a5f85f846b8329cb6445035068ad667aa2a33f1796934481e"
+  },
+  "preserved_before_sources": {
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": "cf6e0e680995f957d32642ce3886b81a57e9325302a3cfe981aab24466738120",
+    "apps/unity/DevGame/Assets/DevGame/S2/Communication/S2Communication.cs": "b042a925277f35a443501ea84af823b2ae1f074dd8a769d57dd95c67f137c471",
+    "tools/s3/economic-route.py": "e299d11b7acc8bafdec5b5745dc07d363e7ba5a6a136d5ccd5d17b1064b48963",
+    "tools/s3/gameplay-probe.py": "d616f3a89fe146f55283eaadf6d6acba74dde75ba2ae685975ff7735873ec2fd"
+  },
+  "parallel_dependency_drift": {
+    "tools/s3/economic-route.py": {
+      "before": "e299d11b7acc8bafdec5b5745dc07d363e7ba5a6a136d5ccd5d17b1064b48963",
+      "current": "6aabbb08673ef93f762d6ee7d3841890132d85ded7eb94f96ea96ce1a50c1d4f"
+    }
+  },
+  "existing_binary": {
+    "label": "Mac22",
+    "sha256": "5a300f43c3c7d8e8a295dc7434a856d6f0edd307f21726a558a56a53248b9689",
+    "contains_new_hooks": false
+  },
+  "checks_allowed": [
+    "python_ast",
+    "safe_help",
+    "source_inspection"
+  ],
+  "checks_not_run": [
+    "compilation",
+    "native",
+    "Unity",
+    "DB",
+    "network",
+    "services",
+    "tests"
+  ]
+}

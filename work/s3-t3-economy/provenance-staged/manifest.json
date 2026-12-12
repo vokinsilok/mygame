@@ -1,0 +1,47 @@
+{
+  "mode": "STAGED ONLY, not applied or executed",
+  "patch_sha256": "39cc43279def2ab4edd8bdd31dfd3ad6770cde4949abc18bd5982fc672729306",
+  "files": {
+    "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs": {
+      "before_sha256": "4c6febff831a093def1b492726d23567ec34d43d497095be277f26800c70b4af",
+      "after_sha256": "f3022f53a39dff8a7a6b6ccd46e99d5a72d09fa7da12a7da30e7005680a6012f"
+    },
+    "tools/s3/provenance-route.py": {
+      "before_sha256": null,
+      "after_sha256": "71c56877a2e35bb5f695aab8aa2c86ad96b28c18ae73dcfe66c4ad9aae8aae1f"
+    }
+  },
+  "python_ast": "parsed runner without import",
+  "ngoprotocol": 204,
+  "s2_action_wire": {
+    "Gather": 6,
+    "CraftBandage": 7
+  },
+  "source_indices": {
+    "0": {
+      "x": -8,
+      "y": 0.03,
+      "z": -12,
+      "template": 17,
+      "quantity": 2
+    },
+    "1": {
+      "x": 8,
+      "y": 0.03,
+      "z": -15,
+      "template": 19,
+      "quantity": 2
+    }
+  },
+  "original_weapon_fire_helper_identical": true,
+  "active_preimage_matches": true,
+  "server_progress_rule_changes": false,
+  "compile_runs": 0,
+  "runtime_runs": 0,
+  "test_runs": 0,
+  "production_first_gather_craft_ack_ready": false,
+  "blocker_first_gather_craft": "Current S3UiItemAction allows only Hands/Equip/Use; writer+reviewed production change required BEFORE any native/Gather stock consumption. Runner rejects setup before native until whitelist and reviewed source SHA match.",
+  "blocker_for_complete_craft_replay": "StartSurvivalCraft prior receipt may prove reservation only, not completion, and returns without fresh LastAction ACK. Completion semantics need writer/reviewer; explicit bounded gap, never old-NV PASS.",
+  "typed_readback_pending": "production receipts/events/provenance/XP after own native cleanup, root only",
+  "t3_go": false
+}

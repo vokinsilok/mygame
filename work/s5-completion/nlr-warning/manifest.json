@@ -1,0 +1,22 @@
+{
+  "status": "ISOLATED_DOMAIN_IMPLEMENTED_NOT_SERVER_OR_GAME_PASS",
+  "newSource": {
+    "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S5NlrWarning.cs",
+    "sha256": "47ae976d84dac0c01905fc5a5407774fd49d3cb93a3126a159478c2d0994a14c"
+  },
+  "proof": {
+    "path": "work/s5-completion/nlr-warning/domain.log",
+    "sha256": "44829168275d1234653630e4d4e8f1a58d97ea1f74e7763bcd198bf2ba291fd2",
+    "checks": 134,
+    "scope": "pure codec, owner/body binding, deadline/restart/reentry, radius/expiry boundaries, 64 zones, corrupt/truncated payloads"
+  },
+  "storage": "proposed world entity s5-nlr-warning, stable per-character key, Format1 105..1113 bytes; no character/corpse schema bump",
+  "activeSourceUnchanged": true,
+  "remaining": [
+    "server atomic start/clear with captured pose and durable acknowledgement",
+    "load prior warning on cold boot/reentry; detached bodies run check before Closing skip",
+    "use persisted deadline and include warning tombstone in atomic death+ban",
+    "audited admin correction",
+    "native gameplay/restart/detach verification"
+  ]
+}

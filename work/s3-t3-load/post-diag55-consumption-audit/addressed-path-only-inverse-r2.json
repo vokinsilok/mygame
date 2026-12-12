@@ -1,0 +1,19 @@
+{
+  "status": "ONE_PATH_SUBSTRING_CORRECTION_INITIAL_READ_REFUSAL_RETAINED",
+  "old": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-diag55-consumption-audit/initial-path-substring-refusal/Program.cs",
+    "sha256": "9302da017f863a71e33b2ec31339ec6f30e13a7cf337b5eb6f58c50524f04844"
+  },
+  "new": {
+    "path": "/Users/vokinsilok/DevGame/work/s3-t3-load/post-diag55-consumption-audit/Program.cs",
+    "sha256": "23f68fa7325061f6d332dbd1fc1b3f73bac03aeec87a4519277ad15e277f2ae4"
+  },
+  "one_replacement": [
+    "retake-capture-e699712ea3664164b7b21080e406f2ca",
+    "retake-capture-e699712ea3664164b7b21120e406f2ca"
+  ],
+  "full_inverse_exact": true,
+  "cause": "Глобальная замена количества2112→2108 также задела подстроку в capture UUID; исправлен только этот путь. Код R1 отказал до чтения данных и до output.",
+  "count2112_to2108_remains_only_intended_result_totals": true,
+  "no_gameplay_SQL_saved_data_changes": true
+}

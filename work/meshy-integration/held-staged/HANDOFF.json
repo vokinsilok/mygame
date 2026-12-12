@@ -1,0 +1,67 @@
+{
+  "id": "MESHY-HELD-PRESENTATION-STAGED-v1",
+  "dateMoscow": "2026-11-01",
+  "status": "staged-only-not-compiled-not-in-game",
+  "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2PresentationController.cs",
+  "staged": "work/meshy-integration/held-staged/S2PresentationController.cs",
+  "beforeSHA": "a089e33362d7b4e637c3d260834a66fb0f17f9ccbe6065ef8153b7bfe1478ebf",
+  "afterSHA": "d7bc49cd947ce7ccdc9d9f5983d48f2f30032f565db7d25561544974b0ed37eb",
+  "applyCondition": "Применять только при совпадении SHA исходного active-файла с beforeSHA; frozen Mac25 не изменён.",
+  "scope": [
+    "Только выбор и пересоздание локального held GameObject в S2PresentationController.",
+    "Типизированный сериализуемый массив допускает значения всех текущих 32 S1ItemTemplate; отдельные Rifle/M700/Detector остаются в существующей presentation-маршрутизации S1Game.",
+    "Новые gameplay-типы, server/save/network контракты, Assets, сцены, meta и сборки не изменялись."
+  ],
+  "serializedFields": [
+    {
+      "path": "HeldPrefabOverrides",
+      "type": "S2PresentationController.HeldPrefabOverride[]",
+      "default": "Array.Empty<HeldPrefabOverride>()",
+      "assignment": "Builder назначает массив контроллеру и сохраняет обычную сериализацию сцены/префаба. Пример: presentation.HeldPrefabOverrides = new S2PresentationController.HeldPrefabOverride[] { new S2PresentationController.HeldPrefabOverride { Template = S1ItemTemplate.Saline, Prefab = salineHeldPrefab } };",
+      "entries": [
+        {
+          "path": "HeldPrefabOverrides[].Template",
+          "type": "S1ItemTemplate",
+          "assignment": "Существующий ID/enum без изменения gameplay каталога."
+        },
+        {
+          "path": "HeldPrefabOverrides[].Prefab",
+          "type": "UnityEngine.GameObject",
+          "assignment": "Готовый held-prefab с camera-local корневой позой/масштабом. Если нужна прежняя use-анимация, S2UsePresentation должен оставаться на корне и иметь назначенные ItemRoot/LeftArm/RightArm/Pose."
+        }
+      ]
+    },
+    {
+      "path": "Food, Water, Bandage, Medkit, RepairKit, Radio",
+      "type": "UnityEngine.GameObject",
+      "assignment": "Существующие сериализованные поля сохранены без переименования; работают как прежний fallback."
+    }
+  ],
+  "resolution": [
+    "Нулевой/неизвестный held template без prefab не создаёт объект; Rifle/M700 и Detector здесь не создаются даже при записи в overrides, чтобы не дублировать S1Game.",
+    "Для остальных шаблонов используется первая запись с совпавшим Template и ненулевым Prefab; null массив/entry/prefab допускается и не блокирует fallback.",
+    "Без подходящего override сохранён старый switch: Food/Water/Bandage/RepairKit/Radio по отдельным полям; Medkit/Saline/Sedative/Splint/Painkiller/Antiseptic/Enterosorbent/Antibiotic по Medkit; для прочих прежний null.",
+    "Готовый override сохраняет авторскую локальную позу корня. Исторический Radio offset .18/-.29/.42 и Euler(12,-12,0) остаётся только для старого Radio fallback.",
+    "Идентичные повторяющиеся Template разрешаются первой ненулевой записью; builder должен создавать максимум одну готовую запись на template."
+  ],
+  "refresh": {
+    "automatic": "Пересоздание при изменении UID, template из ItemViews, выбранной prefab-ссылки, legacy Radio pose, camera либо исчезновении held instance. Позднее появление ItemViews/camera восстанавливает показ при том же UID.",
+    "samePrefabContentRebuilt": "После изменения содержимого того же prefab с сохранённой ссылкой вызвать presentation.RefreshHeldPresentation(); это пересоздаст held на следующем Update. Inspector OnValidate также запрашивает refresh. Поля, присвоенные программно, разрешаются каждым Update; после in-place rebuild нужен явный метод.",
+    "frameBehavior": "Старый instance выключается перед Destroy, новый создаётся под камерой; второй видимый объект от отложенного Destroy не остаётся.",
+    "useProgress": "Строка расчёта ActionEnds/ActionDuration, S2UsePresentation.SetProgress/ResetPose сохранена дословно; текущая визуальная фаза применяется новому instance в том же Update."
+  },
+  "validation": {
+    "performed": [
+      "Прочитаны CURRENT.md первые18строк, ART-MESHY-REPLACE.md, точный active S2PresentationController, адресные S2UsePresentation/S2RenderClone/S1Inventory/S1Game/S1Player.",
+      "Вручную проверен diff только held-раздела и сохранение прежнего fallback/таймеров.",
+      "После staging повторно сверена неизменность active preimage по SHA256."
+    ],
+    "notPerformed": [
+      "Компиляция C#/Unity, native/игровой запуск и тесты: по поручению выполняет root после объединения.",
+      "Назначение настоящих Meshy-prefab, осмотр отдельных 32 видов и анимаций, проверка их масштаба/позы/rig.",
+      "Приёмка владельцем и PASS T3 этим staging не подтверждены."
+    ],
+    "processesStarted": [],
+    "activeWrites": []
+  }
+}

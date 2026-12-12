@@ -1,0 +1,81 @@
+{
+  "format": "devgame-s4-source-patch-v1",
+  "parent": "S4_WORLD_HOST_1",
+  "parent_manifest_sha256": "63860b35d9843ace7e0bb327d4f16889fbf9c8bb6157cef117a81a15c9ac0968",
+  "parent_source03": "5f410462120670f13653de8e6cd35d858d772aa19be3c4470b8ec9aab4f19213",
+  "population_install_manifest_sha256": "fe5e93d27b1f63ea16f8b86d8f74fb55b3251cd31b0b595595b764fd3ce512ac",
+  "patch": "integration.patch",
+  "applied": false,
+  "targets": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "parent": "S4_WORLD_HOST_1",
+      "baseline_source": "work/s4-staged/PopulationHost/baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "historical_source": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "before_sha256": "77655d943dd2f5646f22569c2be8961b20ee57f52c1a3ec3c78c923d2084996f",
+      "after_sha256": "33e38b8528bcd21c9c6e36715a060e2822786b5b73e0a349b005931b306f7f94",
+      "proposed_file": "work/s4-staged/PopulationHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs",
+      "meta_sha256": "e640dff14713bfdb14f94eccda6d247e5d66ea3d62a079d2c1654c0d39f01eae"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "parent": "S4_WORLD_HOST_1",
+      "baseline_source": "work/s4-staged/PopulationHost/baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "historical_source": "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "before_sha256": "bd4d642e3d26440e0a0dc044731a0e108d3a1ecbfa721b7dda0e96db16aca808",
+      "after_sha256": "e4e1bff9d9dce63a5c240112199a983e7dde21eee8611adad67bf4c16022dd30",
+      "proposed_file": "work/s4-staged/PopulationHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs",
+      "meta_sha256": "c7a110f35be6e26ca022c06a0b0363179fdcb9cd0aea91534cd18ed73a50d249"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "parent": "S4_WORLD_HOST_1",
+      "baseline_source": "work/s4-staged/PopulationHost/baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "historical_source": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "before_sha256": "8b88d8cf6cb30fcfc1fdc50e18c8cc76f4053951d9e31d801e885714f881864e",
+      "after_sha256": "164acafd2f43baafd19eca4262d147e133f9aa4fc712cccdafb299707f37908d",
+      "proposed_file": "work/s4-staged/PopulationHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "meta_sha256": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "parent": "S4_WORLD_HOST_1",
+      "baseline_source": "work/s4-staged/PopulationHost/baselines/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "historical_source": "work/s4-staged/WorldHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "before_sha256": "db652cf28268181ef4bc2f741d62e83b757089c9a04cdbc833a58d7c01e41ec9",
+      "after_sha256": "2e1713dda5ce9e34b4f03c2e4be2dc3ed11168f670dabd9f2b9a2487debe3df9",
+      "proposed_file": "work/s4-staged/PopulationHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs",
+      "meta_sha256": "a837134ece4ccfa3f8f2be5388c3f0100cf0dd880bd758d1712b348c11535838"
+    },
+    {
+      "path": "packages/com.devgame.world/Runtime/Population/PopulationState.cs",
+      "parent": "S4_POPULATION_INSTALL_1",
+      "baseline_source": "work/s4-staged/PopulationHost/baselines/packages/com.devgame.world/Runtime/Population/PopulationState.cs",
+      "historical_source": "work/s4-staged/PopulationInstall/source/packages/com.devgame.world/Runtime/Population/PopulationState.cs",
+      "before_sha256": "4e9f6fd1cdd66d09015aab24338104e4c9b1f86528ef6aaaf9531e997fd4c500",
+      "after_sha256": "c882bf300131e74ab918a9c36826933937397a21d1e8233e3c9f30ba1bf691f3",
+      "proposed_file": "work/s4-staged/PopulationHost/proposed/packages/com.devgame.world/Runtime/Population/PopulationState.cs",
+      "meta_sha256": "0786a406766cde8e2dc441f3f43a371c5785c2be263ec21f89e43af70038aead"
+    },
+    {
+      "path": "packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs",
+      "parent": "S4_POPULATION_INSTALL_1",
+      "baseline_source": "work/s4-staged/PopulationHost/baselines/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs",
+      "historical_source": "work/s4-staged/PopulationInstall/source/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs",
+      "before_sha256": "9a4957bc8915bea028f18b3d982b4ad85b0574b4b849cb8016f68489ce38841d",
+      "after_sha256": "44a12ab2d5bf7ff15425649562fffdc4febfd44e7778d242497c050e0b083362",
+      "proposed_file": "work/s4-staged/PopulationHost/proposed/packages/com.devgame.world/Runtime/Population/PopulationSimulation.cs",
+      "meta_sha256": "bd45345257c973a87d945d3f91600d65150db295ab80d80ffba1ab86a958b709"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneS2PopulationBridge.cs",
+      "parent": "S4_POPULATION_INSTALL_1",
+      "baseline_source": "work/s4-staged/PopulationHost/baselines/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneS2PopulationBridge.cs",
+      "historical_source": "work/s4-staged/PopulationInstall/source/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneS2PopulationBridge.cs",
+      "before_sha256": "2d151f1b74904aaa230824a0995975d2b3edc4cefec08f39a36b7e80279dc975",
+      "after_sha256": "924c1a02d57a1106e9837f20afad1fd89a911c5bb91c26fd46eefa54d6b8be48",
+      "proposed_file": "work/s4-staged/PopulationHost/proposed/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneS2PopulationBridge.cs",
+      "meta_sha256": "8656e22c7e7c2ecbe94dfc7f381a13b4db600213ab51fb3c941b141155d9330c"
+    }
+  ]
+}

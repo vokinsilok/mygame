@@ -1,0 +1,334 @@
+{
+  "audit": {
+    "date": "2026-12-09",
+    "mode": "inspect-source-only",
+    "spec": "docs/spec/05-items-combat-crafting.md",
+    "scope": "WPN-001..005 полностью; INV-001..003 только в части оружия, боеприпасов, креплений и обращения с предметом в руках",
+    "source_roots": [
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime",
+      "apps/unity/DevGame/Assets/DevGame/S1/Server",
+      "packages/com.devgame.prototype/Runtime/Core"
+    ],
+    "additional_callback_source": "apps/unity/DevGame/Assets/DevGame/S1/Content/Runtime/GunFeedback.cs",
+    "status_meaning": {
+      "present-source": "Требуемый путь найден в исходниках в пределах указанного scope; это не подтверждение игровой проверки.",
+      "partial-source": "Путь существует, но перечисленные части требования отсутствуют или ограничены текущими двумя образцами.",
+      "not-found": "В указанных runtime/server roots и адресном поиске соответствующих enum/class/callback путь не найден; не утверждение об отсутствии во всех документах репозитория."
+    },
+    "not_performed": [
+      "Тесты, сборки, запуск Editor/игры/сервисов/native tools",
+      "Изменения продукта, сцен, контрактов, CURRENT.md",
+      "Чтение отменённых AGENTS.md или профилей",
+      "Проверка прав на контент и всех оружейных паспортов вне исходников"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "WPN-001",
+      "status": "partial-source",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs:30",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:479",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs:63"
+      ],
+      "present": [
+        "K1/Rifle + 5,45 Ammo и M700 + Ammo308; существующий нож с серверным выбором цели и cooldown.",
+        "Сервер проверяет authority, жизнь/руки, частоту, направление, препятствие до дульной точки; выстрел сохраняется до запуска projectile.",
+        "M700 имеет сохранённые bolt/chamber states и проверку закрытого затвора/живого патрона; H оружия проверяется."
+      ],
+      "missing": [
+        "Кулаки, остальные предметы ближнего боя, пистолеты, револьверы, ПП, отдельные автоматы, дробовики, луки/арбалеты, гранаты и РПГ не представлены полным runtime-путём каталога и действий.",
+        "Ограниченная компенсация задержки выстрела не найдена: intent содержит operation/action/aim, а проверка/launch используют текущую серверную позу.",
+        "У K1 отсутствует самостоятельный патронник; общее состояние задержки не найдено."
+      ],
+      "gap_ids": ["WG-02", "WG-03", "WG-06", "WG-07"]
+    },
+    {
+      "id": "WPN-002",
+      "status": "partial-source",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs:10",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:616",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S2CombatServer.cs:185"
+      ],
+      "present": [
+        "Round движется с конечной MuzzleSpeed, гравитацией и exp(-k*distance), соответствующим стартовой модели dv/ds=-k*v.",
+        "Урон/пробитие принадлежат ammunition profile; weapon profile задаёт начальную скорость без отдельного множителя урона.",
+        "Отношение текущей скорости к паспортной в квадрате применяется к урону и пробитию; material/thickness/incidence определяют penetration/ricochet, остаток энергии уменьшает дальнейшую скорость и урон."
+      ],
+      "missing": [
+        "Текущая ammunition model описывает одиночную пулю двух профилей; отдельные параметры и runtime-ветви дроби, стрелы и взрывчатки не найдены.",
+        "Существующую bullet/gravity/drag/material модель расширять; оснований переписывать её по этому аудиту нет."
+      ],
+      "gap_ids": ["WG-06"]
+    },
+    {
+      "id": "WPN-003",
+      "status": "present-source",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs:31",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:74",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs:39"
+      ],
+      "present": [
+        "Цельный ArmorVest покрывает Chest/Abdomen; Helmet покрывает Head; сменных плит в этом пути нет.",
+        "Детерминированная формула A*(0.5+0.5*H/M)/max(cos,0.25), строгое penetration>resistance, остаточный урон и износ брони найдены.",
+        "Остановленная пуля даёт здоровье/боль/шок через BackfaceFraction, ProposeDamage и shock; Evaluate допускает потерю сознания при Shock>=80."
+      ],
+      "missing": [],
+      "gap_ids": [],
+      "limit": "Подтверждена реализация стартовой модели по исходникам; корректность в игре и баланс не проверялись."
+    },
+    {
+      "id": "WPN-004",
+      "status": "partial-source",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:557",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs:87",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs:63"
+      ],
+      "present": [
+        "Сервер дважды проверяет shoulder-to-muzzle linecast; projectile стартует от рассчитанной дульной точки, не от луча камеры.",
+        "Подтверждённый ShotsChanged вызывает ApplyWeaponKick и меняет pitch камеры: компенсация игроком уже существует. Травмы рук влияют на kick; визуальный GunFeedback дополняет его.",
+        "Магазин K1 и фиксированный магазин M700 уже являются отдельными UID-детьми оружия; timed/cancellable action engine M700 существует."
+      ],
+      "missing": [
+        "Физическое отведение/опускание длинного оружия при препятствии не найдено; сейчас сервер отказывает в выстреле сообщением.",
+        "Kick одинаковой базы 1.1 для K1/M700; явных коэффициентов образца, позы, нагрузки и H оружия в отдаче не найдено.",
+        "Сменные прицелы/крепления, стволы, muzzle devices, цевья, рукояти, приклады/адаптеры, коробки/крышки, фонари/лазеры и сошки отсутствуют как общий каталог совместимых модулей.",
+        "Нет операции полевой замены совместимого модуля с инструментом, проверкой разряженности/доступной поверхности и атомарным завершением после времени."
+      ],
+      "gap_ids": ["WG-04", "WG-08"]
+    },
+    {
+      "id": "WPN-005",
+      "status": "partial-source",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs:136",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs:82",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs:51"
+      ],
+      "present": [
+        "Отдельные UID магазинов; один ammo child магазина; снаряжение K1/M700 по одному патрону.",
+        "Обычная смена K1 сохраняет прежний UID магазина в Storage без автоматического выбрасывания.",
+        "M700 имеет отдельный патронник, spent/live/empty, ручной затвор; отдельные завершённые поштучные действия сохраняются. Серверный pending прерывается движением/внешним уроном/выстрелом.",
+        "Оружие и магазины получают собственный износ H при выстреле."
+      ],
+      "missing": [
+        "K1 расходует ammo прямо из магазина без отдельного chamber state; один жёстко заданный ammo template на образец не позволяет другой совместимый тип в патроннике.",
+        "Общая операция опустошения магазина/смены совместимого типа и модель револьверных камор не найдены.",
+        "Condition-dependent jam и отдельное устранение задержки не найдены.",
+        "Снаряжение K1 сопоставляет только Origin и теряет различие H/M источника и уже находящихся в магазине патронов."
+      ],
+      "reload_capacity_assessment": "Явного резерва места до 3-секундного pending не найдено. При текущей Storage без клеток swap переставляет уже имеющиеся UID, не увеличивая вес/число предметов, поэтому отдельный воспроизводимый no-space отказ по исходникам не установлен. При добавлении ограниченных креплений/новых магазинов требуется preflight/reservation до таймера с безопасным отказом.",
+      "gap_ids": ["WG-01", "WG-02", "WG-03"]
+    },
+    {
+      "id": "INV-001",
+      "scope": "Оружейные места, руки, масса дерева оружия, совместимость Armor/Rig",
+      "status": "partial-source",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs:14",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs:99",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:39"
+      ],
+      "present": [
+        "Масса суммирует каждый item UID; отдельная проверка запрещает дубликаты UID. Надетый Backpack даёт бонус; магазин/патроны учтены в том же списке.",
+        "Один Weapon плюс Hands; лишнее оружие можно держать в Storage без нового UID; руки перемещают существующий item."
+      ],
+      "missing": [
+        "Второго оружейного места и совместимости длинных инструментов с такими местами нет.",
+        "Отдельной разгрузки/Rig для совместного ношения с Armor в текущем slot/catalog нет."
+      ],
+      "gap_ids": ["WG-05"]
+    },
+    {
+      "id": "INV-002",
+      "scope": "Оружейные крепления, магазинные стопки, отсутствие дубля в руках",
+      "status": "partial-source",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs:17",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs:63",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs:146"
+      ],
+      "present": [
+        "Серверная валидация UID/parent/cycles/занятости; отдельные Sheath и CaseMount, magazine children.",
+        "Руки — место того же UID, не копия инвентарного предмета; происхождение патронов K1 при добавлении сравнивается."
+      ],
+      "missing": [
+        "Общей catalog-defined матрицы фиксированных креплений кобуры/подсумков/ПНВ/фляги нет; совместимость задана private hardcoded AttachmentAllowed/SlotAllowed.",
+        "При снаряжении K1 Origin проверяется, но H/M не проверяются; это не соответствует условию стопки одинакового состояния."
+      ],
+      "gap_ids": ["WG-01", "WG-05"]
+    },
+    {
+      "id": "INV-003",
+      "scope": "Сохранение уже имеющегося оружия при перевесе, использование в руках, быстрый выбор",
+      "status": "present-source",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs:17",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs:173",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs:227"
+      ],
+      "present": [
+        "Снятие Backpack не удаляет вещи и допускает перевес; текущие оружейные операции не требуют нового веса.",
+        "Вес уменьшает ServerRunSpeed и запрещает Sprint; jump также требует ServerSprintAllowed в PrototypeAvatarLocomotion.cs:150.",
+        "Быстрые клавиши вызывают Hands, а Use вызывается отдельно для предмета в руках."
+      ],
+      "missing": [],
+      "gap_ids": [],
+      "limit": "Административные лимиты, проводник, покупки/награды и полный неоружейный INV-003 здесь не аудировались."
+    }
+  ],
+  "main_gaps": [
+    {
+      "gap_id": "WG-01",
+      "priority": "P0",
+      "requirements": ["INV-002", "WPN-005"],
+      "status": "partial-source",
+      "title": "Целостность состояния магазинной стопки K1",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs:146",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs:103"
+      ],
+      "finding": "LoadSpareOneRound подбирает source по Ammo/Parent/Quantity/Origin без H/M и увеличивает target.Quantity без переноса состояния источника. M700 уже сравнивает Origin/H/M при непустом магазине, поэтому этот существующий образец можно использовать как опору.",
+      "minimal_scope": "Для существующего K1 сравнивать полный tuple template/H/M/Origin для непустого target; пустой target принимает metadata первого патрона. Сохранять UID магазина и ammo child; атомарно уменьшать источник и увеличивать target, не смешивая quest origin.",
+      "migration": "Для исправления selection/transfer новые поля и изменения wire/save формы не нужны. Старые уже смешанные H/M восстановить из агрегированного save нельзя; не пересоздавать их UID и не выдумывать исходное состояние."
+    },
+    {
+      "gap_id": "WG-02",
+      "priority": "P1",
+      "requirements": ["WPN-001", "WPN-005"],
+      "status": "partial-source",
+      "title": "Полный путь магазина, патронника и совместимых типов",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs:136",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs:35",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs:56"
+      ],
+      "finding": "K1 стреляет прямо из magazine ammo. Chamber и bolt state разрешены только M700, chamber template только Ammo308. Отдельных unload-magazine/выбора совместимого типа и револьверных камор не найдено.",
+      "minimal_scope": "После WG-01 расширить существующие ammo/profile/chamber rules сначала для K1 и второго совместимого типа, сохранить раздельность magazine/chamber, добавить обратимую поштучную разрядку. Общую смену магазина продолжить через существующий timed action engine; reservation проверять до начала таймера там, где вместимость может помешать сохранению старого магазина.",
+      "migration": "Нужен отдельный согласованный план семантической миграции старых K1 trees и versioned расширения новых команд; старый Format=6 decoder/receipt/RPC сохранять. Новый chamber UID создавать детерминированно, боеприпас перемещать, а не копировать. Не менять существующие значения enum."
+    },
+    {
+      "gap_id": "WG-03",
+      "priority": "P1",
+      "requirements": ["WPN-001", "WPN-005"],
+      "status": "not-found",
+      "title": "Задержка оружия и отдельное устранение",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs:15",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs:98",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs:51"
+      ],
+      "finding": "H/M и wear оружия/магазина уже есть, но нет jam state, condition-dependent проверки совместимых типов или отдельного clear-malfunction action. Поиск Jam/Malfunction/заклин/осечка не дал соответствующего runtime callback.",
+      "minimal_scope": "Добавить серверное решение задержки только для совместимых profiles с зависимостью от H/M оружия и магазина; durable operation должен сохранять один случайный исход без reroll на retry. Отдельное timed clear action блокирует Fire до завершения и не затрагивает детерминированный расчёт брони.",
+      "migration": "Новое сохраняемое jam state и новая команда требуют явного versioned расширения. Согласованно переносить состояние в inventory/store/storage/tree stamp/owner projection; legacy defaults не должны менять UID/количество патронов."
+    },
+    {
+      "gap_id": "WG-04",
+      "priority": "P1",
+      "requirements": ["WPN-004"],
+      "status": "not-found",
+      "title": "Оружейные модули и полевая атомарная замена",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs:63",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs:68",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:493"
+      ],
+      "finding": "Существуют только magazine attachments; M700 validation требует ровно fixed magazine + chamber children. Каталога перечисленных WPN-004 слотов и операции field replacement нет; наличие общего ParentId не означает готовность модульной системы.",
+      "minimal_scope": "Поверх текущего item tree добавить catalog-defined слоты/совместимость и один полный модульный путь для существующего образца: target UID + replacement UID + tool UID + unloaded check + hands/accessible-surface access + timed action + damage/move/fire/access cancellation + одна атомарная замена. Затем заполнить остальные требуемые семейства модулей, не переписывая баллистику.",
+      "migration": "Для обычных child items можно сохранить существующий UID/ParentId формат; новые template/slot значения только явные свободные IDs. Уход от exact-two-child M700 требует backward-compatible validation. Если slot binding/операция требуют новых сохранённых полей или wire payload, это отдельное versioned расширение."
+    },
+    {
+      "gap_id": "WG-05",
+      "priority": "P1",
+      "requirements": ["INV-001", "INV-002"],
+      "status": "partial-source",
+      "title": "Два оружейных места и фиксированные крепления по каталогу",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs:14",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs:39",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs:65"
+      ],
+      "finding": "Один Weapon slot совместим только с IsFirearm; длинные инструменты и второе место не определены. Кобура/подсумки и отдельная разгрузка отсутствуют; разрешения креплений зашиты в predicates. Вес/один UID/Storage уже работают.",
+      "minimal_scope": "Сохранить старый Weapon как первое место, добавить второе явным свободным ID, определить совместимые long-weapon/tool и fixed-mount types в каталоге, обновить equip/hands/validator/projection и отображение тела. Storage остаётся общим; оружие в нём не получает крепление автоматически.",
+      "migration": "Старые slot numeric values и старые UID сохранять. Новые enum значения назначить явно; расширить validator, который сейчас ограничивает slots через Chamber, без перенумерации существующих и без автоматического переноса старых предметов."
+    },
+    {
+      "gap_id": "WG-06",
+      "priority": "P1",
+      "requirements": ["WPN-001", "WPN-002"],
+      "status": "partial-source",
+      "title": "Полный каталог категорий и данные projectile families",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory.cs:10",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryWeapons.cs:10",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Game.cs:233"
+      ],
+      "finding": "Доступны нож и два firearm profiles. Fire input разводит Knife и Firearm; профили ammunition содержат только single bullet scalar data. Остальные перечисленные категории и отдельные pellet/arrow/explosive данные не найдены в действующем пути.",
+      "minimal_scope": "После общих ammunition/state/attachment основ добавлять каждую требуемую категорию как законный catalog sample с данными, серверной валидацией действия, inventory representation и owner feedback. Дробь/стрелы/взрывчатку оформить отдельными projectile/damage profiles, переиспользуя уже готовые bullet materials и armor functions, где они применимы.",
+      "migration": "Категории/template IDs добавлять явно, не перенумеровывать текущие byte enums; отслеживать их ёмкость. Новые сохраняемые states камор/взрывателей и net actions требуют отдельных versioned расширений; не менять старые паспорта/профили и сохранения молча. Правовые паспорта требуют самостоятельного сопоставления с существующими manifest, их отсутствие этим аудитом не установлено."
+    },
+    {
+      "gap_id": "WG-07",
+      "priority": "P1",
+      "requirements": ["WPN-001"],
+      "status": "not-found",
+      "title": "Ограниченная серверная компенсация задержки",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs:113",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:479",
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:602"
+      ],
+      "finding": "IntentRpc передаёт operation/action/aim без shot tick/time. Сервер использует текущую позу/eye/yaw для origin и текущую collision scene для projectile sweep. Адресный поиск rewind/lag compensation не выявил bounded history combat path; обычная сетевая репликация не является доказательством такого пути.",
+      "minimal_scope": "Добавить ограниченную серверную историю поз/hit geometry с проверяемым shot time, жёстким окном и rate limits; определить совместимость с finite-speed projectile и никогда не доверять клиентскому hit. Сохранить operation idempotency и authoritative collision protections.",
+      "migration": "История поз может быть эфемерной без save migration; timestamp/shot-tick требует versioned дополнительного intent. Старый IntentRpc и receipt byte layout не менять молча."
+    },
+    {
+      "gap_id": "WG-08",
+      "priority": "P1",
+      "requirements": ["WPN-004"],
+      "status": "partial-source",
+      "title": "Отведение ствола и профиль существующей отдачи",
+      "evidence": [
+        "apps/unity/DevGame/Assets/DevGame/S1/Server/S1Dedicated.cs:602",
+        "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs:87",
+        "packages/com.devgame.prototype/Runtime/Core/PrototypeAvatar.cs:22"
+      ],
+      "finding": "Muzzle вычисляется из eye и hip/ADS offsets, а при препятствии выстрел отклоняется. Автоматического obstruction pose/animation нет. Existing kick меняет pitch, но его база 1.1 одинакова для двух образцов и использует только arm instability, без зависимости от позы, нагрузки и H оружия.",
+      "minimal_scope": "Продолжить текущий muzzle validation: obstruction distance задаёт отведение/опускание модели с согласованным фактическим muzzle pose и запретом выстрела через стену. Добавить profile coefficients recoil, stance/load/weapon-condition factors в existing ApplyWeaponKick path; сохранить ручную компенсацию pitch.",
+      "migration": "Данные профилей/эфемерная obstruction pose сами по себе не требуют изменения save tree. Если понадобится новая реплика muzzle/obstruction/recoil context, оформить additive versioned projection; существующий Kick и подтверждение Shots сохранить."
+    }
+  ],
+  "first_implementation_scope": {
+    "title": "Сохранить состояние и происхождение патронов в существующем снаряжении K1",
+    "gap_ids": ["WG-01"],
+    "reason": "Небольшой связный шаг устраняет конкретную потерю состояния в действующем пути и не требует нового контента, save schema или команд; необходим до расширения совместимых патронов/магазинов.",
+    "touch_points": [
+      "S1Inventory.cs:LoadSpareOneRound",
+      "S1InventoryWeapons.cs:LoadFixedRound как существующая опора для tuple Origin/H/M"
+    ],
+    "expected_result_for_later_review": [
+      "Непустой магазин принимает только полностью совместимый tuple template/H/M/Origin.",
+      "Пустой ammo child принимает metadata первого добавленного патрона, сохраняя свой UID и parent magazine UID.",
+      "Отказ не уменьшает источник; успех перемещает ровно один патрон; общее количество и quest provenance сохраняются.",
+      "Все существующие template/slot/action numeric IDs, Format=6 bytes и RPC/receipt layout остаются прежними."
+    ],
+    "not_a_completion_claim": "Этот первый шаг не закрывает С5 и не заменяет WG-02..WG-08. Проверки игрового поведения в данном inspect-поручении не выполнялись."
+  },
+  "compatibility_baseline": {
+    "evidence": [
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs:10",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs:35",
+      "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2ItemView.cs:14"
+    ],
+    "must_preserve": [
+      "Все текущие UID, ParentId, template/slot/action numeric values; deterministic ID derivation существующих объектов.",
+      "ExpeditionState Format=6 reader/writer и legacy readers; S3WeaponReceipt binary payload; существующие RPC сигнатуры.",
+      "Семантику transfer trees, storage copies и Stamp, которые уже сохраняют BoltState/ChamberState; новые states должны согласованно проходить весь этот путь.",
+      "Существующие armour formulas, bullet drag/energy/material calculations, M700 поштучные durable actions и player pitch kick."
+    ],
+    "migration_policy": "В этом аудите миграции не создавались. Любое необходимое расширение state/commands отмечено в соответствующем пробеле и требует отдельного явного versioned плана с сохранением старого формата и количества/происхождения вещей."
+  }
+}

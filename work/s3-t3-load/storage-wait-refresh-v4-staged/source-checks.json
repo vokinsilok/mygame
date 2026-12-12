@@ -1,0 +1,26 @@
+{
+  "status": "SOURCE_STATIC_INVERSE_CHECKED_RUNTIME_NOT_EXECUTED",
+  "before_sha256": "77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178",
+  "after_sha256": "4bb4991a2158da614ee38d0eafb541f8ee01b66910e78aeddddab0104735ddbc",
+  "inverse_sha256": "77dbf10da374cc8503fa17ab51949e920c338fe72f0327281484c6069223e178",
+  "inverse_equal_before": true,
+  "allowed_delta": {
+    "profile_literal_only": true,
+    "successful_effect_snapshot_additions": 1
+  },
+  "default_command_timeout_unchanged_25": true,
+  "nourish_wait_unchanged_seconds5_timeout8": true,
+  "snapshot_exactly_after_for_else_raise": true,
+  "source_proof": "Полный inverse заменяет только profile literal и exact for/else tail, восстанавливая весь V3 byte-exact. Поэтому queue/worker/command/таймауты/счётчики/guards не изменены.",
+  "ROOT_unchanged_parents3": true,
+  "no_effect_failure_snapshot": "for/else raise прерывает до новой строки; новый snapshot только после break, внутри outer metric loop",
+  "no_use_snapshot": "metric>=60 continue пропускает всю ветку; добавленная строка отсутствует вне successful Use branch",
+  "Python_AST_executed": false,
+  "project_imports_executed": false,
+  "CLI_executed": false,
+  "tests_executed": false,
+  "runtime_executed": false,
+  "services_executed": false,
+  "SQL_executed": false,
+  "nourish_restored_exact": true
+}

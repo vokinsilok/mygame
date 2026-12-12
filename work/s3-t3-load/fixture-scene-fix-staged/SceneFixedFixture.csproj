@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>ScenarioFixture.SceneFixed</AssemblyName>
+    <OutputPath>/Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/cache/Release/</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="[10.0.3]" />
+    <Compile Include="/Users/vokinsilok/DevGame/packages/com.devgame.world/Runtime/Server/*.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/ZoneExpedition.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Inventory*.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Vitals.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Life.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Identity.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Radio.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2SupplyCatalog.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Progression.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Character.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2CombatRules.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2RepairCatalog.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Economy.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Auction.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Society.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Storage.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Progress.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Administration.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LiveConfiguration.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Spawn.cs" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>/Users/vokinsilok/DevGame/tests/s3/ScenarioFixture/bin/Release/net10.0/Newtonsoft.Json.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Compile Include="/Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/after/tests/s3/ScenarioFixture/Program.cs" />
+    <Compile Include="/Users/vokinsilok/DevGame/work/s3-t3-load/fixture-scene-fix-staged/after/tests/s3/ScenarioFixture/CalendarFixture.cs" />
+  </ItemGroup>
+</Project>

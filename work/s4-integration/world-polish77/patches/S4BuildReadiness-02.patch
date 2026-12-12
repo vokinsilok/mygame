@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BuildReadiness.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BuildReadiness.cs
+@@ -40,7 +40,7 @@
+         {
+             const string author="Assets/DevGame/S3/Scenes/S3_Meshy_S3B.unity";
+             string repo=Path.GetFullPath(Path.Combine(Application.dataPath,"../../../.."));
+-            string output=Path.Combine(repo,"work/s4-integration/build-inputs/READINESS76.json");
++            string output=Path.Combine(repo,"work/s4-integration/build-inputs/READINESS77.json");
+             Require(!File.Exists(output),"S4_BUILD_CENSUS_REFUSE_OVERWRITE");
+             Require(!EditorApplication.isPlayingOrWillChangePlaymode&&Hash(author)=="f2e2aea7a6d90bffd0c0c5a016cf9e5bcc09bbe5b38ae9f1a9f347c6cd1c3bc4","S4_BUILD_AUTHOR_OR_PLAY");
+             for(int i=0;i<SceneManager.sceneCount;i++)Require(!SceneManager.GetSceneAt(i).isDirty,"S4_BUILD_CENSUS_UNSAVED");

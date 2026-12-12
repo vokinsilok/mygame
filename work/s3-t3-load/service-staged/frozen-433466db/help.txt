@@ -1,0 +1,53 @@
+usage: load-clients.py [-h] --run RUN --client CLIENT --world-log WORLD_LOG
+                       [--seconds SECONDS] [--count COUNT] [--cluster CLUSTER]
+                       [--cluster-x CLUSTER_X] [--cluster-z CLUSTER_Z]
+                       [--rest-profile] [--ramp-seconds RAMP_SECONDS]
+                       [--stage-seconds STAGE_SECONDS]
+                       [--status-interval STATUS_INTERVAL]
+                       [--summary-interval SUMMARY_INTERVAL]
+                       [--activity-grace ACTIVITY_GRACE]
+                       [--max-rss-mb MAX_RSS_MB]
+                       [--max-world-rss-mb MAX_WORLD_RSS_MB]
+                       [--min-memory-free-percent MIN_MEMORY_FREE_PERCENT]
+                       [--min-disk-gb MIN_DISK_GB]
+                       [--max-evidence-mb MAX_EVIDENCE_MB]
+                       [--max-private-mb MAX_PRIVATE_MB]
+                       [--max-logs-mb MAX_LOGS_MB]
+                       [--max-frame-ms MAX_FRAME_MS]
+                       [--min-network-hz MIN_NETWORK_HZ]
+                       [--min-input-hz MIN_INPUT_HZ] [--trader-x TRADER_X]
+                       [--trader-z TRADER_Z]
+
+T3: реальные native NGO клиенты, ramp5→10→25→50, bounded load/8h soak. Только
+S3 QA.
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN
+  --client CLIENT
+  --world-log WORLD_LOG
+                        Owned current stand logs/*world.log0600
+  --seconds SECONDS     Измеренный interval после ramp;8h=28800
+  --count COUNT
+  --cluster CLUSTER
+  --cluster-x CLUSTER_X
+  --cluster-z CLUSTER_Z
+  --rest-profile        Отдельный8h RP профиль:50 connected, настоящий сон;
+                        не50 awake
+  --ramp-seconds RAMP_SECONDS
+  --stage-seconds STAGE_SECONDS
+  --status-interval STATUS_INTERVAL
+  --summary-interval SUMMARY_INTERVAL
+  --activity-grace ACTIVITY_GRACE
+  --max-rss-mb MAX_RSS_MB
+  --max-world-rss-mb MAX_WORLD_RSS_MB
+  --min-memory-free-percent MIN_MEMORY_FREE_PERCENT
+  --min-disk-gb MIN_DISK_GB
+  --max-evidence-mb MAX_EVIDENCE_MB
+  --max-private-mb MAX_PRIVATE_MB
+  --max-logs-mb MAX_LOGS_MB
+  --max-frame-ms MAX_FRAME_MS
+  --min-network-hz MIN_NETWORK_HZ
+  --min-input-hz MIN_INPUT_HZ
+  --trader-x TRADER_X
+  --trader-z TRADER_Z

@@ -1,0 +1,45 @@
+{
+  "status": "SOURCE_ONLY_VALIDATION_PER_CALL_ENCODER_BYTE_SLOT_RANGE_AND_FAILED_BUDGET_ROLLBACK_REVIEW_PENDING_NOT_APPLIED",
+  "changes": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1InventoryValidation.cs",
+      "before": "b252eadfc66343bd8423bd7a6df6733c1bd812c23e290de8f65706a29ae4f8f5",
+      "after": "4538527fb0c3f89c492d20876ffb1e51ba8d22c4b28096f7d24318d97b20ffed",
+      "meta": "3408462f25174bb83812b189ded462f97d83de6c7da6335482466fb6ed4b3985",
+      "replacements": [
+        [
+          "var ids=new Dictionary<Guid,S1InventoryItem>();var slots=new HashSet<S1ItemSlot>();",
+          "var ids=new Dictionary<Guid,S1InventoryItem>();var slots=new HashSet<S1ItemSlot>();var originUtf8=new UTF8Encoding(false,true);"
+        ],
+        [
+          "!Enum.IsDefined(typeof(S1ItemSlot),item.Slot)",
+          "(byte)item.Slot>(byte)S1ItemSlot.Chamber"
+        ],
+        [
+          "new UTF8Encoding(false,true).GetByteCount(item.Origin)",
+          "originUtf8.GetByteCount(item.Origin)"
+        ]
+      ],
+      "full_inverse_exact": true
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3WorldServer.cs",
+      "before": "1b71cfd63cf8d6154d8865913848e60eec2f29a85e2389618569b2984772c22d",
+      "after": "4f09fefa0e5fe7ef40cd8a97a4e805e9d22221b19529f08423d44f7625bcba14",
+      "meta": "90afd66526ec61d9f4ae05bdda37d8d0144f57f395f72a42e865a94bf588e8af",
+      "replacements": [
+        [
+          "frameBudgetTicks=Math.Max(1,frequency/125*4); // 32 ms queued work на кадр; один owner может превысить бюджет.",
+          "frameBudgetTicks=Math.Max(1,frequency/125); // 8 ms на добавленную передачу queued owners за кадр."
+        ]
+      ],
+      "full_inverse_exact": true,
+      "exact_known8ms_rollback": true
+    }
+  ],
+  "no_shared_encoding_state": true,
+  "full_invalid_error_type_message_precedence_and_bytes_immutability_required": true,
+  "slot_enum_current_byte_dense0through12_checked_by_exhaustive_tests_required": true,
+  "physics_FPS_cadences_caps_authority_saved_format_unchanged": true,
+  "runtime_or_capacity_proven": false
+}

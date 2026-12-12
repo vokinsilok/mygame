@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.1</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems><LangVersion>9.0</LangVersion><RestorePackagesWithLockFile>true</RestorePackagesWithLockFile><NuGetLockFilePath>provider.packages.lock.json</NuGetLockFilePath><OutputPath>bin/provider/</OutputPath><CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies></PropertyGroup>
+  <ItemGroup><Compile Include="../Runtime/Server/*.cs" /><Compile Include="../Runtime/PostgreSql/*.cs" /><PackageReference Include="Npgsql" Version="[8.0.8]" /></ItemGroup>
+</Project>

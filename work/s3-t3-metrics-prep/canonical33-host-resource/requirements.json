@@ -1,0 +1,248 @@
+{
+  "purpose": "devgame-s3-canonical33-resource-evidence-plan-v1",
+  "state": "SOURCE_PREPARED_NOT_EXECUTED_REVIEW_PENDING",
+  "execution_ready": false,
+  "canonical_requirement": {
+    "path": "docs/DEVELOPMENT_PLAN.md",
+    "section": "S3 → T3",
+    "resource_line": 37,
+    "exact_text": "Бюджет: QA 4 ч + soak 8 ч; CPU/GPU/GC/tick/сеть/диск/утечки.",
+    "profile_line": 35,
+    "scope": "measured resource profile; no canonical requirement for separately attributed per-PG physical I/O"
+  },
+  "source_proof": {
+    "tools/s3/load-metrics.py": {
+      "finite": [
+        17,
+        18
+      ],
+      "Series": [
+        21,
+        43
+      ],
+      "directory_bytes": [
+        46,
+        68
+      ],
+      "process_metrics": [
+        71,
+        103
+      ],
+      "resource_metrics": [
+        106,
+        122
+      ],
+      "WorldLogMetrics": [
+        125,
+        210
+      ],
+      "main": [
+        213,
+        242
+      ]
+    },
+    "work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py": {
+      "require": [
+        25,
+        27
+      ],
+      "digest": [
+        30,
+        36
+      ],
+      "private": [
+        39,
+        42
+      ],
+      "docker": [
+        45,
+        49
+      ],
+      "sources": [
+        52,
+        53
+      ],
+      "inspected": [
+        56,
+        76
+      ],
+      "amount": [
+        79,
+        86
+      ],
+      "sample": [
+        89,
+        100
+      ],
+      "main": [
+        103,
+        175
+      ]
+    }
+  },
+  "coverage": [
+    {
+      "resource": "CPU",
+      "existing": "load-metrics.process_metrics ps RSS/%CPU; existing Docker observer cpu_percent; server update CPU samples in WorldLogMetrics",
+      "gap": "host_load_1m is load average, not host CPU%; no current actual profile",
+      "future": "bound raw iostat host CPU columns, actual header/units reviewed; ps CPU remains OS-reported smoothed process value"
+    },
+    {
+      "resource": "GPU",
+      "existing": "no GPU counter in either inspected collector; headless does not prove rendered GPU",
+      "gap": "actual installed Metal20s+available profiler pending; ioreg global utilization is not GPU frame time/per-process time",
+      "future": "separate actual rendered20s plus20s host baseline; ioreg raw capability optional and scoped global, tool/schema availability unknown"
+    },
+    {
+      "resource": "GC",
+      "existing": "WorldLogMetrics returns managed_bytes and gc count only with readable=true + progress_observed=true; optional gen0/1/2 fields are not proof of producer support",
+      "gap": "no actual measured-phase series yet; load-metrics CLI does not summarize these GC fields",
+      "future": "retain raw validity/count/elapsed, monotonic delta counts / elapsed within same runtime; managed bytes stay heap measurement, no forced GC/no zero-GC claim from unreadable or stub0"
+    },
+    {
+      "resource": "tick/network",
+      "existing": "WorldLogMetrics authoritative update/network counter deltas +20s freshness; driver native/input; Docker NetIO CLI-rounded cumulative counters",
+      "gap": "actual load samples0; rounded byte deltas are approximate, not exact wire accounting",
+      "future": "keep existing driver/observer guards+rates/thresholds and raw precision labels; no second Docker poller"
+    },
+    {
+      "resource": "disk",
+      "existing": "resource_metrics disk_free/total = capacity; /proc/PID/io only when provided, not native Darwin PG; Docker BlockIO is container-only rounded",
+      "gap": "host I/O profile not captured; native PG data/WAL footprint not captured",
+      "future": "host iostat raw CPU/disk + optional du -sk PG data/WAL before/after, explicit shared-cluster scope; whole-host plus owned Docker matches profile scope, per-PG physical attribution is a limitation, not a new gate"
+    },
+    {
+      "resource": "memory/leaks",
+      "existing": "native RSS/CPU and world working_set_bytes/managed_bytes, memory pressure and capacity; Series tail4096 explicitly",
+      "gap": "no full8h comparable workload/trend/late-window/cooldown evidence",
+      "future": "join timestamps with actual measured phase and stable own PID/container identities, compare early/late steady load + ordinary cooldown; no forcedGC or automatic leak-absence verdict"
+    }
+  ],
+  "collection_contract": {
+    "host_interval_seconds": 10,
+    "host_max_seconds": 28800,
+    "raw_file_cap_bytes": 8388608,
+    "raw_line_cap_bytes": 4096,
+    "json_file_cap_bytes": 65536,
+    "PG_du_timeout_seconds_each": 3,
+    "owned_child_cleanup_seconds": 4,
+    "sampling_reserve_seconds": 10,
+    "runtime_and_input_recheck_seconds": 10,
+    "private_files_mode": "0600 CreateNew",
+    "private_output_mode": "0700",
+    "missing_optional_PG_footprint": "explicit not observed; not substituted with0; no new per-PG gate",
+    "host_units": "raw header schema not verified until actual capability sample",
+    "processes_started": [
+      "/usr/sbin/iostat",
+      "/usr/bin/du only for optional pinned PG directories"
+    ],
+    "no_DB_or_game_control": true
+  },
+  "phase_coverage": {
+    "smoke_traffic_seconds": 240,
+    "awake_traffic_seconds_minimum": 600,
+    "soak_measured_seconds": 28800,
+    "primary_max_seconds": 28800,
+    "overlap_tail_seconds": 1800,
+    "tail_start_primary_elapsed_proposal": 28500,
+    "required_evidence": "actual raw timestamps + driver measured start/end + existing observer same-container identity; union must cover measured phase, not ramp or idle substituted as8h",
+    "raw_coverage_limits": "PG before/after/cleanup reserved inside window; raw first/last timestamps are the evidence, not requested seconds; early primary start may include ramp; tail binding same runtime/container required; insufficient union coverage is explicitly incomplete without duration/cap inflation"
+  },
+  "unchanged_caps_from_current": {
+    "client_RSS_GiB": 12,
+    "world_GiB": 4,
+    "host_memory_available_percent_min": 10,
+    "disk_free_GiB_min": 5,
+    "driver_evidence_MiB": 64,
+    "private_MiB": 256,
+    "world_log_MiB": 512,
+    "frame_p99_ms_max": 500,
+    "network_Hz_min": 27,
+    "accepted_input_Hz_min": 5,
+    "traffic_FIFO_storage_roles": 14
+  },
+  "tools_availability": "UNKNOWN_NOT_PROBED; absolute proposed macOS tool paths/usage/header/device mapping need Root actual source-accepted capability observation; unavailable remains not verified",
+  "future_root_commands": [
+    {
+      "argv": [
+        "python3",
+        "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/canonical33-host-resource/host-resource.py",
+        "--execute-owned-readonly",
+        "--binding",
+        "ABSOLUTE_NEW_REVIEWED_BINDING",
+        "--binding-sha256",
+        "EXACT_REVIEWED_SHA"
+      ],
+      "exec_allowed_now": false,
+      "scope": "host raw CPU/disk + optional PG footprint; runtime/observer exact refs, no network"
+    },
+    {
+      "argv": [
+        "python3",
+        "/Users/vokinsilok/DevGame/work/s3-t3-metrics-prep/dockerstats-observer-controllerfix.py",
+        "--execute-owned-qa",
+        "--runtime",
+        "EXACT_PHASE_RUNTIME",
+        "--runtime-sha256",
+        "EXACT_PHASE_RUNTIME_SHA",
+        "--game-assembly-sha256",
+        "bc24911dcae8cea36fc4d3085d94fbb9709a21fad00bc832a3fde39349adebb1",
+        "--seconds",
+        "ROOT_REVIEWED_WINDOW_10_TO_28800"
+      ],
+      "exec_allowed_now": false,
+      "scope": "existing owned Docker observer, no changed pins or polling clone"
+    },
+    {
+      "argv": [
+        "/usr/sbin/ioreg",
+        "-r",
+        "-c",
+        "AGXAccelerator",
+        "-d1",
+        "-a"
+      ],
+      "exec_allowed_now": false,
+      "timeout_seconds": 3,
+      "output_cap_bytes": 262144,
+      "scope": "optional GPU capability/global snapshot only; repeat1Hz for separately bounded20s baseline/rendered interval only after approval"
+    },
+    {
+      "argv": [
+        "/bin/df",
+        "-k",
+        "EXACT_PG_DATA_DIRECTORY"
+      ],
+      "exec_allowed_now": false,
+      "timeout_seconds": 3,
+      "output_cap_bytes": 16384,
+      "scope": "future explicit device/capacity mapping metadata, not I/O rate"
+    },
+    {
+      "argv": [
+        "/usr/sbin/diskutil",
+        "info",
+        "-plist",
+        "EXACT_PG_DATA_DIRECTORY"
+      ],
+      "exec_allowed_now": false,
+      "timeout_seconds": 5,
+      "output_cap_bytes": 65536,
+      "scope": "future Root-confirmed disk mapping; no assumed APFS physical attribution"
+    },
+    {
+      "argv": [
+        "python3",
+        "/Users/vokinsilok/DevGame/tools/s3/load-metrics.py",
+        "--jsonl",
+        "EXACT_COMPLETED_DRIVER_METRICS"
+      ],
+      "exec_allowed_now": false,
+      "scope": "existing bounded offline summary only; GC/disk/raw host analysis still separate, no gate verdict"
+    }
+  ],
+  "actual_measurements": [],
+  "actual_tools_probed": [],
+  "per_PG_physical_IO_new_requirement": false,
+  "resource_gate_pass_claimed": false
+}

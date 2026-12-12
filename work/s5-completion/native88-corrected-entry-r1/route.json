@@ -1,0 +1,56 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v88_nlr_corrected_entry_r1",
+  "steps": [
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "stillDead",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 2,
+        "money": 85557
+      }
+    },
+    {
+      "id": "noModeratorView",
+      "kind": "request",
+      "action": "admin-nlr-view",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947"
+      },
+      "allow_error": true,
+      "timeout": 30,
+      "expect": {
+        "response.error": "Нет локального права модерации"
+      }
+    },
+    {
+      "id": "noModeratorCorrection",
+      "kind": "request",
+      "action": "admin-nlr-correct",
+      "args": {
+        "recipient": "DG-0dc6e70d3d37f8356f0b02eb03b4e947",
+        "version": 2,
+        "banOperation": "7c13010f-0566-500f-6328-4b312269f155",
+        "revision": 6,
+        "reason": "Проверка отсутствия права модерации у обычного QA-персонажа"
+      },
+      "allow_error": true,
+      "timeout": 30,
+      "expect": {
+        "response.error": "Нет локального права изменять эти подготовленные данные"
+      }
+    },
+    {
+      "id": "stillDeadView",
+      "kind": "capture",
+      "timeout": 15
+    }
+  ]
+}

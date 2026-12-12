@@ -1,0 +1,23 @@
+--- armor-two-v2.py
++++ armor-two-v2a.py
+@@ -110,7 +110,7 @@
+          and pt.get('roles')==[47,48] and pt.get('same_body_full_items_wallet_health_ammo') is True and pt.get('no_purchases') is True,'ROOT_POST_V1_TYPED_EXACT_NO_BUY_LINK')
+     e=module('visual_economy',ROOT/'tools/s3/economic-route.py');n=e.native
+     metrics=module('visual_metrics',ROOT/'tools/s3/load-metrics.py');phase=module('visual_phase',ROOT/'work/s3-t3-visual-two-client-staged/clothing-phases.py')
+-    armor=module('armor_phase',ROOT/'work/s3-t3-visual-armor-staged/runner/armor-phase-v2.py')
++    armor=module('armor_phase',ROOT/'work/s3-t3-visual-armor-staged/runner/armor-phase-v2a.py')
+     values=n.isolated.load('t3-r1');population=n.read_private(n.isolated.run_path('t3-r1')/'private/population.json');runtime=n.read_private(args.runtime)
+     need(values['ready'] is True and population['seeded'] is True and values['run_id']==population['run_id']==runtime['run_id']
+          and values['server']==population['server_id']==runtime['server_id'] and runtime['profile']=='s3.0.0-dev' and runtime['protocol_revision']==204
+
+--- armor-phase-v2.py
++++ armor-phase-v2a.py
+@@ -79,7 +79,7 @@
+     try:
+         before=await snap(buyer,'armor-before');await snap(observer,'armor-observer-before');need(clients[47]!=clients[48],'TWO_DISTINCT_REAL_CLIENTS')
+         state['native_level_before']=before.get('owner_view',{}).get('self',{}).get('level');need(root_weight()==checkpoints[47]['weight_grams'],'FRESH_ROOT_WEIGHT_EQUALS_SEALED_TYPED')
+-        await walk(buyer,((8,2.5),(1,2.5),(1,5.8)),'ordinary-frontdoor-trader')
++        await walk(buyer,((1,2.5),(1,5.8)),'ordinary-frontdoor-trader')
+         for item in ITEMS:
+             catalog,template,slot,bit,name,grams,minimum,maximum=item
+             s=await snap(buyer,'at-trader-'+catalog);need(math.dist([s['current_position'][k] for k in ('x','y','z')],[0,0,6])<=2.5 and s.get('action_ends',0)<=0,'REAL_TRADER_3D25_NO_PENDING')

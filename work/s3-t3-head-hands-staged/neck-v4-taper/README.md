@@ -1,0 +1,1 @@
+SOURCE-ONLY, candidate/runtime NULLreadyfalse. Один узкий native37 после shaderlower-taperpacket: bareSIDE +helmetSIDE +singleMedkitNoUse, Helmet/Rifle restored. Front36и4heldcarry; никакогоfront/wholemacro/businessreplay. ТотжеSOURCE-READYstartup10e50irreversible30доfirstvalid→runtime12 иframer1..2.2. Caps/data/sourceguardsсохранены, onceNEWнеперезаписывается.

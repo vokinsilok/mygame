@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "status": "SOURCE_ONLY_STAGED_NOT_COMPILED_NOT_VISUALLY_ACCEPTED",
+  "created_utc": "2026-11-07T15:26:20.783441+00:00",
+  "scope": "S3/T3 legacy IMGUI visual coherence; staged only",
+  "active_writes": false,
+  "changes": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Hud.cs",
+      "operation": "modify",
+      "before_sha256": "c70068557cef90e0c49e52e25712a5fbacc9d24f0f692ce5e6f8b2d937b369cf",
+      "proposed_sha256": "c2c340a880d15745421fc3d191b8061994904ed31cb6258ccec8e374d7881d52",
+      "meta_sha256": "134c73ebd4885eb31c67c754cb54afad21771af4593c0d006ce55a61c4b0fe70",
+      "meta_changed": false
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3Hud.cs",
+      "operation": "modify",
+      "before_sha256": "82111810f73bbde1ef823d5b32b0b8a7eeee02270260288bcf13ebde0b8b9f4a",
+      "proposed_sha256": "d72c617e02c4b955fc67aa03739faad6b6d20b2e90a4a527a66293f1597d2302",
+      "meta_sha256": "db122a7a722515cd3ae30e41255c79286972dfdd0287e3820dd8e96291a9eeb4",
+      "meta_changed": false
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3LegacyGuiTheme.cs",
+      "operation": "add",
+      "before_sha256": null,
+      "proposed_sha256": "d46fef02ebcc818870df07f248dd2bd383464da11e6063f96d809c18d03ad572",
+      "meta_sha256": "d94f5518df8858c8fba4db40ae4ab0caeae619e330492ac5f1c82abdf7d7ed15",
+      "meta_changed": true
+    }
+  ],
+  "readonly_references": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2HudNavigation.cs",
+      "sha256": "cdf4ddbb09f199c259cb87f4c077c3dd9773e1e69e2dbfa98bb8c079e24a2013"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S3SpawnPanel.cs",
+      "sha256": "2c5db6c35eb8ce7fd22c50622a36e726d5c691c815d3d63474573348952b1f5c"
+    },
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S3/Presentation/S3GameplayPresentationAdapter.cs",
+      "sha256": "b40659930b31ece4a8f219998376fe2aec6705ae77236803a88f6da83c4ada10"
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/GameplayPresentation.cs",
+      "sha256": "019d68e8c53c2280a9a91c121d521f66593890dac77617929f00e3c62d422549"
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/PresentationTheme.cs",
+      "sha256": "d632e94b20363d88015698630f3de12d71ba6245513f18cfc979795733558c8b"
+    },
+    {
+      "path": "packages/com.devgame.presentation/Runtime/ApprovedUi.cs",
+      "sha256": "11b2a555a8e9f7e3e539ef535ef0c230d29054ad448a52cc639b8f2c37eaab0b"
+    }
+  ],
+  "patch": {
+    "path": "changes.patch",
+    "sha256": "256014707cca91d5005e3a58a44e128407fc327a77e212f22c9fde81f86e1e23"
+  },
+  "checks_run": [
+    "source byte snapshots and exact-once replacement anchors while packaging only",
+    "Manual source diff inspection; source and meta SHA256 reread without Unity or tests"
+  ],
+  "checks_not_run": [
+    "Unity import",
+    "compilation",
+    "tests",
+    "native/runtime",
+    "GUI/visual validation",
+    "T3 integration gate"
+  ],
+  "integration_owner": "Root only; after current GUI capture and capacity measurement; verify before/meta pins first"
+}

@@ -1,0 +1,34 @@
+{
+  "purpose": "s3-load-canonical-handoff-guard-v2",
+  "state": "FROZEN_SOURCE_FIX_PENDING_SAME_REVIEW_NO_EXECUTION",
+  "old_packet_immutable_manifest": {
+    "path": "manifest.json",
+    "sha256": "1a58f393da434e7d4b0f7f324725591a94edd0ba175b1155d5e15d549ea40fe9"
+  },
+  "files_sha256": {
+    "guard-final-pins-v2.py": "17ed62447620aa7035f562ef509de1c72b7a8f15e78be4d1e1c4cc8915096bf9",
+    "bindings-v2.pending.json": "b3feb05f28821fa14703e4da5261cd355fbaf1262069359dfa13bf8b6ec2803e",
+    "README-v2.md": "f03b6e2b36f9a3034191dcd3d0955180befb8990997e15e5fd89d667338ec640",
+    "guard-fix-v2/manifest.json": "4c26d433adf57e99242ca4e2c51144ef4865571bb0d61650f08f1990348ba811"
+  },
+  "unchanged_policy_refs": {
+    "requirements.json": "251ff0fbf058b4ff32962ac26f5c0b5075c5c1681cf3f9ea0bc15bbbebb80e48",
+    "ROOT-COMMANDS.md": "99d17b0b8732dd37a8e55dafc1710c089c41e54f03c01e7c0736bdb5d988978e"
+  },
+  "commands_override": "Use guard-final-pins-v2.py for every former guard call, bindings-v2.pending.json as template; all other command flags remain exact.",
+  "new_guard_sha256": "17ed62447620aa7035f562ef509de1c72b7a8f15e78be4d1e1c4cc8915096bf9",
+  "fix_patch_sha256": "d8aba25f22c5b289cdd762dad4c5f44c3b9f46405033caabb407ce93d59b319f",
+  "execution_ready": false,
+  "accepted_flags": false,
+  "phase_load_runtimes": [
+    null,
+    null,
+    null
+  ],
+  "actual_source_artifacts": {
+    "work/s3-t3-integration/candidate-30-medical-preview/FROZEN_BUILD_HASHES.json": "6630274420046eef358f483ca4383178228ef3c0979f8c0003aca83f5fb75495",
+    "work/s3-t3-integration/candidate-30-medical-preview/source-pins.json": "27327cbdf1b7048faddd22ad5d2cbdcb0f96d42d45df96f0a340977b1359fc97"
+  },
+  "runtime_CAPS_FIFO_roles_or_sourceactive_changed": false,
+  "validation": "Python AST/source/hash only; no imports/CLI/tests/apps/HTTP/SQL/services/runtime/load/soak"
+}

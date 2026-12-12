@@ -1,0 +1,62 @@
+--- return0-braking-v2-staged/route-proposed.json
++++ return0-braking-v3-staged/route-proposed.json
+@@ -2,7 +2,7 @@
+   "purpose": "devgame-s3-qa-v1",
+   "run_id": "af7112888c5d475180f010240963802a",
+   "server_id": "b70abf8f-b532-4226-a60b-ed3d4200edce",
+-  "route_id": "smoke1-return0-braking-v2-proposed",
++  "route_id": "smoke1-return0-braking-v3-proposed",
+   "steps": [
+     {
+       "id": "continue-saved",
+@@ -76,13 +76,13 @@
+           "$ref": "initial.blood"
+         },
+         "current_position.x": {
+-          "$gte": -7.544274
+-        },
+-        "current_position.y": {
+-          "$gte": -0.050000237
+-        },
+-        "current_position.z": {
+-          "$gte": -2.7815128000000002
++          "$gte": -7.85767229
++        },
++        "current_position.y": {
++          "$gte": -0.0500001776
++        },
++        "current_position.z": {
++          "$gte": -2.989836
+         }
+       }
+     },
+@@ -103,13 +103,13 @@
+           "$ref": "initial.blood"
+         },
+         "current_position.x": {
+-          "$lte": -7.384274
+-        },
+-        "current_position.y": {
+-          "$lte": 0.109999763
+-        },
+-        "current_position.z": {
+-          "$lte": -2.6215128
++          "$lte": -7.69767229
++        },
++        "current_position.y": {
++          "$lte": 0.1099998224
++        },
++        "current_position.z": {
++          "$lte": -2.829836
+         }
+       }
+     },
+@@ -214,7 +214,7 @@
+       "id": "one-compensated-final-approach",
+       "kind": "move",
+       "x": -7.8,
+-      "z": -3.4592,
++      "z": -3.55,
+       "tolerance": 0.05,
+       "sprint": false,
+       "timeout": 25,

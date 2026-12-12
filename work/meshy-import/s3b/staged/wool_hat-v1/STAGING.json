@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "assetId": "wool_hat",
+  "version": "v1",
+  "status": "staged-not-unity-verified",
+  "model": "source/raw/wool_hat-original.glb",
+  "transform": {
+    "metersPerSourceUnit": 1,
+    "sourceAxes": {
+      "up": "+Y",
+      "forward": "+Z",
+      "handedness": "right"
+    },
+    "axisConversion": "pending-isolated-verification",
+    "pivot": "Исходный origin сохранён; будущий static export — центр основания, wearable sockets отдельно.",
+    "evidence": "В паспорте/референсе нет числовой метрической калибровки. Рабочая цель статического показа: Высота взрослой вязаной шапки; размер головы и fit отдельно.",
+    "targetDimensionAxis": "Y",
+    "targetDimensionMeters": 0.23,
+    "uniformScaleToTarget": 0.1368225048779073,
+    "physicalDimensionsVerified": false
+  },
+  "targetAxes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "handedness": "left"
+  },
+  "itemMapping": [],
+  "materials": "MATERIALS.json",
+  "inspection": "INSPECTION.json",
+  "provenanceStatus": {
+    "licenseConfirmed": false,
+    "taskId": "01a197f5-bf9b-7396-b393-5776f7af306d",
+    "taskIdConfirmed": true
+  },
+  "sourceFiles": [
+    {
+      "source": "assets-source/meshy/wool_hat/v1/READY.json",
+      "staged": "provenance/READY.json",
+      "sha256": "cb21a3962842aa1a7aa35c7710b44fd35aca4e535bbd713212bc776b3d4e3a9f"
+    },
+    {
+      "source": "assets-source/meshy/wool_hat/v1/PASSPORT.json",
+      "staged": "provenance/PASSPORT.json",
+      "sha256": "f447ea5de40a47971e86c5aa90b2d4ca0cf6beabb36d689208c554ecb8f48394"
+    },
+    {
+      "source": "assets-source/meshy/wool_hat/v1/raw/wool_hat-original.glb",
+      "staged": "source/raw/wool_hat-original.glb",
+      "sha256": "29967319376c55bc36a3336cacb1f07cce8b9cc67526f3c4b641092523c20442"
+    }
+  ],
+  "textureSources": [
+    {
+      "original": "textures/original/glb-image-0.bin",
+      "sha256": "eef48f93876a4e74cde24fa17803597a978d00d034b682f6554dba95ddf61902",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-2.bin",
+      "sha256": "9e35749eb11abd72b9c3611153c2af805128e5b0085f709d04f2a1288216666a",
+      "role": "glTF-image",
+      "size": [
+        4096,
+        4096
+      ]
+    },
+    {
+      "original": "textures/original/glb-image-1.bin",
+      "sha256": "75675e4b6c8a090dfb3ac55a577229f460ab075145a8b32d50c1af31a20a02f6",
+      "role": "glTF-image",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "unityVerified": false,
+  "inGameVerified": false,
+  "ownerAccepted": false,
+  "blockers": [
+    "GLB не конвертирован: Unity glTF importer либо проверенный FBX-export ещё необходим",
+    "Материал 0: doubleSided требует shader/culling настройки"
+  ],
+  "limitations": [
+    "Геометрия, масштаб, pivot, UV/LOD/коллизии и скрытые поверхности не проверены",
+    "S3ApprovedItemImporter frozen ItemsV2 не читает этот staging manifest без отдельной адаптации",
+    "Alpha metallic-smoothness — данные; не включать alphaIsTransparency для этой карты",
+    "Исходники сохранены; преобразованы только производные PNG, координаты модели не менялись"
+  ]
+}

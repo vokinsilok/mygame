@@ -1,0 +1,14 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BuildReadiness.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S4/Editor/S4BuildReadiness.cs
+@@ -18,9 +18,9 @@
+     {
+         static string Hash(string path){using var h=SHA256.Create();using var f=File.OpenRead(path);return string.Concat(h.ComputeHash(f).Select(b=>b.ToString("x2")));}
+         static void Require(bool value,string code){if(!value)throw new InvalidDataException(code);}
+-        public static void ExportBuildPackageRoots76()
++        public static void ExportBuildPackageRoots77()
+         {
+-            string repo=Path.GetFullPath(Path.Combine(Application.dataPath,"../../../..")),input=Path.Combine(repo,"work/s4-integration/build-inputs/READINESS76.json"),output=Path.Combine(repo,"work/s4-integration/build-inputs/PACKAGE-ROOTS76.json");
++            string repo=Path.GetFullPath(Path.Combine(Application.dataPath,"../../../..")),input=Path.Combine(repo,"work/s4-integration/build-inputs/READINESS77.json"),output=Path.Combine(repo,"work/s4-integration/build-inputs/PACKAGE-ROOTS77.json");
+             Require(!EditorApplication.isPlayingOrWillChangePlaymode&&!File.Exists(output),"S4_PACKAGE_ROOTS_CREATE_ONLY");var ready=JObject.Parse(File.ReadAllText(input));var paths=((JArray)ready["dependencies"]).Values<string>().Concat(((JArray)ready["evidenceInputs"]).Values<string>()).Where(p=>p.StartsWith("Packages/",StringComparison.Ordinal)&&p.Split('/').Length>2);var rows=new JArray();
+             foreach(var group in paths.GroupBy(p=>p.Split('/')[1],StringComparer.Ordinal))
+             {

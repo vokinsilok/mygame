@@ -1,0 +1,144 @@
+{
+  "task": "VIS-002",
+  "package": "CHAR3D-001-v2",
+  "status": "frozen-art-iteration-import-candidate",
+  "frozen": true,
+  "component": "neutral-core/client-character-presentation",
+  "backend": "N/A",
+  "server_id": "N/A",
+  "units": "meters",
+  "origin": "ground-center-between-feet",
+  "source_axes": {
+    "up": "+Z",
+    "forward": "-Y"
+  },
+  "fbx_axes": {
+    "axis_forward": "-Z",
+    "axis_up": "Y",
+    "global_scale": 1
+  },
+  "unity_required_axes": {
+    "up": "+Y",
+    "forward": "+Z",
+    "verified": false
+  },
+  "rig": {
+    "name": "DevGameRig_v1",
+    "type": "Generic",
+    "bones": 22,
+    "bind_pose": "A-pose",
+    "max_vertex_influences": 4,
+    "common_names": true,
+    "same_rest_dimensions": false,
+    "root_motion": false,
+    "clips": [
+      {
+        "name": "Idle",
+        "frames": [
+          1,
+          49
+        ],
+        "fps": 24
+      },
+      {
+        "name": "WalkProbe",
+        "frames": [
+          1,
+          25
+        ],
+        "fps": 24,
+        "purpose": "только проба деформации, не игровая походка"
+      }
+    ],
+    "v1_arm_rest_dimensions_compatible": false
+  },
+  "variants": [
+    {
+      "variant": "male",
+      "source": "assets-source/visual-slice/characters/v2/male/male.blend",
+      "fbx": "assets-source/visual-slice/characters/v2/male/male.fbx",
+      "render": "assets-source/visual-slice/characters/v2/male/male_render.png",
+      "head_detail": "assets-source/visual-slice/characters/v2/male/male_head_detail.png",
+      "views": [
+        "assets-source/visual-slice/characters/v2/male/male_front.png",
+        "assets-source/visual-slice/characters/v2/male/male_side.png",
+        "assets-source/visual-slice/characters/v2/male/male_back.png"
+      ],
+      "vertices": 48486,
+      "triangles": 94406,
+      "skinned_meshes": 1,
+      "material_slots": 11,
+      "max_influences": 4,
+      "height_with_hair_m": 1.8121505975723267,
+      "checks": "assets-source/visual-slice/characters/v2/male/verification.json"
+    },
+    {
+      "variant": "female",
+      "source": "assets-source/visual-slice/characters/v2/female/female.blend",
+      "fbx": "assets-source/visual-slice/characters/v2/female/female.fbx",
+      "render": "assets-source/visual-slice/characters/v2/female/female_render.png",
+      "head_detail": "assets-source/visual-slice/characters/v2/female/female_head_detail.png",
+      "views": [
+        "assets-source/visual-slice/characters/v2/female/female_front.png",
+        "assets-source/visual-slice/characters/v2/female/female_side.png",
+        "assets-source/visual-slice/characters/v2/female/female_back.png"
+      ],
+      "vertices": 48379,
+      "triangles": 94140,
+      "skinned_meshes": 1,
+      "material_slots": 11,
+      "max_influences": 4,
+      "height_with_hair_m": 1.7114752531051636,
+      "checks": "assets-source/visual-slice/characters/v2/female/verification.json"
+    }
+  ],
+  "source_generator": "assets-source/visual-slice/characters/v2/source/build_characters.py",
+  "collision": null,
+  "lod": null,
+  "checks": [
+    "assets-source/visual-slice/characters/v2/male/verification.json",
+    "assets-source/visual-slice/characters/v2/female/verification.json",
+    "assets-source/visual-slice/characters/v2/pbr-map-check.json",
+    "assets-source/visual-slice/characters/v2/measurements-v1-v2.json",
+    "assets-source/visual-slice/characters/v2/v1-preservation-check.json"
+  ],
+  "limitations": [
+    "Реальные лица/волосы/кисти всё ещё упрощены и не достигли одобренного реалистичного концепта",
+    "94 тысячи треугольников на вариант, больше v1; нет LOD/atlas и измеренного performance budget",
+    "Нет face/finger rig, тела под одеждой, смены гардероба, IK/ground contact, сокетов",
+    "WalkProbe только diagnostic; не назначать игровой походкой автоматически",
+    "Standard PBR binding и фактический вид в Unity не проверены; назначить карты явно по MATERIAL_BINDING.json",
+    "Smart UV и повторяемые procedural maps — промежуточный уровень; швы/плотность требуют доработки",
+    "Rest arm dimensions изменены, Generic clip retarget из v1 не гарантирован"
+  ],
+  "integration_notes": [
+    "Импортировать versioned FBX/PNG; .blend оставить вне product Assets",
+    "Применить Standard binding по MATERIAL_BINDING.json, normal texture import отдельно; не менять renderer",
+    "Проверить scale=1, +Z face-forward, стопы Y=0, Generic idle; не менять capsule/hitbox/gameplay",
+    "v1 и top-level manifest/HANDOFF не изменены; переключать сцены только после получения этой versioned поставки",
+    "Не перезаписывать frozen v2; последующие правки в v3"
+  ],
+  "review": "pending",
+  "owner_final_acceptance": "pending",
+  "manifest": "assets-source/visual-slice/characters/v2/manifest-sha256.json",
+  "passport": "assets-source/visual-slice/characters/v2/PASSPORT.md",
+  "material_binding": "assets-source/visual-slice/characters/v2/MATERIAL_BINDING.json",
+  "comparison": [
+    "assets-source/visual-slice/characters/v2/comparison/female_front_concept_v1_v2.png",
+    "assets-source/visual-slice/characters/v2/comparison/female_side_concept_v1_v2.png",
+    "assets-source/visual-slice/characters/v2/comparison/male_front_concept_v1_v2.png",
+    "assets-source/visual-slice/characters/v2/comparison/male_side_concept_v1_v2.png"
+  ],
+  "version_history": [
+    {
+      "package": "CHAR3D-001-v1",
+      "handoff": "assets-source/visual-slice/characters/v2/history/v1-HANDOFF.json",
+      "handoff_sha256": "262c5c71db4703dafd841fdbd41a3b53dfe436d4f0432d30a959a5a1982eb3dd",
+      "manifest": "assets-source/visual-slice/characters/v2/history/v1-manifest-sha256.json",
+      "manifest_sha256": "6feb11b26bba1eb830b5628ecb7c1804b6cea4caa50e2c45c7f63754f6f6eec7",
+      "source_directory": "assets-source/visual-slice/characters/v1",
+      "preserved": true
+    }
+  ],
+  "top_level_handoff_note": "Общий HANDOFF пока остаётся v1 для текущего QA. Для переключения Unity использовать именно versioned v2/HANDOFF.json и v2/manifest-sha256.json; общий указатель обновляется при координированном переключении, чтобы не смешивать QA v1 и v2."
+}

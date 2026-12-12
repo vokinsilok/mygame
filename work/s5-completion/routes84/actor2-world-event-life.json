@@ -1,0 +1,103 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "s5_v84_actor2_world_event_life_a",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 30
+    },
+    {
+      "id": "closeMenus",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 5
+    },
+    {
+      "id": "before",
+      "kind": "snapshot",
+      "timeout": 10,
+      "expect": {
+        "life": 0,
+        "money": 100000
+      }
+    },
+    {
+      "id": "beforeView",
+      "kind": "capture",
+      "timeout": 20
+    },
+    {
+      "id": "eventWait1",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "eventState1",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "eventWait2",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "eventState2",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "eventWait3",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "eventState3",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "eventWait4",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "eventState4",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "eventWait5",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "eventState5",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "eventWait6",
+      "kind": "wait",
+      "seconds": 29,
+      "timeout": 30
+    },
+    {
+      "id": "eventState6",
+      "kind": "snapshot",
+      "timeout": 10
+    },
+    {
+      "id": "afterView",
+      "kind": "capture",
+      "timeout": 20
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "purpose": "devgame-s3-qa-v1",
+  "route_id": "aim-no-fire-observe-r1",
+  "steps": [
+    {
+      "id": "continue",
+      "kind": "arrival",
+      "choice": 0,
+      "timeout": 15
+    },
+    {
+      "id": "settle",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 3
+    },
+    {
+      "id": "close",
+      "kind": "menu",
+      "menu": "close",
+      "timeout": 3
+    },
+    {
+      "id": "aim-a",
+      "kind": "snapshot",
+      "timeout": 5
+    },
+    {
+      "id": "stable",
+      "kind": "wait",
+      "seconds": 1,
+      "timeout": 3
+    },
+    {
+      "id": "aim-b",
+      "kind": "snapshot",
+      "timeout": 5
+    }
+  ]
+}

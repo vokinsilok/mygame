@@ -1,0 +1,26 @@
+--- a/run_atomic_awake_phase.py
++++ b/run_atomic_awake_phase_v2.py
+@@ -80,7 +80,7 @@
+         if out is not None:save(out/(kind+'-owned.json'),record(item))
+         return item
+     def spawn(kind,source,args,stdout=subprocess.DEVNULL):
++        pins();return launch(kind,[PYTHON_IMAGE['path'],source['path'],*args],source,True,stdout)
+-        pins();return launch(kind,[sys.executable,source['path'],*args],source,True,stdout)
+     def stop(item):
+         p=item['child']
+         if p.poll() is not None:return
+@@ -93,12 +93,12 @@
+     def interrupted(*_):raise RuntimeError('OWN_PHASE_INTERRUPTED')
+     signal.signal(signal.SIGINT,interrupted);signal.signal(signal.SIGTERM,interrupted)
+     try:
++        need(len(sys.argv)==3 and Path(sys.argv[0])==HERE/'run_atomic_awake_phase_v2.py','EXACT_ABSOLUTE_PHASE_CONFIG_SHA')
+-        need(len(sys.argv)==3 and Path(sys.argv[0])==HERE/'run_atomic_awake_phase.py','EXACT_ABSOLUTE_PHASE_CONFIG_SHA')
+         config_ref={'path':sys.argv[1],'sha256':sys.argv[2]};c=read(config_ref,True)
+         private=ROOT/'work/s3-t3-stand/stands/t3-load-meshy-r1/private';safe(private)
+         need(Path(config_ref['path']).parent==private and private.stat().st_mode&0o777==0o700 and private.stat().st_uid==os.getuid(),'OWN_PRIVATE700')
+         need(c['purpose']=='ROOT_ONE_AWAKE50_ATOMIC_RESOURCES_V1' and c['source_review_accepted'] is True,'REVIEWED_ROOT_CONFIG')
++        need(c['phase_source']=={'path':str(HERE/'run_atomic_awake_phase_v2.py'),'sha256':sha(HERE/'run_atomic_awake_phase_v2.py')},'REVIEWED_PHASE_SOURCE_PIN')
+-        need(c['phase_source']=={'path':str(HERE/'run_atomic_awake_phase.py'),'sha256':sha(HERE/'run_atomic_awake_phase.py')},'REVIEWED_PHASE_SOURCE_PIN')
+         need(c['outer']==OUTER and c['docker_source']==DOCKER and c['host_source']==HOST,'EXACT_REVIEWED_V10_AND_COLLECTORS')
+         need(c['seconds']==RESOURCE_SECONDS and c['host_binding_purpose']=='devgame-s3-canonical40-host-resource-v1','FIXED_RESOURCE_WINDOW')
+         need((c.get('thread_source') is None)==(c.get('thread_binding') is None),'OPTIONAL_THREAD_PAIR')

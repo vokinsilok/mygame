@@ -1,0 +1,36 @@
+{
+  "schema": "devgame-s4-world-authoring-input-catalog-v1",
+  "status": "source-only-candidates-not-bound-not-generated",
+  "worldLayout": "work/s4-staged/WorldContent/zone-layout.json",
+  "requiredRoles": ["terrain", "rock", "forest", "road", "water", "concrete", "plaster", "roof", "steel", "timber"],
+  "requiredGroundInputs": ["LegacyGroundPatch: ground-only exact static S3 geometry plus team-authored gap-free apron", "LegacyStaticStructures: original XYZ; one stable StructureId per physical building"],
+  "candidateMaterialRoot": "Packages/com.devgame.realism-sample/Ready/Materials/",
+  "candidates": [
+    {"role": "terrain/forest", "asset": "Ground_FallenLeaves.mat", "state": "inspect shader/texture bindings and physical repetition; not automatically approved"},
+    {"role": "forest", "asset": "Forest_DampLeafLitter.mat", "state": "inspect texture binding contract and scale"},
+    {"role": "road", "asset": "Road_WeatheredAsphalt.mat", "state": "existing authored input candidate"},
+    {"role": "concrete", "asset": "Concrete_Plinth.mat", "state": "existing authored input candidate"},
+    {"role": "plaster", "asset": "Building_WeatheredPlaster.mat", "state": "existing authored input candidate; atlas/world-coordinate shader needs proper binding"},
+    {"role": "roof", "asset": "Building_RustedGalvanizedRoof.mat", "state": "existing authored input candidate"},
+    {"role": "steel", "asset": "Prop_OxidizedSteel.mat", "state": "existing authored input candidate"},
+    {"role": "water", "asset": "Ground_ShallowRainwater.mat", "state": "shallow-water material; river optical/tint/normal scale needs T4 authoring"}
+  ],
+  "sourceEvidence": [
+    "assets-source/art-sample/realism-yard-v1/environment/PROVENANCE.json",
+    "assets-source/art-sample/realism-yard-v1/environment-detail-v4/PROVENANCE.json",
+    "assets-source/art-sample/realism-yard-v1/environment-detail-v5/PROVENANCE.json",
+    "assets-source/art-sample/realism-yard-v1/vegetation-v3/PROVENANCE.json"
+  ],
+  "boundedLegacyMaterial": "Assets/DevGame/S3/Content/Approved/EnvironmentV5/Materials/Yard_GravelWet_V5.mat: retain in original bounded S3 patch; not a global terrain material",
+  "teamProductionPending": [
+    "ground and structures capture, source apron and complete exact support/collision survey",
+    "rock and timber PBR inputs with complete texture channels/provenance and terrain biome blend",
+    "tree/rock prefab derivatives with root identity, LOD, readable meshes, static mesh or box collision",
+    "high-detail building/props visual overrides fitted to stable collision/IDs",
+    "final vegetation distribution across tile margins and density profiling",
+    "NavMesh bake, lighting/probes, water/weather presentation, NPC and durable service bindings",
+    "actual generate/import/compile/game traversal and T4 evidence"
+  ],
+  "notImported": ["DayZ PBO", "DayZ heightmap", "unlicensed extracted models/textures", "old Python API/backend"],
+  "defaultBehaviorOnMissingInput": "throw before output revision; never substitute untextured placeholders"
+}

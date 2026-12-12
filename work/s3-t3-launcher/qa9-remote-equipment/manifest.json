@@ -1,0 +1,89 @@
+{
+  "purpose": "qa9-canonical33-remote-equipment-source-prep",
+  "state": "STAGED_SOURCE_ONLY_ACTUAL33_KNOWN_NO_PACKAGE_SIGN_PUBLISH_INSTALL",
+  "execution_ready": false,
+  "offline_artifacts_ready": false,
+  "promotion_ready": false,
+  "input_and_deliverable_sha256": {
+    "work/s3-t3-launcher/qa9-remote-equipment/prepare-offline.py": "88cd71a5ef29f5eca64e6ead67e9b2f7442bdc4fcf20f31d98162a186d769313",
+    "work/s3-t3-launcher/qa9-remote-equipment/promote-local-qa9.py": "84d56db0f1e19f273b81256b03dfda91dd0d9c4f69eec62fc2be43ae8a0e7ab6",
+    "work/s3-t3-launcher/qa9-remote-equipment/preservation-pins.json": "b0098c46c93a32d7286f2d74290a5d2ee10142162701c0ef6afce96cf6fbb200",
+    "work/s3-t3-launcher/qa9-remote-equipment/bindings.pending.json": "3ad6991fdaab7ec60bce1b040ce5600630ad3e71b6f47694f2ea0f110dee0d1c",
+    "work/s3-t3-launcher/qa9-remote-equipment/promotion-plan.pending.json": "d37ff8611be663f4c010969b94601ff055fad33955f955b36bb7867498bd5d85",
+    "work/s3-t3-launcher/qa9-remote-equipment/README.md": "2ab136472e49e05d64c56555c35f65cbb3ac7c89415e649a90760fba11d4db86",
+    "work/s3-t3-launcher/qa9-remote-equipment/source-delta.patch": "68f148c06a0cc7a183a12fcfaf813ed68f343821c8b1e5466c7ebaec170191d1"
+  },
+  "actual_binding": {
+    "purpose": "qa9-actual33-offline-binding",
+    "execution_ready": false,
+    "source": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/source-pins.json",
+      "sha256": "41bbbedaf98032a3f39d70c4893c55c6cb526aae1e91e1797eac093af7aa5b14",
+      "files": 459
+    },
+    "canonical_full_manifest": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/FROZEN_BUILD_HASHES.json",
+      "sha256": "9cf524d235ebe34ec1285a1c84ba2c399e66e667c47ae96c7875499c61746a1e"
+    },
+    "compile_witness": {
+      "path": "/Users/vokinsilok/DevGame/work/s3-t3-integration/candidate-33-remote-equipment/compile-witness.json",
+      "sha256": "e1a2fa38aa8f24370995a917df40553896c990a31f7109ecd743fce21d316e1c"
+    },
+    "build_key": "Mac33",
+    "server_key": "LinuxARM64r18",
+    "expected_app_files": 311,
+    "expected_server_files": 956,
+    "executable_sha256": "7eed43eda0a2209c792a54ce915b373069301c31c026be0e2463b91293c53184",
+    "genuine_marker_sha256": "413ce287f4cc3ed3c489179005e719604997cad6499484fa0589a51acaa1bbe2",
+    "game_assembly_sha256": "bc24911dcae8cea36fc4d3085d94fbb9709a21fad00bc832a3fde39349adebb1",
+    "release_id": "s3.0.0-dev-qa-macos-r9",
+    "sequence": 9,
+    "shared_selected_sequence": 4,
+    "gui_data_root": "/Users/vokinsilok/DevGame/work/s3-t3-launcher/qa9-remote-equipment/fresh-launcher-data",
+    "archive_sha256": null,
+    "signed_manifest_sha256": null,
+    "promotion_ready": false,
+    "future_GUI_runtime": null,
+    "GUI_install_ready": false,
+    "final_candidate_accepted": false
+  },
+  "preservation": {
+    "files": 70,
+    "QA8_packet_files": 19,
+    "QA8_actual_sealed_manifest_sha256": "15dbc04b2d4520d5ddc2568f4547a73cc0192418521417c930dec111b5a73191",
+    "QA8_sourceprep_manifest_not_full_artifact_sha256": "9c68798fa698816354586803fd1d4c4a6f194ae9d594f599ef5595cea8b337bd",
+    "QA8_packet_aggregate_sha256": "605fa69049a1ec0cd0e3447b57904ff29e0867b62665a9a1f993fc2a1d52f126",
+    "shared_selected_sequence_metadata": 4,
+    "normal_selected_sequence_metadata": 29,
+    "all_absences_metadata_true": true
+  },
+  "immutable_reused_sources": {
+    "work/s3-t3-launcher/qa8-counter-final/manifest.json": "9c68798fa698816354586803fd1d4c4a6f194ae9d594f599ef5595cea8b337bd",
+    "work/s3-t3-launcher/qa8-counter-final/manifest-offline.json": "15dbc04b2d4520d5ddc2568f4547a73cc0192418521417c930dec111b5a73191",
+    "work/s3-t3-launcher/qa8-counter-final/prepare-offline.py": "bb758d37633d0d2299c8f3ce725cacb7a5db6f789f28e86fefc78e9c575e1b30",
+    "work/s3-t3-launcher/qa8-counter-final/prepare-offline-reviewed.py": "a7411afd328b2a365543d8cd20f3479125cc05bd9bdc1d99ae5451f92f2c6948",
+    "work/s3-t3-launcher/qa8-counter-final/promote-local-qa8.py": "daf80327ed42b80940617bbf04b20d35bbe24569f4a7b2e090721014f1742500",
+    "work/s3-t3-launcher/qa8-counter-final/preservation-pins.json": "86c4a5d0c035e3d35339815dc5ba62ec3ce25d0eef0cdd40fef2b8ad722effcc"
+  },
+  "release_id": "s3.0.0-dev-qa-macos-r9",
+  "sequence": 9,
+  "archive_sha256": null,
+  "signed_manifest_sha256": null,
+  "promotion_plan_sha256": null,
+  "actual_execution": [],
+  "private_signer_read": false,
+  "old_or_shared_mutated": false,
+  "source_checks": [
+    "Python AST only",
+    "direct canonical manifest and source metadata SHA",
+    "QA8 actual19 inventory+all19 SHA",
+    "public selected4/normal29/absence metadata"
+  ],
+  "not_executed": [
+    "crypto import or signer read",
+    "package/sign/publish",
+    "CLI/project imports",
+    "apps/GUI/install/native",
+    "HTTP/SQL/services/load"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "status": "ISOLATED_PURE_DOMAIN_COMPILED_AND_CHECKED_NOT_ACTIVE_OR_GAME",
+  "files": [
+    {
+      "path": "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs",
+      "beforeSha256": "24a843ccda8365ff0bda61ce6231580b6d69dfec74e9b8e1723e4493f4ddc57a",
+      "proposedSha256": "88d36b158d356770c774ab8856ce4f5f357bc6791fc810256c9233a2142bd1c8"
+    }
+  ],
+  "requirements": [
+    "HP-004"
+  ],
+  "scope": "Existing worn clothing slots/H, body Wetness, ambient temperature and hunger/thirst/temperature; own starting gameplay coefficients",
+  "newSaveFields": false,
+  "offlineFreezeAndExplicitSleepChanged": false,
+  "proof": {
+    "combinedChecks": 54,
+    "newClothingClimateChecks": 6,
+    "scope": "PURE_DOMAIN_NOT_GAME_NOT_DATABASE",
+    "logSha256": "abc8347c1f5b9918fa595596f6322d8584f0e5c42a075b707c7e35a0b6988e6b",
+    "cases": [
+      "Cold dry worn clothing vs stowed",
+      "Ruined clothing loses protection",
+      "Wet clothing loses insulation",
+      "Heat/clothing affect body temperature and water use",
+      "Cold/clothing affect energy use",
+      "Proposal leaves source snapshot unchanged"
+    ]
+  }
+}

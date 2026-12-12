@@ -1,0 +1,11 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S4/SceneBinding/Editor/S4SceneAuthoringShared.cs
+@@ -25,7 +25,7 @@
+         internal const string StubSha="2dab5017419a2ee28505c5594da8f22a492895f3ae30dd8afc70a6a0c52ddc1a";
+         internal const string GeometrySha="f5e0233e92907f2ce4e18ee2fdaac4ea834ca091dcec8e46f61a0806266bd623";
+         internal const string Decor=Root+"/Decorations/hubs-001";
+-        internal const string SceneOutput="Assets/DevGame/S4/SceneBindings/world-003";
++        internal const string SceneOutput="Assets/DevGame/S4/SceneBindings/world-004";
+         internal static string Repo=>Path.GetFullPath(Path.Combine(Application.dataPath,"../../../.."));
+         internal static string Full(string asset)=>Path.GetFullPath(Path.Combine(Application.dataPath,"..",asset));
+         internal static string Hash(string path){using(var sha=SHA256.Create())using(var stream=File.OpenRead(path))return string.Concat(sha.ComputeHash(stream).Select(b=>b.ToString("x2")));}

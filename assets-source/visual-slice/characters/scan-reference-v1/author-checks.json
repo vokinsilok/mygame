@@ -1,0 +1,79 @@
+{
+  "upstream_integrity": "all 5 Git blobs and SHA256 verified",
+  "reimport_pixel_comparison": {
+    "front": {
+      "size": [
+        800,
+        1000
+      ],
+      "mean_abs_rgb_8bit": [
+        0.00016,
+        0.0001175,
+        0.00015875
+      ],
+      "max_abs_rgb_8bit": 6
+    },
+    "profile": {
+      "size": [
+        800,
+        1000
+      ],
+      "mean_abs_rgb_8bit": [
+        0.0004175,
+        0.000305,
+        0.00032125
+      ],
+      "max_abs_rgb_8bit": 13
+    },
+    "three-quarter": {
+      "size": [
+        800,
+        1000
+      ],
+      "mean_abs_rgb_8bit": [
+        0.00031875,
+        0.00029875,
+        0.00027875
+      ],
+      "max_abs_rgb_8bit": 6
+    }
+  },
+  "normal_image": {
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB",
+    "channel_extrema": [
+      [
+        102,
+        157
+      ],
+      [
+        3,
+        231
+      ],
+      [
+        0,
+        255
+      ]
+    ]
+  },
+  "r3_preservation": {
+    "files_checked": 49,
+    "mismatches": [],
+    "manifest_sha256": "5ca599eb8cce25e2bc3c9afe3768d13ce713f59622c7627c3635d8910fc6d75a"
+  },
+  "source_export_geometry": "see reimport-verification.json",
+  "visual_inspection": "author viewed actual front/profile/three-quarter; anatomical/skin variation visibly more informative than procedural r3, not an independent quality pass",
+  "known_visual_limits": [
+    "closed eyelids",
+    "albedo may contain source lighting",
+    "brows/stubble painted in scan albedo",
+    "no measured roughness map",
+    "64 samples/no denoise residual grain"
+  ],
+  "independent_review": "pending",
+  "unity_verified": false,
+  "owner_approval": false
+}

@@ -1,0 +1,54 @@
+using System;
+using System.IO;
+using System.Reflection;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace DevGame.S1.Editor
+{
+    [InitializeOnLoad]
+    public static class S5WorkshopSceneScopeCheck92
+    {
+        const string Key="DevGame.S5.WorkshopScope92";
+        static S5WorkshopSceneScopeCheck92(){EditorApplication.playModeStateChanged+=Changed;}
+        static string Output=>Path.GetFullPath(Path.Combine(Application.dataPath,"../../../../work/s5-completion/workshop-walls91/scene-scope-play-r1.json"));
+        public static void Run()
+        {
+            if(!Application.isBatchMode||EditorApplication.isPlayingOrWillChangePlaymode||File.Exists(Output)||Array.IndexOf(Environment.GetCommandLineArgs(),"--s5-scene-scope-qa")<0)throw new InvalidOperationException("S5_SCOPE_CHECK_EXPLICIT_BATCH_ONLY");
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            SessionState.SetInt(Key,1);EditorApplication.EnterPlaymode();
+        }
+        static void Changed(PlayModeStateChange state)
+        {
+            int stage=SessionState.GetInt(Key,0);if(stage==0)return;
+            if(state==PlayModeStateChange.EnteredPlayMode&&stage==1)
+            {
+                try
+                {
+                    Scene source=SceneManager.GetActiveScene();var root=new GameObject("S5 isolated scope check");
+                    var game=root.AddComponent<S1Game>();game.enabled=false;
+                    var profile=root.AddComponent<S3ApprovedRenderProfile>();
+                    if(profile.WorkshopScene!=source)throw new InvalidOperationException("S5_SCOPE_AWAKE_CAPTURE");
+                    var a=new GameObject("Workshop light").AddComponent<Light>();a.type=LightType.Point;a.shadowBias=.025f;
+                    var b=new GameObject("Door daylight bounce").AddComponent<Light>();b.type=LightType.Point;b.shadowBias=.03f;
+                    var other=new GameObject("Unrelated light").AddComponent<Light>();other.type=LightType.Point;other.shadowBias=.01f;
+                    UnityEngine.Object.DontDestroyOnLoad(root);
+                    if(root.scene==source||root.scene.name!="DontDestroyOnLoad"||profile.WorkshopScene!=source)throw new InvalidOperationException("S5_SCOPE_ROOT_MOVE");
+                    typeof(S3ApprovedRenderProfile).GetMethod("CorrectWorkshopPointShadows",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(profile,new object[]{game});
+                    if(a.shadowBias!=.15f||b.shadowBias!=.15f||other.shadowBias!=.01f)throw new InvalidOperationException("S5_SCOPE_TARGET_SELECTION");
+                    profile.enabled=false;
+                    if(a.shadowBias!=.025f||b.shadowBias!=.03f||other.shadowBias!=.01f)throw new InvalidOperationException("S5_SCOPE_DISABLE_RESTORE");
+                    if(Unity.Netcode.NetworkManager.Singleton!=null)throw new InvalidOperationException("S5_SCOPE_NETWORK_MUST_NOT_START");
+                    File.WriteAllText(Output,new JObject{["status"]="ACTUAL_EDITOR_PLAY_CAPTURED_SCENE_LIFECYCLE_AND_LIGHT_SELECTION_PASS",["sourceSceneHandle"]=source.handle,["rootScene"]=root.scene.name,["capturedSceneSurvivesRootMove"]=true,["twoTargetLightsTuned"]=true,["unrelatedLightUnchanged"]=true,["OnDisableRestoresOriginalBias"]=true,["networkStarted"]=false,["savedSceneOrGameData"]=false}.ToString());
+                    SessionState.SetInt(Key,2);
+                }
+                catch(Exception e){Debug.LogException(e);File.WriteAllText(Output,new JObject{["status"]="FAILED",["error"]=e.ToString()}.ToString());SessionState.SetInt(Key,3);}
+                EditorApplication.ExitPlaymode();
+            }
+            else if(state==PlayModeStateChange.EnteredEditMode&&stage>=2){SessionState.EraseInt(Key);EditorApplication.Exit(stage==2?0:1);}
+        }
+    }
+}

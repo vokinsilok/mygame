@@ -1,0 +1,18 @@
+--- a/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
++++ b/apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs
+@@ -131,12 +131,13 @@
+             StageS4TerritoryBoundary(work);
+             if(action=="admin-reveal"){await ApplyS3AnonymousReveal(work,args);return false;}
+             if(action!="spawn-select"&&action!="warning-delivered"&&(actor.Vitals.Life!=S2LifeState.Conscious||actor.Vitals.Sleeping))throw new InvalidOperationException("Персонаж сейчас не может действовать");
+-            if(actor.Craft!=null||work.Sessions.Any(s=>s.Character==work.Actor&&(s.SurvivalJob!=null||s.Pending!=null)))throw new InvalidOperationException("Сначала завершите текущее действие");
++            if(!IsS4ResourceAction(action)&&(actor.Craft!=null||work.Sessions.Any(s=>s.Character==work.Actor&&(s.SurvivalJob!=null||s.Pending!=null))))throw new InvalidOperationException("Сначала завершите текущее действие");
+             if(actor.CombatUntilUnixSeconds>120)S3StorageRules.RecordCombat(realm.Storage,work.Actor,actor.CombatUntilUnixSeconds-120,StorageSettings(realm,work.Characters).CombatPeriodSeconds);
+             if(S3Auction.RequiresStorageWarningBeforeControl(realm.Auction,work.Actor,work.Now)&&action!="warning-delivered")throw new InvalidOperationException("Сначала дождитесь доставки предупреждения аукциона");
+             ApplyS3Settings(realm);S3Economy.Maintain(realm.Economy,work.Now);
++            var resourceResult=await ApplyS4ResourceIntent(work,action,args);if(resourceResult.HasValue)return resourceResult.Value;
+             if(action=="world-content-view"){ProjectS4WorldContent(work);return true;}
+-            if(ApplyS4WorldContentIntent(work,action,args))return false;
++            if(ApplyS4WorldContentIntent(work,action,args)){await AdoptS4WorldResources(work,args);return false;}
+             if(ApplyS4TerritoryIntent(work,action,args)){foreach(var value in work.Characters.Values)value.Validate();return false;}
+             if(ApplyS4VehicleIntent(work,action,args))return false;
+             if(ApplyS4ZoneClimateOperator(work,action,args))return false;

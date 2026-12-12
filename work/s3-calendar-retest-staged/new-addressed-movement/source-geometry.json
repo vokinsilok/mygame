@@ -1,0 +1,145 @@
+{
+  "status": "STATIC_ONLY_NO_RUNTIME",
+  "runtime_verified": false,
+  "actual_transition": {
+    "initial_step0": {
+      "x": 2.3,
+      "y": 0.319999844,
+      "z": 10.0
+    },
+    "after_Continue_step4": {
+      "x": 3.38,
+      "y": 0.172796756,
+      "z": 10.0
+    },
+    "view5": {
+      "x": 3.38,
+      "y": 0.172796756,
+      "z": 10.0
+    },
+    "failed_move7": {
+      "x": 3.37999988,
+      "y": 0.172796756,
+      "z": 10.0
+    },
+    "failure": "CONTROL_SEQUENCE_OR_DEADLINE",
+    "accepted": 385,
+    "rejected": 0
+  },
+  "cause": "Saved wall-adjacent inside2.3 passed initial snapshot; ordinary Continue selected outside3.38=wallmax3+radius.35+skin.03. Routing west back to.625 crossed wall.",
+  "approved_route": [
+    [
+      3.75,
+      "observedZ"
+    ],
+    [
+      3.75,
+      9
+    ],
+    [
+      8.5,
+      9
+    ]
+  ],
+  "origin_precondition": {
+    "x": [
+      3.3,
+      4.1
+    ],
+    "z": [
+      9.8,
+      10.2
+    ],
+    "y": [
+      -0.1,
+      0.5
+    ]
+  },
+  "rejected_vertical_x3_75_to_front": {
+    "reason": "crosses actual steel storage body and drums",
+    "steel_bounds_xz": [
+      3.225,
+      4.775,
+      6.475,
+      7.125
+    ],
+    "rust_drum_bounds_xz": [
+      3.51,
+      4.09,
+      5.61,
+      6.19
+    ]
+  },
+  "static_clearance": {
+    "rightwall_max_x": 3,
+    "vertical_axis_x": 3.75,
+    "rightwall_after_radius_skin_tolerance": 0.22,
+    "storage_backpost_max_z": 7.85,
+    "horizontal_lane_z": 9,
+    "south_clearance_after_radius_skin_tolerance": 0.62,
+    "registrar_counter_min_z": 10.35,
+    "north_clearance_after_radius_skin_tolerance": 0.82,
+    "radius_skin_tolerance": 0.53,
+    "expanded_AABB_overlaps": [],
+    "initial_actual_contact_radius": 0.38
+  },
+  "production_proximity": {
+    "center": [
+      10,
+      0,
+      10
+    ],
+    "radius": 3.5,
+    "nominal_stance": [
+      8.5,
+      9
+    ],
+    "nominal_horizontal_distance": 1.8027756377319946,
+    "exact_final_root_check": "sqrt((x-10)^2+y^2+(z-10)^2)<=3.5 on final actual nearAuctionUpper snapshot",
+    "server_nearAuction_boolean_exported": false
+  },
+  "r2_source_gap": {
+    "fresh_r1_initial": {
+      "x": 0.625,
+      "y": 0.319999844,
+      "z": 10.0
+    },
+    "fresh_r1_after_Continue": {
+      "x": 1.325,
+      "y": 0.319999963,
+      "z": 10.0
+    },
+    "fresh_r2_seed_actor3": [
+      0.625,
+      0.09,
+      10
+    ],
+    "failed_r1_later_saved_pose": [
+      2.3,
+      0.319999844,
+      10
+    ],
+    "old_r2_packet_changed": false,
+    "statement": "Fresh r2 has source seed.625, not wall-contact save2.3; actual first r1 Continue selected inside1.325. Different initial condition supports inside path, but dynamic arrival selection is not guaranteed from these facts; no claim fresh r2 can never choose outside. R2 actual pose must be observed; do not silently execute inside path for an outside body. Any optional side branch requires coordinator approval and separate delta."
+  },
+  "limitations": [
+    "Source AABB clearance, not actual new ground/capsule traversal",
+    "Current bounded outsidepose only; unknown anchor must fail before movement",
+    "Outer endpoint has authentic ECON R2 precedent in parent diagnosis, new lateral lane still untested",
+    "New Mac25/Linux12 binding belongs to root coherent manifests; no runtime launched"
+  ],
+  "files": {
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-b732aba24e8d48b084ce99cba137d339/summary.json": "786dc5d2d466e31667bdb27ef0d897ec8eb658faa5cf684cce2ac80539198e5d",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-b732aba24e8d48b084ce99cba137d339/step-0000.json": "880ebe41709b84ac22bbf9367cdc83551034955766a1c1da4016ab26ab6c1738",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-b732aba24e8d48b084ce99cba137d339/step-0004.json": "502a3705189f2c2c1d2aef1cf3f15c80ee8945ab7dec5029546da6510edd411d",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-b732aba24e8d48b084ce99cba137d339/step-0005.json": "08458762533ad4aed0a7a425604dc9d9d21dcab0ba2bdcb7c57c2e9ec1ab020b",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-b732aba24e8d48b084ce99cba137d339/step-0007.json": "20a2b767abf8996bf9703d59ab4ed0586422c2f09ed6e3a76661a49da92e5e2e",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-b732aba24e8d48b084ce99cba137d339/control.json": "a9b3646f492fd6e912d714ce842bb4e1ae25c573e0469708154c35d573cee24a",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-b732aba24e8d48b084ce99cba137d339/status.json": "dc53186868c027815267710f5bc015ac237d07b532a461d4a28c593421320aec",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-1263f3c6e3794e699a816be63c7c7c80/step-0000.json": "b8235185ee4c55994f8101ab1ed3c9a9f41820c8e1f169afd773ec8c27f39920",
+    "work/s3-t3-stand/stands/t3-calendar-r1/private/native-1263f3c6e3794e699a816be63c7c7c80/step-0001.json": "e7ebc754046f9f5d51bde3ba7aeb277fbb2b0bb2ce037ab5da36baf8814d37d5",
+    "work/s3-calendar-retest-staged/movement-diagnosis.json": "8e4dbedcd4bcd07be239c6f1e60392c5128c1d8341f09e701ed554de5ad276b0",
+    "work/s3-t3-navigation/scene-colliders-south.json": "ee664241e5bd225bbfcf7e3c01de3409dbcb2356f428758326d428371f7feed9",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3CommandsServer.cs": "97ff57e43f124979abeadebb211eebfa757fd0fad30dc5a5a168d077f86a7c48"
+  }
+}

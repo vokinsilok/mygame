@@ -1,0 +1,27 @@
+{
+  "purpose": "ROOT_COHERENT44_CHILD_ONLY_CACHED_NETWORK_FALLBACK",
+  "old_driver_sha256": "94907ad1b5ec48f07d311c13450eebd8a33f4af236f10bdb99417740be65c212",
+  "new_driver_sha256": "0adfbb864ae5e5e5793994c3d8bd118dcb67fa4942446c13a730f1f8bd87b733",
+  "literal_replacements": [
+    [
+      "import hashlib\n",
+      "import hashlib\nimport os\nimport socket\n"
+    ],
+    [
+      "stages = []\nbuilds = {}",
+      "write('offline-network-mode.json',{'purpose':'CHILD_ONLY_FAST_NETWORK_REFUSAL_CACHED_DEPENDENCY_BUILD','registry_url_unchanged':True,'dependency_versions_unchanged':True,'global_network_or_proxy_settings_changed':False,'scope':'only owned Unity build child and its PackageManager','proxy_endpoint':'http://127.0.0.1:9','no_proxy':'127.0.0.1,localhost,::1'})\nstages = []\nbuilds = {}"
+    ],
+    [
+      "    result=subprocess.run(args,timeout=900,capture_output=True,text=True)",
+      "    probe=socket.socket();probe.settimeout(1)\n    try:\n        assert probe.connect_ex(('127.0.0.1',9))==61, 'EXPECTED_LOCAL_CONNECTION_REFUSED'\n    finally:probe.close()\n    build_env=os.environ.copy()\n    for key in ('HTTP_PROXY','HTTPS_PROXY','http_proxy','https_proxy'):build_env[key]='http://127.0.0.1:9'\n    for key in ('NO_PROXY','no_proxy'):build_env[key]='127.0.0.1,localhost,::1'\n    result=subprocess.run(args,timeout=900,capture_output=True,text=True,env=build_env)"
+    ]
+  ],
+  "inverse_exact": true,
+  "preserved_attempt3": "attempt3-upm-network-startup",
+  "normal_package_manager_enabled": true,
+  "registry_url_and_manifest_and_lock_unchanged": true,
+  "intentional_network_failure_is_not_dependency_resolution_or_build_PASS": true,
+  "source587_and_full_bundle_checks_and_three_builds_required": true,
+  "no_global_proxy_DNS_TLS_or_security_changes": true,
+  "source_basis": "Installed UnityPackageManager123031680-byte binary supports getEnv(proto+proxy)/HTTP_PROXY/HTTPS_PROXY; default package registration cached Client.List first200 in81ms, optional online list blocked"
+}

@@ -1,0 +1,47 @@
+{
+  "purpose": "devgame-s3-medical-terminal-ack-target-retry-source-v1",
+  "state": "STAGED_NOT_APPLIED_NOT_COMPILED",
+  "targets": [
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs",
+      "before_sha256": "c1f2c308fb8fc2958a471a18190c40b172e3fa412a0c3f4354b7b101e40036ef",
+      "after_sha256": "21f886c9396a49508ea568fe7cbd86bf134dd737777ba028f1f65710f99e0940",
+      "before": "before/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs",
+      "after": "after/apps/unity/DevGame/Assets/DevGame/S1/Server/S3ActionAckServer.cs",
+      "changed_lines": 1
+    },
+    {
+      "target": "apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "before_sha256": "c4f07090c1b8d3424520b24646c1826ce6cedb9e4a7a84143677c93403274693",
+      "after_sha256": "ca806b15bd50336fe02a75f7af1c6bb245fe96ea33e72e4e8b0f751a35c9bd63",
+      "before": "before/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "after": "after/apps/unity/DevGame/Assets/DevGame/S3/Verification/S3GameplayProbe.cs",
+      "changed_lines": 1
+    }
+  ],
+  "unified_patch_sha256": "ee760e35794448e66a5546a9c8fe3ece87157fa30f148c08523a531254eabf6a",
+  "readme_sha256": "08374ee777a7391e855c85bab206d36869db9d071bf0f244b18b251a45aa331a",
+  "source_proof_sha256": {
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2SurvivalServer.cs": "6439de083d2421698eede2ce332ab0dd076f41a556f62be72a390daaf0002379",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S2PersistenceServer.cs": "a8a9146f9d34b5766edf6789e552ac363fde7b039d20061587a4b78b1a2120df",
+    "apps/unity/DevGame/Assets/DevGame/S1/Server/S3EventsServer.cs": "3f4c09f4eb3106ea3a6a6ed1d4a8d3fc800ce133b54d21e5744044c3bf2fafa4",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S1Player.cs": "dcc85b724f9216f9b0c4008c8229102bcd650787aad507e9d870e451d83c890c",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Rules.cs": "93c50a05e76fe16dab10087dd9a9dbc9e2cb56ba7841e32bd5a43e2b37e96da1",
+    "apps/unity/DevGame/Assets/DevGame/S1/Runtime/S2Medical.cs": "90fddcdb6265c4691b22e0ac85096f4d34f71e1fdc91ec84bb7752a237f181ae",
+    "work/s3-t3-integration/candidate-29-s3b/source-pins.json": "cc07c7d778cdebbbd9b53140efae0437c1dc4765cf14fcb2ddafe49b8d89f18e"
+  },
+  "source_contract": {
+    "ack_allowlist_additions_only": [
+      "Aid",
+      "Revive"
+    ],
+    "ack_body_unchanged": true,
+    "retry_fields_equal_initial_request": true,
+    "reverse_two_replacements_byte_exact": true,
+    "no_new_fields_rpc_nv_save_protocol": true,
+    "no_timing_cancel_or_domain_effect_change": true,
+    "production_sleep_wake_branches_exact": true,
+    "no_active_writes_or_runtime_execution": true
+  },
+  "runtime_medical_pass_claimed": false
+}
